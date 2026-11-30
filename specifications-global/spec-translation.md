@@ -1,7 +1,7 @@
 ---
 title: "spec-translation"
 doc-id: "mb-9bdef25d"
-updated: "2026-11-10"
+updated: "2026-11-30"
 ---
 # Translation
 
@@ -47,7 +47,7 @@ updated: "2026-11-10"
 | File | Holds |
 |---|---|
 | `__init__.py` | `t(key, **values)`, `t_plural(key, count, **values)`, `translate_form(form)`, the current language |
-| `en.py`, `fr.py`, `pt.py`, `es.py`, `de.py`, `it.py` | `PHRASES = {key: text}` for that language |
+| `en.py`, `fr.py`, `es.py`, `de.py`, `it.py` | `PHRASES = {key: text}` for that language |
 | `formats.py` | Per language: month and day names, date and time patterns, decimal and thousands separators, currency pattern; taken from CLDR, the Unicode standard locale data |
 | `glossary.py` | Per language: the fixed translation of each product term (booking, invoice, package, Vault and so on) |
 
@@ -57,7 +57,6 @@ updated: "2026-11-10"
 | Language | `one` | `other` |
 |---|---|---|
 | `en`, `de`, `it`, `es` | count is 1 | every other count |
-| `pt` (Portugal) | count is 1 | every other count |
 | `fr` | count is 0 or 1 | every other count |
 
   A plural key holds both forms: `{"one": "...", "other": "..."}`.
@@ -70,7 +69,7 @@ updated: "2026-11-10"
 - The Designer holds the phrase key as each component's visible text (text, placeholder, tooltip, title, items). It never holds words.
 - Each form's `__init__` calls `translate_form(self)` after `self.init_components(**properties)`. `translate_form` walks every component of the form and replaces each phrase key with its text. Text set later in code uses `t()`.
 - Server functions never return finished text for display. They return a phrase key and its values (`{"message": "booking.slot_taken", "values": {...}}`), and the browser calls `t()`.
-- Layouts allow for text up to 40% longer than English: buttons and labels wrap or grow, never cut text off. Layouts are checked in German, the longest of the six.
+- Layouts allow for text up to 40% longer than English: buttons and labels wrap or grow, never cut text off. Layouts are checked in German, the longest of the five.
 
 ## 6. Emails and documents
 
@@ -81,7 +80,7 @@ updated: "2026-11-10"
 
 - Anvil's built-in sign-in, sign-up and two-factor forms are English only. Every application builds its own sign-in, sign-up, two-factor enrolment and two-factor login screens with Anvil's code functions (`anvil.users.login_with_email`, `anvil.users.signup_with_email`, `anvil.users.mfa`), translated like every other screen.
 - Anvil's two-factor reset page and the browser's security-key prompt are shown by Anvil and the browser in their own language.
-- Anvil's Users service emails (password reset, email confirmation, two-factor reset) have one template per app, set in the editor. Each template holds all six languages, English first, in App 3, so every clone carries them and a language change needs no edit.
+- Anvil's Users service emails (password reset, email confirmation, two-factor reset) have one template per app, set in the editor. Each template holds all five languages, English first, in App 3, so every clone carries them and a language change needs no edit.
 
 ## 8. Payment screens
 
