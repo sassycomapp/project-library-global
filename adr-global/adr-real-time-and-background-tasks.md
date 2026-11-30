@@ -1,7 +1,7 @@
 ---
 title: "adr-real-time-and-background-tasks"
 doc-id: "mb-1684942d"
-updated: "2026-11-10"
+updated: "2026-11-30"
 ---
 # `real-time-and-background-tasks` ADR — Real-Time Updates and Background Task Architecture
 
@@ -106,7 +106,7 @@ Each background task must define its failure behavior. The following table speci
 | Appointment reminders (1h) | Retry, then skip | 2 | 5 minutes | Log to `error_log` — shorter window means fewer retries |
 | Lifecycle stage updates | Retry full batch | 2 | 30 minutes | Log to `error_log`, run on next daily cycle |
 | Automated task generation | Retry full batch | 2 | 30 minutes | Log to `error_log`, run on next daily cycle |
-| Webhook processing | Not retried automatically | — | — | Error kept on the `webhook_log` row and pushed to Mybizz_management; a failed dispatch is picked up by the hourly reconciliation task ([[[default:adr-global/adr-webhook-architecture\|Webhook Architecture]]](C:/dev/project-library-global/adr-global/adr-webhook-architecture.md)) |
+| Webhook processing | Not retried automatically | — | — | Error kept on the `webhook_log` row and pushed to Mybizz_management; a failed dispatch is picked up by the hourly reconciliation task (Webhook Architecture) |
 
 **General rules:**
 - All retries use exponential backoff unless specified otherwise
@@ -139,7 +139,7 @@ def daily_maintenance():
 
 ### Webhook Processing Pattern
 
-Webhook handlers (Stripe, PayPal, Amazon SES through SNS) return HTTP 200 immediately, or the gateway times out and retries. Processing is deferred to a background task, as [[[default:adr-global/adr-webhook-architecture|Webhook Architecture]]](C:/dev/project-library-global/adr-global/adr-webhook-architecture.md) sets out in full.
+Webhook handlers (Stripe, PayPal, Amazon SES through SNS) return HTTP 200 immediately, or the gateway times out and retries. Processing is deferred to a background task, as Webhook Architecture sets out in full.
 
 ---
 
@@ -161,5 +161,5 @@ Webhook handlers (Stripe, PayPal, Amazon SES through SNS) return HTTP 200 immedi
 |---|---|
 | [[[default:adr-global/adr-observability-architecture\|Observability Architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md) | Health heartbeat task feeds observability metrics |
 | [[[default:adr-global/adr-anvil-platform-constraints\|Anvil Platform Constraints and Design Boundaries]]](C:/dev/project-library-global/adr-global/adr-anvil-platform-constraints.md) | Background task limits and server call latency constraints |
-| [[[default:adr-global/adr-webhook-architecture]]](C:/dev/project-library-global/adr-global/adr-webhook-architecture.md) | Detailed webhook handling pattern |
+| adr-webhook-architecture | Detailed webhook handling pattern |
 

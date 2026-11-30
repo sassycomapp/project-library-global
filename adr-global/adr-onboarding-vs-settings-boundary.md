@@ -1,99 +1,37 @@
 ---
 title: "adr-onboarding-vs-settings-boundary"
 doc-id: "mb-43ac2971"
-updated: "2026-10-23"
+updated: "2026-11-30"
 ---
-# Onboarding vs Settings Boundary
-Status: Accepted
 
----
+# Onboarding vs. Settings Boundary
+
+## Status
+Ratified
 
 ## Context
-
-Every Mybizz application distinguishes between initial business establishment (onboarding) and ongoing operational configuration (settings). The boundary between these two concerns needs explicit definition to prevent onboarding from becoming a sprawling, multi-purpose configuration surface.
-
-### Problem Statement
-
-Without clear boundaries:
-- Onboarding could accumulate mutable operational controls, making it complex and confusing
-- Users might expect to return to onboarding for changes that belong in settings
-- The platform could develop inconsistent configuration patterns
-
-Some operational controls (such as palette selection, service catalogue setup and gateway setup) could be placed in either onboarding or settings, which leaves it unclear where configuration belongs.
-
----
+- `App2` separates one-time foundational jurisdictional setup (Onboarding) from ongoing commercial and operational configuration (Settings) inside every `App4` Client Instance.
+- Clear boundaries prevent `Owners` from altering foundational tax or currency parameters after trade records exist while preserving day-to-day operational flexibility.
 
 ## Decision
-
-**Onboarding is for initial establishment and acknowledgement only.**
-
-**Ongoing operational configuration belongs to Settings and other operating forms.**
-
-### Architectural Rules
-
-1. **Onboarding Scope:**
-   - Initial business profile establishment (name, timezone, system currency)
-   - Required legal acknowledgements (privacy policy, terms & conditions)
-   - One-time setup that doesn't change during normal operations
-   - Clear completion state tracking
-
-2. **Settings Scope:**
-   - All mutable operational controls
-   - Palette selection and theme configuration
-   - Service catalogue setup and management
-   - Gateway setup and configuration
-   - Other business-specific operational settings
-
+1. **Onboarding Domain (One-Time Foundational Lock):**
+   - Captures and permanently locks `tax_country`, `system_currency`, `rate_source`, and `rate_timing` upon `Owner` confirmation.
+   - Enforces connection of a Stripe account with `settlement_currency == system_currency`, activation of Stripe Tax across online and offline transactions, and activation of Stripe Tax Complete.
+   - Displays mandatory EU ECB reference-rate notification guidance where applicable (*EU VAT Directive 2006/112/EC, Art. 91(2)*).
+2. **Settings Domain (Ongoing Operational Configuration):**
+   - Governs mutable operational parameters after onboarding completion:
+     - Storefront currency display mode (`system_currency` only, single nominated currency, or `Customer`-region currency) and commercial rounding/margin rules.
+     - Stripe API credential rotation (requiring `Owner` role and fresh multi-factor authentication).
+     - Timezone, localization preferences, business profile, catalog items (`system_price`), tax codes, and per-service cancellation policies.
 3. **Boundary Enforcement:**
-   - Onboarding forms must not include controls that belong in settings
-   - Settings must provide clear access to all operational configuration
-   - The transition from onboarding to settings must be explicit
+   - Once onboarding confirmation completes, `App2` disables write access to all locked onboarding fields at both UI and server-function layers.
 
----
-
-## Implementation Guidelines
-
-### Onboarding Flow
-1. Focus on essential business establishment
-2. Include only one-time configuration (system currency, timezone)
-3. Record acknowledgements for legal policies
-4. Provide clear completion state
-5. Direct users to Settings for ongoing configuration
-
-### Settings Interface
-1. Centralized location for all operational controls
-2. Clear organization by functional area (palette, services, gateways)
-3. Consistent access patterns regardless of onboarding completion
-4. RBAC-governed access where appropriate
-
-### Transition Design
-1. Onboarding completion should clearly indicate next steps
-2. Settings should be easily accessible from main navigation
-3. No operational control should require returning to onboarding
-
----
-
-## Consequences
-
-### Positive
-- Clear separation of concerns between establishment and operation
-- Simplified onboarding flow focused on essential setup
-- Consistent configuration patterns across the platform
-- Users know exactly where to find operational controls
-
-### Negative
-- Requires careful classification of what belongs where
-- May require moving existing controls from onboarding to settings
-- Users accustomed to current patterns may need guidance
-
-### Neutral
-- No impact on data model or business logic
-- Primarily affects UI organization and user flow
-- Aligns with common SaaS patterns for onboarding vs. settings
-
----
+## Authoritative Citations
+- *IAS 21, paras. 35–37* (Consistency of functional currency across reporting periods).
+- *EU Council Directive 2006/112/EC, Art. 91(2)* (Member state ECB exchange-rate notification rules).
 
 ## Related Documents
-
-- [[[default:adr-global/adr-system-currency-selection-and-immutability]]](C:/dev/project-library-global/adr-global/adr-system-currency-selection-and-immutability.md) — System currency as onboarding concern
-
+- `adr-onboarding-finality.md`
+- `adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md`
+- `adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md`
+- `adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md`

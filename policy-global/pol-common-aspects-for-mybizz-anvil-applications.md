@@ -1,6 +1,6 @@
 ---
 title: "pol-common-aspects-for-mybizz-anvil-applications"
-updated: "2026-11-17"
+updated: "2026-11-30"
 doc-id: "mb-ab18d72d"
 ---
 # Policy — Common Aspects for Mybizz Anvil Applications
@@ -37,7 +37,7 @@ Every credential lives in the client's Vault. The one Anvil Secret is `encryptio
 ### 6. Payments, webhooks and outbound calls
 
 - Stripe as the card gateway of every client instance, with PayPal as an optional second method. [[[default:specifications-global/spec-integration|Integration]]](C:/dev/project-library-global/specifications-global/spec-integration.md).
-- Every webhook handler returns 200 at once, processes in a background task, and is idempotent by the event's transaction id, so a repeated delivery never charges or fulfils twice. [[[default:adr-global/adr-webhook-architecture|Webhook Architecture]]](C:/dev/project-library-global/adr-global/adr-webhook-architecture.md).
+- Every webhook handler returns 200 at once, processes in a background task, and is idempotent by the event's transaction id, so a repeated delivery never charges or fulfils twice. Webhook Architecture.
 - Every outbound call to a third party retries with backoff when rate-limited. Rate limits apply per client instance, so one client's volume never affects another's.
 
 ### 7. Email
@@ -59,7 +59,7 @@ Background tasks stay within each client container's memory. Near-real-time upda
 
 ### 11. Access, currency and time
 
-Role-based access with the same roles in every application. [[[default:specifications-global/spec-security-architecture|Security Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md). One system currency, set at onboarding, for books, reports and tax returns; the client prices in the system currency and sells in the system currency or, market by market, in a customer's local currency at a local price the client sets; each sale is recorded at the system-currency amount Stripe or PayPal pays in; refunds are paid in the currency the customer paid in. [[[default:adr-global/adr-system-currency-selection-and-immutability|System Currency and Local Currencies]]](C:/dev/project-library-global/adr-global/adr-system-currency-selection-and-immutability.md). Times are stored in UTC and shown in the client's timezone. [[[default:adr-global/adr-timezone-utc-storage-display-conversion|Timezone]]](C:/dev/project-library-global/adr-global/adr-timezone-utc-storage-display-conversion.md).
+Role-based access with the same roles in every application. [[[default:specifications-global/spec-security-architecture|Security Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md). One system currency, set at onboarding, for books, reports and tax returns; the client prices in the system currency and sells in the system currency or, market by market, in a customer's local currency at a local price the client sets; each sale is recorded at the system-currency amount Stripe or PayPal pays in; refunds are paid in the currency the customer paid in. System Currency and Local Currencies. Times are stored in UTC and shown in the client's timezone. [[[default:adr-global/adr-timezone-utc-storage-display-conversion|Timezone]]](C:/dev/project-library-global/adr-global/adr-timezone-utc-storage-display-conversion.md).
 
 ### 12. Compliance
 

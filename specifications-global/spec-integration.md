@@ -1,7 +1,7 @@
 ---
 title: "spec-integration"
 doc-id: "mb-a1d9a710"
-updated: "2026-11-17"
+updated: "2026-11-30"
 ---
 # Mybizz — Integration Specification
 
@@ -133,7 +133,7 @@ Written on the client's domain at onboarding: MX `inbound-smtp.eu-west-1.amazona
 | `payment_intent.payment_failed` | Mark booking failed, notify customer |
 
 **Webhook URL:** `[base_url]/_/api/webhooks/stripe`
-**Signature verification:** Required on every webhook. See [[[default:adr-global/adr-webhook-architecture|Webhook Architecture]]](C:/dev/project-library-global/adr-global/adr-webhook-architecture.md) ADR.
+**Signature verification:** Required on every webhook. See Webhook Architecture ADR.
 
 ### 3.4 Error Handling
 
@@ -189,7 +189,7 @@ PayPal is offered in a market only when the customer's currency in that market (
 | `CUSTOMER.DISPUTE.CREATED` | Notify the Owner |
 
 **Webhook URL:** `[base_url]/_/api/webhooks/paypal`
-**Signature verification:** PayPal's verify-webhook-signature call with `paypal_webhook_id`, as [[[default:adr-global/adr-webhook-architecture|Webhook Architecture]]](C:/dev/project-library-global/adr-global/adr-webhook-architecture.md) sets out.
+**Signature verification:** PayPal's verify-webhook-signature call with `paypal_webhook_id`, as Webhook Architecture sets out.
 
 ### 4.6 Refunds
 
@@ -210,7 +210,7 @@ def refund_payment(payment_id, amount=None) -> dict
 
 Switching PayPal on or off does not require reconfiguring services or bookings. The service layer routes each payment to the gateway the customer chose: a card payment to Stripe, a PayPal payment to PayPal.
 
-**Currency:** every payment is charged in the customer's currency: the system currency, or the local currency of the customer's market ([[[default:adr-global/adr-system-currency-selection-and-immutability|System Currency and Local Currencies]]](C:/dev/project-library-global/adr-global/adr-system-currency-selection-and-immutability.md)). Refunds are paid in the currency of the payment, for the same amount.
+**Currency:** every payment is charged in the customer's currency: the system currency, or the local currency of the customer's market (System Currency and Local Currencies). Refunds are paid in the currency of the payment, for the same amount.
 
 **Accounting:** every payment and refund, by any gateway or recorded by hand, is one row in the payments table, which the application's accounts read. Each row holds `amount` and `currency` (what the customer paid) and `system_amount` (what the gateway paid into, or took from, the client's account in the system currency), taken from the gateway's own report: Stripe's balance transaction (`amount` net of `fee`, in the account's currency), PayPal's `seller_receivable_breakdown` (`gross_amount` converted through `receivable_amount` and `exchange_rate`). For a payment recorded by hand, the team member enters `system_amount`. The gateway's fee is recorded on the payment's row (`gateway_fee`, in the system currency). Accounts read `system_amount` only, and show the gross payment as income and the fee as an expense.
 

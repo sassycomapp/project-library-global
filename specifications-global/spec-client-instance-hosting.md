@@ -1,7 +1,7 @@
 ---
 title: "spec-client-instance-hosting"
 doc-id: "mb-0a52a7a2"
-updated: "2026-11-24"
+updated: "2026-11-30"
 ---
 # Mybizz — Client Instance Hosting (Specification)
 
@@ -117,7 +117,7 @@ App 5 raises the service to each stage through Ubicloud's API in the next mainte
 | Email sent and received | Amazon SES, `eu-west-1` | Mybizz |
 | Files, backups and history | The client's own Cloudflare R2 bucket, kept below 10 GB | Free tier, in the client's account |
 | Speech-to-text | Groq Whisper, through App 5 | Mybizz |
-| Invoices and quotes | PDF built on the server with `reportlab` ([[[default:adr-global/adr-pdf-invoice-generation]]](C:/dev/project-library-global/adr-global/adr-pdf-invoice-generation.md)) | — |
+| Invoices and quotes | PDF built on the server with `reportlab` (adr-pdf-invoice-generation) | — |
 
 ---
 
