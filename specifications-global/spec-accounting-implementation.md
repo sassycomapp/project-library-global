@@ -1,0 +1,263 @@
+---
+title: "spec-accounting-implementation"
+doc-id: "mb-2f8dfea3"
+updated: "2026-12-02"
+---
+# Accounting Implementation (Specification)
+
+**Scope:** Mybizz-wide. This is the development instruction for the accounting layer of App2, executed at runtime inside each App4 Client Instance. It implements the rules in [[[default:docs-platform/mybizz-accounting-system]]](C:/dev/project-library-global/docs-platform/mybizz-accounting-system.md) and the ten Financial ADRs in `adr-global/`. Where a ratified ADR and this specification differ, the ADR governs and this specification is corrected.
+
+---
+
+## 1. Normative Rules
+
+1. The accounting layer holds no custom tax-rate table and no nexus or threshold table. Stripe Tax and Stripe Tax Complete are the tax engine.
+2. Stripe Payments and Stripe Checkout are the sole online gateway. PayPal and Paystack code paths, credentials, components, webhooks and configuration keys are prohibited.
+3. All server-side monetary arithmetic uses exact fixed-point decimal. Floating-point arithmetic on money is prohibited.
+4. The accounting layer is common to every commercial project. It holds no foreign key into a vertical trade table.
+
+---
+
+## 2. Canonical Schema
+
+### 2.1 One-Way Dependency Rule
+
+Core financial tables reside in the common ledger layer and hold zero foreign keys pointing into vertical trade tables such as `bookings`, `service_orders`, `customer_packages`, `shop_orders`, `carts` and `gift_cards`. Vertical tables hold upward link arrays: `invoice_ids`, `payment_ids` and `credit_note_ids`. Vertical order tables are disambiguated as `service_orders` (services) and `shop_orders` (commerce).
+
+### 2.2 Tables
+
+#### `exchange_rates`
+
+| Column | Type | Rule |
+|---|---|---|
+| `source` | text | `hmrc_monthly`, `boc_daily` or `ecb_daily` |
+| `rate_date` | date | The publication date |
+| `currency` | char(3) | ISO 4217 |
+| `rate` | text | The exact published rate string |
+| `fetched_at` | timestamp | UTC ingestion time |
+
+Rows are immutable. A repeated ingestion of the same `(source, rate_date, currency)` does not duplicate a row.
+
+#### `invoice`
+
+| Column | Rule |
+|---|---|
+| `invoice_number` | Unique per App4 instance |
+| `status` | `draft`, `sent`, `paid`, `partially_paid` or `overdue` |
+| `currency` | ISO 4217 customer currency |
+| `subtotal_amount` | Minor-unit integer |
+| `discount_amount` | Minor-unit integer |
+| `tax_amount` | Minor-unit integer |
+| `total_amount` | Minor-unit integer |
+| `exchange_rate` | Exact published rate string, locked at issue |
+| `exchange_rate_source` | The source used at issue |
+| `system_amount` | Minor-unit integer in `system_currency` |
+| `tax_amount_system` | Minor-unit integer in `system_currency` |
+| `tax_calculation_id` | Stripe Tax calculation identifier |
+| `tax_transaction_id` | Stripe Tax transaction identifier |
+| `customer_tax_id` | Stripe-Tax-validated identifier, when present |
+| `reverse_charge` | Boolean |
+| `supply_date` | Date |
+| `issued_at` | Timestamp, UTC |
+| `due_date` | Date |
+| `pdf_r2_key` | Private R2 object key |
+| `einvoice_xml_r2_key` | Private R2 object key, when generated |
+
+#### `invoice_items`
+
+| Column | Rule |
+|---|---|
+| `invoice_id` | Reference to `invoice` |
+| `line_type` | `service`, `goods`, `delivery` or `package` |
+| `description` | Text |
+| `quantity` | Exact decimal |
+| `unit_price` | Minor-unit integer |
+| `discount_amount` | Minor-unit integer |
+| `tax_code` | Stripe tax code |
+| `tax_rate` | Exact rate string |
+| `tax_amount` | Minor-unit integer |
+| `line_total` | Minor-unit integer |
+
+#### `credit_notes`
+
+| Column | Rule |
+|---|---|
+| `credit_note_number` | `CN-{YYYY}-{SEQ}` |
+| `original_invoice_id` | Reference to the original `invoice` |
+| `currency` | Copied from the original invoice |
+| `subtotal_amount` | Minor-unit integer |
+| `tax_amount` | Minor-unit integer |
+| `total_amount` | Minor-unit integer |
+| `exchange_rate` | Copied from the original invoice |
+| `system_amount` | Minor-unit integer in `system_currency` |
+| `tax_amount_system` | Minor-unit integer in `system_currency` |
+| `tax_reversal_id` | Stripe Tax reversal identifier |
+| `reason` | Text |
+| `issued_at` | Timestamp, UTC |
+| `pdf_r2_key` | Private R2 object key |
+
+#### `credit_note_items`
+
+| Column | Rule |
+|---|---|
+| `credit_note_id` | Reference to `credit_notes` |
+| `original_invoice_item_id` | Reference to the original `invoice_items` row |
+| `line_type` | `service`, `goods`, `delivery` or `package` |
+| `description` | Text |
+| `quantity` | Exact decimal |
+| `unit_amount` | Minor-unit integer |
+| `tax_code` | Stripe tax code |
+| `tax_rate` | Exact rate string |
+| `tax_amount` | Minor-unit integer |
+| `line_total` | Minor-unit integer |
+
+#### `payments`
+
+| Column | Rule |
+|---|---|
+| `kind` | `payment`, `refund` or `chargeback` |
+| `method` | `stripe`, `bank_transfer` or `cheque` |
+| `status` | `pending`, `succeeded`, `awaiting_conversion` or `failed` |
+| `currency` | ISO 4217 customer currency |
+| `amount` | Minor-unit integer |
+| `system_amount` | Settled minor-unit integer in `system_currency` |
+| `actual_rate` | Exact rate string, when settled from a foreign balance |
+| `fee` | Minor-unit integer in `system_currency` |
+| `realised_fx_gain_loss` | Minor-unit integer in `system_currency` |
+| `invoice_id` | Reference to `invoice` |
+| `original_payment_id` | Set for a refund or chargeback |
+| `gateway_reference` | Stripe identifier |
+| `balance_transaction_id` | Stripe balance transaction identifier |
+| `payout_id` | Stripe payout identifier |
+| `settled_at` | Timestamp, UTC |
+
+#### `webhook_log`
+
+| Column | Rule |
+|---|---|
+| `event_id` | Unique idempotency key |
+| `event_type` | Stripe event type |
+| `payload_r2_key` | Private R2 object key |
+| `signature_verified` | Boolean |
+| `processed_at` | Timestamp, UTC |
+| `status` | Processing outcome |
+
+`event_id` is unique. A repeated event writes no new ledger row.
+
+#### `financial_audit_log`
+
+Append-only. Records actor, role, timestamp, entity, action and before/after state. Rows are never updated or deleted.
+
+---
+
+## 3. Service Modules
+
+| Module | Responsibility |
+|---|---|
+| `fx_service` | Ingests statutory rates, stores `exchange_rates`, triangulates pairs and recalculates storefront prices every 24 hours |
+| `tax_service` | Wraps Stripe Tax calculations, caches nominal display rates, and calls the unified transaction and reversal endpoints |
+| `invoice_service` | Issues Paid and Balance invoices, locks rates and amounts, and enforces post-issue immutability |
+| `credit_note_service` | Issues `CN-{YYYY}-{SEQ}` credit notes and requests the Stripe Tax reversal |
+| `document_renderer` | Renders the PDF and the EN 16931 UBL 2.1 XML, then writes both to private R2 |
+| `refund_service` | Executes full and partial refunds and service-cancellation refunds atomically |
+| `payment_service` | Records payments, refunds and chargebacks, expands the Stripe balance transaction, and computes realised exchange gain or loss |
+| `webhook_handlers` | Verifies, deduplicates, logs and dispatches Stripe events |
+
+All service modules are server-side. No form performs money arithmetic.
+
+---
+
+## 4. Exchange-Rate Service
+
+1. Onboard each App4 to its jurisdiction source: `hmrc_monthly` for the United Kingdom with `calendar_month_of_issue`; `boc_daily` for Canada with `issue_date_or_closest_preceding`; `ecb_daily` for the European Union and the United States with `latest_before_issue`, except Poland with `previous_working_day`.
+2. Ingest once per publication cycle. Store the exact published rate string. Do not normalise or round the stored rate.
+3. Return 1 when the source and target currencies are equal. Triangulate other pairs through the source's base currency using exact decimal arithmetic.
+4. Block document issuance with an explicit retry notice when the required rate is unpublished for the document date.
+5. Recalculate non-system storefront prices once every 24 hours from `system_price` using the Client's source and any configured rounding or margin. Do not call Stripe Adaptive Pricing and do not convert currency at checkout.
+
+---
+
+## 5. Tax Service
+
+1. Use Stripe Tax for every calculation. App2 stores no tax rate or threshold data.
+2. Cache a daily nominal calculation per `(customer_country, tax_code)` for UK and EU VAT-inclusive display.
+3. For online and offline supplies, create the tax transaction with `POST /v1/tax/transactions/create_from_calculation`.
+4. For a credit note, create the reversal with `POST /v1/tax/transactions/create_reversal`.
+5. Keep the Stripe calculation identifier and transaction identifier on the invoice and the reversal identifier on the credit note.
+
+---
+
+## 6. Invoice and Credit-Note Services
+
+1. Issue a Paid Invoice on every successful advance payment: full payment, deposit, Customer-package purchase or paid shop order. Date the invoice at payment receipt and lock `exchange_rate`, `system_amount` and `tax_amount_system`.
+2. Issue a Balance Invoice on service completion only when `contract_total − settled_payments > 0`.
+3. Allow editing or cancellation only while the invoice is `draft`. An issued invoice is immutable and is never voided.
+4. On any refund, return, post-issue adjustment or lost chargeback, issue a credit note that references the original invoice, copies its currency, tax rates and exchange rate, and reverses the tax.
+5. Generate an EN 16931 UBL 2.1 XML file for every issued invoice that carries a Stripe-Tax-validated `customer_tax_id`, and store it in R2 beside the PDF.
+
+---
+
+## 7. Payment Service and Offline Settlement
+
+1. Expand `latest_charge.balance_transaction` on `payment_intent.succeeded`, then record `system_amount`, `fee`, `actual_rate` and `balance_transaction_id`.
+2. Set `status = 'awaiting_conversion'` when the balance transaction currency differs from `system_currency`, until the actual conversion is entered.
+3. For an offline settlement, the Owner or Manager opens the issued invoice, records the method (`bank_transfer` or `cheque`), settlement date, reference and actual `system_currency` amount, then the payment service writes the row, updates the invoice status and reports the supply to Stripe Tax.
+4. Compute realised exchange gain or loss only at final settlement:
+   - Payment: `settled_system_amount − (invoice_system_amount × payment_amount ÷ invoice_total_amount)`.
+   - Refund or chargeback: `(original_payment_system_amount × refund_amount ÷ original_payment_amount) − refund_system_amount`.
+   - The value is zero when the movement currency equals `system_currency`.
+
+---
+
+## 8. Webhook Handlers
+
+1. Verify the Stripe signature header before reading the payload. Reject an invalid signature with HTTP 400 and write no ledger row.
+2. Deduplicate by `event.id` in `webhook_log` before processing.
+3. Log the payload to private R2 and return HTTP 200 immediately; process in a background task.
+4. Handle these events:
+
+| Event | Action |
+|---|---|
+| `checkout.session.completed`, `checkout.session.async_payment_succeeded` | Finalise the order or booking, issue the Paid Invoice, create the Stripe Tax transaction |
+| `payment_intent.succeeded` | Expand the balance transaction; populate payment settlement fields |
+| `charge.refunded` | Record the refund row, issue the Credit Note, create the Stripe Tax reversal |
+| `charge.dispute.created` | Record the chargeback row and dispute fee |
+| `charge.dispute.closed` | Reinstate funds when won; finalise the chargeback and credit note when lost |
+| `payout.paid`, `payout.failed` | Stamp `payout_id` on settled payments for reconciliation |
+
+---
+
+## 9. Storage and Access Control
+
+1. Store invoice PDFs and structured e-invoices in private Cloudflare R2 under `pdf_r2_key` and `einvoice_xml_r2_key`. Never store them as public blobs or in an Anvil `BlobMedia` column.
+2. Serve them only through a server function that authorises the Owner, a Manager, or the authenticated Customer who owns the record. Prevent direct-object-reference access.
+3. Restrict currency and tax onboarding settings to the Owner with fresh multi-factor authentication.
+
+---
+
+## 10. Onboarding and Settings
+
+1. Lock `tax_country`, `system_currency`, `rate_source` and `rate_timing` permanently when the Owner confirms onboarding.
+2. Require a connected Stripe account whose `settlement_currency` equals `system_currency`, an active Stripe Tax registration set, and an active Stripe Tax Complete subscription before onboarding can exit.
+3. Display the ECB reference-rate notice to EU Clients where national notification is required.
+4. Keep the storefront display mode, commercial rounding and margin, business profile and per-service cancellation policy mutable under role control.
+
+---
+
+## 11. Reports and Exports
+
+1. Provide in-app reports in `system_currency`: monthly Profit and Loss with a Realised Exchange Gains and Losses line, aged receivables, tax collected versus tax paid, and Customer statements.
+2. Provide one-click period exports for Xero, QuickBooks Online, Wave and canonical CSV. Carry the invoice `exchange_rate` and the payment `actual_rate`. Honour Wave's native invoice conversion convention in the Wave export.
+3. Provide the canonical CSV as a full double-entry ledger extract.
+
+---
+
+## 12. Conformance
+
+The schema delta for an existing project is defined in Step 17 of [[[default:docs-platform/impact-analysis-and-re-alignment-plan-pdlf-system-and-mb-3-cs-app-1-post-step-22]]](C:/dev/project-library-global/docs-platform/impact-analysis-and-re-alignment-plan-pdlf-system-and-mb-3-cs-app-1-post-step%2022.md). Verification requirements are defined in `test-suite/ts-conformance-checks.md` and `test-suite/ts-catalogue.md`. This specification does not duplicate either.
+
+---
+
+## 13. Out of Scope
+
+Peppol Access Point transmission is deferred. Mybizz-Live's own subscription revenue through Paddle is outside this specification and is covered by [[[default:specifications-global/spec-client-billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md). Mybizz-FDA excludes trade and financial ledger modules.

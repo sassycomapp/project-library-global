@@ -13,13 +13,14 @@ specifications, document standards and the test suite that apply across the whol
 
 It is a reference library that every project reads from. It depends on nothing else.
 
-| Folder                   | What it holds                                 |
-| ------------------------ | --------------------------------------------- |
-| `adr-global/`            | Architectural decision records                |
-| `anvil-docs/`            | Anvil documentation compiled for agents       |
-| `docs-standard-global/`  | Document standards                            |
-| `policy-global/`         | Policies                                      |
-| `rules-cupcake-global/`  | Source rules for Cupcake                      |
-| `security-global/`       | Security documents                            |
-| `specifications-global/` | Specifications                                |
-| `test-suite/`            | Test method, catalogue and conformance checks |
+| Folder                   | What it holds                                     |
+| ------------------------ | ------------------------------------------------- |
+| `adr-global/`            | Architectural decision records                    |
+| `anvil-docs/`            | Anvil documentation compiled for agents           |
+| `docs-platform/`         | Platform-level explainer and provenance documents |
+| `docs-standard-global/`  | Document standards                                |
+| `policy-global/`         | Policies                                          |
+| `rules-cupcake-global/`  | Source rules for Cupcake                          |
+| `security-global/`       | Security documents                                |
+| `specifications-global/` | Specifications                                    |
+| `test-suite/`            | Test method, catalogue and conformance checks     |
