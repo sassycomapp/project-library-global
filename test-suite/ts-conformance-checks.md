@@ -1,6 +1,6 @@
 ---
 title: "ts-conformance-checks"
-updated: "2026-11-30"
+updated: "2026-12-02"
 doc-id: "mb-dd7a358e"
 ---
 # Test Suite — Conformance Checks
@@ -58,7 +58,7 @@ Every binding rule in Mybizz's global ADRs, specifications, policies and securit
 | Code | Business rules in pure modules; server functions log, never print or swallow errors; no hard-coded addresses or keys | [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) 2, 3, 14 | ST-05, ST-10, LG-06 |
 | Code | Forms and `anvil.yaml` changed only through Anvil's skills, and validated | [[[default:policy-global/pol-anvil-first-development]]](C:/dev/project-library-global/policy-global/pol-anvil-first-development.md); [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) 1 | ST-01 |
 | Interface | `m3-custom-theme` only; no Anvil Extras, `HTMLTemplate` or `Label`; colours only from the theme; dark mode; naming prefixes; `role` in the form template; `wrap_on`; loop handlers bind variables | [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:adr-global/adr-htmltemplate-use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md); [[[default:adr-global/adr-dark-mode]]](C:/dev/project-library-global/adr-global/adr-dark-mode.md); [[[default:adr-global/adr-navigation-lambda-link-open-form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) | ST-11, DC-12, DC-13 |
-| Interface | Every form matches its approved screen requirement and its spec sheet | [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:specifications-global/mo-ui-production]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md) | DC-13 |
+| Interface | Every form matches its approved screen requirement and its spec sheet | [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) | DC-13 |
 | Interface | Navigation shows each role only what it may use | [[[default:specifications-global/spec-testing-methodology-standards]]](C:/dev/project-library-global/specifications-global/spec-testing-methodology-standards.md) 7 | BR-03 |
 | Interface | Every fixed text, email and document in the client's language, from phrase keys | [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) | ST-14 |
 | Onboarding | Onboarding resumable and limited to setup; operational settings in Settings | [[[default:adr-global/adr-onboarding-resumability]]](C:/dev/project-library-global/adr-global/adr-onboarding-resumability.md); [[[default:adr-global/adr-onboarding-vs-settings-boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md); [[[default:adr-global/adr-onboarding-finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md) | BR-01 (onboarding flow) |

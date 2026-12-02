@@ -1,7 +1,7 @@
 ---
 title: "spec-anvil-platform-standards"
 doc-id: "mb-57f2e70b"
-updated: "2026-11-17"
+updated: "2026-12-02"
 ---
 # Anvil Platform Mechanics
 
@@ -100,7 +100,7 @@ finally:
 
 ## 9. Anvil AI — Wiring
 
-The Anvil agent wires forms to server functions that already exist: it fills the empty event handlers a form's spec sheet names, and changes nothing else, as [[[default:specifications-global/mo-ui-production]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md) sets out.
+The Anvil agent wires forms to server functions that already exist: it fills the empty event handlers a form's spec sheet names, and changes nothing else, as [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) sets out.
 
 **Vault System:** For the two-level secrets model, enforcement/masking pattern, implementation, and second-factor recovery — see [[[default:specifications-global/spec-vault-system|Vault System Specification]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md). This document does not duplicate that content.
 

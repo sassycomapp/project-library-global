@@ -1,14 +1,14 @@
 ---
 title: "spec-ui-standards"
 doc-id: "mb-8d841a9d"
-updated: "2026-11-12"
+updated: "2026-12-02"
 ---
 # Mybizz — UI Standards
 
 ## 1. What This Specification Is
 
 - This specification sets the rules every form of every Mybizz Anvil application meets.
-- [[[default:specifications-global/mo-ui-production]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md) sets out how forms are produced to these rules.
+- [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) sets out how forms are produced to these rules.
 - Why: one set of rules, applied identically to every form, lets an agent build and check a form without choosing between methods.
 
 ## 2. Theme

@@ -1,7 +1,7 @@
 ---
 title: "mo-ui-production"
 doc-id: "mb-a19c4d89"
-updated: "2026-11-12"
+updated: "2026-12-02"
 ---
 # Mybizz — Method of Operation: UI Production
 
