@@ -1,7 +1,7 @@
 ---
 title: "mybizz-financial-management-system"
 doc-id: "mb-02e57f1e"
-updated: "2026-12-02"
+updated: "2026-12-03"
 
 ---
 
@@ -248,7 +248,7 @@ Check this against current authoritative-schema, Schema will require adjustment.
 
 ### Phase 1: Global Governance & Specification Lock (`project-library-global`)
 
-- **1.1:** Author and ratify the single canonical `spec-accounting-implementation.md` and `mybizz-accounting-system.md` inside `project-library-global`, retiring all conflicting legacy FX/VAT/PayPal drafts.
+- **1.1:** Ratify the existing canonical `specifications-global/spec-accounting-implementation.md` as the single accounting implementation specification inside `project-library-global`, retiring all conflicting legacy FX/VAT/PayPal drafts.
 
 - **1.2:** Update global ADRs (`adr-system-currency-selection-and-immutability.md`, `adr-pdf-invoice-generation.md`, `adr-webhook-architecture.md`, `adr-common-feature-reads-trade-data.md`) and global specifications (`spec-integration.md`, `spec-api-specification.md`, `spec-anvil-platform-standards.md` §6, `sec-insecure-direct-object-reference.md`) to enforce the unified Stripe-only, Stripe-Tax-Complete, and one-way dependency rules.
 

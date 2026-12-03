@@ -1,11 +1,11 @@
 ---
 title: "spec-accounting-implementation"
 doc-id: "mb-2f8dfea3"
-updated: "2026-12-02"
+updated: "2026-12-03"
 ---
 # Accounting Implementation (Specification)
 
-**Scope:** Mybizz-wide. This is the development instruction for the accounting layer of App2, executed at runtime inside each App4 Client Instance. It implements the rules in [[[default:docs-platform/mybizz-accounting-system]]](C:/dev/project-library-global/docs-platform/mybizz-accounting-system.md) and the ten Financial ADRs in `adr-global/`. Where a ratified ADR and this specification differ, the ADR governs and this specification is corrected.
+**Scope:** Mybizz-wide. This is the development instruction for the accounting layer of App2, executed at runtime inside each App4 Client Instance. It implements the rules defined by the ten Financial ADRs in `adr-global/`. The statutory citations and justifications are in [[[default:docs-platform/financial-system/statutory-justification-register]]](C:/dev/project-library-global/docs-platform/financial-system/statutory-justification-register.md), and the phase sequencing and scope are in [[[default:docs-platform/financial-system/mybizz-financial-management-system]]](C:/dev/project-library-global/docs-platform/financial-system/mybizz-financial-management-system.md). Where a ratified ADR and this specification differ, the ADR governs and this specification is corrected.
 
 ---
 
@@ -254,7 +254,7 @@ All service modules are server-side. No form performs money arithmetic.
 
 ## 12. Conformance
 
-The schema delta for an existing project is defined in Step 17 of [[[default:docs-platform/impact-analysis-and-re-alignment-plan-pdlf-system-and-mb-3-cs-app-1-post-step-22]]](C:/dev/project-library-global/docs-platform/impact-analysis-and-re-alignment-plan-pdlf-system-and-mb-3-cs-app-1-post-step%2022.md). Verification requirements are defined in `test-suite/ts-conformance-checks.md` and `test-suite/ts-catalogue.md`. This specification does not duplicate either.
+The schema delta for an existing project is defined in Step 17 of [[[default:docs-platform/financial-system/impact-analysis-and-re-alignment-plan-pdlf-system-and-mb-3-cs-app-1-post-step-22]]](C:/dev/project-library-global/docs-platform/financial-system/impact-analysis-and-re-alignment-plan-pdlf-system-and-mb-3-cs-app-1-post-step%2022.md). Verification requirements are defined in `test-suite/ts-conformance-checks.md` and `test-suite/ts-catalogue.md`. This specification does not duplicate either.
 
 ---
 

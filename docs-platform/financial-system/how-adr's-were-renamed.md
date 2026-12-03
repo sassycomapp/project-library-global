@@ -1,7 +1,7 @@
 ---
 title: "how-adr's-were-renamed"
 doc-id: "mb-09ae506d"
-updated: "2026-12-02"
+updated: "2026-12-03"
 ---
 **How ADR's were renamed
 

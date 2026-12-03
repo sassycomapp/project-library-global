@@ -1,7 +1,7 @@
 ---
 title: "impact-analysis-and-re-alignment-plan-pdlf-system-and-mb-3-cs-app-1-post-step 22"
 doc-id: "mb-2f4f2ae4"
-updated: "2026-12-02"
+updated: "2026-12-03"
 ---
 # Impact Analysis & Re-Alignment Plan: PDLF System & `MB-3-CS-app-1` (Post-Step 22)
 
@@ -42,7 +42,7 @@ updated: "2026-12-02"
 
 1. **`C:\dev\project-template` (Template Baseline for All Future Commercial Projects):**
    
-   - **Global ADRs (`adr-global/`):** Remove the 5 superseded ADRs (`adr-system-currency-selection-and-immutability.md`, `adr-pdf-invoice-generation.md`, `adr-payment-gateway-mutability.md`, `adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed.md`, `adr-webhook-architecture.md`), commit the updated `adr-onboarding-finality.md` and `adr-onboarding-vs-settings-boundary.md`, and commit the 
+   - **Global ADRs (`adr-global/`):** Remove the 5 superseded ADRs (`adr-system-currency-selection-and-immutability.md`, `adr-pdf-invoice-generation.md`, `adr-payment-gateway-mutability.md`, `adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed.md`, `adr-webhook-architecture.md`), commit the updated `adr-onboarding-finality.md` and `adr-onboarding-vs-settings-boundary.md`, and commit the ten Financial ADRs listed below:
      
      - **"Financial-ADR's":**
 
@@ -68,6 +68,8 @@ updated: "2026-12-02"
 - **Global Specifications (`specifications-global/`):**
   
   - Replace legacy financial/integration sections in `spec-integration.md`, `spec-api-specification.md`, `spec-anvil-platform-standards.md` (§6), `spec-regulatory-compliance-baseline.md`, and `spec-onboarding-implementation-plan.md` with references to `mybizz-financial-management-system.md` and the "Financial-ADR's".
+  
+  - Retain the existing `spec-accounting-implementation.md` as the canonical accounting implementation specification and align it with `mybizz-financial-management-system.md` and the "Financial-ADR's"; no re-authoring is required.
   
   - Update `sec-insecure-direct-object-reference.md` and `sec-requirements-data-table-creation.md` to cover private `R2` retrieval (`pdf_r2_key`, `einvoice_xml_r2_key`) and immutable financial audit tables (`credit_notes`, `credit_note_items`, `exchange_rates`, `financial_audit_log`).
 
@@ -106,7 +108,7 @@ updated: "2026-12-02"
 
 - **Tables to Remove:** `local_currencies`, `service_local_prices` (and any `{item}_local_prices`).
 
-- **Tables to Add (Common Ledger Layer — Zero Downward FKs per `ADR-FIN-02`):**
+- **Tables to Add (Common Ledger Layer — Zero Downward FKs per `adr-strict-one-way-schema-dependency.md`):**
   
   - `exchange_rates` (`source`, `rate_date`, `currency`, `rate`, `fetched_at`).
   

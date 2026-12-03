@@ -1,13 +1,13 @@
 ---
 title: "statutory-justification-register"
 doc-id: "mb-e0057978"
-updated: "2026-12-02"
+updated: "2026-12-03"
 ---
 # Mybizz Architectural Decision Record (ADR) & Statutory Justification Register
 
 ## 1. Purpose & Governance Rules
 
-- **Document Role:** Canonical reference register supporting the *Master Implementation Plan: Mybizz Financial Management System* inside `project-library-global`.
+- **Document Role:** Canonical reference register supporting the *Master Implementation Plan: Mybizz Financial Management System* inside `project-library-global`. The register catalogues the ten ratified Financial ADRs in `adr-global/`: `adr-single-tenant-database-isolation-and-repository-hierarchy.md`, `adr-strict-one-way-schema-dependency.md`, `adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md`, `adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md`, `adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md`, `adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md`, `adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md`, `adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md`, `adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md`, and `adr-structured-b2b-e-invoicing-and-canonical-accounting-exports.md`.
 
 - **Credo:** Simple, secure, robust, fit for purpose.
 
@@ -17,7 +17,7 @@ updated: "2026-12-02"
 
 ## 2. Architecture & Isolation Decisions
 
-### ADR-FIN-01: Single-Tenant Database Isolation (`App2` / `App4`) & Repository Hierarchy
+### adr-single-tenant-database-isolation-and-repository-hierarchy.md: Single-Tenant Database Isolation (`App2` / `App4`) & Repository Hierarchy
 
 - **Decision:** `project-library-global` holds cross-project standards solely to govern `App1` development; `App2` (Master-Template) holds all executable code, UI forms, and schema contracts with zero `Client` or `Customer` data; `App3` provisions isolated `App4` instances; each `App4` Client Instance operates on Anvil Server / Hetzner with its own private PostgreSQL database and zero multi-tenancy.
 
@@ -25,7 +25,7 @@ updated: "2026-12-02"
 
 - **Justification:** Physical PostgreSQL database separation per `App4` instance eliminates cross-tenant data leakage (`IDOR`/tenant-filter bugs), simplifies jurisdiction-specific backups and right-to-erasure compliance, and allows `App2` to be packaged and updated independently per commercial product (`Mybizz-CS`, `Mybizz-Shop`, `Mybizz-FDA`).
 
-### ADR-FIN-02: Strict One-Way Schema Dependency (Common-to-Trade Isolation)
+### adr-strict-one-way-schema-dependency.md: Strict One-Way Schema Dependency (Common-to-Trade Isolation)
 
 - **Decision:** Core financial tables (`exchange_rates`, `invoice`, `invoice_items`, `credit_notes`, `credit_note_items`, `payments`, `webhook_log`, `financial_audit_log`) reside in the common ledger layer of `App2` and contain zero foreign keys referencing vertical trade tables (`bookings`, `service_orders`, `customer_packages`, `shop_orders`, `carts`, `gift_cards`). Vertical tables hold upward link arrays (`invoice_ids`, `payment_ids`, `credit_note_ids`), and vertical order tables are explicitly disambiguated (`service_orders` vs. `shop_orders`).
 
@@ -35,9 +35,11 @@ updated: "2026-12-02"
 
 ## 3. Payment Gateway & Tax Compliance Decisions
 
-### ADR-FIN-03: Stripe-Only Online Gateway & Mandatory Stripe Tax / Stripe Tax Complete Delegation
+### adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md: Stripe-Only Online Gateway & Mandatory Stripe Tax / Stripe Tax Complete Delegation
 
 - **Decision:** Stripe Payments and Stripe Checkout constitute the sole online payment gateway across all `App4` instances (`PayPal` permanently discontinued), alongside manual offline payments (`bank_transfer`, `cheque`) and payment terms (e.g., Net 30). Onboarding requires every `Client` to connect its own Stripe account (`settlement_currency == system_currency`), enable **Stripe Tax** across all online and offline invoices (`POST /v1/tax/transactions/create_from_calculation`), and subscribe to **Stripe Tax Complete**. `App2` maintains zero tax-rate or threshold tables.
+
+- **Jurisdiction Boundary:** Supported `Client` jurisdictions (`tax_country` at onboarding) are strictly the United Kingdom (`GB`), the European Union (27 member states), the United States (`US`), and Canada (`CA`); Switzerland (`CHF`), Liechtenstein, Norway, and Iceland are excluded as `Client` jurisdictions. Supported `Customer` jurisdictions include any country supported by Stripe, and `CHF` remains eligible as a `Customer` display/checkout currency where supported by both Stripe and the `Client`'s assigned `rate_source`.
 
 - **Authoritative Basis:**
   
@@ -55,15 +57,15 @@ updated: "2026-12-02"
 
 ## 4. Currency, Storefront Pricing & Statutory FX Decisions
 
-### ADR-FIN-04: Immutable `system_currency` & Dynamic Storefront Currency Localization
+### adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md: Immutable `system_currency` & Dynamic Storefront Currency Localization
 
-- **Decision:** `Client` selects `tax_country` and `system_currency` (`ISO 4217`) once at onboarding; both are permanently immutable. `Client` stores base catalog prices in `system_currency` excluding tax (`system_price`) and selects one storefront display mode on the `App4` dashboard (`system_currency` only, single nominated currency, or `Customer`-region currency). Non-system catalog prices recalculate dynamically every 24 hours from `system_price` using the `Client`'s assigned statutory FX feed plus optional `Client`-configured rounding/margin (`Option A`). Stripe Checkout charges the `Customer` in the displayed localized currency and settles into `system_currency` via Stripe capture conversion; Stripe Adaptive Pricing is prohibited.
+- **Decision:** `Client` selects `tax_country` and `system_currency` (`ISO 4217`) once at onboarding; both are permanently immutable. `Client` stores base catalog prices in `system_currency` excluding tax (`system_price`) and selects one storefront display mode on the `App4` dashboard (`system_currency` only, single nominated currency, or `Customer`-region currency). Non-system catalog prices recalculate dynamically every 24 hours from `system_price` using the `Client`'s assigned statutory FX feed plus optional `Client`-configured rounding/margin (`Option A`). Stripe Checkout charges the `Customer` in the displayed localized currency and settles into `system_currency` via Stripe capture conversion; Stripe Adaptive Pricing is prohibited. Only the ratified `Client` jurisdictions (`GB`, the European Union, `US`, `CA`) may select `tax_country` at onboarding; `Customer` checkout/display jurisdictions span any country supported by Stripe, and `CHF` remains eligible as a `Customer` display/checkout currency where supported by both Stripe and the `Client`'s assigned `rate_source`.
 
 - **Authoritative Basis:** *IAS 21, paras. 8–12 & 35–37* (functional currency determination and restriction on arbitrary functional currency changes); *ASC 830-10-45*; *FRS 102, §30.2–30.5*; *ISO 4217* (currency codes and minor units); *ISO 3166-1 alpha-2* (country codes).
 
 - **Justification:** Locking `system_currency` preserves historical ledger integrity across tax periods. Charging in the `Customer`'s displayed currency eliminates checkout price shock, while settling in `system_currency` ensures every Stripe payout matches the `Client`'s domestic tax-reporting currency.
 
-### ADR-FIN-05: Statutory Tax-Inclusive vs. Tax-Exclusive Storefront Pricing & Country Lock
+### adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md: Statutory Tax-Inclusive vs. Tax-Exclusive Storefront Pricing & Country Lock
 
 - **Decision:** UK and EU consumers (`B2C`) see **VAT-inclusive** catalog prices derived from a daily cached Stripe Tax nominal calculation per `(customer_country, tax_code)` and checkout with `tax_behavior: 'inclusive'`. US, Canadian, Rest-of-World, and validated cross-border `B2B` buyers see **tax-exclusive** prices and checkout with `tax_behavior: 'exclusive'`. `Customer` country is confirmed and locked prior to Stripe Checkout session creation (`allowed_countries = [country]` for physical goods; mandatory billing address for all sales), flagging post-payment country mismatches before fulfilment.
 
@@ -71,7 +73,7 @@ updated: "2026-12-02"
 
 - **Justification:** Complies with UK/EU consumer-protection law without maintaining custom VAT tables in `App2`, prevents `Customer` tax-evasion via checkout country switching, and ensures exact alignment between displayed storefront prices and Stripe Checkout totals.
 
-### ADR-FIN-06: Jurisdiction-Bound Official Exchange Rate Sources for Ledger Valuation
+### adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md: Jurisdiction-Bound Official Exchange Rate Sources for Ledger Valuation
 
 - **Decision:** Each `App4` instance is permanently bound at onboarding to the mandatory statutory rate source of its `tax_country`, restricted to currencies published by both Stripe and that source:
   
@@ -98,7 +100,7 @@ updated: "2026-12-02"
 
 ## 5. Accounting, Lifecycle, Security & Export Decisions
 
-### ADR-FIN-07: Dual-Basis Foreign Currency Measurement & Proportional Realised FX Gain/Loss
+### adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md: Dual-Basis Foreign Currency Measurement & Proportional Realised FX Gain/Loss
 
 - **Decision:** Documents (`invoice`, `quotes`, `orders`, `bookings`, `customer_packages`, unpaid `expenses`) convert to `system_currency` at the statutory `document_rate` on issue/receipt date (quotes, orders, bookings, and packages are indicative only). Cash movements (`payment`, `refund`, `chargeback`) record strictly at the settled `system_currency` amount from the Stripe `BalanceTransaction` or bank statement. Realised FX gain/loss is computed proportionally upon final settlement (`Settled system_amount − Proportional Document system_amount` for payments; `Proportional Original Payment system_amount − Refund system_amount` for refunds/chargebacks) and reported on a dedicated monthly Profit & Loss line.
 
@@ -106,7 +108,7 @@ updated: "2026-12-02"
 
 - **Justification:** Ensures the `App4` cash ledger reconciles to the exact minor unit against the `Client`'s Stripe payouts and bank statements while preserving statutory tax-point valuations on invoices.
 
-### ADR-FIN-08: Single Tax-Point Invoice Trigger, Post-Issue Immutability & Credit Notes
+### adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md: Single Tax-Point Invoice Trigger, Post-Issue Immutability & Credit Notes
 
 - **Decision:** Every advance payment (full payment, deposit, package purchase, or paid shop order) immediately issues a **Paid Invoice** on the payment date; service completion issues a **Balance Invoice** only if an unpaid remainder exists (`contract_total − settled_payments > 0`). Only `draft` invoices may be cancelled; issued invoices are permanently immutable and cannot be voided. Every refund, return, post-issue adjustment, or lost chargeback issues a formal **Credit Note** (`CN-{YYYY}-{SEQ}`) referencing the original invoice at its original currency, tax rates, and `exchange_rate`, executing `POST /v1/tax/transactions/create_reversal`. Service cancellations follow per-service policy fields (`free_cancel_hours`, `refund_percentage`, `no_show_forfeit_deposit`).
 
@@ -114,7 +116,7 @@ updated: "2026-12-02"
 
 - **Justification:** Eliminates double-invoicing and erroneous overdue reminders on paid bookings, preserves an unbroken statutory audit trail, and guarantees tax collected less credit notes matches Stripe Tax reversals.
 
-### ADR-FIN-09: Monetary Precision, Stripe Minor-Unit Scaling & Webhook Idempotency
+### adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md: Monetary Precision, Stripe Minor-Unit Scaling & Webhook Idempotency
 
 - **Decision:** All stored monetary amounts use exact minor-unit integers (`BIGINT`), exchange rates use exact published strings (`TEXT`), and all server calculations execute in `Python decimal` (half-up rounding). Stripe outbound/inbound amounts follow Stripe's currency rules (including `ISK` ×100 / ÷100 scaling). All Stripe webhooks verify cryptographic signatures prior to persistence, deduplicate by `event.id` in `webhook_log`, and process canonical Checkout (`checkout.session.completed`, `checkout.session.async_payment_succeeded`), PaymentIntent (`payment_intent.succeeded`), Refund (`charge.refunded`), Dispute (`charge.dispute.created`, `charge.dispute.closed`), and Payout (`payout.paid`, `payout.failed`) events.
 
@@ -122,7 +124,7 @@ updated: "2026-12-02"
 
 - **Justification:** Eliminates IEEE-754 floating-point drift, prevents duplicate ledger entries from webhook retries, ensures delayed payment methods (e.g., SEPA Direct Debit) are captured cleanly, and protects private `R2` invoice PDFs/XMLs via strict RBAC (`Owner`, `Manager`, or owning `Customer`).
 
-### ADR-FIN-10: Structured B2B E-Invoicing (`EN 16931`) & Canonical Accounting Exports
+### adr-structured-b2b-e-invoicing-and-canonical-accounting-exports.md: Structured B2B E-Invoicing (`EN 16931`) & Canonical Accounting Exports
 
 - **Decision:** For every issued invoice with a Stripe-Tax-validated `customer_tax_id`, `App2` generates and archives an **EN 16931-compliant UBL 2.1 XML** file in `R2` alongside the PDF (automated Peppol Access Point routing deferred to a post-MVP module). Period books export in canonical formats for **Xero**, **QuickBooks Online**, **Wave** (preserving invoice `exchange_rate` and payment `actual_rate`, accounting for Wave's native XE invoice conversion rule), and **Canonical CSV**.
 
@@ -132,15 +134,15 @@ updated: "2026-12-02"
 
 ## 6. Quick-Reference Decision Matrix
 
-| **Decision ID** | **Domain**         | **Core Rule**                                                                                                                   | **Primary Statutory / Authoritative Source**                                                                      |
-| --------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| **ADR-FIN-01**  | Architecture       | `project-library-global` -> `App1` -> `App2` -> `App3` -> isolated single-tenant `App4` PostgreSQL DB                           | *GDPR Art. 25 & 32*; *IFRS Conceptual Framework*                                                                  |
-| **ADR-FIN-02**  | Schema             | One-way common-to-trade isolation; zero downward FKs from ledger tables                                                         | *IFRS / GAAP Subledger Separation*                                                                                |
-| **ADR-FIN-03**  | Gateway & Tax      | Stripe-only + mandatory **Stripe Tax** & **Stripe Tax Complete** across online & offline sales                                  | *UK VATA 1994 Sch. 1*; *EU Dir. 2006/112/EC Art. 59c*; *Wayfair*; *Canada ETA s. 148*                             |
-| **ADR-FIN-04**  | Currency           | Immutable `system_currency`; 3 display modes; 24h dynamic FX conversion; Checkout charges local, settles in `system_currency`   | *IAS 21*; *ASC 830*; *FRS 102 §30*; *ISO 4217*                                                                    |
-| **ADR-FIN-05**  | Storefront Tax     | UK/EU B2C VAT-inclusive (cached Stripe Tax nominal rate); US/CA/RoW/B2B tax-exclusive; locked Checkout country                  | *UK Price Marking Order 2004*; *EU Dir. 98/6/EC Art. 2*; *EU VAT Dir. Art. 196*                                   |
-| **ADR-FIN-06**  | Ledger FX          | `GB`->`hmrc_monthly`; `CA`->`boc_daily`; `EU`&`US`->`ecb_daily` (`PL`->`previous_working_day`)                                  | *HMRC Notice 700 §7.6*; *CRA Folio S5-F4-C1*; *EU VAT Dir. Art. 91(2)*; *Polish VAT Act Art. 31a*; *IRS Pub. 538* |
-| **ADR-FIN-07**  | FX Gain/Loss       | Accrual docs at `document_rate`; cash at `BalanceTransaction`/bank settled amount; proportional realised FX gain/loss           | *IAS 21 paras. 21, 28–29*; *ASC 830-20-35*; *FRS 102 §30.7–30.10*                                                 |
-| **ADR-FIN-08**  | Invoicing          | Paid invoice on advance payment; balance invoice on completion if >0; immutable post-issue; Credit Notes (`CN-...`) for refunds | *UK VATA 1994 s. 6(4)*; *EU VAT Dir. Art. 65, 90, 219*; *HMRC Notice 700 §18.2*                                   |
-| **ADR-FIN-09**  | Precision & Ops    | Minor-unit `BIGINT` + `Python decimal`; `ISK` ×100/÷100; verified idempotent Checkout/PI/Refund/Dispute/Payout webhooks         | *Stripe API Specs*; *OWASP API1:2023 (IDOR)*                                                                      |
-| **ADR-FIN-10**  | E-Invoice & Export | `EN 16931` UBL 2.1 XML archived on B2B invoices; canonical exports for Xero, QuickBooks, Wave, CSV                              | *EU Dir. 2014/55/EU (EN 16931)*; *UK HMRC 2029 E-Invoicing Mandate*                                               |
+| **Decision Reference** | **Domain** | **Core Rule** | **Primary Statutory / Authoritative Source** |
+| ---------------------- | ---------- | ------------- | -------------------------------------------- |
+| **adr-single-tenant-database-isolation-and-repository-hierarchy.md** | Architecture | `project-library-global` -> `App1` -> `App2` -> `App3` -> isolated single-tenant `App4` PostgreSQL DB | *GDPR Art. 25 & 32*; *IFRS Conceptual Framework* |
+| **adr-strict-one-way-schema-dependency.md** | Schema | One-way common-to-trade isolation; zero downward FKs from ledger tables | *IFRS / GAAP Subledger Separation* |
+| **adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md** | Gateway & Tax | Stripe-only + mandatory **Stripe Tax** & **Stripe Tax Complete** across online & offline sales; supported `Client` jurisdictions: `GB`/EU-27/`US`/`CA` only (no `CH`/LI/NO/IS); `Customer` = any Stripe-supported country | *UK VATA 1994 Sch. 1*; *EU Dir. 2006/112/EC Art. 59c*; *Wayfair*; *Canada ETA s. 148* |
+| **adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md** | Currency | Immutable `system_currency`; 3 display modes; 24h dynamic FX conversion; Checkout charges local, settles in `system_currency`; `CHF` eligible as `Customer` display/checkout currency where Stripe + `rate_source` support | *IAS 21*; *ASC 830*; *FRS 102 §30*; *ISO 4217* |
+| **adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md** | Storefront Tax | UK/EU B2C VAT-inclusive (cached Stripe Tax nominal rate); US/CA/RoW/B2B tax-exclusive; locked Checkout country | *UK Price Marking Order 2004*; *EU Dir. 98/6/EC Art. 2*; *EU VAT Dir. Art. 196* |
+| **adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md** | Ledger FX | `GB`->`hmrc_monthly`; `CA`->`boc_daily`; `EU`&`US`->`ecb_daily` (`PL`->`previous_working_day`) | *HMRC Notice 700 §7.6*; *CRA Folio S5-F4-C1*; *EU VAT Dir. Art. 91(2)*; *Polish VAT Act Art. 31a*; *IRS Pub. 538* |
+| **adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md** | FX Gain/Loss | Accrual docs at `document_rate`; cash at `BalanceTransaction`/bank settled amount; proportional realised FX gain/loss | *IAS 21 paras. 21, 28–29*; *ASC 830-20-35*; *FRS 102 §30.7–30.10* |
+| **adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md** | Invoicing | Paid invoice on advance payment; balance invoice on completion if >0; immutable post-issue; Credit Notes (`CN-...`) for refunds | *UK VATA 1994 s. 6(4)*; *EU VAT Dir. Art. 65, 90, 219*; *HMRC Notice 700 §18.2* |
+| **adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md** | Precision & Ops | Minor-unit `BIGINT` + `Python decimal`; `ISK` ×100/÷100; verified idempotent Checkout/PI/Refund/Dispute/Payout webhooks | *Stripe API Specs*; *OWASP API1:2023 (IDOR)* |
+| **adr-structured-b2b-e-invoicing-and-canonical-accounting-exports.md** | E-Invoice & Export | `EN 16931` UBL 2.1 XML archived on B2B invoices; canonical exports for Xero, QuickBooks, Wave, CSV | *EU Dir. 2014/55/EU (EN 16931)*; *UK HMRC 2029 E-Invoicing Mandate* |
