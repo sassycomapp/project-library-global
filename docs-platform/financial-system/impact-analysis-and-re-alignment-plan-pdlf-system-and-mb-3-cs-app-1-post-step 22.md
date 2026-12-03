@@ -67,9 +67,9 @@ updated: "2026-12-03"
 10. adr-structured-b2b-e-invoicing-and-canonical-accounting-exports.md
 - **Global Specifications (`specifications-global/`):**
   
-  - Replace legacy financial/integration sections in `spec-integration.md`, `spec-api-specification.md`, `spec-anvil-platform-standards.md` (§6), `spec-regulatory-compliance-baseline.md`, and `spec-onboarding-implementation-plan.md` with references to `mybizz-financial-management-system.md` and the "Financial-ADR's".
+  - Replace legacy financial/integration sections in `spec-integration.md`, `spec-api-specification.md`, `spec-anvil-platform-standards.md` (§6), `spec-regulatory-compliance-baseline.md`, and `spec-onboarding-implementation-plan.md` with references to `financial-management-system-and-implementation-plan.md` and the "Financial-ADR's".
   
-  - Retain the existing `spec-accounting-implementation.md` as the canonical accounting implementation specification and align it with `mybizz-financial-management-system.md` and the "Financial-ADR's"; no re-authoring is required.
+  - Retain the existing `spec-accounting-implementation.md` as the canonical accounting implementation specification and align it with `financial-management-system-and-implementation-plan.md` and the "Financial-ADR's"; no re-authoring is required.
   
   - Update `sec-insecure-direct-object-reference.md` and `sec-requirements-data-table-creation.md` to cover private `R2` retrieval (`pdf_r2_key`, `einvoice_xml_r2_key`) and immutable financial audit tables (`credit_notes`, `credit_note_items`, `exchange_rates`, `financial_audit_log`).
 

@@ -5,7 +5,7 @@ updated: "2026-12-03"
 ---
 # Accounting Implementation (Specification)
 
-**Scope:** Mybizz-wide. This is the development instruction for the accounting layer of App2, executed at runtime inside each App4 Client Instance. It implements the rules defined by the ten Financial ADRs in `adr-global/`. The statutory citations and justifications are in [[[default:docs-platform/financial-system/statutory-justification-register]]](C:/dev/project-library-global/docs-platform/financial-system/statutory-justification-register.md), and the phase sequencing and scope are in [[[default:docs-platform/financial-system/mybizz-financial-management-system]]](C:/dev/project-library-global/docs-platform/financial-system/mybizz-financial-management-system.md). Where a ratified ADR and this specification differ, the ADR governs and this specification is corrected.
+**Scope:** Mybizz-wide. This is the development instruction for the accounting layer of App2, executed at runtime inside each App4 Client Instance. It implements the rules defined by the ten Financial ADRs in `adr-global/`. The statutory citations and justifications are in [[[default:docs-platform/financial-system/statutory-justification-register]]](C:/dev/project-library-global/docs-platform/financial-system/statutory-justification-register.md), and the phase sequencing and scope are in [[[default:docs-platform/financial-system/financial-management-system-and-implementation-plan]]](C:/dev/project-library-global/docs-platform/financial-system/financial-management-system-and-implementation-plan.md). Where a ratified ADR and this specification differ, the ADR governs and this specification is corrected.
 
 ---
 

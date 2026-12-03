@@ -1,5 +1,5 @@
 ---
-title: "mybizz-financial-management-system"
+title: "financial-management-system-and-implementation-plan"
 doc-id: "mb-02e57f1e"
 updated: "2026-12-03"
 
@@ -143,7 +143,7 @@ Check this against current authoritative-schema, Schema will require adjustment.
 - Confirmed and already scheduled in `impact-analysis-and-re-alignment-plan-pdlf-system-and-mb-3-cs-app-1-post-step 22.md` §3 (`Step 17 — Authoritative Schema Delta`) and Phase 2 of the Master Implementation Plan.
 
 - impact-analysis-and-re-alignment-plan-pdlf-system-and-mb-3-cs-app-1-post-step 22.md
-  mybizz-financial-management-system.md
+  financial-management-system-and-implementation-plan.md
 1. **Common-to-Trade Isolation Rule (`project-library-global` / `App2`):**
    
    - All core financial tables reside in the common ledger layer of `App2` and hold **zero** foreign keys pointing to vertical trade tables (`Mybizz-CS` `bookings`, `service_orders`, `customer_packages`; `Mybizz-Shop` `shop_orders`, `carts`, `gift_cards`).
