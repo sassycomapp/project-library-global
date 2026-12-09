@@ -1,7 +1,7 @@
 ---
 title: "adr-onboarding-finality"
 doc-id: "mb-e9266696"
-updated: "2026-11-30"
+updated: "2026-12-09"
 ---
 
 # Onboarding Finality
@@ -15,14 +15,14 @@ Ratified
 
 ## Decision
 1. **Onboarding Exit Gate:**
-   - A `Client` exits onboarding strictly upon `Owner` confirmation of all mandatory onboarding inputs (`tax_country`, `system_currency`, `rate_source`, `rate_timing`, connected Stripe account with `settlement_currency == system_currency`, active Stripe Tax, and active Stripe Tax Complete subscription).
+   - A `Client` exits onboarding strictly upon `Owner` confirmation of all mandatory onboarding inputs (`tax_country`, `system_currency`, `rate_source`, `rate_timing`, connected Stripe account with `settlement_currency == system_currency`, and active Stripe Tax).
 2. **Permanently Immutable Onboarding Fields:**
    - Upon `Owner` confirmation during onboarding, the following fields lock permanently and cannot be altered in Settings or by `Mybizz-Live` support:
      - `tax_country` (`ISO 3166-1 alpha-2`: `GB`, `CA`, `US`, or an EU member state).
      - `system_currency` (`ISO 4217`: derived from `tax_country`).
      - `rate_source` (`hmrc_monthly`, `boc_daily`, or `ecb_daily`, derived from `tax_country`).
      - `rate_timing` (`calendar_month_of_issue`, `issue_date_or_closest_preceding`, `latest_before_issue`, or `previous_working_day`, derived from `tax_country`).
-   - Online payment gateway provider (`Stripe`) and tax engine (`Stripe Tax` + `Stripe Tax Complete`) are mandatory and non-substitutable across all `App4` instances.
+   - Online payment gateway provider (`Stripe`) and tax engine (`Stripe Tax`) are mandatory and non-substitutable across all `App4` instances.
 3. **Mutable Settings Fields:**
    - All non-locked operational configuration remains editable in `App4` Settings after onboarding by authorized roles (`Owner` with fresh MFA for payment/tax credentials):
      - Connected Stripe account API credentials / webhook secrets (restricted to accounts whose `settlement_currency` equals `system_currency`).

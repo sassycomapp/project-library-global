@@ -1,7 +1,7 @@
 ---
 title: "spec-translation"
 doc-id: "mb-9bdef25d"
-updated: "2026-11-30"
+updated: "2026-12-09"
 ---
 # Translation
 
@@ -22,7 +22,7 @@ updated: "2026-11-30"
 - The client chooses one language for the whole instance: screens, public website, emails, documents and help videos. The choice is stored in `business_profile.app_language`, set at onboarding and changeable in Settings; a change reloads the application in the new language.
 - English is the source language. A language is offered only when every phrase key exists in it.
 - No right-to-left language is offered.
-- Gateway locale: Stripe takes the first form, PayPal the second.
+- Gateway locale: Stripe takes the first form.
 
 ## 2. What is translated
 
@@ -84,7 +84,7 @@ updated: "2026-11-30"
 
 ## 8. Payment screens
 
-Stripe Elements and PayPal's buttons are given the app language as `locale` (section 1).
+Stripe Checkout is given the app language as `locale` (section 1).
 
 ## 9. Help videos
 

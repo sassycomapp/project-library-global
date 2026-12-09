@@ -1,15 +1,15 @@
 ---
 title: "sec-insecure-direct-object-reference"
 doc-id: "mb-841c6c1f"
-updated: "2026-11-30"
+updated: "2026-12-09"
 ---
 # Threat Model — Insecure Direct Object Reference
 
-**Scope note:** related to, but distinct from, `[[sec-broken-access-control-within-instance]]`, which covers a query returning too much data. This document covers a single, specific object (an invoice PDF, an uploaded file) being reachable directly by guessing or incrementing its identifier.
+**Scope note:** related to, but distinct from, `[[sec-broken-access-control-within-instance]]`, which covers a query returning too much data. This document covers a single, specific object (an invoice or credit note PDF, an e-invoice XML, an uploaded file) being reachable directly by guessing or incrementing its identifier.
 
 ## Applicable Threat
 
-An invoice, generated per the PDF Invoice Generation ADR, or any uploaded file, is reachable via a predictable or sequential identifier, letting a user access another user's specific document by changing an ID in a URL or request, without going through any search function's own filtering.
+An invoice or credit note, stored in private R2 per `[[adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]` (`pdf_r2_key`, `einvoice_xml_r2_key`), or any uploaded file, is reachable via a predictable or sequential identifier, letting a user access another user's specific document by changing an ID in a URL or request, without going through any search function's own filtering.
 
 ## Security Requirement
 
@@ -24,15 +24,17 @@ def get_invoice_pdf(invoice_id):
     invoice = app_tables.invoices.get(id=invoice_id)
     if invoice['customer'] != user and user['role'] not in ('owner', 'manager'):
         raise anvil.server.PermissionDenied()
-    return invoice['pdf_file']
+    return get_private_r2_object(invoice['pdf_r2_key'])
 ```
+
+The same check applies to `einvoice_xml_r2_key` and to credit note documents. No public R2 URL and no `BlobMedia` column holds these documents.
 
 ## Prohibited Pattern
 
 ```python
 @anvil.server.callable
 def get_invoice_pdf(invoice_id):
-    return app_tables.invoices.get(id=invoice_id)['pdf_file']
+    return get_private_r2_object(app_tables.invoices.get(id=invoice_id)['pdf_r2_key'])
 ```
 
 Retrieving by ID with no ownership check — any authenticated user supplying any valid ID receives that document.
@@ -47,7 +49,7 @@ For each get-by-ID function, log in as a user with no relationship to a specific
 
 ## Authoritative Sources
 
-- PDF Invoice Generation ADR (referenced; specific document not yet reviewed directly)
+- `[[adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]`
 - `[[sec-broken-access-control-within-instance]]`
 
 ## Known Exceptions

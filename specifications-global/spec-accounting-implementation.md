@@ -1,7 +1,7 @@
 ---
 title: "spec-accounting-implementation"
 doc-id: "mb-2f8dfea3"
-updated: "2026-12-03"
+updated: "2026-12-09"
 ---
 # Accounting Implementation (Specification)
 
@@ -11,8 +11,8 @@ updated: "2026-12-03"
 
 ## 1. Normative Rules
 
-1. The accounting layer holds no custom tax-rate table and no nexus or threshold table. Stripe Tax and Stripe Tax Complete are the tax engine.
-2. Stripe Payments and Stripe Checkout are the sole online gateway. PayPal and Paystack code paths, credentials, components, webhooks and configuration keys are prohibited.
+1. The accounting layer holds no custom tax-rate table and no nexus or threshold table. Stripe Tax is the tax engine.
+2. Stripe Payments and Stripe Checkout are the sole online gateway. Code paths, credentials, components, webhooks and configuration keys for any other online gateway are prohibited.
 3. All server-side monetary arithmetic uses exact fixed-point decimal. Floating-point arithmetic on money is prohibited.
 4. The accounting layer is common to every commercial project. It holds no foreign key into a vertical trade table.
 
@@ -43,7 +43,7 @@ Rows are immutable. A repeated ingestion of the same `(source, rate_date, curren
 | Column | Rule |
 |---|---|
 | `invoice_number` | Unique per App4 instance |
-| `status` | `draft`, `sent`, `paid`, `partially_paid` or `overdue` |
+| `status` | `draft`, `sent`, `partially_paid`, `paid`, `overdue` or `cancelled` (drafts only) |
 | `currency` | ISO 4217 customer currency |
 | `subtotal_amount` | Minor-unit integer |
 | `discount_amount` | Minor-unit integer |
@@ -116,7 +116,7 @@ Rows are immutable. A repeated ingestion of the same `(source, rate_date, curren
 | Column | Rule |
 |---|---|
 | `kind` | `payment`, `refund` or `chargeback` |
-| `method` | `stripe`, `bank_transfer` or `cheque` |
+| `method` | `stripe`, `bank_transfer`, `cheque` or `cash` |
 | `status` | `pending`, `succeeded`, `awaiting_conversion` or `failed` |
 | `currency` | ISO 4217 customer currency |
 | `amount` | Minor-unit integer |
@@ -181,9 +181,9 @@ All service modules are server-side. No form performs money arithmetic.
 
 1. Use Stripe Tax for every calculation. App2 stores no tax rate or threshold data.
 2. Cache a daily nominal calculation per `(customer_country, tax_code)` for UK and EU VAT-inclusive display.
-3. For online and offline supplies, create the tax transaction with `POST /v1/tax/transactions/create_from_calculation`.
-4. For a credit note, create the reversal with `POST /v1/tax/transactions/create_reversal`.
-5. Keep the Stripe calculation identifier and transaction identifier on the invoice and the reversal identifier on the credit note.
+3. Every sale is recorded in Stripe Tax exactly once: Stripe Checkout with automatic tax records an online sale and its Stripe refunds by itself; an invoice issued before payment is recorded by the application at issue (`POST /v1/tax/transactions/create_from_calculation`), and any Checkout session that pays it has automatic tax off; a credit note against an application-recorded sale is reversed with `POST /v1/tax/transactions/create_reversal`.
+4. Create no tax transaction for a sale Stripe Checkout records itself, and none when an offline payment is received.
+5. Keep the Stripe calculation identifier on the invoice, and the transaction and reversal identifiers for application-recorded sales.
 
 ---
 
@@ -201,7 +201,7 @@ All service modules are server-side. No form performs money arithmetic.
 
 1. Expand `latest_charge.balance_transaction` on `payment_intent.succeeded`, then record `system_amount`, `fee`, `actual_rate` and `balance_transaction_id`.
 2. Set `status = 'awaiting_conversion'` when the balance transaction currency differs from `system_currency`, until the actual conversion is entered.
-3. For an offline settlement, the Owner or Manager opens the issued invoice, records the method (`bank_transfer` or `cheque`), settlement date, reference and actual `system_currency` amount, then the payment service writes the row, updates the invoice status and reports the supply to Stripe Tax.
+3. For an offline settlement, the Owner or Manager opens the issued invoice, records the method (`bank_transfer`, `cheque` or `cash`), settlement date, reference and actual `system_currency` amount, then the payment service writes the row, and updates the invoice status. The sale was recorded in Stripe Tax when the invoice was issued.
 4. Compute realised exchange gain or loss only at final settlement:
    - Payment: `settled_system_amount − (invoice_system_amount × payment_amount ÷ invoice_total_amount)`.
    - Refund or chargeback: `(original_payment_system_amount × refund_amount ÷ original_payment_amount) − refund_system_amount`.
@@ -218,9 +218,9 @@ All service modules are server-side. No form performs money arithmetic.
 
 | Event | Action |
 |---|---|
-| `checkout.session.completed`, `checkout.session.async_payment_succeeded` | Finalise the order or booking, issue the Paid Invoice, create the Stripe Tax transaction |
+| `checkout.session.completed`, `checkout.session.async_payment_succeeded` | Finalise the order or booking, issue the Paid Invoice |
 | `payment_intent.succeeded` | Expand the balance transaction; populate payment settlement fields |
-| `charge.refunded` | Record the refund row, issue the Credit Note, create the Stripe Tax reversal |
+| `charge.refunded` | Record the refund row, issue the Credit Note; reverse the tax by API only for an application-recorded sale |
 | `charge.dispute.created` | Record the chargeback row and dispute fee |
 | `charge.dispute.closed` | Reinstate funds when won; finalise the chargeback and credit note when lost |
 | `payout.paid`, `payout.failed` | Stamp `payout_id` on settled payments for reconciliation |
@@ -238,7 +238,7 @@ All service modules are server-side. No form performs money arithmetic.
 ## 10. Onboarding and Settings
 
 1. Lock `tax_country`, `system_currency`, `rate_source` and `rate_timing` permanently when the Owner confirms onboarding.
-2. Require a connected Stripe account whose `settlement_currency` equals `system_currency`, an active Stripe Tax registration set, and an active Stripe Tax Complete subscription before onboarding can exit.
+2. Require a connected Stripe account whose `settlement_currency` equals `system_currency`, and an active Stripe Tax registration set before onboarding can exit.
 3. Display the ECB reference-rate notice to EU Clients where national notification is required.
 4. Keep the storefront display mode, commercial rounding and margin, business profile and per-service cancellation policy mutable under role control.
 

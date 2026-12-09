@@ -1,7 +1,7 @@
 ---
 title: "adr-immutable-system-currency-and-dynamic-storefront-currency-localization"
 doc-id: "mb-82e9e90b"
-updated: "2026-11-30"
+updated: "2026-12-09"
 ---
 
 # Immutable System Currency and Dynamic Storefront Currency Localization
@@ -15,7 +15,7 @@ Ratified
 
 ## Decision
 1. **Immutable `system_currency`:**
-   - `Client` selects `tax_country` and `system_currency` (`ISO 4217`) once during onboarding; both settings lock permanently upon confirmation.
+   - `Client` selects `tax_country` once during onboarding. `system_currency` (`ISO 4217`) is derived from `tax_country`. Both settings lock permanently upon confirmation.
    - `Client` enters and stores all base catalog prices in `system_currency`, excluding tax (`system_price`).
 2. **Storefront Currency Display Modes (`App4` Dashboard Setting):**
    - `Client` selects one of three storefront presentation modes:

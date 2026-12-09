@@ -1,7 +1,7 @@
 ---
 title: "adr-real-time-and-background-tasks"
 doc-id: "mb-1684942d"
-updated: "2026-11-30"
+updated: "2026-12-09"
 ---
 # `real-time-and-background-tasks` ADR — Real-Time Updates and Background Task Architecture
 
@@ -139,7 +139,7 @@ def daily_maintenance():
 
 ### Webhook Processing Pattern
 
-Webhook handlers (Stripe, PayPal, Amazon SES through SNS) return HTTP 200 immediately, or the gateway times out and retries. Processing is deferred to a background task, as Webhook Architecture sets out in full.
+Webhook handlers (Stripe, Amazon SES through SNS) return HTTP 200 immediately, or the gateway times out and retries. Processing is deferred to a background task, as [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md) sets out.
 
 ---
 
@@ -161,5 +161,5 @@ Webhook handlers (Stripe, PayPal, Amazon SES through SNS) return HTTP 200 immedi
 |---|---|
 | [[[default:adr-global/adr-observability-architecture\|Observability Architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md) | Health heartbeat task feeds observability metrics |
 | [[[default:adr-global/adr-anvil-platform-constraints\|Anvil Platform Constraints and Design Boundaries]]](C:/dev/project-library-global/adr-global/adr-anvil-platform-constraints.md) | Background task limits and server call latency constraints |
-| adr-webhook-architecture | Detailed webhook handling pattern |
+| adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency | Detailed webhook handling pattern |
 

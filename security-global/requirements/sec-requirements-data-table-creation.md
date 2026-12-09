@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-data-table-creation"
 doc-id: "mb-81c33fe4"
-updated: "2026-10-20"
+updated: "2026-12-09"
 ---
 # Requirement — New Data Table Creation
 
@@ -19,6 +19,7 @@ Before a new Data Table is considered complete, all of the following are explici
 2. If it holds role-scoped data (each user should only see their own rows), the ownership-filtering requirement in `[[sec-broken-access-control-within-instance]]` is confirmed to apply.
 3. No column intended to hold a secret (API key, credential) is a plain column — it goes through the Vault, per `[[spec-vault-system]]`.
 4. Table-level access is set to "No access" for client code, per `[[spec-security]]` §1 — all access goes through server functions.
+5. `credit_notes`, `credit_note_items`, `exchange_rates` and `financial_audit_log` are append-only: no server function updates or deletes their rows.
 
 ## Approved Pattern
 
@@ -34,7 +35,7 @@ This is a Sentinel checkpoint, per Section 9 — treat it as a real gate, not a 
 
 ## Verification Requirements
 
-For each new Data Table, confirm items 1–4 above are each explicitly answered, not silently assumed.
+For each new Data Table, confirm items 1–5 above are each explicitly answered, not silently assumed.
 
 ## Authoritative Sources
 

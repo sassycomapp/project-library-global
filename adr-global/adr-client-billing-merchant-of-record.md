@@ -1,7 +1,7 @@
 ---
 title: "adr-client-billing-merchant-of-record"
 doc-id: "mb-9b20b385"
-updated: "2026-11-12"
+updated: "2026-12-09"
 ---
 # Client Billing Through a Merchant of Record
 Status: Accepted
@@ -49,7 +49,7 @@ How billing runs, including failed payments, is set out in [[[default:specificat
 - Mybizz depends on Paddle's approval of its account and on Paddle's terms.
 
 ### Neutral
-- The payment gateways each client uses for its own customers (Stripe and PayPal) are unaffected. Paddle sells only Mybizz's subscription.
+- The payment gateway each client uses for its own customers (Stripe) is unaffected. Paddle sells only Mybizz's subscription.
 
 ---
 

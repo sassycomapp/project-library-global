@@ -1,7 +1,7 @@
 ---
 title: "adr-tiers-model"
 doc-id: "mb-beb7c182"
-updated: "2026-11-17"
+updated: "2026-12-09"
 ---
 # Tiers Model
 Status: Accepted
@@ -42,8 +42,7 @@ Mybizz's reference currency is the pound sterling (GBP). Each market pays a fixe
 | GBP | United Kingdom | £119 | £1,190 |
 | USD | United States | $149 | $1,490 |
 | CAD | Canada | C$199 | C$1,990 |
-| EUR | European Union, Norway, Iceland | €139 | €1,390 |
-| CHF | Switzerland, Liechtenstein | CHF 139 | CHF 1,390 |
+| EUR | European Union | €139 | €1,390 |
 
 ### Setup services
 

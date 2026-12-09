@@ -1,7 +1,7 @@
 ---
 title: "statutory-justification-register"
 doc-id: "mb-e0057978"
-updated: "2026-12-03"
+updated: "2026-12-09"
 ---
 # Mybizz Architectural Decision Record (ADR) & Statutory Justification Register
 
@@ -35,9 +35,9 @@ updated: "2026-12-03"
 
 ## 3. Payment Gateway & Tax Compliance Decisions
 
-### adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md: Stripe-Only Online Gateway & Mandatory Stripe Tax / Stripe Tax Complete Delegation
+### adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md: Stripe-Only Online Gateway & Mandatory Stripe Tax, Optional Stripe Tax Complete
 
-- **Decision:** Stripe Payments and Stripe Checkout constitute the sole online payment gateway across all `App4` instances (`PayPal` permanently discontinued), alongside manual offline payments (`bank_transfer`, `cheque`) and payment terms (e.g., Net 30). Onboarding requires every `Client` to connect its own Stripe account (`settlement_currency == system_currency`), enable **Stripe Tax** across all online and offline invoices (`POST /v1/tax/transactions/create_from_calculation`), and subscribe to **Stripe Tax Complete**. `App2` maintains zero tax-rate or threshold tables.
+- **Decision:** Stripe Payments and Stripe Checkout constitute the sole online payment gateway across all `App4` instances (`PayPal` permanently discontinued), alongside manual offline payments (`bank_transfer`, `cheque`, `cash`) and payment terms (e.g., Net 30). Onboarding requires every `Client` to connect its own Stripe account (`settlement_currency == system_currency`), and enable **Stripe Tax** for all online and offline sales; **Stripe Tax Complete** is the `Client`'s own choice. Every sale is recorded in Stripe Tax exactly once: Stripe Checkout with automatic tax records an online sale and its Stripe refunds by itself; an invoice issued before payment is recorded by the application at issue (`POST /v1/tax/transactions/create_from_calculation`), and any Checkout session that pays it has automatic tax off; a credit note against an application-recorded sale is reversed with `POST /v1/tax/transactions/create_reversal`. `App2` maintains zero tax-rate or threshold tables.
 
 - **Jurisdiction Boundary:** Supported `Client` jurisdictions (`tax_country` at onboarding) are strictly the United Kingdom (`GB`), the European Union (27 member states), the United States (`US`), and Canada (`CA`); Switzerland (`CHF`), Liechtenstein, Norway, and Iceland are excluded as `Client` jurisdictions. Supported `Customer` jurisdictions include any country supported by Stripe, and `CHF` remains eligible as a `Customer` display/checkout currency where supported by both Stripe and the `Client`'s assigned `rate_source`.
 
@@ -51,9 +51,9 @@ updated: "2026-12-03"
   
   - *Canada Excise Tax Act (R.S.C., 1985, c. E-15), s. 148 & s. 211.11* (CAD $30,000 four-quarter small-supplier threshold).
   
-  - *Stripe API & Stripe Tax Documentation* (Unified Tax Transactions API for off-Stripe invoices and Stripe Tax Complete filing delegation).
+  - *Stripe API & Stripe Tax Documentation* (Checkout automatic tax; Tax Transactions API for off-Stripe invoices).
 
-- **Justification:** Eliminating `PayPal` removes dual-gateway currency-holding edge cases and duplicate webhook pipelines. Mandating Stripe Tax and Stripe Tax Complete transfers continuous rate maintenance, nexus/threshold tracking, B2B tax-ID validation, and statutory tax filing to a certified tax processor and the `Client`, removing regulatory maintenance liability from `Mybizz-Live`.
+- **Justification:** Eliminating `PayPal` removes dual-gateway currency-holding edge cases and duplicate webhook pipelines. Mandating Stripe Tax moves rate maintenance, nexus/threshold tracking and B2B tax-ID validation to a tax processor; tax filing is the `Client`'s responsibility.
 
 ## 4. Currency, Storefront Pricing & Statutory FX Decisions
 
@@ -90,11 +90,11 @@ updated: "2026-12-03"
   
   - *UK HMRC VAT Notice 700, §7.6* (tertiary legislation authorizing HMRC monthly period rates) & *FRS 102, §30.8*.
   
-  - *Canada Income Tax Act (R.S.C., 1985, c. 1, 5th Supp.), s. 261(1)*, *CRA Income Tax Folio S5-F4-C1*, & *CRA GST/HST Memorandum 3-6* (mandating Bank of Canada rates).
+  - *Canada Income Tax Act (R.S.C., 1985, c. 1, 5th Supp.), s. 261(1)*, *CRA Income Tax Folio S5-F4-C1*, & *CRA GST/HST Memorandum 3-6* (Bank of Canada rates are an accepted source).
   
   - *EU VAT Directive 2006/112/EC, Art. 91(2)* (mandating acceptance of latest ECB reference rates across all member states) & *Polish VAT Act (Ustawa o VAT), Art. 31a* (last working day prior to tax point).
   
-  - *US IRS Publication 538* (requiring any reputable, consistently applied published daily spot rate).
+  - *US IRS, Yearly Average Currency Exchange Rates guidance* (any posted exchange rate, used consistently).
 
 - **Justification:** Commercial feeds (such as XE or Open Exchange Rates) are not accepted by default under UK HMRC and EU VAT law. Binding directly to official government/central-bank feeds guarantees statutory audit validity at zero API licensing cost, while reusing `ecb_daily` for `US` satisfies IRS consistency rules without adding a fourth external API integration.
 
@@ -110,7 +110,7 @@ updated: "2026-12-03"
 
 ### adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md: Single Tax-Point Invoice Trigger, Post-Issue Immutability & Credit Notes
 
-- **Decision:** Every advance payment (full payment, deposit, package purchase, or paid shop order) immediately issues a **Paid Invoice** on the payment date; service completion issues a **Balance Invoice** only if an unpaid remainder exists (`contract_total − settled_payments > 0`). Only `draft` invoices may be cancelled; issued invoices are permanently immutable and cannot be voided. Every refund, return, post-issue adjustment, or lost chargeback issues a formal **Credit Note** (`CN-{YYYY}-{SEQ}`) referencing the original invoice at its original currency, tax rates, and `exchange_rate`, executing `POST /v1/tax/transactions/create_reversal`. Service cancellations follow per-service policy fields (`free_cancel_hours`, `refund_percentage`, `no_show_forfeit_deposit`).
+- **Decision:** Every advance payment (full payment, deposit, package purchase, or paid shop order) immediately issues a **Paid Invoice** on the payment date; service completion issues a **Balance Invoice** only if an unpaid remainder exists (`contract_total − settled_payments > 0`). Only `draft` invoices may be cancelled; issued invoices are permanently immutable and cannot be voided. Every refund, return, post-issue adjustment, or lost chargeback issues a formal **Credit Note** (`CN-{YYYY}-{SEQ}`) referencing the original invoice at its original currency, tax rates, and `exchange_rate`, reversing the tax the same way the sale was recorded. Service cancellations follow per-service policy fields (`free_cancel_hours`, `refund_percentage`, `no_show_forfeit_deposit`).
 
 - **Authoritative Basis:** *UK VATA 1994, s. 6(4)* & *EU VAT Directive 2006/112/EC, Art. 65* (tax point created on receipt of advance payment); *EU VAT Directive Art. 90 & Art. 219* & *HMRC VAT Notice 700, §18.2* (prohibition on voiding issued VAT invoices; mandatory credit notes at original supply tax rate).
 
@@ -118,7 +118,7 @@ updated: "2026-12-03"
 
 ### adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md: Monetary Precision, Stripe Minor-Unit Scaling & Webhook Idempotency
 
-- **Decision:** All stored monetary amounts use exact minor-unit integers (`BIGINT`), exchange rates use exact published strings (`TEXT`), and all server calculations execute in `Python decimal` (half-up rounding). Stripe outbound/inbound amounts follow Stripe's currency rules (including `ISK` ×100 / ÷100 scaling). All Stripe webhooks verify cryptographic signatures prior to persistence, deduplicate by `event.id` in `webhook_log`, and process canonical Checkout (`checkout.session.completed`, `checkout.session.async_payment_succeeded`), PaymentIntent (`payment_intent.succeeded`), Refund (`charge.refunded`), Dispute (`charge.dispute.created`, `charge.dispute.closed`), and Payout (`payout.paid`, `payout.failed`) events.
+- **Decision:** All stored monetary amounts use exact minor-unit integers (`BIGINT`), exchange rates use exact published strings (`TEXT`), and all server calculations execute in `Python decimal` (half-up rounding). Stripe outbound/inbound amounts follow Stripe's currency rules (including `ISK` and `UGX` ×100 / ÷100 scaling). All Stripe webhooks verify cryptographic signatures prior to persistence, deduplicate by `event.id` in `webhook_log`, and process canonical Checkout (`checkout.session.completed`, `checkout.session.async_payment_succeeded`), PaymentIntent (`payment_intent.succeeded`), Refund (`charge.refunded`), Dispute (`charge.dispute.created`, `charge.dispute.closed`), and Payout (`payout.paid`, `payout.failed`) events.
 
 - **Authoritative Basis:** *Stripe Currency & Webhook Security Specifications*; *OWASP API Security Top 10 (API1:2023 Broken Object Level Authorization / IDOR)*.
 
@@ -138,11 +138,18 @@ updated: "2026-12-03"
 | ---------------------- | ---------- | ------------- | -------------------------------------------- |
 | **adr-single-tenant-database-isolation-and-repository-hierarchy.md** | Architecture | `project-library-global` -> `App1` -> `App2` -> `App3` -> isolated single-tenant `App4` PostgreSQL DB | *GDPR Art. 25 & 32*; *IFRS Conceptual Framework* |
 | **adr-strict-one-way-schema-dependency.md** | Schema | One-way common-to-trade isolation; zero downward FKs from ledger tables | *IFRS / GAAP Subledger Separation* |
-| **adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md** | Gateway & Tax | Stripe-only + mandatory **Stripe Tax** & **Stripe Tax Complete** across online & offline sales; supported `Client` jurisdictions: `GB`/EU-27/`US`/`CA` only (no `CH`/LI/NO/IS); `Customer` = any Stripe-supported country | *UK VATA 1994 Sch. 1*; *EU Dir. 2006/112/EC Art. 59c*; *Wayfair*; *Canada ETA s. 148* |
+| **adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md** | Gateway & Tax | Stripe-only + mandatory **Stripe Tax** (Tax Complete optional); each sale recorded once; supported `Client` jurisdictions: `GB`/EU-27/`US`/`CA` only (no `CH`/LI/NO/IS); `Customer` = any Stripe-supported country | *UK VATA 1994 Sch. 1*; *EU Dir. 2006/112/EC Art. 59c*; *Wayfair*; *Canada ETA s. 148* |
 | **adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md** | Currency | Immutable `system_currency`; 3 display modes; 24h dynamic FX conversion; Checkout charges local, settles in `system_currency`; `CHF` eligible as `Customer` display/checkout currency where Stripe + `rate_source` support | *IAS 21*; *ASC 830*; *FRS 102 §30*; *ISO 4217* |
 | **adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md** | Storefront Tax | UK/EU B2C VAT-inclusive (cached Stripe Tax nominal rate); US/CA/RoW/B2B tax-exclusive; locked Checkout country | *UK Price Marking Order 2004*; *EU Dir. 98/6/EC Art. 2*; *EU VAT Dir. Art. 196* |
-| **adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md** | Ledger FX | `GB`->`hmrc_monthly`; `CA`->`boc_daily`; `EU`&`US`->`ecb_daily` (`PL`->`previous_working_day`) | *HMRC Notice 700 §7.6*; *CRA Folio S5-F4-C1*; *EU VAT Dir. Art. 91(2)*; *Polish VAT Act Art. 31a*; *IRS Pub. 538* |
+| **adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md** | Ledger FX | `GB`->`hmrc_monthly`; `CA`->`boc_daily`; `EU`&`US`->`ecb_daily` (`PL`->`previous_working_day`) | *HMRC Notice 700 §7.6*; *CRA Folio S5-F4-C1*; *EU VAT Dir. Art. 91(2)*; *Polish VAT Act Art. 31a*; *IRS exchange rate guidance* |
 | **adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md** | FX Gain/Loss | Accrual docs at `document_rate`; cash at `BalanceTransaction`/bank settled amount; proportional realised FX gain/loss | *IAS 21 paras. 21, 28–29*; *ASC 830-20-35*; *FRS 102 §30.7–30.10* |
 | **adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md** | Invoicing | Paid invoice on advance payment; balance invoice on completion if >0; immutable post-issue; Credit Notes (`CN-...`) for refunds | *UK VATA 1994 s. 6(4)*; *EU VAT Dir. Art. 65, 90, 219*; *HMRC Notice 700 §18.2* |
-| **adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md** | Precision & Ops | Minor-unit `BIGINT` + `Python decimal`; `ISK` ×100/÷100; verified idempotent Checkout/PI/Refund/Dispute/Payout webhooks | *Stripe API Specs*; *OWASP API1:2023 (IDOR)* |
+| **adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md** | Precision & Ops | Minor-unit `BIGINT` + `Python decimal`; `ISK`/`UGX` ×100/÷100; verified idempotent Checkout/PI/Refund/Dispute/Payout webhooks | *Stripe API Specs*; *OWASP API1:2023 (IDOR)* |
 | **adr-structured-b2b-e-invoicing-and-canonical-accounting-exports.md** | E-Invoice & Export | `EN 16931` UBL 2.1 XML archived on B2B invoices; canonical exports for Xero, QuickBooks, Wave, CSV | *EU Dir. 2014/55/EU (EN 16931)*; *UK HMRC 2029 E-Invoicing Mandate* |
+
+## 7. Superseding Entries
+
+| Date | Decision Reference | Superseding rule | Basis |
+|---|---|---|---|
+| 2026-12-08 | adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md | Stripe Tax Complete is optional; cash is an offline method; each sale is recorded in Stripe Tax exactly once | Stripe Tax reporting documentation; Tax Complete availability varies by region |
+| 2026-12-08 | adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md | Tax is reversed the same way the sale was recorded | Stripe Tax reporting documentation |

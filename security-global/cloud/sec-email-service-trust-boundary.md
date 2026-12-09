@@ -1,7 +1,7 @@
 ---
 title: "sec-email-service-trust-boundary"
 doc-id: "mb-c25dc5f1"
-updated: "2026-11-11"
+updated: "2026-12-09"
 ---
 # Email Service Trust Boundary
 
@@ -45,7 +45,7 @@ Treat SES notifications with the same seriousness as payment webhooks. A bounce,
 
 - `[[adr-brevo-email-and-crm]]` — Amazon SES, its flows and its Vault credentials
 - `[[spec-api-specification]]` §2.4, §2.5 — the SES endpoints and the shared webhook handler requirements
-- `[[adr-webhook-architecture]]` — `webhook_log` and dispatch
+- `[[adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]` — `webhook_log` and dispatch
 - `[[spec-vault-system]]` — credential storage
 
 ## Known Exceptions

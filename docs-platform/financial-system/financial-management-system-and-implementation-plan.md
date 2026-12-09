@@ -1,7 +1,7 @@
 ---
 title: "financial-management-system-and-implementation-plan"
 doc-id: "mb-02e57f1e"
-updated: "2026-12-03"
+updated: "2026-12-09"
 
 ---
 
@@ -43,14 +43,14 @@ updated: "2026-12-03"
 
 3. **Mandatory Payment & Tax Stack (Zero Alternatives):**
    
-   - **Stripe Payments & Stripe Checkout:** Sole online payment gateway across all `App4` instances (`PayPal` permanently discontinued).
+   - **Stripe Payments & Stripe Checkout:** Sole online payment gateway across all `App4` instances; no other online gateway is permitted.
    
-   - **Stripe Tax & Stripe Tax Complete:** Mandatory across all `App4` instances for tax calculation, nexus/threshold monitoring, and statutory filing delegation; `App2` maintains zero tax-rate or threshold tables.
+   - **Stripe Tax (mandatory) and Stripe Tax Complete (optional):** Stripe Tax handles tax calculation and threshold monitoring in every `App4` instance; filing is the `Client`'s responsibility, with Stripe Tax Complete available to the `Client`; `App2` maintains zero tax-rate or threshold tables.
    
-   - **Offline Payments & Terms:** `App4` supports manual offline settlements (`bank_transfer`, `cheque`) and commercial payment terms (e.g., Net 30 on invoice), all reported to Stripe Tax via `POST /v1/tax/transactions/create_from_calculation` to preserve unified threshold monitoring.
+   - **Offline Payments & Terms:** `App4` supports manual offline settlements (`bank_transfer`, `cheque`, `cash`) and commercial payment terms (e.g., Net 30 on invoice). Every sale is recorded in Stripe Tax exactly once: Stripe Checkout with automatic tax records an online sale and its Stripe refunds by itself; an invoice issued before payment is recorded by the application at issue (`POST /v1/tax/transactions/create_from_calculation`), and any Checkout session that pays it has automatic tax off; a credit note against an application-recorded sale is reversed with `POST /v1/tax/transactions/create_reversal`.
      
      - How do manual offline settlements enter the client's financial books in the client instance?
-       - Authorized staff (`Owner` or `Manager`) open the issued invoice in the `App4` dashboard and click **Record Offline Payment**, entering the payment method (`bank_transfer` or `cheque`), settlement date, reference, and actual `system_currency` amount received into the bank account. `payment_service` writes the `payments` row, calculates any realised FX gain/loss, updates invoice status (`paid` or `partially_paid`), and calls `POST /v1/tax/transactions/create_from_calculation` on Stripe Tax.
+       - Authorized staff (`Owner` or `Manager`) open the issued invoice in the `App4` dashboard and click **Record Offline Payment**, entering the payment method (`bank_transfer`, `cheque` or `cash`), settlement date, reference, and actual `system_currency` amount received into the bank account. `payment_service` writes the `payments` row, calculates any realised FX gain/loss, and updates invoice status (`paid` or `partially_paid`). The sale was recorded in Stripe Tax when the invoice was issued.
 
 4. **Client Onboarding Lock-In (Immutable Settings):**
    
@@ -60,14 +60,14 @@ updated: "2026-12-03"
    
    - `rate_source` and `rate_timing` — derived from `tax_country`; immutable thereafter.
    
-   - **Connected Stripe Account:** `Client` connects its own Stripe account with `settlement_currency == system_currency`, activates Stripe Tax, enters existing tax registrations in Stripe, and activates **Stripe Tax Complete**.
+   - **Connected Stripe Account:** `Client` connects its own Stripe account with `settlement_currency == system_currency`, activates Stripe Tax, and enters existing tax registrations in Stripe.
      
      - This is an onboarding process  
-       - Confirmed. Connecting the Stripe account (`settlement_currency == system_currency`), activating Stripe Tax, entering existing tax registrations, and subscribing to Stripe Tax Complete are enforced as mandatory onboarding steps before exiting onboarding.
+       - Confirmed. Connecting the Stripe account (`settlement_currency == system_currency`), activating Stripe Tax and entering existing tax registrations are enforced as mandatory onboarding steps before exiting onboarding.
 - **EU Statutory Notification:** Onboarding notifies EU `Clients` where national tax authority registration of ECB reference-rate usage is required (*EU VAT Directive 2006/112/EC, Art. 91(2)*).
   
-  - What is the client to do with this notification? If Stripe Tax Complete handles tax management?
-    - Under *EU VAT Directive 2006/112/EC, Art. 91(2)*, certain EU member states legally require the **taxable entity itself** (the `Client`, not its software vendor or tax processor) to notify its local tax authority before using European Central Bank (ECB) reference rates for VAT currency conversion on invoices. Stripe Tax Complete calculates and files VAT returns, whereas electing ECB FX rates for invoicing is a statutory taxpayer election—so `App4` displays a one-time onboarding notice instructing EU `Clients` to submit that notification to their national tax office if required by their member state.
+  - What is the client to do with this notification? If Stripe Tax handles tax management?
+    - Under *EU VAT Directive 2006/112/EC, Art. 91(2)*, certain EU member states legally require the **taxable entity itself** (the `Client`, not its software vendor or tax processor) to notify its local tax authority before using European Central Bank (ECB) reference rates for VAT currency conversion on invoices. Stripe Tax calculates VAT, whereas electing ECB FX rates for invoicing is a statutory taxpayer election—so `App4` displays a one-time onboarding notice instructing EU `Clients` to submit that notification to their national tax office if required by their member state.
 
 ## 3. Currency Standards, Catalog Pricing & Checkout Mechanics
 
@@ -79,7 +79,7 @@ updated: "2026-12-03"
    
    - **Monetary Storage:** Whole integers in the currency's `ISO 4217` minor unit (`BIGINT`); server-side arithmetic executed exclusively in exact fixed-point decimal (`Python decimal`), rounded half-up to the minor unit only upon persistence or gateway payload construction.
    
-   - **Stripe Minor-Unit Scaling:** Mapped strictly per Stripe's currency table (including zero-decimal currencies such as `JPY`/`KRW` and Stripe's two-decimal scaling rule for `ISK`: multiply whole `ISK` by `100` outbound, divide by `100` inbound).
+   - **Stripe Minor-Unit Scaling:** Mapped strictly per Stripe's currency table (including zero-decimal currencies such as `JPY`/`KRW` and Stripe's two-decimal scaling rule for `ISK` and `UGX`: multiply whole units by `100` outbound, divide by `100` inbound).
 
 2. **Eligible Currency Universe:**
    
@@ -122,11 +122,11 @@ updated: "2026-12-03"
    
    - **`GB` (`GBP`):** `hmrc_monthly` — HMRC Monthly Exchange Rates via UK Trade Tariff API (`[https://www.trade-tariff.service.gov.uk/api/v2/exchange_rates/files/monthly_xml](https://www.trade-tariff.service.gov.uk/api/v2/exchange_rates/files/monthly_xml)_{YYYY}-{M}.xml`), timing `calendar_month_of_issue` (*HMRC VAT Notice 700, §7.6*; *FRS 102 §30.8*).
    
-   - **`CA` (`CAD`):** `boc_daily` — Bank of Canada Daily Exchange Rates via Valet API (`[https://www.bankofcanada.ca/valet/observations/FX](https://www.bankofcanada.ca/valet/observations/FX){CCY}CAD/json`), timing `issue_date_or_closest_preceding` (*Income Tax Act s. 261(1)*; *CRA Folio S5-F4-C1*; *CRA GST/HST Memo 3-6*).
+   - **`CA` (`CAD`):** `boc_daily` — Bank of Canada Daily Exchange Rates via Valet API (`[https://www.bankofcanada.ca/valet/observations/FX](https://www.bankofcanada.ca/valet/observations/FX){CCY}CAD/json`), timing `issue_date_or_closest_preceding` (*Income Tax Act s. 261(1)*; *CRA Folio S5-F4-C1*; *CRA GST/HST Memo 3-6*: an accepted source).
    
    - **`EU` (`EUR` & non-Euro EU states):** `ecb_daily` — European Central Bank Daily Reference Rates (`[https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml)`), timing `latest_before_issue` (published ~16:00 CET), except **Poland (`PL`)** which enforces `previous_working_day` (*EU VAT Directive 2006/112/EC, Art. 91(2)*; *Polish VAT Act, Art. 31a*).
    
-   - **`US` (`USD`):** `ecb_daily` — European Central Bank Daily Reference Rates, timing `latest_before_issue` (*IRS Pub. 538* consistent published daily reference rate).
+   - **`US` (`USD`):** `ecb_daily` — European Central Bank Daily Reference Rates, timing `latest_before_issue` (IRS exchange rate guidance: any posted rate used consistently).
 
 2. **Rate Storage & Cross-Currency Triangulation:**
    
@@ -164,7 +164,7 @@ Check this against current authoritative-schema, Schema will require adjustment.
    
    - **`credit_note_items`:** `credit_note_id`, `original_invoice_item_id`, `line_type`, `description`, `quantity`, `unit_amount`, `tax_code`, `tax_rate`, `tax_amount`, `line_total`.
    
-   - **`payments`:** `kind` (`payment`, `refund`, `chargeback`), `method` (`stripe`, `bank_transfer`, `cheque`), `status` (`pending`, `succeeded`, `awaiting_conversion`, `failed`), `currency`, `amount`, `system_amount`, `actual_rate` (string), `fee`, `realised_fx_gain_loss`, `invoice_id`, `original_payment_id`, `gateway_reference`, `balance_transaction_id`, `payout_id`, `settled_at`.
+   - **`payments`:** `kind` (`payment`, `refund`, `chargeback`), `method` (`stripe`, `bank_transfer`, `cheque`, `cash`), `status` (`pending`, `succeeded`, `awaiting_conversion`, `failed`), `currency`, `amount`, `system_amount`, `actual_rate` (string), `fee`, `realised_fx_gain_loss`, `invoice_id`, `original_payment_id`, `gateway_reference`, `balance_transaction_id`, `payout_id`, `settled_at`.
    
    - **`webhook_log`:** `event_id` (unique idempotency key), `event_type`, `payload_r2_key`, `signature_verified` (boolean), `processed_at`, `status`.
    
@@ -188,7 +188,7 @@ Check this against current authoritative-schema, Schema will require adjustment.
    
    - Only `draft` invoices may be cancelled or edited; issued invoices are permanently immutable and cannot be voided.
    
-   - Every full or partial refund, merchandise return, post-issue adjustment, or lost chargeback issues a formal **Credit Note** (`CN-{YYYY}-{SEQ}`) referencing the original invoice, retaining the original invoice's currency, tax rates, and `exchange_rate`, and invoking `POST /v1/tax/transactions/create_reversal`.
+   - Every full or partial refund, merchandise return, post-issue adjustment, or lost chargeback issues a formal **Credit Note** (`CN-{YYYY}-{SEQ}`) referencing the original invoice, retaining the original invoice's currency, tax rates, and `exchange_rate`, and reversing the tax the same way the sale was recorded.
 
 4. **Per-Service Cancellation Policy:**
    
@@ -198,9 +198,9 @@ Check this against current authoritative-schema, Schema will require adjustment.
    
    - Computed when a cash movement reaches final settlement (`status != 'awaiting_conversion'`); equals `0` where `currency == system_currency`:
      
-     - **Payment:** Realised FX Gain/Loss=Settled system_amount−(Invoice system_amount×Invoice total_amountPayment amount​)
+     - **Payment:** Realised FX Gain/Loss = Settled system_amount − (Invoice system_amount × (Payment amount ÷ Invoice total_amount))
      
-     - **Refund / Chargeback:** Realised FX Gain/Loss=(Original Payment system_amount×Original Payment amountRefund amount​)−Refund system_amount
+     - **Refund / Chargeback:** Realised FX Gain/Loss = (Original Payment system_amount × (Refund amount ÷ Original Payment amount)) − Refund system_amount
 
 6. **Expenses:**
    
@@ -216,11 +216,11 @@ Check this against current authoritative-schema, Schema will require adjustment.
    
    - **Handled Events:**
      
-     - `checkout.session.completed` & `checkout.session.async_payment_succeeded`: Finalize order/booking, trigger Paid Invoice issuance, and execute `POST /v1/tax/transactions/create_from_calculation`.
+     - `checkout.session.completed` & `checkout.session.async_payment_succeeded`: Finalize order/booking, and trigger Paid Invoice issuance (Stripe Checkout records the tax).
      
      - `payment_intent.succeeded`: Expand `latest_charge.balance_transaction`; populate `system_amount`, `fee`, `actual_rate`, and `balance_transaction_id` (if `BalanceTransaction.currency != system_currency`, set `status = 'awaiting_conversion'` until manual conversion entry).
      
-     - `charge.refunded`: Record `refund` row from refund `BalanceTransaction`, issue Credit Note, and call `POST /v1/tax/transactions/create_reversal`.
+     - `charge.refunded`: Record `refund` row from refund `BalanceTransaction`, and issue the Credit Note; call `create_reversal` only for an application-recorded sale.
      
      - `charge.dispute.created`: Record `chargeback` row and dispute fee from dispute `BalanceTransaction`.
      
@@ -248,13 +248,13 @@ Check this against current authoritative-schema, Schema will require adjustment.
 
 ### Phase 1: Global Governance & Specification Lock (`project-library-global`)
 
-- **1.1:** Ratify the existing canonical `specifications-global/spec-accounting-implementation.md` as the single accounting implementation specification inside `project-library-global`, retiring all conflicting legacy FX/VAT/PayPal drafts.
+- **1.1:** Ratify the existing canonical `specifications-global/spec-accounting-implementation.md` as the single accounting implementation specification inside `project-library-global`, retiring all conflicting legacy FX/VAT drafts.
 
 - **1.2:** Update global ADRs (`adr-system-currency-selection-and-immutability.md`, `adr-pdf-invoice-generation.md`, `adr-webhook-architecture.md`, `adr-common-feature-reads-trade-data.md`) and global specifications (`spec-integration.md`, `spec-api-specification.md`, `spec-anvil-platform-standards.md` §6, `sec-insecure-direct-object-reference.md`) to enforce the unified Stripe-only, Stripe-Tax-Complete, and one-way dependency rules.
 
 ### Phase 2: Master-Template Schema & Isolation (`App1` -> `App2` / `App3`)
 
-- **2.1:** Define the canonical common tables (`exchange_rates`, `invoice`, `invoice_items`, `credit_notes`, `credit_note_items`, `payments`, `webhook_log`, `financial_audit_log`) in `App1` (`Mybizz-CS` and `Mybizz-Shop`) with zero downward foreign keys into vertical tables.
+- **2.1:** Define the canonical common tables (`exchange_rates`, `invoice`, `invoice_items`, `credit_notes`, `credit_note_items`, `payments`, `webhook_log`, `financial_audit_log`) defined in `App1` and held in `App2` (`Mybizz-CS` and `Mybizz-Shop`) with zero downward foreign keys into vertical tables.
 
 - **2.2:** Refactor vertical schemas (`bookings`, `service_orders`, `customer_packages` in `Mybizz-CS`; `shop_orders`, `carts`, `gift_cards` in `Mybizz-Shop`) to point upward via `invoice_ids`, `payment_ids`, and `credit_note_ids`, and add per-service cancellation policy columns to `services`.
 
@@ -272,7 +272,7 @@ Check this against current authoritative-schema, Schema will require adjustment.
 
 ### Phase 4: UI Forms, Onboarding & Canonical Exports (`App1` -> `App2`)
 
-- **4.1:** Implement onboarding wizard steps (immutable `tax_country`/`system_currency` lock, Stripe account connection check, Stripe Tax & Stripe Tax Complete verification, EU ECB notification prompt).
+- **4.1:** Implement onboarding wizard steps (immutable `tax_country`/`system_currency` lock, Stripe account connection check, Stripe Tax verification, EU ECB notification prompt).
 
 - **4.2:** Implement Client Dashboard controls (storefront currency display mode selector, commercial rounding/margin settings, offline payment and `awaiting_conversion` settlement forms, service cancellation dialogs, and RBAC-protected invoice/credit-note viewers).
 
@@ -282,6 +282,6 @@ Check this against current authoritative-schema, Schema will require adjustment.
 
 - **5.1:** Execute automated acceptance test suite covering all rate-source date boundaries (`GB`, `CA`, `EU`, `PL`, `US`), 8-significant-figure cross-rate checks, `ISK`/zero-decimal Stripe scaling, UK/EU VAT-inclusive checkout parity, `BalanceTransaction` settlement parity, partial refunds/credit notes, chargebacks, and invalid webhook rejection.
 
-- **5.2:** Perform independent security and schema-isolation audit across `project-library-global` and `App1` (`RBAC`/`IDOR` checks, zero downward common-to-trade links, zero residual `PayPal` or custom tax-table references).
+- **5.2:** Perform independent security and schema-isolation audit across `project-library-global` and `App1` (`RBAC`/`IDOR` checks, zero downward common-to-trade links, zero residual non-Stripe gateway or custom tax-table references).
 
 - **5.3:** Package verified `App2` release, update `App3` cloning master, and deploy schema/template updates to `App4` instances on Hetzner.

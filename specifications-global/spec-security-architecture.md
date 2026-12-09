@@ -1,7 +1,7 @@
 ---
 title: "spec-security-architecture"
 doc-id: "mb-9112b5a3"
-updated: "2026-11-17"
+updated: "2026-12-09"
 ---
 # Mybizz — Security & Secrets Architecture
 
@@ -78,7 +78,7 @@ service-to-service auth" idea, which isn't specific enough to be worth extractin
 The regulatory baseline (UK GDPR, the client's own privacy law, PCI DSS, standard retention periods) is Mybizz-wide — see
 [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md). The standard applicability:
 
-- **PCI DSS applies** — Mybizz processes payments via Stripe and PayPal, placing
+- **PCI DSS applies** — Mybizz processes payments via Stripe, placing
   it in SAQ A scope per the Mybizz-wide standard.
 - **GDPR applies conditionally** — if an app serves EU customers (determined by actual client
   base, not fixed at build time).

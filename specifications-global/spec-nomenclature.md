@@ -1,7 +1,7 @@
 ---
 title: "spec-nomenclature"
 doc-id: "mb-a3648afc"
-updated: "2026-11-17"
+updated: "2026-12-09"
 ---
 # Nomenclature and Naming Conventions
 
@@ -74,14 +74,14 @@ Every folder in `project-library-global` has a matching local folder in each pro
 | Mybizz-Live Ltd | The United Kingdom company behind Mybizz; named wherever a legal party is named: agreements, Paddle, policies and invoices. |
 | mybizz.live | Mybizz's web domain. |
 | `mybizz` | The generic name of every folder and repository that serves no single business, such as `data-mybizz-mgt`, `C:\mybizz`, `mybizz-os-docs` and `mybizz-scripts`. |
-| Markets | The United States, Canada, the United Kingdom, the European Union, the European Economic Area and Switzerland. |
+| Markets | The United States, Canada, the United Kingdom and the European Union. |
 | Client | The business or individual that subscribes to a Mybizz application and is given its own client instance. |
 | Owner | The person responsible for a client instance: the client who signed up, once onboarded. |
 | Customer | A client's own customer, who uses the client's instance. |
 | Visitor | Someone viewing a client's public website without logging in. |
 | Master template | `master_template`, the published dependency holding all server logic and forms for every client instance. |
 | System currency | The client's one currency for books, reports and tax returns, set at onboarding and fixed once confirmed. |
-| Local currency | A currency the client turns on for one market; customers in that market see, pay and are refunded in the local currency, at a local price the client sets. |
+| Display currency | The currency a customer sees and pays in, set by the client's storefront display mode: system currency, one nominated currency for all regions, or region-by-region currency. The system currency is unchanged. |
 | The Vault | The encrypted store for a client's API keys and secrets. |
 | Roles | Owner, Manager, Admin, Staff and Customer, the same in every application, as [[[default:specifications-global/spec-security-architecture\|Security Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) defines them. |
 | Client instance | One client's own Anvil App Server, in its own container on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service, running the release image. |
@@ -107,7 +107,7 @@ Every folder in `project-library-global` has a matching local folder in each pro
 | Module | Pattern | Example |
 |---|---|---|
 | Server service | `{purpose}_service.py` | `booking_service.py` |
-| Server integration | `{purpose}_integration.py` | `paypal_integration.py` |
+| Server integration | `{purpose}_integration.py` | `stripe_integration.py` |
 | Client utility | `{purpose}_utils.py` | `validation_utils.py` |
 | Client helper | `{purpose}_helpers.py` | `navigation_helpers.py` |
 

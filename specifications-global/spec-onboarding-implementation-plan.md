@@ -1,7 +1,7 @@
 ---
 title: "spec-onboarding-implementation-plan"
 doc-id: "mb-edfcb7ed"
-updated: "2026-11-30"
+updated: "2026-12-09"
 ---
 # Onboarding System — Engineering Plan
 
@@ -53,10 +53,11 @@ Onboarding is **resumable and revisitable**. The Owner may return to the onboard
 4. **Onboarding is resumable** — Owner may leave and return without losing progress **[[[default:adr-global/adr-onboarding-resumability|Onboarding Resumability]]](C:/dev/project-library-global/adr-global/adr-onboarding-resumability.md)**
 5. **Credential changes are append-only** — Mybizz_management never overwrites, always appends **[[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md)**
 6. **Client data rights** — Owner may remove details from Client Details Table, but not from Retained Records Table **[[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md)**
-7. **System Currency is fixed once confirmed** — selected and confirmed in onboarding; local currencies are switched on market by market in Settings **System Currency and Local Currencies**
-8. **Payment gateway is configured in Settings** — RBAC-governed, not part of onboarding **[[[default:adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed|Payment Gateway Configuration Is a Settings Function and Is RBAC-Governed]]](C:/dev/project-library-global/adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed.md)**
+7. **System Currency is fixed once confirmed** — `system_currency` is derived from `tax_country` in onboarding and fixed; the storefront display is set in Settings as system currency, one nominated currency for all regions, or region-by-region currency. The internal system currency is unchanged ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md))
+8. **Payment gateway is configured in Settings** — RBAC-governed, not part of onboarding**
 9. **Palette selection is in Settings** — Onboarding has a button to jump to Settings → Palette tab **[[[default:adr-global/adr-onboarding-vs-settings-boundary|Onboarding vs Settings Boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md)**
 10. **Table and field names match the application's authoritative schema (in its own project library)** — `business_profile` (with underscore) **[[[default:adr-global/adr-onboarding-data-schema-alignment|Onboarding Data Schema Alignment]]](C:/dev/project-library-global/adr-global/adr-onboarding-data-schema-alignment.md)**
+11. **EU statutory notice:** for an EU `Client`, onboarding shows a one-time notice that the `Client` may have to notify its national tax authority before using ECB reference rates for VAT conversion (EU VAT Directive 2006/112/EC, Art. 91(2)). Stripe Tax does not make this election; the `Client` does.
 
 ---
 
@@ -76,7 +77,7 @@ Create a new Client instance shell with minimal configuration, then notify the O
 | 5 | Create client record in Mybizz_management | Client Details Table entry | Record exists |
 | 6 | Send welcome email with the link to set a password (no password is ever emailed) | Email through Amazon SES | Owner notified |
 
-> **Note:** Currency and payment gateway are NOT set by Mybizz during provisioning. The Owner configures these in Onboarding and Settings respectively. **System Currency and Local Currencies, [[[default:adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed|Payment Gateway Configuration Is a Settings Function and Is RBAC-Governed]]](C:/dev/project-library-global/adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed.md)**
+> **Note:** Currency and payment gateway are NOT set by Mybizz during provisioning. The Owner configures these in Onboarding and Settings respectively. ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md))
 
 ### 2.3 Mybizz_management Behaviour
 
@@ -136,7 +137,7 @@ These are one-time elements that must be completed on the onboarding form. They 
 **UI Components:**
 - `Heading` (headline-small): "System Currency"
 - `Text` (body-medium): "Select the currency your business operates in. This will be used for all internal calculations, reporting, and analytics."
-- `Text` (caption, warning): "This selection is permanent once you confirm it. Your books, reports and tax returns will be in this currency. You can still sell in other currencies, market by market, in Settings."
+- `Text` (caption, warning): "This selection is permanent once you confirm it. Your books, reports and tax returns will be in this currency. You can still display and sell in other currencies, set in Settings."
 - `DropdownMenu` — System Currency (required, list of supported ISO 4217 currencies)
 - `Button` (filled): "Confirm Currency Selection"
 
@@ -148,7 +149,7 @@ These are one-time elements that must be completed on the onboarding form. They 
 - Owner selects a currency from the dropdown
 - Owner clicks "Confirm Currency Selection" button
 - Confirmation is recorded: `business_profile.system_currency = selected_value`
-- **Once confirmed, this selection never changes** (System Currency and Local Currencies)
+- **Once confirmed, this selection never changes** ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md))
 
 **Outputs:**
 - Updates `business_profile.system_currency`
@@ -197,7 +198,7 @@ The onboarding form includes buttons that link to specific Settings tabs:
 | Palette Selection | "Choose Palette in Settings →" | Jump to Settings → Palette tab |
 | Completion | "Configure Gateway in Settings →" | Jump to Settings → Payment Gateway tab (post-onboarding) |
 
-> **Note:** These are convenience navigation affordances within the onboarding form, not required onboarding steps. Payment Gateway configuration is a post-onboarding Settings concern (see [[[default:adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed|`payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed`]]](C:/dev/project-library-global/adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed.md) ADR). The gateway link appears in the completion step as a suggested next action.
+> **Note:** These are convenience navigation affordances within the onboarding form, not required onboarding steps. Payment Gateway configuration is a post-onboarding Settings concern (see Settings, RBAC-governed). The gateway link appears in the completion step as a suggested next action.
 
 **Navigation behaviour:**
 - Clicking the button opens the Settings form with the relevant tab active
@@ -234,8 +235,8 @@ The Settings form uses M3 buttons for tab navigation:
 | **Palette** | Brand colour selection | Owner, Manager |
 | **System Currency** | Currency display (fixed once confirmed in onboarding) | Owner only |
 | **Legal Acknowledgement** | Read-only view of acknowledgements | Owner only |
-| **Local Currencies** | Turn on a local currency for a market, with the client's own rate and rounding, and local prices | Owner, Manager |
-| **Payment Gateway** | Stripe and PayPal configuration (API keys stored in The Vault) | Owner only |
+| **Storefront Currency** | Display mode (system currency, one nominated currency for all regions, or region-by-region currency), commercial rounding and margin | Owner, Manager |
+| **Payment Gateway** | Stripe configuration (API keys stored in The Vault) | Owner only |
 | **Services** | Service catalogue management | Owner, Manager, Admin |
 | **Users & Permissions** | User management and RBAC | Owner only |
 | **Email Configuration** | Sender name and addresses on the client's domain; SES credentials are set by Mybizz_management in The Vault | Owner only |
@@ -254,7 +255,7 @@ The Settings form includes a "Return to Onboarding" button in the header:
 
 Each tab is RBAC-governed:
 - Owner: Full access to all tabs
-- Manager: Access to Business Profile, Palette, Local Currencies, Services, Theme
+- Manager: Access to Business Profile, Palette, Storefront Currency, Services, Theme
 - Admin: Access to Services only
 - Staff: No access to Settings
 - Customer: No access to Settings
@@ -306,9 +307,9 @@ business_profile:
 
 - **Before completion:** Owner can re-enter onboarding at any time; form state is preserved
 - **After completion:** Owner can still return to onboarding to review or change credentials
-- **System Currency:** Cannot be changed once confirmed in onboarding **System Currency and Local Currencies**
+- **System Currency:** Cannot be changed once confirmed in onboarding ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md))
 - **Legal Acknowledgement:** Recorded once, cannot be reversed **[[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md)**
-- **Payment Gateway:** Can be changed under approved platform rules **Payment Gateway Mutability**
+- **Payment Gateway:** Stripe only; the Owner rotates Stripe credentials with a second factor ([[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md))
 
 ---
 
@@ -416,15 +417,15 @@ Post-Onboarding (accessible at any time)
 
 | ADR File | Title | Relevance |
 |----------|-------|-----------|
-| System Currency and Local Currencies | System Currency and Local Currencies | System currency fixed once confirmed in onboarding; local currencies switched on market by market in Settings |
+| Immutable System Currency | Immutable System Currency and Dynamic Storefront Currency Localization | System currency derived from tax country and fixed once confirmed in onboarding; storefront display set in Settings as system currency, one nominated currency for all regions, or region-by-region currency. The internal system currency is unchanged |
 | [[[default:adr-global/adr-onboarding-vs-settings-boundary\|Onboarding vs Settings Boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md) | Onboarding vs Settings Boundary | Onboarding is a separate form; Settings is the single configuration surface |
 | [[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture\|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) | Legal Policy Responsibility Acknowledgement | Legal acknowledgement logged in Mybizz_management |
-| [[[default:adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed\|Payment Gateway Configuration Is a Settings Function and Is RBAC-Governed]]](C:/dev/project-library-global/adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed.md) | Payment Gateway Configuration Is Settings | Gateway configured in Settings, not onboarding |
+| Payment Gateway Configuration Is a Settings Function and Is RBAC-Governed | Payment Gateway Configuration Is Settings | Gateway configured in Settings, not onboarding |
 | [[[default:adr-global/adr-onboarding-data-schema-alignment\|Onboarding Data Schema Alignment]]](C:/dev/project-library-global/adr-global/adr-onboarding-data-schema-alignment.md) | Onboarding Data Schema Alignment | All field names match authoritative-schema.md |
 | [[[default:adr-global/adr-client-data-management-rights-and-mybizz-retention-boundary\|Client Data Management Rights and Mybizz Retention Boundary]]](C:/dev/project-library-global/adr-global/adr-client-data-management-rights-and-mybizz-retention-boundary.md) | Client Data Management Rights | Owner may remove details from Client Details Table, not Retained Records Table |
 | [[[default:adr-global/adr-tiers-model\|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) | Tiers Model | One price, £119 a month or £1,190 a year, or the fixed price in the client's currency; setup services separate |
 | [[[default:adr-global/adr-onboarding-resumability\|Onboarding Resumability]]](C:/dev/project-library-global/adr-global/adr-onboarding-resumability.md) | Onboarding Resumability | Progress preserved, can leave and return |
-| Payment Gateway Mutability | Payment Gateway Mutability | Gateway can change under approved rules |
+| Stripe-Only Gateway | Stripe-Only Online Gateway | Stripe only; the Owner rotates credentials with a second factor |
 | [[[default:adr-global/adr-onboarding-finality\|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md) | Onboarding Finality | Onboarding is resumable; credential changes are append-only |
 
 ---

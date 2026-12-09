@@ -1,7 +1,7 @@
 ---
 title: "adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency"
 doc-id: "mb-bf50592a"
-updated: "2026-11-30"
+updated: "2026-12-09"
 ---
 
 # Monetary Precision, Stripe Minor-Unit Scaling and Webhook Idempotency
@@ -15,7 +15,7 @@ Ratified
 ## Decision
 1. **Precision & Stripe Currency Scaling:**
    - All stored monetary columns persist as exact whole minor-unit integers (`BIGINT`), exchange rates persist as exact published strings (`TEXT`), and all server calculations execute in `Python decimal` with half-up rounding.
-   - Stripe outbound and inbound amounts follow Stripe's currency rules, including zero-decimal currencies (`JPY`, `KRW`) and `ISK` two-decimal scaling (`×100` outbound, `÷100` inbound).
+   - Stripe outbound and inbound amounts follow Stripe's currency rules, including zero-decimal currencies (`JPY`, `KRW`) and `ISK` and `UGX` two-decimal scaling (`×100` outbound, `÷100` inbound).
 2. **Webhook Verification, Idempotency & Event Scope:**
    - Every incoming Stripe webhook verifies cryptographic signatures prior to database writes and deduplicates by `event.id` in `webhook_log`.
    - Canonical handled events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `payment_intent.succeeded` (expanding `latest_charge.balance_transaction`), `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed`, `payout.paid`, and `payout.failed`.

@@ -1,11 +1,11 @@
 ---
 title: "spec-integration"
 doc-id: "mb-a1d9a710"
-updated: "2026-11-30"
+updated: "2026-12-09"
 ---
 # Mybizz — Integration Specification
 
-**Scope:** Mybizz-wide. Covers all external service integrations — Amazon SES (all email), Stripe (card payments), PayPal (optional second payment method).
+**Scope:** Mybizz-wide. Covers all external service integrations — Amazon SES (all email), Stripe (card payments).
 
 ---
 
@@ -116,12 +116,14 @@ Written on the client's domain at onboarding: MX `inbound-smtp.eu-west-1.amazona
 ### 3.2 Payment Processing
 
 **Flow:**
-1. Client confirms booking
-2. Server creates Stripe PaymentIntent
-3. Client completes payment (Stripe Elements or redirect)
+1. The customer's country is confirmed and locked ([[[default:adr-global/adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock]]](C:/dev/project-library-global/adr-global/adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md))
+2. Server creates a Stripe Checkout session: amount read from the database, localised `unit_amount`, `currency`, `tax_code`, `tax_behavior` (`inclusive` for UK and EU consumers, `exclusive` for all others), `automatic_tax` enabled
+3. Customer pays on Stripe Checkout
 4. Stripe sends webhook to `/_/api/webhooks/stripe`
-5. Webhook handler dispatches to background task
-6. Background task updates booking status, generates invoice
+5. Webhook handler verifies the signature, deduplicates by `event.id` and dispatches to a background task
+6. Background task records the payment, issues a Paid Invoice dated at payment receipt (Stripe Checkout records the tax)
+
+A Balance Invoice is issued at service completion only when `contract_total − settled_payments > 0` ([[[default:adr-global/adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes]]](C:/dev/project-library-global/adr-global/adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md)).
 
 **Test mode:** `payment_config.test_mode` flag. Test keys vs live keys distinguished by key prefix (`sk_test_` vs `sk_live_`).
 
@@ -129,11 +131,15 @@ Written on the client's domain at onboarding: MX `inbound-smtp.eu-west-1.amazona
 
 | Event | Action |
 |---|---|
-| `payment_intent.succeeded` | Mark booking CONFIRMED, generate invoice |
-| `payment_intent.payment_failed` | Mark booking failed, notify customer |
+| `checkout.session.completed`, `checkout.session.async_payment_succeeded` | Finalise the order or booking, issue the Paid Invoice |
+| `payment_intent.succeeded` | Expand `latest_charge.balance_transaction`; record `system_amount`, `fee`, `actual_rate`; status `awaiting_conversion` if the balance is not in the system currency |
+| `charge.refunded` | Record the refund, issue a Credit Note, reverse the tax in Stripe Tax |
+| `charge.dispute.created` | Record the chargeback and dispute fee |
+| `charge.dispute.closed` | Won: record the reinstated funds. Lost: finalise the chargeback, issue a Credit Note, reverse the tax |
+| `payout.paid`, `payout.failed` | Stamp `payout_id` on the settled payments |
 
 **Webhook URL:** `[base_url]/_/api/webhooks/stripe`
-**Signature verification:** Required on every webhook. See Webhook Architecture ADR.
+**Signature verification:** required on every webhook before any database write ([[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md)).
 
 ### 3.4 Error Handling
 
@@ -146,60 +152,15 @@ Written on the client's domain at onboarding: MX `inbound-smtp.eu-west-1.amazona
 
 ---
 
-## 4. PayPal Integration
+## 4. Stripe Only
 
-PayPal is an optional second payment method beside the card gateway. The integration is PayPal's standard checkout: PayPal's JavaScript buttons for the buyer's approval, and PayPal's Orders API v2 called from server code for every money operation. PayPal's invoicing and subscription products are not used; invoices are the application's own.
-
-### 4.1 Availability
-
-PayPal is offered in a market only when the customer's currency in that market (the system currency, or the market's local currency) is one of PayPal's supported currencies (AUD, BRL, CAD, CNY, CZK, DKK, EUR, HKD, HUF, ILS, JPY, MYR, MXN, TWD, NZD, NOK, PHP, PLN, GBP, RUB, SGD, SEK, CHF, THB, USD). For any other currency (for example ISK), checkout in that market offers card payment only, and Settings shows PayPal as unavailable for that currency, with the reason.
-
-### 4.2 Credentials
-
-| Where | Value | Purpose |
-|---|---|---|
-| `payment_config` | `paypal_client_id` | Loads PayPal's buttons in the browser (public) |
-| Vault | `paypal_client_secret` | Server calls to PayPal's API |
-| Vault | `paypal_webhook_id` | Webhook signature verification |
-
-### 4.3 Setup
-
-1. The Owner opens a PayPal Business account and creates a REST app in PayPal's developer dashboard.
-2. The Owner enters the client ID in Settings and the secret in the Vault.
-3. The application registers its own webhook with PayPal's Webhooks API, at `[base_url]/_/api/webhooks/paypal`, for the events in 5.5, and stores the returned webhook ID in the Vault. The Owner has no webhook step.
-4. `paypal_test_mode` selects PayPal's sandbox or live API. Demo apps always use the sandbox.
-
-### 4.4 Checkout
-
-1. One custom component, `PayPalButtonComponent`, loads PayPal's JavaScript SDK with the client ID, the customer's currency, `intent=capture` and the app language as `locale`, and renders PayPal's buttons.
-2. **createOrder:** the button calls a server function with the record to be paid (booking, order, invoice or package). The server reads the amount from the database, never from the browser, and creates the order with `POST /v2/checkout/orders`, setting `reference_id` and `invoice_id` to the record's identity so PayPal refuses a duplicate.
-3. **onApprove:** the button calls a server function with the order ID. The server captures with `POST /v2/checkout/orders/{id}/capture`, sending a `PayPal-Request-Id` header so a repeated call never captures twice. A `COMPLETED` capture is recorded by the payment service, with PayPal's fee from `seller_receivable_breakdown.paypal_fee` (section 6).
-4. **onCancel or onError:** the customer sees a message in the app language; the record stays unpaid (a pending booking keeps its hold).
-5. Pay links in emails (invoices, pending bookings) open the application's own pay page, which shows the same component beside the card option.
-
-### 4.5 Webhook Events
-
-| Event | Action |
-|---|---|
-| `CHECKOUT.ORDER.APPROVED` | Capture the order when the browser closed before capture |
-| `PAYMENT.CAPTURE.COMPLETED` | Confirm the payment (recorded once) |
-| `PAYMENT.CAPTURE.PENDING` | Record the payment as pending |
-| `PAYMENT.CAPTURE.DENIED` | Mark the payment failed |
-| `PAYMENT.CAPTURE.REFUNDED` | Confirm the refund |
-| `CUSTOMER.DISPUTE.CREATED` | Notify the Owner |
-
-**Webhook URL:** `[base_url]/_/api/webhooks/paypal`
-**Signature verification:** PayPal's verify-webhook-signature call with `paypal_webhook_id`, as Webhook Architecture sets out.
-
-### 4.6 Refunds
-
-A full or partial refund is made from the application through the payment service with `POST /v2/payments/captures/{capture_id}/refund` and a `PayPal-Request-Id` header. The `PAYMENT.CAPTURE.REFUNDED` webhook confirms it.
+Stripe is the sole online payment gateway. No other online gateway is permitted ([[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md)).
 
 ---
 
-## 5. Gateway-Agnostic Service Layer
+## 5. Payment Service Layer
 
-Stripe and PayPal use the same underlying service interface. Stripe is the card gateway; PayPal is switched on or off beside it in Settings.
+Every online payment goes through one service interface to Stripe.
 
 **Service interface:**
 ```python
@@ -208,13 +169,13 @@ def verify_payment(payment_id) -> dict
 def refund_payment(payment_id, amount=None) -> dict
 ```
 
-Switching PayPal on or off does not require reconfiguring services or bookings. The service layer routes each payment to the gateway the customer chose: a card payment to Stripe, a PayPal payment to PayPal.
+**Currency:** the customer pays in the displayed currency, set by the storefront display mode: system currency, one nominated currency for all regions, or region-by-region currency. Stripe converts to the system currency at capture. Stripe Adaptive Pricing is not used. Refunds are paid in the currency of the payment ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)).
 
-**Currency:** every payment is charged in the customer's currency: the system currency, or the local currency of the customer's market (System Currency and Local Currencies). Refunds are paid in the currency of the payment, for the same amount.
+**Offline payments:** the Owner or a Manager records a `bank_transfer`, `cheque` or `cash` payment with its date, reference and the system-currency amount received. Every sale is recorded in Stripe Tax exactly once: Stripe Checkout with automatic tax records an online sale and its Stripe refunds by itself; an invoice issued before payment is recorded by the application at issue (`POST /v1/tax/transactions/create_from_calculation`), and any Checkout session that pays it has automatic tax off; a credit note against an application-recorded sale is reversed with `POST /v1/tax/transactions/create_reversal`.
 
-**Accounting:** every payment and refund, by any gateway or recorded by hand, is one row in the payments table, which the application's accounts read. Each row holds `amount` and `currency` (what the customer paid) and `system_amount` (what the gateway paid into, or took from, the client's account in the system currency), taken from the gateway's own report: Stripe's balance transaction (`amount` net of `fee`, in the account's currency), PayPal's `seller_receivable_breakdown` (`gross_amount` converted through `receivable_amount` and `exchange_rate`). For a payment recorded by hand, the team member enters `system_amount`. The gateway's fee is recorded on the payment's row (`gateway_fee`, in the system currency). Accounts read `system_amount` only, and show the gross payment as income and the fee as an expense.
+**Accounting:** every payment, refund and chargeback is one row in the payments table. Each row holds `kind`, `method`, `status`, `amount` and `currency`, `system_amount` (the actual amount from Stripe's balance transaction or the bank), `actual_rate`, `fee` and `realised_fx_gain_loss`. The fee is shown as an expense, and realised exchange gains and losses on their own profit and loss line ([[[default:adr-global/adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss]]](C:/dev/project-library-global/adr-global/adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md)).
 
-**Language:** Stripe Elements and PayPal's buttons are given the app language as `locale`.
+**Language:** Stripe Checkout is given the app language as `locale`.
 
 ---
 
@@ -222,7 +183,7 @@ Switching PayPal on or off does not require reconfiguring services or bookings. 
 
 All integration secrets follow the two-level model defined in [[[default:specifications-global/spec-vault-system|Vault System Specification]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md):
 1. **Anvil Secrets** holds exactly one item: `encryption_key`
-2. **Vault** holds all integration credentials (Amazon SES, Stripe, PayPal, R2)
+2. **Vault** holds all integration credentials (Amazon SES, Stripe, R2)
 3. **`payment_config`** holds only publishable keys (safe for client-side)
 4. **`email_config`** holds only sender name and email (not credentials)
 

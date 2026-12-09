@@ -1,7 +1,7 @@
 ---
 title: "spec-client-billing"
 doc-id: "mb-bc4cc414"
-updated: "2026-11-17"
+updated: "2026-12-09"
 ---
 # Mybizz — Client Billing (Specification)
 
@@ -29,7 +29,7 @@ updated: "2026-11-17"
 
 ## 3. How a Client Pays
 
-- Registration accepts only businesses based in Mybizz's markets: the United States, Canada, the United Kingdom, the European Union, the European Economic Area and Switzerland. Paddle's checkout is limited to the same countries.
+- Registration accepts only businesses based in Mybizz's markets: the United States, Canada, the United Kingdom and the European Union. Paddle's checkout is limited to the same countries.
 
 1. At registration, the client chooses the monthly or the annual plan, and assisted setup if wanted, and pays the first month or the first year in Paddle's checkout. A client referred by an annual client registers through that client's referral link or enters its referral code (section 4.1). Paddle's checkout collects the client's billing country and postal code, and optionally its business name and VAT or tax number, which Paddle validates.
 2. Paddle adds the tax due in the client's country. A client with a valid business tax number pays no VAT where the reverse charge applies.

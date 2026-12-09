@@ -1,7 +1,7 @@
 ---
 title: "spec-client-activation-runbook"
 doc-id: "mb-b575e9fd"
-updated: "2026-11-17"
+updated: "2026-12-09"
 ---
 # Client Instance Activation Runbook
 
@@ -163,7 +163,6 @@ The Owner completes the onboarding wizard in the instance, helped by its help vi
 The Owner enters the gateway keys in the Vault; Mybizz never handles them:
 
 - [ ] `stripe_secret_key` and `stripe_webhook_secret`
-- [ ] `paypal_client_secret`, if PayPal is used; the application registers its PayPal webhook itself and stores `paypal_webhook_id` ([[[default:specifications-global/spec-integration|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md), section 4.3)
 
 The Owner registers the Stripe webhook URL in Stripe's dashboard:
 

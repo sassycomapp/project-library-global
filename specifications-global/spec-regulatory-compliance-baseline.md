@@ -1,11 +1,11 @@
 ---
 title: "spec-regulatory-compliance-baseline"
 doc-id: "mb-6f1553b6"
-updated: "2026-11-10"
+updated: "2026-12-09"
 ---
 # Mybizz — Regulatory Compliance Baseline (Specification)
 
-**Scope:** Mybizz-wide. This posture applies because Mybizz-Live Ltd is a United Kingdom company, operated from the United Kingdom, that serves businesses in the United States, Canada, the United Kingdom, the European Union, the European Economic Area and Switzerland, and runs one app and one database per client, never a multi-tenant model. It does not depend on what any individual app does.
+**Scope:** Mybizz-wide. This posture applies because Mybizz-Live Ltd is a United Kingdom company, operated from the United Kingdom, that serves businesses in the United States, Canada, the United Kingdom and the European Union, and runs one app and one database per client, never a multi-tenant model. It does not depend on what any individual app does.
 App-specific facts (e.g., whether a given app actually processes payments, and therefore whether
 PCI DSS applies to it) are recorded in [[[default:specifications-global/spec-security-architecture|Security Architecture Specification]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md), which
 should reference this baseline rather than restate it.
@@ -29,14 +29,13 @@ Each client's own law governs the data the client controls:
 | Client's market | Law |
 |---|---|
 | United Kingdom | UK GDPR and the Data Protection Act 2018 |
-| European Union and European Economic Area | EU GDPR |
-| Switzerland | The Federal Act on Data Protection (FADP) |
+| European Union | EU GDPR |
 | Canada | PIPEDA; in Quebec, Law 25 |
 | United States | The privacy law of the client's state, such as the California Consumer Privacy Act (CCPA) |
 
 The data-subject-rights implementation required by the UK GDPR (export and anonymisation functions) satisfies every law in the table: no separate implementation is needed per law. Each client's legal pages are written for the client's own law in the Clause Builder.
 
-Client data is hosted in London. The United Kingdom holds an adequacy decision from the European Union and is recognised as adequate by Switzerland, so data from clients in Europe and Switzerland may be held there without further transfer safeguards.
+Client data is hosted in London. The United Kingdom holds an adequacy decision from the European Union, so data from clients in the European Union may be held there without further transfer safeguards.
 
 ## Personal Data Breaches
 
@@ -48,14 +47,15 @@ Applies to any app that processes payments. The standard Mybizz approach: store 
 tokens, never raw card numbers — this places a compliant app in SAQ A, the lowest compliance
 scope. An annual Self-Assessment Questionnaire is required for any app in scope.
 
-SAQ A also requires that the payment page cannot be tampered with by scripts: card details are taken only on the gateway's own hosted page or in the gateway's own embedded payment fields, never in the app's own inputs; every script on a page that hosts or redirects to payment is listed and approved, and the list is checked at every release (test SC-10).
+SAQ A also requires that the payment page cannot be tampered with by scripts: card details are taken only on Stripe Checkout's hosted page, never in the app's own inputs; every script on a page that hosts or redirects to payment is listed and approved, and the list is checked at every release (test SC-10).
 
 ## Standard Data Retention Periods (Mybizz-Wide Defaults)
 
 | Data Type | Retention |
 |---|---|
 | Contacts | Indefinite, unless deletion requested |
-| Transactions and invoices | 7 years (tax compliance) |
+| Transactions, invoices and credit notes | 7 years (tax compliance) |
+| Financial audit log and exchange rates | Never deleted while the instance exists |
 | Audit logs | 2 years |
 | Cookie consent records | 2 years |
 | Acceptance records of the Terms and Conditions and the Privacy Policy | 7 years |

@@ -1,7 +1,7 @@
 ---
 title: "spec-anvil-platform-standards"
 doc-id: "mb-57f2e70b"
-updated: "2026-12-02"
+updated: "2026-12-09"
 ---
 # Anvil Platform Mechanics
 
@@ -147,7 +147,7 @@ override and the reason — never silently diverge.
   queries are needed. See [[[default:adr-global/adr-dependency-based-not-multi-tenant|Dependency-Based Architecture, Not Multi-Tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) ADR.
 - **Mandatory columns:** `created_at` (datetime) and `updated_at` (datetime, if the row is
   mutable) on every table.
-- **Money:** every amount is stored as a whole number of cents (Anvil's number column is floating-point, so decimal amounts would round wrongly), with the currency held separately.
+- **Money:** every amount is stored as a whole number of the currency's minor units, as Stripe defines them (Anvil's number column is floating-point, so decimal amounts would round wrongly), with the currency held separately.
 - **Bounded queries:** never iterate over all rows of a table; always `search()` with filters, or slice the result. Data Table rows are lazy-loaded, and an unbounded iteration times out on a large table.
 - **Query patterns:** `get()` for a single record (returns `None` if not found); `search()` for
   multiple records (returns a `SearchIterator`); paginate with slicing (`[:50]`); sort with
@@ -179,7 +179,7 @@ anvil.set_default_error_handling(global_error_handler)
 | Folders | PascalCase | `ServerAuth`, `ContactListForm` |
 | Files | lowercase_with_underscores | `contact_service.py` |
 | Server modules | `{purpose}_service.py` | `booking_service.py` |
-| Integration modules | `{purpose}_integration.py` | `paypal_integration.py` |
+| Integration modules | `{purpose}_integration.py` | `stripe_integration.py` |
 | Client modules | `{purpose}_utils.py` | `validation_utils.py` |
 | Database tables | lowercase_snake | `contacts`, `bookings` |
 | Link columns | `{table}_id` or singular name | `contact_id`, `service_id` |

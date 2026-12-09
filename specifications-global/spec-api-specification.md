@@ -1,7 +1,7 @@
 ---
 title: "spec-api-specification"
 doc-id: "mb-639a7203"
-updated: "2026-11-12"
+updated: "2026-12-09"
 ---
 # Mybizz — API Specification (HTTP Endpoints)
 
@@ -15,7 +15,7 @@ Client instances expose two categories of HTTP endpoints:
 
 | Category | Purpose | Authentication | Built In |
 |---|---|---|---|
-| Webhook handlers | Receive events from external services (Stripe, PayPal, Amazon SES through SNS) | The sender's signature verification | Phase 2 |
+| Webhook handlers | Receive events from external services (Stripe, Amazon SES through SNS) | The sender's signature verification | Phase 2 |
 | Management endpoints | Mybizz_management communication with client instances | Bearer token | Phase 1 |
 
 Both ship with master_template — all client instances have them from provisioning.
@@ -30,11 +30,13 @@ Both ship with master_template — all client instances have them from provision
 **Method:** POST
 **Authentication:** Stripe signature header (`stripe-signature`)
 
-**Events handled:**
-- `payment_intent.succeeded` → Update booking status to CONFIRMED, generate invoice
-- `payment_intent.payment_failed` → Mark booking as failed, notify customer
-- `customer.subscription.updated` → Update subscription status
-- `customer.subscription.deleted` → Cancel subscription
+**Events handled** ([[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md)):
+- `checkout.session.completed`, `checkout.session.async_payment_succeeded` → Finalise the order or booking, issue the Paid Invoice
+- `payment_intent.succeeded` → Record the settled amount, fee and rate from the balance transaction
+- `charge.refunded` → Record the refund, issue a Credit Note, reverse the tax
+- `charge.dispute.created` → Record the chargeback
+- `charge.dispute.closed` → Record the outcome; if lost, issue a Credit Note and reverse the tax
+- `payout.paid`, `payout.failed` → Stamp `payout_id` on the settled payments
 
 **Pattern:**
 1. Validate signature
@@ -43,21 +45,9 @@ Both ship with master_template — all client instances have them from provision
 4. Dispatch to background task
 5. Return HTTP 200 immediately
 
-### 2.2 PayPal Webhooks
+### 2.2 Other Payment Gateways
 
-**URL:** `[base_url]/_/api/webhooks/paypal`
-**Method:** POST
-**Authentication:** PayPal's verify-webhook-signature call, with the client's PayPal webhook ID
-
-**Events handled:**
-- `CHECKOUT.ORDER.APPROVED` → Capture the order when the browser closed before capture
-- `PAYMENT.CAPTURE.COMPLETED` → Confirm the payment
-- `PAYMENT.CAPTURE.PENDING` → Record the payment as pending
-- `PAYMENT.CAPTURE.DENIED` → Mark payment failed
-- `PAYMENT.CAPTURE.REFUNDED` → Confirm the refund
-- `CUSTOMER.DISPUTE.CREATED` → Notify the Owner
-
-**Pattern:** Same as Stripe — validate, log, dispatch, return 200.
+None is permitted. Stripe is the only payment webhook source.
 
 ### 2.3 Amazon SES Notifications (through Amazon SNS)
 

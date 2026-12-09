@@ -1,7 +1,7 @@
 ---
 title: "adr-onboarding-vs-settings-boundary"
 doc-id: "mb-43ac2971"
-updated: "2026-11-30"
+updated: "2026-12-09"
 ---
 
 # Onboarding vs. Settings Boundary
@@ -16,7 +16,7 @@ Ratified
 ## Decision
 1. **Onboarding Domain (One-Time Foundational Lock):**
    - Captures and permanently locks `tax_country`, `system_currency`, `rate_source`, and `rate_timing` upon `Owner` confirmation.
-   - Enforces connection of a Stripe account with `settlement_currency == system_currency`, activation of Stripe Tax across online and offline transactions, and activation of Stripe Tax Complete.
+   - Enforces connection of a Stripe account with `settlement_currency == system_currency`, and activation of Stripe Tax across online and offline transactions.
    - Displays mandatory EU ECB reference-rate notification guidance where applicable (*EU VAT Directive 2006/112/EC, Art. 91(2)*).
 2. **Settings Domain (Ongoing Operational Configuration):**
    - Governs mutable operational parameters after onboarding completion:
