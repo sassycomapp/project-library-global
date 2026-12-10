@@ -178,7 +178,7 @@ Role: `Owner` only. Every action marked with a second factor asks for a fresh au
 |---|---|---|---|---|---|
 | Connection status | Read-only status | Section 6 | Not connected | Always shown | Shows Ready, Action needed or Not connected, with the failed condition's notice |
 | Account details | Read-only list | Section 5 | Empty | Key entered | Shows account ID, country, default currency, charges and payouts enabled, outstanding requirements |
-| Enter or replace key | Action button, second factor | `Owner` input | None | Always | Checks prefix and mode, saves to the Vault, creates the webhook endpoint, refreshes status |
+| Enter or replace key | Action button | `Owner` input in the Vault | None | Always | Opens the Vault at the Stripe entry of the current mode (authenticator code on every Vault open); on return, checks prefix and mode, creates the webhook endpoint and refreshes status |
 | Publishable key | Text field | `Owner` input | Empty | Always | Saved to `payment_config` |
 | Re-check now | Action button | Stripe API | None | Key entered | Refreshes section 5 |
 | Open Stripe Dashboard | Link | Fixed `https://dashboard.stripe.com` | None | Always | Opens Stripe in a new tab |

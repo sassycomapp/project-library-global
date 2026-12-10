@@ -182,7 +182,6 @@ Columns that only one application uses are named in that application's schema sc
 | `home_tax_registered` | string | `yes` / `no`; whether the business is tax-registered in `tax_country`; answered at onboarding (`stripe-config` section 7.4) |
 | `rate_source` | string | `hmrc_monthly` / `boc_daily` / `ecb_daily`; from `tax_country`, fixed |
 | `rate_timing` | string | From `tax_country`, fixed |
-| `stripe_tax_complete_active` | bool | Whether the client has chosen Stripe Tax Complete |
 | `storefront_currency_mode` | string | `system` / `single` / `region` |
 | `storefront_currency` | string | For `single`: the nominated currency |
 | `storefront_rounding` | string | Commercial rounding rule |

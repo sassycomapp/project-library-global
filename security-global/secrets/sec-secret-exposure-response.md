@@ -1,7 +1,7 @@
 ---
 title: "sec-secret-exposure-response"
 doc-id: "mb-fca7e1e5"
-updated: "2026-10-01"
+updated: "2026-12-10"
 ---
 # Secret Exposure Response
 
@@ -19,7 +19,7 @@ No code path may log, print, or include a Vault secret in any output — error m
 
 ```python
 try:
-    result = gateway.charge(secret=get_vault_secret('stripe_secret_key'))
+    result = gateway.charge(secret=get_vault_secret('stripe_secret_key_live'))
 except GatewayError as e:
     anvil.server.log(f"Gateway charge failed: {e.code}")  # error code only, never the secret
     raise
@@ -29,7 +29,7 @@ except GatewayError as e:
 
 ```python
 try:
-    result = gateway.charge(secret=get_vault_secret('stripe_secret_key'))
+    result = gateway.charge(secret=get_vault_secret('stripe_secret_key_live'))
 except Exception as e:
     anvil.server.log(f"Charge failed: {e}")  # e may include the request, secret included
 ```
