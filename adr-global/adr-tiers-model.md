@@ -1,7 +1,7 @@
 ---
 title: "adr-tiers-model"
 doc-id: "mb-beb7c182"
-updated: "2026-12-09"
+updated: "2026-12-10"
 ---
 # Tiers Model
 Status: Accepted
@@ -33,21 +33,14 @@ Competitors sell in tiers, charge for extra staff and add-ons, and lock clients 
 | Hosting | Each client instance on its own container and its own database, included in the price ([[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)) |
 | Trial | None; prospects use the demo apps ([[[default:adr-global/adr-no-free-trial\|No Free Trial]]](C:/dev/project-library-global/adr-global/adr-no-free-trial.md)) |
 
-### Price in each currency
+### Price
 
-Mybizz's reference currency is the pound sterling (GBP). Each market pays a fixed, round price in its own currency, close to £119. The annual price is always 10 times the monthly price.
-
-| Currency | Markets | Monthly price, before tax | Annual price, before tax |
-|---|---|---|---|
-| GBP | United Kingdom | £119 | £1,190 |
-| USD | United States | $149 | $1,490 |
-| CAD | Canada | C$199 | C$1,990 |
-| EUR | European Union | €139 | €1,390 |
+Mybizz prices are set in pounds sterling (GBP) only: £119 a month and £1,190 a year, before tax. The annual price is 10 times the monthly price: pay for 10 months, get 2 months free.
 
 ### Setup services
 
 - **Self-setup** with the onboarding wizard and help videos: included.
-- **Assisted setup:** one month's subscription, once, in the client's currency: £119. Mybizz sets up the instance with the client.
+- **Assisted setup:** one month's subscription, once, £119. Mybizz sets up the instance with the client.
 - Setup services are separate from the subscription and never change its price or features.
 
 ### Referral credit
