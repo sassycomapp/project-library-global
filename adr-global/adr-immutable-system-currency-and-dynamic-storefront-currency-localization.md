@@ -19,7 +19,7 @@ Ratified
    - `Client` enters and stores all base catalog prices in `system_currency`, excluding tax (`system_price`).
 2. **Storefront Currency Display Modes (`App4` Dashboard Setting):**
    - `Client` selects one of three storefront presentation modes in the Storefront Currency settings of the `App4` Dashboard. Access to the setting is governed by role-based access control (Owner and Manager).
-   - Every currency offered to a `Customer`, in any mode, is a currency that Stripe supports ([[[data-mybizz-mgt:desktop/financial-system-redevelopment/permanent-files/stripe-operations]]](C:/data-mybizz-mgt/desktop/financial-system-redevelopment/permanent%20files/stripe-operations.md)).
+   - Every currency offered to a `Customer`, in any mode, is a currency that Stripe supports (Stripe's list of supported currencies: `https://docs.stripe.com/currencies`).
    - The modes:
      - **System Currency Only:** All `Visitors` and `Customers` view and pay in `system_currency`.
      - **Single Nominated Currency:** All `Visitors` and `Customers` view and pay in one `Client`-selected currency from the currencies Stripe supports.

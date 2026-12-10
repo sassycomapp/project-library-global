@@ -1,7 +1,7 @@
 ---
 title: "spec-client-billing"
 doc-id: "mb-bc4cc414"
-updated: "2026-12-09"
+updated: "2026-12-10"
 ---
 # Mybizz — Client Billing (Specification)
 
@@ -11,8 +11,8 @@ updated: "2026-12-09"
 
 ## 1. Price and Terms
 
-- £119 a month per client instance, before tax, charged at the fixed price for the client's currency: £119, $149, C$199, €139 or CHF 139 ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md)).
-- The annual plan: 10 times the monthly price for 12 months, paid up front: £1,190, $1,490, C$1,990, €1,390 or CHF 1,390.
+- £119 a month per client instance, before tax, charged at the fixed price for the client's currency: £119, $149, C$199 or €139 ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md)).
+- The annual plan: 10 times the monthly price for 12 months, paid up front: £1,190, $1,490, C$1,990 or €1,390.
 - Assisted setup: one month's price, once, as a separate one-off Paddle price.
 - The terms (monthly or annual plan, billed in advance, cancel at any time with effect at the end of the paid month or year) and the referral credit are set in [[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md).
 - Paddle sells the subscription as Merchant of Record ([[[default:adr-global/adr-client-billing-merchant-of-record|Client Billing Through a Merchant of Record]]](C:/dev/project-library-global/adr-global/adr-client-billing-merchant-of-record.md)).
