@@ -179,6 +179,7 @@ Columns that only one application uses are named in that application's schema sc
 | `blog_list_view` | string | `tiled` / `list` |
 | `enable_comments` | bool | Blog comments on or off |
 | `tax_country` | string | ISO 3166-1 alpha-2; confirmed once at onboarding |
+| `home_tax_registered` | string | `yes` / `no`; whether the business is tax-registered in `tax_country`; answered at onboarding (`stripe-config` section 7.4) |
 | `rate_source` | string | `hmrc_monthly` / `boc_daily` / `ecb_daily`; from `tax_country`, fixed |
 | `rate_timing` | string | From `tax_country`, fixed |
 | `stripe_tax_complete_active` | bool | Whether the client has chosen Stripe Tax Complete |
@@ -300,6 +301,20 @@ One row: payment gateways (F-15). Secret keys are in the Vault.
 | `stripe_publishable_key` | string | Public key |
 | `stripe_connected` | bool | |
 | `stripe_connected_at` | datetime | |
+| `stripe_account_id` | string | `acct_…`; from Stripe |
+| `stripe_account_country` | string | ISO 3166-1 alpha-2; from Stripe |
+| `stripe_default_currency` | string | ISO 4217, lower case as Stripe returns it; from Stripe |
+| `stripe_charges_enabled` | bool | From Stripe |
+| `stripe_payouts_enabled` | bool | From Stripe |
+| `stripe_requirements_due` | simpleObject | List of Stripe requirement codes; from Stripe |
+| `stripe_tax_status` | string | `active` / `pending`; from Stripe Tax settings |
+| `stripe_tax_registrations` | simpleObject | List of `{country, state, status, active_from, expires_at}`; from Stripe Tax |
+| `stripe_webhook_endpoint_id` | string | Endpoint of the current mode |
+| `stripe_terminal_location_ids` | simpleObject | Map of client address to Stripe Terminal Location id |
+| `card_payment_available` | bool | All availability conditions of `stripe-config` section 6 hold |
+| `card_payment_failed_condition` | string | First failed condition, `A-1` to `A-7`; empty when available |
+| `stripe_status_checked_at` | datetime | Last refresh from Stripe |
+| `stripe_status_error` | string | Last Stripe API error |
 | `configured_at` | datetime | |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |
@@ -383,7 +398,7 @@ Columns that only one application uses are named in that application's schema sc
 | `updated_at` | datetime | |
 | `updated_by` | link → users | |
 
-**Names:** `stripe_secret_key`, `stripe_webhook_secret`, `aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password`, `r2_access_key_id`, `r2_secret_access_key`, `app5_bearer_token`, `vault_totp_secret`.
+**Names:** `stripe_secret_key_live`, `stripe_secret_key_test`, `stripe_webhook_secret_live`, `stripe_webhook_secret_test`, `aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password`, `r2_access_key_id`, `r2_secret_access_key`, `app5_bearer_token`, `vault_totp_secret`.
 
 ---
 
@@ -745,7 +760,7 @@ Every payment, refund and chargeback (F-15).
 | `kind` | string | `payment` / `refund` / `chargeback` |
 | `invoice_id` | link → invoice | |
 | `contact_id` | link → contacts | |
-| `method` | string | `stripe` / `bank_transfer` / `cheque` / `cash` |
+| `method` | string | `stripe` (Stripe Checkout, online or QR) / `stripe_reader` (Stripe card reader) / `bank_transfer` / `cheque` / `cash` |
 | `amount` | number | In `currency`: what the customer paid, or what the customer received back |
 | `currency` | string | The customer's currency |
 | `system_amount` | number | The amount actually received or paid out: Stripe balance transaction, or entered for a manual payment |
@@ -2198,6 +2213,7 @@ A customer's order (F-S07). Placed when the order's payment succeeds, or created
 | `pay_on_invoice` | bool | True: paid against the invoice on the customer's credit account |
 | `customer_account_id` | link → customer_accounts | For `pay_on_invoice` |
 | `tax_reference` | string | The Stripe Tax transaction id, when `stripe_tax` |
+| `stripe_tax_calculation_id` | string | For a card-reader sale: the Stripe Tax calculation, until the payment succeeds |
 | `consumer_rule_set_id` | link → consumer_rule_sets | Snapshot at placing; empty for a business customer |
 | `digital_waiver_accepted_at` | datetime | When the customer waived the cancellation right for digital items |
 | `discount_ids` | links → discounts | |

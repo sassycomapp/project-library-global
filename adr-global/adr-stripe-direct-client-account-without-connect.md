@@ -20,7 +20,7 @@ Ratified
    - The `Client` creates and owns its Stripe account directly with Stripe, in the `Client`'s own `tax_country`.
    - The `Client` completes Stripe's business verification, payout bank account and Stripe Tax head office details inside Stripe. Mybizz neither creates nor verifies the account.
 2. **Credentials:**
-   - The `Owner` creates a restricted API key (`rk_` prefix) in the Stripe Dashboard with exactly the permissions listed in `stripe-config.md`, and enters the key in the Vault ([[[default:adr-global/adr-payment-security-boundary-vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md)). Full-access secret keys (`sk_` prefix) are refused.
+   - The `Owner` creates a restricted API key (`rk_` prefix) in the Stripe Dashboard with exactly the permissions listed in [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md), and enters the key in the Vault ([[[default:adr-global/adr-payment-security-boundary-vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md)). Full-access secret keys (`sk_` prefix) are refused.
    - The publishable key is stored in `payment_config`.
    - Test-mode and live-mode keys are separate entries and never mixed.
 3. **Webhook endpoint:**

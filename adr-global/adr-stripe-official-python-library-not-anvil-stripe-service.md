@@ -16,7 +16,7 @@ Ratified
 
 ## Decision
 1. **Library:**
-   - All Stripe calls use the official `stripe` Python package, installed in the server environment of every `App4` instance, with the Stripe API version pinned in `stripe-config.md`.
+   - All Stripe calls use the official `stripe` Python package, installed in the server environment of every `App4` instance, with the Stripe API version pinned in [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md).
    - Anvil's Stripe service is never added to `anvil.yaml`. The modules `anvil.stripe` and `stripe.checkout` are never imported.
 2. **Key handling:**
    - Server code reads the restricted key from the Vault at call time and passes it to a `stripe.StripeClient` instance per request. No key is held in module-level state or sent to client code.

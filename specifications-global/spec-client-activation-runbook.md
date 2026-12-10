@@ -1,7 +1,7 @@
 ---
 title: "spec-client-activation-runbook"
 doc-id: "mb-b575e9fd"
-updated: "2026-12-09"
+updated: "2026-12-10"
 ---
 # Client Instance Activation Runbook
 
@@ -160,13 +160,12 @@ The Owner completes the onboarding wizard in the instance, helped by its help vi
 
 ### Step 11 — Payment Gateway
 
-The Owner enters the gateway keys in the Vault; Mybizz never handles them:
+The Owner connects the client's own Stripe account; Mybizz never handles the keys ([[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md), section 3.1):
 
-- [ ] `stripe_secret_key` and `stripe_webhook_secret`
-
-The Owner registers the Stripe webhook URL in Stripe's dashboard:
-
-- **Stripe:** `[base_url]/_/api/webhooks/stripe` — `payment_intent.succeeded`, `payment_intent.payment_failed`, `customer.subscription.updated`, `customer.subscription.deleted`
+- [ ] The Owner has entered a restricted test key (`rk_test_`) in Settings → Payment Gateway, with the permissions of [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md), section 3.3
+- [ ] Settings shows the webhook endpoint created by the instance and Stripe Tax status Active
+- [ ] Settings shows connection status Ready
+- [ ] Before going live, the Owner has entered the restricted live key (`rk_live_`) and switched to Live, and Settings shows Ready in live mode
 
 ### Step 12 — Business Profile and Branding
 

@@ -1,7 +1,7 @@
 ---
 title: "spec-api-specification"
 doc-id: "mb-639a7203"
-updated: "2026-12-09"
+updated: "2026-12-10"
 ---
 # Mybizz — API Specification (HTTP Endpoints)
 
@@ -31,12 +31,7 @@ Both ship with master_template — all client instances have them from provision
 **Authentication:** Stripe signature header (`stripe-signature`)
 
 **Events handled** ([[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md)):
-- `checkout.session.completed`, `checkout.session.async_payment_succeeded` → Finalise the order or booking, issue the Paid Invoice
-- `payment_intent.succeeded` → Record the settled amount, fee and rate from the balance transaction
-- `charge.refunded` → Record the refund, issue a Credit Note, reverse the tax
-- `charge.dispute.created` → Record the chargeback
-- `charge.dispute.closed` → Record the outcome; if lost, issue a Credit Note and reverse the tax
-- `payout.paid`, `payout.failed` → Stamp `payout_id` on the settled payments
+Defined in [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md), section 4.1.
 
 **Pattern:**
 1. Validate signature

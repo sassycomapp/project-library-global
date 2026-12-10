@@ -249,7 +249,7 @@ All service modules are server-side. No form performs money arithmetic.
 ## 10. Onboarding and Settings
 
 1. Lock `tax_country`, `system_currency`, `rate_source` and `rate_timing` permanently when the Owner confirms onboarding.
-2. Require a connected Stripe account whose `settlement_currency` equals `system_currency`, and an active Stripe Tax registration set before onboarding can exit.
+2. Require a connected Stripe account whose `settlement_currency` equals `system_currency` and whose Stripe Tax status is active before onboarding can exit. Ask whether the business is tax-registered in `tax_country`: when yes, require an active Stripe Tax registration for `tax_country`; when no, record the Owner's acknowledgement that no tax is charged until a registration is added ([[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md), section 7.4).
 3. Display the ECB reference-rate notice to EU Clients where national notification is required.
 4. Keep the storefront display mode, commercial rounding and margin, business profile and per-service cancellation policy mutable under role control.
 

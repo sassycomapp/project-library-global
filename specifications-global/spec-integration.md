@@ -106,12 +106,7 @@ Written on the client's domain at onboarding: MX `inbound-smtp.eu-west-1.amazona
 
 ### 3.1 Credentials
 
-| Vault Key | Purpose |
-|---|---|
-| `stripe_secret_key` | Server-side payment processing |
-| `stripe_webhook_secret` | Webhook signature verification |
-
-**Public key** (safe for client-side): stored in `payment_config.stripe_publishable_key`
+Vault entries, `payment_config` columns and restricted-key permissions are defined in [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md), sections 3.1 to 3.3.
 
 ### 3.2 Payment Processing
 
@@ -125,18 +120,11 @@ Written on the client's domain at onboarding: MX `inbound-smtp.eu-west-1.amazona
 
 A Balance Invoice is issued at service completion only when `contract_total − settled_payments > 0` ([[[default:adr-global/adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes]]](C:/dev/project-library-global/adr-global/adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md)).
 
-**Test mode:** `payment_config.test_mode` flag. Test keys vs live keys distinguished by key prefix (`sk_test_` vs `sk_live_`).
+**Test mode:** `payment_config.test_mode` flag. Test and live restricted keys are separate Vault entries, distinguished by prefix (`rk_test_` and `rk_live_`) ([[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md), section 3.1). Counter sales and invoices paid later follow [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md), sections 3.4 to 3.6.
 
 ### 3.3 Webhook Events
 
-| Event | Action |
-|---|---|
-| `checkout.session.completed`, `checkout.session.async_payment_succeeded` | Finalise the order or booking, issue the Paid Invoice |
-| `payment_intent.succeeded` | Expand `latest_charge.balance_transaction`; record `system_amount`, `fee`, `actual_rate`; status `awaiting_conversion` if the balance is not in the system currency |
-| `charge.refunded` | Record the refund, issue a Credit Note, reverse the tax in Stripe Tax |
-| `charge.dispute.created` | Record the chargeback and dispute fee |
-| `charge.dispute.closed` | Won: record the reinstated funds. Lost: finalise the chargeback, issue a Credit Note, reverse the tax |
-| `payout.paid`, `payout.failed` | Stamp `payout_id` on the settled payments |
+Events and their actions are defined in [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md), section 4.1.
 
 **Webhook URL:** `[base_url]/_/api/webhooks/stripe`
 **Signature verification:** required on every webhook before any database write ([[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md)).
