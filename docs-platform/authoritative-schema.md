@@ -97,12 +97,12 @@ Every document of the shop names the parties by these terms only.
 | Notifications | `notifications`, `user_preferences`, `delivery_logs` | 3 |
 | Conversations, knowledge and bookings (Mybizz Front Desk Assistant) | `channel_status`, `faqs`, `saved_replies`, `notes`, `messages`, `pending_bursts`, `webchat_sessions`, `action_queue`, `team_calendars`, `appointments`, `ai_usage` | 11 |
 | Shop: Shop settings | `shop_settings`, `shop_counters`, `courier_connections`, `product_feeds` | 4 |
-| Shop: Catalogue | `products`, `product_options`, `product_option_values`, `product_variants`, `product_images`, `product_categories`, `product_collections` | 7 |
+| Selling: Catalogue (Mybizz CS and Mybizz Shop) | `products`, `product_options`, `product_option_values`, `product_variants`, `product_images`, `product_categories`, `product_collections` | 7 |
 | Shop: Pricing | `price_lists`, `price_list_prices` | 2 |
-| Shop: Stock | `stock_locations`, `stock_levels`, `stock_reservations`, `stock_movements` | 4 |
+| Selling: Stock (Mybizz CS and Mybizz Shop) | `stock_locations`, `stock_levels`, `stock_reservations`, `stock_movements` | 4 |
 | Shop: Zones, tax and delivery | `sales_zones`, `consumer_rule_sets`, `shipping_options` | 3 |
 | Shop: Cart | `carts`, `cart_items` | 2 |
-| Shop: Orders | `shop_orders`, `order_items`, `order_disputes` | 3 |
+| Selling: Orders (Mybizz CS and Mybizz Shop) | `shop_orders`, `order_items`, `order_disputes` | 3 |
 | Shop: Shipments | `shipments`, `shipment_items` | 2 |
 | Shop: Returns | `returns`, `return_items` | 2 |
 | Shop: Discounts | `discounts`, `discount_redemptions` | 2 |
@@ -684,6 +684,7 @@ Invoice lines.
 |---|---|---|
 | `invoice_id` | link → invoice | |
 | `line_type` | string | `service` / `goods` / `delivery` / `package` |
+| `item_type` | string | `service` / `physical` / `digital`; sets the default Stripe tax code of the line (`adr-explicit-product-tax-code-per-catalog-item`) |
 | `description` | string |  |
 | `quantity` | number | |
 | `unit_price` | number | |
@@ -1153,6 +1154,7 @@ Quote lines.
 |---|---|---|
 | `quote_id` | link → quotes | |
 | `service_id` | link → services | Optional |
+| `item_type` | string | `service` / `physical` / `digital`; copied to the invoice line when the quote is accepted |
 | `description` | string | |
 | `quantity` | number | |
 | `unit_price` | number | |
@@ -1775,6 +1777,8 @@ Tables that only Mybizz Front Desk Assistant uses.
 
 Mybizz Shop applies the common tables above and the trade tables below. Every table below is a trade table; no common table links to one.
 
+**Selling module.** Sections 14 (catalogue), 16 (stock) and 19 (orders), with `shop_settings`, `shop_counters`, `sales_zones`, `consumer_rule_sets` and `shipping_options`, are the selling module that Mybizz CS also applies (F-S01, F-S03, F-S07, F-S08; `adr-shared-selling-module`). Mybizz CS applies them without their shipping-only columns, as `mb-3-cs-schema-scope.md` lists.
+
 ## 13. Shop Settings
 
 ### 13.1 `shop_settings`
@@ -2052,7 +2056,8 @@ Every change to `on_hand`, with the reason for the change (F-S03). The stock his
 | `variant_id` | link → product_variants | |
 | `location_id` | link → stock_locations | |
 | `change` | number | Positive adds stock, negative removes stock |
-| `reason` | string | `received` / `shipped` / `returned` / `written_off` (damaged, lost or expired stock) / `count_correction` / `transfer_in` / `transfer_out` |
+| `reason` | string | `received` / `shipped` / `handed_over` (taken by the customer at the counter or on collection) / `returned` / `written_off` (damaged, lost or expired stock) / `count_correction` / `transfer_in` / `transfer_out` |
+| `order_item_id` | link → order_items | For `handed_over` |
 | `shipment_id` | link → shipments | For `shipped` |
 | `return_id` | link → returns | For `returned` |
 | `note` | string | |
@@ -2174,7 +2179,7 @@ A customer's order (F-S07). Placed when the order's payment succeeds, or created
 | `buyer_type` | string | `consumer` / `business` |
 | `status` | string | `draft` / `placed` / `completed` / `cancelled` |
 | `payment_status` | string | `unpaid` / `paid` / `partially_refunded` / `refunded` |
-| `fulfilment_status` | string | `not_shipped` / `partially_shipped` / `shipped` / `delivered` |
+| `fulfilment_status` | string | `not_shipped` / `partially_shipped` / `shipped` / `delivered` / `handed_over` (every physical line taken by the customer at the counter or on collection) |
 | `shipping_address` | simpleObject | Snapshot at placing |
 | `billing_address` | simpleObject | Snapshot at placing |
 | `zone_id` | link → sales_zones | |
