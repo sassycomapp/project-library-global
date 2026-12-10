@@ -1,7 +1,7 @@
 ---
 title: "spec-nomenclature"
 doc-id: "mb-a3648afc"
-updated: "2026-12-09"
+updated: "2026-12-10"
 ---
 # Nomenclature and Naming Conventions
 
@@ -81,7 +81,7 @@ Every folder in `project-library-global` has a matching local folder in each pro
 | Visitor | Someone viewing a client's public website without logging in. |
 | Master template | `master_template`, the published dependency holding all server logic and forms for every client instance. |
 | System currency | The client's one currency for books, reports and tax returns, set at onboarding and fixed once confirmed. |
-| Display currency | The currency a customer sees and pays in, set by the client's storefront display mode: system currency, one nominated currency for all regions, or region-by-region currency. The system currency is unchanged. |
+| Display currency | The currency a customer sees and pays in, set by the client's storefront display mode: system currency, one nominated currency, or the currency of the customer's region. The system currency is unchanged. |
 | The Vault | The encrypted store for a client's API keys and secrets. |
 | Roles | Owner, Manager, Admin, Staff and Customer, the same in every application, as [[[default:specifications-global/spec-security-architecture\|Security Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) defines them. |
 | Client instance | One client's own Anvil App Server, in its own container on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service, running the release image. |

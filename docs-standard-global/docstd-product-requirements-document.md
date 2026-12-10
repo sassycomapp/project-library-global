@@ -1,7 +1,7 @@
 ---
 title: "docstd-product-requirements-document"
 doc-id: "mb-ff79bc42"
-updated: "2026-12-09"
+updated: "2026-12-10"
 ---
 # {Project Name} — Product Requirements Document (PRD)
 
@@ -96,7 +96,7 @@ doesn't apply — don't leave a row blank without saying why.
 | Accessibility | **[PROJECT]** | |
 | Availability | **[PROJECT]** — Mybizz's Hetzner application servers and its Ubicloud database service serve every client of the business; state the recovery target the rebuild procedure meets (see spec-deployment section 8) | |
 | Timezone handling | **[PROJECT]** — default assumption: UTC storage, display-time conversion, per-instance IANA timezone. State if this project deviates. | |
-| Currency handling | **[PROJECT]** — every Mybizz application follows [[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md): one system currency for the books; the storefront shows the system currency, one nominated currency for all regions, or region-by-region currency. | |
+| Currency handling | **[PROJECT]** — every Mybizz application follows [[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md): one system currency for the books; the storefront shows the system currency, one nominated currency, or the currency of the customer's region. | |
 | Color/theming compliance | **[PROJECT]** — Material 3 exactly as `m3-custom-theme` defines it, with no departure; no hard-coded colours, fonts or sizes | |
 
 ---

@@ -3,3 +3,6 @@
 .DS_Store
 Thumbs.db
 quarantine/
+
+# Archive folders stay on the PC only
+archive/

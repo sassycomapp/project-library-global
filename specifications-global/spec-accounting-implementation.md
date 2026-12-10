@@ -1,7 +1,7 @@
 ---
 title: "spec-accounting-implementation"
 doc-id: "mb-2f8dfea3"
-updated: "2026-12-09"
+updated: "2026-12-10"
 ---
 # Accounting Implementation (Specification)
 
@@ -147,6 +147,17 @@ Rows are immutable. A repeated ingestion of the same `(source, rate_date, curren
 #### `financial_audit_log`
 
 Append-only. Records actor, role, timestamp, entity, action and before/after state. Rows are never updated or deleted.
+
+| Column | Rule |
+|---|---|
+| `actor_id` | The user who acted; empty for the system |
+| `role` | The role of the actor |
+| `entity` | The table name of the record changed |
+| `entity_id` | The identifier of the record changed |
+| `action` | What was done |
+| `before_state` | The record before the action |
+| `after_state` | The record after the action |
+| `created_at` | Timestamp, UTC |
 
 ---
 

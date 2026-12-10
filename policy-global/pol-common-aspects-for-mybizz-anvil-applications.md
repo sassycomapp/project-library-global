@@ -1,6 +1,6 @@
 ---
 title: "pol-common-aspects-for-mybizz-anvil-applications"
-updated: "2026-12-09"
+updated: "2026-12-10"
 doc-id: "mb-ab18d72d"
 ---
 # Policy — Common Aspects for Mybizz Anvil Applications
@@ -59,7 +59,7 @@ Background tasks stay within each client container's memory. Near-real-time upda
 
 ### 11. Access, currency and time
 
-Role-based access with the same roles in every application. [[[default:specifications-global/spec-security-architecture|Security Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md). One system currency, set at onboarding, for books, reports and tax returns; the client prices in the system currency and displays in the system currency, one nominated currency for all regions, or region-by-region currency; each payment is recorded at the system-currency amount actually received; refunds are paid in the currency the customer paid in ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)). Times are stored in UTC and shown in the client's timezone. [[[default:adr-global/adr-timezone-utc-storage-display-conversion|Timezone]]](C:/dev/project-library-global/adr-global/adr-timezone-utc-storage-display-conversion.md).
+Role-based access with the same roles in every application. [[[default:specifications-global/spec-security-architecture|Security Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md). One system currency, set at onboarding, for books, reports and tax returns; the client prices in the system currency and displays in the system currency, one nominated currency, or the currency of the customer's region; each payment is recorded at the system-currency amount actually received; refunds are paid in the currency the customer paid in ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)). Times are stored in UTC and shown in the client's timezone. [[[default:adr-global/adr-timezone-utc-storage-display-conversion|Timezone]]](C:/dev/project-library-global/adr-global/adr-timezone-utc-storage-display-conversion.md).
 
 ### 12. Compliance
 

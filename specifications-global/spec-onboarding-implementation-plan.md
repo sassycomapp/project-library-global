@@ -1,7 +1,7 @@
 ---
 title: "spec-onboarding-implementation-plan"
 doc-id: "mb-edfcb7ed"
-updated: "2026-12-09"
+updated: "2026-12-10"
 ---
 # Onboarding System — Engineering Plan
 
@@ -53,7 +53,7 @@ Onboarding is **resumable and revisitable**. The Owner may return to the onboard
 4. **Onboarding is resumable** — Owner may leave and return without losing progress **[[[default:adr-global/adr-onboarding-resumability|Onboarding Resumability]]](C:/dev/project-library-global/adr-global/adr-onboarding-resumability.md)**
 5. **Credential changes are append-only** — Mybizz_management never overwrites, always appends **[[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md)**
 6. **Client data rights** — Owner may remove details from Client Details Table, but not from Retained Records Table **[[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md)**
-7. **System Currency is fixed once confirmed** — `system_currency` is derived from `tax_country` in onboarding and fixed; the storefront display is set in Settings as system currency, one nominated currency for all regions, or region-by-region currency. The internal system currency is unchanged ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md))
+7. **System Currency is fixed once confirmed** — `system_currency` is derived from `tax_country` in onboarding and fixed; the storefront display is set in Settings as system currency, one nominated currency, or the currency of the customer's region. The internal system currency is unchanged ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md))
 8. **Payment gateway is configured in Settings** — RBAC-governed, not part of onboarding**
 9. **Palette selection is in Settings** — Onboarding has a button to jump to Settings → Palette tab **[[[default:adr-global/adr-onboarding-vs-settings-boundary|Onboarding vs Settings Boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md)**
 10. **Table and field names match the application's authoritative schema (in its own project library)** — `business_profile` (with underscore) **[[[default:adr-global/adr-onboarding-data-schema-alignment|Onboarding Data Schema Alignment]]](C:/dev/project-library-global/adr-global/adr-onboarding-data-schema-alignment.md)**
@@ -235,7 +235,7 @@ The Settings form uses M3 buttons for tab navigation:
 | **Palette** | Brand colour selection | Owner, Manager |
 | **System Currency** | Currency display (fixed once confirmed in onboarding) | Owner only |
 | **Legal Acknowledgement** | Read-only view of acknowledgements | Owner only |
-| **Storefront Currency** | Display mode (system currency, one nominated currency for all regions, or region-by-region currency), commercial rounding and margin | Owner, Manager |
+| **Storefront Currency** | Display mode (system currency, one nominated currency, or the currency of the customer's region), commercial rounding and margin | Owner, Manager |
 | **Payment Gateway** | Stripe configuration (API keys stored in The Vault) | Owner only |
 | **Services** | Service catalogue management | Owner, Manager, Admin |
 | **Users & Permissions** | User management and RBAC | Owner only |
@@ -417,7 +417,7 @@ Post-Onboarding (accessible at any time)
 
 | ADR File | Title | Relevance |
 |----------|-------|-----------|
-| Immutable System Currency | Immutable System Currency and Dynamic Storefront Currency Localization | System currency derived from tax country and fixed once confirmed in onboarding; storefront display set in Settings as system currency, one nominated currency for all regions, or region-by-region currency. The internal system currency is unchanged |
+| Immutable System Currency | Immutable System Currency and Dynamic Storefront Currency Localization | System currency derived from tax country and fixed once confirmed in onboarding; storefront display set in Settings as system currency, one nominated currency, or the currency of the customer's region. The internal system currency is unchanged |
 | [[[default:adr-global/adr-onboarding-vs-settings-boundary\|Onboarding vs Settings Boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md) | Onboarding vs Settings Boundary | Onboarding is a separate form; Settings is the single configuration surface |
 | [[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture\|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) | Legal Policy Responsibility Acknowledgement | Legal acknowledgement logged in Mybizz_management |
 | Payment Gateway Configuration Is a Settings Function and Is RBAC-Governed | Payment Gateway Configuration Is Settings | Gateway configured in Settings, not onboarding |
