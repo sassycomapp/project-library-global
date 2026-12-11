@@ -7,95 +7,90 @@ doc-id: "mb-1dabf323"
 
 ## 1. Purpose
 
-This matrix lists every feature of the Mybizz project suite and shows which application uses it. It is a working document of the project suite scoping. A resolved aspect moves to its final home: `docs-platform` in `project-library-global` for a shared aspect, or `docs-local` in the project library of the one application it belongs to.
+The matrix shows which product of the Mybizz project suite uses each feature of `mybizz-feature-register.md`. Feature numbers and names come from the register only.
 
-## 2. Sources
-
-- `mb-1-fda-concept.md` (Mybizz-FDA features F-01 to F-22).
-- `mb-3-cs-concept.md` (Mybizz-CS features F-01 to F-37).
-- `mb-4-ecom-concept.md` and `mb-4-ecom-commerce-feature-list.md` (Mybizz-Shop features F-S01 to F-S16, and the common features Mybizz-Shop uses).
-- `adr-shared-selling-module.md` (the selling module shared by Mybizz-CS and Mybizz-Shop).
-- Mybizz-Subs has no documents.
-
-## 3. Key
+## 2. Key
 
 | Mark | Meaning |
 |---|---|
-| ✔ | Uses the feature |
-| ◐ | Uses a reduced form of the feature |
+| ✔ | Uses the feature in full |
+| ◐ | Uses a reduced form of the feature, as the note states |
 | ✖ | Does not use the feature |
-| ? | The documents do not decide |
-| — | Not scoped |
 
-Feature numbers in the Mybizz-FDA column are those of `mb-1-fda-concept.md`. Cells marked ✔ quote the documents. Cells marked ◐ and the "Proposed home" column are a reading of feature names and short descriptions, to be checked against the full feature texts.
+The Mybizz-Subs column is provisional until `mb-2-subs-concept.md` is approved.
 
-## 4. Matrix
+## 3. Global features
 
-| # | Feature | Mybizz-FDA | Mybizz-Subs | Mybizz-CS | Mybizz-Shop | Proposed home |
-|---|---|---|---|---|---|---|
-| **Common part** | | | | | | |
-| 1 | Accounts, roles, sign-in | ✔ F-01 | — | ✔ F-01 | ✔ | Global |
-| 2 | The Vault | ✔ (not numbered) | — | ✔ F-02 | ✔ | Global |
-| 3 | Registration, onboarding, setup | ◐ F-02 setup wizard | — | ✔ F-03 | ✔ | Global |
-| 4 | Dashboard and analytics | ✔ F-16 | — | ✔ F-04 | ✔ | Global |
-| 5 | Settings hub | ◐ F-03 business profile | — | ✔ F-05 | ✔ | Global |
-| 6 | Public website | ? | — | ✔ F-06 | ✔ | Global |
-| 7 | Homepage templates | ? | — | ✔ F-07 | ? | Global |
-| 8 | Landing pages | ? | — | ✔ F-08 | ✔ | Global |
-| 9 | Visual and media presentation | ? | — | ✔ F-09 | ✔ | Global |
-| 10 | CRM and contacts | ✔ F-12 | — | ✔ F-17 | ✔ | Global |
-| 11 | Email | ◐ F-04 email channel | — | ✔ F-18 | ✔ | Global |
-| 12 | Lead capture and marketing funnel | ◐ F-05 web form | — | ✔ F-19 | ✔ sequences | Global |
-| 13 | Tasks and automation | ◐ F-14 follow-up | — | ✔ F-20 | ? | Global |
-| 14 | Blog and content | ✖ | — | ✔ F-21 | ✔ | Global |
-| 15 | Clause Builder (legal documents) | ? | — | ✔ F-22 | ✔ adds 2 policies | Global |
-| 16 | Reviews | ✖ | — | ✔ F-23 | ✔ | Global |
-| 17 | Customer portal | ✖ (customers never sign in) | — | ✔ F-24 | ✔ | Global |
-| 18 | Sales pipeline, companies, quotes | ◐ pipeline view | — | ✔ F-35 | ? | ? |
-| 19 | Ease of use, in-app help, language | ✔ F-18, F-19 | — | ✔ F-25 | ✔ | Global |
-| 20 | AI assistance | ✔ F-15 (client's own key) | — | ✔ F-26 | ✔ | Global |
-| 21 | WhatsUp voice | ✖ | — | ✔ F-27 | ✔ | Global |
-| 22 | Data, backups, history | ✔ F-17 | — | ✔ F-29 | ✔ | Global |
-| 23 | Security and compliance | ✔ (not numbered) | — | ✔ F-30 | ✔ | Global |
-| 24 | Design system | ✔ (not numbered) | — | ✔ F-31 | ✔ | Global |
-| 25 | Help, support tickets, feedback | ◐ F-18 | — | ✔ F-32 | ✔ | Global |
-| 26 | Hosting | ✔ | — | ✔ F-33 | ✔ | Global |
-| 27 | Mybizz management app | ✔ F-21 | — | ✔ F-34 | ✔ | Global |
-| 28 | Demo apps | ◐ F-22 Mybizz's own front desk | — | ✔ F-36 | ✔ sample data | Global |
-| 29 | Plan, billing, referrals | ◐ F-20 (no referral) | — | ✔ F-37 | ✔ | Global |
-| **Money** | | | | | | |
-| 30 | Invoicing and payments | ✖ | — | ✔ F-15 | ✔ | Global |
-| 31 | System and display currencies | ✖ | — | ✔ F-16 | ✔ F-S12 | Global |
-| 32 | Built-in accounts | ✖ | — | ✔ F-28 | ✔ | Global |
-| **Selling module (Mybizz-CS and Mybizz-Shop)** | | | | | | |
-| 33 | Catalogue | ✖ | — | ✔ | ✔ F-S01 | Global |
-| 34 | Stock | ✖ | — | ✔ | ✔ F-S03 | Global |
-| 35 | Orders and counter sales | ✖ | — | ✔ | ✔ F-S07 | Global |
-| 36 | Collection and digital downloads | ✖ | — | ✔ | ✔ F-S08 (part) | Global |
-| **Mybizz-CS trade part** | | | | | | |
-| 37 | Service catalogue | ✖ | — | ✔ F-10 | ✖ | Mybizz-CS |
-| 38 | Bookings and scheduling | ◐ F-13 meeting booking | — | ✔ F-11 | ✖ | ? |
-| 39 | Orders for delivered work | ✖ | — | ✔ F-12 | ✖ | Mybizz-CS |
-| 40 | Session packages | ✖ | — | ✔ F-13 | ✖ | Mybizz-CS |
-| 41 | Time tracking | ✖ | — | ✔ F-14 | ✖ | Mybizz-CS |
-| **Mybizz-FDA only** | | | | | | |
-| 42 | Webchat, voice in webchat, WhatsApp, SMS channels | ✔ F-06 to F-09 | — | ✖ | ✖ | Mybizz-FDA |
-| 43 | Enquiry handling | ✔ F-10 | — | ✖ | ✖ | Mybizz-FDA |
-| 44 | Approval modes and action queue | ✔ F-11 | — | ✖ | ✖ | Mybizz-FDA |
-| **Mybizz-Shop only** | | | | | | |
-| 45 | Pricing, cart, checkout, storefront | ✖ | — | ✖ | ✔ F-S02, F-S04 to F-S06 | Mybizz-Shop |
-| 46 | Shipping and courier providers | ✖ | — | ✖ | ✔ F-S08 (part) | Mybizz-Shop |
-| 47 | Returns and refunds | ✖ | — | ✖ | ✔ F-S09 | Mybizz-Shop |
-| 48 | Tax, zones | ✖ | — | ? | ✔ F-S10, F-S12 | ? |
-| 49 | Discounts, product feeds, gift cards | ✖ | — | ✖ | ✔ F-S11, F-S15, F-S16 | Mybizz-Shop |
-| 50 | Credit accounts (pay on terms) | ✖ | — | ? | ✔ F-S13 | ? |
-| 51 | Legal terms and disputes | ✖ | — | ? | ✔ F-S14 | ? |
+| No. | Feature | Mybizz-FDA | Mybizz-Subs | Mybizz-CS | Mybizz-Shop |
+|---|---|---|---|---|---|
+| G-01 | Accounts, roles and sign-in | ✔ | ✔ | ✔ | ✔ |
+| G-02 | The Vault | ✔ | ✔ | ✔ | ✔ |
+| G-03 | Registration, onboarding and setup wizard | ◐ 1 | ✔ | ✔ | ✔ |
+| G-04 | Settings hub and business profile | ✔ | ✔ | ✔ | ✔ |
+| G-05 | Dashboard and analytics | ✔ | ✔ | ✔ | ✔ |
+| G-06 | Ease of use, tooltips, help videos and language | ✔ | ✔ | ✔ | ✔ |
+| G-07 | Help button, support tickets and feedback | ✔ | ✔ | ✔ | ✔ |
+| G-08 | Data, backups and history | ✔ | ✔ | ✔ | ✔ |
+| G-09 | Security and compliance | ✔ | ✔ | ✔ | ✔ |
+| G-10 | Design system | ✔ | ✔ | ✔ | ✔ |
+| G-11 | Hosting, with the Enterprise plan | ◐ 2 | ✔ | ✔ | ✔ |
+| G-12 | Mybizz management app | ✔ | ✔ | ✔ | ✔ |
+| G-13 | Plan, billing and referrals | ◐ 3 | ✔ | ✔ | ✔ |
+| G-14 | Demo and trial | ◐ 4 | ✔ | ✔ | ✔ |
+| G-15 | Sample data | ✖ | ✔ | ✔ | ✔ |
+| G-16 | CRM: contacts and leads | ✔ | ✔ | ✔ | ✔ |
+| G-17 | Sales pipeline, companies and quotes | ◐ 5 | ✔ | ✔ | ✔ |
+| G-18 | Email on Amazon SES | ◐ 6 | ✔ | ✔ | ✔ |
+| G-19 | Marketing email: sequences and broadcasts | ✖ 7 | ✔ | ✔ | ✔ |
+| G-20 | Lead capture forms | ◐ 8 | ✔ | ✔ | ✔ |
+| G-21 | Tasks, follow-up and automation | ◐ 9 | ✔ | ✔ | ✔ |
+| G-22 | AI layer and assists | ◐ 10 | ✔ | ✔ | ✔ |
+| G-23 | WhatsUp voice | ✖ | ✔ | ✔ | ✔ |
+| G-24 | Reviews and testimonials | ✖ | ✔ | ✔ | ✔ |
+| G-25 | Customer portal | ✖ 11 | ✔ | ✔ | ✔ |
+| G-26 | Clause Builder, legal acknowledgement and consent records | ◐ 12 | ✔ | ✔ | ✔ |
+| G-27 | Public website | ✖ 13 | ✔ | ✔ | ✔ |
+| G-28 | Landing pages | ✖ 13 | ✔ | ✔ | ✔ |
+| G-29 | Visual and media presentation | ✖ 13 | ✔ | ✔ | ✔ |
+| G-30 | Blog and content | ✖ 13 | ✔ | ✔ | ✔ |
+| G-31 | Booking and scheduling | ◐ 14 | ◐ 15 | ✔ | ✖ |
+| G-32 | Invoicing and payments | ✖ 16 | ✔ | ✔ | ✔ |
+| G-33 | Tax by Stripe Tax Basic | ✖ 16 | ✔ | ✔ | ✔ |
+| G-34 | System and display currencies | ✖ 16 | ✔ | ✔ | ✔ |
+| G-35 | Built-in accounts and accounting exports | ✖ 16 | ✔ | ✔ | ✔ |
+| G-36 | Stripe disputes | ✖ 16 | ✔ | ✔ | ✔ |
+| G-37 | Consumer protection rule sets | ✖ 16 | ✔ | ✔ | ✔ |
+| G-38 | Catalogue | ✖ 16 | ✔ | ✔ | ✔ |
+| G-39 | Stock | ✖ 16 | ✔ | ✔ | ✔ |
+| G-40 | Orders and counter sales | ✖ 16 | ✔ | ✔ | ✔ |
+| G-41 | Collection and digital downloads | ✖ 16 | ✔ | ✔ | ✔ |
+| G-42 | Shipping by Easyship | ✖ 16 | ◐ 17 | ✖ | ✔ |
 
-## 5. Findings
+## 4. Product features
 
-1. **Feature numbers clash.** Mybizz-CS numbers F-01 to F-37 and Mybizz-FDA numbers F-01 to F-22, so one number names different features (F-12 is "Orders for delivered work" in Mybizz-CS and "Contacts and leads" in Mybizz-FDA). Mybizz-Shop numbers F-S01 to F-S16. **Recommended fix:** one suite-wide feature register in `project-library-global`, giving each feature one number and one name in every application.
-2. **The common part is decided in the wrong place.** `mb-4-ecom-concept.md` states that the common part "is defined by the project template when Mybizz CS is finished". The common part is defined in `project-library-global`, and Mybizz-Shop is fully scoped before the Mybizz-CS build continues. No document lists the common part as such. **Recommended fix:** a common-part definition in `project-library-global/docs-platform`, and `mb-4-ecom-concept.md` corrected to point to it.
-3. **Undecided cells.** Thirteen cells are marked "?". **Recommended fix:** each is decided by the developer and recorded in this matrix.
-4. **Booking described twice.** Mybizz-FDA F-13 (booking) and Mybizz-CS F-11 (bookings and scheduling) are one feature. **Recommended fix:** one shared booking design in `project-library-global`, with Mybizz-FDA using a reduced form.
-5. **Payment terms split.** `mybizz-structure.md` states that any client may offer its customers terms (30 days on invoice). Mybizz-Shop places terms in F-S13 credit accounts, marked as Mybizz-Shop only. **Recommended fix:** payment terms on invoice become a common money feature; credit applications and credit limits stay in Mybizz-Shop.
-6. **Mybizz-Subs has no documents.** **Recommended fix:** its column is completed when Mybizz-Subs is scoped.
+| No. | Feature | Mybizz-FDA | Mybizz-Subs | Mybizz-CS | Mybizz-Shop |
+|---|---|---|---|---|---|
+| FDA-01 to FDA-07 | Mybizz-FDA features | ✔ | ✖ | ✖ | ✖ |
+| SUB-01 to SUB-04 | Mybizz-Subs features | ✖ | ✔ | ✖ | ✖ |
+| CS-01 to CS-05 | Mybizz-CS features | ✖ | ✖ | ✔ | ✖ |
+| SHOP-01 to SHOP-12 | Mybizz-Shop features | ✖ | ✖ | ✖ | ✔ |
+
+## 5. Notes
+
+1. A setup wizard of no more than 15 minutes, ending on a live front desk; no domain, brand palette or payment steps.
+2. Mybizz-FDA runs on a shared server only; the Enterprise plan is for platform applications.
+3. £45 a month, no annual plan, no referral concession.
+4. Mybizz's own front desk on mybizz.live is the trial; there is no demo app.
+5. Fixed pipeline stages (New enquiry to Won or Lost, plus Stalled); no companies, deals or quotes.
+6. Forwarding mode: the client forwards enquiries to a unique inbound address; replies go out from the client's verified domain, or from a Mybizz-FDA address with the client's reply address.
+7. One to one only: sending to a list is impossible by design (Mybizz-FDA Hard Rule 1).
+8. The web form, placed on the client's own website by one line of code.
+9. One-to-one follow-up on the same conversation, stopping on reply, opt-out or the set number of attempts.
+10. The client's own OpenRouter key; voice transcription on Mybizz's Groq account.
+11. Customers never sign in to Mybizz-FDA.
+12. The client's Privacy Policy and Terms, published on the instance's own public pages and linked from the web form and webchat; no cookie banner, because Mybizz-FDA serves no client website.
+13. Mybizz-FDA serves no client website; the web form and webchat are placed on the client's own website.
+14. Meetings only: meeting types, working hours, buffers and booking links per team member and for the company; no rooms, equipment, group sessions, deposits or payment at booking.
+15. Classes and group sessions for members; the full scope is set by `mb-2-subs-concept.md`.
+16. Mybizz-FDA takes no payments (Mybizz-FDA Hard Rule 2).
+17. Subscription boxes sent to members on each renewal, and selling-module orders posted to members.

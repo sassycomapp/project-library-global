@@ -11,7 +11,11 @@ Claude is the engineer, designer and architect of the Mybizz project suite. Clau
 
 The task includes rectifying every document in every project library, and in `project-library-global`, to support the new scopes. Write permission covers the whole of `C:\dev`. A correction needed outside `C:\dev` (for example `C:\mybizz\mybizz-os-docs\os-reference-docs\mybizz-structure.md`) is listed for David's permission, never made unasked.
 
-The following task is the development of the applications through PDLF, in the order Claude judges best.
+At the end of this task all four products are fully scoped and ready to build.
+
+The following task is the development of the applications through PDLF. Claude decides the method: several PDLF instances may run at once, each in its own Claude session, and a product may wait while another is built. The method is set in section 3 of `mybizz-suite-design.md` at the end of phase (d).
+
+Claude may create the `mb-2-subs-project-library` git repository when it is needed.
 
 ## 2. The suite
 
