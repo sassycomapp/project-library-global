@@ -1,7 +1,7 @@
 ---
 title: "adr-onboarding-vs-settings-boundary"
 doc-id: "mb-43ac2971"
-updated: "2026-12-09"
+updated: "2026-12-11"
 ---
 
 # Onboarding vs. Settings Boundary
@@ -32,6 +32,6 @@ Ratified
 
 ## Related Documents
 - `adr-onboarding-finality.md`
-- `adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md`
+- `adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md`
 - `adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md`
 - `adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md`

@@ -1,6 +1,6 @@
 ---
 title: "stripe-config"
-updated: "2026-12-10"
+updated: "2026-12-11"
 doc-id: "mb-8c705cc6"
 ---
 
@@ -12,27 +12,26 @@ The single home of every Stripe setting, value and control in Mybizz CS and Mybi
 
 | Setting | Value | Authority |
 |---|---|---|
-| Online payment provider | Stripe, nothing else | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md) |
+| Online payment provider | Stripe, nothing else | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) |
 | Stripe account model | The `Client`'s own direct Stripe account; no Stripe Connect, no OAuth, no platform account | [[[default:adr-global/adr-stripe-direct-client-account-without-connect]]](C:/dev/project-library-global/adr-global/adr-stripe-direct-client-account-without-connect.md) |
 | Integration library | Official `stripe` Python package, `stripe.StripeClient` per request; Anvil's Stripe service never used | [[[default:adr-global/adr-stripe-official-python-library-not-anvil-stripe-service]]](C:/dev/project-library-global/adr-global/adr-stripe-official-python-library-not-anvil-stripe-service.md) |
 | Stripe API version | The Stripe API version current when App 2's Stripe integration is first built, pinned in code and on the webhook endpoint; changed only by the developer's decision | This document |
 | `stripe` package version | The version current at the same first build, pinned in the server environment; changed only by the developer's decision | This document |
-| Stripe Tax | Mandatory for every sale, online and offline | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md) |
-| Stripe Tax Complete, Taxually | The `Client`'s own choice, bought and managed in the `Client`'s Stripe Dashboard; never switched on by Mybizz | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md) |
-| Ways to pay | Online by Stripe Checkout; counter by QR code to Stripe Checkout or by Stripe smart reader; cash, cheque and bank transfer recorded by hand | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) |
-| Not offered | Tap to Pay, Stripe bank transfers (customer balance), Payment Links, Stripe Billing subscriptions, Stripe Adaptive Pricing | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md), [[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md) |
+| Stripe Tax | Mandatory for every sale, online and offline | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) |
+| Stripe Tax plan | Stripe Tax Basic only; Mybizz does not offer, set up or rely on Stripe Tax Complete | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) |
+| Ways to pay | Online by Stripe Checkout; counter by QR code to Stripe Checkout; cash and bank transfer recorded by hand; Mybizz-Subs memberships also by Stripe Direct Debit through Stripe Billing | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) |
+| Not offered | Card readers (Stripe Terminal), Tap to Pay, Stripe bank transfers (customer balance), Payment Links, Stripe Adaptive Pricing; Stripe Billing outside Mybizz-Subs | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md), [[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md) |
 
 ## 2. Client establishment zones
 
-| Zone | Countries (ISO 3166-1 alpha-2) | Stripe card reader |
-|---|---|---|
-| United Kingdom | `GB` | Yes |
-| European Union | `AT`, `BE`, `BG`, `HR`, `CY`, `CZ`, `DK`, `EE`, `FI`, `FR`, `DE`, `GR`, `HU`, `IE`, `IT`, `LV`, `LT`, `LU`, `MT`, `NL`, `PL`, `PT`, `RO`, `SK`, `SI`, `ES`, `SE` | Yes, except `GR` |
-| United States | `US` | Yes |
-| Canada | `CA` | Yes |
+| Zone | Countries (ISO 3166-1 alpha-2) |
+|---|---|
+| United Kingdom | `GB` |
+| European Union | `AT`, `BE`, `BG`, `HR`, `CY`, `CZ`, `DK`, `EE`, `FI`, `FR`, `DE`, `GR`, `HU`, `IE`, `IT`, `LV`, `LT`, `LU`, `MT`, `NL`, `PL`, `PT`, `RO`, `SK`, `SI`, `ES`, `SE` |
+| United States | `US` |
+| Canada | `CA` |
 
 - A `Client`'s `tax_country` is one of these countries. The Stripe account `country` equals `tax_country`.
-- A card reader takes payments only in the local currency of the reader's country.
 
 ## 3. Credentials
 
@@ -63,7 +62,6 @@ The `Owner` creates the key in the Stripe Dashboard with exactly these permissio
 |---|---|---|
 | Account (own account) | Read | Account status (section 5) |
 | Checkout Sessions | Write | Online and QR payments |
-| PaymentIntents | Write | Card-reader payments |
 | Charges | Read | Charge and fee details |
 | Balance transactions | Read | Amount received, fee, actual rate |
 | Refunds | Write | Refunds |
@@ -71,10 +69,13 @@ The `Owner` creates the key in the Stripe Dashboard with exactly these permissio
 | Customers | Write | Customer on Checkout Sessions |
 | Payouts | Read | Payout stamping |
 | Webhook Endpoints | Write | Endpoint creation and removal |
-| Tax Calculations and Tax Transactions | Write | Tax for card-reader and offline sales; reversals |
+| Tax Calculations and Tax Transactions | Write | Tax for offline sales; reversals |
 | Tax Settings | Read | Stripe Tax status |
 | Tax Registrations | Read | Registrations list |
-| Terminal Locations and Readers | Write | Card readers, only where the `Client` uses one |
+| Products and Prices | Write | Mybizz-Subs only: membership plans |
+| Subscriptions | Write | Mybizz-Subs only: memberships |
+| Invoices | Read | Mybizz-Subs only: Stripe Billing invoices |
+| Customer portal | Write | Mybizz-Subs only: card and Direct Debit updates, cancellation |
 
 ## 4. Webhooks
 
@@ -87,8 +88,10 @@ The `Owner` creates the key in the Stripe Dashboard with exactly these permissio
 |---|---|
 | `checkout.session.completed`, `checkout.session.async_payment_succeeded` | Finalise the booking, order or package; issue the Paid Invoice; mark a paid invoice paid |
 | `checkout.session.async_payment_failed`, `checkout.session.expired` | Release held stock; mark the payment failed or the session expired |
-| `payment_intent.succeeded` | Expand `latest_charge.balance_transaction`; record `system_amount`, `fee`, `actual_rate`; status `awaiting_conversion` when the balance is not in the system currency; for a card-reader sale, record the Stripe Tax transaction |
-| `payment_intent.payment_failed` | Record the failure; show it at the counter screen for a card-reader sale |
+| `payment_intent.succeeded` | Expand `latest_charge.balance_transaction`; record `system_amount`, `fee`, `actual_rate`; status `awaiting_conversion` when the balance is not in the system currency |
+| `payment_intent.payment_failed` | Record the failure |
+| `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted` | Mybizz-Subs: update the membership's status and period; write a `membership_events` row |
+| `invoice.paid`, `invoice.payment_failed` | Mybizz-Subs: record the period's charge in `membership_charges` and the payment in the books; on failure, mark the membership `past_due` and send the card-update link |
 | `charge.refunded` | Record the refund, issue a Credit Note, reverse the tax where the sale was recorded by the Stripe Tax API |
 | `charge.dispute.created` | Record the chargeback and dispute fee; alert the `Owner` with the evidence deadline |
 | `charge.dispute.closed` | Won: record the reinstated funds. Lost: finalise the chargeback, issue a Credit Note, reverse the tax |
@@ -107,7 +110,7 @@ The `Owner` creates the key in the Stripe Dashboard with exactly these permissio
 
 ## 6. Online payment availability
 
-Online and counter card payment is available only while every condition holds. Any failed condition stops card payment at once and shows its notice; cash, cheque and bank transfer stay available.
+Online and counter card payment is available only while every condition holds. Any failed condition stops card payment at once and shows its notice; cash and bank transfer stay available.
 
 | # | Condition | Notice when failed |
 |---|---|---|
@@ -148,8 +151,8 @@ A performance location is passed only where the line's tax code permits one.
 | Sale | Recorded by |
 |---|---|
 | Paid online or by QR code, with automatic tax | Stripe Checkout itself |
-| Card-reader sale | `App4`: Tax Calculation before the payment, Tax Transaction on `payment_intent.succeeded` |
-| Invoice issued before payment (cash, cheque, bank transfer, later card) | `App4`: Tax Calculation and Tax Transaction at invoice issue; a later Checkout payment of that invoice has automatic tax off |
+| Mybizz-Subs membership charge by Stripe Billing | Stripe Billing itself, with automatic tax |
+| Invoice issued before payment (cash, bank transfer, later card) | `App4`: Tax Calculation and Tax Transaction at invoice issue; a later Checkout payment of that invoice has automatic tax off |
 | Credit Note against an `App4`-recorded sale | `App4`: Tax Transaction reversal |
 
 ### 7.4 Onboarding tax question
@@ -164,9 +167,7 @@ A performance location is passed only where the line's tax code permits one.
 |---|---|
 | QR code payment | Always available while section 6 holds |
 | QR Checkout Session expiry | 30 minutes |
-| Card reader integration | Server-driven; Stripe smart readers supported by Stripe in the `Client`'s country |
-| Terminal Location | One per `Client` address where a reader is used, created by `App4` from that address |
-| Card reader required | No; the `Client` buys one if it chooses |
+| Card readers | Not used |
 
 ## 9. Settings page controls (Payment Gateway tab)
 
@@ -191,9 +192,6 @@ Role: `Owner` only. Every action marked with a second factor asks for a fresh au
 |---|---|---|---|---|---|
 | Mode | Switch: Test / Live, second factor | `payment_config.test_mode` | Test | Live allowed only when a live key passes section 6 | Shows N-15, then switches every Stripe call and webhook to that mode |
 | Card payment status | Read-only status | Section 6 | Unavailable | Always shown | Available or Unavailable with the notice |
-| Card readers | Read-only list | Stripe Terminal Readers | Empty | Key entered | Lists readers with location and online state |
-| Add card reader | Action button | `Owner` enters the reader's registration code and chooses an address | None | Card payment available and reader supported in the `Client`'s country; otherwise disabled with N-14 | Creates the Terminal Location if needed and registers the reader |
-| Remove card reader | Action button, confirmation | Stripe | None | A reader is listed | Deletes the reader in Stripe |
 
 ### 9.3 Tax
 
@@ -205,7 +203,7 @@ Role: `Owner` only. Every action marked with a second factor asks for a fresh au
 | Home registration answer | Read-only text | `home_tax_registered` | From onboarding | Always | Shows the onboarding answer |
 | Coverage warnings | Informational notice | Section 7 and Stripe Tax coverage | None | Always | N-12 for each item type sold where Stripe Tax calculates no tax, and for each zone with no active registration |
 | Manage tax in Stripe | Link | Fixed `https://dashboard.stripe.com/tax` | None | Always | Opens Stripe Tax settings and registrations |
-| Tax Complete and Taxually | Informational notice | Fixed text N-13 | Shown | Always | Explains the optional services and links to Stripe Tax settings |
+| Tax responsibility | Informational notice | Fixed text N-13 | Shown | Always | States that Mybizz works only with Stripe Tax Basic and that registration, returns and payment of tax are the `Client`'s own responsibility |
 
 ### 9.4 Selling destinations
 
@@ -233,4 +231,4 @@ No other Stripe control exists in Mybizz. Payment methods shown in Checkout are 
 | Fresh second factor | Key entry, key replacement, mode switch, disconnect |
 | Logging | Keys and secrets never logged; every Stripe settings change written to `activity_log` with the `Owner` and time |
 | Masking | A stored key shows as `***` and is never sent to the browser |
-| Card data | Never handled by Mybizz; Stripe-hosted Checkout and Stripe readers only |
+| Card data | Never handled by Mybizz; Stripe-hosted Checkout and the Stripe customer portal only |

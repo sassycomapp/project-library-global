@@ -1,7 +1,7 @@
 ---
 title: "spec-accounting-implementation"
 doc-id: "mb-2f8dfea3"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 # Accounting Implementation (Specification)
 
@@ -116,7 +116,7 @@ Rows are immutable. A repeated ingestion of the same `(source, rate_date, curren
 | Column | Rule |
 |---|---|
 | `kind` | `payment`, `refund` or `chargeback` |
-| `method` | `stripe`, `bank_transfer`, `cheque` or `cash` |
+| `method` | `stripe`, `direct_debit`, `bank_transfer` or `cash` |
 | `status` | `pending`, `succeeded`, `awaiting_conversion` or `failed` |
 | `currency` | ISO 4217 customer currency |
 | `amount` | Minor-unit integer |
@@ -212,7 +212,7 @@ All service modules are server-side. No form performs money arithmetic.
 
 1. Expand `latest_charge.balance_transaction` on `payment_intent.succeeded`, then record `system_amount`, `fee`, `actual_rate` and `balance_transaction_id`.
 2. Set `status = 'awaiting_conversion'` when the balance transaction currency differs from `system_currency`, until the actual conversion is entered.
-3. For an offline settlement, the Owner or Manager opens the issued invoice, records the method (`bank_transfer`, `cheque` or `cash`), settlement date, reference and actual `system_currency` amount, then the payment service writes the row, and updates the invoice status. The sale was recorded in Stripe Tax when the invoice was issued.
+3. For an offline settlement, the Owner or Manager opens the issued invoice, records the method (`bank_transfer` or `cash`), settlement date, reference and actual `system_currency` amount, then the payment service writes the row, and updates the invoice status. The sale was recorded in Stripe Tax when the invoice was issued.
 4. Compute realised exchange gain or loss only at final settlement:
    - Payment: `settled_system_amount − (invoice_system_amount × payment_amount ÷ invoice_total_amount)`.
    - Refund or chargeback: `(original_payment_system_amount × refund_amount ÷ original_payment_amount) − refund_system_amount`.

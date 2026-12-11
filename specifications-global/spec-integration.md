@@ -1,7 +1,7 @@
 ---
 title: "spec-integration"
 doc-id: "mb-a1d9a710"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 # Mybizz — Integration Specification
 
@@ -142,7 +142,7 @@ Events and their actions are defined in [[[default:docs-platform/stripe-config]]
 
 ## 4. Stripe Only
 
-Stripe is the sole online payment gateway. No other online gateway is permitted ([[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md)).
+Stripe is the sole online payment gateway. No other online gateway is permitted ([[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md)).
 
 ---
 
@@ -159,7 +159,7 @@ def refund_payment(payment_id, amount=None) -> dict
 
 **Currency:** the customer pays in the displayed currency, set by the storefront display mode: system currency, one nominated currency, or the currency of the customer's region. Stripe converts to the system currency at capture. Stripe Adaptive Pricing is not used. Refunds are paid in the currency of the payment ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)).
 
-**Offline payments:** the Owner or a Manager records a `bank_transfer`, `cheque` or `cash` payment with its date, reference and the system-currency amount received. Every sale is recorded in Stripe Tax exactly once: Stripe Checkout with automatic tax records an online sale and its Stripe refunds by itself; an invoice issued before payment is recorded by the application at issue (`POST /v1/tax/transactions/create_from_calculation`), and any Checkout session that pays it has automatic tax off; a credit note against an application-recorded sale is reversed with `POST /v1/tax/transactions/create_reversal`.
+**Offline payments:** the Owner or a Manager records a `bank_transfer` or `cash` payment with its date, reference and the system-currency amount received. Every sale is recorded in Stripe Tax exactly once: Stripe Checkout with automatic tax records an online sale and its Stripe refunds by itself; an invoice issued before payment is recorded by the application at issue (`POST /v1/tax/transactions/create_from_calculation`), and any Checkout session that pays it has automatic tax off; a credit note against an application-recorded sale is reversed with `POST /v1/tax/transactions/create_reversal`.
 
 **Accounting:** every payment, refund and chargeback is one row in the payments table. Each row holds `kind`, `method`, `status`, `amount` and `currency`, `system_amount` (the actual amount from Stripe's balance transaction or the bank), `actual_rate`, `fee` and `realised_fx_gain_loss`. The fee is shown as an expense, and realised exchange gains and losses on their own profit and loss line ([[[default:adr-global/adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss]]](C:/dev/project-library-global/adr-global/adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md)).
 

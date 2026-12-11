@@ -1,16 +1,16 @@
 ---
 title: "stripe-explainer"
-updated: "2026-12-10"
+updated: "2026-12-11"
 doc-id: "mb-1bea241b"
 ---
 
 # Stripe Explainer
 
-How Mybizz CS and Mybizz Shop take payments and handle tax, and why the design is built this way. Settings and values are in [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md); the technical working is in [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md).
+How Mybizz-Subs, Mybizz-CS and Mybizz-Shop take payments and handle tax, and why the design is built this way. Settings and values are in [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md); the technical working is in [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md).
 
 ## 1. What the system is
 
-Every `Client` of Mybizz CS or Mybizz Shop takes card payments through Stripe and has tax worked out by Stripe Tax. Stripe is the one online payment provider. Mybizz Front Desk Assistant takes no payments.
+Every `Client` of Mybizz-Subs, Mybizz-CS or Mybizz-Shop takes card payments through Stripe and has tax worked out by Stripe Tax. Stripe is the one online payment provider. Mybizz Front Desk Assistant takes no payments.
 
 ## 2. Why Stripe, and only Stripe
 
@@ -36,16 +36,15 @@ Every `Client` of Mybizz CS or Mybizz Shop takes card payments through Stripe an
 |---|---|
 | Online | The `Customer` pays on Stripe's own secure Checkout page |
 | At the counter, by QR code | The screen shows a QR code; the `Customer` scans it and pays on the `Customer`'s own phone. No hardware needed |
-| At the counter, by card reader | An optional Stripe card reader, bought by the `Client`, takes the card |
-| Cash, cheque, bank transfer | A team member records the payment; bank transfers go to the `Client`'s own account shown on the invoice |
+| Cash, bank transfer | A team member records the payment; bank transfers go to the `Client`'s own account shown on the invoice |
 
-Tap to Pay on a phone is not offered, because it needs a phone app and Mybizz runs in the web browser.
+Card readers are not used. Tap to Pay on a phone is not offered, because it needs a phone app and Mybizz runs in the web browser. Mybizz-Subs members may also pay their membership by Stripe Direct Debit (Bacs, SEPA, ACH or pre-authorised debit).
 
 ## 6. What is sold
 
 - Mybizz CS and Mybizz Shop share one selling module: a catalogue, stock, orders, counter sales, collection and downloads. A studio can sell products from its shelf next to its classes; a consultant can sell learning materials; a content creator can sell downloads next to service packages.
 - Posting goods to `Customers` is a Mybizz Shop feature.
-- Recurring subscriptions are not part of Mybizz CS or Mybizz Shop. A service contract is sold as a package, a fixed-price order or a quote.
+- Recurring subscriptions belong to Mybizz-Subs, which charges them by Stripe Billing on the `Client`'s own account. In Mybizz-CS and Mybizz-Shop a service contract is sold as a package, a fixed-price order or a quote.
 
 ## 7. How tax works
 
@@ -55,16 +54,11 @@ Tap to Pay on a phone is not offered, because it needs a phone app and Mybizz ru
 
 ## 8. What Stripe Tax does, and what it does not
 
-| Stripe Tax Basic (always on) | Stripe Tax Complete (the `Client`'s choice) |
-|---|---|
-| Works out and adds the tax on each sale | Everything in Tax Basic |
-| Watches sales against registration thresholds and warns the `Client` | Registers the `Client` in some countries |
-| Keeps the tax record and reports | Files returns in some countries, through Stripe or partners such as Taxually |
-| Charges 0.5% of sales where registered (UK pricing) | From £70 a month on a 1-year contract (UK pricing) |
+Mybizz works only with Stripe Tax Basic. Mybizz does not offer, set up or rely on Stripe Tax Complete.
 
+- Stripe Tax Basic works out and adds the tax on each sale, watches sales against registration thresholds and warns the `Client`, and keeps the tax record and reports. It charges 0.5% of sales where the `Client` is registered (UK pricing).
 - Stripe calculates tax only where the `Client` has told Stripe it is registered. Where the `Client` is not registered, Stripe charges no tax, and no error appears. Mybizz therefore asks at onboarding whether the business is registered, and warns in Settings.
-- Neither plan gives tax advice, and Tax Basic never registers, files or pays tax. Registration, returns and payment remain the `Client`'s responsibility unless the `Client` buys a service that does them.
-- Taxually is a separate company with its own terms and account, reached through Tax Complete. It is never part of Tax Basic.
+- Stripe Tax gives no tax advice and never registers, files or pays tax. Tax registration, returns and payment are the `Client`'s own responsibility.
 
 ## 9. Where Clients can sell
 

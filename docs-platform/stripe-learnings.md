@@ -1,6 +1,6 @@
 ---
 title: "stripe-learnings"
-updated: "2026-12-10"
+updated: "2026-12-11"
 doc-id: "mb-6bc3fcf3"
 ---
 
@@ -45,6 +45,8 @@ Verified knowledge about the Stripe implementation in Mybizz `App4` instances. E
 
 ### 1.4 Stripe Tax plans (United Kingdom pricing page)
 
+Mybizz works only with Stripe Tax Basic. The Tax Complete and partner facts below are kept as research; Mybizz does not offer, set up or rely on them.
+
 1. **Tax Basic:**
    - No-code use (Checkout, Billing, Invoicing, Payment Links): 0.5% per transaction where the account is registered to collect tax.
    - API use: 40p per transaction including 10 calculation calls, then 4p per further calculation call.
@@ -70,14 +72,13 @@ These points in [[[default:docs-platform/mybizz-stripe-research]]](C:/dev/projec
 1. **Sections 8.1, 8.3, 9.1 and 9.4 (Anvil Stripe service settings page as the connection method):** that method is Stripe Connect through Anvil's platform and is not used.
 2. **Sections 8.3, 9.3 and 17.1 (secret key in Anvil App Secrets or an instance secrets manager):** the key is held in the Vault.
 3. **Sections 6.4 and 10.3 (no calculation without registration):** Stripe returns zero tax without an error, so the gap is silent unless Settings warns the `Client`.
+4. **Stripe Tax Complete, partner filing services and Stripe Terminal card readers:** Mybizz works only with Stripe Tax Basic and uses no card readers.
 
 ## 3. Unverified items
 
 1. **Retrieving the account's own object.** The documented endpoint is `GET /v1/accounts/{id}`. Retrieving the account's own object with its own restricted key (`GET /v1/account`) is to be confirmed in Stripe test mode, together with the restricted-key permission it needs.
-2. **Tax Complete for EU and Canadian Clients.** The UK pricing page sells Tax Complete in GBP. Purchase availability for `Clients` established in the EU or Canada is to be confirmed in a Stripe Dashboard for each region.
-3. **Taxually coverage.** Taxually's country and product coverage list was not read. Stripe Tax calculation coverage and Taxually registration coverage differ.
-4. **Webhook secret after creation.** Stripe's webhooks page shows the signing secret can be revealed later in the Dashboard. `App4` stores it at creation regardless.
-5. **Other general digital codes.** Stripe's tax code list was read verbatim only in part. More specific digital codes (downloadable goods, software) exist and are chosen by the `Client` per item.
+2. **Webhook secret after creation.** Stripe's webhooks page shows the signing secret can be revealed later in the Dashboard. `App4` stores it at creation regardless.
+3. **Other general digital codes.** Stripe's tax code list was read verbatim only in part. More specific digital codes (downloadable goods, software) exist and are chosen by the `Client` per item.
 
 ## 4. Sources
 

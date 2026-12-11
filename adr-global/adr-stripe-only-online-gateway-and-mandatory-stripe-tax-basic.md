@@ -1,10 +1,10 @@
 ---
-title: "adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation"
+title: "adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic"
 doc-id: "mb-6278d6fd"
-updated: "2026-12-09"
+updated: "2026-12-11"
 ---
 
-# Stripe-Only Online Gateway, Mandatory Stripe Tax and Optional Stripe Tax Complete
+# Stripe-Only Online Gateway and Mandatory Stripe Tax Basic
 
 ## Status
 Ratified
@@ -16,9 +16,9 @@ Ratified
 ## Decision
 1. **Single Online Payment Gateway:**
    - Stripe Payments and Stripe Checkout constitute the sole online payment gateway across all `App4` instances; no other online gateway is permitted.
-   - `App4` continues to support manual offline payments (`bank_transfer`, `cheque`, `cash`) and commercial payment terms (e.g., Net 30 on invoice).
-2. **Mandatory Stripe Tax; optional Stripe Tax Complete:**
-   - Every `Client` must connect its own Stripe account (`settlement_currency == system_currency`) and activate **Stripe Tax** for all online and offline sales. **Stripe Tax Complete** is the `Client`'s own choice.
+   - `App4` continues to support manual offline payments (`bank_transfer`, `cash`) and commercial payment terms (e.g., Net 30 on invoice).
+2. **Mandatory Stripe Tax Basic:**
+   - Every `Client` must connect its own Stripe account (`settlement_currency == system_currency`) and activate **Stripe Tax** for all online and offline sales. Mybizz works only with Stripe Tax Basic; Mybizz does not offer, set up or rely on Stripe Tax Complete.
    - Every sale is recorded in Stripe Tax exactly once: Stripe Checkout with automatic tax records an online sale and its Stripe refunds by itself; an invoice issued before payment is recorded by the application at issue (`POST /v1/tax/transactions/create_from_calculation`), and any Checkout session that pays it has automatic tax off; a credit note against an application-recorded sale is reversed with `POST /v1/tax/transactions/create_reversal`.
    - `App2` maintains zero custom tax-rate tables and zero custom nexus/threshold calculation tables.
 
@@ -30,4 +30,4 @@ Ratified
 - *Stripe Tax documentation* (Checkout automatic tax, Tax Transactions API, threshold monitoring).
 
 ## Justification
-- Restricting online payment to one gateway eliminates foreign-balance holding ambiguities and duplicate webhook infrastructure. Mandating Stripe Tax moves rate maintenance, threshold tracking and B2B tax-ID validation to a tax processor. Tax filing is the `Client`'s responsibility, with Stripe Tax Complete available to the `Client`.
+- Restricting online payment to one gateway eliminates foreign-balance holding ambiguities and duplicate webhook infrastructure. Mandating Stripe Tax moves rate maintenance, threshold tracking and B2B tax-ID validation to a tax processor. Tax registration, returns and payment are the `Client`'s own responsibility.

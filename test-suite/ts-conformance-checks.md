@@ -1,6 +1,6 @@
 ---
 title: "ts-conformance-checks"
-updated: "2026-12-09"
+updated: "2026-12-11"
 doc-id: "mb-dd7a358e"
 ---
 # Test Suite — Conformance Checks
@@ -44,7 +44,7 @@ Every binding rule in Mybizz's global ADRs, specifications, policies and securit
 | Payments | The server sets every amount; card data never touches the app | [[[default:security-global/threat-models/sec-payment-manipulation]]](C:/dev/project-library-global/security-global/threat-models/sec-payment-manipulation.md); [[[default:security-global/cloud/sec-payment-gateway-trust-boundary]]](C:/dev/project-library-global/security-global/cloud/sec-payment-gateway-trust-boundary.md) | IN-06, SC-10 |
 | Finance | One database per client; App 2 carries no client data | [[[default:adr-global/adr-single-tenant-database-isolation-and-repository-hierarchy]]](C:/dev/project-library-global/adr-global/adr-single-tenant-database-isolation-and-repository-hierarchy.md) | ST-06, SC-14 |
 | Finance | Common financial tables never link to trade tables | [[[default:adr-global/adr-strict-one-way-schema-dependency]]](C:/dev/project-library-global/adr-global/adr-strict-one-way-schema-dependency.md) | ST-15 |
-| Finance | Stripe only, with Stripe Tax; no tax-rate tables in the app | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md) | SC-10, IN-06 |
+| Finance | Stripe only, with Stripe Tax; no tax-rate tables in the app | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) | SC-10, IN-06 |
 | Finance | System currency derived from tax country and fixed; three storefront display modes | [[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md) | LG-04, LG-14 |
 | Finance | Tax-inclusive or exclusive display by buyer; country locked before checkout | [[[default:adr-global/adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock]]](C:/dev/project-library-global/adr-global/adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md) | LG-10 |
 | Finance | Official exchange rate source per tax country | [[[default:adr-global/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation]]](C:/dev/project-library-global/adr-global/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md) | LG-08 |

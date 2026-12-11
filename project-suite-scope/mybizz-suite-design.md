@@ -27,18 +27,28 @@ doc-id: "mb-d1fbfa7e"
 5. **The selling module** (G-38 to G-41: catalogue, stock, orders and counter sales, collection and downloads) is used by Mybizz-Subs, Mybizz-CS and Mybizz-Shop. **Shipping** (G-42) is used by Mybizz-Subs (subscription boxes) and Mybizz-Shop. Carts, the storefront and the other shop-only features stay in Mybizz-Shop.
 6. **Recurring billing** belongs to Mybizz-Subs alone (SUB-02). Mybizz-CS and Mybizz-Shop sell services, packages, orders and quotes, never subscriptions.
 
-## 3. Order of work
+## 3. Order of work and build method
 
 1. **Scoping.** All four products are scoped in full, and the one schema is completed, before the Mybizz-CS build resumes.
-2. **Build.** Mybizz-CS is built to completion and shelved. Mybizz-FDA is then built, taking each global feature's design, and the proven code of Mybizz-CS's App 1, as its starting point.
+2. **Build.** Mybizz-CS is built to completion and shelved. Mybizz-FDA is built alongside it, taking each global feature's design, and the proven code of Mybizz-CS's App 1, as its starting point (section 3.1).
 3. **Launch.** Mybizz-FDA launches first. Mybizz-CS launches next.
 4. **Then:** Mybizz-Shop is developed and launched, then Mybizz-Subs.
+
+### 3.1 Build method
+
+1. **One PDLF instance per application.** Each application is built by its own PDLF run in its own Claude session. A session writes only to its own application's repositories.
+2. **At most two builds at once:** Mybizz-CS and Mybizz-FDA. Two keeps every build reviewable by David and within the token budget.
+3. **Mybizz-CS resumes first.** It applies its schema migration (`schema-migration-log.md`, rows of 2026-12-08 and 2026-12-11), then continues its PDLF run where it stopped. Each global feature it finishes, with its tests passing, becomes the reference code for that feature.
+4. **Mybizz-FDA runs alongside.** It enters PDLF at Step 3 and builds its own features (FDA-01 to FDA-07) at once, because they depend on no other application. It builds each global feature after Mybizz-CS has finished that feature, by copying Mybizz-CS's code into its own App 1 and reducing it to the form `mb-1-fda-concept.md` states. No code is shared at runtime.
+5. **Mybizz-Shop starts when Mybizz-CS is complete**, taking the common part and the selling module from Mybizz-CS's code in the same way. **Mybizz-Subs starts when Mybizz-Shop is complete**, because it also takes shipping (G-42) from Mybizz-Shop.
+6. **One home for every global change.** A build that finds a global design must change writes the change to `project-library-global` first (feature register, suite design, schema), as one change at a time, then applies it to its own application. Every other application takes the change at its next release. Once any client instance is live, schema changes are additive only (section 4).
+7. **Commits.** Each session leaves its repositories at a clean stopping point; David runs `commit-all.sh` only while no session is writing.
 
 ## 4. One schema
 
 1. `authoritative-schema.md` holds every table and column of every product. Each table belongs to one global feature or one product feature, named in the schema by its register number.
 2. Each product selects the tables and columns it uses, in its own `docs-local/{slug}-schema-scope.md`. A table is identical in every product that selects it.
-3. The schema is complete before the Mybizz-CS build resumes, because a client instance's tables cannot be changed after go-live.
+3. The schema is complete before the Mybizz-CS build resumes. After go-live, a release may only add tables and optional columns; it never removes, renames or retypes a table or column, because each client's App Server applies the change to that client's own database at the next start, and a breaking change would destroy data or stop every instance at once (decision 6, `spec-deployment.md` section 5). The design aims for a schema that needs no change after go-live.
 
 ## 5. Common design rules
 

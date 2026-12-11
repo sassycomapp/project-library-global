@@ -1,6 +1,6 @@
 ---
 title: "adr-stripe-direct-client-account-without-connect"
-updated: "2026-12-10"
+updated: "2026-12-11"
 doc-id: "mb-d570cc9b"
 ---
 
@@ -47,7 +47,7 @@ Ratified
 - A direct account keeps funds, liability and Stripe's contractual relationship entirely with the `Client`, matching the single-tenant model. A restricted key limits the damage of a leaked key to the permissions Mybizz needs. Deriving every status from Stripe prevents an `App4` instance from offering payment that Stripe would decline.
 
 ## Related Documents
-- [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md)
+- [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md)
 - [[[default:adr-global/adr-stripe-official-python-library-not-anvil-stripe-service]]](C:/dev/project-library-global/adr-global/adr-stripe-official-python-library-not-anvil-stripe-service.md)
 - [[[default:adr-global/adr-payment-security-boundary-vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md)
 - [[[default:adr-global/adr-onboarding-vs-settings-boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md)

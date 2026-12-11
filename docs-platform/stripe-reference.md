@@ -1,6 +1,6 @@
 ---
 title: "stripe-reference"
-updated: "2026-12-10"
+updated: "2026-12-11"
 doc-id: "mb-29eb542f"
 ---
 
@@ -12,7 +12,7 @@ How, where and when the Stripe implementation works in Mybizz CS and Mybizz Shop
 
 - Each `App4` instance is a separate Stripe API client of the `Client`'s own Stripe account. No Mybizz component holds a Stripe account, key or webhook shared between `Clients`.
 - All Stripe code is server code in App 2, in the payments service package. Client code never calls Stripe and never receives a key.
-- Card details are entered only on Stripe-hosted Checkout pages or on Stripe readers.
+- Card and bank details are entered only on Stripe-hosted Checkout pages and the Stripe customer portal.
 
 | Capability | Provided by | Status |
 |---|---|---|
@@ -20,7 +20,7 @@ How, where and when the Stripe implementation works in Mybizz CS and Mybizz Shop
 | Background tasks for webhook processing and daily refresh | Anvil | Confirmed; used under [[[default:adr-global/adr-real-time-and-background-tasks]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) |
 | Official `stripe` package in the server environment | Anvil App Server Python environment | Confirmed in Anvil documentation |
 | Encrypted credential storage | Mybizz Vault | Built by Mybizz ([[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md)) |
-| Stripe Checkout, Tax, Terminal, Refunds, Webhook Endpoints | Stripe API through the `stripe` package | Built by Mybizz |
+| Stripe Checkout, Tax, Billing (Mybizz-Subs), Refunds, Webhook Endpoints | Stripe API through the `stripe` package | Built by Mybizz |
 | Anvil Stripe service (`anvil.stripe`, `stripe.checkout`) | Not used | Uses Stripe Connect ([[[default:docs-platform/stripe-learnings]]](C:/dev/project-library-global/docs-platform/stripe-learnings.md)) |
 
 ## 2. Data
@@ -32,7 +32,6 @@ How, where and when the Stripe implementation works in Mybizz CS and Mybizz Shop
 | Stripe account, verification, payout bank account | Stripe and the `Client` | Derived status only |
 | Payment methods offered in Checkout | `Client` in the Stripe Dashboard | Nothing |
 | Stripe Tax settings and registrations | `Client` in Stripe | Derived status only |
-| Tax Complete subscription, Taxually account | `Client` in Stripe and Taxually | Nothing |
 | Restricted keys, webhook secrets | `Client` | Encrypted in the Vault |
 | Catalogue, tax codes, item types, prices | Mybizz (`Client`'s instance) | Authoritative |
 | Orders, invoices, payments, Credit Notes | Mybizz | Authoritative, with Stripe ids for reconciliation |
@@ -53,15 +52,13 @@ These columns join the authoritative schema ([[[default:docs-platform/authoritat
 | `payment_config` | `stripe_tax_status` | string | `active` / `pending` |
 | `payment_config` | `stripe_tax_registrations` | simpleObject | List of `{country, state, status, active_from, expires_at}` |
 | `payment_config` | `stripe_webhook_endpoint_id` | string | Of the current mode |
-| `payment_config` | `stripe_terminal_location_ids` | simpleObject | Map of `Client` address to Terminal Location id |
 | `payment_config` | `card_payment_available` | bool | Result of [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) section 6 |
 | `payment_config` | `card_payment_failed_condition` | string | First failed condition, `A-1` to `A-7` |
 | `payment_config` | `stripe_status_checked_at` | datetime | |
 | `payment_config` | `stripe_status_error` | string | Last Stripe API error |
 | `business_profile` | `home_tax_registered` | string | `yes` / `no`; set at onboarding (Mybizz-owned) |
 | `vault` | names | — | `stripe_secret_key_live`, `stripe_secret_key_test`, `stripe_webhook_secret_live`, `stripe_webhook_secret_test` replace `stripe_secret_key` and `stripe_webhook_secret` |
-| `payments` | `method` | string | Adds `stripe_reader`; `stripe` stays for Checkout |
-| `shop_orders` | `stripe_tax_calculation_id` | string | For a card-reader sale, until the payment succeeds |
+| `payments` | `method` | string | `stripe` for Checkout; adds `direct_debit` for Mybizz-Subs memberships |
 
 ## 3. Sequences
 
@@ -93,21 +90,21 @@ These columns join the authoritative schema ([[[default:docs-platform/authoritat
 3. The screen shows the `url` as a QR code. The `Customer` pays on the `Customer`'s own phone.
 4. `checkout.session.completed` marks the order paid, lines `handed_over`, stock `handed_over` movements, and issues the Paid Invoice. The counter screen polls the order status and shows Paid.
 
-### 3.5 Counter sale by card reader
+### 3.5 Mybizz-Subs membership by Stripe Billing
 
-1. Once per address: server creates a Terminal Location (`POST /v1/terminal/locations`) from the `Client` address.
-2. Reader registration: `Owner` enters the reader's registration code; server calls `POST /v1/terminal/readers` with the Location.
-3. Sale: server creates a Tax Calculation (`POST /v1/tax/calculations`) with the lines, tax codes and the performance location; stores `stripe_tax_calculation_id` on the order.
-4. Server creates a PaymentIntent (`payment_method_types=["card_present"]`, `capture_method=automatic`, amount including tax, local currency, `metadata` with the order id) and calls `POST /v1/terminal/readers/{id}/process_payment_intent`.
-5. `payment_intent.succeeded`: server creates the Tax Transaction (`POST /v1/tax/transactions/create_from_calculation`, `reference` = order number), marks the order paid and handed over, records stock movements and issues the Paid Invoice.
-6. `payment_intent.payment_failed`: the counter screen shows the decline; the team member retries or chooses another way to pay.
+1. Plan on sale: server creates the plan's Product and Price in Stripe (`POST /v1/products`, `POST /v1/prices` with the plan's interval, `tax_behavior` and tax code); a price change creates a new Price.
+2. Joining: server creates a Checkout Session in subscription mode with automatic tax on, card and, where the plan allows it, the Direct Debit method of the `Client`'s country (Bacs, SEPA, ACH or pre-authorised debit).
+3. `customer.subscription.created` and `invoice.paid`: the membership becomes `active`; the charge is written to `membership_charges` with Stripe's invoice number, and the payment to `payments`. Stripe Billing has recorded the tax.
+4. `invoice.payment_failed`: the membership becomes `past_due` and the member receives the card-update link; Stripe retries the payment.
+5. Card updates, Direct Debit changes and cancellation: the member uses the Stripe customer portal, opened from the Mybizz customer portal (`POST /v1/billing_portal/sessions`).
+6. `customer.subscription.updated` and `customer.subscription.deleted`: the membership's plan, period or status follows, with a `membership_events` row.
 
 ### 3.6 Invoice issued before payment
 
 1. At issue: server creates a Tax Calculation for the invoice lines and the `Customer` address, then a Tax Transaction (`reference` = invoice number).
 2. The invoice shows the `Client`'s bank details for transfer and a Pay by card link.
 3. Pay by card: Checkout Session with `automatic_tax[enabled]=false` and the invoice total, so the tax is not recorded twice.
-4. Cash, cheque or bank transfer: a team member records the payment (`payments.method` `cash` / `cheque` / `bank_transfer`).
+4. Cash or bank transfer: a team member records the payment (`payments.method` `cash` / `bank_transfer`).
 
 ### 3.7 Refund
 
@@ -133,7 +130,7 @@ These columns join the authoritative schema ([[[default:docs-platform/authoritat
 | Stripe `AuthenticationError` | A-1 fails; N-02; `error_log`; `Owner` notified |
 | Stripe `PermissionError` | N-02 naming the resource; `error_log` |
 | Card declined (Checkout) | Shown by Stripe Checkout; `Customer` retries |
-| Card declined (reader) | Counter screen shows the decline |
+| Membership payment failed | `past_due`; card-update link sent to the member |
 | API timeout or rate limit | Retry with exponential backoff, at most 3 tries ([[[default:specifications-global/spec-integration]]](C:/dev/project-library-global/specifications-global/spec-integration.md)); then the action fails with a message |
 | Webhook signature invalid | HTTP 400, no `webhook_log` row, `error_log` entry ([[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md)) |
 | Tax Calculation fails (Stripe Tax `pending`) | Sale blocked by A-5 |
@@ -158,7 +155,7 @@ These columns join the authoritative schema ([[[default:docs-platform/authoritat
 | 4 | Webhook endpoint, verification, event handlers | Phase 2 | T-11 to T-14 pass |
 | 5 | Online Checkout 3.3 and invoice payment 3.6 | Phases 3–4 | T-15 to T-19 pass |
 | 6 | Counter sale by QR 3.4 | Phase 5 and the selling module | T-20 to T-21 pass |
-| 7 | Card reader 3.5 | Phase 6 | T-22 to T-24 pass with a Stripe simulated reader |
+| 7 | Mybizz-Subs membership by Stripe Billing 3.5 | Phase 5 | T-22 to T-24 pass in test mode |
 | 8 | Refunds and disputes 3.7 | Phase 5 | T-25 to T-27 pass |
 | 9 | Onboarding tax question ([[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) 7.4) | Phase 2 | T-28 to T-29 pass |
 | 10 | Mode switch, rotation, disconnect 3.8–3.9 | Phases 2–4 | T-30 to T-32 pass |
@@ -183,5 +180,5 @@ Mybizz CS builds this first; the template then carries it to Mybizz Shop.
 | Offline sales in Stripe Tax | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) | FR-09 | 7.3 | R-09 | — | T-18, T-19 |
 | Tap to Pay needs a native app | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) | FR-10 | 8 | R-10 | — | T-20 to T-24 |
 | Stripe bank transfers differ by zone | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) | FR-11 | 1 | R-10 | — | T-19 |
-| Tax Basic does not register or file | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md) | FR-12 | 9.3 | R-11 | N-13 | T-10 |
+| Tax Basic does not register or file | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) | FR-12 | 9.3 | R-11 | N-13 | T-10 |
 | Payment coverage is not tax coverage | [[[default:adr-global/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/adr-global/adr-explicit-product-tax-code-per-catalog-item.md) | FR-13 | 9.3, 9.4 | R-12 | N-12 | T-10 |

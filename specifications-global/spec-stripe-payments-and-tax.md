@@ -1,6 +1,6 @@
 ---
 title: "spec-stripe-payments-and-tax"
-updated: "2026-12-10"
+updated: "2026-12-11"
 doc-id: "mb-6169d3d2"
 ---
 
@@ -25,9 +25,9 @@ doc-id: "mb-6169d3d2"
 | FR-07 | Every service, package, product and line carries an item type and a tax code; the default code follows the item type. |
 | FR-08 | Each Stripe line and Tax Calculation carries the tax location of [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) 7.2. |
 | FR-09 | Every sale is recorded in Stripe Tax exactly once, by the route of [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) 7.3; refunds and Credit Notes reverse it. |
-| FR-10 | Counter card payment is offered by QR code to Stripe Checkout and, where the `Client` registers one, by Stripe smart reader through the server-driven integration. |
-| FR-11 | Cash, cheque and bank transfer are recorded by team members; the invoice shows the `Client`'s own bank details. |
-| FR-12 | Settings shows Tax Complete and Taxually as information only, with a link to Stripe. |
+| FR-10 | Counter card payment is offered by QR code to Stripe Checkout. Card readers are not used. |
+| FR-11 | Cash and bank transfer are recorded by team members; the invoice shows the `Client`'s own bank details. |
+| FR-12 | Settings states that Mybizz works only with Stripe Tax Basic, and that tax registration, returns and payment are the `Client`'s own responsibility. |
 | FR-13 | Settings warns where Stripe Tax calculates no tax for an item type the `Client` sells, or where the `Client` has no registration. No `Customer` country is blocked. |
 | FR-14 | Test and live modes are fully separate; switching to live needs a fresh second factor and passing A-1 to A-7 in live mode. |
 | FR-15 | Disconnect removes the webhook endpoints and Vault entries and stops card payment, keeping all records. |
@@ -69,11 +69,11 @@ All run in Stripe test mode with a Mybizz test account.
 | T-19 | Pay the T-18-type invoice by card instead | Checkout automatic tax off; no second tax transaction |
 | T-20 | Counter sale by QR code | QR shows; payment on a phone completes the order; lines and stock `handed_over` |
 | T-21 | Let a QR session expire | Stock released; order unpaid |
-| T-22 | Register a simulated reader and take a counter sale | Tax Calculation before, Tax Transaction after success; order paid |
-| T-23 | Decline on the simulated reader | Counter screen shows the decline; no tax transaction |
-| T-24 | `Client` country `GR` | Add card reader disabled with N-14 |
+| T-22 | Mybizz-Subs: join a plan on Stripe Checkout in subscription mode | Membership `active`; tax recorded once by Stripe Billing; the charge in `membership_charges` and the books |
+| T-23 | Mybizz-Subs: a renewal payment fails | Membership `past_due`; card-update link sent; access paused after the grace period |
+| T-24 | Mybizz-Subs: join with Bacs Direct Debit in test mode | Membership `pending` until the mandate is confirmed, then `active` |
 | T-25 | Refund a Checkout sale | Credit Note issued; Stripe records the tax refund |
-| T-26 | Refund a reader or invoice sale | Credit Note; Tax Transaction reversal created |
+| T-26 | Refund an invoice sale | Credit Note; Tax Transaction reversal created |
 | T-27 | Create a test dispute | Chargeback recorded; `Owner` alerted with the deadline |
 | T-28 | Onboarding answer `yes` with no registration in Stripe | Onboarding cannot finish; N-09 |
 | T-29 | Onboarding answer `no` | N-10 acknowledged and recorded; onboarding finishes |

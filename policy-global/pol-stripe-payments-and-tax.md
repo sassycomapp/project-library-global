@@ -1,6 +1,6 @@
 ---
 title: "pol-stripe-payments-and-tax"
-updated: "2026-12-10"
+updated: "2026-12-11"
 doc-id: "mb-bfea3ac2"
 ---
 # Policy — Stripe Payments and Tax
@@ -24,7 +24,7 @@ doc-id: "mb-bfea3ac2"
 | R-07 | Every Stripe message is verified and processed once. | Webhook handler; T-11, T-12 |
 | R-08 | Every item and line carries an item type and a tax code; a service is never coded as a digital product by default. | Defaults in code; T-15, T-16 |
 | R-09 | Every sale is recorded in Stripe Tax exactly once. | Recording routes; T-16, T-18, T-19, T-22 |
-| R-10 | Customers pay only by Stripe Checkout, a Stripe card reader, cash, cheque or bank transfer to the `Client`'s own account. | Payment screens; T-20 to T-24 |
-| R-11 | Registration, filing, payment of tax and tax advice are the `Client`'s responsibility. Mybizz never presents Stripe Tax as full tax compliance. Tax Complete and Taxually are the `Client`'s own choice, agreement and cost. | Notices N-10, N-13; T-10 |
+| R-10 | Customers pay only by Stripe Checkout (card online, or by QR code at the counter), cash, or bank transfer to the `Client`'s own account; Mybizz-Subs memberships may also be paid by Stripe Direct Debit. | Payment screens; T-20 to T-24 |
+| R-11 | Registration, filing, payment of tax and tax advice are the `Client`'s responsibility. Mybizz never presents Stripe Tax as full tax compliance. Mybizz works only with Stripe Tax Basic and does not offer, set up or rely on Stripe Tax Complete. | Notices N-10, N-13; T-10 |
 | R-12 | No `Customer` country is blocked. The `Client` is warned where tax is not calculated. | Notice N-12; T-10 |
 | R-13 | The `Client` is liable for its own Stripe account, its tax codes, its prices, its refunds and disputes, and Stripe's and partners' charges. | Legal acknowledgement at onboarding ([[[default:policy-global/pol-legal-documents-and-consent]]](C:/dev/project-library-global/policy-global/pol-legal-documents-and-consent.md)) |

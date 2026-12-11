@@ -39,7 +39,7 @@ The Mybizz-Subs column is provisional until `mb-2-subs-concept.md` is approved.
 | G-14 | Demo and trial | ◐ 4 | ✔ | ✔ | ✔ |
 | G-15 | Sample data | ✖ | ✔ | ✔ | ✔ |
 | G-16 | CRM: contacts and leads | ✔ | ✔ | ✔ | ✔ |
-| G-17 | Sales pipeline, companies and quotes | ◐ 5 | ✔ | ✔ | ✔ |
+| G-17 | Sales pipeline, companies and quotes | ✖ 5 | ✔ | ✔ | ✔ |
 | G-18 | Email on Amazon SES | ◐ 6 | ✔ | ✔ | ✔ |
 | G-19 | Marketing email: sequences and broadcasts | ✖ 7 | ✔ | ✔ | ✔ |
 | G-20 | Lead capture forms | ◐ 8 | ✔ | ✔ | ✔ |
@@ -81,7 +81,7 @@ The Mybizz-Subs column is provisional until `mb-2-subs-concept.md` is approved.
 2. Mybizz-FDA runs on a shared server only; the Enterprise plan is for platform applications.
 3. £45 a month, no annual plan, no referral concession.
 4. Mybizz's own front desk on mybizz.live is the trial; there is no demo app.
-5. Fixed pipeline stages (New enquiry to Won or Lost, plus Stalled); no companies, deals or quotes.
+5. Mybizz-FDA tracks each enquiry by the lead stages of G-16 (New enquiry to Won or Lost, plus Stalled); it has no companies, deals or quotes.
 6. Forwarding mode: the client forwards enquiries to a unique inbound address; replies go out from the client's verified domain, or from a Mybizz-FDA address with the client's reply address.
 7. One to one only: sending to a list is impossible by design (Mybizz-FDA Hard Rule 1).
 8. The web form, placed on the client's own website by one line of code.

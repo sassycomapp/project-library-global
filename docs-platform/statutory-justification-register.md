@@ -1,13 +1,13 @@
 ---
 title: "statutory-justification-register"
 doc-id: "mb-e0057978"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 # Mybizz Architectural Decision Record (ADR) & Statutory Justification Register
 
 ## 1. Purpose & Governance Rules
 
-- **Document Role:** Canonical reference register supporting the *Master Implementation Plan: Mybizz Financial Management System* inside `project-library-global`. The register catalogues the ten ratified Financial ADRs in `adr-global/`: `adr-single-tenant-database-isolation-and-repository-hierarchy.md`, `adr-strict-one-way-schema-dependency.md`, `adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md`, `adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md`, `adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md`, `adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md`, `adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md`, `adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md`, `adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md`, and `adr-structured-b2b-e-invoicing-and-canonical-accounting-exports.md`.
+- **Document Role:** Canonical reference register supporting the *Master Implementation Plan: Mybizz Financial Management System* inside `project-library-global`. The register catalogues the ten ratified Financial ADRs in `adr-global/`: `adr-single-tenant-database-isolation-and-repository-hierarchy.md`, `adr-strict-one-way-schema-dependency.md`, `adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md`, `adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md`, `adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md`, `adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md`, `adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md`, `adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md`, `adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md`, and `adr-structured-b2b-e-invoicing-and-canonical-accounting-exports.md`.
 
 - **Credo:** Simple, secure, robust, fit for purpose.
 
@@ -35,9 +35,9 @@ updated: "2026-12-10"
 
 ## 3. Payment Gateway & Tax Compliance Decisions
 
-### adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md: Stripe-Only Online Gateway & Mandatory Stripe Tax, Optional Stripe Tax Complete
+### adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md: Stripe-Only Online Gateway & Mandatory Stripe Tax Basic
 
-- **Decision:** Stripe Payments and Stripe Checkout constitute the sole online payment gateway across all `App4` instances, alongside manual offline payments (`bank_transfer`, `cheque`, `cash`) and payment terms (e.g., Net 30). Onboarding requires every `Client` to connect its own Stripe account (`settlement_currency == system_currency`), and enable **Stripe Tax** for all online and offline sales; **Stripe Tax Complete** is the `Client`'s own choice. Every sale is recorded in Stripe Tax exactly once: Stripe Checkout with automatic tax records an online sale and its Stripe refunds by itself; an invoice issued before payment is recorded by the application at issue (`POST /v1/tax/transactions/create_from_calculation`), and any Checkout session that pays it has automatic tax off; a credit note against an application-recorded sale is reversed with `POST /v1/tax/transactions/create_reversal`. `App2` maintains zero tax-rate or threshold tables.
+- **Decision:** Stripe Payments and Stripe Checkout constitute the sole online payment gateway across all `App4` instances, alongside manual offline payments (`bank_transfer`, `cash`) and payment terms (e.g., Net 30). Onboarding requires every `Client` to connect its own Stripe account (`settlement_currency == system_currency`), and enable **Stripe Tax** for all online and offline sales; Mybizz works only with Stripe Tax Basic and does not offer, set up or rely on Stripe Tax Complete. Every sale is recorded in Stripe Tax exactly once: Stripe Checkout with automatic tax records an online sale and its Stripe refunds by itself; an invoice issued before payment is recorded by the application at issue (`POST /v1/tax/transactions/create_from_calculation`), and any Checkout session that pays it has automatic tax off; a credit note against an application-recorded sale is reversed with `POST /v1/tax/transactions/create_reversal`. `App2` maintains zero tax-rate or threshold tables.
 
 - **Jurisdiction Boundary:** Supported `Client` jurisdictions (`tax_country` at onboarding) are strictly the United Kingdom (`GB`), the European Union (27 member states), the United States (`US`), and Canada (`CA`); Switzerland (`CHF`), Liechtenstein, Norway, and Iceland are excluded as `Client` jurisdictions. Supported `Customer` jurisdictions include any country supported by Stripe, and `CHF` remains eligible as a `Customer` display/checkout currency where supported by both Stripe and the `Client`'s assigned `rate_source`.
 
@@ -138,7 +138,7 @@ updated: "2026-12-10"
 | ---------------------- | ---------- | ------------- | -------------------------------------------- |
 | **adr-single-tenant-database-isolation-and-repository-hierarchy.md** | Architecture | `project-library-global` -> `App1` -> `App2` -> `App3` -> isolated single-tenant `App4` PostgreSQL DB | *GDPR Art. 25 & 32*; *IFRS Conceptual Framework* |
 | **adr-strict-one-way-schema-dependency.md** | Schema | One-way common-to-trade isolation; zero downward FKs from ledger tables | *IFRS / GAAP Subledger Separation* |
-| **adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md** | Gateway & Tax | Stripe-only + mandatory **Stripe Tax** (Tax Complete optional); each sale recorded once; supported `Client` jurisdictions: `GB`/EU-27/`US`/`CA` only (no `CH`/LI/NO/IS); `Customer` = any Stripe-supported country | *UK VATA 1994 Sch. 1*; *EU Dir. 2006/112/EC Art. 59c*; *Wayfair*; *Canada ETA s. 148* |
+| **adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md** | Gateway & Tax | Stripe-only + mandatory **Stripe Tax Basic** (Tax Complete not offered); each sale recorded once; supported `Client` jurisdictions: `GB`/EU-27/`US`/`CA` only (no `CH`/LI/NO/IS); `Customer` = any Stripe-supported country | *UK VATA 1994 Sch. 1*; *EU Dir. 2006/112/EC Art. 59c*; *Wayfair*; *Canada ETA s. 148* |
 | **adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md** | Currency | Immutable `system_currency`; 3 display modes; 24h dynamic FX conversion; Checkout charges local, settles in `system_currency`; `CHF` eligible as `Customer` display/checkout currency where Stripe + `rate_source` support | *IAS 21*; *ASC 830*; *FRS 102 §30*; *ISO 4217* |
 | **adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md** | Storefront Tax | UK/EU B2C VAT-inclusive (cached Stripe Tax nominal rate); US/CA/RoW/B2B tax-exclusive; locked Checkout country | *UK Price Marking Order 2004*; *EU Dir. 98/6/EC Art. 2*; *EU VAT Dir. Art. 196* |
 | **adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md** | Ledger FX | `GB`->`hmrc_monthly`; `CA`->`boc_daily`; `EU`&`US`->`ecb_daily` (`PL`->`previous_working_day`) | *HMRC Notice 700 §7.6*; *CRA Folio S5-F4-C1*; *EU VAT Dir. Art. 91(2)*; *Polish VAT Act Art. 31a*; *IRS exchange rate guidance* |
@@ -151,5 +151,6 @@ updated: "2026-12-10"
 
 | Date | Decision Reference | Superseding rule | Basis |
 |---|---|---|---|
-| 2026-12-08 | adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md | Stripe Tax Complete is optional; cash is an offline method; each sale is recorded in Stripe Tax exactly once | Stripe Tax reporting documentation; Tax Complete availability varies by region |
+| 2026-12-08 | adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md | Stripe Tax Complete is optional; cash is an offline method; each sale is recorded in Stripe Tax exactly once | Stripe Tax reporting documentation; Tax Complete availability varies by region |
 | 2026-12-08 | adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md | Tax is reversed the same way the sale was recorded | Stripe Tax reporting documentation |
+| 2026-12-11 | adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md | Mybizz works only with Stripe Tax Basic; Stripe Tax Complete is not offered; cheque and card readers are not payment methods; Mybizz-Subs memberships may be paid by Stripe Direct Debit | `mybizz-suite-decisions.md`, decisions 2, 3 and 9 |

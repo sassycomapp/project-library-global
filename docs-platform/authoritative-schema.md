@@ -1,15 +1,15 @@
 ---
 title: "authoritative-schema"
 doc-id: "mb-8b83e940"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 # Mybizz — Authoritative Database Schema
 
 Every table and column of every Mybizz application: name, type and allowed values.
 
-**Authority:** this document is the single home of the schema of every Mybizz application (Mybizz CS, Mybizz Front Desk Assistant and Mybizz Shop). Each application applies the tables and columns it needs and records them in its own schema scope file, `docs-local/{slug}-schema-scope.md` of its project library. A table or column that no application uses does not belong here. Feature numbers (F-01 to F-37) are those of `mb-3-cs-concept.md`; the feature numbers of Mybizz Front Desk Assistant (F-01 to F-22) are those of `mb-1-fda-concept.md`; those of Mybizz Shop (F-S01 to F-S16) are those of `mb-4-ecom-commerce-feature-list.md`. Where a fact differs from an application's architecture reference, that architecture reference is correct. The changes that bring App 1's tables to this schema are in `schema-migration-log.md`.
+**Authority:** this document is the single home of the schema of every Mybizz application (Mybizz-FDA, Mybizz-Subs, Mybizz-CS and Mybizz-Shop). Each application applies the tables and columns it needs and records them in its own schema scope file, `docs-local/{slug}-schema-scope.md` of its project library. A table or column that no application uses does not belong here. Feature numbers are those of `mybizz-feature-register.md`: global features `G-nn`, and each application's own features `FDA-nn`, `SUB-nn`, `CS-nn` and `SHOP-nn`. A table belongs to the feature that its section names. After go-live, a release only adds tables and optional columns (`spec-deployment.md`, section 5). The changes that bring each App 1's tables to this schema are in that application's `schema-migration-log.md`.
 
-**Total tables:** 125
+**Total tables:** 132
 **Platform:** Anvil Data Tables. Every table has `client: none` and `server: full`: the browser never reads a table directly; server functions return rows and results.
 
 ---
@@ -18,29 +18,29 @@ Every table and column of every Mybizz application: name, type and allowed value
 
 - **One instance, one client.** No table carries a client or instance column; isolation comes from the instance (reference section 3).
 - **UTC.** Every `datetime` is stored in UTC and shown in `business_profile.timezone` (an IANA time zone).
-- **Currencies (F-16).** One system currency (`business_profile.system_currency`), derived from `tax_country` at onboarding and fixed, for books, reports and tax returns. The client prices every service and package in the system currency, excluding tax. The storefront displays and charges in the system currency, one nominated currency, or the currency of the customer's region, converted daily at the official rate with the client's rounding and margin. Customer records (`bookings`, `service_orders`, `quotes`, `invoice`, `payments`) carry that currency in `currency`. Invoices and Credit Notes are valued in the system currency at the official rate on issue; payments at the amount actually received; the difference is a realised exchange gain or loss. Refunds are paid in the currency the customer paid in.
+- **Currencies (G-34).** One system currency (`business_profile.system_currency`), derived from `tax_country` at onboarding and fixed, for books, reports and tax returns. The client prices every service and package in the system currency, excluding tax. The storefront displays and charges in the system currency, one nominated currency, or the currency of the customer's region, converted daily at the official rate with the client's rounding and margin. Customer records (`bookings`, `service_orders`, `quotes`, `invoice`, `payments`) carry that currency in `currency`. Invoices and Credit Notes are valued in the system currency at the official rate on issue; payments at the amount actually received; the difference is a realised exchange gain or loss. Refunds are paid in the currency the customer paid in.
 - **Money in minor units.** Every amount is stored as a whole number of minor units (ISO 4217) of the currency named on the record (the system currency where no currency is named), as [[[default:specifications-global/spec-anvil-platform-standards|Anvil Platform Standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) requires: Anvil's `number` column is floating-point, so decimal amounts would round wrongly. Amounts are converted to the currency's units only for display. Exchange rates and tax rates are stored as exact strings.
 - **Never deleted.** Rows of `bookings`, `service_orders`, `invoice`, `payments`, `quotes` and `expenses` are never deleted; their status changes. `credit_notes`, `credit_note_items`, `exchange_rates` and `financial_audit_log` are append-only.
 - **One-way links.** No financial table links to a booking, order or package; those records link to the financial tables.
-- **History outside the tables.** Backups, history, webhook payloads, audit entries older than 30 days, email bodies older than 90 days, email attachments and expense receipts are kept in the client's R2 bucket (F-29).
+- **History outside the tables.** Backups, history, webhook payloads, audit entries older than 30 days, email bodies older than 90 days, email attachments and expense receipts are kept in the client's R2 bucket (G-08).
 - **Credentials only in the Vault**, encrypted.
 - **Names** follow [[[default:specifications-global/spec-nomenclature|Nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md). A link column is named `{target}_id`, or in the plural for a multiple link. A link to a provider (a team member who delivers services) is always `provider_id`. A link to a bookable room or piece of equipment is always `resource_id`.
 - **Allowed values** are lowercase strings, written in this document as `value1` / `value2`. Code compares against these exact strings.
 - **Standard columns.** Every table has `created_at`. Every table whose rows are edited after creation has `updated_at`. Every core table (one holding a business record a client works with) has `metadata`, a simpleObject for client-level attributes; `bookings.metadata` holds the client-defined intake answers.
 
-### Rules of Mybizz Front Desk Assistant
+### Rules of Mybizz-FDA
 
 - **One instance, one client.** No table carries a client or workspace column.
 - **UTC.** Every `datetime` is stored in UTC and shown in `business_profile.timezone` (an IANA time zone).
 - **Nothing overwritten.** Rows of `messages` are never edited after they are received, sent or approved, and never deleted while the contact exists; only their status columns change (Hard Rule 5).
 - **A name on every action.** Every row that records an action carries the user who took it, or the actor `ai` or `system` (Hard Rule 6).
-- **History outside the tables.** `activity_log` and `webhook_log` rows older than 30 days, backups and exports are kept in the client's R2 bucket (F-17).
+- **History outside the tables.** `activity_log` and `webhook_log` rows older than 30 days, backups and exports are kept in the client's R2 bucket (G-16).
 - **Credentials only in the Vault**, encrypted ([[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md)).
-- **Names** follow [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md). A link column is named after its target table in the singular, or `{target}_id`.
+- **Names** follow [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md). A link column is named `{target}_id`, or in the plural for a multiple link.
 - **Allowed values** are lowercase strings, written here as `value1` / `value2`. Code compares against these exact strings.
 - **Standard columns.** Every table has `created_at`. Every table whose rows are edited after creation has `updated_at`. Every core table has `metadata` (`simpleObject`).
 
-### Rules of Mybizz Shop
+### Rules of Mybizz-Shop
 
 - **The common rules apply.** One instance per client, UTC datetimes, money in whole cents of the currency named on the record, credentials only in the Vault, and the naming and standard columns of [[[default:specifications-global/spec-nomenclature|Nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md).
 - **One direction.** A shop table may link to a common table. No common table links to a shop table. Where a shop record needs a common record (a payment, an invoice, a contact), the shop table holds the link.
@@ -52,7 +52,7 @@ Every table and column of every Mybizz application: name, type and allowed value
 - **Stock changes in transactions.** Every change to `stock_levels` runs inside one Anvil Data Tables transaction together with the `stock_movements` or `stock_reservations` row that explains the change, so stock can never be sold twice.
 - **Customers are contacts.** A shop customer is one row of the common `contacts` table ([[[default:adr-global/adr-single-contacts-table|Single Contacts Table]]](C:/dev/project-library-global/adr-global/adr-single-contacts-table.md)), created or matched by email at checkout.
 
-### Parties of Mybizz Shop
+### Parties of Mybizz-Shop
 
 Every document of the shop names the parties by these terms only.
 
@@ -62,7 +62,7 @@ Every document of the shop names the parties by these terms only.
 | Client | The business that subscribes to Mybizz and runs the shop |
 | Team member | A person who works for the client and signs in to the client's application; the Owner and the Managers are team members |
 | Customer | A person or a business that buys from the client's shop. A private customer buys as a private person (a consumer, in law); a business customer buys for a business |
-| Provider | An outside service the client connects with the client's own account: the payment provider Stripe, the tax provider Stripe Tax, and the courier providers Sendcloud and Shippo |
+| Provider | An outside service the client connects with the client's own account: the payment provider Stripe, the tax provider Stripe Tax, and the shipping aggregator Easyship |
 
 ### Column types
 
@@ -84,8 +84,8 @@ Every document of the shop names the parties by these terms only.
 
 | Group | Tables | Count |
 |---|---|---|
-| Core and configuration | `activity_log`, `business_profile`, `config`, `email_config`, `files`, `payment_config`, `rate_limits`, `sample_rows`, `theme_config`, `users`, `vault` | 11 |
-| Services and bookings | `services`, `resources`, `group_sessions`, `availability_rules`, `availability_exceptions`, `booking_metadata_schemas`, `bookings`, `recurring_series` | 8 |
+| Core and configuration | `activity_log`, `business_profile`, `config`, `email_config`, `files`, `payment_config`, `rate_limits`, `sample_rows`, `theme_config`, `users`, `vault`, `ai_usage` | 12 |
+| Services and bookings | `services`, `resources`, `group_sessions`, `availability_rules`, `availability_exceptions`, `booking_metadata_schemas`, `bookings`, `recurring_series`, `calendar_connections` | 9 |
 | Orders and packages | `service_orders`, `packages`, `customer_packages` | 3 |
 | Finance | `invoice`, `invoice_items`, `credit_notes`, `credit_note_items`, `payments`, `exchange_rates`, `financial_audit_log`, `time_entries`, `expenses`, `expense_categories` | 10 |
 | CRM and marketing | `contacts`, `contact_counter`, `contact_events`, `contact_submissions`, `segments`, `tasks`, `leads`, `lead_captures`, `email_campaigns`, `contact_campaigns`, `automation_rules`, `automation_runs` | 12 |
@@ -95,44 +95,41 @@ Every document of the shop names the parties by these terms only.
 | Reviews | `reviews`, `testimonials` | 2 |
 | Summary and health | `daily_summary`, `service_performance`, `provider_performance`, `campaign_metrics`, `health_log`, `error_log`, `plan_summary` | 7 |
 | Notifications | `notifications`, `user_preferences`, `delivery_logs` | 3 |
-| Conversations, knowledge and bookings (Mybizz Front Desk Assistant) | `channel_status`, `faqs`, `saved_replies`, `notes`, `messages`, `pending_bursts`, `webchat_sessions`, `action_queue`, `team_calendars`, `appointments`, `ai_usage` | 11 |
-| Shop: Shop settings | `shop_settings`, `shop_counters`, `courier_connections`, `product_feeds` | 4 |
-| Selling: Catalogue (Mybizz CS and Mybizz Shop) | `products`, `product_options`, `product_option_values`, `product_variants`, `product_images`, `product_categories`, `product_collections` | 7 |
+| Conversations and knowledge (Mybizz-FDA) | `channel_status`, `faqs`, `saved_replies`, `notes`, `messages`, `pending_bursts`, `webchat_sessions`, `action_queue` | 8 |
+| Selling: Settings (Mybizz-Subs, Mybizz-CS and Mybizz-Shop) | `shop_settings`, `shop_counters` | 2 |
+| Shipping (Mybizz-Subs and Mybizz-Shop) | `courier_connections`, `shipments`, `shipment_items` | 3 |
+| Shop: Product feeds | `product_feeds` | 1 |
+| Selling: Catalogue (Mybizz-Subs, Mybizz-CS and Mybizz-Shop) | `products`, `product_options`, `product_option_values`, `product_variants`, `product_images`, `product_categories`, `product_collections` | 7 |
 | Shop: Pricing | `price_lists`, `price_list_prices` | 2 |
-| Selling: Stock (Mybizz CS and Mybizz Shop) | `stock_locations`, `stock_levels`, `stock_reservations`, `stock_movements` | 4 |
+| Selling: Stock (Mybizz-Subs, Mybizz-CS and Mybizz-Shop) | `stock_locations`, `stock_levels`, `stock_reservations`, `stock_movements` | 4 |
 | Shop: Zones, tax and delivery | `sales_zones`, `consumer_rule_sets`, `shipping_options` | 3 |
 | Shop: Cart | `carts`, `cart_items` | 2 |
-| Selling: Orders (Mybizz CS and Mybizz Shop) | `shop_orders`, `order_items`, `order_disputes` | 3 |
-| Shop: Shipments | `shipments`, `shipment_items` | 2 |
+| Selling: Orders (Mybizz-Subs, Mybizz-CS and Mybizz-Shop) | `shop_orders`, `order_items`, `order_disputes` | 3 |
 | Shop: Returns | `returns`, `return_items` | 2 |
 | Shop: Discounts | `discounts`, `discount_redemptions` | 2 |
-| Shop: Credit accounts | `credit_applications`, `customer_accounts` | 2 |
 | Shop: Gift cards | `gift_cards`, `gift_card_transactions` | 2 |
 | Shop: Reviews and performance | `product_reviews`, `product_performance` | 2 |
 | Shop: Shop policies | `returns_policy`, `delivery_policy` | 2 |
-| **Total** | | **125** |
+| Subscriptions (Mybizz-Subs) | `membership_plans`, `memberships`, `membership_events`, `membership_charges`, `box_contents`, `member_content`, `courses`, `course_lessons`, `lesson_progress`, `member_checkins` | 10 |
+| **Total** | | **132** |
 
 ---
 
 ## 1. Core and Configuration
 
 ### 1.1 `activity_log`
-The audit trail (F-01, F-29). The last 30 days stay here; older rows are moved to R2 nightly.
+The audit trail (G-01, G-08). The last 30 days stay here; older rows are moved to R2 nightly.
 
-**Also used by Mybizz Front Desk Assistant (F-01, F-16):** the columns of that application are included in the table below.
-Columns that only one application uses are named in that application's schema scope file.
+**Used by every Mybizz application.**
 
 | Column | Type | Notes |
 |---|---|---|
-| `user_id` | link → users | Who acted; empty for system actions |
-| `action_type` | string | e.g. `login`, `role_changed`, `vault_opened`, `payment_recorded`, `booking_cancelled` |
-| `description` | string | Readable description |
 | `actor` | string | `user` / `ai` / `system` |
-| `actor_user` | link → users | |
-| `action` | string | e.g. `reply_approved`, `reply_sent`, `contact_opted_out`, `booking_created`, `setting_changed` |
-| `object_type` | string | `contact` / `lead` / `message` / `appointment` / `setting` / `channel` / `user` |
+| `user_id` | link → users | Who acted, when `actor` is `user` |
+| `action_type` | string | e.g. `login`, `role_changed`, `vault_opened`, `payment_recorded`, `booking_created`, `booking_cancelled`, `reply_approved`, `reply_sent`, `contact_opted_out`, `setting_changed` |
+| `object_type` | string | The kind of record acted on, e.g. `contact` / `lead` / `message` / `booking` / `invoice` / `setting` / `channel` / `user` |
 | `object_id` | string | |
-| `summary` | string | Redacted; never prompt or AI text |
+| `description` | string | Readable description; redacted; never prompt or AI text |
 | `metadata` | simpleObject | Row ids and context; never credentials or personal data beyond ids |
 | `created_at` | datetime | |
 | `ip_address` | string | |
@@ -140,7 +137,7 @@ Columns that only one application uses are named in that application's schema sc
 ### 1.2 `business_profile`
 One row: the client's business.
 
-**Also used by Mybizz Front Desk Assistant (F-03):** the columns of that application are included in the table below.
+**Also used by Mybizz-FDA.**
 Columns that only one application uses are named in that application's schema scope file.
 
 | Column | Type | Notes |
@@ -159,8 +156,8 @@ Columns that only one application uses are named in that application's schema sc
 | `country` | string | |
 | `postal_code` | string | |
 | `timezone` | string | IANA time zone, e.g. `Europe/London` |
-| `system_currency` | string | ISO 4217; set at onboarding; fixed once confirmed (F-16) |
-| `app_language` | string | `en` / `fr` / `pt` / `es` / `de` / `it`; default `en`; set in onboarding step 1 (F-25) |
+| `system_currency` | string | ISO 4217; set at onboarding; fixed once confirmed (G-34) |
+| `app_language` | string | `en` / `fr` / `pt` / `es` / `de` / `it`; default `en`; set in onboarding step 1 (G-06) |
 | `trade` | string | The client's trade, chosen at registration; selects the sample data set |
 | `entity_type` | string | `individual` / `business` |
 | `social_facebook` | string | |
@@ -194,21 +191,19 @@ Columns that only one application uses are named in that application's schema sc
 | `onboarding_completed` | bool | |
 | `onboarding_completed_at` | datetime | |
 | `legal_compliance_enabled` | bool | Legal Compliances switch; cannot be switched off once on |
-| `referral_banner_in_emails` | bool | The referral kit's email banner is added to the client's campaign emails, sequences and broadcasts (F-37); default False |
-| `referral_badge_on` | bool | The referral kit's badge shows in the public website's footer (F-37); default False |
-| `referral_popup_on` | bool | The referral kit's pop-up shows on the public website (F-37); default False |
+| `referral_banner_in_emails` | bool | The referral kit's email banner is added to the client's campaign emails, sequences and broadcasts (G-13); default False |
+| `referral_badge_on` | bool | The referral kit's badge shows in the public website's footer (G-13); default False |
+| `referral_popup_on` | bool | The referral kit's pop-up shows on the public website (G-13); default False |
 | `legal_compliance_enabled_at` | datetime | |
 | `legal_ack_accepted` | bool | Recorded once, cannot be reversed |
 | `legal_ack_accepted_at` | datetime | |
 | `data_governance_ack_accepted` | bool | Recorded once, cannot be reversed |
 | `data_governance_ack_accepted_at` | datetime | |
 | `audience` | string | |
-| `website` | string | |
 | `tone` | string | `warm` / `formal` / `concise` / `technical` |
 | `signature` | string | |
 | `prohibited_claims` | simpleObject | List of strings |
 | `lead_rules` | simpleObject | Qualified, urgent and decline rules |
-| `privacy_notice_url` | string | Client's own privacy notice |
 | `email_domain` | string | Verified sending domain, or empty |
 | `email_from_address` | string | |
 | `created_at` | datetime | |
@@ -218,7 +213,7 @@ Columns that only one application uses are named in that application's schema sc
 ### 1.3 `config`
 Key–value settings.
 
-**Also used by Mybizz Front Desk Assistant:** the columns of that application are included in the table below.
+**Also used by Mybizz-FDA.**
 Columns that only one application uses are named in that application's schema scope file.
 
 | Column | Type | Notes |
@@ -232,14 +227,11 @@ Columns that only one application uses are named in that application's schema sc
 | `ai_preset` | string | `fast` / `balanced` / `premium` |
 | `ai_monthly_ceiling` | number | In the currency of the client's OpenRouter account |
 | `ai_month_spend` | number | Reset on the first day of each month |
-| `ai_fallback_active` | bool | True when draft-only fallback is in force (F-15) |
-| `natural_voice_on` | bool | F-07 |
+| `ai_fallback_active` | bool | True when draft-only fallback is in force (G-32) |
+| `natural_voice_on` | bool | CS-05 |
 | `natural_voice_name` | string | One of Groq's stock voices |
-| `palette` | string | One of the eight `m3-custom-theme` palettes |
 | `allowed_origins` | simpleObject | Website domains allowed to use the embeds |
-| `whatsapp_available` | bool | Set by App 5 (F-08) |
-| `setup_complete` | bool | F-02 |
-| `setup_step` | number | Last completed wizard step |
+| `whatsapp_available` | bool | Set by App 5 (G-28) |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | |
 | `updated_by` | link → users | |
@@ -258,13 +250,13 @@ Columns that only one application uses are named in that application's schema sc
 | `r2_bucket` | integration | Bucket name and endpoint; the keys are in the Vault |
 | `app5_endpoint` | integration | App 5's base address |
 | `ses` | integration | SES region, tenant name, configuration set and the S3 prefix for received email; the keys are in the Vault |
-| `demo_mode` | features | bool; True only in the demo apps (F-36) |
-| `legal_versions` | content | The published version of each legal document: `{"privacy_policy": 3, "t_and_c": 2, "cookie_policy": 1}`; raised by one at each publish (F-22) |
+| `demo_mode` | features | bool; True only in the demo apps (G-14) |
+| `legal_versions` | content | The published version of each legal document: `{"privacy_policy": 3, "t_and_c": 2, "cookie_policy": 1}`; raised by one at each publish (G-26) |
 
 Sequence keys are read and incremented inside a transaction, so that no number repeats or is skipped.
 
 ### 1.4 `email_config`
-One row: the email settings of the client's domain (F-18, `spec-team-inbox.md`).
+One row: the email settings of the client's domain (G-18, `spec-team-inbox.md`).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -292,7 +284,7 @@ Files held by the instance: the media library, order briefs and deliveries.
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 1.6 `payment_config`
-One row: payment gateways (F-15). Secret keys are in the Vault.
+One row: payment gateways (G-32). Secret keys are in the Vault.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -309,7 +301,6 @@ One row: payment gateways (F-15). Secret keys are in the Vault.
 | `stripe_tax_status` | string | `active` / `pending`; from Stripe Tax settings |
 | `stripe_tax_registrations` | simpleObject | List of `{country, state, status, active_from, expires_at}`; from Stripe Tax |
 | `stripe_webhook_endpoint_id` | string | Endpoint of the current mode |
-| `stripe_terminal_location_ids` | simpleObject | Map of client address to Stripe Terminal Location id |
 | `card_payment_available` | bool | All availability conditions of `stripe-config` section 6 hold |
 | `card_payment_failed_condition` | string | First failed condition, `A-1` to `A-7`; empty when available |
 | `stripe_status_checked_at` | datetime | Last refresh from Stripe |
@@ -351,7 +342,7 @@ One row: the public website's header style (Settings → Theme). Colours come fr
 ### 1.10 `users`
 Every user: team members and customers. Extends the Anvil Users service.
 
-**Also used by Mybizz Front Desk Assistant (F-01):** the columns of that application are included in the table below.
+**Also used by Mybizz-FDA.**
 Columns that only one application uses are named in that application's schema scope file.
 
 | Column | Type | Notes |
@@ -376,17 +367,17 @@ Columns that only one application uses are named in that application's schema sc
 | `contact_id` | link → contacts | For a customer: the customer's contact record |
 | `permissions` | simpleObject | Extra permission flags within the role |
 | `preferences` | simpleObject | `{"tooltips": bool, "morning_briefing": bool}` |
-| `is_demo_visitor` | bool | A demo app sign-in, removed at the nightly reset (F-36) |
+| `is_demo_visitor` | bool | A demo app sign-in, removed at the nightly reset (G-14) |
 | `language` | string | Screen language code, default `en` |
-| `tooltips_on` | bool | F-18 |
+| `tooltips_on` | bool | G-18 |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 1.11 `vault`
-Every credential, encrypted with `encryption_key` by `vault_service` (F-02).
+Every credential, encrypted with `encryption_key` by `vault_service` (G-02).
 
-**Also used by Mybizz Front Desk Assistant:** the columns of that application are included in the table below.
+**Also used by Mybizz-FDA.**
 Columns that only one application uses are named in that application's schema scope file.
 
 | Column | Type | Notes |
@@ -399,14 +390,28 @@ Columns that only one application uses are named in that application's schema sc
 
 **Names:** `stripe_secret_key_live`, `stripe_secret_key_test`, `stripe_webhook_secret_live`, `stripe_webhook_secret_test`, `aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password`, `r2_access_key_id`, `r2_secret_access_key`, `app5_bearer_token`, `vault_totp_secret`.
 
+### 1.12 `ai_usage`
+Every AI call (G-22). Platform applications report the totals to App 5; Mybizz-FDA shows them to the Owner against the monthly spending ceiling.
+
+| Column | Type | Values / notes |
+|---|---|---|
+| `purpose` | string | The assist or task, e.g. `classify_draft` / `followup` / `webchat` / `transcribe` / `speech` / `blog_draft` |
+| `provider` | string | `mybizz` (Mybizz's keys through App 5) / `openrouter` (the client's own key) / `groq` |
+| `model` | string | |
+| `input_tokens` | number | |
+| `output_tokens` | number | |
+| `cost` | number | Estimated, in minor units of USD as the provider prices it |
+| `outcome` | string | `ok` / `invalid_output` / `provider_error` |
+| `created_at` | datetime | |
+
 ---
 
 ## 2. Services and Bookings
 
 ### 2.1 `services`
-The service catalogue (F-10).
+The service catalogue (CS-01).
 
-**Also used by Mybizz Front Desk Assistant (F-03, F-13):** the columns of that application are included in the table below.
+**Also used by Mybizz-FDA.**
 Columns that only one application uses are named in that application's schema scope file.
 
 | Column | Type | Notes |
@@ -423,6 +428,7 @@ Columns that only one application uses are named in that application's schema sc
 | `providers` | links → users | Providers who deliver the service |
 | `meeting_types` | simpleObject | List of `at_business` / `at_customer` / `video` / `phone` |
 | `travel_buffer_minutes` | number | Before and after a booking at the customer's location |
+| `buffer_minutes` | number | Kept free after every booking of the service |
 | `is_group` | bool | Booked by places in a group session |
 | `required_resources` | links → resources | A booking needs one of these free; empty = none needed |
 | `payment_option` | string | `full` / `deposit` / `on_the_day` / `invoice` |
@@ -441,14 +447,12 @@ Columns that only one application uses are named in that application's schema sc
 | `delivery_expectation` | string | |
 | `ideal_client` | string | |
 | `qualifying_questions` | simpleObject | List of strings |
-| `team_members` | links → users | Who delivers the service |
-| `active` | bool | |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 2.2 `resources`
-Rooms and equipment that can be booked (F-11).
+Rooms and equipment that can be booked (G-31).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -461,7 +465,7 @@ Rooms and equipment that can be booked (F-11).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 2.3 `group_sessions`
-Sessions of a group service (F-11, UF-07).
+Sessions of a group service (G-31, UF-07).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -519,7 +523,7 @@ Intake forms.
 | `updated_at` | datetime | When the row was last changed |
 
 ### 2.7 `bookings`
-Appointments and group places (F-11).
+Appointments and group places (G-31).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -533,6 +537,7 @@ Appointments and group places (F-11).
 | `places` | number | Places booked in a group session; `1` otherwise |
 | `customer_package_id` | link → customer_packages | When a package session is used |
 | `recurring_series_id` | link → recurring_series | When part of a recurring booking |
+| `lead_id` | link → leads | Mybizz-FDA: the lead the meeting was booked for |
 | `booking_type` | string | `appointment` / `group` |
 | `meeting_type` | string | `at_business` / `at_customer` / `video` / `phone` |
 | `customer_address` | simpleObject | For `at_customer` |
@@ -544,9 +549,9 @@ Appointments and group places (F-11).
 | `travel_after_minutes` | number | For `at_customer` |
 | `currency` | string | The display currency the customer pays in |
 | `total_price` | number | In `currency` |
-| `payment_option` | string | `full` / `deposit` / `on_the_day` / `invoice` / `package` |
+| `payment_option` | string | `none` (no charge: Mybizz-FDA meetings and free consultations) / `full` / `deposit` / `on_the_day` / `invoice` / `package` / `membership` (Mybizz-Subs booking allowance) |
 | `deposit_amount` | number | For `deposit`, in `currency` |
-| `payment_status` | string | `unpaid` / `deposit_paid` / `paid` / `pay_on_day` / `invoiced` / `package` / `refunded` |
+| `payment_status` | string | `none` / `unpaid` / `deposit_paid` / `paid` / `pay_on_day` / `invoiced` / `package` / `membership` / `refunded` |
 | `hold_expires_at` | datetime | For `pending`: 15 minutes after creation |
 | `special_requests` | string | |
 | `metadata` | simpleObject | Intake form answers |
@@ -554,6 +559,7 @@ Appointments and group places (F-11).
 | `reminder_24h_sent_at` | datetime | Set when sent, so it is sent once |
 | `reminder_1h_sent_at` | datetime | Set when sent |
 | `cancelled_at` | datetime | |
+| `google_event_id` | string | The event written to the provider's Google Calendar, when connected |
 | `invoice_ids` | links → invoice | Invoices issued for this record |
 | `payment_ids` | links → payments | Payments, refunds and chargebacks |
 | `credit_note_ids` | links → credit_notes | Credit Notes |
@@ -563,7 +569,7 @@ Appointments and group places (F-11).
 Status lifecycle: `DESIGN.md`, Booking Status Lifecycle.
 
 ### 2.8 `recurring_series`
-A recurring booking's pattern (F-11).
+A recurring booking's pattern (G-31).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -578,12 +584,27 @@ A recurring booking's pattern (F-11).
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
+### 2.9 `calendar_connections`
+A team member's Google Calendar (G-31). Busy times block the team member's availability; bookings are written to the calendar. Tokens are in the Vault.
+
+| Column | Type | Notes |
+|---|---|---|
+| `user_id` | link → users | |
+| `google_calendar_id` | string | |
+| `connected` | bool | |
+| `sync_token` | string | Google's incremental sync token |
+| `watch_channel_id` | string | Google push-notification channel |
+| `watch_expires_at` | datetime | Renewed before expiry by a scheduled task |
+| `last_synced_at` | datetime | |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+
 ---
 
 ## 3. Orders and Packages
 
 ### 3.1 `service_orders`
-Orders for delivered work (F-12).
+Orders for delivered work (CS-02).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -611,7 +632,7 @@ Orders for delivered work (F-12).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 3.2 `packages`
-Package definitions (F-13).
+Package definitions (CS-03).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -628,7 +649,7 @@ Package definitions (F-13).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 3.3 `customer_packages`
-A customer's purchased package (F-13).
+A customer's purchased package (CS-03).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -652,7 +673,7 @@ A customer's purchased package (F-13).
 ## 4. Finance
 
 ### 4.1 `invoice`
-Invoices (F-15).
+Invoices (G-32).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -752,14 +773,14 @@ Credit Note lines. Append-only.
 | `created_at` | datetime |  |
 
 ### 4.3 `payments`
-Every payment, refund and chargeback (F-15).
+Every payment, refund and chargeback (G-32).
 
 | Column | Type | Notes |
 |---|---|---|
 | `kind` | string | `payment` / `refund` / `chargeback` |
 | `invoice_id` | link → invoice | |
 | `contact_id` | link → contacts | |
-| `method` | string | `stripe` (Stripe Checkout, online or QR) / `stripe_reader` (Stripe card reader) / `bank_transfer` / `cheque` / `cash` |
+| `method` | string | `stripe` (Stripe Checkout by card, online or by QR code) / `direct_debit` (Stripe Direct Debit: Bacs, SEPA, ACH or pre-authorised debit; Mybizz-Subs memberships only) / `bank_transfer` / `cash` |
 | `amount` | number | In `currency`: what the customer paid, or what the customer received back |
 | `currency` | string | The customer's currency |
 | `system_amount` | number | The amount actually received or paid out: Stripe balance transaction, or entered for a manual payment |
@@ -805,7 +826,7 @@ Append-only trail of financial actions.
 | `created_at` | datetime |  |
 
 ### 4.4 `time_entries`
-Time worked (F-14).
+Time worked (CS-04).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -828,7 +849,7 @@ Time worked (F-14).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 4.5 `expenses`
-Expenses of the business (F-28).
+Expenses of the business (G-35).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -865,9 +886,9 @@ Expense categories, seeded with common categories and editable.
 ## 5. CRM and Marketing
 
 ### 5.1 `contacts`
-One record per person (F-17).
+One record per person (G-16).
 
-**Also used by Mybizz Front Desk Assistant (F-12):** the columns of that application are included in the table below.
+**Also used by Mybizz-FDA.**
 Columns that only one application uses are named in that application's schema scope file.
 
 | Column | Type | Notes |
@@ -877,7 +898,7 @@ Columns that only one application uses are named in that application's schema sc
 | `last_name` | string | |
 | `email` | string | Matching key for automatic creation; may be empty for walk-ins |
 | `phone` | string | |
-| `company_id` | link → companies | Optional (F-35) |
+| `company_id` | link → companies | Optional (G-17) |
 | `address` | simpleObject | Shown on invoices; keys `address_line_1`, `address_line_2`, `city`, `region`, `postal_code`, `country` |
 | `status` | string | `lead` / `customer` / `inactive` |
 | `lifecycle_stage` | string | `new` / `active` / `at_risk` / `lost`; recalculated nightly |
@@ -889,9 +910,10 @@ Columns that only one application uses are named in that application's schema sc
 | `last_contact_date` | datetime | |
 | `email_opt_out` | bool | Unsubscribed from marketing email |
 | `internal_notes` | string | |
+| `pay_on_invoice_allowed` | bool | The client lets this customer pay on invoice, with invoice terms (G-32) |
+| `payment_terms_days` | number | This customer's invoice terms; empty = `business_profile.default_payment_terms_days` |
 | `preferences` | simpleObject | |
 | `date_added` | datetime | |
-| `full_name` | string | |
 | `company` | string | |
 | `language` | string | Language of the customer's messages |
 | `consent` | simpleObject | Consent given at import or capture, with date and source |
@@ -926,7 +948,7 @@ The contact timeline.
 | `created_at` | datetime | When the row was created |
 
 ### 5.4 `contact_submissions`
-Enquiries: messages sent through the contact form (F-06, UF-19).
+Enquiries: messages sent through the contact form (G-27, UF-19).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -943,7 +965,7 @@ Enquiries: messages sent through the contact form (F-06, UF-19).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 5.5 `segments`
-Contact segments (F-17).
+Contact segments (G-16).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -957,7 +979,7 @@ Contact segments (F-17).
 | `updated_at` | datetime | When the row was last changed |
 
 ### 5.6 `tasks`
-Tasks (F-20).
+Tasks (G-21).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -977,10 +999,9 @@ Tasks (F-20).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 5.7 `leads`
-Captured leads (F-19).
+Captured leads and the enquiry pipeline (G-16, G-20).
 
-**Also used by Mybizz Front Desk Assistant (F-12):** the columns of that application are included in the table below.
-Columns that only one application uses are named in that application's schema scope file.
+**Lead stages:** `stage` is the enquiry pipeline of every application; Mybizz-FDA moves it automatically, the other applications by team members. Columns that only one application uses are named in that application's schema scope file.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -994,12 +1015,11 @@ Columns that only one application uses are named in that application's schema sc
 | `converted_to_contact_id` | link → contacts | Set in the same call that creates the lead |
 | `status` | string | `new` / `converted` / `archived` |
 | `captured_at` | datetime | |
-| `contact` | link → contacts | |
 | `stage` | string | `new_enquiry` / `responded` / `meeting_booked` / `proposal_quote` / `won` / `lost_not_fit` / `stalled` |
-| `service` | link → services | Service of interest |
+| `service_id` | link → services | Service of interest |
 | `urgency` | string | `normal` / `high` |
 | `summary` | string | One sentence |
-| `assigned_to` | link → users | |
+| `assigned_to_id` | link → users | |
 | `next_action` | string | |
 | `next_action_at` | datetime | |
 | `followup_count` | number | |
@@ -1025,7 +1045,7 @@ Lead capture forms.
 | `updated_at` | datetime | When the row was last changed |
 
 ### 5.9 `email_campaigns`
-Sequences and broadcasts (F-18).
+Sequences and broadcasts (G-18).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1064,7 +1084,7 @@ Enrolment of a contact in a sequence.
 | `updated_at` | datetime | When the row was last changed |
 
 ### 5.11 `automation_rules`
-Automations (F-20).
+Automations (G-21).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1095,7 +1115,7 @@ Each run of an automation.
 ## 6. Sales
 
 ### 6.1 `companies`
-Business customers (F-35).
+Business customers (G-17).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1113,7 +1133,7 @@ Business customers (F-35).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 6.2 `deals`
-The sales pipeline (F-35).
+The sales pipeline (G-17).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1134,7 +1154,7 @@ The sales pipeline (F-35).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 6.3 `quotes`
-Quotes (F-35).
+Quotes (G-17).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1216,12 +1236,12 @@ Emails sent.
 ### 7.3 `webhook_log`
 Index of webhook events received. The payloads are in R2.
 
-**Also used by Mybizz Front Desk Assistant (F-17):** the columns of that application are included in the table below.
+**Also used by Mybizz-FDA.**
 Columns that only one application uses are named in that application's schema scope file.
 
 | Column | Type | Notes |
 |---|---|---|
-| `gateway` | string | `stripe` / `ses` |
+| `gateway` | string | The sender: `stripe` / `ses` / `whatsapp` / `smsgate` / `google` / `easyship` / `management` |
 | `event_id` | string | The sender's event id; an id already present is refused |
 | `event_type` | string | |
 | `payload_r2_key` | string | Where the payload is stored, private R2 |
@@ -1230,15 +1250,11 @@ Columns that only one application uses are named in that application's schema sc
 | `error_message` | string | |
 | `received_at` | datetime | |
 | `processed_at` | datetime | |
-| `channel` | string | `email` / `whatsapp` / `sms` / `google` / `management` |
-| `external_id` | string | |
-| `signature_valid` | bool | |
-| `payload` | simpleObject | |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |
 
 ### 7.4 `email_addresses`
-The client's email addresses (F-18, `spec-team-inbox.md`).
+The client's email addresses (G-18, `spec-team-inbox.md`).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1381,7 +1397,7 @@ Website pages (About, Contact and the others managed under Content & Website →
 | `page_name` | string | Public name |
 | `page_title` | string | SEO title |
 | `slug` | string | |
-| `components` | simpleObject | Page content, one entry per editable element, keyed by element id; written by edit mode (F-06) |
+| `components` | simpleObject | Page content, one entry per editable element, keyed by element id; written by edit mode (G-27) |
 | `updated_by` | link → users | |
 | `is_published` | bool | |
 | `view_count` | number | |
@@ -1390,7 +1406,7 @@ Website pages (About, Contact and the others managed under Content & Website →
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 8.6 `privacy_policy`, 8.7 `t_and_c` and 8.8 `cookie_policy`
-Clauses of the Privacy Policy, the Terms and Conditions and the Cookie Policy (F-22), as [[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md) sets out. The three tables have the same columns; `cookie_policy` has one more, `feature_key`.
+Clauses of the Privacy Policy, the Terms and Conditions and the Cookie Policy (G-26), as [[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md) sets out. The three tables have the same columns; `cookie_policy` has one more, `feature_key`.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1406,7 +1422,7 @@ Clauses of the Privacy Policy, the Terms and Conditions and the Cookie Policy (F
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 8.9 `consents`
-Every cookie choice, every acceptance of the Terms and Conditions or the Privacy Policy, and every Privacy Policy notice shown on a form (F-22, F-30). The last 30 days stay here; older rows are moved to R2 nightly.
+Every cookie choice, every acceptance of the Terms and Conditions or the Privacy Policy, and every Privacy Policy notice shown on a form (G-26, G-09). The last 30 days stay here; older rows are moved to R2 nightly.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1422,7 +1438,7 @@ Every cookie choice, every acceptance of the Terms and Conditions or the Privacy
 ## 9. Reviews
 
 ### 9.1 `reviews`
-Customer reviews (F-23).
+Customer reviews (G-24).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1443,7 +1459,7 @@ Customer reviews (F-23).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 9.2 `testimonials`
-Testimonials typed in by the business (F-23).
+Testimonials typed in by the business (G-24).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1468,7 +1484,7 @@ Written by background tasks only (`integration-architecture.md`, Background Task
 ### 10.1 `daily_summary`
 
 
-**Also used by Mybizz Front Desk Assistant (F-16):** the columns of that application are included in the table below.
+**Also used by Mybizz-FDA.**
 Columns that only one application uses are named in that application's schema scope file.
 
 | Column | Type | Notes |
@@ -1478,7 +1494,6 @@ Columns that only one application uses are named in that application's schema sc
 | `revenue_by_service` | simpleObject | |
 | `booking_count` | number | |
 | `new_contacts` | number | |
-| `day` | date | |
 | `enquiries_by_channel` | simpleObject | |
 | `answered_within` | simpleObject | Counts within 5, 15 and 60 minutes |
 | `meetings_booked` | number | |
@@ -1555,7 +1570,7 @@ Kept 90 days.
 | `updated_at` | datetime | When the row was last changed |
 
 ### 10.7 `plan_summary`
-One row, written only by App 5 through `/management/plan-summary` (`spec-api-specification`), daily and after every change; read by the Owner's Plan and billing page (F-37). Its amounts are display text in the subscription's currency, as Paddle states them, and are not money records of the client's business.
+One row, written only by App 5 through `/management/plan-summary` (`spec-api-specification`), daily and after every change; read by the Owner's Plan and billing page (G-13). Its amounts are display text in the subscription's currency, as Paddle states them, and are not money records of the client's business.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1627,11 +1642,11 @@ One row per user, channel and type; the server keeps the combination unique.
 
 ---
 
-## 12. Conversations, Knowledge and Bookings (Mybizz Front Desk Assistant)
+## 12. Conversations and Knowledge (Mybizz-FDA)
 
-Tables that only Mybizz Front Desk Assistant uses.
+Tables that only Mybizz-FDA uses.
 
-### 12.1 `channel_status` (F-04, F-08, F-09)
+### 12.1 `channel_status` (G-18, FDA-04, FDA-05)
 
 | Column | Type | Values / notes |
 |---|---|---|
@@ -1643,45 +1658,45 @@ Tables that only Mybizz Front Desk Assistant uses.
 
 ---
 
-### 12.2 `faqs` (F-03)
+### 12.2 `faqs` (FDA-01)
 
 | Column | Type | Values / notes |
 |---|---|---|
 | `question` | string | |
 | `answer` | string | |
-| `approved_by` | link → users | |
+| `approved_by_id` | link → users | |
 | `active` | bool | |
 | `created_at`, `updated_at` | datetime | |
 
-### 12.3 `saved_replies` (F-03)
+### 12.3 `saved_replies` (FDA-01)
 
 | Column | Type | Values / notes |
 |---|---|---|
 | `title` | string | |
 | `body` | string | |
-| `approved_by` | link → users | |
+| `approved_by_id` | link → users | |
 | `active` | bool | |
 | `created_at`, `updated_at` | datetime | |
 
 ---
 
-### 12.4 `notes` (F-12)
+### 12.4 `notes` (G-16)
 
 | Column | Type | Values / notes |
 |---|---|---|
-| `contact` | link → contacts | |
+| `contact_id` | link → contacts | |
 | `body` | string | |
-| `author` | link → users | |
+| `author_id` | link → users | |
 | `created_at` | datetime | |
 
 ---
 
-### 12.5 `messages` (F-10, F-11, F-12)
+### 12.5 `messages` (FDA-06, FDA-07, G-16)
 
 | Column | Type | Values / notes |
 |---|---|---|
-| `contact` | link → contacts | |
-| `lead` | link → leads | |
+| `contact_id` | link → contacts | |
+| `lead_id` | link → leads | |
 | `channel` | string | `email` / `webform` / `webchat` / `whatsapp` / `sms` |
 | `direction` | string | `inbound` / `outbound` |
 | `subject` | string | Email only |
@@ -1689,121 +1704,76 @@ Tables that only Mybizz Front Desk Assistant uses.
 | `language` | string | |
 | `external_id` | string | Provider message id; duplicates ignored |
 | `thread_ref` | string | Email thread or chat session reference |
+| `email_message_id` | link → email_messages | Email channel: the email as received or sent (G-18, forwarding mode) |
 | `status` | string | `received` / `draft` / `superseded` / `approved` / `rejected` / `sent` / `delivered` / `failed` |
 | `ai_generated` | bool | |
-| `replaces` | link → messages | The draft this edited message replaces |
+| `replaces_id` | link → messages | The draft this edited message replaces |
 | `actor` | string | `user` / `ai` / `system` |
-| `actor_user` | link → users | When `actor` is `user` |
-| `approved_by` | link → users | |
+| `actor_user_id` | link → users | When `actor` is `user` |
+| `approved_by_id` | link → users | |
 | `approved_at` | datetime | |
 | `rejection_reason` | string | |
 | `created_at`, `updated_at` | datetime | `updated_at` changes only with a status change |
 | `metadata` | simpleObject | |
 
-### 12.6 `pending_bursts` (F-10)
+### 12.6 `pending_bursts` (FDA-06)
 
 | Column | Type | Values / notes |
 |---|---|---|
 | `channel` | string | `webchat` / `whatsapp` / `sms` |
 | `sender` | string | Phone number or chat session token |
-| `messages` | links → messages | Messages in the burst |
+| `message_ids` | links → messages | Messages in the burst |
 | `last_arrival_at` | datetime | |
 | `created_at`, `updated_at` | datetime | |
 
-### 12.7 `webchat_sessions` (F-06, F-07)
+### 12.7 `webchat_sessions` (FDA-02, FDA-03)
 
 | Column | Type | Values / notes |
 |---|---|---|
 | `session_token` | string | |
-| `contact` | link → contacts | Once the customer leaves contact details |
+| `contact_id` | link → contacts | Once the customer leaves contact details |
 | `origin` | string | Website the chat ran on |
 | `voice_used` | bool | |
 | `last_activity_at` | datetime | |
 | `created_at`, `updated_at` | datetime | |
 
-### 12.8 `action_queue` (F-11)
+### 12.8 `action_queue` (FDA-07)
 
 | Column | Type | Values / notes |
 |---|---|---|
 | `item_type` | string | `approve_reply` / `urgent_enquiry` / `new_question` / `channel_disconnected` / `ai_error` / `ai_ceiling_reached` / `send_failed` / `booking_changed` / `backup_failed` |
 | `priority` | string | `high` / `normal` |
 | `title` | string | |
-| `contact` | link → contacts | |
-| `lead` | link → leads | |
-| `message` | link → messages | |
-| `assigned_to` | link → users | |
+| `contact_id` | link → contacts | |
+| `lead_id` | link → leads | |
+| `message_id` | link → messages | |
+| `assigned_to_id` | link → users | |
 | `status` | string | `open` / `snoozed` / `done` / `dismissed` |
 | `snoozed_until` | datetime | |
-| `closed_by` | link → users | |
+| `closed_by_id` | link → users | |
 | `closed_at` | datetime | |
 | `created_at`, `updated_at` | datetime | |
 
 ---
 
-### 12.9 `team_calendars` (F-13)
-
-| Column | Type | Values / notes |
-|---|---|---|
-| `user` | link → users | |
-| `google_calendar_id` | string | |
-| `working_hours` | simpleObject | Per weekday, start and end times |
-| `buffer_minutes` | number | |
-| `booking_link` | string | |
-| `connected` | bool | |
-| `watch_expires_at` | datetime | Google calendar watch |
-| `created_at`, `updated_at` | datetime | |
-
-### 12.10 `appointments` (F-13)
-
-| Column | Type | Values / notes |
-|---|---|---|
-| `contact` | link → contacts | |
-| `lead` | link → leads | |
-| `service` | link → services | |
-| `team_member` | link → users | |
-| `start_at` | datetime | |
-| `end_at` | datetime | |
-| `google_event_id` | string | |
-| `meeting_link` | string | |
-| `status` | string | `booked` / `rescheduled` / `cancelled` / `attended` / `no_show` |
-| `reminder_sent_at` | datetime | |
-| `created_at`, `updated_at` | datetime | |
-| `metadata` | simpleObject | |
-
 ---
 
-### 12.11 `ai_usage` (F-15)
+# Mybizz-Shop tables
 
-| Column | Type | Values / notes |
-|---|---|---|
-| `purpose` | string | `classify_draft` / `followup` / `webchat` / `transcribe` / `speech` |
-| `provider` | string | `openrouter` / `groq` |
-| `model` | string | |
-| `input_tokens` | number | |
-| `output_tokens` | number | |
-| `cost` | number | |
-| `outcome` | string | `ok` / `invalid_output` / `provider_error` |
-| `created_at` | datetime | |
+Mybizz-Shop applies the common tables above and the trade tables below. Every table below is a trade table; no common table links to one.
 
----
-
-# Mybizz Shop tables
-
-Mybizz Shop applies the common tables above and the trade tables below. Every table below is a trade table; no common table links to one.
-
-**Selling module.** Sections 14 (catalogue), 16 (stock) and 19 (orders), with `shop_settings`, `shop_counters`, `sales_zones`, `consumer_rule_sets` and `shipping_options`, are the selling module that Mybizz CS also applies (F-S01, F-S03, F-S07, F-S08; `adr-shared-selling-module`). Mybizz CS applies them without their shipping-only columns, as `mb-3-cs-schema-scope.md` lists.
+**Selling module.** Sections 14 (catalogue), 16 (stock) and 19 (orders), with `shop_settings`, `shop_counters`, `sales_zones`, `consumer_rule_sets` and `shipping_options`, are the selling module (G-38 to G-41) that Mybizz-Subs, Mybizz-CS and Mybizz-Shop apply (`adr-shared-selling-module`). **Shipping** (G-42: `courier_connections`, section 20 and the shipping columns) is applied by Mybizz-Subs and Mybizz-Shop. Mybizz-CS applies the selling tables without their shipping-only columns, as `mb-3-cs-schema-scope.md` lists.
 
 ## 13. Shop Settings
 
 ### 13.1 `shop_settings`
-One row: how the client's shop works (F-S01, F-S03, F-S04, F-S05, F-S08, F-S09, F-S10, F-S13, F-S14). Set in onboarding and changed in Settings.
+One row: how the client's shop works (G-38, G-39, SHOP-02, SHOP-03, G-41, G-42, SHOP-06, G-33, G-37). Set in onboarding and changed in Settings.
 
 | Column | Type | Notes |
 |---|---|---|
 | `shop_open` | bool | When False, the storefront shows the catalogue but checkout is closed |
 | `sells_to` | string | `consumers` / `businesses` / `both` |
 | `governing_law_country` | string | ISO 3166-1 alpha-2; the law of the Terms; set to `business_profile.country` at onboarding |
-| `credit_accounts_enabled` | bool | True: customers may apply for a credit account and pay on invoice |
 | `guest_checkout` | bool | True: customers may buy without creating an account |
 | `default_stock_location_id` | link → stock_locations | Where stock is taken from when a variant has stock in several locations and no other rule applies |
 | `low_stock_threshold` | number | Default threshold for the low-stock alert; a variant may set a threshold of the variant's own |
@@ -1829,7 +1799,7 @@ Sequence numbers for order and return numbers. One row per counter and year.
 | `updated_at` | datetime | |
 
 ### 13.3 `product_feeds`
-A product feed: the list of the shop's products that a sales channel reads on a schedule (F-S15). One row per channel and target country.
+A product feed: the list of the shop's products that a sales channel reads on a schedule (SHOP-09). One row per channel and target country.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1845,11 +1815,11 @@ A product feed: the list of the shop's products that a sales channel reads on a 
 | `updated_at` | datetime | |
 
 ### 13.4 `courier_connections`
-The client's courier provider accounts (F-S08). One row per courier provider. Secret keys are in the Vault.
+The client's own Easyship account (G-42). One row. The API token is in the Vault.
 
 | Column | Type | Notes |
 |---|---|---|
-| `platform` | string | `sendcloud` / `shippo` |
+| `platform` | string | `easyship` |
 | `test_mode` | bool | |
 | `connected` | bool | |
 | `default_parcel_weight_grams` | number | Used when a variant has no weight |
@@ -1863,7 +1833,7 @@ The client's courier provider accounts (F-S08). One row per courier provider. Se
 ## 14. Catalogue
 
 ### 14.1 `products`
-What the shop sells (F-S01). A product has one or more variants; the variant is what is priced, stocked and bought.
+What the shop sells (G-38). A product has one or more variants; the variant is what is priced, stocked and bought.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1893,7 +1863,7 @@ What the shop sells (F-S01). A product has one or more variants; the variant is 
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 14.2 `product_options`
-The choices a product offers, such as Size or Colour (F-S01).
+The choices a product offers, such as Size or Colour (G-38).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1904,7 +1874,7 @@ The choices a product offers, such as Size or Colour (F-S01).
 | `updated_at` | datetime | |
 
 ### 14.3 `product_option_values`
-The values of one option, such as Small, Medium and Large (F-S01).
+The values of one option, such as Small, Medium and Large (G-38).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1915,7 +1885,7 @@ The values of one option, such as Small, Medium and Large (F-S01).
 | `updated_at` | datetime | |
 
 ### 14.4 `product_variants`
-One buyable version of a product: one value for each of the product's options (F-S01, F-S02, F-S03).
+One buyable version of a product: one value for each of the product's options (G-38, SHOP-01, G-39).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1943,7 +1913,7 @@ One buyable version of a product: one value for each of the product's options (F
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 14.5 `product_images`
-Images of a product (F-S01).
+Images of a product (G-38).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1955,7 +1925,7 @@ Images of a product (F-S01).
 | `updated_at` | datetime | |
 
 ### 14.6 `product_categories`
-The shop's category tree, such as Clothing > Women > Dresses (F-S01).
+The shop's category tree, such as Clothing > Women > Dresses (G-38).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1971,7 +1941,7 @@ The shop's category tree, such as Clothing > Women > Dresses (F-S01).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 14.7 `product_collections`
-A hand-picked group of products shown together, such as Summer Edit or Gift Ideas (F-S01).
+A hand-picked group of products shown together, such as Summer Edit or Gift Ideas (G-38).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1990,7 +1960,7 @@ A hand-picked group of products shown together, such as Summer Edit or Gift Idea
 ## 15. Pricing
 
 ### 15.1 `price_lists`
-A set of prices that replaces variant base prices: a timed sale, or prices for one customer segment such as wholesale business customers (F-S02).
+A set of prices that replaces variant base prices: a timed sale, or prices for one customer segment such as wholesale business customers (SHOP-01).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2006,7 +1976,7 @@ A set of prices that replaces variant base prices: a timed sale, or prices for o
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 15.2 `price_list_prices`
-One price for one variant in one price list (F-S02).
+One price for one variant in one price list (SHOP-01).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2022,7 +1992,7 @@ One price for one variant in one price list (F-S02).
 ## 16. Stock
 
 ### 16.1 `stock_locations`
-Places stock is kept: the shop, a store room, a warehouse (F-S03).
+Places stock is kept: the shop, a store room, a warehouse (G-39).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2034,7 +2004,7 @@ Places stock is kept: the shop, a store room, a warehouse (F-S03).
 | `updated_at` | datetime | |
 
 ### 16.2 `stock_levels`
-Stock of one variant at one location (F-S03). Available stock is `on_hand` − `reserved`.
+Stock of one variant at one location (G-39). Available stock is `on_hand` − `reserved`.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2048,7 +2018,7 @@ Stock of one variant at one location (F-S03). Available stock is `on_hand` − `
 | `updated_at` | datetime | |
 
 ### 16.3 `stock_reservations`
-Units held for one cart line or order line (F-S03, F-S05).
+Units held for one cart line or order line (G-39, SHOP-03).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2063,7 +2033,7 @@ Units held for one cart line or order line (F-S03, F-S05).
 | `updated_at` | datetime | |
 
 ### 16.4 `stock_movements`
-Every change to `on_hand`, with the reason for the change (F-S03). The stock history of a variant.
+Every change to `on_hand`, with the reason for the change (G-39). The stock history of a variant.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2083,7 +2053,7 @@ Every change to `on_hand`, with the reason for the change (F-S03). The stock his
 ## 17. Zones, Tax and Delivery
 
 ### 17.1 `sales_zones`
-A group of countries the shop sells to, with the zone's own delivery options (F-S08, F-S10, F-S12). Every country the shop sells to belongs to exactly one zone.
+A group of countries the shop sells to, with the zone's own delivery options (G-41, G-42, G-33, SHOP-08). Every country the shop sells to belongs to exactly one zone.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2096,7 +2066,7 @@ A group of countries the shop sells to, with the zone's own delivery options (F-
 | `updated_at` | datetime | |
 
 ### 17.2 `consumer_rule_sets`
-The minimum consumer protections of a group of countries, applied to private customers in every zone that uses the set (F-S14). Mybizz supplies the sets; the client may make any value more generous, never less.
+The minimum consumer protections of a group of countries, applied to private customers in every zone that uses the set (G-37). Mybizz supplies the sets; the client may make any value more generous, never less.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2110,7 +2080,7 @@ The minimum consumer protections of a group of countries, applied to private cus
 | `updated_at` | datetime | |
 
 ### 17.3 `shipping_options`
-A delivery choice offered at checkout in one zone (F-S08).
+A delivery choice offered at checkout in one zone (G-41, G-42).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2136,7 +2106,7 @@ A delivery choice offered at checkout in one zone (F-S08).
 ## 18. Cart
 
 ### 18.1 `carts`
-A shopping cart (F-S04, F-S05). A cart becomes an order when the cart's payment succeeds.
+A shopping cart (SHOP-02, SHOP-03). A cart becomes an order when the cart's payment succeeds.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2165,7 +2135,7 @@ A shopping cart (F-S04, F-S05). A cart becomes an order when the cart's payment 
 | `metadata` | simpleObject | Client-level attributes (common aspect 4); extra checkout fields |
 
 ### 18.2 `cart_items`
-One line of a cart (F-S04).
+One line of a cart (SHOP-02).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2182,7 +2152,7 @@ One line of a cart (F-S04).
 ## 19. Orders
 
 ### 19.1 `shop_orders`
-A customer's order (F-S07). Placed when the order's payment succeeds, or created by a team member.
+A customer's order (G-40). Placed when the order's payment succeeds, or created by a team member.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2209,10 +2179,8 @@ A customer's order (F-S07). Placed when the order's payment succeeds, or created
 | `gift_card_total` | number | Amount paid by gift cards |
 | `refunded_total` | number | Sum of succeeded refunds |
 | `system_amount` | number | In the system currency: the sum of the `system_amount` of the order's payments less refunds, from the common `payments` table |
-| `pay_on_invoice` | bool | True: paid against the invoice on the customer's credit account |
-| `customer_account_id` | link → customer_accounts | For `pay_on_invoice` |
+| `pay_on_invoice` | bool | True: paid against the order's invoice, on the customer's invoice terms (`contacts.pay_on_invoice_allowed`) |
 | `tax_reference` | string | The Stripe Tax transaction id, when `stripe_tax` |
-| `stripe_tax_calculation_id` | string | For a card-reader sale: the Stripe Tax calculation, until the payment succeeds |
 | `consumer_rule_set_id` | link → consumer_rule_sets | Snapshot at placing; empty for a business customer |
 | `digital_waiver_accepted_at` | datetime | When the customer waived the cancellation right for digital items |
 | `discount_ids` | links → discounts | |
@@ -2231,7 +2199,7 @@ A customer's order (F-S07). Placed when the order's payment succeeds, or created
 | `metadata` | simpleObject | Client-level attributes (common aspect 4); extra checkout fields |
 
 ### 19.2 `order_items`
-One line of an order, with the line's snapshot (F-S07).
+One line of an order, with the line's snapshot (G-40).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2256,7 +2224,7 @@ One line of an order, with the line's snapshot (F-S07).
 | `updated_at` | datetime | |
 
 ### 19.3 `order_disputes`
-A dispute or chargeback opened against an order's payment (F-S14).
+A dispute or chargeback opened against an order's payment (G-37).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2280,7 +2248,7 @@ A dispute or chargeback opened against an order's payment (F-S14).
 ## 20. Shipments
 
 ### 20.1 `shipments`
-One parcel sent, or one collection handed over (F-S08). An order may have several.
+One parcel sent, or one collection handed over (G-41, G-42). An order may have several.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2303,7 +2271,7 @@ One parcel sent, or one collection handed over (F-S08). An order may have severa
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 20.2 `shipment_items`
-The order lines and quantities in one shipment (F-S08).
+The order lines and quantities in one shipment (G-41, G-42).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2317,7 +2285,7 @@ The order lines and quantities in one shipment (F-S08).
 ## 21. Returns
 
 ### 21.1 `returns`
-A return of items from one order (F-S09).
+A return of items from one order (SHOP-06).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2349,7 +2317,7 @@ A return of items from one order (F-S09).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 21.2 `return_items`
-The order lines and quantities in one return (F-S09).
+The order lines and quantities in one return (SHOP-06).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2368,7 +2336,7 @@ The order lines and quantities in one return (F-S09).
 ## 22. Discounts
 
 ### 22.1 `discounts`
-A discount code or an automatic discount (F-S11).
+A discount code or an automatic discount (SHOP-07).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2398,7 +2366,7 @@ A discount code or an automatic discount (F-S11).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 22.2 `discount_redemptions`
-Each use of a discount by an order (F-S11).
+Each use of a discount by an order (SHOP-07).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2412,54 +2380,10 @@ Each use of a discount by an order (F-S11).
 
 ---
 
-## 23. Credit Accounts
-
-### 23.1 `credit_applications`
-A customer's application for a credit account, made through the standard credit application form (F-S13).
-
-| Column | Type | Notes |
-|---|---|---|
-| `contact_id` | link → contacts | The applicant |
-| `company_name` | string | |
-| `registration_number` | string | Company registration number |
-| `vat_number` | string | |
-| `trading_address` | simpleObject | Keys as `stock_locations.address` |
-| `years_trading` | number | |
-| `accounts_contact` | simpleObject | Keys `name`, `email`, `phone`: who pays invoices |
-| `trade_references` | simpleObject | List of up to three references, each with `company`, `contact`, `email`, `phone` |
-| `requested_limit` | number | In cents of the system currency |
-| `requested_terms_days` | number | e.g. `30` |
-| `status` | string | `submitted` / `approved` / `declined` / `withdrawn` |
-| `decision_note` | string | |
-| `decided_by` | link → users | |
-| `submitted_at` | datetime | |
-| `decided_at` | datetime | |
-| `created_at` | datetime | |
-| `updated_at` | datetime | |
-| `metadata` | simpleObject | Client-level attributes (common aspect 4); extra form fields |
-
-### 23.2 `customer_accounts`
-A customer's approved credit account: the terms on which the customer pays on invoice (F-S13).
-
-| Column | Type | Notes |
-|---|---|---|
-| `contact_id` | link → contacts | One account per contact |
-| `application_id` | link → credit_applications | |
-| `credit_limit` | number | In cents of the system currency |
-| `payment_terms_days` | number | |
-| `balance_outstanding` | number | In cents of the system currency; unpaid invoices of pay-on-invoice orders, recomputed with each order and payment |
-| `status` | string | `active` / `on_hold` / `closed` |
-| `hold_reason` | string | |
-| `created_at` | datetime | |
-| `updated_at` | datetime | |
-| `metadata` | simpleObject | Client-level attributes (common aspect 4) |
-
----
-
 ## 24. Gift Cards
 
 ### 24.1 `gift_cards`
-A gift card sold by the shop or issued by a team member (F-S16).
+A gift card sold by the shop or issued by a team member (SHOP-10).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2478,7 +2402,7 @@ A gift card sold by the shop or issued by a team member (F-S16).
 | `updated_at` | datetime | |
 
 ### 24.2 `gift_card_transactions`
-Every change to a gift card's balance (F-S16).
+Every change to a gift card's balance (SHOP-10).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2494,7 +2418,7 @@ Every change to a gift card's balance (F-S16).
 ## 25. Reviews and Performance
 
 ### 25.1 `product_reviews`
-Attaches a common review to the product the review is about (F-S06).
+Attaches a common review to the product the review is about (SHOP-04).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2504,7 +2428,7 @@ Attaches a common review to the product the review is about (F-S06).
 | `created_at` | datetime | |
 
 ### 25.2 `product_performance`
-Daily sales figures per product, written by a nightly task for the dashboard and reports (F-S07).
+Daily sales figures per product, written by a nightly task for the dashboard and reports (G-40).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2523,7 +2447,7 @@ Daily sales figures per product, written by a nightly task for the dashboard and
 
 ## 26. Shop Policies
 
-Two Clause Builder documents added by the shop, built, versioned, published and kept exactly as the Clause Builder's standard documents ([[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md)). Both are linked at checkout, beside the acceptance box, and in the Stripe checkout settings (F-S14).
+Two Clause Builder documents added by the shop, built, versioned, published and kept exactly as the Clause Builder's standard documents ([[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md)). Both are linked at checkout, beside the acceptance box, and in the Stripe checkout settings (G-37).
 
 ### 26.1 `returns_policy`
 The shop's Returns Policy: the cancellation period, how a return is started, return delivery costs, the refund deadline and the refund currency.
@@ -2552,6 +2476,170 @@ The shop's Delivery Policy: the countries delivered to, delivery options and tim
 | `is_active` | bool | Published |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
+
+---
+
+# Mybizz-Subs tables
+
+Mybizz-Subs applies the common tables, the selling module, shipping, and the subscription tables below. Every table below is a trade table; no common table links to one. Money follows the common rules: whole minor units, in the system currency unless the row names a currency.
+
+## 27. Subscriptions
+
+### 27.1 `membership_plans`
+The plans the client sells (SUB-01).
+
+| Column | Type | Notes |
+|---|---|---|
+| `plan_id` | string | Unique id |
+| `name` | string | |
+| `slug` | string | Unique; public address `/join/{slug}` |
+| `description` | string | |
+| `kind` | string | `membership` / `box` / `retainer` |
+| `price` | number | Per billing interval, in the system currency, excluding tax |
+| `billing_interval` | string | `week` / `month` / `quarter` / `year` |
+| `joining_fee` | number | Charged once at joining; `0` = none |
+| `intro_price` | number | Reduced price of the first periods; empty = none; `0` = free |
+| `intro_periods` | number | Number of periods at `intro_price` |
+| `minimum_term_periods` | number | `0` = none |
+| `notice_days` | number | Notice before a cancellation takes effect; never longer than the member's country's rule set allows (G-37) |
+| `booking_allowance` | number | Bookings per period (G-31); empty = unlimited; `0` = none |
+| `one_to_one_allowance` | number | One-to-one sessions per period; `0` = none |
+| `product_discount_percent` | number | Discount on selling-module products for members |
+| `direct_debit_allowed` | bool | Members may pay by Direct Debit |
+| `tax_code` | string | Stripe tax code |
+| `stripe_product_id` | string | |
+| `stripe_price_id` | string | The current Stripe price; a price change creates a new Stripe price |
+| `status` | string | `draft` / `on_sale` / `retired` |
+| `sort_order` | number | On the pricing page |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+| `metadata` | simpleObject | Client-level attributes (common aspect 4) |
+
+### 27.2 `memberships`
+One member on one plan (SUB-02). Never deleted; the status changes.
+
+| Column | Type | Notes |
+|---|---|---|
+| `membership_number` | string | `MB-{year}-{sequence}` |
+| `contact_id` | link → contacts | The member |
+| `plan_id` | link → membership_plans | |
+| `status` | string | `pending` / `active` / `past_due` / `paused` / `cancelling` (notice running) / `ended` |
+| `payment_route` | string | `stripe` (card or Direct Debit by Stripe Billing) / `manual` (bank transfer or cash against Mybizz invoices) |
+| `stripe_customer_id` | string | |
+| `stripe_subscription_id` | string | |
+| `currency` | string | The currency the member pays in |
+| `current_period_start` | date | |
+| `current_period_end` | date | |
+| `started_at` | datetime | |
+| `minimum_term_ends_on` | date | |
+| `cancel_requested_at` | datetime | |
+| `ends_on` | date | When the notice runs out; empty while active |
+| `paused_from` | date | |
+| `paused_until` | date | Empty = until resumed |
+| `card_token` | string | Random token behind the membership card's QR code |
+| `delivery_address` | simpleObject | `box` plans: where each box is sent |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+| `metadata` | simpleObject | Client-level attributes (common aspect 4) |
+
+### 27.3 `membership_events`
+The history of every membership (SUB-02). Append-only.
+
+| Column | Type | Notes |
+|---|---|---|
+| `membership_id` | link → memberships | |
+| `event` | string | `joined` / `renewed` / `payment_failed` / `payment_recovered` / `paused` / `resumed` / `plan_changed` / `cancel_requested` / `cancel_withdrawn` / `ended` |
+| `detail` | simpleObject | For example the old and new plan |
+| `actor` | string | `user` / `member` / `system` / `stripe` |
+| `actor_user_id` | link → users | When `actor` is `user` |
+| `stripe_event_id` | string | When the event came from Stripe; duplicates ignored |
+| `created_at` | datetime | |
+
+### 27.4 `membership_charges`
+Each period's charge (SUB-02), linking the membership to the common financial records.
+
+| Column | Type | Notes |
+|---|---|---|
+| `membership_id` | link → memberships | |
+| `period_start` | date | |
+| `period_end` | date | |
+| `stripe_invoice_id` | string | `stripe` route: the invoice Stripe Billing issued |
+| `stripe_invoice_number` | string | The number the books record |
+| `invoice_id` | link → invoice | `manual` route: the Mybizz invoice for the period |
+| `payment_ids` | links → payments | |
+| `order_id` | link → shop_orders | `box` plans: the period's box order |
+| `status` | string | `open` / `paid` / `failed` / `void` |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+
+### 27.5 `box_contents`
+What each period's box holds (SUB-01, G-42). One row per plan, period and variant.
+
+| Column | Type | Notes |
+|---|---|---|
+| `plan_id` | link → membership_plans | A `box` plan |
+| `period_start` | date | |
+| `variant_id` | link → product_variants | |
+| `quantity` | number | |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+
+### 27.6 `member_content`
+Content shown only to members of named plans (SUB-03).
+
+| Column | Type | Notes |
+|---|---|---|
+| `content_type` | string | `page` / `blog_post` / `file` / `course` |
+| `page_id` | link → pages | |
+| `blog_post_id` | link → blog_posts | |
+| `file_id` | link → files | |
+| `course_id` | link → courses | |
+| `plan_ids` | links → membership_plans | Plans whose members may see it |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+
+### 27.7 `courses`
+An ordered series of members-only lessons (SUB-03).
+
+| Column | Type | Notes |
+|---|---|---|
+| `title` | string | |
+| `slug` | string | Unique |
+| `description` | string | |
+| `status` | string | `draft` / `published` / `archived` |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+
+### 27.8 `course_lessons`
+
+| Column | Type | Notes |
+|---|---|---|
+| `course_id` | link → courses | |
+| `page_id` | link → pages | The lesson's page, with its text and video |
+| `sort_order` | number | |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+
+### 27.9 `lesson_progress`
+
+| Column | Type | Notes |
+|---|---|---|
+| `lesson_id` | link → course_lessons | |
+| `contact_id` | link → contacts | |
+| `completed_at` | datetime | |
+| `created_at` | datetime | |
+
+### 27.10 `member_checkins`
+Attendance (SUB-03). Append-only.
+
+| Column | Type | Notes |
+|---|---|---|
+| `membership_id` | link → memberships | |
+| `method` | string | `qr` / `manual` |
+| `booking_id` | link → bookings | When the check-in is for a booked class |
+| `checked_in_by_id` | link → users | |
+| `checked_in_at` | datetime | |
+| `created_at` | datetime | |
 
 ---
 

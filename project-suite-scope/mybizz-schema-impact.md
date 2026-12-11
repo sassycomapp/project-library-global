@@ -1,0 +1,45 @@
+---
+title: "mybizz-schema-impact"
+updated: "2026-12-11"
+doc-id: "mb-d4a62dbc"
+---
+# Mybizz Project Suite — Schema Impact
+
+The changes the suite design made to `authoritative-schema.md`, and each product's selection. The schema itself is the single home of every table and column; this document records what changed and why.
+
+## 1. Changes to `authoritative-schema.md`
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | Feature numbers rewritten to the register (`G-nn`, `FDA-nn`, `SUB-nn`, `CS-nn`, `SHOP-nn`) | One numbering for the suite |
+| 2 | `payments.method`: `stripe_reader` and `cheque` removed; `direct_debit` added | No card readers; no cheques; Direct Debit for Mybizz-Subs memberships (decisions 2 and 9) |
+| 3 | `payment_config.stripe_terminal_location_ids` removed | No card readers |
+| 4 | `shop_orders.stripe_tax_calculation_id` removed | It served card-reader sales only |
+| 5 | Section 23 (`credit_applications`, `customer_accounts`), `shop_settings.credit_accounts_enabled` and `shop_orders.customer_account_id` removed | No credit facilities |
+| 6 | `contacts.pay_on_invoice_allowed` and `contacts.payment_terms_days` added; `shop_orders.pay_on_invoice` now means the customer's invoice terms | Invoice terms are a common feature (G-32), set per customer |
+| 7 | `courier_connections.platform`: `easyship` only; the table is the client's one Easyship account | One shipping aggregator (decision 10) |
+| 8 | `team_calendars` and `appointments` removed; `calendar_connections` added (section 2.9); `bookings` gains `lead_id` and `google_event_id`; `payment_option` and `payment_status` gain `none` and `membership`; `services` gains `buffer_minutes` and loses its duplicate `team_members` and `active` columns | One booking engine for every product (G-31) |
+| 9 | `leads`: duplicate `contact` removed (`converted_to_contact_id` stays); `service` and `assigned_to` renamed `service_id` and `assigned_to_id` | One naming rule; lead stages are G-16 |
+| 10 | Mybizz-FDA tables (section 12): every link column named `{target}_id`; `messages.email_message_id` added | One naming rule; the email channel uses the common email tables (G-18) |
+| 11 | `ai_usage` moved to the common tables (section 1.12), with `provider` `mybizz` / `openrouter` / `groq` | One AI layer (G-22, decision 1) |
+| 12 | Section 27 added: ten subscription tables for Mybizz-Subs | SUB-01 to SUB-03 |
+| 13 | Table groups regrouped (selling settings, shipping, product feeds, subscriptions); total 132 tables | The register's homes; the previous total missed two policy tables |
+
+| 14 | `activity_log`, `webhook_log`, `business_profile`, `config`, `contacts` and `daily_summary`: the duplicate columns Mybizz-FDA had beside the Mybizz-CS columns of the same meaning removed (`actor_user`, `action`, `summary`, `channel`, `external_id`, `signature_valid`, `payload`, `website`, `privacy_notice_url`, `palette` in `config`, `setup_complete`, `setup_step`, `full_name` in `contacts`, `day`); `activity_log` gains `actor`, `object_type` and `object_id` for every application | One feature, one design |
+
+## 2. Each product's selection
+
+| Application | Tables applied | Scope document |
+|---|---|---|
+| Mybizz-FDA | 35 | `dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-schema-scope.md` |
+| Mybizz-Subs | 105 | `dev-mb-2-subs/mb-2-subs-project-library/docs-local/mb-2-subs-schema-scope.md` |
+| Mybizz-CS | 96 | `dev-mb-3-cs/mb-3-cs-project-library/docs-local/mb-3-cs-schema-scope.md` |
+| Mybizz-Shop | 99 | `dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-schema-scope.md` |
+
+Every one of the 132 tables is applied by at least one application. Each scope lists the columns it applies where it applies fewer than all.
+
+## 3. App 1 state
+
+- `mb-3-cs-app1` holds tables built to the earlier schema. Its `schema-migration-log.md` records the change (row of 2026-12-11), applied with the financial realignment when the Mybizz-CS build resumes. App 1 holds development data only.
+- `mb-1-fda-app1` holds only the `files` and `users` tables; PDLF builds its schema from `mb-1-fda-schema-scope.md`.
+- No application is live, so no client data is affected.

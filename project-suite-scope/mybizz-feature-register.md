@@ -37,8 +37,8 @@ The register is the single home of every feature number and name in the Mybizz p
 | G-14 | Demo and trial | CS F-36, FDA F-22 |
 | G-15 | Sample data | CS section 8, Shop sample set |
 | **Customers and communication** | | |
-| G-16 | CRM: contacts and leads | CS F-17, FDA F-12 |
-| G-17 | Sales pipeline, companies and quotes | CS F-35, FDA F-12 (stages) |
+| G-16 | CRM: contacts, leads and lead stages | CS F-17, FDA F-12 |
+| G-17 | Sales pipeline, companies and quotes | CS F-35 |
 | G-18 | Email on Amazon SES: forwarding mode and domain mailboxes with a team inbox | CS F-18, FDA F-04 |
 | G-19 | Marketing email: sequences and broadcasts | CS F-18 (marketing) |
 | G-20 | Lead capture forms | CS F-19, FDA F-05 |

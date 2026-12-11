@@ -1,6 +1,6 @@
 ---
 title: "stripe-client-notices"
-updated: "2026-12-10"
+updated: "2026-12-11"
 doc-id: "mb-02710cab"
 ---
 
@@ -22,6 +22,5 @@ The English master text of every Stripe notice a `Client` sees in Mybizz CS and 
 | N-10 | Onboarding, tax question | You have said your business is not registered for tax in {tax_country}. Stripe will charge no tax on your sales until you add a tax registration in Stripe Tax. You are responsible for registering when the law requires it; Stripe warns you when your sales approach a registration threshold. |
 | N-11 | After disconnect | Stripe is disconnected. Card payments are off. Your records are kept. Revoke the old key in your Stripe Dashboard. |
 | N-12 | Tax, coverage warnings | Stripe Tax does not work out tax for {item_type} sold to customers in {countries}, or you have no tax registration there. Sales still go through without tax. Check with your tax adviser whether you must register or charge tax there. |
-| N-13 | Tax | Stripe Tax works out and collects tax only where you are registered. It does not register you, file your returns or pay tax for you, and it is not tax advice. Stripe Tax Complete, bought in your Stripe Dashboard, adds registration and filing in some countries, partly through partners such as Taxually, which has its own terms and account. Stripe charges for these services directly; Mybizz does not. |
-| N-14 | Counter screen, card reader | Card readers are not available for Stripe accounts in your country. Use the QR code or another way to pay. |
+| N-13 | Tax | Stripe Tax works out and collects tax only where you are registered. It does not register you, file your returns or pay tax for you, and it is not tax advice. Mybizz works only with Stripe Tax Basic. Tax registration, returns and payment remain your own responsibility. |
 | N-15 | Settings → Payment Gateway, Live switch | You are switching to live payments. Real cards will be charged. Test records stay separate and never enter your books. |

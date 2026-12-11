@@ -1,18 +1,18 @@
 ---
 title: "adr-common-architecture-across-mybizz-applications"
-updated: "2026-11-01"
+updated: "2026-12-11"
 doc-id: "mb-035ff93b"
 ---
 # `common-architecture-across-mybizz-applications` ADR — Mybizz Applications Share Everything They Can
 
 **Status:** Accepted
-**Applies to:** Every Mybizz application: `mb-1-edu`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`, `mb-5-hosp` and every later one
+**Applies to:** Every Mybizz application: `mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom` and every later one
 
 ---
 
 ## Context
 
-Mybizz builds five businesses, each its own application: `mb-1-edu`, `mb-2-subs`, `mb-3-cs` for consulting and services businesses, `mb-4-ecom` for e-commerce businesses, and `mb-5-hosp`. They differ in their business domain: `mb-3-cs` centres on scheduling and bookings, `mb-4-ecom` on catalogue, cart and orders. Underneath, they need the same things: the five-app structure, client isolation, secrets, payments, webhooks, email, storage, management and compliance.
+Mybizz builds four applications, each separate and sharing nothing with another at runtime: `mb-1-fda`, Mybizz Front Desk Assistant, an AI front desk; `mb-2-subs`, Mybizz-Subs, for membership and subscription businesses; `mb-3-cs`, Mybizz-CS, for consulting and services businesses; and `mb-4-ecom`, Mybizz-Shop, for e-commerce businesses. They differ in their business domain: `mb-1-fda` centres on conversations and enquiries, `mb-2-subs` on memberships and recurring billing, `mb-3-cs` on scheduling and bookings, `mb-4-ecom` on catalogue, cart and orders. Underneath, they need the same things: the five-app structure, client isolation, secrets, payments, webhooks, email, storage, management and compliance.
 
 Built separately, the same need would be solved differently in each application. Each difference doubles maintenance, stops lessons from carrying over, and makes PDLF's steps branch by application.
 
@@ -21,9 +21,9 @@ Built separately, the same need would be solved differently in each application.
 ## Decision
 
 1. **Whatever can be common between Mybizz applications is kept common.** Each common aspect is defined once, in `project-library-global`, and implemented the same way in every application.
-2. **The common aspects are listed in** [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications|Common Aspects for Mybizz Anvil Applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md).
+2. **The common features are numbered in the suite feature register** (`project-suite-scope/mybizz-feature-register.md`), with one design each and one authoritative schema from which each application selects its tables and columns. **The common aspects are listed in** [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications|Common Aspects for Mybizz Anvil Applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md).
 3. **An application deviates from a common aspect only where its business domain requires it.** The deviation and its reason are recorded as an ADR in that application's project library.
-4. **The rule works in both directions.** An improvement to a common aspect made while building one application is written back to `project-library-global` and applied to every other application in its next release. Neither `mb-3-cs` nor `mb-4-ecom` is the master of the other.
+4. **The rule works in both directions.** An improvement to a common aspect made while building one application is written back to `project-library-global` and applied to every other application in its next release. No application is the master of another.
 5. **A project library holds only what is particular to its application.** Anything it holds that is common moves to `project-library-global`.
 
 ---

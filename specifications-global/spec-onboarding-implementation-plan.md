@@ -1,7 +1,7 @@
 ---
 title: "spec-onboarding-implementation-plan"
 doc-id: "mb-edfcb7ed"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 # Onboarding System — Engineering Plan
 
@@ -309,7 +309,7 @@ business_profile:
 - **After completion:** Owner can still return to onboarding to review or change credentials
 - **System Currency:** Cannot be changed once confirmed in onboarding ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md))
 - **Legal Acknowledgement:** Recorded once, cannot be reversed **[[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md)**
-- **Payment Gateway:** Stripe only; the Owner rotates Stripe credentials with a second factor ([[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md))
+- **Payment Gateway:** Stripe only; the Owner rotates Stripe credentials with a second factor ([[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md))
 
 ---
 

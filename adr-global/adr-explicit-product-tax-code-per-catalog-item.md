@@ -1,6 +1,6 @@
 ---
 title: "adr-explicit-product-tax-code-per-catalog-item"
-updated: "2026-12-10"
+updated: "2026-12-11"
 doc-id: "mb-5f8b01d8"
 ---
 
@@ -47,7 +47,7 @@ Ratified
 - Taking the tax code from the item and line, not from the Mybizz product, lets every `Client` sell services, goods and digital products correctly from one catalog and on one invoice. Passing the code explicitly removes any dependence on the Stripe account's preset. Using the `Client`'s address for goods taken at the counter or collected taxes the sale where the `Customer` takes the goods.
 
 ## Related Documents
-- [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md)
+- [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md)
 - [[[default:adr-global/adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock]]](C:/dev/project-library-global/adr-global/adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md)
 - [[[default:adr-global/adr-stripe-direct-client-account-without-connect]]](C:/dev/project-library-global/adr-global/adr-stripe-direct-client-account-without-connect.md)
 - [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md)

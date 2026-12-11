@@ -1,7 +1,7 @@
 ---
 title: "adr-onboarding-finality"
 doc-id: "mb-e9266696"
-updated: "2026-12-09"
+updated: "2026-12-11"
 ---
 
 # Onboarding Finality
@@ -42,6 +42,6 @@ Ratified
 ## Related Documents
 - `adr-onboarding-vs-settings-boundary.md`
 - `adr-single-tenant-database-isolation-and-repository-hierarchy.md`
-- `adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md`
+- `adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md`
 - `adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md`
 - `adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md`

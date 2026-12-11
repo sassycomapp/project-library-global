@@ -1,7 +1,7 @@
 ---
 title: "adr-tiers-model"
 doc-id: "mb-beb7c182"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 # Tiers Model
 Status: Accepted
@@ -10,7 +10,7 @@ Status: Accepted
 
 ## Context
 
-Every Mybizz application sells a subscription to its clients. Clients can also buy help with setup. The two must not be confused: one is the price of the product, the other is a one-off service.
+Every Mybizz application sells a subscription to its clients. The suite has two kinds of application: platform applications (Mybizz-Subs, Mybizz-CS and Mybizz-Shop), each a full business system, and AI solutions (Mybizz Front Desk Assistant, Mybizz-FDA), each a single focused service. Clients can also buy help with setup. The two must not be confused: one is the price of the product, the other is a one-off service.
 
 Competitors sell in tiers, charge for extra staff and add-ons, and lock clients into contracts. Mybizz sells one offer that holds everything. The monthly plan matches the terms of Mybizz's hosting suppliers, Hetzner and Ubicloud: billing by use, no contract and no lock-in. The annual plan rewards a client who commits for a year with two months free, and gives Mybizz a year's revenue up front.
 
@@ -18,33 +18,42 @@ Competitors sell in tiers, charge for extra staff and add-ons, and lock clients 
 
 ## Decision
 
-**Every Mybizz application has one price: £119 a month per client, or £1,190 a year on the annual plan, charged in the client's own currency.**
+**Every Mybizz application has one price for its kind, with no tiers:**
+
+| Kind | Applications | Price |
+|---|---|---|
+| Platform application | Mybizz-Subs, Mybizz-CS, Mybizz-Shop | £119 a month, or £1,190 a year on the annual plan |
+| AI solution | Mybizz-FDA | £45 a month; no annual plan |
+| Enterprise hosting plan | Any platform application | £299 a month, or £2,990 a year |
+
+Prices are charged in the client's own currency at the fixed price for that currency. The rules below apply to every application unless a row names one kind.
 
 | Item | Rule |
 |---|---|
-| Price | £119 a month per client, before tax; charged at the fixed price for the client's currency (below) |
-| Annual plan | 12 months for the price of 10: £1,190 a year, before tax, paid up front |
+| Price | The price of the application's kind, before tax; charged at the fixed price for the client's currency (below) |
+| Annual plan | Platform applications and Enterprise only: 12 months for the price of 10, paid up front |
 | Term | Monthly plan: month to month, with no contract and no minimum period. Annual plan: one year, renewed each year |
 | Billing | Monthly or yearly, in advance, through Paddle as Merchant of Record ([[[default:specifications-global/spec-client-billing\|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md)) |
 | Cancellation | At any time, effective at the end of the paid month or the paid year; no refund for part of a month or a year |
 | Features | Every feature of the application; no tiers |
 | Staff | Unlimited staff logins |
 | Add-ons | None; nothing is sold on top of the subscription |
-| Hosting | Each client instance on its own container and its own database, included in the price ([[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)) |
+| Hosting | Each client instance on its own container and its own database, on a shared application server, included in the price; Enterprise on a dedicated server (below) ([[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)) |
 | Trial | None; prospects use the demo apps ([[[default:adr-global/adr-no-free-trial\|No Free Trial]]](C:/dev/project-library-global/adr-global/adr-no-free-trial.md)) |
 
 ### Price
 
-Mybizz prices are set in pounds sterling (GBP) only: £119 a month and £1,190 a year, before tax. The annual price is 10 times the monthly price: pay for 10 months, get 2 months free.
+Mybizz prices are set in pounds sterling (GBP) only, before tax. The annual price is 10 times the monthly price: pay for 10 months, get 2 months free.
 
 ### Setup services
 
 - **Self-setup** with the onboarding wizard and help videos: included.
-- **Assisted setup:** one month's subscription, once, £119. Mybizz sets up the instance with the client.
+- **Assisted setup:** one month's subscription of the application, once. Mybizz sets up the instance with the client.
 - Setup services are separate from the subscription and never change its price or features.
 
 ### Referral credit
 
+- Only platform applications take part; AI solutions and Enterprise do not.
 - Only the annual plan takes part: the referring client and the referred client are both on the annual plan.
 - An annual client that refers a new client earns one credit when the new client's first annual payment completes. Until then the referral is pending.
 - Each credit takes one month's price off the referring client's next annual renewal, at most 5 credits per renewal. The referring client then still pays more than its yearly cost to Mybizz: the container, usage and a share of the database, about £293 a year.
@@ -54,10 +63,18 @@ Mybizz prices are set in pounds sterling (GBP) only: £119 a month and £1,190 a
 - Mybizz gives each annual client a referral kit to share: its referral link, ready-made social posts, an email banner, and an optional badge and pop-up for its own website. Every kit item says that the client gains a discount when someone joins.
 - How credits are recorded, applied and shown is in [[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md) section 4.1.
 
+### Enterprise
+
+- **What it is.** A platform application client that is large all year (a very large catalogue or membership base, heavy daily traffic, high transaction volumes) runs on a dedicated Hetzner `CCX33` application server of the client's own: 8 processors reserved for the one client and 32 GB of memory.
+- **What it includes.** The client's container at 8 GiB of memory, with database connections sized to the client; a private test copy of the instance on the same server, holding the client's settings and catalogue and no customer data; every feature and every release on the same day as every other client instance, built from the same release image, with no custom features.
+- **Price.** £299 a month, or £2,990 a year. The dedicated server costs Mybizz about £139 a month with backups ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 11). £299 leaves a margin of about £160 a month, against about £113 for a standard client, and the higher margin pays for the extra server set-up and care. A fixed price needs no negotiation; no custom features keeps one template for every client.
+- **When.** A dedicated server is a long-term decision for a client that is permanently large. A short spike, such as a flash sale, is met by App 5 raising the container's memory on the shared server.
+- **Not for AI solutions.** An AI solution's load is small and fixed by design.
+
 ### Architectural rules
 
 1. The application holds no tier logic, feature limits or staff limits.
-2. The client registry in Mybizz_management records the subscription status, the plan (monthly or annual), whether assisted setup was bought, and which client referred the client; Mybizz_management's `referrals` table records every referral and its state.
+2. The client registry in Mybizz_management records the application, the subscription status, the plan (monthly, annual or Enterprise), whether assisted setup was bought, and which client referred the client; Mybizz_management's `referrals` table records every referral and its state.
 3. A price change is a business decision recorded here; it needs no code change.
 
 ---
@@ -65,7 +82,7 @@ Mybizz prices are set in pounds sterling (GBP) only: £119 a month and £1,190 a
 ## Consequences
 
 ### Positive
-- One offer to explain, sell and support
+- One offer per kind of application to explain, sell and support
 - No tier, feature-limit or upgrade code to build or test
 - No lock-in: the client stays because the product is worth it
 
