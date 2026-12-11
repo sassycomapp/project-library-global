@@ -36,7 +36,7 @@ Every conflict between the existing documents and the suite design, one numbered
 | 3.1 | The common-architecture ADR names `mb-1-edu` and `mb-5-hosp`. | `adr-common-architecture-across-mybizz-applications.md` | Suite: `mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`. | applied |
 | 3.2 | The common part is "defined by the project template when Mybizz CS is finished", and Mybizz-Shop is built after Mybizz-CS from the template. | `mb-4-ecom-concept.md` (6, 11), `mb-4-ecom-commerce-feature-list.md`, `mb-4-ecom-schema-scope.md`, `adr-shared-selling-module.md`, `adr-common-feature-reads-trade-data.md` | The common part is defined in `project-library-global` (feature register and suite design); every product is scoped before the Mybizz-CS build resumes. | applied |
 | 3.3 | Feature numbers clash: Mybizz-CS F-01 to F-37 and Mybizz-FDA F-01 to F-22 reuse numbers for different features. | All concepts, feature lists, architecture documents, schema scopes, `authoritative-schema.md` | One suite-wide feature register; every document cites register numbers. | applied |
-| 3.4 | `mybizz-structure.md` calls Mybizz-FDA "principally a CRM" and gives no suite list. Outside `C:\dev`: needs David's permission. | `C:\mybizz\mybizz-os-docs\os-reference-docs\mybizz-structure.md` | "Mybizz Front Desk Assistant, an AI front desk"; suite list with states. | open |
+| 3.4 | `mybizz-structure.md` calls Mybizz-FDA "principally a CRM" and gives no suite list. Outside `C:\dev`: needs David's permission. | `C:\mybizz\mybizz-os-docs\os-reference-docs\mybizz-structure.md` | "Mybizz Front Desk Assistant, an AI front desk"; suite list with states. | applied |
 
 ## 4. One feature, one design (Mybizz-FDA against Mybizz-CS)
 
