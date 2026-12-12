@@ -1,7 +1,7 @@
 ---
 title: "spec-five-app-architecture-model"
 doc-id: "mb-1b7a1fda"
-updated: "2026-11-17"
+updated: "2026-12-12"
 ---
 # Mybizz — Five-App Architecture Model (Specification)
 
@@ -16,10 +16,10 @@ updated: "2026-11-17"
 | App 1 — `{slug}-app1` | Development workspace. All feature work happens here. Never a dependency for any client instance. | All Data Tables (dev/testing), all UI forms, all server modules, all application code | Daily development; each release is tagged here |
 | App 2 — `master_template` | Published dependency. Sole source of all server-side logic and UI forms for every client instance. | All server modules + all forms + all UI | The developer pushes App 1's tagged release into App 2's repository (Step 42) |
 | App 3 — `blank_client_template` | The client app. The app every client instance runs. | The full table definitions, one startup module, the scheduled tasks, the Users service settings, `master_template` as dependency. Zero server modules, zero forms. | Each release that changes the table definitions |
-| App 4 — `[client-name]-{vertical}` | One per paying client — a dedicated, isolated client instance. | One container running the release image, and one database of its own. | Through the release image: App 5's Release action moves every client instance to each new release |
-| App 5 — `{Product}_management` | Platform operator's internal tooling — provisioning, health monitoring, billing automation, release distribution. | Client registry, monitoring dashboard, billing status, the New client, Release and Remove actions | Built before the first paying client, with `master_template`; updated by its own releases |
+| App 4 — `[client-name]-{vertical}` | One per paying client — a dedicated, isolated client instance. Has no repository: App 5's New client action creates it from the project's release image. | One container running the release image, and one database of its own. | Through the release image: App 5's Release action moves every client instance to each new release |
+| App 5 — `mb-5-mgmt` | The Mybizz management app: one app, its own project, managing every client of every project — provisioning, health monitoring, billing automation, release distribution. | Client registry, monitoring dashboard, billing status, the New client, Release and Remove actions | Built after the four projects are built, and tested live with them before the first client; updated by its own releases |
 
-Apps 1, 2, 3 and 5 run on Mybizz's Anvil Business account. Each client instance runs on the Anvil App Server, as one container on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud managed PostgreSQL service ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
+Each project holds App 1, App 2 and App 3, its project library and its deployment repository `{slug}-deploy`, which defines the project's release image ([[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md)). Apps 1, 2, 3 and 5 run on Mybizz's Anvil Business account. Each client instance runs on the Anvil App Server, as one container on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud managed PostgreSQL service ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
 
 ## Why This Shape
 

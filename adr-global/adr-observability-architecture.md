@@ -1,7 +1,7 @@
 ---
 title: "adr-observability-architecture"
 doc-id: "mb-d5da852f"
-updated: "2026-11-17"
+updated: "2026-12-12"
 ---
 # `observability-architecture` ADR — Observability Architecture
 
@@ -28,9 +28,9 @@ These tools are valuable for diagnosing individual app issues. They are not suit
 
 ## Decision
 
-Client instance observability is achieved through **application-level metrics** written to each client's own Data Tables and pushed to Mybizz_management in its heartbeats.
+Client instance observability is achieved through **application-level metrics** written to each client's own Data Tables and pushed to mb-5-mgmt in its heartbeats.
 
-Mybizz_management is the consolidated observability layer — the platform's equivalent of a monitoring dashboard.
+mb-5-mgmt is the consolidated observability layer — the platform's equivalent of a monitoring dashboard.
 
 ### What Client Instances Write
 
@@ -45,9 +45,9 @@ Master_template includes server-side logic that writes key events and metrics to
 | Error threshold exceeded | On unhandled exception | `error_log` table |
 | Session activity | On user login/logout | `activity_log` table |
 
-### What Mybizz_management Displays
+### What mb-5-mgmt Displays
 
-Each client instance pushes a heartbeat to Mybizz_management on a schedule, without blocking its own work; Mybizz_management never polls instances. Its HTTP endpoints on each instance (see [[[default:adr-global/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) ADR) remain for control and on-demand checks. From the heartbeats it presents:
+Each client instance pushes a heartbeat to mb-5-mgmt on a schedule, without blocking its own work; mb-5-mgmt never polls instances. Its HTTP endpoints on each instance (see [[[default:adr-global/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) ADR) remain for control and on-demand checks. From the heartbeats it presents:
 
 - Last active timestamp per client
 - Background task health (last run, success/failure)
@@ -61,7 +61,7 @@ Each client instance pushes a heartbeat to Mybizz_management on a schedule, with
 
 ### Watching the Watcher
 
-Mybizz_management is itself the monitoring layer, so its own failure would go unnoticed. Mybizz_management publishes a status endpoint that reports a fault when Mybizz_management fails or when any active client's heartbeat is more than 30 minutes old; suspended and exited clients are excluded. One UptimeRobot check calls the endpoint every 5 minutes and emails the developer on a fault. Client instances keep running while Mybizz_management is down.
+mb-5-mgmt is itself the monitoring layer, so its own failure would go unnoticed. mb-5-mgmt publishes a status endpoint that reports a fault when mb-5-mgmt fails or when any active client's heartbeat is more than 30 minutes old; suspended and exited clients are excluded. One UptimeRobot check calls the endpoint every 5 minutes and emails the developer on a fault. Client instances keep running while mb-5-mgmt is down.
 
 ---
 
@@ -93,10 +93,10 @@ The platforms' own observability tools are not replaced — they are complementa
 
 | Tool | Use case |
 |---|---|
-| Mybizz_management dashboard | Day-to-day operational monitoring across all clients |
+| mb-5-mgmt dashboard | Day-to-day operational monitoring across all clients |
 | Docker container logs, through the runner | Deep diagnostic investigation of a specific client issue |
 | Runner server reports and Ubicloud database metrics | Performance investigation of a specific client instance |
-| UptimeRobot | The one external check: Mybizz_management's status endpoint, every 5 minutes |
+| UptimeRobot | The one external check: mb-5-mgmt's status endpoint, every 5 minutes |
 | Anvil App Logs, Profiling and Tracing on App 1 | Code-level bottleneck analysis during development |
 
 ---

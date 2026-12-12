@@ -1,7 +1,7 @@
 ---
 title: "sec-client-provisioning-security"
 doc-id: "mb-70793251"
-updated: "2026-11-17"
+updated: "2026-12-12"
 ---
 # Client Instance Provisioning Security
 
@@ -11,7 +11,7 @@ Provisioning a new client instance involves creating its container and database 
 
 ## Security Requirement
 
-Each client instance's management token is uniquely generated at provisioning and stored encrypted in both the `Mybizz_management` registry and the client instance's own config, per `[[spec-security-architecture]]` §2's Token Lifecycle. Each client instance's `encryption_key` and container keys are uniquely generated and held only as the container's encrypted environment values. Each client's database user can reach only that client's database.
+Each client instance's management token is uniquely generated at provisioning and stored encrypted in both the `mb-5-mgmt` registry and the client instance's own config, per `[[spec-security-architecture]]` §2's Token Lifecycle. Each client instance's `encryption_key` and container keys are uniquely generated and held in the client's settings file on the application server, readable only by the system administrator account, and passed to the container when it starts. Each client's database user can reach only that client's database.
 
 ## Approved Pattern
 

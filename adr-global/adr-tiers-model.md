@@ -1,7 +1,7 @@
 ---
 title: "adr-tiers-model"
 doc-id: "mb-beb7c182"
-updated: "2026-12-11"
+updated: "2026-12-12"
 ---
 # Tiers Model
 Status: Accepted
@@ -74,7 +74,7 @@ Mybizz prices are set in pounds sterling (GBP) only, before tax. The annual pric
 ### Architectural rules
 
 1. The application holds no tier logic, feature limits or staff limits.
-2. The client registry in Mybizz_management records the application, the subscription status, the plan (monthly, annual or Enterprise), whether assisted setup was bought, and which client referred the client; Mybizz_management's `referrals` table records every referral and its state.
+2. The client registry in mb-5-mgmt records the application, the subscription status, the plan (monthly, annual or Enterprise), whether assisted setup was bought, and which client referred the client; mb-5-mgmt's `referrals` table records every referral and its state.
 3. A price change is a business decision recorded here; it needs no code change.
 
 ---

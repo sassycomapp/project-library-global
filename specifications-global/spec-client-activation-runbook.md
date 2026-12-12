@@ -1,7 +1,7 @@
 ---
 title: "spec-client-activation-runbook"
 doc-id: "mb-b575e9fd"
-updated: "2026-12-10"
+updated: "2026-12-12"
 ---
 # Client Instance Activation Runbook
 
@@ -30,8 +30,8 @@ Done once, before the business's first client, as [[[default:specifications-glob
 Before beginning activation:
 
 - [ ] The client has registered, accepted the subscription terms (£119 a month or £1,190 a year before tax, or the fixed price in the client's currency) and paid the first month or the first year in Paddle's checkout ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md); [[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md) section 3)
-- [ ] Mybizz_management has created the client record and the client reference number
-- [ ] The client's primary contact email and phone number are recorded in Mybizz_management
+- [ ] mb-5-mgmt has created the client record and the client reference number
+- [ ] The client's primary contact email and phone number are recorded in mb-5-mgmt
 - [ ] The client owns its domain
 - [ ] The client has opened a free Cloudflare account in its own name, on its own email address, added a payment method, switched R2 on, added its domain to Cloudflare DNS, and invited Mybizz's Cloudflare user as a member with the roles R2 Admin and DNS
 - [ ] The business's servers have a free place for one more client (App 5's capacity view)
@@ -42,7 +42,7 @@ Before beginning activation:
 
 ### Step 1 — Create the Instance
 
-Mybizz_management's **New client** action:
+mb-5-mgmt's **New client** action:
 
 1. Creates the client's database and database user in Mybizz's Ubicloud service, through the provisioning runner, with a connection limit of 3, a statement timeout of 60 seconds and an idle-in-transaction timeout of 120 seconds ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md))
 2. Generates the client's `encryption_key` (a new Fernet symmetric key; never reused from any other instance) and the two container keys (`secret.key`, `anvil-live-object-key.txt`)
@@ -61,7 +61,7 @@ Verify:
 
 ### Step 2 — Set the Email Service
 
-- [ ] The container's SMTP settings hold `email-smtp.eu-west-1.amazonaws.com`, port `587` (STARTTLS), and the client's SES SMTP credentials, which Mybizz_management sets in Step 5
+- [ ] The container's SMTP settings hold `email-smtp.eu-west-1.amazonaws.com`, port `587` (STARTTLS), and the client's SES SMTP credentials, which mb-5-mgmt sets in Step 5
 
 ### Step 3 — Confirm the Instance's Settings
 
@@ -70,11 +70,11 @@ Verify:
 
 ---
 
-## Phase 2 — Client Services (Mybizz_management)
+## Phase 2 — Client Services (mb-5-mgmt)
 
 ### Step 4 — Client Storage
 
-Mybizz_management:
+mb-5-mgmt:
 
 1. Accepts the client's Cloudflare invitation
 2. Creates the client's R2 bucket
@@ -87,24 +87,24 @@ See [[[default:adr-global/adr-client-r2-storage-and-exit-handover|Client R2 Stor
 
 ### Step 5 — Client Email
 
-Mybizz_management creates in Mybizz's AWS account, for this client only:
+mb-5-mgmt creates in Mybizz's AWS account, for this client only:
 
 1. The client's SES tenant and domain identity
 2. The receipt rule that stores the client's received email in the client's S3 prefix
 3. The SNS topics that call the instance's `/_/api/email/inbound` and `/_/api/email/events`
 4. AWS keys scoped to this client, written into the instance's Vault (`aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password`); the SES SMTP credentials are also set as the container's SMTP settings
 
-See [[[default:adr-global/adr-brevo-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-brevo-email-and-crm.md).
+See [[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md).
 
 ### Step 6 — Generate Management Token
 
 1. Generate a unique Bearer token for this client instance (use a cryptographically secure method)
-2. Store the token in the Mybizz_management client registry (encrypted field)
+2. Store the token in the mb-5-mgmt client registry (encrypted field)
 3. Store the token in the client instance's Vault (`app5_bearer_token`)
 
 ### Step 7 — Register in Client Registry
 
-In Mybizz_management, complete the client registry entry:
+In mb-5-mgmt, complete the client registry entry:
 
 | Field | Value |
 |---|---|
@@ -153,8 +153,8 @@ The Owner completes the onboarding wizard in the instance, helped by its help vi
 
 ### Step 10 — Domain
 
-- [ ] The wizard's domain step has Mybizz_management write the client's DNS records through the Cloudflare API: the website record, MX `inbound-smtp.eu-west-1.amazonaws.com`, the three DKIM CNAME records, MAIL FROM `mail.{domain}` with MX `feedback-smtp.eu-west-1.amazonses.com`, SPF `v=spf1 include:amazonses.com ~all` and DMARC `v=DMARC1; p=quarantine; adkim=r; aspf=r`
-- [ ] Mybizz_management approves the client's domain on the server's runner, so Caddy obtains its certificate, and sets the App Server's `origin` to it
+- [ ] The wizard's domain step has mb-5-mgmt write the client's DNS records through the Cloudflare API: the website record, MX `inbound-smtp.eu-west-1.amazonaws.com`, the three DKIM CNAME records, MAIL FROM `mail.{domain}` with MX `feedback-smtp.eu-west-1.amazonses.com`, SPF `v=spf1 include:amazonses.com ~all` and DMARC `v=DMARC1; p=quarantine; adkim=r; aspf=r`
+- [ ] mb-5-mgmt approves the client's domain on the server's runner, so Caddy obtains its certificate, and sets the App Server's `origin` to it
 - [ ] The website record is proxied through Cloudflare, with Cloudflare's free web application firewall managed rules, DDoS protection and bot blocking switched on in the client's Cloudflare account; the email records stay unproxied
 - [ ] SES shows the domain identity as verified
 
@@ -213,15 +213,15 @@ Send the client, through the instance's email:
 
 - [ ] Client activation date recorded in the client registry
 - [ ] The client's Paddle customer and subscription IDs recorded in the client registry, with `subscription_status` active
-- [ ] Activation checklist filed in Mybizz_management
+- [ ] Activation checklist filed in mb-5-mgmt
 
 ---
 
 ## Post-Activation Notes
 
 - The client instance receives every release — server logic, UI, forms and new tables and columns — when App 5's Release action moves it to the release image. No client action is required.
-- Release notification emails are sent by Mybizz_management.
-- The client has no access to the container, the database or the repositories. All management of the instance is through the application UI (Owner role) or through Mybizz_management.
+- Release notification emails are sent by mb-5-mgmt.
+- The client has no access to the container, the database or the repositories. All management of the instance is through the application UI (Owner role) or through mb-5-mgmt.
 
 ---
 
@@ -229,8 +229,8 @@ Send the client, through the instance's email:
 
 If activation cannot be completed (client withdraws, payment fails, technical blocker):
 
-1. Mybizz_management's **Remove** action deletes the client's container, database and database user
+1. mb-5-mgmt's **Remove** action deletes the client's container, database and database user
 2. Delete the client's R2 bucket; Mybizz's Cloudflare user leaves the client's Cloudflare account
 3. Delete the client's SES tenant, identity, receipt rule, SNS topics and AWS keys, and empty the client's S3 prefix
 4. Revoke the management token
-5. Mark the client record as withdrawn in Mybizz_management, with the reason
+5. Mark the client record as withdrawn in mb-5-mgmt, with the reason

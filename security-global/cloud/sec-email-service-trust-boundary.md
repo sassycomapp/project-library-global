@@ -1,13 +1,13 @@
 ---
 title: "sec-email-service-trust-boundary"
 doc-id: "mb-c25dc5f1"
-updated: "2026-12-09"
+updated: "2026-12-12"
 ---
 # Email Service Trust Boundary
 
 ## Applicable Threat
 
-Amazon SES is the single email service of every Mybizz application, for every email sent and received, per `[[adr-brevo-email-and-crm]]`. SES reports received email, deliveries, bounces, complaints, opens and clicks to the instance through Amazon SNS, and marketing email carries an unsubscribe link, per `[[spec-api-specification]]` §2.4. A forged notification or a forged unsubscribe could falsely suppress a real contact, falsify engagement data, or plant a false email in the shared inbox. Every client sends through Mybizz's one SES account, so one client's bad mailing list could also lead Amazon to review or pause the whole account, stopping every client's email.
+Amazon SES is the single email service of every Mybizz application, for every email sent and received, per `[[adr-amazon-ses-email-and-crm]]`. SES reports received email, deliveries, bounces, complaints, opens and clicks to the instance through Amazon SNS, and marketing email carries an unsubscribe link, per `[[spec-api-specification]]` §2.4. A forged notification or a forged unsubscribe could falsely suppress a real contact, falsify engagement data, or plant a false email in the shared inbox. Every client sends through Mybizz's one SES account, so one client's bad mailing list could also lead Amazon to review or pause the whole account, stopping every client's email.
 
 ## Security Requirement
 
@@ -19,7 +19,7 @@ Amazon SES is the single email service of every Mybizz application, for every em
 
 ## Approved Pattern
 
-- The AWS access keys and the SES SMTP password are read only from the Vault, per `[[spec-vault-system]]` and `[[adr-brevo-email-and-crm]]`; Mybizz_management writes them, scoped to the client's own SES tenant and S3 prefix.
+- The AWS access keys and the SES SMTP password are read only from the Vault, per `[[spec-vault-system]]` and `[[adr-amazon-ses-email-and-crm]]`; mb-5-mgmt writes them, scoped to the client's own SES tenant and S3 prefix.
 - A received email is read from the client's own S3 prefix only after its SNS notification has been validated.
 - The instance calls SES only through its one email service module.
 
@@ -43,7 +43,7 @@ Treat SES notifications with the same seriousness as payment webhooks. A bounce,
 
 ## Authoritative Sources
 
-- `[[adr-brevo-email-and-crm]]` — Amazon SES, its flows and its Vault credentials
+- `[[adr-amazon-ses-email-and-crm]]` — Amazon SES, its flows and its Vault credentials
 - `[[spec-api-specification]]` §2.4, §2.5 — the SES endpoints and the shared webhook handler requirements
 - `[[adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]` — `webhook_log` and dispatch
 - `[[spec-vault-system]]` — credential storage

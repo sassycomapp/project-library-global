@@ -1,17 +1,17 @@
 ---
 title: "sec-management-service-authentication"
 doc-id: "mb-620f1f5e"
-updated: "2026-10-01"
+updated: "2026-12-12"
 ---
 # Management Service Authentication
 
 ## Applicable Threat
 
-`Mybizz_management` communicates with every client instance via bearer-token-authenticated HTTP endpoints (`[[spec-api-specification]]` §3). A leaked or guessable token would let an attacker suspend a client instance, push false notifications, or query its health/status data.
+`mb-5-mgmt` communicates with every client instance via bearer-token-authenticated HTTP endpoints (`[[spec-api-specification]]` §3). A leaked or guessable token would let an attacker suspend a client instance, push false notifications, or query its health/status data.
 
 ## Security Requirement
 
-Per `[[spec-security-architecture]]` §2: a unique bearer token per client instance, stored encrypted in the `Mybizz_management` registry, validated server-side on every management endpoint call, with invalid tokens rejected at HTTP 403.
+Per `[[spec-security-architecture]]` §2: a unique bearer token per client instance, stored encrypted in the `mb-5-mgmt` registry, validated server-side on every management endpoint call, with invalid tokens rejected at HTTP 403.
 
 ## Approved Pattern
 

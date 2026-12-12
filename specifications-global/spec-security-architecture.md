@@ -1,7 +1,7 @@
 ---
 title: "spec-security-architecture"
 doc-id: "mb-9112b5a3"
-updated: "2026-12-09"
+updated: "2026-12-12"
 ---
 # Mybizz — Security & Secrets Architecture
 
@@ -38,9 +38,9 @@ A user who loses a second factor resets it through Anvil's "Allow 2-factor reset
 
 The Owner can end any user's sessions. A server function clears that user's remembered logins and remembered second factor, and records the time; every server function refuses a session that began before that time.
 
-## 2. Mybizz_management Token Security (per [[[default:adr-global/adr-mybizz-management-visibility|Mybizz_management Visibility and Control]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) ADR)
+## 2. mb-5-mgmt Token Security (per [[[default:adr-global/adr-mybizz-management-visibility|mb-5-mgmt Visibility and Control]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) ADR)
 
-Mybizz_management communicates with client instances via bidirectional HTTP endpoints secured
+mb-5-mgmt communicates with client instances via bidirectional HTTP endpoints secured
 with per-client Bearer tokens. This is the standard Mybizz service-to-service authentication
 pattern — there is no reusable pattern here beyond the general "use Bearer tokens for
 service-to-service auth" idea, which isn't specific enough to be worth extracting.
@@ -49,29 +49,29 @@ service-to-service auth" idea, which isn't specific enough to be worth extractin
 
 | Direction | Token Type | Storage |
 |---|---|---|
-| Mybizz → Client | Per-client Bearer token (unique per instance) | Mybizz_management client registry (encrypted); client instance management config |
+| Mybizz → Client | Per-client Bearer token (unique per instance) | mb-5-mgmt client registry (encrypted); client instance management config |
 | Client → Mybizz | Shared event push token | Each client instance's Vault |
 
 ### Security Properties
 
 - **Per-client isolation:** a unique management Bearer token per client instance — compromise of
   one instance does not affect others.
-- **Encrypted storage:** management tokens stored encrypted in Mybizz_management's client
+- **Encrypted storage:** management tokens stored encrypted in mb-5-mgmt's client
   registry.
 - **Server-side validation:** all management endpoints validate the Bearer token before
   processing; invalid tokens receive HTTP 403.
 - **Non-blocking event push:** client-to-Mybizz event push calls are non-blocking — failure to
-  reach Mybizz_management does not block client instance processing.
+  reach mb-5-mgmt does not block client instance processing.
 
 ### Token Lifecycle
 
 - **Generation:** unique token generated at provisioning (see [[[default:specifications-global/spec-client-activation-runbook|Client Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md) in
   `specifications/`).
-- **Storage:** stored in both the Mybizz_management registry (encrypted) and the client
+- **Storage:** stored in both the mb-5-mgmt registry (encrypted) and the client
   instance's own config.
 - **Rotation:** not automated in V1 — manual rotation via re-provisioning if compromise is
   suspected.
-- **Revocation:** delete from both the Mybizz_management registry and the client instance config.
+- **Revocation:** delete from both the mb-5-mgmt registry and the client instance config.
 
 ## 3. Regulatory Compliance
 

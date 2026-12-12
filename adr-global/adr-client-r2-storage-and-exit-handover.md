@@ -1,6 +1,6 @@
 ---
 title: "adr-client-r2-storage-and-exit-handover"
-updated: "2026-11-11"
+updated: "2026-12-12"
 doc-id: "mb-f9c1cc3d"
 ---
 # `client-r2-storage-and-exit-handover` ADR — Each Client Has Its Own R2 Storage, and Leaves With It
@@ -23,13 +23,13 @@ Every client instance already has its own container and its own database. Shared
 ## Decision
 
 1. **Each client instance has one Cloudflare R2 bucket of its own,** created at onboarding. No bucket is shared between clients, and no client's data is kept as a folder in a shared bucket or a shared account.
-2. **The bucket sits in a free Cloudflare account in the client's own name, on the client's own email address.** The client creates the account and invites Mybizz's Cloudflare user as a member with the roles R2 Admin and DNS. Mybizz_management creates the bucket and a token for that bucket only.
+2. **The bucket sits in a free Cloudflare account in the client's own name, on the client's own email address.** The client creates the account and invites Mybizz's Cloudflare user as a member with the roles R2 Admin and DNS. mb-5-mgmt creates the bucket and a token for that bucket only.
 3. **The bucket token is kept in the client's Vault.** They never appear in code, in Anvil Secrets or in any document.
 4. **The bucket holds the client's cold data:** raw webhook payloads, the archived audit log, archived rows, email bodies and attachments, and backups. The client's Data Tables keep only an index row for each item (what it is, its status and its R2 key). Index rows older than the retention period are pruned; the item itself stays in R2.
 5. **The backup copies are locked.** Each night the client instance's data is copied into the bucket under `backups/daily/`, and each week under `backups/weekly/`. Bucket lock rules on those prefixes mean each copy is locked for its whole retention period: a daily copy (`backups/daily/`, the last 7 kept) for 7 days, and a weekly copy (`backups/weekly/`, the last 4 kept) for 28 days. No key, Mybizz's included, can delete or overwrite a copy while it is locked.
 6. **When the client leaves Mybizz, all the client's data is written to its R2 bucket:** a full export of every Data Table, the client's `encryption_key`, and the Vault contents in decrypted form, beside everything the bucket already holds.
 7. **The client confirms the export is in the bucket; Mybizz's Cloudflare user then leaves the client's account.** Nothing is transferred: the account and the bucket were always the client's.
-8. After Mybizz leaves the account, Mybizz retains nothing of the client's data, except the records Mybizz is legally required to keep in Mybizz_management.
+8. After Mybizz leaves the account, Mybizz retains nothing of the client's data, except the records Mybizz is legally required to keep in mb-5-mgmt.
 
 ---
 

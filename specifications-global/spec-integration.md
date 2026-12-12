@@ -1,7 +1,7 @@
 ---
 title: "spec-integration"
 doc-id: "mb-a1d9a710"
-updated: "2026-12-11"
+updated: "2026-12-12"
 ---
 # Mybizz — Integration Specification
 
@@ -23,7 +23,7 @@ All external service integrations follow the same pattern:
 
 ## 2. Amazon SES Integration
 
-Amazon SES is the single email service: every email received and sent. The CRM is built into the application; no outside CRM is integrated ([[[default:adr-global/adr-brevo-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-brevo-email-and-crm.md)).
+Amazon SES is the single email service: every email received and sent. The CRM is built into the application; no outside CRM is integrated ([[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md)).
 
 ### 2.1 Credentials
 
@@ -32,7 +32,7 @@ Amazon SES is the single email service: every email received and sent. The CRM i
 | `aws_access_key_id`, `aws_secret_access_key` | SES API and the client's received-email prefix in S3, scoped to this client | Sending, receiving |
 | `ses_smtp_password` | Anvil's Custom Mail Server | System email |
 
-All three are written by Mybizz_management at provisioning. Each client has its own SES tenant and domain identity in Mybizz's AWS account, region `eu-west-1`.
+All three are written by mb-5-mgmt at provisioning. Each client has its own SES tenant and domain identity in Mybizz's AWS account, region `eu-west-1`.
 
 ### 2.2 Sending
 

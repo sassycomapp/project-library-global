@@ -1,7 +1,7 @@
 ---
 title: "spec-deployment"
 doc-id: "mb-4a8a251d"
-updated: "2026-11-17"
+updated: "2026-12-12"
 ---
 # Mybizz — Deployment Specification
 
@@ -11,16 +11,16 @@ updated: "2026-11-17"
 
 ## 1. Deployment Model
 
-Every Mybizz business has five apps (see [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)). Each app has one environment and one database; Mybizz uses no staging environment. Apps 1, 2, 3 and 5 run on Mybizz's Anvil Business account. Each client instance runs on the Anvil App Server on DigitalOcean ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
+Every project has App 1, App 2 and App 3 and its deployment repository `{slug}-deploy`; App 5, `mb-5-mgmt`, is one app shared by every project (see [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)). Each app has one environment and one database; Mybizz uses no staging environment. Apps 1, 2, 3 and 5 run on Mybizz's Anvil Business account. Each client instance runs on the Anvil App Server on a Mybizz Hetzner application server ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
 
 | App | Role in deployment |
 |---|---|
 | App 1 — `{slug}-app1` | Development. Features are built and tested here, and each release is tagged here (`vMAJOR.MINOR.PATCH`). |
 | App 2 — `master_template` | The release. It holds exactly App 1's latest released tag. |
 | App 3 — `blank_client_template` | The client app: the released table definitions, the startup module and the scheduled tasks. |
-| Release image | App 3, App 2 and `m3` on the pinned App Server, built once per release in the business's `{slug}-app4` repository and stored under the release tag. |
+| Release image | App 3, App 2 and App 2's Anvil dependencies on the pinned App Server, built once per release from the project's `{slug}-deploy` repository and stored under the release tag ([[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md)). |
 | App 4 — each client instance | One container running the release image, with its own database. |
-| App 5 — Mybizz management | Receives heartbeats and events; sends control calls; runs the New client, Release and Remove actions through each application server's provisioning runner. |
+| App 5 — `mb-5-mgmt`, Mybizz management | Receives heartbeats and events; sends control calls; runs the New client, Release and Remove actions through each application server's provisioning runner. |
 
 Testing before release happens on the Anvil App Server on the developer's computer, on the release image, and on the test client instance, not in a staging environment. The test client instance is a client instance of its own, on a Mybizz Hetzner application server, holding test data only.
 
@@ -46,7 +46,7 @@ Every client instance
 2. **Release ready** — every test passes and no High or Critical finding is open (Step 41)
 3. **Tag** the release in App 1
 4. **Back up** every client instance to its own R2 bucket
-5. **Push** the tag into App 2's repository, and the release's table changes into App 3's table definitions (Step 42) — only the developer performs this
+5. **Push** the tag into App 2's repository, which only the developer performs; the agent writes the release's table changes into App 3's table definitions, and the developer does the Resolve step in Anvil (Step 42)
 6. **Build** the release image and store it under the release tag
 7. **Check** the table definitions: the table-change check passes
 8. **Test** the release image: the whole test suite passes on it
@@ -102,7 +102,7 @@ A release only adds tables and nullable columns, so the previous release runs on
 
 - A business's first release sets its full schema.
 - Every later release only adds tables and nullable columns. It never removes, renames or retypes a table or column.
-- The table-change check in the business's `{slug}-app4` repository compares App 3's table definitions with the previous release and stops any release that breaks the rule.
+- The table-change check in the project's `{slug}-deploy` repository compares App 3's table definitions with the previous release and stops any release that breaks the rule.
 
 ### Process
 

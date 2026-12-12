@@ -1,7 +1,7 @@
 ---
 title: "adr-client-data-management-rights-and-mybizz-retention-boundary"
 doc-id: "mb-bb55153c"
-updated: "2026-10-23"
+updated: "2026-12-12"
 ---
 # Client Data Management Rights and Mybizz Retention Boundary
 Status: Accepted
@@ -32,7 +32,7 @@ Without clear architecture:
 
 **The Owner must have access to export and manage eligible client data.**
 
-**Mybizz retains legally required records in the Mybizz_management application under its own obligations.**
+**Mybizz retains legally required records in the mb-5-mgmt application under its own obligations.**
 
 **The system must clearly distinguish Owner-held client-instance data from Mybizz-held management-side records.**
 
@@ -44,7 +44,7 @@ Without clear architecture:
    - Clear data ownership and control
 
 2. **Mybizz Retention:**
-   - Retains legally required records in Mybizz_management
+   - Retains legally required records in mb-5-mgmt
    - Platform management data under Mybizz obligations
    - Clear separation from business owner data
 
@@ -64,7 +64,7 @@ Without clear architecture:
 4. Secure access patterns for data management
 
 ### Mybizz Data Management
-1. Mybizz_management application for platform records
+1. mb-5-mgmt application for platform records
 2. Legally required retention under Mybizz obligations
 3. Clear separation from business owner data
 4. Appropriate access controls for management data

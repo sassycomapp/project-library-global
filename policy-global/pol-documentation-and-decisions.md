@@ -1,7 +1,7 @@
 ---
 title: "pol-documentation-and-decisions"
 doc-id: "mb-ab7b68ea"
-updated: "2026-11-01"
+updated: "2026-12-12"
 ---
 # Policy — Documentation and Decisions
 
@@ -53,6 +53,14 @@ document whose only content is history is deleted.
 The same fact does not live authoritatively in two documents. If a spec states a rule and
 a policy also states the same rule, one of them is wrong or redundant — resolve it, don't
 let both stand.
+
+### Libraries Hold Build Documentation Only
+
+Every project library and project-library-global hold documentation for building the
+applications, and nothing else. Nothing in a library is ever packaged with, copied into or
+loaded by an application. Every application is built only from its app repositories;
+`{slug}-deploy` packages only App 2, App 3, their Anvil dependencies (such as `m3`)
+and the App Server.
 
 ---
 

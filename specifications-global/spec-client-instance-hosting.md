@@ -1,7 +1,7 @@
 ---
 title: "spec-client-instance-hosting"
 doc-id: "mb-0a52a7a2"
-updated: "2026-12-09"
+updated: "2026-12-12"
 ---
 # Mybizz — Client Instance Hosting (Specification)
 
@@ -17,7 +17,7 @@ updated: "2026-12-09"
 | App 2 — `master_template` | Mybizz's Anvil Business account |
 | App 3 — `blank_client_template` | Mybizz's Anvil Business account |
 | App 4 — each client instance | A Docker container on a Mybizz Hetzner Cloud application server (one container per client), with its own database in Mybizz's Ubicloud managed PostgreSQL service (one database per client) |
-| App 5 — `{Product}_management` | Mybizz's Anvil Business account |
+| App 5 — `mb-5-mgmt`, the Mybizz management app shared by every project | Mybizz's Anvil Business account |
 
 - Every client instance runs on the Anvil App Server, the open-source Anvil runtime (`anvil-works/anvil-runtime`). Its licence is the GNU Affero General Public License with Anvil's exception: applications run by it keep their own licence. Mybizz runs the App Server unmodified, from Anvil's official `anvilworks/anvil-app-server` image.
 - **Application servers:** Hetzner Cloud `CPX42` servers (x86, 8 vCPU, 16 GB memory), Ubuntu LTS, in Nuremberg (`nbg1`). Each Mybizz business has its own servers in its own Hetzner project. Mybizz runs Docker, Caddy and the provisioning runner on each server (section 7). Operating-system security updates install automatically, and a reboot an update needs happens in the Sunday 06:00 UK maintenance window. Hetzner's automatic server backups are on for every server.
@@ -30,16 +30,7 @@ updated: "2026-12-09"
 
 ## 2. The Release Image
 
-Every client container runs the same image, built once per release. The image is built on Anvil's official App Server image and holds:
-
-- the Anvil App Server, at the one version Mybizz pins; every App Server upgrade is the developer's decision and passes the full test suite first;
-- App 3, the client app: the startup module, the full table definitions, the scheduled tasks and the Users service settings;
-- App 2, `master_template`, and the `m3` theme, each joined to App 3 by its dependency ID;
-- the Python version and every Python package App 2 needs, matching App 1's server environment.
-
-The image is defined in the business's code repository `{slug}-app4`, which holds the image definition (`Dockerfile`), the container start script, the release checks (section 6) and the image build workflow. It holds no application code.
-
-Each built image is stored privately in GitHub's container registry (`ghcr.io`) under its release tag (`vMAJOR.MINOR.PATCH`). The registry keeps the last three release images of each business.
+Each project's release image is defined in the project's deployment repository, `{slug}-deploy`, and built, signed and stored as [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md) sets out. Every client container of a project runs that project's release image.
 
 ---
 

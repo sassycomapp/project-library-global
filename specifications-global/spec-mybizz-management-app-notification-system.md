@@ -1,29 +1,29 @@
 ---
 title: "spec-mybizz-management-app-notification-system"
 doc-id: "mb-631f063d"
-updated: "2026-11-08"
+updated: "2026-12-12"
 ---
 # `mybizz-management-app-notification-system` Spec — Platform-to-Client Notification Console
 
 **Status:** Accepted
-**Lives in:** `Mybizz_management` (App 5, built before launch)
+**Lives in:** `mb-5-mgmt` (App 5, built before launch)
 **Depends on:** [[[default:specifications-global/spec-mastertemplate-notification-system|Notification Engine for Client Instances]]](C:/dev/project-library-global/specifications-global/spec-mastertemplate-notification-system.md) (the receiving engine this console calls into)
 
 ---
 
 ## 1. Status
 
-Built with Mybizz_management (App 5), before launch. Its provisioning step (§5) is part of the Client Instance Activation Runbook.
+Built with mb-5-mgmt (App 5), before launch. Its provisioning step (§5) is part of the Client Instance Activation Runbook.
 
 ---
 
 ## 2. Context
 
-You, as platform operator, need to communicate with your paying clients — billing notices, platform announcements, incident notifications, onboarding nudges. This is structurally distinct from a client's own outbound notifications to their members/customers (covered by [[[default:specifications-global/spec-mastertemplate-notification-system|Notification Engine for Client Instances]]](C:/dev/project-library-global/specifications-global/spec-mastertemplate-notification-system.md)): it must originate from a single point with visibility across all clients, which `Mybizz_management` is the only app positioned to have.
+You, as platform operator, need to communicate with your paying clients — billing notices, platform announcements, incident notifications, onboarding nudges. This is structurally distinct from a client's own outbound notifications to their members/customers (covered by [[[default:specifications-global/spec-mastertemplate-notification-system|Notification Engine for Client Instances]]](C:/dev/project-library-global/specifications-global/spec-mastertemplate-notification-system.md)): it must originate from a single point with visibility across all clients, which `mb-5-mgmt` is the only app positioned to have.
 
-`Mybizz_management` is **not** a dependency of client instances and client instances are **not** dependencies of it — there is no `app_tables` resolution path between them, unlike the `master_template` → client-instance relationship. Reaching a specific client instance's data from `Mybizz_management` therefore requires an explicit, authenticated network call, not an in-process function call. This spec treats that as a deliberate, structural boundary to be crossed narrowly and auditable — not a gap to be papered over.
+`mb-5-mgmt` is **not** a dependency of client instances and client instances are **not** dependencies of it — there is no `app_tables` resolution path between them, unlike the `master_template` → client-instance relationship. Reaching a specific client instance's data from `mb-5-mgmt` therefore requires an explicit, authenticated network call, not an in-process function call. This spec treats that as a deliberate, structural boundary to be crossed narrowly and auditable — not a gap to be papered over.
 
-Rather than build a second, separate notification-rendering system inside each client instance for platform messages, this design reuses the client's own in-app notification feed, bell, and preferences UI (already specified in [[[default:specifications-global/spec-mastertemplate-notification-system|Notification Engine for Client Instances]]](C:/dev/project-library-global/specifications-global/spec-mastertemplate-notification-system.md)) as the display layer. `Mybizz_management`'s job is narrower than the source `Notification-System-Design.md` implies: it is a **producer and sender**, not a renderer. It composes a message, decides who receives it, and pushes it across the boundary — the client instance's own inherited engine takes it from there.
+Rather than build a second, separate notification-rendering system inside each client instance for platform messages, this design reuses the client's own in-app notification feed, bell, and preferences UI (already specified in [[[default:specifications-global/spec-mastertemplate-notification-system|Notification Engine for Client Instances]]](C:/dev/project-library-global/specifications-global/spec-mastertemplate-notification-system.md)) as the display layer. `mb-5-mgmt`'s job is narrower than the source `Notification-System-Design.md` implies: it is a **producer and sender**, not a renderer. It composes a message, decides who receives it, and pushes it across the boundary — the client instance's own inherited engine takes it from there.
 
 ---
 
@@ -47,7 +47,7 @@ Rather than build a second, separate notification-rendering system inside each c
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  Mybizz_management                                            │
+│  mb-5-mgmt                                            │
 │                                                                 │
 │   Compose UI (§7) ──► send_platform_notification()             │
 │                              │                                 │
@@ -65,18 +65,18 @@ Rather than build a second, separate notification-rendering system inside each c
 │                              │                                 │
 │                              ▼                                 │
 │                platform_delivery_logs table (§5.2)             │
-│                  (Mybizz_management's own audit copy —          │
+│                  (mb-5-mgmt's own audit copy —          │
 │                   it cannot see the client's delivery_logs)     │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-The push is one-directional and stateless from the client instance's point of view — it is just another caller of `receive_platform_notification`, authenticated the same way any inbound HTTP call would be. `Mybizz_management` does not read anything back from the client instance; success/failure is determined entirely from the HTTP response to its own POST.
+The push is one-directional and stateless from the client instance's point of view — it is just another caller of `receive_platform_notification`, authenticated the same way any inbound HTTP call would be. `mb-5-mgmt` does not read anything back from the client instance; success/failure is determined entirely from the HTTP response to its own POST.
 
 ---
 
 ## 5. Data Schema
 
-All tables below are Anvil Data Tables local to `Mybizz_management` — they are never shared with, or visible to, any client instance.
+All tables below are Anvil Data Tables local to `mb-5-mgmt` — they are never shared with, or visible to, any client instance.
 
 ### 5.1 `client_registry`
 
@@ -89,7 +89,7 @@ All tables below are Anvil Data Tables local to `Mybizz_management` — they are
 | `status` | Text | `active` \| `inactive` \| `provisioning` |
 | `created_at` | Date/Time | |
 
-**Provisioning dependency:** every row here must be created at the same time a client instance is provisioned by Mybizz_management's New client action, and the same `auth_token` value must be written into that client instance's own stored secret so the two sides agree. This is the management token step of the [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md) (Step 6).
+**Provisioning dependency:** every row here must be created at the same time a client instance is provisioned by mb-5-mgmt's New client action, and the same `auth_token` value must be written into that client instance's own stored secret so the two sides agree. This is the management token step of the [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md) (Step 6).
 
 ### 5.2 `platform_delivery_logs`
 
@@ -102,7 +102,7 @@ All tables below are Anvil Data Tables local to `Mybizz_management` — they are
 | `error` | Text | Nullable |
 | `sent_at` | Date/Time | |
 
-This is `Mybizz_management`'s own send-side audit trail — deliberately separate from, and not reconciled against, each client instance's `delivery_logs` table, since the two apps cannot see each other's Data Tables. If end-to-end confirmation (platform sent → client instance actually stored it) is ever required, that needs a follow-up acknowledgment call from the client instance back to `Mybizz_management`, which is not in v1 scope.
+This is `mb-5-mgmt`'s own send-side audit trail — deliberately separate from, and not reconciled against, each client instance's `delivery_logs` table, since the two apps cannot see each other's Data Tables. If end-to-end confirmation (platform sent → client instance actually stored it) is ever required, that needs a follow-up acknowledgment call from the client instance back to `mb-5-mgmt`, which is not in v1 scope.
 
 ### 5.3 `sent_notifications`
 
@@ -121,7 +121,7 @@ The composed message itself, independent of per-client delivery status — lets 
 
 ---
 
-## 6. Server API (`Mybizz_management` server modules)
+## 6. Server API (`mb-5-mgmt` server modules)
 
 ```python
 @anvil.server.callable
@@ -172,15 +172,15 @@ def get_delivery_status(batch_id):
 
 ## 8. What Was Deliberately Not Built
 
-Consistent with [[[default:specifications-global/spec-mastertemplate-notification-system|Notification Engine for Client Instances]]](C:/dev/project-library-global/specifications-global/spec-mastertemplate-notification-system.md) §5.4: no Kafka, no Redis, no multi-region, no fan-out strategy. The additional simplification specific to this tier: **no shared rendering system between the two apps.** `Mybizz_management` only sends; it never renders a notification for an end user to see. This avoids duplicating the bell/feed/preferences UI work done in `master_template`, and keeps the isolation boundary narrow — one authenticated HTTP call per client, nothing else crosses it.
+Consistent with [[[default:specifications-global/spec-mastertemplate-notification-system|Notification Engine for Client Instances]]](C:/dev/project-library-global/specifications-global/spec-mastertemplate-notification-system.md) §5.4: no Kafka, no Redis, no multi-region, no fan-out strategy. The additional simplification specific to this tier: **no shared rendering system between the two apps.** `mb-5-mgmt` only sends; it never renders a notification for an end user to see. This avoids duplicating the bell/feed/preferences UI work done in `master_template`, and keeps the isolation boundary narrow — one authenticated HTTP call per client, nothing else crosses it.
 
 ---
 
 ## 9. Dependencies
 
-1. **Build order.** This console is built with Mybizz_management, before launch.
+1. **Build order.** This console is built with mb-5-mgmt, before launch.
 2. **Provisioning.** The `client_registry` row and the instance's matching token are created together at provisioning (Activation Runbook, Step 6).
-3. **Auth token storage.** The token is the client instance's management Bearer token, generated at provisioning ([[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md), Step 6), held encrypted in the Mybizz_management client registry and in the instance's Vault.
+3. **Auth token storage.** The token is the client instance's management Bearer token, generated at provisioning ([[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md), Step 6), held encrypted in the mb-5-mgmt client registry and in the instance's Vault.
 4. **Broadcast volume.** A broadcast launches one background task per client; Business plan background tasks have no runtime cap, so volume grows with client count without a per-task limit.
 
 ---

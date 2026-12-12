@@ -1,7 +1,7 @@
 ---
 title: "spec-api-specification"
 doc-id: "mb-639a7203"
-updated: "2026-12-10"
+updated: "2026-12-12"
 ---
 # Mybizz — API Specification (HTTP Endpoints)
 
@@ -16,7 +16,7 @@ Client instances expose two categories of HTTP endpoints:
 | Category | Purpose | Authentication | Built In |
 |---|---|---|---|
 | Webhook handlers | Receive events from external services (Stripe, Amazon SES through SNS) | The sender's signature verification | Phase 2 |
-| Management endpoints | Mybizz_management communication with client instances | Bearer token | Phase 1 |
+| Management endpoints | mb-5-mgmt communication with client instances | Bearer token | Phase 1 |
 
 Both ship with master_template — all client instances have them from provisioning.
 

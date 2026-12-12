@@ -1,7 +1,7 @@
 ---
 title: "sec-master-encryption-key-protection"
 doc-id: "mb-e441ad3d"
-updated: "2026-10-01"
+updated: "2026-12-12"
 ---
 # Master Encryption Key Protection
 
@@ -11,7 +11,7 @@ Per `[[spec-vault-system]]` §1, exactly one item lives in Anvil Secrets: the ma
 
 ## Security Requirement
 
-The master key is never rotated, per `[[spec-vault-system]]` §1 — this is intentional, since rotating it would require re-encrypting every Vault secret. Its protection instead relies entirely on Anvil Secrets' own platform-level guarantee (`[[sec-anvil-platform-responsibility-boundary]]`) and on no application code ever calling `anvil.secrets.get_secret()` directly outside the one dedicated vault-service module.
+The master key is never rotated, per `[[spec-vault-system]]` §1 — this is intentional, since rotating it would require re-encrypting every Vault secret. Its protection instead relies on two things. First, the key is held in the client's settings file on the Mybizz Hetzner application server, readable only by the system administrator account, and passed to the client's App Server as its one App Secret when the container starts ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3). Second, no application code ever calls `anvil.secrets.get_secret()` directly outside the one dedicated vault-service module.
 
 ## Approved Pattern
 

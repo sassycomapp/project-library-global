@@ -1,7 +1,7 @@
 ---
 title: "spec-nomenclature"
 doc-id: "mb-a3648afc"
-updated: "2026-12-10"
+updated: "2026-12-12"
 ---
 # Nomenclature and Naming Conventions
 
@@ -25,7 +25,7 @@ Why one document for common names: separate nomenclature documents overlap, and 
 | Element | Convention | Example |
 |---|---|---|
 | Document file | lowercase kebab-case `.md` | `platform-architecture.md` |
-| ADR file | `adr-{kebab-case-name}.md` | `adr-brevo-email-and-crm.md` |
+| ADR file | `adr-{kebab-case-name}.md` | `adr-amazon-ses-email-and-crm.md` |
 | Front matter | `title` (the filename without `.md`), `doc-id`, `updated` | |
 
 `doc-id` is a permanent code (`mb-xxxxxxxx`) added by the commit hook, never written by hand. Links between documents are written by agents as `[[name]]` and converted by the commit hook into the standard form; their rules belong to mybizz-os, not to this document.
@@ -36,7 +36,7 @@ Why one document for common names: separate nomenclature documents overlap, and 
 |---|---|---|
 | Project slug | the business's short name, lowercase, hyphens kept, supplied once at Step 11 | `mb-3-cs` |
 | Project folder | `C:\dev\dev-{slug}\` | `C:\dev\dev-mb-3-cs\` |
-| Code repositories | one per app: `{slug}-app1`, `{slug}-app2`, `{slug}-app3`, `{slug}-app4`, `{slug}-app5`; full path `C:\dev\dev-{slug}\{slug}-app{n}\`. `{slug}-app4` holds the release image definition; client instances run on Mybizz's Hetzner application servers | `mb-3-cs-app1` |
+| Code repositories | `{slug}-app1`, `{slug}-app2`, `{slug}-app3` (Anvil apps) and `{slug}-deploy` (the release image definition, GitHub only); full path `C:\dev\dev-{slug}\{slug}-app{n}\` and `C:\dev\dev-{slug}\{slug}-deploy\`. Client instances have no repository; they run on Mybizz's Hetzner application servers. App 5 is the separate project `mb-5-mgmt` | `mb-3-cs-app1` |
 | Documentation repository | `dev-{slug}\{slug}-project-library\`, one per business | `dev-mb-3-cs\mb-3-cs-project-library\` |
 | GitHub organisation | `sassycomapp` | |
 
@@ -63,8 +63,8 @@ Every folder in `project-library-global` has a matching local folder in each pro
 | App 1 — development workspace | development workspace | `{slug}-app1` | `mb-3-cs-app1` |
 | App 2 — published dependency | `master_template` | `{slug}-app2` | `mb-3-cs-app2` |
 | App 3 — client app | `blank_client_template` | `{slug}-app3` | `mb-3-cs-app3` |
-| App 4 — client instance | `[client-name]-{vertical}` | a Docker container on a Mybizz Hetzner application server; release image defined in `{slug}-app4` | `[client-name]-cs` |
-| App 5 — management tooling | `{Product}_management` | `{slug}-app5` | `mb-3-cs-app5` |
+| App 4 — client instance | `[client-name]-{vertical}` | no repository: a Docker container on a Mybizz Hetzner application server, running the release image defined in `{slug}-deploy` | `[client-name]-cs` |
+| App 5 — Mybizz management app, shared by every project | `mb-5-mgmt` | `mb-5-mgmt`, in its own project folder `C:\dev\dev-mb-5-mgmt\` | `mb-5-mgmt` |
 
 ### 1.5 Mybizz business terms
 
@@ -75,6 +75,7 @@ Every folder in `project-library-global` has a matching local folder in each pro
 | mybizz.live | Mybizz's web domain. |
 | `mybizz` | The generic name of every folder and repository that serves no single business, such as `data-mybizz-mgt`, `C:\mybizz`, `mybizz-os-docs` and `mybizz-scripts`. |
 | Markets | The United States, Canada, the United Kingdom and the European Union. |
+| Project | One of the four Mybizz projects, named by its slug: `mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`. Each project builds one Mybizz application that clients subscribe to. "Project" is the one term used for these four in every design, build and architecture document and discussion; "product" is not used for them. |
 | Client | The business or individual that subscribes to a Mybizz application and is given its own client instance. |
 | Owner | The person responsible for a client instance: the client who signed up, once onboarded. |
 | Customer | A client's own customer, who uses the client's instance. |

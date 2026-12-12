@@ -1,6 +1,6 @@
 ---
 title: "pol-common-aspects-for-mybizz-anvil-applications"
-updated: "2026-12-11"
+updated: "2026-12-12"
 doc-id: "mb-ab18d72d"
 ---
 # Policy — Common Aspects for Mybizz Anvil Applications
@@ -13,7 +13,7 @@ doc-id: "mb-ab18d72d"
 
 ### 1. The five-app structure, never multi-tenant
 
-Every application has App 1 (development workspace), App 2 (`master_template`, the published dependency), App 3 (`blank_client_template`, the client app), App 4 (one client instance per client) and App 5 (Mybizz management). Every client has its own App Server and its own database. No application ever shares a database between clients or separates clients by filtering. [[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md), [[[default:adr-global/adr-dependency-based-not-multi-tenant|Dependency-Based, Not Multi-Tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md).
+Every project has App 1 (development workspace), App 2 (`master_template`, the published dependency) and App 3 (`blank_client_template`, the client app), with its deployment repository `{slug}-deploy` defining the release image ([[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md)). App 4 is one client instance per client, created from the release image, with no repository. App 5 (`mb-5-mgmt`, the Mybizz management app) is one app shared by every project. Every client has its own App Server and its own database. No application ever shares a database between clients or separates clients by filtering. [[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md), [[[default:adr-global/adr-dependency-based-not-multi-tenant|Dependency-Based, Not Multi-Tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md).
 
 ### 2. Client instance hosting
 
@@ -42,7 +42,7 @@ Every credential lives in the client's Vault. The one Anvil Secret is `encryptio
 
 ### 7. Email
 
-Amazon SES for every email received and sent, one SES tenant per client; Anvil's system email goes through SES as its custom mail server. The CRM is built into the application. [[[default:adr-global/adr-brevo-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-brevo-email-and-crm.md).
+Amazon SES for every email received and sent, one SES tenant per client; Anvil's system email goes through SES as its custom mail server. The CRM is built into the application. [[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md).
 
 ### 8. Client storage and exit
 

@@ -1,7 +1,7 @@
 ---
 title: "spec-onboarding-implementation-plan"
 doc-id: "mb-edfcb7ed"
-updated: "2026-12-11"
+updated: "2026-12-12"
 ---
 # Onboarding System — Engineering Plan
 
@@ -9,24 +9,24 @@ updated: "2026-12-11"
 > - **Onboarding is a separate form** that links to Settings for specific tasks
 > - **Settings is a single tabbed form** using M3 buttons, RBAC-governed
 > - **Bidirectional navigation** between Onboarding and Settings
-> - **Mybizz_management amendment log** — append-only credential change history
+> - **mb-5-mgmt amendment log** — append-only credential change history
 > - **Client data rights** — Owner may remove details from Client Details Table, but not from Retained Records Table
-> - All ADR references use full file names (e.g., [[[default:adr-global/adr-brevo-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-brevo-email-and-crm.md))
+> - All ADR references use full file names (e.g., [[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md))
 
 ---
 
 ## Executive Summary
 
-This plan defines the onboarding system for new client instances of every Mybizz application. The system distinguishes between **Mybizz_management provisioning** (Mybizz internal setup) and **Owner onboarding** (in-app guided setup).
+This plan defines the onboarding system for new client instances of every Mybizz application. The system distinguishes between **mb-5-mgmt provisioning** (Mybizz internal setup) and **Owner onboarding** (in-app guided setup).
 
 **The core architecture:**
 - **Onboarding form** — a guided first-run experience with required elements (currency selection, legal acknowledgement)
 - **Settings form** — a single tabbed form for all ongoing configuration, RBAC-governed
 - **Bidirectional navigation** — Onboarding has buttons to jump to specific Settings tabs; Settings has a "Return to Onboarding" button
-- **Mybizz_management** — maintains append-only amendment log of credential changes, with clear data rights (Owner-removable vs legally-retained)
+- **mb-5-mgmt** — maintains append-only amendment log of credential changes, with clear data rights (Owner-removable vs legally-retained)
 
 Two distinct flows:
-- Mybizz_management provisioning (Mybizz internal app)
+- mb-5-mgmt provisioning (Mybizz internal app)
 - Owner onboarding (client instance)
 
 Authentication and user signup flows are governed by the Authentication & Administration design, not this document.
@@ -43,7 +43,7 @@ Onboarding is **resumable and revisitable**. The Owner may return to the onboard
 |---------|---------|----------|------|
 | **Onboarding Form** | Guided first-run with required elements | Client instance (master_template) | Owner |
 | **Settings Form** | Single tabbed form for all configuration | Client instance (master_template) | Owner, Manager (varies by tab) |
-| **Mybizz_management** | Platform operations, amendment log, data rights | Separate Anvil app | Mybizz internal |
+| **mb-5-mgmt** | Platform operations, amendment log, data rights | Separate Anvil app | Mybizz internal |
 
 ### 1.2 Key Architectural Principles
 
@@ -51,7 +51,7 @@ Onboarding is **resumable and revisitable**. The Owner may return to the onboard
 2. **Settings is a single tabbed form** — uses M3 buttons for tab navigation, RBAC-governed **[New]**
 3. **Bidirectional navigation** — Onboarding → Settings (for specific tabs) and Settings → Onboarding (return button) **[New]**
 4. **Onboarding is resumable** — Owner may leave and return without losing progress **[[[default:adr-global/adr-onboarding-resumability|Onboarding Resumability]]](C:/dev/project-library-global/adr-global/adr-onboarding-resumability.md)**
-5. **Credential changes are append-only** — Mybizz_management never overwrites, always appends **[[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md)**
+5. **Credential changes are append-only** — mb-5-mgmt never overwrites, always appends **[[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md)**
 6. **Client data rights** — Owner may remove details from Client Details Table, but not from Retained Records Table **[[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md)**
 7. **System Currency is fixed once confirmed** — `system_currency` is derived from `tax_country` in onboarding and fixed; the storefront display is set in Settings as system currency, one nominated currency, or the currency of the customer's region. The internal system currency is unchanged ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md))
 8. **Payment gateway is configured in Settings** — RBAC-governed, not part of onboarding**
@@ -61,7 +61,7 @@ Onboarding is **resumable and revisitable**. The Owner may return to the onboard
 
 ---
 
-## 2. Mybizz_management Provisioning Flow
+## 2. mb-5-mgmt Provisioning Flow
 
 ### 2.1 Purpose
 Create a new Client instance shell with minimal configuration, then notify the Owner to complete onboarding.
@@ -70,18 +70,18 @@ Create a new Client instance shell with minimal configuration, then notify the O
 
 | Step | Action | Data Created | Output |
 |------|--------|--------------|--------|
-| 1 | Mybizz_management's New client action creates the client's container and database from the release image ([[[default:specifications-global/spec-client-activation-runbook\|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)) | New container, new database | Instance ready |
+| 1 | mb-5-mgmt's New client action creates the client's container and database from the release image ([[[default:specifications-global/spec-client-activation-runbook\|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)) | New container, new database | Instance ready |
 | 2 | Create Owner user account | `users` row with Owner role | Owner credentials |
 | 3 | Create empty `business_profile` row | `business_profile` row | Profile exists |
 | 4 | Set onboarding status | `business_profile.onboarding_status = "in_progress"` | State initialised |
-| 5 | Create client record in Mybizz_management | Client Details Table entry | Record exists |
+| 5 | Create client record in mb-5-mgmt | Client Details Table entry | Record exists |
 | 6 | Send welcome email with the link to set a password (no password is ever emailed) | Email through Amazon SES | Owner notified |
 
 > **Note:** Currency and payment gateway are NOT set by Mybizz during provisioning. The Owner configures these in Onboarding and Settings respectively. ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md))
 
-### 2.3 Mybizz_management Behaviour
+### 2.3 mb-5-mgmt Behaviour
 
-Mybizz_management maintains three data tables for client records:
+mb-5-mgmt maintains three data tables for client records:
 
 1. **Client Details Table (Owner-Modifiable):**
    - Contains client details that the Owner has the right to change at any time
@@ -98,7 +98,7 @@ Mybizz_management maintains three data tables for client records:
    - Never overwritten — always holds the latest values plus the full history
    - Outside the client instance scope but a system-level behaviour
 
-> **Note:** Mybizz_management is App 5; its client records follow [[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md).
+> **Note:** mb-5-mgmt is App 5; its client records follow [[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md).
 
 ---
 
@@ -153,7 +153,7 @@ These are one-time elements that must be completed on the onboarding form. They 
 
 **Outputs:**
 - Updates `business_profile.system_currency`
-- Logs confirmation event in client-instance audit log (sync to Mybizz_management amendment log when Mybizz_management is built — out of scope for current project)
+- Logs confirmation event in client-instance audit log (sync to mb-5-mgmt amendment log when mb-5-mgmt is built — out of scope for current project)
 
 #### 3.4.2 Legal Acknowledgement
 
@@ -162,7 +162,7 @@ These are one-time elements that must be completed on the onboarding form. They 
 **UI Components:**
 - `Heading` (headline-small): "Legal Acknowledgement"
 - **Data governance section:**
-  - `Text` (body-medium): "Mybizz retains certain records (Client identity, transaction records between Client and Mybizz) in Mybizz_management for legal and compliance purposes. Your operational data (bookings, customers, services, etc.) is held in your own instance database."
+  - `Text` (body-medium): "Mybizz retains certain records (Client identity, transaction records between Client and Mybizz) in mb-5-mgmt for legal and compliance purposes. Your operational data (bookings, customers, services, etc.) is held in your own instance database."
   - `Text` (body-medium): "You can download a copy of the data Mybizz holds about you at any time from your Dashboard. Go to Dashboard → Account → Download My Mybizz Data."
 - **Legal responsibility section:**
   - `Text` (body-medium, critical excerpts): "You are responsible for configuring your own Privacy Policy and Terms & Conditions. Mybizz does not provide legal advice and does not provide these documents."
@@ -178,7 +178,7 @@ These are one-time elements that must be completed on the onboarding form. They 
 - Owner may click "Read more" to visit the Legal Compliance page for full details
 - Owner ticks the checkbox
 - Owner clicks "Confirm Acknowledgement" button
-- Confirmation is logged in Mybizz_management amendment log
+- Confirmation is logged in mb-5-mgmt amendment log
 - **This acknowledgement is recorded once and cannot be reversed**
 
 **Outputs:**
@@ -186,7 +186,7 @@ These are one-time elements that must be completed on the onboarding form. They 
 - Updates `business_profile.legal_ack_accepted_at: datetime.now()`
 - Updates `business_profile.data_governance_ack_accepted: True`
 - Updates `business_profile.data_governance_ack_accepted_at: datetime.now()`
-- Logs acknowledgement event in client-instance audit log (sync to Mybizz_management amendment log when Mybizz_management is built — out of scope for current project)
+- Logs acknowledgement event in client-instance audit log (sync to mb-5-mgmt amendment log when mb-5-mgmt is built — out of scope for current project)
 
 ### 3.5 Navigation to Settings
 
@@ -239,7 +239,7 @@ The Settings form uses M3 buttons for tab navigation:
 | **Payment Gateway** | Stripe configuration (API keys stored in The Vault) | Owner only |
 | **Services** | Service catalogue management | Owner, Manager, Admin |
 | **Users & Permissions** | User management and RBAC | Owner only |
-| **Email Configuration** | Sender name and addresses on the client's domain; SES credentials are set by Mybizz_management in The Vault | Owner only |
+| **Email Configuration** | Sender name and addresses on the client's domain; SES credentials are set by mb-5-mgmt in The Vault | Owner only |
 | **Theme** | M3 theme customisation | Owner, Manager |
 | **Feature Flags** | Feature activation toggles | Owner only |
 
@@ -264,7 +264,7 @@ Each tab is RBAC-governed:
 
 ## 5. Data State Transitions
 
-### 5.1 Initial state (after Mybizz_management provisioning)
+### 5.1 Initial state (after mb-5-mgmt provisioning)
 
 ```
 business_profile:
@@ -301,7 +301,7 @@ business_profile:
 |----------|-----------|----------|
 | Owner exits mid-onboarding | `onboarding_status = "in_progress"`, data saved | Owner re-enters onboarding on next login |
 | Owner completes onboarding | `onboarding_status = "completed"` | Owner can still return to onboarding to change credentials |
-| Owner changes credentials post-completion | Append-only log in Mybizz_management | New values appended, old values retained |
+| Owner changes credentials post-completion | Append-only log in mb-5-mgmt | New values appended, old values retained |
 
 ### 6.2 Re-entry Rules
 
@@ -358,11 +358,11 @@ business_profile:
 ### 9.1 Summary
 
 ```
-Mybizz_management Provisioning
+mb-5-mgmt Provisioning
 ├── Create instance shell
 ├── Create Owner account
 ├── Set onboarding_status = "in_progress"
-├── Create client record in Mybizz_management
+├── Create client record in mb-5-mgmt
 ├── Append-only amendment log entry
 └── Send welcome email with the link to set a password
 
@@ -371,22 +371,22 @@ Owner Onboarding (Onboarding Form)
 ├── Step 2: Business Profile → link to Settings → Business Profile tab
 ├── Step 3: Palette Selection → link to Settings → Palette tab
 ├── Step 4: System Currency → dropdown + confirm (required, fixed once confirmed)
-├── Step 5: Legal Acknowledgement → text + checkbox + confirm (required, logged in Mybizz_management)
+├── Step 5: Legal Acknowledgement → text + checkbox + confirm (required, logged in mb-5-mgmt)
 ├── Step 6: Completion → onboarding complete
 └── → Dashboard
 
 Post-Onboarding (accessible at any time)
 ├── Owner may return to Onboarding to change credentials
 ├── Settings form for ongoing configuration (tabbed, RBAC-governed)
-├── Mybizz_management amendment log tracks all changes
+├── mb-5-mgmt amendment log tracks all changes
 └── Client Details Table: Owner may remove entries
     Retained Records Table: Owner may NOT remove (legal/financial)
 ```
 
 ### 9.2 Required Forms
 
-**Mybizz_management (Provisioning):**
-- Instance provisioning interface (Mybizz_management app — outside client instance scope)
+**mb-5-mgmt (Provisioning):**
+- Instance provisioning interface (mb-5-mgmt app — outside client instance scope)
 
 **Client Instance (Owner Onboarding):**
 1. `OnboardingForm` — the guided first-run experience with required elements
@@ -405,7 +405,7 @@ Post-Onboarding (accessible at any time)
 - `wireframe-settings-BusinessProfileForm.html` — business profile section
 - `wireframe-custom-component-PaletteSettingsForm.html` — palette selection
 
-**Mybizz_management wireframes (outstanding):**
+**mb-5-mgmt wireframes (outstanding):**
 - `wireframe-management-InstanceProvisionForm.html` — provisioning interface
 - `wireframe-management-ProvisionConfirmationForm.html` — provisioning confirmation
 
@@ -419,7 +419,7 @@ Post-Onboarding (accessible at any time)
 |----------|-------|-----------|
 | Immutable System Currency | Immutable System Currency and Dynamic Storefront Currency Localization | System currency derived from tax country and fixed once confirmed in onboarding; storefront display set in Settings as system currency, one nominated currency, or the currency of the customer's region. The internal system currency is unchanged |
 | [[[default:adr-global/adr-onboarding-vs-settings-boundary\|Onboarding vs Settings Boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md) | Onboarding vs Settings Boundary | Onboarding is a separate form; Settings is the single configuration surface |
-| [[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture\|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) | Legal Policy Responsibility Acknowledgement | Legal acknowledgement logged in Mybizz_management |
+| [[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture\|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) | Legal Policy Responsibility Acknowledgement | Legal acknowledgement logged in mb-5-mgmt |
 | Payment Gateway Configuration Is a Settings Function and Is RBAC-Governed | Payment Gateway Configuration Is Settings | Gateway configured in Settings, not onboarding |
 | [[[default:adr-global/adr-onboarding-data-schema-alignment\|Onboarding Data Schema Alignment]]](C:/dev/project-library-global/adr-global/adr-onboarding-data-schema-alignment.md) | Onboarding Data Schema Alignment | All field names match authoritative-schema.md |
 | [[[default:adr-global/adr-client-data-management-rights-and-mybizz-retention-boundary\|Client Data Management Rights and Mybizz Retention Boundary]]](C:/dev/project-library-global/adr-global/adr-client-data-management-rights-and-mybizz-retention-boundary.md) | Client Data Management Rights | Owner may remove details from Client Details Table, not Retained Records Table |
@@ -448,12 +448,12 @@ Post-Onboarding (accessible at any time)
 2. **Implement tabbed SettingsForm** — M3 button tabs, RBAC-governed, "Return to Onboarding" button
 3. **Implement system currency selection** — dropdown + confirmation button, fixed once confirmed
 4. **Implement legal acknowledgement** — text with critical excerpts, "Read more" link, checkbox, confirmation button
-5. **Implement client-instance audit log** — append-only credential change logging, synced to the Mybizz_management amendment log
+5. **Implement client-instance audit log** — append-only credential change logging, synced to the mb-5-mgmt amendment log
 6. **Add new columns to `business_profile` table** (9 columns listed in Section 7.1)
 
 ### 12.2 Dependencies
 
-- **Mybizz_management app** is built before launch and receives the client-instance audit log through its event endpoint.
+- **mb-5-mgmt app** is built before launch and receives the client-instance audit log through its event endpoint.
 - **`business_profile` table schema** must be updated with new columns
 - **`PaletteSettingsForm` custom component** must be available for palette selection in Settings
 - **The Vault** must be available for post-onboarding API key storage
@@ -469,7 +469,7 @@ This plan defines an updated, implementation-ready onboarding system for every M
 2. **Uses Settings as a single tabbed form** — RBAC-governed, M3 button tabs, all configuration in one place
 3. **Enables bidirectional navigation** — Onboarding → Settings and Settings → Onboarding
 4. **Supports credential changes** — Owner may return to onboarding to change any credential at any time
-5. **Uses append-only logging** — Mybizz_management amendment log never overwrites
+5. **Uses append-only logging** — mb-5-mgmt amendment log never overwrites
 6. **Respects client data rights** — Owner may remove details from Client Details Table, but not from Retained Records Table
 7. **Uses authoritative schema names** — `business_profile` (with underscore), aligned with [[[default:adr-global/adr-onboarding-data-schema-alignment|Onboarding Data Schema Alignment]]](C:/dev/project-library-global/adr-global/adr-onboarding-data-schema-alignment.md)
 
@@ -478,7 +478,7 @@ This plan defines an updated, implementation-ready onboarding system for every M
 - Owner logs in → Onboarding form opens with welcome and progress indicator
 - Owner configures Business Profile and Palette via links to Settings tabs
 - Owner selects System Currency (dropdown + confirm, fixed once confirmed)
-- Owner confirms Legal Acknowledgement (text + checkbox + confirm, logged in Mybizz_management)
+- Owner confirms Legal Acknowledgement (text + checkbox + confirm, logged in mb-5-mgmt)
 - Onboarding complete → Owner directed to Dashboard
 - Owner may return to Onboarding at any time to change credentials
 - Settings form accessible at any time for ongoing configuration

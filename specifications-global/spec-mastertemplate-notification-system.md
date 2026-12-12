@@ -1,7 +1,7 @@
 ---
 title: "spec-mastertemplate-notification-system"
 doc-id: "mb-387d1b6b"
-updated: "2026-11-08"
+updated: "2026-12-12"
 ---
 # `mastertemplate-notification-system` Spec — Notification Engine for Client Instances
 
@@ -14,7 +14,7 @@ updated: "2026-11-08"
 
 ## 1. Status
 
-Built with master_template. Mybizz_management (App 5) is built before launch, so the platform-inbound endpoint (§6) is in use from the first client.
+Built with master_template. mb-5-mgmt (App 5) is built before launch, so the platform-inbound endpoint (§6) is in use from the first client.
 
 ---
 
@@ -24,7 +24,7 @@ Every client instance needs a way to send notifications to its own members/custo
 
 `app_tables` calls inside `master_template` server modules resolve to the calling client instance's own Data Tables (confirmed, Test A). This means one shared notification engine, written once, produces fully data-isolated results per client with no per-client code and no per-client deployment step.
 
-This spec also reserves a second entry point (§6) so the same engine can receive notifications *from* the platform operator (via `Mybizz_management`, App 5) and render them through the identical in-app UI a client's own outbound notifications use — one rendering/delivery pipeline, two producers.
+This spec also reserves a second entry point (§6) so the same engine can receive notifications *from* the platform operator (via `mb-5-mgmt`, App 5) and render them through the identical in-app UI a client's own outbound notifications use — one rendering/delivery pipeline, two producers.
 
 The original source design this spec is derived from (`Notification-System-Design.md`) targets a 50M-DAU, Kafka/Redis-backed system. That design is not appropriate at this platform's scale or on Anvil's infrastructure. §5.4 states explicitly what was kept and what was deliberately dropped, and why.
 
@@ -38,7 +38,7 @@ The original source design this spec is derived from (`Notification-System-Desig
 - User-level preferences (per channel, per type, quiet hours, frequency caps)
 - Idempotent sends (no duplicate delivery on retry)
 - Delivery audit log
-- Inbound endpoint to receive platform-origin notifications from `Mybizz_management`
+- Inbound endpoint to receive platform-origin notifications from `mb-5-mgmt`
 
 **Out of scope (v1) — see §5.4 for rationale:**
 - SMS, mobile push (FCM/APNs) — no mobile app exists yet; add as a channel later without schema changes
@@ -50,7 +50,7 @@ The original source design this spec is derived from (`Notification-System-Desig
 ## 4. Architecture Overview
 
 ```
-Client's own server logic (master_template)          Mybizz_management (App 5, future)
+Client's own server logic (master_template)          mb-5-mgmt (App 5, future)
         │  send_notification()                                 │  HTTP POST (signed)
         ▼                                                       ▼
 ┌─────────────────────────────────────────────────────────────────┐
@@ -88,7 +88,7 @@ All tables are Anvil Data Tables, defined in `blank_client_template` (App 3), so
 | Column | Type | Notes |
 |---|---|---|
 | `user_id` | Link to Users table | The recipient within this client instance |
-| `source` | Text | `'client'` (sent by this client to their own user) or `'platform'` (received from `Mybizz_management`) |
+| `source` | Text | `'client'` (sent by this client to their own user) or `'platform'` (received from `mb-5-mgmt`) |
 | `type` | Text | e.g. `order.shipped`, `account.alert`, `platform.announcement` |
 | `priority` | Text | `transactional` \| `social` \| `marketing` — same three tiers as the original design, minus the Kafka topic mapping |
 | `title` | Text | |
@@ -151,7 +151,7 @@ def send_notification(user_id, type, priority, title, body, data=None, channels=
 
 @anvil.server.http_endpoint("/management/push-notification", methods=["POST"])
 def receive_platform_notification():
-    """Inbound endpoint for Mybizz_management, POST /management/push-notification
+    """Inbound endpoint for mb-5-mgmt, POST /management/push-notification
     (spec-api-specification §3). Validates the instance's Bearer token
     (sec-management-service-authentication) before writing a notification with
     source='platform'. Rejects an invalid or missing token with HTTP 403 and no
@@ -202,9 +202,9 @@ def process_scheduled_notifications():
 
 ---
 
-## 7. Relationship to `Mybizz_management`
+## 7. Relationship to `mb-5-mgmt`
 
-This engine does not call out to `Mybizz_management` — it only exposes `receive_platform_notification` as a passive inbound endpoint. All outbound logic (who to send to, retry-on-failure, send audit) lives in `Mybizz_management` and is specified in the companion document. This keeps the isolation boundary intact: `master_template` never needs visibility into other clients, and the only thing crossing the boundary is an authenticated HTTP call in one direction.
+This engine does not call out to `mb-5-mgmt` — it only exposes `receive_platform_notification` as a passive inbound endpoint. All outbound logic (who to send to, retry-on-failure, send audit) lives in `mb-5-mgmt` and is specified in the companion document. This keeps the isolation boundary intact: `master_template` never needs visibility into other clients, and the only thing crossing the boundary is an authenticated HTTP call in one direction.
 
 ---
 
@@ -238,8 +238,8 @@ Anvil components map onto the source design's five frontend components closely e
 ## 9. Dependencies
 
 1. **Platform.** Every client instance runs on its own Anvil App Server, which runs background tasks with no runtime cap and Scheduled Tasks ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
-2. **Platform auth token.** `receive_platform_notification` validates every inbound call with a per-client token. The token is the client instance's management Bearer token, generated at provisioning ([[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md), Step 6), held encrypted in the Mybizz_management client registry and in the instance's Vault.
-3. **Email.** Email notifications are sent through Amazon SES ([[[default:adr-global/adr-brevo-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-brevo-email-and-crm.md)).
+2. **Platform auth token.** `receive_platform_notification` validates every inbound call with a per-client token. The token is the client instance's management Bearer token, generated at provisioning ([[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md), Step 6), held encrypted in the mb-5-mgmt client registry and in the instance's Vault.
+3. **Email.** Email notifications are sent through Amazon SES ([[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md)).
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "adr-dependency-based-not-multi-tenant"
 doc-id: "mb-e66b2305"
-updated: "2026-11-08"
+updated: "2026-12-12"
 ---
 # `dependency-based-not-multi-tenant` ADR — Dependency-Based, Not Multi-Tenant
 
@@ -49,7 +49,7 @@ A Mybizz application is a **dependency-based SaaS platform**. It has the followi
 | `master_template` | Published dependency | All server modules + all UI forms |
 | `blank_client_template` | The client app | The released table definitions + one startup module + master_template as dependency |
 | `[client-name]-{vertical}` | Client instances (one per client) | One container running the release image + one database of its own (live data) |
-| `{Product}_management` | Platform operator tooling | Provisioning, health monitoring, billing automation and update distribution |
+| `mb-5-mgmt` | Platform operator tooling | Provisioning, health monitoring, billing automation and update distribution |
 
 ### The Fundamental Principle
 

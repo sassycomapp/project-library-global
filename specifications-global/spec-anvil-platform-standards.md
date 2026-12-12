@@ -1,7 +1,7 @@
 ---
 title: "spec-anvil-platform-standards"
 doc-id: "mb-57f2e70b"
-updated: "2026-12-09"
+updated: "2026-12-12"
 ---
 # Anvil Platform Mechanics
 
@@ -321,7 +321,7 @@ resolution may fail or return incomplete results.
 - Show the user a generic, non-technical message ("Something went wrong. Please try again
   or contact support.")
 - Log the failure with status `"unhealthy"` and the specific missing-table detail
-- Report it to Mybizz_management through the instance's heartbeat
+- Report it to mb-5-mgmt through the instance's heartbeat
 - Never expose internal error detail to the client user
 
 **Prevention:**

@@ -1,10 +1,10 @@
 ---
-title: "adr-brevo-email-and-crm"
+title: "adr-amazon-ses-email-and-crm"
 doc-id: "mb-9399478f"
-updated: "2026-11-30"
+updated: "2026-12-12"
 ---
 # Amazon SES for Email; CRM Built In
-Status: Accepted (replaces the earlier Brevo decision; the file name is kept so existing links hold)
+Status: Accepted
 
 ---
 
@@ -18,10 +18,10 @@ An outside email-and-CRM product per client means a second account the client mu
 
 ## Decision
 
-1. **Amazon SES is the single email service in every Mybizz application,** for every email received and sent. Mybizz holds one AWS account and gives each client its own SES tenant, domain identity and scoped keys, created by Mybizz_management at provisioning. SES runs in `eu-west-1`.
+1. **Amazon SES is the single email service in every Mybizz application,** for every email received and sent. Mybizz holds one AWS account and gives each client its own SES tenant, domain identity and scoped keys, created by mb-5-mgmt at provisioning. SES runs in `eu-west-1`.
 2. **Anvil's Users service sends its system email through SES** too, with Anvil's Custom Mail Server set to the SES SMTP endpoint.
 3. **The CRM is built into the application:** contacts, interaction history, deals and campaigns are the application's own tables ([[[default:adr-global/adr-single-contacts-table|Single Contacts Table]]](C:/dev/project-library-global/adr-global/adr-single-contacts-table.md)). No outside CRM is integrated.
-4. **Brevo and Zoho are not used.** Any reference to them in a document, rule or code is an error and is corrected.
+4. **No other email service or outside CRM is used.** Any reference to one in a document, rule or code is an error and is corrected.
 
 ---
 
@@ -37,7 +37,7 @@ An outside email-and-CRM product per client means a second account the client mu
 
 ### DNS records on the client's domain
 
-Written by Mybizz_management through the client's Cloudflare DNS, or copied by the Owner into another DNS provider:
+Written by mb-5-mgmt through the client's Cloudflare DNS, or copied by the Owner into another DNS provider:
 
 | Record | Value |
 |---|---|
@@ -54,7 +54,7 @@ Written by Mybizz_management through the client's Cloudflare DNS, or copied by t
 | `aws_access_key_id`, `aws_secret_access_key` | SES sending and the client's received-email prefix in S3 |
 | `ses_smtp_password` | Anvil's Custom Mail Server |
 
-All three are written by Mybizz_management. The SMTP host and port are the same for every client and are not stored in the Vault.
+All three are written by mb-5-mgmt. The SMTP host and port are the same for every client and are not stored in the Vault.
 
 ---
 
@@ -70,6 +70,6 @@ All three are written by Mybizz_management. The SMTP host and port are the same 
 ## Consequences
 
 - Mybizz requests SES production access once, for its AWS account.
-- Each client's bounce and complaint rates are watched in Mybizz_management; a client above the thresholds has its marketing email paused.
+- Each client's bounce and complaint rates are watched in mb-5-mgmt; a client above the thresholds has its marketing email paused.
 - The library used for SES on Anvil's server Python is confirmed before the first step that uses it.
 - Every application's email code calls SES only through one service module, so it can be replaced in tests.

@@ -1,7 +1,7 @@
 ---
 title: "adr-dependency-update-model"
 doc-id: "mb-bf8aa7d8"
-updated: "2026-11-11"
+updated: "2026-12-12"
 ---
 # `dependency-update-model` ADR — Dependency Update Model
 
@@ -27,7 +27,7 @@ Every client instance runs the release image: the Anvil App Server with App 3, A
 | App 2 — `master_template` | Published dependency | The developer pushes App 1's tagged release into App 2's repository (Step 42) |
 | App 3 — `blank_client_template` | The client app | Its table definitions carry the released schema |
 | App 4 — each client instance | Runs the release image | App 5's Release action |
-| App 5 — `{Product}_management` | Platform operator tooling | Its own repository |
+| App 5 — `mb-5-mgmt` | Platform operator tooling | Its own repository |
 
 ### Update Flow
 
@@ -69,7 +69,7 @@ Each stage passes its health check before the next starts: every container in th
 
 ### Signed Images
 
-- Each release image is signed when it is built, by the image build workflow in `{slug}-app4`.
+- Each release image is signed when it is built, by the image build workflow in `{slug}-deploy`.
 - Each client container runs the image by its digest, never by a tag, so the image a container runs cannot be swapped under the same name.
 - App 5's Release action verifies the image's signature before it moves any container, and refuses an image whose signature does not verify.
 

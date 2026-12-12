@@ -1,7 +1,7 @@
 ---
 title: "adr-client-instance-readme-five-app-system"
 doc-id: "mb-ed135450"
-updated: "2026-11-17"
+updated: "2026-12-12"
 ---
 # Mandatory README in Every Client Instance Documenting the Five-App System
 
@@ -17,7 +17,7 @@ Mybizz runs on a five-app architecture. Apps 1, 2, 3 and 5 are on Mybizz's Anvil
 2. **`master_template`** — the sole source of all server-side logic and UI forms for every client instance. Receives App 1's tagged releases, pushed in by the developer.
 3. **`blank_client_template`** — the client app. Contains the table definitions (see the project's authoritative-schema document), one startup module, the scheduled tasks, and `master_template` as a dependency. Zero server modules, zero forms.
 4. **`[client-name]-{vertical}`** — one per paying client: one container running the release image, with its own database. Nothing else.
-5. **`{Product}_management`** — internal platform-operator tooling: provisioning, health monitoring, billing automation and release distribution.
+5. **`mb-5-mgmt`** — internal platform-operator tooling: provisioning, health monitoring, billing automation and release distribution.
 
 App 3 therefore appears, on inspection, almost entirely empty: no forms, no server modules — only a startup module, table definitions, scheduled tasks and a dependency reference. All server-side logic and UI a client instance displays comes from `master_template`.
 
@@ -31,13 +31,13 @@ A human developer with architectural context, on opening App 3 and finding it co
 
 ## Decision
 
-App 3's repository and the business's `{slug}-app4` repository each contain a standardized README that:
+App 3's repository and the project's `{slug}-deploy` repository each contain a standardized README that:
 
 1. **Leads with the constraint, not the explanation.** The first visible line states plainly that App 3 is intentionally empty except for the startup module, the table definitions and the scheduled tasks, and that no forms or server modules are to be added to it.
 2. **Explains the mechanism.** A brief explanation that App 3 depends on `master_template` for all server logic and UI, and that a form or module added to App 3 overrides `master_template` for every client instance.
 3. **Redirects to the correct location.** A pointer to where the requested change actually belongs: the `{slug}-app1` development workspace, tested against the test client instance, then released into `master_template` (Step 42), after which every client instance receives the change through the next release.
 
-The image build in `{slug}-app4` stops if App 3 holds any form or server module, so no release image can carry one.
+The image build in `{slug}-deploy` stops if App 3 holds any form or server module, so no release image can carry one.
 
 ## Consequences
 

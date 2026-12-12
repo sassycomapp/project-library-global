@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-design"
-updated: "2026-12-11"
+updated: "2026-12-12"
 doc-id: "mb-d1fbfa7e"
 ---
 # Mybizz Project Suite — Design
@@ -31,8 +31,9 @@ doc-id: "mb-d1fbfa7e"
 
 1. **Scoping.** All four products are scoped in full, and the one schema is completed, before the Mybizz-CS build resumes.
 2. **Build.** Mybizz-CS is built to completion and shelved. Mybizz-FDA is built alongside it, taking each global feature's design, and the proven code of Mybizz-CS's App 1, as its starting point (section 3.1).
-3. **Launch.** Mybizz-FDA launches first. Mybizz-CS launches next.
-4. **Then:** Mybizz-Shop is developed and launched, then Mybizz-Subs.
+3. **Then:** Mybizz-Shop is developed, then Mybizz-Subs.
+4. **App 5** (`mb-5-mgmt`) is built after the four projects, by its own PDLF run.
+5. **Launch.** No client is taken on until the four projects and App 5 are built and tested together in the live environment.
 
 ### 3.1 Build method
 

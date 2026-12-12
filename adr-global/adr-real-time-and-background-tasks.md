@@ -1,7 +1,7 @@
 ---
 title: "adr-real-time-and-background-tasks"
 doc-id: "mb-1684942d"
-updated: "2026-12-09"
+updated: "2026-12-12"
 ---
 # `real-time-and-background-tasks` ADR — Real-Time Updates and Background Task Architecture
 
@@ -106,13 +106,13 @@ Each background task must define its failure behavior. The following table speci
 | Appointment reminders (1h) | Retry, then skip | 2 | 5 minutes | Log to `error_log` — shorter window means fewer retries |
 | Lifecycle stage updates | Retry full batch | 2 | 30 minutes | Log to `error_log`, run on next daily cycle |
 | Automated task generation | Retry full batch | 2 | 30 minutes | Log to `error_log`, run on next daily cycle |
-| Webhook processing | Not retried automatically | — | — | Error kept on the `webhook_log` row and pushed to Mybizz_management; a failed dispatch is picked up by the hourly reconciliation task (Webhook Architecture) |
+| Webhook processing | Not retried automatically | — | — | Error kept on the `webhook_log` row and pushed to mb-5-mgmt; a failed dispatch is picked up by the hourly reconciliation task (Webhook Architecture) |
 
 **General rules:**
 - All retries use exponential backoff unless specified otherwise
 - Maximum retry window: 1 hour for hourly tasks, 24 hours for daily tasks
 - After max retries exhausted: log to `error_log`, mark task as `"failed"` in the relevant table
-- Critical task failures (webhook processing) trigger an alert to Mybizz_management
+- Critical task failures (webhook processing) trigger an alert to mb-5-mgmt
 - Non-critical failures (campaign enrollment) are logged but do not trigger alerts
 
 ### Task Priority for Graceful Degradation
