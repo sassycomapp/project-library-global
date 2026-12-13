@@ -1,7 +1,7 @@
 ---
 title: "spec-client-activation-runbook"
 doc-id: "mb-b575e9fd"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Client Instance Activation Runbook
 
@@ -9,9 +9,9 @@ updated: "2026-12-12"
 
 ---
 
-## Platform Set-Up (Once per Business)
+## Platform Set-Up (Once per Project)
 
-Done once, before the business's first client, as [[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 7 sets out:
+Done once, before the project's first client, as [[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 7 sets out:
 
 - [ ] Mybizz's Ubicloud managed PostgreSQL service runs in Germany, `standard-2` with one standby, at its stage of [[[default:adr-global/adr-automatic-resizing]]](C:/dev/project-library-global/adr-global/adr-automatic-resizing.md)
 - [ ] The service's firewall admits only Mybizz's Hetzner application servers; a connection from anywhere else is refused
@@ -20,7 +20,7 @@ Done once, before the business's first client, as [[[default:specifications-glob
 - [ ] The business's Hetzner project exists, with its firewall, and its first `CPX42` application server runs Docker, Caddy and the provisioning runner, joined to App 5
 - [ ] The business's release image is in GitHub's container registry
 - [ ] The test client instance runs the current release image and passes its smoke test, its domain is proxied through Cloudflare (Step 10) and its R2 bucket's backup lock rules are set (Step 4), exactly as every client is set up
-- [ ] The Hetzner API key for the business's project and the Ubicloud API key are in App 5's Vault ([[[default:security-global/cloud/sec-client-provisioning-security|Client Provisioning Security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md))
+- [ ] The Hetzner API key of the project's own Hetzner project and the Ubicloud API key are in App 5's Vault ([[[default:security-global/cloud/sec-client-provisioning-security|Client Provisioning Security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md))
 - [ ] The six conditions of section 10 of Client Instance Hosting are met
 
 ---
@@ -29,7 +29,7 @@ Done once, before the business's first client, as [[[default:specifications-glob
 
 Before beginning activation:
 
-- [ ] The client has registered, accepted the subscription terms (£119 a month or £1,190 a year before tax, or the fixed price in the client's currency) and paid the first month or the first year in Paddle's checkout ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md); [[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md) section 3)
+- [ ] The client has registered, accepted the subscription terms (before tax, or the fixed price in the client's currency: Mybizz-CS, Mybizz-Subs or Mybizz-Shop £119 a month or £1,190 a year; Mybizz Front Desk Assistant £45 a month, with no annual plan; the Enterprise hosting plan £299 a month or £2,990 a year) and paid the first month, or the first year where the plan has one, in Paddle's checkout ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md); [[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md) section 3)
 - [ ] mb-5-mgmt has created the client record and the client reference number
 - [ ] The client's primary contact email and phone number are recorded in mb-5-mgmt
 - [ ] The client owns its domain
@@ -65,7 +65,7 @@ Verify:
 
 ### Step 3 — Confirm the Instance's Settings
 
-- [ ] Every App Server setting of Client Instance Hosting section 3 is present in the container's encrypted environment values
+- [ ] Every App Server setting of Client Instance Hosting section 3 is present in the client's settings file on the server, readable only by the system administrator account
 - [ ] No value is shared with any other client instance
 
 ---
@@ -100,7 +100,7 @@ See [[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM
 
 1. Generate a unique Bearer token for this client instance (use a cryptographically secure method)
 2. Store the token in the mb-5-mgmt client registry (encrypted field)
-3. Store the token in the client instance's Vault (`app5_bearer_token`)
+3. Store the token in the client instance's Vault (`mgmt_bearer_token`)
 
 ### Step 7 — Register in Client Registry
 
@@ -176,20 +176,24 @@ The Owner connects the client's own Stripe account; Mybizz never handles the key
 - [ ] Time zone set (stored as IANA identifier; UTC used for all Data Table storage)
 - [ ] Currency and locale settings confirmed
 
-### Step 13 — Services and Team Setup
+### Step 13 — What the Client Sells, and Team Setup
 
-- [ ] At least one service category created
-- [ ] At least one service created
-- [ ] Team members invited (if applicable)
+The first set-up depends on the project:
+
+- [ ] **Mybizz-CS:** at least one service category and one service created; products, if the client sells any, created in the catalogue as physical products for collection or payment at the counter, or as digital downloads. Mybizz-CS has no shipping.
+- [ ] **Mybizz Front Desk Assistant:** the knowledge base holds the client's services, frequently asked questions and saved replies (FDA-01).
+- [ ] **Mybizz-Subs:** at least one membership plan created (SUB-01); subscription boxes, if the client sells them, created with their shipping (G-42).
+- [ ] **Mybizz-Shop:** the product catalogue created (G-38) and delivery zones and shipping set (SHOP-08, G-42).
+- [ ] Every project: team members invited (if applicable)
 
 ### Step 14 — Legal Documents
 
-The Owner is responsible for the content of all three documents ([[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md)).
+The Owner is responsible for the content of every legal document ([[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md)).
 
-- [ ] The Owner has reviewed the seeded clauses of the Privacy Policy, the Terms and Conditions and the Cookie Policy in the Clause Builder, and accepted or changed each one
-- [ ] All three documents are published to their public pages
+- [ ] The Owner has reviewed the seeded clauses of each legal document of the project in the Clause Builder, and accepted or changed each one: the Privacy Policy and the Terms and Conditions in every project; the Cookie Policy in Mybizz-CS, Mybizz-Subs and Mybizz-Shop; the Returns Policy and the Delivery Policy in Mybizz-Shop (SHOP-11)
+- [ ] Every one of those documents is published to its public page
 - [ ] The Owner's acknowledgement of responsibility is recorded
-- [ ] The cookie banner shows on a first visit to the public site, and Refuse all loads no embedded content ([[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md), section 12)
+- [ ] Mybizz-CS, Mybizz-Subs and Mybizz-Shop: the cookie banner shows on a first visit to the public site, and Refuse all loads no embedded content ([[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md), section 12)
 
 ### Step 15 — Email Test
 

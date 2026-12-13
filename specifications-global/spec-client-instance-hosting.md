@@ -1,11 +1,11 @@
 ---
 title: "spec-client-instance-hosting"
 doc-id: "mb-0a52a7a2"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Mybizz — Client Instance Hosting (Specification)
 
-**Scope:** Mybizz-wide. Covers where and how every client instance (App 4) runs: the platform, the release image, the container, the database, releases, provisioning, exit, uptime, capacity and cost. Applies to every Mybizz business.
+**Scope:** Mybizz-wide. Covers where and how every client instance (App 4) runs: the platform, the release image, the container, the database, releases, provisioning, exit, uptime, capacity and cost. Applies to every Mybizz project.
 
 ---
 
@@ -20,8 +20,8 @@ updated: "2026-12-12"
 | App 5 — `mb-5-mgmt`, the Mybizz management app shared by every project | Mybizz's Anvil Business account |
 
 - Every client instance runs on the Anvil App Server, the open-source Anvil runtime (`anvil-works/anvil-runtime`). Its licence is the GNU Affero General Public License with Anvil's exception: applications run by it keep their own licence. Mybizz runs the App Server unmodified, from Anvil's official `anvilworks/anvil-app-server` image.
-- **Application servers:** Hetzner Cloud `CPX42` servers (x86, 8 vCPU, 16 GB memory), Ubuntu LTS, in Nuremberg (`nbg1`). Each Mybizz business has its own servers in its own Hetzner project. Mybizz runs Docker, Caddy and the provisioning runner on each server (section 7). Operating-system security updates install automatically, and a reboot an update needs happens in the Sunday 06:00 UK maintenance window. Hetzner's automatic server backups are on for every server.
-- **Database:** one Ubicloud managed PostgreSQL service in Germany, on Hetzner hardware, shared by every Mybizz business, with a standby from the first client. Ubicloud runs the database's patching, backups, point-in-time recovery and failover (section 4).
+- **Application servers:** Hetzner Cloud `CPX42` servers (x86, 8 vCPU, 16 GB memory), Ubuntu LTS, in Nuremberg (`nbg1`). Each Mybizz project has its own servers in its own Hetzner project. Mybizz runs Docker, Caddy and the provisioning runner on each server (section 7). Operating-system security updates install automatically, and a reboot an update needs happens in the Sunday 06:00 UK maintenance window. Hetzner's automatic server backups are on for every server.
+- **Database:** one Ubicloud managed PostgreSQL service in Germany, on Hetzner hardware, shared by every Mybizz project, with a standby from the first client. Ubicloud runs the database's patching, backups, point-in-time recovery and failover (section 4).
 - **Firewalls:** each server's Hetzner firewall allows ports 80 and 443 from anywhere and port 22 (SSH, key only) from the developer's addresses. The database's Ubicloud firewall accepts connections only from Mybizz's Hetzner servers.
 - **Web addresses and certificates:** Caddy, the web server on each application server, routes each client's domain to the client's container and obtains the domain's HTTPS certificate on demand, only for domains App 5 has approved (section 3).
 - The demo instances (`demo.mybizz.live`, `try.mybizz.live`) run on Mybizz's Anvil Business account. The test client instance runs on Hetzner, as a client.
@@ -77,7 +77,7 @@ The instance's own `error_log`, `health_log` and `activity_log` tables carry the
 
 ## 4. The Database
 
-- One Ubicloud managed PostgreSQL service, in Germany, shared by every Mybizz business. It runs the latest PostgreSQL version Ubicloud offers at set-up, and every version upgrade is the developer's decision.
+- One Ubicloud managed PostgreSQL service, in Germany, shared by every Mybizz project. It runs the latest PostgreSQL version Ubicloud offers at set-up, and every version upgrade is the developer's decision.
 - **Standby:** one standby of the same size from the first client. Ubicloud keeps it up to date and promotes it automatically when the primary fails, so clients are back within minutes.
 - The service holds one database per client, each with its own database user that can reach only that client's database.
 - Each client database user is created with a connection limit of 3, a statement timeout of 60 seconds and an idle-in-transaction timeout of 120 seconds ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)). PostgreSQL enforces these limits itself.
@@ -89,9 +89,9 @@ The instance's own `error_log`, `health_log` and `activity_log` tables carry the
 
 ### Capacity
 
-Each client's App Server holds at most 3 database connections, through Ubicloud's connection pooler. Each client stores about 100 MB of data a year; files go to the client's R2 bucket. The stage follows the number of clients of every Mybizz business together.
+Each client's App Server holds at most 3 database connections, through Ubicloud's connection pooler. Each client stores about 100 MB of data a year; files go to the client's R2 bucket. The stage follows the number of clients of every Mybizz project together.
 
-| Stage | Clients, all businesses | Service | Monthly price | GBP |
+| Stage | Clients, all projects | Service | Monthly price | GBP |
 |---|---|---|---|---|
 | 1 | 1 to 59 | `standard-2` (2 vCPU, 8 GB, 64 GB storage), with a standby | $156 | £116.22 |
 | 2 | 60 to 129 | `standard-4` (4 vCPU, 16 GB, 128 GB storage), with a standby | $312 | £232.44 |
@@ -116,7 +116,7 @@ App 5 raises the service to each stage through Ubicloud's API in the next mainte
 
 1. The developer pushes App 1's tagged release into App 2's repository (Step 42). Table changes of the release are written into App 3's table definitions.
 2. The release image is built from App 2, App 3 and `m3`, and stored in the registry under the release tag.
-3. The image build stops if App 3 holds any form or server module ([[[default:adr-global/adr-client-instance-readme-five-app-system]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md)). The table-change check compares App 3's table definitions with the previous release. The release stops if any table or column is removed, renamed or changed in type. After a business's first release, releases only add tables and nullable columns.
+3. The image build stops if App 3 holds any form or server module ([[[default:adr-global/adr-client-instance-readme-five-app-system]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md)). The table-change check compares App 3's table definitions with the previous release. The release stops if any table or column is removed, renamed or changed in type. After a project's first release, releases only add tables and nullable columns.
 4. The full test suite passes on the release image.
 5. The test client instance moves to the release image and passes its smoke test.
 6. App 5's **Release** action, through each server's provisioning runner, moves every client container to the release image. Each container restarts on it; its App Server adds the release's new tables and columns to the client's database as it starts.
@@ -141,9 +141,9 @@ App 5 raises the service to each stage through Ubicloud's API in the next mainte
 1. The Ubicloud managed PostgreSQL service in Germany, `standard-2` with one standby, its firewall and the provisioning database role (section 4).
 2. A Ubicloud API key in App 5's Vault, used only to change the service's size.
 
-### Once per business
+### Once per project
 
-1. A Hetzner project for the business, with its firewall (section 1).
+1. A Hetzner project for the project, with its firewall (section 1).
 2. A Hetzner API key with read and write access to that project only, in App 5's Vault.
 3. The first application server, created by App 5's **Add server** action: the action orders a `CPX42` through the Hetzner API with backups on, and the server's start-up script installs Docker, Caddy and the runner and joins the server to App 5.
 4. The server's address added to the Ubicloud firewall.
@@ -153,7 +153,7 @@ App 5 raises the service to each stage through Ubicloud's API in the next mainte
 
 App 5's **New client** action, after registration and the client's Cloudflare set-up ([[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)):
 
-1. Chooses the server with a free place; when the business's last server has 2 places left, App 5 runs **Add server** first.
+1. Chooses the server with a free place; when the project's last server has 2 places left, App 5 runs **Add server** first.
 2. Creates the client's database and database user through the runner, with the user's three limits (section 4).
 3. Creates the client's `encryption_key`, management Bearer token and two container keys.
 4. Creates the client's container from the current release image, with every setting in section 3.
@@ -177,13 +177,13 @@ App 5's **New client** action, after registration and the client's Cloudflare se
 | One container fails | One client | Docker restarts it; if it does not recover, App 5 recreates it from the current release image |
 | One application server fails | The up to 12 clients on that server | App 5's **Rebuild server** action orders a new server through the Hetzner API and recreates each client's container from the release image. Client data is in the database, so none is lost |
 | Database primary fails | Every client, for minutes | Ubicloud promotes the standby automatically |
-| Hetzner location outage | Every client of the business | **Rebuild server** for each server, in Falkenstein (`fsn1`) |
+| Hetzner location outage | Every client of the project | **Rebuild server** for each server, in Falkenstein (`fsn1`) |
 | Ubicloud service lost or suspended | Every client | App 5's **Rebuild** action restores every client into a new managed PostgreSQL service from each client's nightly copy, at most 24 hours of data lost ([[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)) |
 
 - Every client's data is copied to the client's own R2 bucket every night, outside Hetzner and Ubicloud. Each copy is locked for its whole retention period, so no key can delete or overwrite it ([[[default:adr-global/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/adr-global/adr-client-r2-storage-and-exit-handover.md)).
 - **Backup check:** App 5 checks every day that each client's nightly copy arrived, with the right date and a plausible size.
 - **Restore drill:** once a month, the test client instance restores one client's nightly copy into a scratch database, compares its row counts with the source, deletes the scratch database and reports the result to App 5.
-- **Spare place:** every business keeps at least 2 free places on its servers, so a container can always be recreated at once.
+- **Spare place:** every project keeps at least 2 free places on its servers, so a container can always be recreated at once.
 - **Uptime check:** UptimeRobot checks App 5's status endpoint every 5 minutes and emails the developer on a fault ([[[default:adr-global/adr-observability-architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md)).
 
 ---
@@ -206,13 +206,13 @@ Each cost is shown with its GBP figure at Mybizz's planning rates of $1 = £0.74
 | Item | Monthly cost, billed | GBP | Basis |
 |---|---|---|---|
 | Anvil Business account (Apps 1, 2, 3, 5 and the demo instances) | — | £87.00 | Per Mybizz account |
-| Application server `CPX42`, with backups and its IPv4 address | €83.89 | £69.96 | Per 12 places, per business |
-| Dedicated application server `CCX33`, with backups and its IPv4 address | €166.69 | £139.02 | Per Mybizz Shop Enterprise client |
-| Ubicloud managed PostgreSQL, with a standby | $156 to $626 | £116.22 to £466.37 | By stage (section 4), shared by every business |
+| Application server `CPX42`, with backups and its IPv4 address | €83.89 | £69.96 | Per 12 places, per project |
+| Dedicated application server `CCX33`, with backups and its IPv4 address | €166.69 | £139.02 | Per Enterprise client |
+| Ubicloud managed PostgreSQL, with a standby | $156 to $626 | £116.22 to £466.37 | By stage (section 4), shared by every project |
 | Release image registry | — | £0 | GitHub container registry |
 | Uptime check | — | £0 | UptimeRobot free plan |
 
-For one business, with the test client instance taking one place:
+For one project, with the test client instance taking one place:
 
 | Clients | Servers | Application servers | Database (stage) | Total |
 |---|---|---|---|---|
@@ -220,7 +220,7 @@ For one business, with the test client instance taking one place:
 | 50 | 5 | £349.80 | £116.22 | £466.02 |
 | 100 | 9 | £629.64 | £232.44 | £862.08 |
 
-The database is shared, so a second business adds only its own application servers until the stage changes. Not in these figures: the usage costs per client (email, AI and voice), Paddle's fee, the Anvil account and Mybizz-Live Ltd's company costs. The company's figures are in `mybizz-live-budget.xlsx`.
+The database is shared, so a second project adds only its own application servers until the stage changes. Not in these figures: the usage costs per client (email, AI and voice), Paddle's fee, the Anvil account and Mybizz-Live Ltd's company costs. The company's figures are in `mybizz-live-budget.xlsx`.
 
 ---
 

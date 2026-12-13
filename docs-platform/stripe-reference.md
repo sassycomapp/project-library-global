@@ -1,12 +1,12 @@
 ---
 title: "stripe-reference"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-29eb542f"
 ---
 
 # Stripe Reference
 
-How, where and when the Stripe implementation works in Mybizz CS and Mybizz Shop. Values come from [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md); requirements and tests from [[[default:specifications-global/spec-stripe-payments-and-tax]]](C:/dev/project-library-global/specifications-global/spec-stripe-payments-and-tax.md); verified behaviour from [[[default:docs-platform/stripe-learnings]]](C:/dev/project-library-global/docs-platform/stripe-learnings.md).
+How, where and when the Stripe implementation works in Mybizz-CS, Mybizz-Subs and Mybizz-Shop. Values come from [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md); requirements and tests from [[[default:specifications-global/spec-stripe-payments-and-tax]]](C:/dev/project-library-global/specifications-global/spec-stripe-payments-and-tax.md); verified behaviour from [[[default:docs-platform/stripe-learnings]]](C:/dev/project-library-global/docs-platform/stripe-learnings.md).
 
 ## 1. Architecture
 

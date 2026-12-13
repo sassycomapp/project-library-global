@@ -1,7 +1,7 @@
 ---
 title: "spec-deployment"
 doc-id: "mb-4a8a251d"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Mybizz — Deployment Specification
 
@@ -167,17 +167,17 @@ After every release:
 
 ## 8. Failure Scenarios
 
-Mybizz's Anvil account holds Apps 1, 2, 3 and 5. Each business's Hetzner project holds its application servers, its test client instance and its client instances. Mybizz's Ubicloud service holds every client database. Documented responses for each scenario:
+Mybizz's Anvil account holds Apps 1, 2, 3 and 5. Each Mybizz project's own Hetzner project holds its application servers, its test client instance and its client instances. Mybizz's Ubicloud service holds every client database. Documented responses for each scenario:
 
 | Scenario | Detection | Recovery | Prevention |
 |---|---|---|---|
 | Anvil account suspension | Email from Anvil; App 1, App 2 and App 5 unavailable | Client instances keep running; contact Anvil support; releases and provisioning wait until App 5 is back | Monitor billing status |
 | One client container fails | That client's heartbeats stop | Docker restarts the container; if it does not recover, App 5 recreates the container from the current release image | Container size checked against the client's use in App 5 |
-| One application server fails | The heartbeats of every client on that server stop; the runner stops reporting | App 5's **Rebuild server** action orders a new server and recreates each client's container from the release image; no data is lost | Two free places kept on every business's servers; Hetzner server backups |
+| One application server fails | The heartbeats of every client on that server stop; the runner stops reporting | App 5's **Rebuild server** action orders a new server and recreates each client's container from the release image; no data is lost | Two free places kept on every project's servers; Hetzner server backups |
 | Database primary fails | Database errors in heartbeats | Ubicloud promotes the standby automatically; clients are back within minutes | Standby from the first client |
 | Hetzner location outage | Every client's heartbeats stop; UptimeRobot reports App 5's status endpoint fault | **Rebuild server** for each server in Falkenstein (`fsn1`) | Release images in GitHub's registry; settings and keys in App 5's Vault |
 | Ubicloud service lost or account suspended | Database errors in every heartbeat | App 5's **Rebuild** action (section 10) | Locked R2 backup copies; the rebuild tested before the first paying client |
-| Account compromise | Unauthorized changes, unknown collaborators | Contact the provider's support; rotate all credentials; audit all instances; follow the business's incident response plan | Hardware security keys on every supplier account; scoped Hetzner and Ubicloud keys; the database firewall; locked nightly copies |
+| Account compromise | Unauthorized changes, unknown collaborators | Contact the provider's support; rotate all credentials; audit all instances; follow the project's incident response plan | Hardware security keys on every supplier account; scoped Hetzner and Ubicloud keys; the database firewall; locked nightly copies |
 
 ## 9. Rollback Trigger Thresholds
 

@@ -1,6 +1,6 @@
 ---
 title: "spec-client-app-and-deploy"
-updated: "2026-12-12"
+updated: "2026-12-13"
 doc-id: "mb-a09cbf4e"
 ---
 # Mybizz — Client App and Deployment Repository (Specification)
@@ -30,22 +30,22 @@ Every project folder, `C:\dev\dev-{slug}\`, holds five repositories:
 
 ## 2. App 3 — `{slug}-app3`
 
-### What App 3 holds
+### 2.1 What App 3 holds
 
 | Part | Content |
 |---|---|
 | Table definitions | Every table and column the project applies, as its schema scope sets out from the authoritative schema; no data |
 | Dependencies | The project's App 2 (`master_template`); App 2's own Anvil dependencies (`m3`, and Anvil Routing where the project uses it) travel with it |
-| Startup module | One module that imports App 2's first form and opens it (section 2.3) |
+| Startup module | One module that imports the project's startup form from App 2 and opens it (section 2.3) |
 | Scheduled tasks | Each one calls a background task in App 2; App 3 holds the schedule only |
 | Users service settings | The sign-in methods and settings the project uses |
 | README | The rule of section 2.2, as [[[default:adr-global/adr-client-instance-readme-five-app-system]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md) sets out |
 
-### The rule
+### 2.2 The rule
 
 App 3 holds no form, no server module and no data. A form or server module in App 3 overrides App 2's copy for every client, and later fixes to it stop reaching clients. The release checks in `{slug}-deploy` stop any build in which App 3 holds one.
 
-### The startup module
+### 2.3 The startup module
 
 The startup module imports the project's startup form from App 2 and opens it; the startup form does all sign-in checks and routing. Each project's architecture reference names its startup form. For a project whose startup form is `auth.LoginForm`:
 
@@ -55,7 +55,7 @@ from anvil import open_form
 open_form(LoginForm())
 ```
 
-### How App 3 is held and changed
+### 2.4 How App 3 is held and changed
 
 - App 3 is created in Anvil, brought local through GitHub, worked on locally and pushed; Anvil is updated from GitHub.
 - App 3 is used in Anvil only for building and checking: Anvil checks App 3's structure and its dependency on App 2, and the schema's Resolve step is done there. App 3 never serves a client from Anvil.
@@ -66,7 +66,7 @@ open_form(LoginForm())
 
 ## 3. The Deployment Repository — `{slug}-deploy`
 
-### What `{slug}-deploy` holds
+### 3.1 What `{slug}-deploy` holds
 
 | Part | Content |
 |---|---|
@@ -75,9 +75,9 @@ open_form(LoginForm())
 | Start script | Writes the client's two container keys into the App Server's data folder, caps the App Server's Java memory and starts the App Server with the client's settings |
 | Release checks | The App 3 check (no form or server module in App 3) and the table-change check (no table or column removed, renamed or retyped since the previous release) |
 | Build workflow | The GitHub Actions workflow of section 4 |
-| README | The rule of section 2.2, and the statement that this repository holds no application code |
+| README | The rule of section 3.2, and the statement that this repository holds no application code |
 
-### The rule
+### 3.2 The rule
 
 `{slug}-deploy` holds no application code, no client's settings and no key. Each client's settings and keys are held on the Hetzner server, readable only by the system administrator account ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3). Every App Server version change is David's decision and passes the full test suite first.
 

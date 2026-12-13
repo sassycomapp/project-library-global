@@ -1,7 +1,7 @@
 ---
 title: "adr-mybizz-management-visibility"
 doc-id: "mb-1962f48d"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # `mybizz-management-visibility` ADR — mb-5-mgmt Visibility and Control
 
@@ -98,7 +98,7 @@ mb-5-mgmt reaches the platform through these keys, held in its Vault ([[[default
 | Key | Scope | Used by |
 |---|---|---|
 | Uplink key of each application server's provisioning runner | The runner's fixed functions on that server only | **New client**, **Release**, both resize actions, **Suspend**, **Remove**, scheduled checks |
-| Hetzner API key, one per business | Read and write in the business's Hetzner project only | **Add server**, **Rebuild server** |
+| Hetzner API key, one per project | Read and write in that project's own Hetzner project only | **Add server**, **Rebuild server** |
 | Ubicloud API key | The database service | The database stages, **Rebuild** |
 
 ### Scheduled checks
@@ -131,7 +131,7 @@ mb-5-mgmt publishes a status endpoint that reports a fault when mb-5-mgmt itself
 
 ### Incident record
 
-Each security incident is recorded in mb-5-mgmt with its timeline: detected, contained, insurer called, Information Commissioner's Office reported (within 72 hours of a personal data breach), clients notified. The incident response plan of each business sets the order of these steps.
+Each security incident is recorded in mb-5-mgmt with its timeline: detected, contained, insurer called, Information Commissioner's Office reported (within 72 hours of a personal data breach), clients notified. The incident response plan of each project sets the order of these steps.
 
 ### Audit record and messages
 

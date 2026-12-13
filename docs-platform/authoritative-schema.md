@@ -1,7 +1,7 @@
 ---
 title: "authoritative-schema"
 doc-id: "mb-8b83e940"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # Mybizz — Authoritative Database Schema
 
@@ -34,7 +34,7 @@ Every table and column of every Mybizz application: name, type and allowed value
 - **UTC.** Every `datetime` is stored in UTC and shown in `business_profile.timezone` (an IANA time zone).
 - **Nothing overwritten.** Rows of `messages` are never edited after they are received, sent or approved, and never deleted while the contact exists; only their status columns change (Hard Rule 5).
 - **A name on every action.** Every row that records an action carries the user who took it, or the actor `ai` or `system` (Hard Rule 6).
-- **History outside the tables.** `activity_log` and `webhook_log` rows older than 30 days, backups and exports are kept in the client's R2 bucket (G-16).
+- **History outside the tables.** `activity_log` and `webhook_log` rows older than 30 days, backups and exports are kept in the client's R2 bucket (G-08).
 - **Credentials only in the Vault**, encrypted ([[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md)).
 - **Names** follow [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md). A link column is named `{target}_id`, or in the plural for a multiple link.
 - **Allowed values** are lowercase strings, written here as `value1` / `value2`. Code compares against these exact strings.
@@ -46,7 +46,7 @@ Every table and column of every Mybizz application: name, type and allowed value
 - **One direction.** A shop table may link to a common table. No common table links to a shop table. Where a shop record needs a common record (a payment, an invoice, a contact), the shop table holds the link.
 - **Currencies.** One system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns; the client prices every product once, in the system currency; the storefront shows and charges the system currency, one nominated currency, or the currency of the customer's region; refunds are paid in the currency the customer paid in.
 - **Display prices.** Product prices, delivery charges, fixed-amount discounts and minimum order amounts are set in the system currency and converted for display at the official rate, with the client's rounding and margin.
-- **The books.** Carts, orders, refunds and gift cards carry the customer's `currency`, and the amounts of those records are in that currency. Each order's `system_amount` is the sum of the `system_amount` of the order's payments less refunds, as Stripe reports the payments through the common `payments` table. Accounts, reports, performance figures and credit limits use the system currency only.
+- **The books.** Carts, orders, refunds and gift cards carry the customer's `currency`, and the amounts of those records are in that currency. Each order's `system_amount` is the sum of the `system_amount` of the order's payments less refunds, as Stripe reports the payments through the common `payments` table. Accounts, reports and performance figures use the system currency only.
 - **Snapshots.** An order line stores the product title, variant title, SKU, unit price and tax rate as these were when the order was placed. Later changes to the product never change a placed order.
 - **Never deleted.** Rows of `shop_orders`, `order_items`, `shipments`, `returns`, `stock_movements` and `discount_redemptions` are never deleted; the row's status changes. A product, variant or discount that has been sold or used is archived, never deleted.
 - **Stock changes in transactions.** Every change to `stock_levels` runs inside one Anvil Data Tables transaction together with the `stock_movements` or `stock_reservations` row that explains the change, so stock can never be sold twice.
@@ -248,7 +248,7 @@ Columns that only one application uses are named in that application's schema sc
 | `booking_sequence` | sequence | As above, for `BK-` numbers |
 | `order_sequence` | sequence | As above, for `ORD-` numbers |
 | `r2_bucket` | integration | Bucket name and endpoint; the keys are in the Vault |
-| `app5_endpoint` | integration | App 5's base address |
+| `mgmt_endpoint` | integration | App 5's base address |
 | `ses` | integration | SES region, tenant name, configuration set and the S3 prefix for received email; the keys are in the Vault |
 | `demo_mode` | features | bool; True only in the demo apps (G-14) |
 | `legal_versions` | content | The published version of each legal document: `{"privacy_policy": 3, "t_and_c": 2, "cookie_policy": 1}`; raised by one at each publish (G-26) |
@@ -388,7 +388,7 @@ Columns that only one application uses are named in that application's schema sc
 | `updated_at` | datetime | |
 | `updated_by` | link → users | |
 
-**Names:** `stripe_secret_key_live`, `stripe_secret_key_test`, `stripe_webhook_secret_live`, `stripe_webhook_secret_test`, `aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password`, `r2_access_key_id`, `r2_secret_access_key`, `app5_bearer_token`, `vault_totp_secret`.
+**Names:** `stripe_secret_key_live`, `stripe_secret_key_test`, `stripe_webhook_secret_live`, `stripe_webhook_secret_test`, `aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password`, `r2_access_key_id`, `r2_secret_access_key`, `mgmt_bearer_token`, `vault_totp_secret`.
 
 ### 1.12 `ai_usage`
 Every AI call (G-22). Platform applications report the totals to App 5; Mybizz-FDA shows them to the Owner against the monthly spending ceiling.
@@ -1635,10 +1635,6 @@ One row per user, channel and type; the server keeps the combination unique.
 | `error` | string | |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
-
----
-
-*End of file — authoritative-schema.md (75 tables)*
 
 ---
 

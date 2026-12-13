@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-decisions"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-e350d0b2"
 ---
 # Mybizz Project Suite — Decisions of Intent
@@ -128,8 +128,16 @@ The table-change check therefore stays: additive changes only, never breaking on
    - **By hand:** for a courier Easyship does not reach (a local courier or the client's own van), a team member types the courier name and tracking number on the shipment; the customer receives the tracking link by email.
 6. **No direct courier integrations.** Mybizz connects to Easyship only, never to individual couriers, so one design serves every client in every zone.
 
-**To verify in an Easyship test account before the build:** the free plan's per-call charges, the API endpoints the free plan includes, the own-courier labelling fee, and the tracking webhooks. The sources disagree on the first three points.
+**To verify in an Easyship test account before any build starts, Mybizz-CS included:** the free plan's per-call charges, the API endpoints the free plan includes, the own-courier labelling fee, and the tracking webhooks. The sources disagree on the first three points.
 
 **Settles:** G-42 Shipping and courier providers.
 
 **Answer:** Design accepted, 2026-12-11.
+
+## 11. Mybizz-Subs concept
+
+**Question:** Is `mb-2-subs-concept.md` approved, so the Mybizz-Subs features (SUB-01 to SUB-04) and Mybizz-Subs's use of the global features are settled?
+
+**Settles:** SUB-01 to SUB-04; the Mybizz-Subs column of `docs-platform/mybizz-feature-list.md`.
+
+**Answer:** Approved, 2026-12-13.

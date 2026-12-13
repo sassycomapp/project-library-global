@@ -1,7 +1,7 @@
 ---
 title: "adr-client-instance-architecture"
 doc-id: "mb-c7c61252"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # `client-instance-architecture` ADR — Client Instance Architecture
 
@@ -37,13 +37,13 @@ Every client needs complete data isolation from every other client, every releas
 | Release image | The project's `{slug}-deploy` repository ([[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md)) and GitHub's container registry | The App Server, App 3, master_template and its Anvil dependencies, built once per release |
 | Data | The client's own database and the client's own R2 bucket | All client data; never leaves the instance |
 
-**Every client instance runs the same release image. A client instance holds no code of its own.** The startup module imports the first form from master_template and opens it. All subsequent navigation, UI, form code, and server logic is served from master_template.
+**Every client instance runs the same release image. A client instance holds no code of its own.** The startup module imports the project's startup form from master_template and opens it. All subsequent navigation, UI, form code, and server logic is served from master_template.
 
 ```python
 # The complete client-side code of every client instance (App 3's startup module)
-from master_template.MainForm import MainForm
+from master_template.auth.LoginForm import LoginForm
 from anvil import open_form
-open_form(MainForm())
+open_form(LoginForm())
 ```
 
 ---

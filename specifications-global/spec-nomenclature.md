@@ -1,7 +1,7 @@
 ---
 title: "spec-nomenclature"
 doc-id: "mb-a3648afc"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Nomenclature and Naming Conventions
 
@@ -34,13 +34,13 @@ Why one document for common names: separate nomenclature documents overlap, and 
 
 | Element | Convention | Example |
 |---|---|---|
-| Project slug | the business's short name, lowercase, hyphens kept, supplied once at Step 11 | `mb-3-cs` |
+| Project slug | the project's short name, lowercase, hyphens kept, supplied once at Step 11 | `mb-3-cs` |
 | Project folder | `C:\dev\dev-{slug}\` | `C:\dev\dev-mb-3-cs\` |
 | Code repositories | `{slug}-app1`, `{slug}-app2`, `{slug}-app3` (Anvil apps) and `{slug}-deploy` (the release image definition, GitHub only); full path `C:\dev\dev-{slug}\{slug}-app{n}\` and `C:\dev\dev-{slug}\{slug}-deploy\`. Client instances have no repository; they run on Mybizz's Hetzner application servers. App 5 is the separate project `mb-5-mgmt` | `mb-3-cs-app1` |
-| Documentation repository | `dev-{slug}\{slug}-project-library\`, one per business | `dev-mb-3-cs\mb-3-cs-project-library\` |
+| Documentation repository | `dev-{slug}\{slug}-project-library\`, one per project | `dev-mb-3-cs\mb-3-cs-project-library\` |
 | GitHub organisation | `sassycomapp` | |
 
-Every repository carries the slug as a prefix so that a business's repositories sort together on GitHub.
+Every repository carries the slug as a prefix so that a project's repositories sort together on GitHub.
 
 **Rule:** plain-language text may use the short forms above. Any command the agent runs uses the full absolute path, because a short form is not something the operating system can act on. The `dev-{slug}\` segment is never dropped from the documentation repository's path.
 
@@ -68,23 +68,18 @@ Every folder in `project-library-global` has a matching local folder in each pro
 
 ### 1.5 Mybizz business terms
 
+The parties, roles and every other term common to the Mybizz applications (client, owner, customer, visitor, the five roles, system currency, display currency and the rest) are defined once in [[[default:specifications-global/glossary]]](C:/dev/project-library-global/specifications-global/GLOSSARY.md). This section holds the names Mybizz uses for itself and for what it builds.
+
 | Term | Meaning |
 |---|---|
 | Mybizz | The brand, used in every product, document and message. |
 | Mybizz-Live Ltd | The United Kingdom company behind Mybizz; named wherever a legal party is named: agreements, Paddle, policies and invoices. |
 | mybizz.live | Mybizz's web domain. |
-| `mybizz` | The generic name of every folder and repository that serves no single business, such as `data-mybizz-mgt`, `C:\mybizz`, `mybizz-os-docs` and `mybizz-scripts`. |
+| `mybizz` | The generic name of every folder and repository that serves no single project, such as `data-mybizz-mgt`, `C:\mybizz`, `mybizz-os-docs` and `mybizz-scripts`. |
 | Markets | The United States, Canada, the United Kingdom and the European Union. |
 | Project | One of the four Mybizz projects, named by its slug: `mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`. Each project builds one Mybizz application that clients subscribe to. "Project" is the one term used for these four in every design, build and architecture document and discussion; "product" is not used for them. |
-| Client | The business or individual that subscribes to a Mybizz application and is given its own client instance. |
-| Owner | The person responsible for a client instance: the client who signed up, once onboarded. |
-| Customer | A client's own customer, who uses the client's instance. |
-| Visitor | Someone viewing a client's public website without logging in. |
 | Master template | `master_template`, the published dependency holding all server logic and forms for every client instance. |
-| System currency | The client's one currency for books, reports and tax returns, set at onboarding and fixed once confirmed. |
-| Display currency | The currency a customer sees and pays in, set by the client's storefront display mode: system currency, one nominated currency, or the currency of the customer's region. The system currency is unchanged. |
 | The Vault | The encrypted store for a client's API keys and secrets. |
-| Roles | Owner, Manager, Admin, Staff and Customer, the same in every application, as [[[default:specifications-global/spec-security-architecture\|Security Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) defines them. |
 | Client instance | One client's own Anvil App Server, in its own container on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service, running the release image. |
 | Data isolation | Every client instance is a separate App Server with a separate database. No database is ever shared between clients. |
 | Updates | A client instance receives every release through the release image and App 5's Release action. |
@@ -281,7 +276,7 @@ The skill or function name appears only in the step file's own name, never in it
 | Working design doc | `{docs-repo}\docs-local\design-doc.md` |
 | Output copy | `{docs-repo}\pdlf-outputs\{step}\{slug}-{step}-{run}-{name}.md` |
 
-`{step}` is the step's folder name in the app factory (for example `b14`). `{run}` is `app{n}` for a whole application (`app1`, `app2`, `app3` or `app5`), or the feature's short name for a feature or an update, so no run overwrites another run's files. The prefix is always the project slug, never a GStack-derived name. Nothing an application produces is kept in `C:\pdlf`.
+`{step}` is the step's folder name in the app factory (for example `b14`). `{run}` is `app{n}` for a whole application (`app1`, `app2` or `app3`), `mgmt` for the management app `mb-5-mgmt`, or the feature's short name for a feature or an update, so no run overwrites another run's files. The prefix is always the project slug, never a GStack-derived name. Nothing an application produces is kept in `C:\pdlf`.
 
 ### 2.5 GStack project names
 

@@ -1,7 +1,7 @@
 ---
 title: "sec-client-provisioning-security"
 doc-id: "mb-70793251"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Client Instance Provisioning Security
 
@@ -11,7 +11,7 @@ Provisioning a new client instance involves creating its container and database 
 
 ## Security Requirement
 
-Each client instance's management token is uniquely generated at provisioning and stored encrypted in both the `mb-5-mgmt` registry and the client instance's own config, per `[[spec-security-architecture]]` §2's Token Lifecycle. Each client instance's `encryption_key` and container keys are uniquely generated and held in the client's settings file on the application server, readable only by the system administrator account, and passed to the container when it starts. Each client's database user can reach only that client's database.
+Each client instance's management token is uniquely generated at provisioning and stored encrypted in both the `mb-5-mgmt` registry and the client instance's Vault (`mgmt_bearer_token`), per `[[spec-security-architecture]]` §2's Token Lifecycle. Each client instance's `encryption_key` and container keys are uniquely generated and held in the client's settings file on the application server, readable only by the system administrator account, and passed to the container when it starts. Each client's database user can reach only that client's database.
 
 ## Approved Pattern
 
@@ -23,10 +23,10 @@ Token generation and storage exactly as specified — unique per instance, encry
 
 | Key | Scope | Used by |
 |---|---|---|
-| Hetzner API key, one per business | Read and write in that business's Hetzner project only | **Add server**, **Rebuild server** |
+| Hetzner API key, one per project | Read and write in that business's Hetzner project only | **Add server**, **Rebuild server** |
 | Ubicloud API key | Mybizz's database service | The database stages, **Rebuild** |
 
-A leak of one business's Hetzner key cannot reach another business's servers or any database. Every key expires after a year, or is rotated yearly where the supplier sets no expiry, per `[[sec-secret-rotation-policy]]`.
+A leak of one project's Hetzner key cannot reach another project's servers or any database. Every key expires after a year, or is rotated yearly where the supplier sets no expiry, per `[[sec-secret-rotation-policy]]`.
 
 **The provisioning database role.** The database service accepts connections only from Mybizz's Hetzner servers, so client databases are created by the runner with the provisioning database role, which may create databases and roles and nothing else. The runner creates each client's database and its user with a connection limit of 3, a statement timeout of 60 seconds and an idle-in-transaction timeout of 120 seconds, per `[[sec-database-access-control]]`.
 
@@ -34,7 +34,7 @@ A leak of one business's Hetzner key cannot reach another business's servers or 
 
 Manually copying a token from a previous client instance's provisioning as a shortcut, or storing the freshly generated token in plaintext even temporarily during the provisioning process.
 
-A Hetzner key with access to more than one business's project; a runner function that runs a free-form command; creating a database user from outside Mybizz's servers by opening the database firewall.
+A Hetzner key with access to the Hetzner project of more than one Mybizz project; a runner function that runs a free-form command; creating a database user from outside Mybizz's servers by opening the database firewall.
 
 ## Implementation Guidance
 
@@ -42,7 +42,7 @@ Provisioning should be a repeatable, verified procedure, per `[[spec-client-acti
 
 ## Verification Requirements
 
-For each newly provisioned client instance, confirm its management token, `encryption_key` and container keys are genuinely unique (not matching any other client's), confirm each is stored encrypted where required, and confirm its database user is refused by every other client's database and carries its three limits. Confirm the automatic-tasks key is refused when it tries to create or delete an app or a database.
+For each newly provisioned client instance, confirm its management token, `encryption_key` and container keys are genuinely unique (not matching any other client's), confirm each is stored encrypted where required, and confirm its database user is refused by every other client's database and carries its three limits. Confirm each Hetzner and Ubicloud API key is refused outside its own project and its own use.
 
 ## Authoritative Sources
 
