@@ -24,7 +24,7 @@ Every table and column of every Mybizz application: name, type and allowed value
 - **One-way links.** No financial table links to a booking, order or package; those records link to the financial tables.
 - **History outside the tables.** Backups, history, webhook payloads, audit entries older than 30 days, email bodies older than 90 days, email attachments and expense receipts are kept in the client's R2 bucket (G-08).
 - **Credentials only in the Vault**, encrypted.
-- **Names** follow [[[default:specifications-global/spec-nomenclature|Nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md). A link column is named `{target}_id`, or in the plural for a multiple link. A link to a provider (a team member who delivers services) is always `provider_id`. A link to a bookable room or piece of equipment is always `resource_id`.
+- **Names** follow [[[default:specifications-global/spec-nomenclature|Nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md). A link column is named `{target}_id`, or in the plural for a multiple link. A link to a practitioner (a team member who delivers services) is always `practitioner_id`. A link to a bookable room or piece of equipment is always `resource_id`.
 - **Allowed values** are lowercase strings, written in this document as `value1` / `value2`. Code compares against these exact strings.
 - **Standard columns.** Every table has `created_at`. Every table whose rows are edited after creation has `updated_at`. Every core table (one holding a business record a client works with) has `metadata`, a simpleObject for client-level attributes; `bookings.metadata` holds the client-defined intake answers.
 
@@ -93,7 +93,7 @@ Every document of the shop names the parties by these terms only.
 | Email and webhooks | `email_templates`, `email_log`, `webhook_log`, `email_addresses`, `email_messages`, `email_suppressions` | 6 |
 | Content and policy | `blog_categories`, `blog_posts`, `blog_comments`, `landing_pages`, `pages`, `privacy_policy`, `t_and_c`, `cookie_policy`, `consents` | 9 |
 | Reviews | `reviews`, `testimonials` | 2 |
-| Summary and health | `daily_summary`, `service_performance`, `provider_performance`, `campaign_metrics`, `health_log`, `error_log`, `plan_summary` | 7 |
+| Summary and health | `daily_summary`, `service_performance`, `practitioner_performance`, `campaign_metrics`, `health_log`, `error_log`, `plan_summary` | 7 |
 | Notifications | `notifications`, `user_preferences`, `delivery_logs` | 3 |
 | Conversations and knowledge (Mybizz-FDA) | `channel_status`, `faqs`, `saved_replies`, `notes`, `messages`, `pending_bursts`, `webchat_sessions`, `action_queue` | 8 |
 | Selling: Settings (Mybizz-Subs, Mybizz-CS and Mybizz-Shop) | `shop_settings`, `shop_counters` | 2 |
@@ -361,9 +361,9 @@ Columns that only one application uses are named in that application's schema sc
 | `phone` | string | |
 | `role` | string | `owner` / `manager` / `admin` / `staff` / `customer` |
 | `account_status` | string | `active` / `deactivated`; a deactivated user cannot sign in |
-| `is_provider` | bool | Delivers services and has a calendar (Staff, and an Owner or Manager who also delivers) |
-| `photo` | media | Provider photo, shown in the booking flow |
-| `specialisations` | string | Provider specialisations, shown in the booking flow |
+| `is_practitioner` | bool | Delivers services and has a calendar (Staff, and an Owner or Manager who also delivers) |
+| `photo` | media | Practitioner photo, shown in the booking flow |
+| `specialisations` | string | Practitioner specialisations, shown in the booking flow |
 | `contact_id` | link → contacts | For a customer: the customer's contact record |
 | `permissions` | simpleObject | Extra permission flags within the role |
 | `preferences` | simpleObject | `{"tooltips": bool, "morning_briefing": bool}` |
@@ -396,12 +396,12 @@ Every AI call (G-22). Platform applications report the totals to App 5; Mybizz-F
 | Column | Type | Values / notes |
 |---|---|---|
 | `purpose` | string | The assist or task, e.g. `classify_draft` / `followup` / `webchat` / `transcribe` / `speech` / `blog_draft` |
-| `provider` | string | `mybizz` (Mybizz's keys through App 5) / `openrouter` (the client's own key) / `groq` |
+| `practitioner` | string | `mybizz` (Mybizz's keys through App 5) / `openrouter` (the client's own key) / `groq` |
 | `model` | string | |
 | `input_tokens` | number | |
 | `output_tokens` | number | |
-| `cost` | number | Estimated, in minor units of USD as the provider prices it |
-| `outcome` | string | `ok` / `invalid_output` / `provider_error` |
+| `cost` | number | Estimated, in minor units of USD as the practitioner prices it |
+| `outcome` | string | `ok` / `invalid_output` / `practitioner_error` |
 | `created_at` | datetime | |
 
 ---
@@ -425,7 +425,7 @@ Columns that only one application uses are named in that application's schema sc
 | `price` | number | In the system currency, excluding tax |
 | `duration_minutes` | number | For `duration` services |
 | `hourly_rate` | number | Default rate for time entries, in the system currency |
-| `providers` | links → users | Providers who deliver the service |
+| `practitioners` | links → users | Practitioners who deliver the service |
 | `meeting_types` | simpleObject | List of `at_business` / `at_customer` / `video` / `phone` |
 | `travel_buffer_minutes` | number | Before and after a booking at the customer's location |
 | `buffer_minutes` | number | Kept free after every booking of the service |
@@ -470,7 +470,7 @@ Sessions of a group service (G-31, UF-07).
 | Column | Type | Notes |
 |---|---|---|
 | `service_id` | link → services | A service with `is_group` |
-| `provider_id` | link → users | |
+| `practitioner_id` | link → users | |
 | `resource_id` | link → resources | Optional |
 | `start_datetime` | datetime | |
 | `end_datetime` | datetime | |
@@ -484,11 +484,11 @@ Sessions of a group service (G-31, UF-07).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 2.4 `availability_rules`
-Weekly hours. A row with no provider is the business's opening hours.
+Weekly hours. A row with no practitioner is the business's opening hours.
 
 | Column | Type | Notes |
 |---|---|---|
-| `provider_id` | link → users | Empty = the business |
+| `practitioner_id` | link → users | Empty = the business |
 | `day_of_week` | number | `0` Monday to `6` Sunday |
 | `start_time` | string | `HH:MM`, business time zone |
 | `end_time` | string | `HH:MM` |
@@ -497,11 +497,11 @@ Weekly hours. A row with no provider is the business's opening hours.
 | `updated_at` | datetime | When the row was last changed |
 
 ### 2.5 `availability_exceptions`
-Blocked dates and one-off changes. A row with no provider applies to the whole business.
+Blocked dates and one-off changes. A row with no practitioner applies to the whole business.
 
 | Column | Type | Notes |
 |---|---|---|
-| `provider_id` | link → users | Empty = the business |
+| `practitioner_id` | link → users | Empty = the business |
 | `exception_date` | date | |
 | `start_time` | string | `HH:MM`; empty = the whole day |
 | `end_time` | string | `HH:MM` |
@@ -531,7 +531,7 @@ Appointments and group places (G-31).
 | `booking_number` | string | `BK-{year}-{sequence}` |
 | `contact_id` | link → contacts | |
 | `service_id` | link → services | |
-| `provider_id` | link → users | |
+| `practitioner_id` | link → users | |
 | `resource_id` | link → resources | The room or equipment reserved; empty = none |
 | `group_session_id` | link → group_sessions | For a group booking |
 | `places` | number | Places booked in a group session; `1` otherwise |
@@ -559,7 +559,7 @@ Appointments and group places (G-31).
 | `reminder_24h_sent_at` | datetime | Set when sent, so it is sent once |
 | `reminder_1h_sent_at` | datetime | Set when sent |
 | `cancelled_at` | datetime | |
-| `google_event_id` | string | The event written to the provider's Google Calendar, when connected |
+| `google_event_id` | string | The event written to the practitioner's Google Calendar, when connected |
 | `invoice_ids` | links → invoice | Invoices issued for this record |
 | `payment_ids` | links → payments | Payments, refunds and chargebacks |
 | `credit_note_ids` | links → credit_notes | Credit Notes |
@@ -575,7 +575,7 @@ A recurring booking's pattern (G-31).
 |---|---|---|
 | `contact_id` | link → contacts | |
 | `service_id` | link → services | |
-| `provider_id` | link → users | |
+| `practitioner_id` | link → users | |
 | `pattern` | string | `weekly` / `fortnightly` / `monthly` |
 | `start_date` | date | |
 | `end_date` | date | Empty = until cancelled |
@@ -611,7 +611,7 @@ Orders for delivered work (CS-02).
 | `order_number` | string | `ORD-{year}-{sequence}` |
 | `contact_id` | link → contacts | |
 | `service_id` | link → services | A `unit` service |
-| `provider_id` | link → users | Who delivers; optional |
+| `practitioner_id` | link → users | Who delivers; optional |
 | `brief` | string | |
 | `brief_files` | links → files | Customer's attachments |
 | `status` | string | `ordered` / `in_progress` / `delivered` / `cancelled` |
@@ -832,7 +832,7 @@ Time worked (CS-04).
 |---|---|---|
 | `entry_id` | string | Unique id |
 | `contact_id` | link → contacts | |
-| `provider_id` | link → users | |
+| `practitioner_id` | link → users | |
 | `service_id` | link → services | |
 | `booking_id` | link → bookings | Optional |
 | `start_time` | datetime | |
@@ -1444,7 +1444,7 @@ Customer reviews (G-24).
 |---|---|---|
 | `contact_id` | link → contacts | |
 | `booking_id` | link → bookings | |
-| `provider_id` | link → users | |
+| `practitioner_id` | link → users | |
 | `service_id` | link → services | |
 | `request_token` | string | Unique; public address `/review/{token}` |
 | `rating` | number | `1` to `5` |
@@ -1518,11 +1518,11 @@ Columns that only one application uses are named in that application's schema sc
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
 
-### 10.3 `provider_performance`
+### 10.3 `practitioner_performance`
 
 | Column | Type | Notes |
 |---|---|---|
-| `provider_id` | link → users | |
+| `practitioner_id` | link → users | |
 | `date` | date | |
 | `revenue` | number | |
 | `booking_count` | number | |
@@ -1698,7 +1698,7 @@ Tables that only Mybizz-FDA uses.
 | `subject` | string | Email only |
 | `body` | string | |
 | `language` | string | |
-| `external_id` | string | Provider message id; duplicates ignored |
+| `external_id` | string | Practitioner message id; duplicates ignored |
 | `thread_ref` | string | Email thread or chat session reference |
 | `email_message_id` | link → email_messages | Email channel: the email as received or sent (G-18, forwarding mode) |
 | `status` | string | `received` / `draft` / `superseded` / `approved` / `rejected` / `sent` / `delivered` / `failed` |
@@ -2082,14 +2082,14 @@ A delivery choice offered at checkout in one zone (G-41, G-42).
 |---|---|---|
 | `zone_id` | link → sales_zones | |
 | `name` | string | Shown at checkout, e.g. `Standard delivery (2–4 days)` |
-| `kind` | string | `flat` / `weight_band` / `live_rate` (the courier provider's price for the parcel) / `collection` |
+| `kind` | string | `flat` / `weight_band` / `live_rate` (the courier practitioner's price for the parcel) / `collection` |
 | `price` | number | In cents of the system currency, converted for display; `0` for free; for `live_rate`, an amount added to the courier's price |
 | `free_over_amount` | number | Optional, in the system currency; the option is free when the cart's items total reaches this amount |
 | `min_weight_grams` | number | For `weight_band` |
 | `max_weight_grams` | number | For `weight_band` |
 | `pickup_location_id` | link → stock_locations | For `collection` |
-| `courier_connection_id` | link → courier_connections | For a courier-provider option: the courier provider that buys the label |
-| `courier_service_code` | string | The courier provider's code for the courier service, e.g. Royal Mail Tracked 48 |
+| `courier_connection_id` | link → courier_connections | For a courier-practitioner option: the courier practitioner that buys the label |
+| `courier_service_code` | string | The courier practitioner's code for the courier service, e.g. Royal Mail Tracked 48 |
 | `carrier_name` | string | e.g. `Royal Mail`; shown with tracking |
 | `tracking_url_template` | string | e.g. `https://track.example.com/{tracking_number}` |
 | `is_active` | bool | |
@@ -2251,8 +2251,8 @@ One parcel sent, or one collection handed over (G-41, G-42). An order may have s
 | `order_id` | link → shop_orders | |
 | `location_id` | link → stock_locations | Where the parcel left from |
 | `status` | string | `preparing` / `shipped` / `delivered` / `cancelled` |
-| `courier_connection_id` | link → courier_connections | When the label was bought through a courier provider |
-| `courier_shipment_ref` | string | The courier provider's shipment id |
+| `courier_connection_id` | link → courier_connections | When the label was bought through a courier practitioner |
+| `courier_shipment_ref` | string | The courier practitioner's shipment id |
 | `label_file_id` | link → files | The shipping label |
 | `label_cost` | number | In cents of the system currency; what the courier provider charged the client |
 | `carrier_name` | string | |
@@ -2296,7 +2296,7 @@ A return of items from one order (SHOP-06).
 | `refund_amount` | number | In cents of the order's currency; set at approval, confirmed at receipt |
 | `refund_shipping` | bool | True: the original delivery charge is refunded too |
 | `is_cancellation` | bool | True: a consumer's cancellation within the statutory period of the order's consumer rule set |
-| `return_label_file_id` | link → files | A prepaid return label bought through the courier provider |
+| `return_label_file_id` | link → files | A prepaid return label bought through the courier practitioner |
 | `proof_of_posting_at` | datetime | When the customer gave proof of sending the goods back |
 | `refund_due_by` | datetime | For a cancellation: the earlier of received date and proof of posting, plus `refund_deadline_days` |
 | `refund_payment_id` | link → payments | The refund, once made |

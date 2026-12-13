@@ -1,7 +1,7 @@
 ---
 title: "adr-data-access-patterns"
 doc-id: "mb-c468c49c"
-updated: "2026-11-07"
+updated: "2026-12-13"
 ---
 # `data-access-patterns` ADR — Data Access Patterns and Query Limitations
 
@@ -133,7 +133,7 @@ For reporting and analytics, pre-computed summary tables store aggregated data:
 |---|---|---|
 | `daily_summary` | Revenue, booking count, new contacts per day | Daily background task |
 | `service_performance` | Revenue and booking count per service | Daily background task |
-| `provider_performance` | Revenue and booking count per provider | Daily background task |
+| `practitioner_performance` | Revenue and booking count per practitioner | Daily background task |
 | `campaign_metrics` | Open rates, click rates, conversions per campaign | Hourly background task |
 
 These tables are populated by background tasks ([[[default:adr-global/adr-real-time-and-background-tasks|Real-Time and Background Tasks]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) ADR) and read directly by dashboard and reporting forms.

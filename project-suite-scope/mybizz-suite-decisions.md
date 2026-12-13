@@ -141,3 +141,19 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** SUB-01 to SUB-04; the Mybizz-Subs column of `docs-platform/mybizz-feature-list.md`.
 
 **Answer:** Approved, 2026-12-13.
+
+## 12. Practitioner and provider
+
+**Question:** "Provider" named both an outside service a client connects (Stripe, Stripe Tax, Easyship, Cloudflare) and the team member who delivers a service. Which term keeps which meaning?
+
+**Settles:** the glossary terms Provider and Practitioner; the columns `practitioner_id`, `users.is_practitioner`, `services.practitioners` and the table `practitioner_performance`, renamed from the `provider` names before release.
+
+**Answer:** Provider means only an outside service; the person who delivers a service is a practitioner, 2026-12-13.
+
+## 13. Recurring meetings in Mybizz-FDA
+
+**Question:** Which projects offer recurring bookings (G-31.6)?
+
+**Settles:** G-31.6; `recurring_series` in `mb-1-fda-schema-scope.md`.
+
+**Answer:** Mybizz-CS and Mybizz-FDA, 2026-12-13.

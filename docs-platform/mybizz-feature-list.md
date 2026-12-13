@@ -106,7 +106,7 @@ Reference numbers are those of the feature register, [[[default:project-suite-sc
 | G-31.3 | Group sessions and classes |  | ✔ | ✔ |  |
 | G-31.4 | Rooms and equipment booked with a booking |  | ✔ | ✔ |  |
 | G-31.5 | Payment at booking: in full, by deposit or on the day |  |  | ✔ |  |
-| G-31.6 | Recurring bookings |  |  | ✔ |  |
+| G-31.6 | Recurring bookings | ✔ |  | ✔ |  |
 | CS-01 | Service catalogue |  |  | ✔ |  |
 | CS-02 | Orders for delivered work |  |  | ✔ |  |
 | CS-03 | Session packages |  |  | ✔ |  |
