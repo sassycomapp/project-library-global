@@ -1,7 +1,7 @@
 ---
 title: "sec-master-encryption-key-protection"
 doc-id: "mb-e441ad3d"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Master Encryption Key Protection
 
@@ -11,7 +11,7 @@ Per `[[spec-vault-system]]` §1, exactly one item lives in Anvil Secrets: the ma
 
 ## Security Requirement
 
-The master key is never rotated, per `[[spec-vault-system]]` §1 — this is intentional, since rotating it would require re-encrypting every Vault secret. Its protection instead relies on two things. First, the key is held in the client's settings file on the Mybizz Hetzner application server, readable only by the system administrator account, and passed to the client's App Server as its one App Secret when the container starts ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3). Second, no application code ever calls `anvil.secrets.get_secret()` directly outside the one dedicated vault-service module.
+The master key is never rotated, per `[[spec-vault-system]]` §1 — this is intentional, since rotating it would require re-encrypting every Vault secret. Its protection instead relies on three things. First, the key is held in the client's settings file on the Mybizz Hetzner application server, readable only by the system administrator account, and passed to the client's App Server as its one App Secret when the container starts ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3). Second, no application code ever calls `anvil.secrets.get_secret()` directly outside the one dedicated vault-service module. Third, a copy is kept for disaster recovery only in App 5, inside the client's encrypted settings backup ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3). It is readable only with Mybizz's backup private key, held only in the developer's password manager.
 
 ## Approved Pattern
 
@@ -27,7 +27,7 @@ Treat any new code that calls `anvil.secrets.get_secret()` as a Sentinel-relevan
 
 ## Verification Requirements
 
-Grep the full codebase for `anvil.secrets.get_secret()`; confirm exactly one real call site exists, inside the designated vault-service module.
+Grep the full codebase for `anvil.secrets.get_secret()`; confirm exactly one real call site exists, inside the designated vault-service module. Confirm App 5 holds only encrypted settings copies, and never the backup private key.
 
 ## Authoritative Sources
 

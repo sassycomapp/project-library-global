@@ -63,6 +63,10 @@ Each container starts the App Server with these settings, held in the client's s
 
 The App Server keeps two keys in its data folder: `secret.key` and `anvil-live-object-key.txt`. A container keeps no files across restarts. Each client's two keys are created once, at provisioning, held in the client's settings file, and written into the data folder by the start script before the App Server starts. The keys stay the same through every restart and release.
 
+### Settings backup
+
+At provisioning and after every settings change, App 5 keeps an encrypted copy of the client's settings file, including the master key and the two container keys, in its own database. The copy is encrypted with Mybizz's backup public key, using `age`. Only the matching private key can read it, and that key is held only in the developer's password manager. App 5 can write copies but never read them.
+
 ### What runs in the container
 
 - Every server function, form and background task, from App 2.
@@ -166,7 +170,7 @@ App 5's **New client** action, after registration and the client's Cloudflare se
 
 1. The client gives notice, and the service runs to the end of the paid month; or the client has not paid 37 days after a failed renewal payment ([[[default:specifications-global/spec-client-billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md) section 5).
 2. App 5 exports all the client's data into the client's own R2 bucket ([[[default:adr-global/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/adr-global/adr-client-r2-storage-and-exit-handover.md)).
-3. App 5's **Remove** action, through the runner, deletes the client's container, settings file and domain approval, and the client's database and database user. The client's place on the server is free at once.
+3. App 5's **Remove** action, through the runner, deletes the client's container, settings file and domain approval, and the client's database and database user. App 5 also deletes its encrypted copy of the client's settings file. The client's place on the server is free at once.
 
 ---
 
@@ -175,7 +179,7 @@ App 5's **New client** action, after registration and the client's Cloudflare se
 | Failure | Effect | Response |
 |---|---|---|
 | One container fails | One client | Docker restarts it; if it does not recover, App 5 recreates it from the current release image |
-| One application server fails | The up to 12 clients on that server | App 5's **Rebuild server** action orders a new server through the Hetzner API and recreates each client's container from the release image. Client data is in the database, so none is lost |
+| One application server fails | The up to 12 clients on that server | App 5's **Rebuild server** action orders a new server through the Hetzner API and recreates each client's container from the release image, and restores each client's settings file from App 5's encrypted copy, once the developer enters the backup private key. Client data is in the database, so none is lost |
 | Database primary fails | Every client, for minutes | Ubicloud promotes the standby automatically |
 | Hetzner location outage | Every client of the project | **Rebuild server** for each server, in Falkenstein (`fsn1`) |
 | Ubicloud service lost or suspended | Every client | App 5's **Rebuild** action restores every client into a new managed PostgreSQL service from each client's nightly copy, at most 24 hours of data lost ([[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)) |
@@ -209,7 +213,7 @@ Each cost is shown with its GBP figure at Mybizz's planning rates of $1 = £0.74
 | Application server `CPX42`, with backups and its IPv4 address | €83.89 | £69.96 | Per 12 places, per project |
 | Dedicated application server `CCX33`, with backups and its IPv4 address | €166.69 | £139.02 | Per Enterprise client |
 | Ubicloud managed PostgreSQL, with a standby | $156 to $626 | £116.22 to £466.37 | By stage (section 4), shared by every project |
-| Release image registry | — | £0 | GitHub container registry |
+| Release image registry | — | £0 | GitHub container registry, public images |
 | Uptime check | — | £0 | UptimeRobot free plan |
 
 For one project, with the test client instance taking one place:

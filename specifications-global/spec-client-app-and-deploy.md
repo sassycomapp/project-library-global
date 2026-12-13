@@ -88,11 +88,11 @@ open_form(LoginForm())
 1. The build workflow runs on a release tag of `{slug}-deploy`, named after the release: `vMAJOR.MINOR.PATCH`.
 2. It checks out App 3 at the release, App 2 at the release tag and each of App 2's Anvil dependencies, side by side, each in a folder named for its dependency ID, so the App Server finds each dependency.
 3. It runs the release checks; a failed check stops the build.
-4. It builds the image, signs it, and stores it privately in GitHub's container registry as `ghcr.io/sassycomapp/{slug}:vMAJOR.MINOR.PATCH`.
+4. It builds the image, signs it, and stores it as a public image in GitHub's container registry as `ghcr.io/sassycomapp/{slug}:vMAJOR.MINOR.PATCH`. The image is public, and GitHub stores and serves public images free. The image holds no settings, keys or client data; these stay in each client's settings file on the server and are written in when the container starts.
 5. The registry keeps the last three release images of each project; older ones are deleted at every release.
 6. The release steps that follow (testing the image, the test client instance, the staged rollout through App 5 and rollback) are set out in [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) and [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 6.
 
-GitHub states that Container registry storage and bandwidth are currently free, and that users are told at least one month before that changes. If GitHub ever charges for it, the image is built on each Hetzner application server from the same `{slug}-deploy` recipe instead, and nothing else changes.
+GitHub states that public images are stored and downloaded free, and that users are told at least one month before any charge starts. If GitHub ever charges for it, the image is built on each Hetzner application server from the same `{slug}-deploy` recipe instead, and nothing else changes.
 
 ---
 
