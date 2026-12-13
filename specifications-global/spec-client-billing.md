@@ -1,7 +1,7 @@
 ---
 title: "spec-client-billing"
 doc-id: "mb-bc4cc414"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # Mybizz — Client Billing (Specification)
 
@@ -22,7 +22,7 @@ updated: "2026-12-11"
 ## 2. Currency
 
 - Mybizz's reference currency is the pound sterling (GBP). Mybizz's prices, revenue, margins and books are stated in GBP.
-- Every supplier cost is stated in the currency the supplier bills: Ubicloud, Amazon Web Services and Groq bill in US dollars, and Hetzner in euros. Beside each cost, the GBP figure is given at Mybizz's planning rates of **$1 = £0.745** and **€1 = £0.834**. These planning rates are the only exchange rates used in Mybizz's documents.
+- Every supplier cost is stated in GBP. Ubicloud, Amazon Web Services and Groq bill in US dollars, and Hetzner in euros; their costs are converted at Mybizz's planning rates of **$1 = £0.745** and **€1 = £0.834**. These planning rates are the only exchange rates used in Mybizz's documents.
 - Paddle pays Mybizz out in GBP.
 
 ---
@@ -35,7 +35,7 @@ updated: "2026-12-11"
 2. Paddle adds the tax due in the client's country. A client with a valid business tax number pays no VAT where the reverse charge applies.
 3. Paddle renews the subscription in advance, every month on the monthly plan or every year on the annual plan, on the same day, and emails the client its tax invoice for each payment.
 4. The client changes its card, downloads its invoices and cancels through Paddle's customer portal, reached from a link in every Paddle email.
-5. Paddle pays Mybizz once a month, in GBP: the subscriptions collected, less Paddle's fee (5% + $0.50 per payment) and the tax. Each payout comes with Paddle's statement of every payment in it.
+5. Paddle pays Mybizz once a month, in GBP: the subscriptions collected, less Paddle's fee (5% + about £0.37 per payment) and the tax. Each payout comes with Paddle's statement of every payment in it.
 
 ---
 
@@ -114,7 +114,7 @@ App 5 counts the days from `payment_failed_at`. Paddle's payment recovery retrie
 
 ## 6. Cash Flow
 
-The cash flow, the cost per client and the hosting costs of Mybizz CS are in [[[data-mybizz-mgt:business/mybizz-cs/mybizz-cs-business-plan]]](C:/data-mybizz-mgt/business/mybizz-cs/mybizz-cs-business-plan.md).
+The cash flow, the cost per client and the hosting costs of Mybizz-CS are in [[[data-mybizz-mgt:business/mybizz-cs/mybizz-cs-business-plan]]](C:/data-mybizz-mgt/business/mybizz-cs/mybizz-cs-business-plan.md).
 
 ---
 

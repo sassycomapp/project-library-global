@@ -1,7 +1,7 @@
 ---
 title: "adr-single-tenant-database-isolation-and-repository-hierarchy"
 doc-id: "mb-1fa06cc0"
-updated: "2026-11-30"
+updated: "2026-12-13"
 ---
 
 # Single-Tenant Database Isolation (App2 / App4) and Repository Hierarchy
@@ -10,7 +10,7 @@ updated: "2026-11-30"
 Ratified
 
 ## Context
-- `Mybizz-Live` operates multiple commercial projects (`Mybizz-CS`, `Mybizz-Shop`, `Mybizz-FDA`) built on Anvil.works and hosted on Hetzner infrastructure.
+- `Mybizz-Live` operates multiple commercial projects (`Mybizz-CS`, `Mybizz-Ecom`, `Mybizz-FDA`) built on Anvil.works and hosted on Hetzner infrastructure.
 - Shared governance must coexist with strict product packaging independence and complete isolation of each `Client`'s operational and financial data.
 
 ## Decision

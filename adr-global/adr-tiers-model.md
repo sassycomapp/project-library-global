@@ -1,7 +1,7 @@
 ---
 title: "adr-tiers-model"
 doc-id: "mb-beb7c182"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Tiers Model
 Status: Accepted
@@ -10,7 +10,7 @@ Status: Accepted
 
 ## Context
 
-Every Mybizz application sells a subscription to its clients. The suite has two kinds of application: platform applications (Mybizz-Subs, Mybizz-CS and Mybizz-Shop), each a full business system, and AI solutions (Mybizz Front Desk Assistant, Mybizz-FDA), each a single focused service. Clients can also buy help with setup. The two must not be confused: one is the price of the product, the other is a one-off service.
+Every Mybizz application sells a subscription to its clients. The suite has two kinds of application: platform applications (Mybizz-Subs, Mybizz-CS and Mybizz-Ecom), each a full business system, and AI solutions (Mybizz Front Desk Assistant, Mybizz-FDA), each a single focused service. Clients can also buy help with setup. The two must not be confused: one is the price of the product, the other is a one-off service.
 
 Competitors sell in tiers, charge for extra staff and add-ons, and lock clients into contracts. Mybizz sells one offer that holds everything. The monthly plan matches the terms of Mybizz's hosting suppliers, Hetzner and Ubicloud: billing by use, no contract and no lock-in. The annual plan rewards a client who commits for a year with two months free, and gives Mybizz a year's revenue up front.
 
@@ -22,7 +22,7 @@ Competitors sell in tiers, charge for extra staff and add-ons, and lock clients 
 
 | Kind | Applications | Price |
 |---|---|---|
-| Platform application | Mybizz-Subs, Mybizz-CS, Mybizz-Shop | £119 a month, or £1,190 a year on the annual plan |
+| Platform application | Mybizz-Subs, Mybizz-CS, Mybizz-Ecom | £119 a month, or £1,190 a year on the annual plan |
 | AI solution | Mybizz-FDA | £45 a month; no annual plan |
 | Enterprise hosting plan | Any platform application | £299 a month, or £2,990 a year |
 

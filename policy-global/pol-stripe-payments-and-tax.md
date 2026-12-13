@@ -1,11 +1,11 @@
 ---
 title: "pol-stripe-payments-and-tax"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-bfea3ac2"
 ---
 # Policy — Stripe Payments and Tax
 
-**Binding.** Mybizz CS and Mybizz Shop conform. No exceptions without a ratified ADR.
+**Binding.** Mybizz-CS and Mybizz-Ecom conform. No exceptions without a ratified ADR.
 
 **How it is built:** [[[default:specifications-global/spec-stripe-payments-and-tax]]](C:/dev/project-library-global/specifications-global/spec-stripe-payments-and-tax.md). **Values:** [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md).
 

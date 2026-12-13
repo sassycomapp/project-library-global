@@ -1,7 +1,7 @@
 ---
 title: "statutory-justification-register"
 doc-id: "mb-e0057978"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # Mybizz Architectural Decision Record (ADR) & Statutory Justification Register
 
@@ -23,7 +23,7 @@ updated: "2026-12-11"
 
 - **Authoritative Basis:** *GDPR (EU) 2016/679, Art. 25 & Art. 32* (Data Protection by Design and Default; technical isolation of controller/processor datasets); *UK Data Protection Act 2018*; *IFRS Conceptual Framework* (reporting entity boundary separation).
 
-- **Justification:** Physical PostgreSQL database separation per `App4` instance eliminates cross-tenant data leakage (`IDOR`/tenant-filter bugs), simplifies jurisdiction-specific backups and right-to-erasure compliance, and allows `App2` to be packaged and updated independently per commercial product (`Mybizz-CS`, `Mybizz-Shop`, `Mybizz-FDA`).
+- **Justification:** Physical PostgreSQL database separation per `App4` instance eliminates cross-tenant data leakage (`IDOR`/tenant-filter bugs), simplifies jurisdiction-specific backups and right-to-erasure compliance, and allows `App2` to be packaged and updated independently per commercial product (`Mybizz-CS`, `Mybizz-Ecom`, `Mybizz-FDA`).
 
 ### adr-strict-one-way-schema-dependency.md: Strict One-Way Schema Dependency (Common-to-Trade Isolation)
 
@@ -31,7 +31,7 @@ updated: "2026-12-11"
 
 - **Authoritative Basis:** *IFRS Conceptual Framework* & *GAAP General Ledger / Subledger Isolation Principles* (domain-agnostic general ledger architecture).
 
-- **Justification:** Prevents circular schema dependencies across `Mybizz-CS` and `Mybizz-Shop`, ensures mixed-rate shop carts and service bookings share one identical tax and invoicing engine, and prevents table-name collisions during `App2` compilation.
+- **Justification:** Prevents circular schema dependencies across `Mybizz-CS` and `Mybizz-Ecom`, ensures mixed-rate shop carts and service bookings share one identical tax and invoicing engine, and prevents table-name collisions during `App2` compilation.
 
 ## 3. Payment Gateway & Tax Compliance Decisions
 

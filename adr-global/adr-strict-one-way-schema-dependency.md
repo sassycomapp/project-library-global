@@ -1,7 +1,7 @@
 ---
 title: "adr-strict-one-way-schema-dependency"
 doc-id: "mb-107fe993"
-updated: "2026-11-30"
+updated: "2026-12-13"
 ---
 
 # Strict One-Way Schema Dependency (Common-to-Trade Isolation)
@@ -10,7 +10,7 @@ updated: "2026-11-30"
 Ratified
 
 ## Context
-- `Mybizz-CS` (consulting and services) and `Mybizz-Shop` (e-commerce) share identical financial, tax, currency, and ledger requirements while maintaining distinct commercial trade workflows.
+- `Mybizz-CS` (consulting and services) and `Mybizz-Ecom` (e-commerce) share identical financial, tax, currency, and ledger requirements while maintaining distinct commercial trade workflows.
 - Bidirectional foreign keys or colliding vertical table names prevent clean reuse of common financial modules across commercial projects.
 
 ## Decision
@@ -18,7 +18,7 @@ Ratified
    - Core financial tables (`exchange_rates`, `invoice`, `invoice_items`, `credit_notes`, `credit_note_items`, `payments`, `webhook_log`, `financial_audit_log`) reside in the common ledger layer of `App2` and hold zero foreign keys pointing into vertical trade tables (`bookings`, `service_orders`, `customer_packages`, `shop_orders`, `carts`, `gift_cards`).
    - Vertical trade tables hold upward link arrays (`invoice_ids`, `payment_ids`, `credit_note_ids`) referencing the common financial tables.
 2. **Vertical Table Disambiguation & Line-Level Normalization:**
-   - Vertical order tables are explicitly disambiguated (`service_orders` in `Mybizz-CS` versus `shop_orders` in `Mybizz-Shop`).
+   - Vertical order tables are explicitly disambiguated (`service_orders` in `Mybizz-CS` versus `shop_orders` in `Mybizz-Ecom`).
    - `invoice_items` and `credit_note_items` store line-level `line_type` (`service`, `goods`, `delivery`, `package`), `tax_code`, `tax_rate`, `tax_amount`, and `discount_amount`.
 
 ## Authoritative Citations

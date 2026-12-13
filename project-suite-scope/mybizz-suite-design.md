@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-design"
-updated: "2026-12-12"
+updated: "2026-12-13"
 doc-id: "mb-d1fbfa7e"
 ---
 # Mybizz Project Suite — Design
@@ -12,7 +12,7 @@ doc-id: "mb-d1fbfa7e"
 | `mb-1-fda` | Mybizz-FDA, Mybizz Front Desk Assistant | Consulting and service businesses: an AI front desk that answers every enquiry, books the meeting and follows up | AI solution | £45 a month; no annual plan |
 | `mb-2-subs` | Mybizz-Subs, Mybizz Subscriptions Platform | Businesses whose income is recurring memberships and subscriptions | Platform application | £119 a month or £1,190 a year |
 | `mb-3-cs` | Mybizz-CS, Mybizz Consulting and Services | Consulting and service businesses: the whole business in one system | Platform application | £119 a month or £1,190 a year |
-| `mb-4-ecom` | Mybizz-Shop, Mybizz e-commerce platform | Businesses that sell goods online and at the counter | Platform application | £119 a month or £1,190 a year |
+| `mb-4-ecom` | Mybizz-Ecom, Mybizz e-commerce platform | Businesses that sell goods online and at the counter | Platform application | £119 a month or £1,190 a year |
 
 - **Enterprise plan:** a client of any platform application whose load outgrows a shared server moves to a dedicated Hetzner server, at £299 a month or £2,990 a year, running the same release image with no custom features.
 - **Referral concession:** a client of a platform application who refers a new client that signs up for an annual subscription receives one free month on the referring client's next annual subscription, per referred client, up to 5 referred clients. Not for AI solutions or the Enterprise plan.
@@ -24,14 +24,14 @@ doc-id: "mb-d1fbfa7e"
 2. **One design.** `project-library-global` defines every global feature (`G-nn`) once. A product that uses a global feature builds that one design, in full or in the reduced form the features matrix states. A product's own features (`FDA-nn`, `SUB-nn`, `CS-nn`, `SHOP-nn`) are defined in that product's project library.
 3. **Common part and trade part.** In every product, the global features form the common part and the product's own features form the trade part. The trade part may use the common part; the common part never uses the trade part, and no common table links to a trade table.
 4. **Mybizz-FDA is the minimum viable product of Mybizz-CS.** Mybizz-FDA is built from the global features Mybizz-CS also uses (accounts, CRM, pipeline stages, email, lead capture, follow-up, booking, AI, Clause Builder), in reduced form, plus its own channel and approval features. A Mybizz-FDA client that moves to Mybizz-CS finds the same contacts, pipeline, booking and policies, and its data moves by the standard export and import.
-5. **The selling module** (G-38 to G-41: catalogue, stock, orders and counter sales, collection and downloads) is used by Mybizz-Subs, Mybizz-CS and Mybizz-Shop. **Shipping** (G-42) is used by Mybizz-Subs (subscription boxes) and Mybizz-Shop. Carts, the storefront and the other shop-only features stay in Mybizz-Shop.
-6. **Recurring billing** belongs to Mybizz-Subs alone (SUB-02). Mybizz-CS and Mybizz-Shop sell services, packages, orders and quotes, never subscriptions.
+5. **The selling module** (G-38 to G-41: catalogue, stock, orders and counter sales, collection and downloads) is used by Mybizz-Subs, Mybizz-CS and Mybizz-Ecom. **Shipping** (G-42) is used by Mybizz-Subs (subscription boxes) and Mybizz-Ecom. Carts, the storefront and the other shop-only features stay in Mybizz-Ecom.
+6. **Recurring billing** belongs to Mybizz-Subs alone (SUB-02). Mybizz-CS and Mybizz-Ecom sell services, packages, orders and quotes, never subscriptions.
 
 ## 3. Order of work and build method
 
 1. **Scoping.** All four products are scoped in full, and the one schema is completed, before the Mybizz-CS build resumes.
 2. **Build.** Mybizz-CS is built to completion and shelved. Mybizz-FDA is built alongside it, taking each global feature's design, and the proven code of Mybizz-CS's App 1, as its starting point (section 3.1).
-3. **Then:** Mybizz-Shop is developed, then Mybizz-Subs.
+3. **Then:** Mybizz-Ecom is developed, then Mybizz-Subs.
 4. **App 5** (`mb-5-mgmt`) is built after the four projects, by its own PDLF run.
 5. **Launch.** No client is taken on until the four projects and App 5 are built and tested together in the live environment.
 
@@ -41,7 +41,7 @@ doc-id: "mb-d1fbfa7e"
 2. **At most two builds at once:** Mybizz-CS and Mybizz-FDA. Two keeps every build reviewable by David and within the token budget.
 3. **Mybizz-CS resumes first.** It applies its schema migration (`schema-migration-log.md`, rows of 2026-12-08 and 2026-12-11), then continues its PDLF run where it stopped. Each global feature it finishes, with its tests passing, becomes the reference code for that feature.
 4. **Mybizz-FDA runs alongside.** It enters PDLF at Step 3 and builds its own features (FDA-01 to FDA-07) at once, because they depend on no other application. It builds each global feature after Mybizz-CS has finished that feature, by copying Mybizz-CS's code into its own App 1 and reducing it to the form `mb-1-fda-concept.md` states. No code is shared at runtime.
-5. **Mybizz-Shop starts when Mybizz-CS is complete**, taking the common part and the selling module from Mybizz-CS's code in the same way. **Mybizz-Subs starts when Mybizz-Shop is complete**, because it also takes shipping (G-42) from Mybizz-Shop.
+5. **Mybizz-Ecom starts when Mybizz-CS is complete**, taking the common part and the selling module from Mybizz-CS's code in the same way. **Mybizz-Subs starts when Mybizz-Ecom is complete**, because it also takes shipping (G-42) from Mybizz-Ecom.
 6. **One home for every global change.** A build that finds a global design must change writes the change to `project-library-global` first (feature register, suite design, schema), as one change at a time, then applies it to its own application. Every other application takes the change at its next release. Once any client instance is live, schema changes are additive only (section 4).
 7. **Commits.** Each session leaves its repositories at a clean stopping point; David runs `commit-all.sh` only while no session is writing.
 
@@ -78,7 +78,7 @@ One booking engine on Mybizz's own tables: services or meeting types, availabili
 
 ### 5.5 Website
 
-Mybizz-Subs, Mybizz-CS and Mybizz-Shop share one website feature: the page sections, on-page editing, landing pages, blog and media. Each product has its own layouts and templates (`SUB-04`, `CS-05`, `SHOP-12`). Mybizz-FDA serves no client website: its web form and webchat are placed on the client's own website.
+Mybizz-Subs, Mybizz-CS and Mybizz-Ecom share one website feature: the page sections, on-page editing, landing pages, blog and media. Each product has its own layouts and templates (`SUB-04`, `CS-05`, `ECOM-12`). Mybizz-FDA serves no client website: its web form and webchat are placed on the client's own website.
 
 ### 5.6 Legal
 

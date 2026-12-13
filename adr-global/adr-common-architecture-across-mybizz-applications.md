@@ -1,6 +1,6 @@
 ---
 title: "adr-common-architecture-across-mybizz-applications"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-035ff93b"
 ---
 # `common-architecture-across-mybizz-applications` ADR — Mybizz Applications Share Everything They Can
@@ -12,7 +12,7 @@ doc-id: "mb-035ff93b"
 
 ## Context
 
-Mybizz builds four applications, each separate and sharing nothing with another at runtime: `mb-1-fda`, Mybizz Front Desk Assistant, an AI front desk; `mb-2-subs`, Mybizz-Subs, for membership and subscription businesses; `mb-3-cs`, Mybizz-CS, for consulting and services businesses; and `mb-4-ecom`, Mybizz-Shop, for e-commerce businesses. They differ in their business domain: `mb-1-fda` centres on conversations and enquiries, `mb-2-subs` on memberships and recurring billing, `mb-3-cs` on scheduling and bookings, `mb-4-ecom` on catalogue, cart and orders. Underneath, they need the same things: the five-app structure, client isolation, secrets, payments, webhooks, email, storage, management and compliance.
+Mybizz builds four applications, each separate and sharing nothing with another at runtime: `mb-1-fda`, Mybizz Front Desk Assistant, an AI front desk; `mb-2-subs`, Mybizz-Subs, for membership and subscription businesses; `mb-3-cs`, Mybizz-CS, for consulting and services businesses; and `mb-4-ecom`, Mybizz-Ecom, for e-commerce businesses. They differ in their business domain: `mb-1-fda` centres on conversations and enquiries, `mb-2-subs` on memberships and recurring billing, `mb-3-cs` on scheduling and bookings, `mb-4-ecom` on catalogue, cart and orders. Underneath, they need the same things: the five-app structure, client isolation, secrets, payments, webhooks, email, storage, management and compliance.
 
 Built separately, the same need would be solved differently in each application. Each difference doubles maintenance, stops lessons from carrying over, and makes PDLF's steps branch by application.
 

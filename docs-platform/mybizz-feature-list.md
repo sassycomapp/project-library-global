@@ -94,8 +94,8 @@ Reference numbers are those of the feature register, [[[default:project-suite-sc
 | G-30 | Blog and content |  | ✔ | ✔ | ✔ |
 | CS-05 | Website layouts for consulting and service businesses |  |  | ✔ |  |
 | SUB-04 | Website layouts for membership businesses |  | ✔ |  |  |
-| SHOP-12 | Website layouts for shops |  |  |  | ✔ |
-| SHOP-09 | Product feeds to Google Shopping, Facebook, Instagram and TikTok |  |  |  | ✔ |
+| ECOM-12 | Website layouts for shops |  |  |  | ✔ |
+| ECOM-09 | Product feeds to Google Shopping, Facebook, Instagram and TikTok |  |  |  | ✔ |
 
 ## 8. Bookings and services
 
@@ -138,12 +138,12 @@ Reference numbers are those of the feature register, [[[default:project-suite-sc
 | G-39 | Stock |  | ✔ | ✔ | ✔ |
 | G-40 | Orders and counter sales |  | ✔ | ✔ | ✔ |
 | G-41 | Collection and digital downloads |  | ✔ | ✔ | ✔ |
-| SHOP-01 | Pricing and price lists |  |  |  | ✔ |
-| SHOP-02 | Cart |  |  |  | ✔ |
-| SHOP-03 | Checkout |  |  |  | ✔ |
-| SHOP-04 | Storefront |  |  |  | ✔ |
-| SHOP-07 | Discounts |  |  |  | ✔ |
-| SHOP-10 | Gift cards |  |  |  | ✔ |
+| ECOM-01 | Pricing and price lists |  |  |  | ✔ |
+| ECOM-02 | Cart |  |  |  | ✔ |
+| ECOM-03 | Checkout |  |  |  | ✔ |
+| ECOM-04 | Storefront |  |  |  | ✔ |
+| ECOM-07 | Discounts |  |  |  | ✔ |
+| ECOM-10 | Gift cards |  |  |  | ✔ |
 
 ## 12. Delivery and returns
 
@@ -152,8 +152,8 @@ Reference numbers are those of the feature register, [[[default:project-suite-sc
 | G-42.1 | Shipping labels through the client's Easyship account, with tracking emailed and shown in the customer portal |  | ✔ |  | ✔ |
 | G-42.2 | Delivery options at checkout: live courier rates, flat rates, weight bands, free over a set value |  |  |  | ✔ |
 | G-42.3 | Prepaid return labels |  |  |  | ✔ |
-| SHOP-06 | Returns and refunds of shipped goods |  |  |  | ✔ |
-| SHOP-08 | Delivery zones |  |  |  | ✔ |
+| ECOM-06 | Returns and refunds of shipped goods |  |  |  | ✔ |
+| ECOM-08 | Delivery zones |  |  |  | ✔ |
 
 ## 13. Legal
 
@@ -164,7 +164,7 @@ Reference numbers are those of the feature register, [[[default:project-suite-sc
 | G-26.3 | Consent records | ✔ | ✔ | ✔ | ✔ |
 | G-26.4 | Cookie Policy and cookie banner |  | ✔ | ✔ | ✔ |
 | G-37 | Consumer protection rule sets |  | ✔ | ✔ | ✔ |
-| SHOP-11 | Returns Policy and Delivery Policy clauses |  |  |  | ✔ |
+| ECOM-11 | Returns Policy and Delivery Policy clauses |  |  |  | ✔ |
 ---
 
 *End of `mybizz-feature-list`*

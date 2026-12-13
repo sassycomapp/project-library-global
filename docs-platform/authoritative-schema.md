@@ -7,7 +7,7 @@ updated: "2026-12-13"
 
 Every table and column of every Mybizz application: name, type and allowed values.
 
-**Authority:** this document is the single home of the schema of every Mybizz application (Mybizz-FDA, Mybizz-Subs, Mybizz-CS and Mybizz-Shop). Each application applies the tables and columns it needs and records them in its own schema scope file, `docs-local/{slug}-schema-scope.md` of its project library. A table or column that no application uses does not belong here. Feature numbers are those of `mybizz-feature-register.md`: global features `G-nn`, and each application's own features `FDA-nn`, `SUB-nn`, `CS-nn` and `SHOP-nn`. A table belongs to the feature that its section names. After go-live, a release only adds tables and optional columns (`spec-deployment.md`, section 5). The changes that bring each App 1's tables to this schema are in that application's `schema-migration-log.md`.
+**Authority:** this document is the single home of the schema of every Mybizz application (Mybizz-FDA, Mybizz-Subs, Mybizz-CS and Mybizz-Ecom). Each application applies the tables and columns it needs and records them in its own schema scope file, `docs-local/{slug}-schema-scope.md` of its project library. A table or column that no application uses does not belong here. Feature numbers are those of `mybizz-feature-register.md`: global features `G-nn`, and each application's own features `FDA-nn`, `SUB-nn`, `CS-nn` and `SHOP-nn`. A table belongs to the feature that its section names. After go-live, a release only adds tables and optional columns (`spec-deployment.md`, section 5). The changes that bring each App 1's tables to this schema are in that application's `schema-migration-log.md`.
 
 **Total tables:** 132
 **Platform:** Anvil Data Tables. Every table has `client: none` and `server: full`: the browser never reads a table directly; server functions return rows and results.
@@ -40,7 +40,7 @@ Every table and column of every Mybizz application: name, type and allowed value
 - **Allowed values** are lowercase strings, written here as `value1` / `value2`. Code compares against these exact strings.
 - **Standard columns.** Every table has `created_at`. Every table whose rows are edited after creation has `updated_at`. Every core table has `metadata` (`simpleObject`).
 
-### Rules of Mybizz-Shop
+### Rules of Mybizz-Ecom
 
 - **The common rules apply.** One instance per client, UTC datetimes, money in whole cents of the currency named on the record, credentials only in the Vault, and the naming and standard columns of [[[default:specifications-global/spec-nomenclature|Nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md).
 - **One direction.** A shop table may link to a common table. No common table links to a shop table. Where a shop record needs a common record (a payment, an invoice, a contact), the shop table holds the link.
@@ -52,7 +52,7 @@ Every table and column of every Mybizz application: name, type and allowed value
 - **Stock changes in transactions.** Every change to `stock_levels` runs inside one Anvil Data Tables transaction together with the `stock_movements` or `stock_reservations` row that explains the change, so stock can never be sold twice.
 - **Customers are contacts.** A shop customer is one row of the common `contacts` table ([[[default:adr-global/adr-single-contacts-table|Single Contacts Table]]](C:/dev/project-library-global/adr-global/adr-single-contacts-table.md)), created or matched by email at checkout.
 
-### Parties of Mybizz-Shop
+### Parties of Mybizz-Ecom
 
 Every document of the shop names the parties by these terms only.
 
@@ -96,20 +96,20 @@ Every document of the shop names the parties by these terms only.
 | Summary and health | `daily_summary`, `service_performance`, `practitioner_performance`, `campaign_metrics`, `health_log`, `error_log`, `plan_summary` | 7 |
 | Notifications | `notifications`, `user_preferences`, `delivery_logs` | 3 |
 | Conversations and knowledge (Mybizz-FDA) | `channel_status`, `faqs`, `saved_replies`, `notes`, `messages`, `pending_bursts`, `webchat_sessions`, `action_queue` | 8 |
-| Selling: Settings (Mybizz-Subs, Mybizz-CS and Mybizz-Shop) | `shop_settings`, `shop_counters` | 2 |
-| Shipping (Mybizz-Subs and Mybizz-Shop) | `courier_connections`, `shipments`, `shipment_items` | 3 |
-| Shop: Product feeds | `product_feeds` | 1 |
-| Selling: Catalogue (Mybizz-Subs, Mybizz-CS and Mybizz-Shop) | `products`, `product_options`, `product_option_values`, `product_variants`, `product_images`, `product_categories`, `product_collections` | 7 |
-| Shop: Pricing | `price_lists`, `price_list_prices` | 2 |
-| Selling: Stock (Mybizz-Subs, Mybizz-CS and Mybizz-Shop) | `stock_locations`, `stock_levels`, `stock_reservations`, `stock_movements` | 4 |
-| Shop: Zones, tax and delivery | `sales_zones`, `consumer_rule_sets`, `shipping_options` | 3 |
-| Shop: Cart | `carts`, `cart_items` | 2 |
-| Selling: Orders (Mybizz-Subs, Mybizz-CS and Mybizz-Shop) | `shop_orders`, `order_items`, `order_disputes` | 3 |
-| Shop: Returns | `returns`, `return_items` | 2 |
-| Shop: Discounts | `discounts`, `discount_redemptions` | 2 |
-| Shop: Gift cards | `gift_cards`, `gift_card_transactions` | 2 |
-| Shop: Reviews and performance | `product_reviews`, `product_performance` | 2 |
-| Shop: Shop policies | `returns_policy`, `delivery_policy` | 2 |
+| Selling: Settings (Mybizz-Subs, Mybizz-CS and Mybizz-Ecom) | `shop_settings`, `shop_counters` | 2 |
+| Shipping (Mybizz-Subs and Mybizz-Ecom) | `courier_connections`, `shipments`, `shipment_items` | 3 |
+| Ecom: Product feeds | `product_feeds` | 1 |
+| Selling: Catalogue (Mybizz-Subs, Mybizz-CS and Mybizz-Ecom) | `products`, `product_options`, `product_option_values`, `product_variants`, `product_images`, `product_categories`, `product_collections` | 7 |
+| Ecom: Pricing | `price_lists`, `price_list_prices` | 2 |
+| Selling: Stock (Mybizz-Subs, Mybizz-CS and Mybizz-Ecom) | `stock_locations`, `stock_levels`, `stock_reservations`, `stock_movements` | 4 |
+| Ecom: Zones, tax and delivery | `sales_zones`, `consumer_rule_sets`, `shipping_options` | 3 |
+| Ecom: Cart | `carts`, `cart_items` | 2 |
+| Selling: Orders (Mybizz-Subs, Mybizz-CS and Mybizz-Ecom) | `shop_orders`, `order_items`, `order_disputes` | 3 |
+| Ecom: Returns | `returns`, `return_items` | 2 |
+| Ecom: Discounts | `discounts`, `discount_redemptions` | 2 |
+| Ecom: Gift cards | `gift_cards`, `gift_card_transactions` | 2 |
+| Ecom: Reviews and performance | `product_reviews`, `product_performance` | 2 |
+| Ecom: Shop policies | `returns_policy`, `delivery_policy` | 2 |
 | Subscriptions (Mybizz-Subs) | `membership_plans`, `memberships`, `membership_events`, `membership_charges`, `box_contents`, `member_content`, `courses`, `course_lessons`, `lesson_progress`, `member_checkins` | 10 |
 | **Total** | | **132** |
 
@@ -1754,16 +1754,16 @@ Tables that only Mybizz-FDA uses.
 
 ---
 
-# Mybizz-Shop tables
+# Mybizz-Ecom tables
 
-Mybizz-Shop applies the common tables above and the trade tables below. Every table below is a trade table; no common table links to one.
+Mybizz-Ecom applies the common tables above and the trade tables below. Every table below is a trade table; no common table links to one.
 
-**Selling module.** Sections 14 (catalogue), 16 (stock) and 19 (orders), with `shop_settings`, `shop_counters`, `sales_zones`, `consumer_rule_sets` and `shipping_options`, are the selling module (G-38 to G-41) that Mybizz-Subs, Mybizz-CS and Mybizz-Shop apply (`adr-shared-selling-module`). **Shipping** (G-42: `courier_connections`, section 20 and the shipping columns) is applied by Mybizz-Subs and Mybizz-Shop. Mybizz-CS applies the selling tables without their shipping-only columns, as `mb-3-cs-schema-scope.md` lists.
+**Selling module.** Sections 14 (catalogue), 16 (stock) and 19 (orders), with `shop_settings`, `shop_counters`, `sales_zones`, `consumer_rule_sets` and `shipping_options`, are the selling module (G-38 to G-41) that Mybizz-Subs, Mybizz-CS and Mybizz-Ecom apply (`adr-shared-selling-module`). **Shipping** (G-42: `courier_connections`, section 20 and the shipping columns) is applied by Mybizz-Subs and Mybizz-Ecom. Mybizz-CS applies the selling tables without their shipping-only columns, as `mb-3-cs-schema-scope.md` lists.
 
 ## 13. Shop Settings
 
 ### 13.1 `shop_settings`
-One row: how the client's shop works (G-38, G-39, SHOP-02, SHOP-03, G-41, G-42, SHOP-06, G-33, G-37). Set in onboarding and changed in Settings.
+One row: how the client's shop works (G-38, G-39, ECOM-02, ECOM-03, G-41, G-42, ECOM-06, G-33, G-37). Set in onboarding and changed in Settings.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1795,7 +1795,7 @@ Sequence numbers for order and return numbers. One row per counter and year.
 | `updated_at` | datetime | |
 
 ### 13.3 `product_feeds`
-A product feed: the list of the shop's products that a sales channel reads on a schedule (SHOP-09). One row per channel and target country.
+A product feed: the list of the shop's products that a sales channel reads on a schedule (ECOM-09). One row per channel and target country.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1881,7 +1881,7 @@ The values of one option, such as Small, Medium and Large (G-38).
 | `updated_at` | datetime | |
 
 ### 14.4 `product_variants`
-One buyable version of a product: one value for each of the product's options (G-38, SHOP-01, G-39).
+One buyable version of a product: one value for each of the product's options (G-38, ECOM-01, G-39).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1956,7 +1956,7 @@ A hand-picked group of products shown together, such as Summer Edit or Gift Idea
 ## 15. Pricing
 
 ### 15.1 `price_lists`
-A set of prices that replaces variant base prices: a timed sale, or prices for one customer segment such as wholesale business customers (SHOP-01).
+A set of prices that replaces variant base prices: a timed sale, or prices for one customer segment such as wholesale business customers (ECOM-01).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1972,7 +1972,7 @@ A set of prices that replaces variant base prices: a timed sale, or prices for o
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 15.2 `price_list_prices`
-One price for one variant in one price list (SHOP-01).
+One price for one variant in one price list (ECOM-01).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2014,7 +2014,7 @@ Stock of one variant at one location (G-39). Available stock is `on_hand` − `r
 | `updated_at` | datetime | |
 
 ### 16.3 `stock_reservations`
-Units held for one cart line or order line (G-39, SHOP-03).
+Units held for one cart line or order line (G-39, ECOM-03).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2049,7 +2049,7 @@ Every change to `on_hand`, with the reason for the change (G-39). The stock hist
 ## 17. Zones, Tax and Delivery
 
 ### 17.1 `sales_zones`
-A group of countries the shop sells to, with the zone's own delivery options (G-41, G-42, G-33, SHOP-08). Every country the shop sells to belongs to exactly one zone.
+A group of countries the shop sells to, with the zone's own delivery options (G-41, G-42, G-33, ECOM-08). Every country the shop sells to belongs to exactly one zone.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2102,7 +2102,7 @@ A delivery choice offered at checkout in one zone (G-41, G-42).
 ## 18. Cart
 
 ### 18.1 `carts`
-A shopping cart (SHOP-02, SHOP-03). A cart becomes an order when the cart's payment succeeds.
+A shopping cart (ECOM-02, ECOM-03). A cart becomes an order when the cart's payment succeeds.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2131,7 +2131,7 @@ A shopping cart (SHOP-02, SHOP-03). A cart becomes an order when the cart's paym
 | `metadata` | simpleObject | Client-level attributes (common aspect 4); extra checkout fields |
 
 ### 18.2 `cart_items`
-One line of a cart (SHOP-02).
+One line of a cart (ECOM-02).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2281,7 +2281,7 @@ The order lines and quantities in one shipment (G-41, G-42).
 ## 21. Returns
 
 ### 21.1 `returns`
-A return of items from one order (SHOP-06).
+A return of items from one order (ECOM-06).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2313,7 +2313,7 @@ A return of items from one order (SHOP-06).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 21.2 `return_items`
-The order lines and quantities in one return (SHOP-06).
+The order lines and quantities in one return (ECOM-06).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2332,7 +2332,7 @@ The order lines and quantities in one return (SHOP-06).
 ## 22. Discounts
 
 ### 22.1 `discounts`
-A discount code or an automatic discount (SHOP-07).
+A discount code or an automatic discount (ECOM-07).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2362,7 +2362,7 @@ A discount code or an automatic discount (SHOP-07).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 22.2 `discount_redemptions`
-Each use of a discount by an order (SHOP-07).
+Each use of a discount by an order (ECOM-07).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2379,7 +2379,7 @@ Each use of a discount by an order (SHOP-07).
 ## 24. Gift Cards
 
 ### 24.1 `gift_cards`
-A gift card sold by the shop or issued by a team member (SHOP-10).
+A gift card sold by the shop or issued by a team member (ECOM-10).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2398,7 +2398,7 @@ A gift card sold by the shop or issued by a team member (SHOP-10).
 | `updated_at` | datetime | |
 
 ### 24.2 `gift_card_transactions`
-Every change to a gift card's balance (SHOP-10).
+Every change to a gift card's balance (ECOM-10).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -2414,7 +2414,7 @@ Every change to a gift card's balance (SHOP-10).
 ## 25. Reviews and Performance
 
 ### 25.1 `product_reviews`
-Attaches a common review to the product the review is about (SHOP-04).
+Attaches a common review to the product the review is about (ECOM-04).
 
 | Column | Type | Notes |
 |---|---|---|

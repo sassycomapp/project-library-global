@@ -1,16 +1,16 @@
 ---
 title: "stripe-explainer"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-1bea241b"
 ---
 
 # Stripe Explainer
 
-How Mybizz-Subs, Mybizz-CS and Mybizz-Shop take payments and handle tax, and why the design is built this way. Settings and values are in [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md); the technical working is in [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md).
+How Mybizz-Subs, Mybizz-CS and Mybizz-Ecom take payments and handle tax, and why the design is built this way. Settings and values are in [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md); the technical working is in [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md).
 
 ## 1. What the system is
 
-Every `Client` of Mybizz-Subs, Mybizz-CS or Mybizz-Shop takes card payments through Stripe and has tax worked out by Stripe Tax. Stripe is the one online payment provider. Mybizz Front Desk Assistant takes no payments.
+Every `Client` of Mybizz-Subs, Mybizz-CS or Mybizz-Ecom takes card payments through Stripe and has tax worked out by Stripe Tax. Stripe is the one online payment provider. Mybizz Front Desk Assistant takes no payments.
 
 ## 2. Why Stripe, and only Stripe
 
@@ -42,9 +42,9 @@ Card readers are not used. Tap to Pay on a phone is not offered, because it need
 
 ## 6. What is sold
 
-- Mybizz CS and Mybizz Shop share one selling module: a catalogue, stock, orders, counter sales, collection and downloads. A studio can sell products from its shelf next to its classes; a consultant can sell learning materials; a content creator can sell downloads next to service packages.
-- Posting goods to `Customers` is a Mybizz Shop feature.
-- Recurring subscriptions belong to Mybizz-Subs, which charges them by Stripe Billing on the `Client`'s own account. In Mybizz-CS and Mybizz-Shop a service contract is sold as a package, a fixed-price order or a quote.
+- Mybizz-CS and Mybizz-Ecom share one selling module: a catalogue, stock, orders, counter sales, collection and downloads. A studio can sell products from its shelf next to its classes; a consultant can sell learning materials; a content creator can sell downloads next to service packages.
+- Posting goods to `Customers` is a Mybizz-Ecom feature.
+- Recurring subscriptions belong to Mybizz-Subs, which charges them by Stripe Billing on the `Client`'s own account. In Mybizz-CS and Mybizz-Ecom a service contract is sold as a package, a fixed-price order or a quote.
 
 ## 7. How tax works
 

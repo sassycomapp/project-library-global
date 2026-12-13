@@ -34,7 +34,7 @@ The changes the suite design made to `authoritative-schema.md`, and each product
 | Mybizz-FDA | 36 | `dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-schema-scope.md` |
 | Mybizz-Subs | 105 | `dev-mb-2-subs/mb-2-subs-project-library/docs-local/mb-2-subs-schema-scope.md` |
 | Mybizz-CS | 96 | `dev-mb-3-cs/mb-3-cs-project-library/docs-local/mb-3-cs-schema-scope.md` |
-| Mybizz-Shop | 99 | `dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-schema-scope.md` |
+| Mybizz-Ecom | 99 | `dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-schema-scope.md` |
 
 Every one of the 132 tables is applied by at least one application. Each scope lists the columns it applies where it applies fewer than all.
 

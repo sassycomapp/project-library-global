@@ -12,11 +12,11 @@ The domain glossary of every term common to the Mybizz projects (`mb-1-fda`, `mb
 ### The parties
 
 **Client**:
-The business or individual that subscribes to a Mybizz application and is given its own client instance. In Mybizz CS it is the business whose records, customers and money the application holds.
+The business or individual that subscribes to a Mybizz application and is given its own client instance. In Mybizz-CS it is the business whose records, customers and money the application holds.
 _Avoid_: using "client" for the person the client's business serves.
 
 **Customer**:
-A client's own customer, who uses the client's instance. In Mybizz CS: the person who books an appointment, orders delivered work, buys a package, accepts a quote or signs in to the customer portal.
+A client's own customer, who uses the client's instance. In Mybizz-CS: the person who books an appointment, orders delivered work, buys a package, accepts a quote or signs in to the customer portal.
 _Avoid_: client, buyer, account.
 
 **Contact**:

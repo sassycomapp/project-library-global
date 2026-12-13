@@ -1,7 +1,7 @@
 ---
 title: "adr-client-billing-merchant-of-record"
 doc-id: "mb-9b20b385"
-updated: "2026-12-09"
+updated: "2026-12-13"
 ---
 # Client Billing Through a Merchant of Record
 Status: Accepted
@@ -45,7 +45,7 @@ How billing runs, including failed payments, is set out in [[[default:specificat
 
 ### Negative
 - Paddle's name, not Mybizz's, appears on the client's bank statement and tax invoice.
-- Paddle's fee, 5% + $0.50, is about £6.33 on each £119 payment, higher than a gateway's fee.
+- Paddle's fee, 5% + about £0.37, is about £6.33 on each £119 payment, higher than a gateway's fee.
 - Mybizz depends on Paddle's approval of its account and on Paddle's terms.
 
 ### Neutral

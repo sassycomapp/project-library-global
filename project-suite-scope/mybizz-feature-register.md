@@ -12,7 +12,7 @@ The register is the single home of every feature number and name in the Mybizz p
 ## 2. Numbering rule
 
 - A feature used by two or more products is a global feature, numbered `G-nn`, and defined in `project-library-global`.
-- A feature used by one product only is numbered with that product's prefix and defined in that product's project library: `FDA-nn` (Mybizz-FDA), `SUB-nn` (Mybizz-Subs), `CS-nn` (Mybizz-CS), `SHOP-nn` (Mybizz-Shop).
+- A feature used by one product only is numbered with that product's prefix and defined in that product's project library: `FDA-nn` (Mybizz-FDA), `SUB-nn` (Mybizz-Subs), `CS-nn` (Mybizz-CS), `SHOP-nn` (Mybizz-Ecom).
 - When a second product takes up a product feature, the feature moves to `project-library-global` and receives the next free `G-nn` number. Its old number is retired, never reused.
 - A number is never reused for another feature.
 - A feature that projects use in part is split into parts that each project uses whole. Each part keeps its parent's number with a dotted suffix (`G-03.1`, `G-03.2`), even when only one project uses that part, so the parts of one feature stay together.
@@ -47,7 +47,7 @@ The register is the single home of every feature number and name in the Mybizz p
 | G-14.1 | Demo app with sample data | part of G-14 |
 | G-14.2 | Try app, an empty instance | part of G-14 |
 | G-14.3 | Trial on Mybizz's own front desk at mybizz.live | part of G-14 |
-| G-15 | Sample data | CS section 8, Shop sample set |
+| G-15 | Sample data | CS section 8, Ecom sample set |
 | **Customers and communication** | | |
 | G-16 | CRM: contacts, leads and lead stages | CS F-17, FDA F-12 |
 | G-17 | Sales pipeline, companies and quotes | CS F-35 |
@@ -75,7 +75,7 @@ The register is the single home of every feature number and name in the Mybizz p
 | G-26.3 | Consent records | part of G-26 |
 | G-26.4 | Cookie Policy and cookie banner | part of G-26 |
 | **Public presence** | | |
-| G-27 | Public website: common sections and editing; layouts per product (`CS-05`, `SUB-04`, `SHOP-12`) | CS F-06, CS F-07 |
+| G-27 | Public website: common sections and editing; layouts per product (`CS-05`, `SUB-04`, `ECOM-12`) | CS F-06, CS F-07 |
 | G-28 | Landing pages | CS F-08 |
 | G-29 | Visual and media presentation | CS F-09 |
 | G-30 | Blog and content | CS F-21 |
@@ -100,7 +100,7 @@ The register is the single home of every feature number and name in the Mybizz p
 | G-40 | Orders and counter sales | F-S07 |
 | G-41 | Collection and digital downloads | F-S08 (collection, downloads) |
 | **Shipping** | | |
-| G-42 | Shipping by Easyship: live courier rates, labels, automatic tracking, the client's own courier through Easyship or by hand | F-S08 (shipping), SHOP-05 |
+| G-42 | Shipping by Easyship: live courier rates, labels, automatic tracking, the client's own courier through Easyship or by hand | F-S08 (shipping), ECOM-05 |
 | G-42.1 | Shipping labels and tracking through the client's Easyship account | part of G-42 |
 | G-42.2 | Delivery options at checkout | part of G-42 |
 | G-42.3 | Prepaid return labels | part of G-42 |
@@ -136,25 +136,25 @@ The register is the single home of every feature number and name in the Mybizz p
 | CS-04 | Time tracking | CS F-14 |
 | CS-05 | Website layouts for consulting and service businesses | CS F-07 |
 
-## 7. Mybizz-Shop features
+## 7. Mybizz-Ecom features
 
 | No. | Feature | Former numbers |
 |---|---|---|
-| SHOP-01 | Pricing and price lists | F-S02 |
-| SHOP-02 | Cart | F-S04 |
-| SHOP-03 | Checkout | F-S05 |
-| SHOP-04 | Storefront | F-S06 |
-| SHOP-06 | Returns and refunds of shipped goods | F-S09 |
-| SHOP-07 | Discounts | F-S11 |
-| SHOP-08 | Delivery zones | F-S12 (zones) |
-| SHOP-09 | Product feeds | F-S15 |
-| SHOP-10 | Gift cards | F-S16 |
-| SHOP-11 | Returns Policy and Delivery Policy clauses | F-S14 (policies) |
-| SHOP-12 | Website layouts for shops | — |
+| ECOM-01 | Pricing and price lists | F-S02 |
+| ECOM-02 | Cart | F-S04 |
+| ECOM-03 | Checkout | F-S05 |
+| ECOM-04 | Storefront | F-S06 |
+| ECOM-06 | Returns and refunds of shipped goods | F-S09 |
+| ECOM-07 | Discounts | F-S11 |
+| ECOM-08 | Delivery zones | F-S12 (zones) |
+| ECOM-09 | Product feeds | F-S15 |
+| ECOM-10 | Gift cards | F-S16 |
+| ECOM-11 | Returns Policy and Delivery Policy clauses | F-S14 (policies) |
+| ECOM-12 | Website layouts for shops | — |
 
 ## 8. Retired numbers
 
 | Former number | Reason |
 |---|---|
 | F-S13 Credit accounts | Mybizz offers no credit facilities. Invoice terms are part of G-32. |
-| SHOP-05 Shipping and courier providers | Taken up by Mybizz-Subs for subscription boxes; now G-42. |
+| ECOM-05 Shipping and courier providers | Taken up by Mybizz-Subs for subscription boxes; now G-42. |

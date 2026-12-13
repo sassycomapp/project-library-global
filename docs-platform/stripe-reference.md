@@ -6,7 +6,7 @@ doc-id: "mb-29eb542f"
 
 # Stripe Reference
 
-How, where and when the Stripe implementation works in Mybizz-CS, Mybizz-Subs and Mybizz-Shop. Values come from [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md); requirements and tests from [[[default:specifications-global/spec-stripe-payments-and-tax]]](C:/dev/project-library-global/specifications-global/spec-stripe-payments-and-tax.md); verified behaviour from [[[default:docs-platform/stripe-learnings]]](C:/dev/project-library-global/docs-platform/stripe-learnings.md).
+How, where and when the Stripe implementation works in Mybizz-CS, Mybizz-Subs and Mybizz-Ecom. Values come from [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md); requirements and tests from [[[default:specifications-global/spec-stripe-payments-and-tax]]](C:/dev/project-library-global/specifications-global/spec-stripe-payments-and-tax.md); verified behaviour from [[[default:docs-platform/stripe-learnings]]](C:/dev/project-library-global/docs-platform/stripe-learnings.md).
 
 ## 1. Architecture
 
@@ -162,7 +162,7 @@ These columns join the authoritative schema ([[[default:docs-platform/authoritat
 | 11 | Notices in the five languages through the phrase files ([[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md)) | Phases 3–10 | Every notice key has five translations |
 | 12 | Unverified items of [[[default:docs-platform/stripe-learnings]]](C:/dev/project-library-global/docs-platform/stripe-learnings.md) section 3 checked in test mode | Phase 2 | Each item moved to verified or the design adjusted |
 
-Mybizz CS builds this first; the template then carries it to Mybizz Shop.
+Mybizz-CS builds this first; the template then carries it to Mybizz-Ecom.
 
 ## 7. Traceability
 

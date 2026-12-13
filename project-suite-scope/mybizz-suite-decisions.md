@@ -39,9 +39,9 @@ Questions of intent for David, each with Claude's recommended answer and reason.
 
 ## 4. Enterprise hosting
 
-**Question:** the Enterprise plan (£299 a month, £2,990 a year, a dedicated Hetzner server) is defined only for Mybizz-Shop. Which products may a client take it on?
+**Question:** the Enterprise plan (£299 a month, £2,990 a year, a dedicated Hetzner server) is defined only for Mybizz-Ecom. Which products may a client take it on?
 
-**Recommended:** every platform application (Mybizz-CS, Mybizz-Subs, Mybizz-Shop); not AI solutions. A large consulting practice or subscription business can outgrow a shared server as a shop can; Mybizz-FDA's load is small.
+**Recommended:** every platform application (Mybizz-CS, Mybizz-Subs, Mybizz-Ecom); not AI solutions. A large consulting practice or subscription business can outgrow a shared server as a shop can; Mybizz-FDA's load is small.
 
 **Settles:** correction 2.2.
 
@@ -49,7 +49,7 @@ Questions of intent for David, each with Claude's recommended answer and reason.
 
 ## 5. What Mybizz-Subs is for
 
-**Question:** Mybizz-Subs takes the recurring billing that Mybizz-CS and Mybizz-Shop leave out. Which businesses does Mybizz-Subs serve?
+**Question:** Mybizz-Subs takes the recurring billing that Mybizz-CS and Mybizz-Ecom leave out. Which businesses does Mybizz-Subs serve?
 
 **Recommended:** businesses whose income is recurring memberships and subscriptions: gyms and studios with memberships, clubs and associations, membership communities and online courses, subscription boxes, and retainer-based services. Mybizz-Subs takes recurring payments through Stripe Billing on the client's own Stripe account, manages members and their access, and shares the common part and the website with its own layouts.
 
@@ -76,9 +76,9 @@ The table-change check therefore stays: additive changes only, never breaking on
 
 ## 7. When Mybizz-Subs is built
 
-**Question:** the order of work places Mybizz-Subs after Mybizz-Shop. Is that the intended order?
+**Question:** the order of work places Mybizz-Subs after Mybizz-Ecom. Is that the intended order?
 
-**Recommended:** yes. Mybizz-Shop is already partly scoped and shares the selling module with Mybizz-CS; Mybizz-Subs starts from nothing and adds Stripe Billing, a new area for the suite.
+**Recommended:** yes. Mybizz-Ecom is already partly scoped and shares the selling module with Mybizz-CS; Mybizz-Subs starts from nothing and adds Stripe Billing, a new area for the suite.
 
 **Settles:** section 3 of `mybizz-suite-design.md`.
 
@@ -86,11 +86,11 @@ The table-change check therefore stays: additive changes only, never breaking on
 
 ## 8. Subscription boxes sent by post
 
-**Question:** you agreed that Mybizz-Subs serves subscription boxes. A box sent by post needs shipping and courier labels, which today belong to Mybizz-Shop alone (SHOP-05). Does Mybizz-Subs send boxes by post?
+**Question:** you agreed that Mybizz-Subs serves subscription boxes. A box sent by post needs shipping and courier labels, which today belong to Mybizz-Ecom alone (ECOM-05). Does Mybizz-Subs send boxes by post?
 
-**Recommended:** yes. Shipping and courier providers become a global feature (G-42), used by Mybizz-Subs and Mybizz-Shop in one design. Mybizz-Shop already leaves "subscriptions and repeat orders" to a separate Mybizz business, so posted boxes belong in Mybizz-Subs. `mb-2-subs-concept.md` (sections 3, 6 and 8) and the register follow.
+**Recommended:** yes. Shipping and courier providers become a global feature (G-42), used by Mybizz-Subs and Mybizz-Ecom in one design. Mybizz-Ecom already leaves "subscriptions and repeat orders" to a separate Mybizz business, so posted boxes belong in Mybizz-Subs. `mb-2-subs-concept.md` (sections 3, 6 and 8) and the register follow.
 
-**Settles:** the Mybizz-Subs scope; register entries SHOP-05 and G-42.
+**Settles:** the Mybizz-Subs scope; register entries ECOM-05 and G-42.
 
 **Answer:** Agreed, 2026-12-11. David adds: shipping runs through one common shipping aggregator, if one exists, that operates in all four client zones (UK, EU, US, Canada). See decision 10.
 
@@ -115,11 +115,11 @@ The table-change check therefore stays: additive changes only, never breaking on
 - Easyship states that it serves more than 50 origin countries, including the US, Canada, the UK and Europe, with discounted pre-negotiated courier rates for businesses in the US, Canada, the UK, France, Germany, Italy, the Netherlands and Spain.
 - Its free plan has no monthly fee and needs no card; it is pay-as-you-go.
 - Sendcloud ships only from European countries. Shippo is US-based, and its UK and EU coverage is carrier by carrier. EasyPost serves US and Canadian shippers. ShipStation API's carrier offers cover the US, Canada, the UK, France and Germany, but fewer EU countries than Easyship.
-- A client in an EU country without Easyship's discounted rates links its own courier account, which needs Easyship's paid Plus plan (stated as $29 a month), paid by the client.
+- A client in an EU country without Easyship's discounted rates links its own courier account, which needs Easyship's paid Plus plan (stated as about £22 a month), paid by the client.
 
 **How Easyship works in Mybizz (recommended design).**
 
-1. **Built in, ready to use.** The Easyship integration is part of the application, in every client instance of Mybizz-Subs and Mybizz-Shop. The client installs nothing.
+1. **Built in, ready to use.** The Easyship integration is part of the application, in every client instance of Mybizz-Subs and Mybizz-Ecom. The client installs nothing.
 2. **The client's own account.** The client opens a free Easyship account in its own name, creates an API token, and pastes it into Settings once; the token is held in the Vault. Mybizz tests the connection and shows Ready. Mybizz never opens, holds or pays for a client's shipping account, as with Stripe.
 3. **Labels and rates.** Checkout shows live courier rates from Easyship; a team member buys and prints the label from the order.
 4. **Tracking.** Easyship sends tracking updates to the client's instance; the shipment's status updates, the customer receives the tracking link by email, and the customer portal shows the parcel's progress.

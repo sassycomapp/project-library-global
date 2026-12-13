@@ -1,12 +1,12 @@
 ---
 title: "stripe-config"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-8c705cc6"
 ---
 
 # Stripe Config
 
-The single home of every Stripe setting, value and control in Mybizz CS and Mybizz Shop. Every other document refers here for a value and never restates it. Mybizz Front Desk Assistant takes no payments and has no Stripe configuration.
+The single home of every Stripe setting, value and control in Mybizz-CS and Mybizz-Ecom. Every other document refers here for a value and never restates it. Mybizz Front Desk Assistant takes no payments and has no Stripe configuration.
 
 ## 1. Fixed platform settings
 
@@ -139,7 +139,7 @@ The `Client` may set a more specific Stripe code per item ([[[default:adr-global
 | Line | Tax location |
 |---|---|
 | `physical`, handed over at the counter or collected | Performance location: the `Client` address where the goods are taken |
-| `physical`, shipped (Mybizz Shop) | `Customer` ship-to address |
+| `physical`, shipped (Mybizz-Ecom) | `Customer` ship-to address |
 | `service`, meeting type `at_business` | Performance location: the `Client`'s business address |
 | `service`, other meeting types or no appointment | `Customer` billing address |
 | `digital` | `Customer` billing address |
@@ -210,7 +210,7 @@ Role: `Owner` only. Every action marked with a second factor asks for a fresh au
 | Control | Type | Source | Default | Enabled when | Result |
 |---|---|---|---|---|---|
 | Customer countries | Informational notice | Fixed rule | No country blocked | Always | States that every country may buy |
-| Shipping countries (Mybizz Shop) | Existing zone settings | `sales_zones` | Home zone | Mybizz Shop | Physical goods ship only to active zones |
+| Shipping countries (Mybizz-Ecom) | Existing zone settings | `sales_zones` | Home zone | Mybizz-Ecom | Physical goods ship only to active zones |
 | Collection points | Existing location settings | `stock_locations.is_pickup_point` | None | Selling module applied | Addresses offered for collection |
 
 No other Stripe control exists in Mybizz. Payment methods shown in Checkout are set by the `Client` in the Stripe Dashboard.

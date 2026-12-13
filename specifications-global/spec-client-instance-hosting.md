@@ -95,11 +95,11 @@ The instance's own `error_log`, `health_log` and `activity_log` tables carry the
 
 Each client's App Server holds at most 3 database connections, through Ubicloud's connection pooler. Each client stores about 100 MB of data a year; files go to the client's R2 bucket. The stage follows the number of clients of every Mybizz project together.
 
-| Stage | Clients, all projects | Service | Monthly price | GBP |
-|---|---|---|---|---|
-| 1 | 1 to 59 | `standard-2` (2 vCPU, 8 GB, 64 GB storage), with a standby | $156 | £116.22 |
-| 2 | 60 to 129 | `standard-4` (4 vCPU, 16 GB, 128 GB storage), with a standby | $312 | £232.44 |
-| 3 | 130 and more | `standard-8` (8 vCPU, 32 GB, 256 GB storage), with a standby | $626 | £466.37 |
+| Stage | Clients, all projects | Service | Monthly price |
+|---|---|---|---|
+| 1 | 1 to 59 | `standard-2` (2 vCPU, 8 GB, 64 GB storage), with a standby | £116.22 |
+| 2 | 60 to 129 | `standard-4` (4 vCPU, 16 GB, 128 GB storage), with a standby | £232.44 |
+| 3 | 130 and more | `standard-8` (8 vCPU, 32 GB, 256 GB storage), with a standby | £466.37 |
 
 App 5 raises the service to each stage through Ubicloud's API in the next maintenance window and messages the developer ([[[default:adr-global/adr-automatic-resizing]]](C:/dev/project-library-global/adr-global/adr-automatic-resizing.md)). No client moves. App 5 also messages the developer when the service's storage passes 80%.
 
@@ -205,16 +205,16 @@ App 5's **New client** action, after registration and the client's Cloudflare se
 
 ## 11. Monthly Cost
 
-Each cost is shown with its GBP figure at Mybizz's planning rates of $1 = £0.745 and €1 = £0.834.
+Each cost is shown in GBP. Costs billed in US dollars or euros are converted at Mybizz's planning rates (spec-client-billing section 2).
 
-| Item | Monthly cost, billed | GBP | Basis |
-|---|---|---|---|
-| Anvil Business account (Apps 1, 2, 3, 5 and the demo instances) | — | £87.00 | Per Mybizz account |
-| Application server `CPX42`, with backups and its IPv4 address | €83.89 | £69.96 | Per 12 places, per project |
-| Dedicated application server `CCX33`, with backups and its IPv4 address | €166.69 | £139.02 | Per Enterprise client |
-| Ubicloud managed PostgreSQL, with a standby | $156 to $626 | £116.22 to £466.37 | By stage (section 4), shared by every project |
-| Release image registry | — | £0 | GitHub container registry, public images |
-| Uptime check | — | £0 | UptimeRobot free plan |
+| Item | Monthly cost | Basis |
+|---|---|---|
+| Anvil Business account (Apps 1, 2, 3, 5 and the demo instances) | £87.00 | Per Mybizz account |
+| Application server `CPX42`, with backups and its IPv4 address | £69.96 | Per 12 places, per project |
+| Dedicated application server `CCX33`, with backups and its IPv4 address | £139.02 | Per Enterprise client |
+| Ubicloud managed PostgreSQL, with a standby | £116.22 to £466.37 | By stage (section 4), shared by every project |
+| Release image registry | £0 | GitHub container registry, public images |
+| Uptime check | £0 | UptimeRobot free plan |
 
 For one project, with the test client instance taking one place:
 

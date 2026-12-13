@@ -1,6 +1,6 @@
 ---
 title: "adr-explicit-product-tax-code-per-catalog-item"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-5f8b01d8"
 ---
 
@@ -10,7 +10,7 @@ doc-id: "mb-5f8b01d8"
 Ratified
 
 ## Context
-- `Clients` of Mybizz CS and Mybizz Shop sell mixed catalogs. A service business sells goods alongside services (a plumber sells parts, a yoga studio sells aromatherapy oils, a consultant sells learning materials). An online content service sells digital content. A shop sells physical goods for shipping or collection and digital products for download.
+- `Clients` of Mybizz-CS and Mybizz-Ecom sell mixed catalogs. A service business sells goods alongside services (a plumber sells parts, a yoga studio sells aromatherapy oils, a consultant sells learning materials). An online content service sells digital content. A shop sells physical goods for shipping or collection and digital products for download.
 - Stripe Tax decides tax treatment from the product tax code on each line item. A service is not a digital product: "General - Services" and "General - Electronically Supplied Services" are different codes with different tax treatment and different country coverage.
 - In countries where Stripe Tax covers digital products only, Stripe calculates no tax for services or physical goods.
 - When no tax code is passed, Stripe falls back to the account's preset code, which the `Client` may have set to anything.
@@ -27,7 +27,7 @@ Ratified
 3. **Explicit code on every line item:**
    - `App4` passes the line's tax code on every Stripe line item and every Stripe Tax calculation, so the Stripe account's preset code is never used.
 4. **Hand-over of physical goods:**
-   - Each `physical` line is handed over at the counter, collected, or shipped (Mybizz Shop only).
+   - Each `physical` line is handed over at the counter, collected, or shipped (Mybizz-Ecom only).
    - `counter` and `collection`: the line carries a Stripe performance location (tax location of type `performance`) holding the `Client`'s address where the `Customer` takes the goods, wherever the tax code permits a performance location.
    - `shipping`: tax location is the `Customer`'s ship-to address.
 5. **Services performed at the `Client`'s premises:**

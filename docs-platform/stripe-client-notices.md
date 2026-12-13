@@ -1,12 +1,12 @@
 ---
 title: "stripe-client-notices"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-02710cab"
 ---
 
 # Stripe Client Notices
 
-The English master text of every Stripe notice a `Client` sees in Mybizz CS and Mybizz Shop. Each notice becomes a phrase key and is translated into the five languages through the phrase files ([[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md)). Where each notice appears is set in [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md).
+The English master text of every Stripe notice a `Client` sees in Mybizz-CS and Mybizz-Ecom. Each notice becomes a phrase key and is translated into the five languages through the phrase files ([[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md)). Where each notice appears is set in [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md).
 
 | Id | Where shown | Text |
 |---|---|---|

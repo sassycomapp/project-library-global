@@ -1,7 +1,7 @@
 ---
 title: "spec-legal-documents-and-consent"
 doc-id: "mb-cb15091a"
-updated: "2026-11-24"
+updated: "2026-12-13"
 ---
 # Mybizz — Legal Documents and Consent
 
@@ -28,7 +28,7 @@ The Privacy Policy, the Terms and Conditions and the Cookie Policy are the Claus
 
 The application seeds each document's clauses at provisioning; the Cookie Policy's seeds are in Appendix A. Each published document shows on its own public page, linked from the footer of every public page.
 
-**Added documents.** An application may add further policy documents to the Clause Builder, each in its own table named after the document (for example `returns_policy` and `delivery_policy` in Mybizz Shop). An added document has the same columns as `privacy_policy`, is seeded at provisioning, and follows every rule in this document for versions, kept copies, publishing, the public page, the footer link, consent records and go-live. The application states each added document, its seeded clauses and its acceptance points in its own design documents.
+**Added documents.** An application may add further policy documents to the Clause Builder, each in its own table named after the document (for example `returns_policy` and `delivery_policy` in Mybizz-Ecom). An added document has the same columns as `privacy_policy`, is seeded at provisioning, and follows every rule in this document for versions, kept copies, publishing, the public page, the footer link, consent records and go-live. The application states each added document, its seeded clauses and its acceptance points in its own design documents.
 
 ## 2. Versions and Kept Copies
 

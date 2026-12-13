@@ -29,7 +29,7 @@ Done once, before the project's first client, as [[[default:specifications-globa
 
 Before beginning activation:
 
-- [ ] The client has registered, accepted the subscription terms (before tax, or the fixed price in the client's currency: Mybizz-CS, Mybizz-Subs or Mybizz-Shop £119 a month or £1,190 a year; Mybizz Front Desk Assistant £45 a month, with no annual plan; the Enterprise hosting plan £299 a month or £2,990 a year) and paid the first month, or the first year where the plan has one, in Paddle's checkout ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md); [[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md) section 3)
+- [ ] The client has registered, accepted the subscription terms (before tax, or the fixed price in the client's currency: Mybizz-CS, Mybizz-Subs or Mybizz-Ecom £119 a month or £1,190 a year; Mybizz Front Desk Assistant £45 a month, with no annual plan; the Enterprise hosting plan £299 a month or £2,990 a year) and paid the first month, or the first year where the plan has one, in Paddle's checkout ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md); [[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md) section 3)
 - [ ] mb-5-mgmt has created the client record and the client reference number
 - [ ] The client's primary contact email and phone number are recorded in mb-5-mgmt
 - [ ] The client owns its domain
@@ -183,17 +183,17 @@ The first set-up depends on the project:
 - [ ] **Mybizz-CS:** at least one service category and one service created; products, if the client sells any, created in the catalogue as physical products for collection or payment at the counter, or as digital downloads. Mybizz-CS has no shipping.
 - [ ] **Mybizz Front Desk Assistant:** the knowledge base holds the client's services, frequently asked questions and saved replies (FDA-01).
 - [ ] **Mybizz-Subs:** at least one membership plan created (SUB-01); subscription boxes, if the client sells them, created with their shipping (G-42).
-- [ ] **Mybizz-Shop:** the product catalogue created (G-38) and delivery zones and shipping set (SHOP-08, G-42).
+- [ ] **Mybizz-Ecom:** the product catalogue created (G-38) and delivery zones and shipping set (ECOM-08, G-42).
 - [ ] Every project: team members invited (if applicable)
 
 ### Step 14 — Legal Documents
 
 The Owner is responsible for the content of every legal document ([[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md)).
 
-- [ ] The Owner has reviewed the seeded clauses of each legal document of the project in the Clause Builder, and accepted or changed each one: the Privacy Policy and the Terms and Conditions in every project; the Cookie Policy in Mybizz-CS, Mybizz-Subs and Mybizz-Shop; the Returns Policy and the Delivery Policy in Mybizz-Shop (SHOP-11)
+- [ ] The Owner has reviewed the seeded clauses of each legal document of the project in the Clause Builder, and accepted or changed each one: the Privacy Policy and the Terms and Conditions in every project; the Cookie Policy in Mybizz-CS, Mybizz-Subs and Mybizz-Ecom; the Returns Policy and the Delivery Policy in Mybizz-Ecom (ECOM-11)
 - [ ] Every one of those documents is published to its public page
 - [ ] The Owner's acknowledgement of responsibility is recorded
-- [ ] Mybizz-CS, Mybizz-Subs and Mybizz-Shop: the cookie banner shows on a first visit to the public site, and Refuse all loads no embedded content ([[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md), section 12)
+- [ ] Mybizz-CS, Mybizz-Subs and Mybizz-Ecom: the cookie banner shows on a first visit to the public site, and Refuse all loads no embedded content ([[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md), section 12)
 
 ### Step 15 — Email Test
 
