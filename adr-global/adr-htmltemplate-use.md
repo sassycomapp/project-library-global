@@ -1,7 +1,7 @@
 ---
 title: "adr-htmltemplate-use"
 doc-id: "mb-f7c956d1"
-updated: "2026-11-06"
+updated: "2026-12-14"
 ---
 # `htmltemplate-use` ADR: HTMLTemplate Use
 
@@ -33,7 +33,7 @@ The `HTMLTemplate` component is banned. Every form and layout is built from `m3-
 | Document | Relationship |
 |---|---|
 | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) | Sets the components every form uses; lists `HTMLTemplate` as banned |
-| `[[spec-component-properties]]` | Documents component properties; for `HTMLTemplate`, this ADR governs |
+| [[[default:specifications-global/spec-component-properties]]](C:/dev/project-library-global/specifications-global/spec-component-properties.md) | Documents component properties; for `HTMLTemplate`, this ADR governs |
 | [[[default:adr-global/adr-anvil-extras-exclusion]]](C:/dev/project-library-global/adr-global/adr-anvil-extras-exclusion.md) | Excludes third-party packages; this ADR extends the exclusion principle to `HTMLTemplate` |
 | [[[default:adr-global/adr-ui-customization-approach\|UI Customization Approach]]](C:/dev/project-library-global/adr-global/adr-ui-customization-approach.md) | Broader UI customization approach; this ADR is a specific component exclusion |
 | [[[default:adr-global/adr-role-property-assignment-mechanism\|Role Property Assignment Mechanism]]](C:/dev/project-library-global/adr-global/adr-role-property-assignment-mechanism.md) | Roles give the styling an HTML escape hatch would otherwise be used for |

@@ -1,25 +1,25 @@
 ---
 title: "sec-email-service-trust-boundary"
 doc-id: "mb-c25dc5f1"
-updated: "2026-12-12"
+updated: "2026-12-14"
 ---
 # Email Service Trust Boundary
 
 ## Applicable Threat
 
-Amazon SES is the single email service of every Mybizz application, for every email sent and received, per `[[adr-amazon-ses-email-and-crm]]`. SES reports received email, deliveries, bounces, complaints, opens and clicks to the instance through Amazon SNS, and marketing email carries an unsubscribe link, per `[[spec-api-specification]]` §2.4. A forged notification or a forged unsubscribe could falsely suppress a real contact, falsify engagement data, or plant a false email in the shared inbox. Every client sends through Mybizz's one SES account, so one client's bad mailing list could also lead Amazon to review or pause the whole account, stopping every client's email.
+Amazon SES is the single email service of every Mybizz application, for every email sent and received, per [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md). SES reports received email, deliveries, bounces, complaints, opens and clicks to the instance through Amazon SNS, and marketing email carries an unsubscribe link, per [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) §2.4. A forged notification or a forged unsubscribe could falsely suppress a real contact, falsify engagement data, or plant a false email in the shared inbox. Every client sends through Mybizz's one SES account, so one client's bad mailing list could also lead Amazon to review or pause the whole account, stopping every client's email.
 
 ## Security Requirement
 
 1. Every SNS message to `/_/api/email/inbound` and `/_/api/email/events` has its SNS message signature checked with Amazon's signing certificate before anything else is done with it.
 2. The SNS subscription confirmation is accepted only for the client's own topic.
 3. The unsubscribe link is a signed link; a link whose signature fails changes nothing.
-4. Every SES notification follows the shared webhook handler requirements of `[[spec-api-specification]]` §2.5: validate, check idempotency through `webhook_log`, log, dispatch, return HTTP 200. An invalid signature gets HTTP 400, no `webhook_log` row and an `error_log` entry.
-5. Each client's SES tenant carries SES's standard reputation policy, so a client whose bounce or complaint rate reaches the pause level has its own sending paused, never the account's. Monthly sending is capped per client, and two CloudWatch alarms warn the developer below Amazon's review levels, per `[[spec-integration]]` §2.6 and `[[adr-fair-use-limits]]`.
+4. Every SES notification follows the shared webhook handler requirements of [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) §2.5: validate, check idempotency through `webhook_log`, log, dispatch, return HTTP 200. An invalid signature gets HTTP 400, no `webhook_log` row and an `error_log` entry.
+5. Each client's SES tenant carries SES's standard reputation policy, so a client whose bounce or complaint rate reaches the pause level has its own sending paused, never the account's. Monthly sending is capped per client, and two CloudWatch alarms warn the developer below Amazon's review levels, per [[[default:specifications-global/spec-integration]]](C:/dev/project-library-global/specifications-global/spec-integration.md) §2.6 and [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md).
 
 ## Approved Pattern
 
-- The AWS access keys and the SES SMTP password are read only from the Vault, per `[[spec-vault-system]]` and `[[adr-amazon-ses-email-and-crm]]`; mb-5-mgmt writes them, scoped to the client's own SES tenant and S3 prefix.
+- The AWS access keys and the SES SMTP password are read only from the Vault, per [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) and [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md); mb-5-mgmt writes them, scoped to the client's own SES tenant and S3 prefix.
 - A received email is read from the client's own S3 prefix only after its SNS notification has been validated.
 - The instance calls SES only through its one email service module.
 
@@ -31,7 +31,7 @@ Amazon SES is the single email service of every Mybizz application, for every em
 
 ## Implementation Guidance
 
-Treat SES notifications with the same seriousness as payment webhooks. A bounce, complaint or unsubscribe adds the address to the suppression list, which has real business and consent consequences (`[[spec-security-architecture]]` §3).
+Treat SES notifications with the same seriousness as payment webhooks. A bounce, complaint or unsubscribe adds the address to the suppression list, which has real business and consent consequences ([[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §3).
 
 ## Verification Requirements
 
@@ -43,10 +43,10 @@ Treat SES notifications with the same seriousness as payment webhooks. A bounce,
 
 ## Authoritative Sources
 
-- `[[adr-amazon-ses-email-and-crm]]` — Amazon SES, its flows and its Vault credentials
-- `[[spec-api-specification]]` §2.4, §2.5 — the SES endpoints and the shared webhook handler requirements
-- `[[adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]` — `webhook_log` and dispatch
-- `[[spec-vault-system]]` — credential storage
+- [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md) — Amazon SES, its flows and its Vault credentials
+- [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) §2.4, §2.5 — the SES endpoints and the shared webhook handler requirements
+- [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md) — `webhook_log` and dispatch
+- [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) — credential storage
 
 ## Known Exceptions
 

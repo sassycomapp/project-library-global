@@ -1,11 +1,11 @@
 ---
 title: "sec-ai-agent-secret-visibility"
 doc-id: "mb-a35bafbd"
-updated: "2026-10-01"
+updated: "2026-12-14"
 ---
 # AI Agent Secret Visibility
 
-**Scope note:** distinct from `[[sec-secret-exposure-response]]`, which covers secrets leaking through logs, git, or errors. This document covers the AI agent's own direct visibility to real secret values during ordinary operation.
+**Scope note:** distinct from [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md), which covers secrets leaking through logs, git, or errors. This document covers the AI agent's own direct visibility to real secret values during ordinary operation.
 
 ## Applicable Threat
 

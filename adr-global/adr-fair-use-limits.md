@@ -1,7 +1,7 @@
 ---
 title: "adr-fair-use-limits"
 doc-id: "mb-f903b927"
-updated: "2026-11-17"
+updated: "2026-12-14"
 ---
 # Fair-Use Limits
 
@@ -29,7 +29,7 @@ Mybizz is run by one person who does not watch supplier consoles. Every limit mu
 | Database query time | Under 1 second | None | 60 seconds per query | The query is cancelled and logged. |
 | Idle open transaction | None | None | 120 seconds | The database session is ended. |
 | Database size | 100 MB a year | 1 GiB | 2 GiB | Bulk imports are switched off for that client, and David is notified. |
-| Container memory | 1 GiB | At 80% use | 2 GiB container | No further raise; David is notified. |
+| Container memory | 1 GiB; 8 GiB, fixed, for an Enterprise client ([[[default:adr-global/adr-tiers-model\|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md), Enterprise) | At 80% use | 2 GiB container; 8 GiB for Enterprise | No further raise; David is notified. |
 | Marketing email | About 10,000 a month | 20,000 | 25,000 a month | Marketing sends pause until the next month. Booking, invoice and sign-in emails continue. |
 | All email | About 12,000 a month | 40,000 | 50,000 a month | All sending except sign-in email pauses until the next month; David is notified. |
 | Email reputation | Bounces under 2%, complaints under 0.05% | SES warns at its reputation policy's warning level | SES reputation policy pause level | SES pauses that client's sending alone. App 5 notifies the client and David. |

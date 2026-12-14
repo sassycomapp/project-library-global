@@ -1,7 +1,7 @@
 ---
 title: "spec-observability"
 doc-id: "mb-3d23160a"
-updated: "2026-11-17"
+updated: "2026-12-14"
 ---
 # Observability Requirements
 
@@ -78,7 +78,7 @@ The management application (App 5) runs these checks for every client instance a
 | Check | Source | Frequency | Threshold | Message |
 |---|---|---|---|---|
 | Heartbeat age | Each instance's heartbeat | Continuous | More than 30 minutes old, for an active client | Status endpoint reports a fault |
-| Container memory | The provisioning runner's server report | On each alert | 80% of the container's memory | Container resize, or a message at 2 GiB ([[[default:adr-global/adr-automatic-resizing]]](C:/dev/project-library-global/adr-global/adr-automatic-resizing.md)) |
+| Container memory | The provisioning runner's server report | On each alert | 80% of the container's memory | Container resize, or a message at 2 GiB; for an Enterprise client's fixed 8 GiB container, a message ([[[default:adr-global/adr-automatic-resizing]]](C:/dev/project-library-global/adr-global/adr-automatic-resizing.md)) |
 | Database size | Heartbeat | Daily | Warning at 1 GiB; hard limit at 2 GiB | Client and developer ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)) |
 | AI and voice spend | Heartbeat | Daily | Warning at £5.60; stop at £16.80 a month | Client and developer |
 | Data transfer | The provisioning runner's server report | Daily | Notice at 500 GB a month | Client and developer |

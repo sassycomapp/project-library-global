@@ -1,11 +1,11 @@
 ---
 title: "sec-testing-live-verification-standard"
 doc-id: "mb-b80f0b98"
-updated: "2026-10-01"
+updated: "2026-12-14"
 ---
 # Live Verification Standard
 
-**Scope note:** the testing-specific application of `[[sec-verify-dont-trust-claims]]` — that principle stated generally; this document states what it means specifically for security testing.
+**Scope note:** the testing-specific application of [[[default:security-global/principles/sec-verify-dont-trust-claims]]](C:/dev/project-library-global/security-global/principles/sec-verify-dont-trust-claims.md) — that principle stated generally; this document states what it means specifically for security testing.
 
 ## Applicable Threat
 
@@ -33,7 +33,7 @@ For any claimed security test, confirm real, observed output exists — a real e
 
 ## Authoritative Sources
 
-- `[[sec-verify-dont-trust-claims]]` — the general principle this document specializes
+- [[[default:security-global/principles/sec-verify-dont-trust-claims]]](C:/dev/project-library-global/security-global/principles/sec-verify-dont-trust-claims.md) — the general principle this document specializes
 
 ## Known Exceptions
 

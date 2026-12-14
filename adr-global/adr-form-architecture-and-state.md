@@ -1,7 +1,7 @@
 ---
 title: "adr-form-architecture-and-state"
 doc-id: "mb-4549f271"
-updated: "2026-10-23"
+updated: "2026-12-14"
 ---
 # `form-architecture-and-state` ADR — Form Architecture and State Management
 
@@ -128,5 +128,5 @@ The booking flow has 6+ steps, each potentially requiring a server call. To avoi
 | [[[default:adr-global/adr-client-instance-architecture\|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) | Forms live in client instances; server calls resolve to master_template |
 | [[[default:adr-global/adr-anvil-platform-constraints\|Anvil Platform Constraints and Design Boundaries]]](C:/dev/project-library-global/adr-global/adr-anvil-platform-constraints.md) | Server call latency constraint driving batch design |
 | [[[default:adr-global/adr-data-access-patterns\|Data Access Patterns and Query Limitations]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) | Data access patterns used in form data loading |
-| `[[architecture]]` | Section 5: Three-Tier Module Pattern; Section 6: Navigation Architecture |
+| [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) | Section 5: Three-Tier Module Pattern; Section 6: Navigation Architecture |
 

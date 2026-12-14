@@ -1,7 +1,7 @@
 ---
 title: "sec-database-access-control"
 doc-id: "mb-53d4575a"
-updated: "2026-11-17"
+updated: "2026-12-14"
 ---
 # Database Access Control
 
@@ -27,13 +27,13 @@ Before granting a new role any privilege, confirm it matches exactly what that s
 
 ### Client instance databases
 
-Every client database of every Mybizz business sits in one Ubicloud managed PostgreSQL service (`[[spec-client-instance-hosting]]` §4):
+Every client database of every Mybizz business sits in one Ubicloud managed PostgreSQL service ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) §4):
 
 - **One user per client,** able to reach only that client's database.
-- **Limits on each user:** a connection limit of 3, a statement timeout of 60 seconds and an idle-in-transaction timeout of 120 seconds, so one client's heavy use cannot slow every other client (`[[adr-fair-use-limits]]`).
+- **Limits on each user:** a connection limit of 3, a statement timeout of 60 seconds and an idle-in-transaction timeout of 120 seconds, so one client's heavy use cannot slow every other client ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)).
 - **Firewall:** the service accepts connections only from Mybizz's Hetzner application servers. A leaked database password cannot be used from anywhere else.
 - **Encrypted connections:** every connection uses TLS with full certificate verification (`sslmode=verify-full`).
-- **Created by the runner:** client users and their limits are created by the provisioning runner with the provisioning database role (`[[sec-client-provisioning-security]]`).
+- **Created by the runner:** client users and their limits are created by the provisioning runner with the provisioning database role ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)).
 
 ## Verification Requirements
 

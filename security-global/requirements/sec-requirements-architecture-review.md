@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-architecture-review"
 doc-id: "mb-82d65965"
-updated: "2026-10-20"
+updated: "2026-12-14"
 ---
 # Requirement — Architecture Review
 
@@ -17,7 +17,7 @@ Before architecture is locked, all of the following are explicitly documented:
 
 1. Every point where data crosses from one trust level to another (client to server, this application to an external service, one role's data to another's) is named explicitly.
 2. For each named boundary, which document in this library governs it is identified — or, if none exists yet, that gap is flagged for a new document.
-3. Responsibility for each boundary is assigned per `[[sec-explicit-responsibility-assignment]]` — platform, or application code, never left implicit.
+3. Responsibility for each boundary is assigned per [[[default:security-global/principles/sec-explicit-responsibility-assignment]]](C:/dev/project-library-global/security-global/principles/sec-explicit-responsibility-assignment.md) — platform, or application code, never left implicit.
 
 ## Approved Pattern
 
@@ -38,7 +38,7 @@ Confirm the architecture's own deliverable contains an explicit trust-boundary l
 ## Authoritative Sources
 
 - `mb-sentinel-review` step-intensity table — Step 34
-- `[[sec-explicit-responsibility-assignment]]`
+- [[[default:security-global/principles/sec-explicit-responsibility-assignment]]](C:/dev/project-library-global/security-global/principles/sec-explicit-responsibility-assignment.md)
 
 ## Known Exceptions
 

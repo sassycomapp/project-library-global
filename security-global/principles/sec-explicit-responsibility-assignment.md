@@ -1,7 +1,7 @@
 ---
 title: "sec-explicit-responsibility-assignment"
 doc-id: "mb-0c5fb360"
-updated: "2026-10-01"
+updated: "2026-12-14"
 ---
 # Principle — Explicit Responsibility Assignment
 
@@ -11,8 +11,8 @@ Every security control is explicitly assigned to a specific layer or party — t
 
 ## Real Precedent in This Project
 
-- `[[sec-anvil-platform-responsibility-boundary]]` — built specifically because this exact ambiguity is a real risk: a control assumed to be Anvil's that was actually the application's responsibility, or the reverse.
-- `[[sec-broken-access-control-within-instance]]`'s own scope note — explicitly distinguishing cross-client isolation (Anvil's responsibility, structural) from within-instance role separation (the application's responsibility, not automatic) — precisely to prevent this kind of unassigned gap.
+- [[[default:security-global/cloud/sec-anvil-platform-responsibility-boundary]]](C:/dev/project-library-global/security-global/cloud/sec-anvil-platform-responsibility-boundary.md) — built specifically because this exact ambiguity is a real risk: a control assumed to be Anvil's that was actually the application's responsibility, or the reverse.
+- [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md)'s own scope note — explicitly distinguishing cross-client isolation (Anvil's responsibility, structural) from within-instance role separation (the application's responsibility, not automatic) — precisely to prevent this kind of unassigned gap.
 
 ## Why This Matters
 

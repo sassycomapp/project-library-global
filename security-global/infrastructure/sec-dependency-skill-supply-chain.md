@@ -1,7 +1,7 @@
 ---
 title: "sec-dependency-skill-supply-chain"
 doc-id: "mb-579a1ec8"
-updated: "2026-10-20"
+updated: "2026-12-14"
 ---
 # Dependency and Skill Supply Chain
 
@@ -27,7 +27,7 @@ Installing a skill or package because it appears to solve an immediate problem, 
 
 ## Verification Requirements
 
-For any new dependency or skill under consideration, confirm: real publisher/maintainer identity, real license, real evidence of active maintenance, and a check against the spawn-tool list per `[[sec-ai-agent-execution-sandbox]]`.
+For any new dependency or skill under consideration, confirm: real publisher/maintainer identity, real license, real evidence of active maintenance, and a check against the spawn-tool list per [[[default:security-global/infrastructure/sec-ai-agent-execution-sandbox]]](C:/dev/project-library-global/security-global/infrastructure/sec-ai-agent-execution-sandbox.md).
 
 ## Authoritative Sources
 

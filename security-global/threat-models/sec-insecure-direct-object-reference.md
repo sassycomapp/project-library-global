@@ -1,19 +1,19 @@
 ---
 title: "sec-insecure-direct-object-reference"
 doc-id: "mb-841c6c1f"
-updated: "2026-12-09"
+updated: "2026-12-14"
 ---
 # Threat Model — Insecure Direct Object Reference
 
-**Scope note:** related to, but distinct from, `[[sec-broken-access-control-within-instance]]`, which covers a query returning too much data. This document covers a single, specific object (an invoice or credit note PDF, an e-invoice XML, an uploaded file) being reachable directly by guessing or incrementing its identifier.
+**Scope note:** related to, but distinct from, [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md), which covers a query returning too much data. This document covers a single, specific object (an invoice or credit note PDF, an e-invoice XML, an uploaded file) being reachable directly by guessing or incrementing its identifier.
 
 ## Applicable Threat
 
-An invoice or credit note, stored in private R2 per `[[adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]` (`pdf_r2_key`, `einvoice_xml_r2_key`), or any uploaded file, is reachable via a predictable or sequential identifier, letting a user access another user's specific document by changing an ID in a URL or request, without going through any search function's own filtering.
+An invoice or credit note, stored in private R2 per [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md) (`pdf_r2_key`, `einvoice_xml_r2_key`), or any uploaded file, is reachable via a predictable or sequential identifier, letting a user access another user's specific document by changing an ID in a URL or request, without going through any search function's own filtering.
 
 ## Security Requirement
 
-Any server function that retrieves a specific object by ID (not a search/list) verifies the requesting user actually owns or is permitted to access that specific object — the same ownership check required generally in `[[sec-broken-access-control-within-instance]]`, applied specifically to single-object retrieval by ID.
+Any server function that retrieves a specific object by ID (not a search/list) verifies the requesting user actually owns or is permitted to access that specific object — the same ownership check required generally in [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md), applied specifically to single-object retrieval by ID.
 
 ## Approved Pattern
 
@@ -49,12 +49,12 @@ For each get-by-ID function, log in as a user with no relationship to a specific
 
 ## Authoritative Sources
 
-- `[[adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]`
-- `[[sec-broken-access-control-within-instance]]`
+- [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md)
+- [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md)
 
 ## Known Exceptions
 
-Roles explicitly permitted broader access (Owner, Manager) per the RBAC table are exempt, same as `[[sec-broken-access-control-within-instance]]`.
+Roles explicitly permitted broader access (Owner, Manager) per the RBAC table are exempt, same as [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md).
 
 ## Lessons Learned
 

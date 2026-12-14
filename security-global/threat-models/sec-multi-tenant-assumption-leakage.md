@@ -1,7 +1,7 @@
 ---
 title: "sec-multi-tenant-assumption-leakage"
 doc-id: "mb-e882c1c2"
-updated: "2026-10-23"
+updated: "2026-12-14"
 ---
 # Threat Model — Multi-Tenant Assumption Leakage
 
@@ -36,7 +36,7 @@ Grep the codebase for `tenant`, `tenant_id`, or similar terms; confirm zero real
 ## Authoritative Sources
 
 - [[[default:adr-global/adr-dependency-based-not-multi-tenant|Dependency-Based, Not Multi-Tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) — the definitive, binding ADR
-- `[[spec-five-app-architecture-model]]` — structural basis for why this isn't needed
+- [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) — structural basis for why this isn't needed
 
 ## Known Exceptions
 

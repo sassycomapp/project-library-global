@@ -1,7 +1,7 @@
 ---
 title: "sec-testing-adversarial-verification"
 doc-id: "mb-b996a457"
-updated: "2026-10-01"
+updated: "2026-12-14"
 ---
 # Adversarial Verification
 
@@ -15,7 +15,7 @@ Every threat-model document in this library defines a Prohibited Pattern. For ev
 
 ## Approved Pattern
 
-Each threat-model document's own Verification Requirements section, executed for real: log in as the lower-privileged role, attempt the exact prohibited action, confirm rejection — the same discipline already specified in `[[sec-broken-access-control-within-instance]]`, `[[sec-privilege-escalation]]`, and every other threat-model document in this library.
+Each threat-model document's own Verification Requirements section, executed for real: log in as the lower-privileged role, attempt the exact prohibited action, confirm rejection — the same discipline already specified in [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md), [[[default:security-global/threat-models/sec-privilege-escalation]]](C:/dev/project-library-global/security-global/threat-models/sec-privilege-escalation.md), and every other threat-model document in this library.
 
 ## Prohibited Pattern
 

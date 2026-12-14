@@ -1,7 +1,7 @@
 ---
 title: "sec-verify-dont-trust-claims"
 doc-id: "mb-0db0d898"
-updated: "2026-10-23"
+updated: "2026-12-14"
 ---
 # Principle — Verify, Don't Trust Claims
 
@@ -12,7 +12,7 @@ A claim that something was checked, secured, or verified is not itself proof tha
 ## Real Precedent in This Project
 
 - An agent can fabricate or assert compliance without it being true.
-- `[[sec-ai-agent-introduced-vulnerabilities]]` — this exact failure mode named as the central reason Sentinel exists.
+- [[[default:security-global/threat-models/sec-ai-agent-introduced-vulnerabilities]]](C:/dev/project-library-global/security-global/threat-models/sec-ai-agent-introduced-vulnerabilities.md) — this exact failure mode named as the central reason Sentinel exists.
 - This session's own recurring practice: every real claim (a schema change, a successful push, a service being up) was checked directly — `git ls-remote`, `ss -tlnp`, a real query — not accepted from a success message alone.
 
 ## Why This Matters

@@ -1,13 +1,13 @@
 ---
 title: "sec-github-repository-access-control"
 doc-id: "mb-a2ae334b"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 # GitHub Repository Access Control
 
 ## Applicable Threat
 
-`master_template`, `blank_client_template` and the project's `{slug}-deploy` repository together make the release image that every client instance runs — per `[[spec-five-app-architecture-model]]` and `[[spec-client-instance-hosting]]`. Unauthorized or unreviewed write access to any of them, or to the release image registry, would carry malicious or broken code to every live client instance at the next release, without any per-client review step.
+`master_template`, `blank_client_template` and the project's `{slug}-deploy` repository together make the release image that every client instance runs — per [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) and [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md). Unauthorized or unreviewed write access to any of them, or to the release image registry, would carry malicious or broken code to every live client instance at the next release, without any per-client review step.
 
 ## Security Requirement
 
@@ -15,7 +15,7 @@ Write access to `master_template`, `blank_client_template` and `{slug}-deploy` i
 
 ## Approved Pattern
 
-Development happens in App 1; pushing App 1's tagged release into `master_template` (Step 42) is a deliberate, manual action by the developer, per `[[spec-five-app-architecture-model]]`'s Update Deployment Model. High-risk releases use a staged rollout — a subset of clients moved to the release image first.
+Development happens in App 1; pushing App 1's tagged release into `master_template` (Step 42) is a deliberate, manual action by the developer, per [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)'s Update Deployment Model. High-risk releases use a staged rollout — a subset of clients moved to the release image first.
 
 ## Prohibited Pattern
 
@@ -31,7 +31,7 @@ Attempt a push to `master_template`'s published branch with an agent's credentia
 
 ## Authoritative Sources
 
-- `[[spec-five-app-architecture-model]]` — Update Deployment Model
+- [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) — Update Deployment Model
 
 ## Known Exceptions
 

@@ -1,7 +1,7 @@
 ---
 title: "spec-client-billing"
 doc-id: "mb-bc4cc414"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 # Mybizz — Client Billing (Specification)
 
@@ -24,6 +24,9 @@ updated: "2026-12-13"
 - Mybizz's reference currency is the pound sterling (GBP). Mybizz's prices, revenue, margins and books are stated in GBP.
 - Every supplier cost is stated in GBP. Ubicloud, Amazon Web Services and Groq bill in US dollars, and Hetzner in euros; their costs are converted at Mybizz's planning rates of **$1 = £0.745** and **€1 = £0.834**. These planning rates are the only exchange rates used in Mybizz's documents.
 - Paddle pays Mybizz out in GBP.
+- A client pays a fixed price in its market's currency: GBP in the United Kingdom, USD in the United States, CAD in Canada, EUR in the European Union. Each Paddle price is set in GBP, with one price override per other market currency: the price's `unit_price_overrides`, each a list of `country_codes` and a `unit_price` (`amount`, `currency_code`), set in Paddle's dashboard (Catalog, the product, the price, country-specific prices) or through the API. Paddle shows a customer the override for its country before any automatic conversion ([Paddle: localized pricing](https://developer.paddle.com/build/products/offer-localized-pricing)).
+- Mybizz's public pricing page shows each visitor the price for its country with Paddle.js `Paddle.PricePreview()`: the page loads `https://cdn.paddle.com/paddle/v2/paddle.js`, starts Paddle with Mybizz's client-side token, and asks for the prices by price ID; Paddle finds the visitor's country from its IP address. The script runs in the browser and needs no server ([Paddle: PricePreview](https://developer.paddle.com/paddlejs/methods/paddle-pricepreview)).
+- Paddle's sandbox confirms, before launch, that the checkout charges each override's exact amount and that the overrides and the pricing-page script cost nothing beyond Paddle's fee in section 3; Paddle's documentation does not state either.
 
 ---
 

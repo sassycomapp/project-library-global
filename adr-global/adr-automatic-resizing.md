@@ -1,7 +1,7 @@
 ---
 title: "adr-automatic-resizing"
 doc-id: "mb-9773fcc7"
-updated: "2026-11-17"
+updated: "2026-12-14"
 ---
 # Automatic Resizing
 
@@ -17,7 +17,7 @@ Each client instance runs in its own 1 GiB container on a Mybizz Hetzner applica
 
 ## Decision
 
-1. **Container resize.** When a client's container passes 80% memory use, App 5 raises that container from 1 GiB to 2 GiB through the server's provisioning runner; the container then takes two places on its server. 2 GiB is the largest container size App 5 may choose. A 2 GiB container that passes 80% memory use is not raised further: App 5 sends David an immediate message.
+1. **Container resize.** When a client's container passes 80% memory use, App 5 raises that container from 1 GiB to 2 GiB through the server's provisioning runner; the container then takes two places on its server. 2 GiB is the largest container size App 5 may choose. A 2 GiB container that passes 80% memory use is not raised further: App 5 sends David an immediate message. An Enterprise client's container has a fixed 8 GiB on the client's own dedicated server and is never resized ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md), Enterprise).
 
 2. **Database stages.** The Ubicloud service has a standby throughout, and grows in three stages with the number of active clients of every Mybizz business together:
 

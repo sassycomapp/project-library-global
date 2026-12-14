@@ -1,7 +1,7 @@
 ---
 title: "no_cross_project_filesystem_access_by_default"
 doc-id: "mb-9a9b54d6"
-updated: "2026-10-30"
+updated: "2026-12-14"
 ---
 # Rule: No Cross-Project Filesystem Access by Default
 
@@ -16,8 +16,8 @@ that specific folder.
 
 The current project is the current working directory's folder, with one
 case of its own:
-- An agent opened in a repository of a business — `{slug}-app{n}`,
-  `{slug}-project-library` or `{slug}-project-context`, opened through its
+- An agent opened in a repository of a business — `{slug}-app{n}`
+  or `{slug}-project-library`, opened through its
   link `/home/dev-p/projects/{repo}` — is in that business's project. Its
   project is the whole business folder, `/mnt/c/dev/dev-{slug}/`, reached by
   its real path or by any of the business's links under

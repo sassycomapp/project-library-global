@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-design"
-updated: "2026-12-13"
+updated: "2026-12-14"
 doc-id: "mb-d1fbfa7e"
 ---
 # Mybizz Project Suite — Design
@@ -39,7 +39,7 @@ doc-id: "mb-d1fbfa7e"
 
 1. **One PDLF instance per application.** Each application is built by its own PDLF run in its own Claude session. A session writes only to its own application's repositories.
 2. **At most two builds at once:** Mybizz-CS and Mybizz-FDA. Two keeps every build reviewable by David and within the token budget.
-3. **Mybizz-CS resumes first.** It applies its schema migration (`schema-migration-log.md`, rows of 2026-12-08 and 2026-12-11), then continues its PDLF run where it stopped. Each global feature it finishes, with its tests passing, becomes the reference code for that feature.
+3. **Mybizz-CS resumes first.** It re-runs its PDLF run from Step 12, because the Step 12 to 22 outputs predate the suite design: David reopens `concept-locked` and `domain-locked`, and the orchestrator re-runs Steps 12 to 22 by the re-run procedure of PDLF Step 1 (`a01-reference.md`, section 6); Step 11 stands. After Step 22 it applies its schema migration (`schema-migration-log.md`, rows of 2026-12-08, 2026-12-11 and 2026-12-13, as the re-run left them; `pdlf-todo.md` A6), then continues at Step 23. Each global feature it finishes, with its tests passing, becomes the reference code for that feature.
 4. **Mybizz-FDA runs alongside.** It enters PDLF at Step 3 and builds its own features (FDA-01 to FDA-07) at once, because they depend on no other application. It builds each global feature after Mybizz-CS has finished that feature, by copying Mybizz-CS's code into its own App 1 and reducing it to the form `mb-1-fda-concept.md` states. No code is shared at runtime.
 5. **Mybizz-Ecom starts when Mybizz-CS is complete**, taking the common part and the selling module from Mybizz-CS's code in the same way. **Mybizz-Subs starts when Mybizz-Ecom is complete**, because it also takes shipping (G-42) from Mybizz-Ecom.
 6. **One home for every global change.** A build that finds a global design must change writes the change to `project-library-global` first (feature register, suite design, schema), as one change at a time, then applies it to its own application. Every other application takes the change at its next release. Once any client instance is live, schema changes are additive only (section 4).

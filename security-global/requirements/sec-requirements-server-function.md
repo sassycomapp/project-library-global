@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-server-function"
 doc-id: "mb-db1f93bd"
-updated: "2026-10-20"
+updated: "2026-12-14"
 ---
 # Requirement — New Server Function
 
@@ -15,10 +15,10 @@ A new server function is written without the baseline security checks any functi
 
 Before a new server function handling application data is considered complete, all of the following are explicitly true:
 
-1. It carries the RBAC decorator appropriate to the roles allowed to call it, per `[[spec-security]]` §1.
-2. If it returns or modifies role-scoped data, its scope is derived server-side, per `[[sec-server-side-authority]]` and `[[sec-broken-access-control-within-instance]]` — never from a client-supplied identifier, unless the calling role is explicitly permitted broader access.
-3. If it reads a secret, it reads it via `get_vault_secret()`, never hardcoded, per `[[spec-vault-system]]`.
-4. Any exception handler within it does not log the raw exception if the function touches a secret, per `[[sec-secret-exposure-response]]`.
+1. It carries the RBAC decorator appropriate to the roles allowed to call it, per [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) §1.
+2. If it returns or modifies role-scoped data, its scope is derived server-side, per [[[default:security-global/principles/sec-server-side-authority]]](C:/dev/project-library-global/security-global/principles/sec-server-side-authority.md) and [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md) — never from a client-supplied identifier, unless the calling role is explicitly permitted broader access.
+3. If it reads a secret, it reads it via `get_vault_secret()`, never hardcoded, per [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md).
+4. Any exception handler within it does not log the raw exception if the function touches a secret, per [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md).
 
 ## Approved Pattern
 
@@ -30,7 +30,7 @@ Marking a server function complete because it runs correctly in the happy-path c
 
 ## Implementation Guidance
 
-This requirement is the concrete, checkable form of `[[sec-ai-agent-introduced-vulnerabilities]]`'s own general warning — a specific checklist, not just an abstract caution.
+This requirement is the concrete, checkable form of [[[default:security-global/threat-models/sec-ai-agent-introduced-vulnerabilities]]](C:/dev/project-library-global/security-global/threat-models/sec-ai-agent-introduced-vulnerabilities.md)'s own general warning — a specific checklist, not just an abstract caution.
 
 ## Verification Requirements
 
@@ -39,7 +39,7 @@ For each new server function touching application data, confirm items 1–4 expl
 ## Authoritative Sources
 
 - `mb-sentinel-review` step-intensity table — Step 35
-- `[[sec-server-side-authority]]`, `[[sec-broken-access-control-within-instance]]`, `[[spec-vault-system]]`, `[[sec-secret-exposure-response]]`
+- [[[default:security-global/principles/sec-server-side-authority]]](C:/dev/project-library-global/security-global/principles/sec-server-side-authority.md), [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md), [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md), [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md)
 
 ## Known Exceptions
 
