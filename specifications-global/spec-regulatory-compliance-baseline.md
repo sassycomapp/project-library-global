@@ -1,7 +1,7 @@
 ---
 title: "spec-regulatory-compliance-baseline"
 doc-id: "mb-6f1553b6"
-updated: "2026-12-09"
+updated: "2026-12-15"
 ---
 # Mybizz — Regulatory Compliance Baseline (Specification)
 
@@ -88,7 +88,7 @@ On client offboarding, all the client's data is written to the client's own R2 b
 **Post-handover:**
 - All client data is removed from the platform
 - No backup copies are retained beyond standard backup rotation window
-- Offboarding is logged with timestamp, operator identity, and confirmation of data removal
+- Offboarding is logged with timestamp, the identity of the Mybizz user who did it, and confirmation of data removal
 
 **Legal basis:** Article 20 of the UK GDPR and of the EU GDPR (right to data portability). The procedure ensures clients can take their data to another
 provider without platform lock-in.

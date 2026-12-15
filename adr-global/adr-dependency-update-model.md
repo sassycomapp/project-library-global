@@ -1,7 +1,7 @@
 ---
 title: "adr-dependency-update-model"
 doc-id: "mb-bf8aa7d8"
-updated: "2026-12-12"
+updated: "2026-12-15"
 ---
 # `dependency-update-model` ADR — Dependency Update Model
 
@@ -27,7 +27,7 @@ Every client instance runs the release image: the Anvil App Server with App 3, A
 | App 2 — `master_template` | Published dependency | The developer pushes App 1's tagged release into App 2's repository (Step 42) |
 | App 3 — `blank_client_template` | The client app | Its table definitions carry the released schema |
 | App 4 — each client instance | Runs the release image | App 5's Release action |
-| App 5 — `mb-5-mgmt` | Platform operator tooling | Its own repository |
+| App 5 — `mb-5-mgmt` | Mybizz management tooling | Its own repository |
 
 ### Update Flow
 

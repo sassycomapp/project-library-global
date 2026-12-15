@@ -1,7 +1,7 @@
 ---
 title: "adr-mybizz-management-visibility"
 doc-id: "mb-1962f48d"
-updated: "2026-12-14"
+updated: "2026-12-15"
 ---
 # `mybizz-management-visibility` ADR — mb-5-mgmt Visibility and Control
 
@@ -47,7 +47,7 @@ POST /management/plan-summary     → writes the plan, the next renewal preview 
 
 **Authentication:** Each request must include a Bearer token in the `Authorization` header. The token is validated against a value stored in the client instance's management configuration. Requests without a valid token are rejected with HTTP 403.
 
-**Triggered by:** mb-5-mgmt UI (operator actions) and on-demand checks.
+**Triggered by:** mb-5-mgmt UI (actions by Mybizz) and on-demand checks.
 
 ---
 
@@ -77,7 +77,7 @@ Master_template's server modules call this endpoint when key events occur. The c
 
 **Used for:** Proactive health monitoring across all client instances
 
-Each client instance runs a scheduled background task, every 15 minutes, that sends its health summary (the same content as `/management/health`) to mb-5-mgmt's event receiver, without blocking its own work. mb-5-mgmt never polls instances. It stores each heartbeat in its client registry table, and a client whose heartbeat is more than 30 minutes old triggers an operator alert. The heartbeat carries the client's database size and its AI and voice spend for the month.
+Each client instance runs a scheduled background task, every 15 minutes, that sends its health summary (the same content as `/management/health`) to mb-5-mgmt's event receiver, without blocking its own work. mb-5-mgmt never polls instances. It stores each heartbeat in its client registry table, and a client whose heartbeat is more than 30 minutes old triggers an alert to Mybizz. The heartbeat carries the client's database size and its AI and voice spend for the month.
 
 ---
 
@@ -187,7 +187,7 @@ mb-5-mgmt also keeps a `referrals` table, one row per referral: `referrer_id` an
 | Shared hub app | Single point of failure across all clients; all clients depend on hub availability |
 | Anvil Uplink | Designed for external Python processes connecting to Anvil; not Anvil-to-Anvil |
 | Dependency model (reverse) | mb-5-mgmt depending on client instances is architecturally inverted |
-| IDE log monitoring | Per-app only; not scalable; no alerting; operator must log in per app |
+| IDE log monitoring | Per-app only; not scalable; no alerting; each app must be signed into separately |
 
 ---
 

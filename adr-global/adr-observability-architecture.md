@@ -1,7 +1,7 @@
 ---
 title: "adr-observability-architecture"
 doc-id: "mb-d5da852f"
-updated: "2026-12-12"
+updated: "2026-12-15"
 ---
 # `observability-architecture` ADR — Observability Architecture
 
@@ -11,7 +11,7 @@ updated: "2026-12-12"
 
 ## Context
 
-The platform requires visibility into the health, activity, and status of up to 100 client instances from a single operator view. External monitoring tools (Prometheus, Grafana) were considered.
+The platform requires visibility into the health, activity, and status of up to 100 client instances from a single view in App 5. External monitoring tools (Prometheus, Grafana) were considered.
 
 ### The Platforms' Own Monitoring
 

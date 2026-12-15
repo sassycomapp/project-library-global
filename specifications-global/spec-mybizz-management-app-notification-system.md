@@ -1,7 +1,7 @@
 ---
 title: "spec-mybizz-management-app-notification-system"
 doc-id: "mb-631f063d"
-updated: "2026-12-12"
+updated: "2026-12-15"
 ---
 # `mybizz-management-app-notification-system` Spec — Platform-to-Client Notification Console
 
@@ -19,7 +19,7 @@ Built with mb-5-mgmt (App 5), before launch. Its provisioning step (§5) is part
 
 ## 2. Context
 
-You, as platform operator, need to communicate with your paying clients — billing notices, platform announcements, incident notifications, onboarding nudges. This is structurally distinct from a client's own outbound notifications to their members/customers (covered by [[[default:specifications-global/spec-mastertemplate-notification-system|Notification Engine for Client Instances]]](C:/dev/project-library-global/specifications-global/spec-mastertemplate-notification-system.md)): it must originate from a single point with visibility across all clients, which `mb-5-mgmt` is the only app positioned to have.
+Mybizz needs to communicate with its paying clients — billing notices, platform announcements, incident notifications, onboarding nudges. This is structurally distinct from a client's own outbound notifications to their members/customers (covered by [[[default:specifications-global/spec-mastertemplate-notification-system|Notification Engine for Client Instances]]](C:/dev/project-library-global/specifications-global/spec-mastertemplate-notification-system.md)): it must originate from a single point with visibility across all clients, which `mb-5-mgmt` is the only app positioned to have.
 
 `mb-5-mgmt` is **not** a dependency of client instances and client instances are **not** dependencies of it — there is no `app_tables` resolution path between them, unlike the `master_template` → client-instance relationship. Reaching a specific client instance's data from `mb-5-mgmt` therefore requires an explicit, authenticated network call, not an in-process function call. This spec treats that as a deliberate, structural boundary to be crossed narrowly and auditable — not a gap to be papered over.
 
@@ -39,7 +39,7 @@ Rather than build a second, separate notification-rendering system inside each c
 **Out of scope (v1):**
 - Any UI or logic for rendering the notification — that is `master_template`'s job, inherited by the client instance, not duplicated here
 - Two-way messaging (clients replying to the platform through this system) — a distinct feature, not specced here
-- SMS/push to the platform operator's own clients — email + in-app only, matching [[[default:specifications-global/spec-mastertemplate-notification-system|Notification Engine for Client Instances]]](C:/dev/project-library-global/specifications-global/spec-mastertemplate-notification-system.md)'s scope
+- SMS/push to Mybizz's own clients — email + in-app only, matching [[[default:specifications-global/spec-mastertemplate-notification-system|Notification Engine for Client Instances]]](C:/dev/project-library-global/specifications-global/spec-mastertemplate-notification-system.md)'s scope
 
 ---
 
@@ -114,7 +114,7 @@ This is `mb-5-mgmt`'s own send-side audit trail — deliberately separate from, 
 | `priority` | Text | |
 | `target_type` | Text | `single` \| `subset` \| `broadcast` |
 | `scheduled_for` | Date/Time | Nullable — immediate if empty |
-| `created_by` | Text | Which operator/admin sent it |
+| `created_by` | Text | Which Mybizz user sent it |
 | `created_at` | Date/Time | |
 
 The composed message itself, independent of per-client delivery status — lets you see what was sent without cross-referencing every `platform_delivery_logs` row.

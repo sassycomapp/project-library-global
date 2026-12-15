@@ -1,7 +1,7 @@
 ---
 title: "spec-mastertemplate-notification-system"
 doc-id: "mb-387d1b6b"
-updated: "2026-12-12"
+updated: "2026-12-15"
 ---
 # `mastertemplate-notification-system` Spec — Notification Engine for Client Instances
 
@@ -24,7 +24,7 @@ Every client instance needs a way to send notifications to its own members/custo
 
 `app_tables` calls inside `master_template` server modules resolve to the calling client instance's own Data Tables (confirmed, Test A). This means one shared notification engine, written once, produces fully data-isolated results per client with no per-client code and no per-client deployment step.
 
-This spec also reserves a second entry point (§6) so the same engine can receive notifications *from* the platform operator (via `mb-5-mgmt`, App 5) and render them through the identical in-app UI a client's own outbound notifications use — one rendering/delivery pipeline, two producers.
+This spec also reserves a second entry point (§6) so the same engine can receive notifications *from* Mybizz (via `mb-5-mgmt`, App 5) and render them through the identical in-app UI a client's own outbound notifications use — one rendering/delivery pipeline, two producers.
 
 The original source design this spec is derived from (`Notification-System-Design.md`) targets a 50M-DAU, Kafka/Redis-backed system. That design is not appropriate at this platform's scale or on Anvil's infrastructure. §5.4 states explicitly what was kept and what was deliberately dropped, and why.
 

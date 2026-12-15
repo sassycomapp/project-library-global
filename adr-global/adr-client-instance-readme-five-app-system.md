@@ -1,7 +1,7 @@
 ---
 title: "adr-client-instance-readme-five-app-system"
 doc-id: "mb-ed135450"
-updated: "2026-12-12"
+updated: "2026-12-15"
 ---
 # Mandatory README in Every Client Instance Documenting the Five-App System
 
@@ -17,7 +17,7 @@ Mybizz runs on a five-app architecture. Apps 1, 2, 3 and 5 are on Mybizz's Anvil
 2. **`master_template`** — the sole source of all server-side logic and UI forms for every client instance. Receives App 1's tagged releases, pushed in by the developer.
 3. **`blank_client_template`** — the client app. Contains the table definitions (see the project's authoritative-schema document), one startup module, the scheduled tasks, and `master_template` as a dependency. Zero server modules, zero forms.
 4. **`[client-name]-{vertical}`** — one per paying client: one container running the release image, with its own database. Nothing else.
-5. **`mb-5-mgmt`** — internal platform-operator tooling: provisioning, health monitoring, billing automation and release distribution.
+5. **`mb-5-mgmt`** — internal Mybizz management tooling: provisioning, health monitoring, billing automation and release distribution.
 
 App 3 therefore appears, on inspection, almost entirely empty: no forms, no server modules — only a startup module, table definitions, scheduled tasks and a dependency reference. All server-side logic and UI a client instance displays comes from `master_template`.
 

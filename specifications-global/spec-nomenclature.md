@@ -72,7 +72,7 @@ The parties, roles and every other term common to the Mybizz applications (clien
 | Term | Meaning |
 |---|---|
 | Mybizz | The brand, used in every product, document and message. |
-| Mybizz-Live Ltd | The United Kingdom company behind Mybizz; named wherever a legal party is named: agreements, Paddle, policies and invoices. |
+| Legal party | The party named wherever a legal party is named: agreements, Paddle, policies and invoices. Who the legal party is, is a business fact: [[[data-mybizz-mgt:business/mybizz-live/mybizz-live-business-plan]]](C:/data-mybizz-mgt/business/mybizz-live/mybizz-live-business-plan.md). |
 | mybizz.live | Mybizz's web domain. |
 | `mybizz` | The generic name of every folder and repository that serves no single project, such as `data-mybizz-mgt`, `C:\mybizz`, `mybizz-os-docs` and `mybizz-scripts`. |
 | Markets | The United States, Canada, the United Kingdom and the European Union. |
