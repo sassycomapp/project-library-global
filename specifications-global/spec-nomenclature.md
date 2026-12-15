@@ -1,7 +1,7 @@
 ---
 title: "spec-nomenclature"
 doc-id: "mb-a3648afc"
-updated: "2026-12-13"
+updated: "2026-12-15"
 ---
 # Nomenclature and Naming Conventions
 
@@ -51,7 +51,6 @@ Every folder in `project-library-global` has a matching local folder in each pro
 | Global | Local |
 |---|---|
 | `adr-global` | `adr-local` |
-| `checklists-global` | `checklists-local` |
 | `docs-standard-global` | `docs-standard-local` |
 | `policy-global` | `policy-local` |
 | `specifications-global` | `specifications-local` |

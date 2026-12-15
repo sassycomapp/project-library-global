@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-decisions"
-updated: "2026-12-13"
+updated: "2026-12-15"
 doc-id: "mb-e350d0b2"
 ---
 # Mybizz Project Suite — Decisions of Intent
@@ -76,13 +76,7 @@ The table-change check therefore stays: additive changes only, never breaking on
 
 ## 7. When Mybizz-Subs is built
 
-**Question:** the order of work places Mybizz-Subs after Mybizz-Ecom. Is that the intended order?
-
-**Recommended:** yes. Mybizz-Ecom is already partly scoped and shares the selling module with Mybizz-CS; Mybizz-Subs starts from nothing and adds Stripe Billing, a new area for the suite.
-
-**Settles:** section 3 of `mybizz-suite-design.md`.
-
-**Answer:** Folded into the build method, 2026-12-11. David's instruction: all four products are fully scoped and ready to build at the end of this task; Claude then decides the best method of building them, which may run several PDLF instances at once in separate Claude sessions (for example Mybizz-CS waiting while Mybizz-FDA is built). The method is set in section 3 of `mybizz-suite-design.md` at the end of phase (d).
+**Answer:** the order in which products are built or launched is a business decision, held in no development document. It never makes one product depend on another (`projects-learnings.md`, L14).
 
 ## 8. Subscription boxes sent by post
 

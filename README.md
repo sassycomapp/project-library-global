@@ -2,7 +2,7 @@
 
 title: "README"
 doc-id: "mb-a89ef3b2"
-updated: "2026-12-02"
+updated: "2026-12-15"
 
 ---
 
@@ -20,6 +20,7 @@ It is a reference library that every project reads from. It depends on nothing e
 | `docs-platform/`         | Platform-level explainer and provenance documents |
 | `docs-standard-global/`  | Document standards                                |
 | `policy-global/`         | Policies                                          |
+| `project-suite-scope/`   | Suite design, feature register and suite decisions |
 | `rules-cupcake-global/`  | Source rules for Cupcake                          |
 | `security-global/`       | Security documents                                |
 | `specifications-global/` | Specifications                                    |

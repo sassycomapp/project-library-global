@@ -1,6 +1,6 @@
 ---
 title: "stripe-reference"
-updated: "2026-12-13"
+updated: "2026-12-15"
 doc-id: "mb-29eb542f"
 ---
 
@@ -162,7 +162,7 @@ These columns join the authoritative schema ([[[default:docs-platform/authoritat
 | 11 | Notices in the five languages through the phrase files ([[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md)) | Phases 3–10 | Every notice key has five translations |
 | 12 | Unverified items of [[[default:docs-platform/stripe-learnings]]](C:/dev/project-library-global/docs-platform/stripe-learnings.md) section 3 checked in test mode | Phase 2 | Each item moved to verified or the design adjusted |
 
-Mybizz-CS builds this first; the template then carries it to Mybizz-Ecom.
+Each application that takes payments builds this in its own App 1, from this design.
 
 ## 7. Traceability
 

@@ -1,6 +1,6 @@
 ---
 title: "adr-shared-selling-module"
-updated: "2026-12-13"
+updated: "2026-12-15"
 doc-id: "mb-a01ffdfd"
 ---
 
@@ -36,7 +36,7 @@ Ratified
 - *Stripe documentation — Bank transfers* (customer-balance currencies by country; no Canadian-dollar account).
 
 ## Justification
-- Sharing Mybizz-Ecom's proven selling structure gives Mybizz-CS a catalogue, stock, counter sales and downloads without a second design, and keeps the common/trade rule intact. Three payment routes that are identical in every application and every zone keep one rule for the build and for `Clients`. The QR route gives every `Client` card payment at the counter without hardware or a native application. Bank transfers to the `Client`'s own account work the same way in the UK, the EU, the US and Canada.
+- One selling module, designed once in `project-library-global`, gives Mybizz-CS a catalogue, stock, counter sales and downloads without a second design, and keeps the common/trade rule intact. Three payment routes that are identical in every application and every zone keep one rule for the build and for `Clients`. The QR route gives every `Client` card payment at the counter without hardware or a native application. Bank transfers to the `Client`'s own account work the same way in the UK, the EU, the US and Canada.
 
 ## Related Documents
 - [[[default:adr-global/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/adr-global/adr-explicit-product-tax-code-per-catalog-item.md)

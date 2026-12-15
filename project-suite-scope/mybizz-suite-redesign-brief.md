@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-redesign-brief"
-updated: "2026-12-11"
+updated: "2026-12-15"
 doc-id: "mb-73dd9fce"
 ---
 # Mybizz Project Suite Redesign — Brief
@@ -21,10 +21,10 @@ Claude may create the `mb-2-subs-project-library` git repository when it is need
 
 | Slug | Name | State |
 |---|---|---|
-| `mb-1-fda` | Mybizz-FDA, Mybizz Front Desk Assistant (AI front desk) | Scoped. Launches first. |
+| `mb-1-fda` | Mybizz-FDA, Mybizz Front Desk Assistant (AI front desk) | Scoped. |
 | `mb-2-subs` | Mybizz-Subs, Mybizz Subscriptions Platform | Not started; scoped from nothing. |
-| `mb-3-cs` | Mybizz-CS, Mybizz Consulting and Services | In development. Built to completion first, then shelved; launches after Mybizz-FDA. |
-| `mb-4-ecom` | Mybizz-Shop, Mybizz e-commerce platform | Partly scoped. Developed after Mybizz-CS launches. |
+| `mb-3-cs` | Mybizz-CS, Mybizz Consulting and Services | In development. |
+| `mb-4-ecom` | Mybizz-Shop, Mybizz e-commerce platform | Partly scoped. |
 
 `mb-1-edu` was replaced by `mb-1-fda`. `mb-5-hosp` is discontinued.
 
