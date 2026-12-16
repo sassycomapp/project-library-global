@@ -55,7 +55,7 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 | f-016 | CRM: contacts, leads and lead stages | `shared-f-016` | ✔ | ✔ | ✔ | ✔ |
 | f-017 | Sales pipeline, companies and quotes | `shared-f-017` | | ✔ | ✔ | ✔ |
 | f-018 | Email on Amazon SES: forwarding mode and domain mailboxes with a team inbox | `shared-f-018` | | | | |
-| f-018.1 | Email forwarding mode: enquiries forwarded to a unique inbound address | `shared-f-018` | ✔ | ✔ | ✔ | ✔ |
+| f-018.1 | Email forwarding mode: enquiries forwarded to a unique inbound address | `shared-f-018` | ✔ | | | |
 | f-018.2 | Email sent from the client's verified domain through Amazon SES | `shared-f-018` | ✔ | ✔ | ✔ | ✔ |
 | f-018.3 | Domain mailboxes with a team inbox | `shared-f-018` | | ✔ | ✔ | ✔ |
 | f-019 | Marketing email: sequences and broadcasts | `shared-f-019` | | ✔ | ✔ | ✔ |

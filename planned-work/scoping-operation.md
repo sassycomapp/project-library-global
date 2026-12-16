@@ -27,7 +27,7 @@ Every product and every feature of the Mybizz suite is scoped to [[[default:docs
 | Stage | Work | Done when | Status |
 |---|---|---|---|
 | 0 | Foundations: the feature organisation standard, the register, feature folders, schema split, names, screens and tickets in PDLF; this record; the scoping procedure and `plan-feature` | The scoping procedure and `plan-feature` are approved and in place | done 2026-12-16 |
-| 1 | Each product rescoped, in this order: `mb-3-cs`, `mb-1-fda`, `mb-2-subs`, `mb-4-ecom` | For each product: its concept matches the suite design; its register column is confirmed by David; its library holds no feature content outside its feature folders, other than facts about the product as a whole; no old numbers, `ui\` folders or schema scope files remain | pending |
+| 1 | Each product rescoped, in this order: `mb-3-cs`, `mb-1-fda`, `mb-2-subs`, `mb-4-ecom` | For each product: its concept holds only facts about the product as a whole and matches the suite design; business content is in `data-mybizz-mgt` (learning L11); its register column is checked by Claude against the suite design and the product's concept, with any question of intent put to David; the material of any PDLF run made before the feature organisation standard is retired to Git history (schema scope files, per-form screens, tickets, step outputs), with the commit that holds it recorded; descriptions of shared features in its living documents carry the new numbers and stay until stage 3 replaces them (open issue 1) | pending |
 | 2 | `mb-5-mgmt` scoped, including how it works with each product | Its concept and features are scoped; its features are in the register with their own numbers and a Mgmt column; every global feature that serves Mgmt names what Mgmt needs from it | pending |
 | 3 | Every shared feature designed once (f-001 to f-042), in register order unless a dependency says otherwise | Every shared feature passes the done test of [[[default:docs-standard-global/docstd-feature-scoping]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-scoping.md); every project document's description of a shared feature is replaced by a pointer or an adaptation; the schema is complete | pending |
 | 4 | Every project feature scoped (f-043 to f-069), one product at a time | Every project feature passes the done test of [[[default:docs-standard-global/docstd-feature-scoping]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-scoping.md) | pending |
@@ -37,7 +37,7 @@ Every product and every feature of the Mybizz suite is scoped to [[[default:docs
 
 | Product | Stage 1 | Stage 4 | Notes |
 |---|---|---|---|
-| `mb-3-cs` | next | pending | Out of step: old numbers, `ui\`, schema scope file, PDLF run at Step 12; `planned-work\rerun-from-step-12.md` in its library |
+| `mb-3-cs` | next | pending | Its first PDLF run (Steps 3 and 11 to 22 complete) predates the standard and is retired in stage 1; `mb-3-cs` starts PDLF again as a new run when the build stage begins (decision 15). `planned-work\rerun-from-step-12.md` in its library is replaced accordingly |
 | `mb-1-fda` | pending | pending | |
 | `mb-2-subs` | pending | pending | |
 | `mb-4-ecom` | pending | pending | |
@@ -134,12 +134,13 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | 2 | `mb-5-mgmt` has no features in the register and no register column | Stage 2 | 2 |
 | 3 | `adr-business-insurance.md` and `adr-company-compliance.md` in `adr-global` are business documents (learning L11) and belong in `data-mybizz-mgt\business\` | David's approval of the move | outside the stages |
 | 4 | The live DNS records `mb-3-cs-app5` and `mb-4-ecom-app5` in Cloudflare still carry the old App 5 name; the documents name them as they are | David's decision to rename them in Cloudflare | outside the stages |
+| 5 | PDLF has no procedure to retire an earlier run of a project when the project starts again as a new run (its ledger rows; `a01-explainer` says a run resumes and never restarts) | A PDLF change before `mb-3-cs`'s new run starts | build stage |
 
 ## 7. Current position and next action
 
 **Position:** stage 0 is done (2026-12-16). The feature organisation standard, the feature register, 36 shared and 28 project feature folders, the schema split into feature `schema.md` files, the names Mgmt and Ecom, screens and tickets in PDLF, this record, [[[default:docs-standard-global/docstd-feature-scoping]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-scoping.md) and the `plan-feature` command are in place. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** start stage 1 with `mb-3-cs`. Read its library (concept, architecture reference, `planned-work\rerun-from-step-12.md`, PDLF ledger state), list what is out of step against the stage 1 done test, decide re-run from Step 12 or restart, and present the `mb-3-cs` rescoping change list to David, with any intent questions.
+**Next action:** stage 1 with `mb-3-cs`, to the corrected stage 1 done test and decision 15: present one change list that (1) retires the first run's material to Git history, recording the commit; (2) moves the business content of the concept and Mybizz's own client agreements in `legal-local` to `data-mybizz-mgt` (learning L11, no question needed); (3) renumbers the shared-feature descriptions in the living documents; (4) replaces `rerun-from-step-12.md`. The `mb-3-cs` register column was checked on 2026-12-16 against the suite design and its concept; the one error found, email forwarding mode (f-018.1) ticked for every product, was corrected to Mybizz-FDA only, as suite design section 5.3 and correction 4.3 set out.
 
 ## 8. Deviations
 
