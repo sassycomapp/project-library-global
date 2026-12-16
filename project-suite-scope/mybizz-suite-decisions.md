@@ -151,3 +151,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-031.6; `recurring_series` in `mb-1-fda-schema-scope.md`.
 
 **Answer:** Mybizz-CS and Mybizz-FDA, 2026-12-13.
+
+## 14. Order of the scoping operation
+
+**Question:** In what order are the products, `mb-5-mgmt` and the features scoped?
+
+**Recommended:** the four products first, starting with `mb-3-cs`; then `mb-5-mgmt`, because many shared features serve it; then every shared feature, designed once; then each product's own features, because they build on the shared features. One product or one feature per session.
+
+**Settles:** the stages of `planned-work/scoping-operation.md`.
+
+**Answer:** Agreed, 2026-12-16.

@@ -1,0 +1,148 @@
+---
+title: "scoping-operation"
+updated: "2026-12-16"
+doc-id: "mb-46d1a85b"
+---
+# Scoping operation
+
+The one record of the Mybizz scoping operation: what it is for, its stages, the status of every stage and feature, open issues, deviations and the next action. A Claude Code session that resumes the operation reads this file first, then the documents it names. It is updated as work is done, never afterwards.
+
+- **Why it waits:** it is in progress; each stage waits on the one before it.
+- **Released by:** each stage's done test below.
+
+## 1. Objective
+
+Every product and every feature of the Mybizz suite is scoped to [[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md) and [[[default:docs-standard-global/docstd-feature-scoping]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-scoping.md), so each product can be built through PDLF from complete, consistent designs. This covers stages 1 to 3 of [[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 3. The fixed rules of the suite are in [[[default:project-suite-scope/mybizz-suite-redesign-brief]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-redesign-brief.md); feature numbers and which product uses which feature are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md).
+
+## 2. How the operation runs
+
+1. One product or one feature per session.
+2. Changes to this file (status, issues, handover) need no approval; they are reported to David at the end of each session.
+3. Every content change is approved once per unit of work (one product or one feature), as one change list naming every file and change.
+4. Questions of intent go to David in batches, each with Claude's recommended answer. Answers are recorded in [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md), never here.
+5. At the end of every session, section 7 is rewritten, then David runs `commit-all.sh`.
+
+## 3. Stages
+
+| Stage | Work | Done when | Status |
+|---|---|---|---|
+| 0 | Foundations: the feature organisation standard, the register, feature folders, schema split, names, screens and tickets in PDLF; this record; the scoping procedure and `plan-feature` | The scoping procedure and `plan-feature` are approved and in place | done 2026-12-16 |
+| 1 | Each product rescoped, in this order: `mb-3-cs`, `mb-1-fda`, `mb-2-subs`, `mb-4-ecom` | For each product: its concept matches the suite design; its register column is confirmed by David; its library holds no feature content outside its feature folders, other than facts about the product as a whole; no old numbers, `ui\` folders or schema scope files remain | pending |
+| 2 | `mb-5-mgmt` scoped, including how it works with each product | Its concept and features are scoped; its features are in the register with their own numbers and a Mgmt column; every global feature that serves Mgmt names what Mgmt needs from it | pending |
+| 3 | Every shared feature designed once (f-001 to f-042), in register order unless a dependency says otherwise | Every shared feature passes the done test of [[[default:docs-standard-global/docstd-feature-scoping]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-scoping.md); every project document's description of a shared feature is replaced by a pointer or an adaptation; the schema is complete | pending |
+| 4 | Every project feature scoped (f-043 to f-069), one product at a time | Every project feature passes the done test of [[[default:docs-standard-global/docstd-feature-scoping]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-scoping.md) | pending |
+| 5 | Consistency check across the four products | Every shared feature is used the same way by every product that uses it, or the difference is an adaptation; every register cell matches the feature folders | pending |
+
+## 4. Product status
+
+| Product | Stage 1 | Stage 4 | Notes |
+|---|---|---|---|
+| `mb-3-cs` | next | pending | Out of step: old numbers, `ui\`, schema scope file, PDLF run at Step 12; `planned-work\rerun-from-step-12.md` in its library |
+| `mb-1-fda` | pending | pending | |
+| `mb-2-subs` | pending | pending | |
+| `mb-4-ecom` | pending | pending | |
+| `mb-5-mgmt` | (stage 2) pending | — | |
+
+## 5. Feature status
+
+Status is one of: pending, in progress, scoped (passes the done test), blocked (with the reason in section 6).
+
+### 5.1 Shared features (stage 3)
+
+| No. | Feature | Folder | Status |
+|---|---|---|---|
+| f-001 | Accounts, roles and sign-in | `shared-f-001` | pending |
+| f-002 | The Vault | `shared-f-002` | pending |
+| f-003 | Registration, onboarding and setup wizard | `shared-f-003` | pending |
+| f-004 | Settings hub and business profile | `shared-f-004` | pending |
+| f-005 | Dashboard and analytics | `shared-f-005` | pending |
+| f-006 | Ease of use, tooltips, help videos and language | `shared-f-006` | pending |
+| f-007 | Help button, support tickets and feedback | `shared-f-007` | pending |
+| f-008 | Data, backups and history | `shared-f-008` | pending |
+| f-009 | Security and compliance | `shared-f-009` | pending |
+| f-010 | Design system | `shared-f-010` | pending |
+| f-011 | Hosting, with the Enterprise plan for platform applications | `shared-f-011` | pending |
+| f-012 | Mybizz management app (`mb-5-mgmt`) looks after the instance | `shared-f-012` | pending |
+| f-013 | Plan, billing and referrals | `shared-f-013` | pending |
+| f-014 | Demo and trial | `shared-f-014` | pending |
+| f-015 | Sample data | `shared-f-015` | pending |
+| f-016 | CRM | `shared-f-016` | pending |
+| f-017 | Sales pipeline, companies and quotes | `shared-f-017` | pending |
+| f-018 | Email on Amazon SES | `shared-f-018` | pending |
+| f-019 | Marketing email | `shared-f-019` | pending |
+| f-020 | Lead capture forms | `shared-f-020` | pending |
+| f-021 | Tasks, follow-up and automation | `shared-f-021` | pending |
+| f-022 | AI layer and assists | `shared-f-022` | pending |
+| f-023 | WhatsUp voice | `shared-f-023` | pending |
+| f-024 | Reviews and testimonials | `shared-f-024` | pending |
+| f-025 | Customer portal | `shared-f-025` | pending |
+| f-026 | Clause Builder, legal acknowledgement and consent records | `shared-f-026` | pending |
+| f-027 | Public website | `shared-f-027` | pending |
+| f-028 | Landing pages | `shared-f-028` | pending |
+| f-029 | Visual and media presentation | `shared-f-029` | pending |
+| f-030 | Blog and content | `shared-f-030` | pending |
+| f-031 | Booking and scheduling | `shared-f-031` | pending |
+| f-032 | Invoicing and payments | `shared-f-032` | pending |
+| f-033 | Tax by Stripe Tax Basic | `shared-f-033` | pending |
+| f-034 | System and display currencies | `shared-f-034` | pending |
+| f-035 | Built-in accounts and accounting exports | `shared-f-035` | pending |
+| f-036 | Stripe disputes | `shared-f-036` | pending |
+| f-037 | Consumer protection rule sets | `shared-f-037` | pending |
+| f-038 | Catalogue of physical and digital products | `shared-f-038` | pending |
+| f-039 | Stock | `shared-f-039` | pending |
+| f-040 | Orders and counter sales | `shared-f-040` | pending |
+| f-041 | Collection and digital downloads | `shared-f-041` | pending |
+| f-042 | Shipping by Easyship | `shared-f-042` | pending |
+
+### 5.2 Project features (stage 4)
+
+| No. | Feature | Folder | Status |
+|---|---|---|---|
+| f-043 | Knowledge, FAQs and saved replies | `mb-1-fda-f-043` | pending |
+| f-044 | Webchat channel | `mb-1-fda-f-044` | pending |
+| f-045 | Voice in webchat | `mb-1-fda-f-045` | pending |
+| f-046 | WhatsApp channel | `mb-1-fda-f-046` | pending |
+| f-047 | SMS channel | `mb-1-fda-f-047` | pending |
+| f-048 | Enquiry handling | `mb-1-fda-f-048` | pending |
+| f-049 | Approval modes and action queue | `mb-1-fda-f-049` | pending |
+| f-050 | Membership plans | `mb-2-subs-f-050` | pending |
+| f-051 | Recurring billing by Stripe Billing, with Direct Debit for memberships | `mb-2-subs-f-051` | pending |
+| f-052 | Member access | `mb-2-subs-f-052` | pending |
+| f-053 | Website layouts for membership businesses | `mb-2-subs-f-053` | pending |
+| f-054 | Service catalogue | `mb-3-cs-f-054` | pending |
+| f-055 | Orders for delivered work | `mb-3-cs-f-055` | pending |
+| f-056 | Session packages | `mb-3-cs-f-056` | pending |
+| f-057 | Time tracking | `mb-3-cs-f-057` | pending |
+| f-058 | Website layouts for consulting and service businesses | `mb-3-cs-f-058` | pending |
+| f-059 | Pricing and price lists | `mb-4-ecom-f-059` | pending |
+| f-060 | Cart | `mb-4-ecom-f-060` | pending |
+| f-061 | Checkout | `mb-4-ecom-f-061` | pending |
+| f-062 | Storefront | `mb-4-ecom-f-062` | pending |
+| f-063 | Returns and refunds of shipped goods | `mb-4-ecom-f-063` | pending |
+| f-064 | Discounts | `mb-4-ecom-f-064` | pending |
+| f-065 | Delivery zones | `mb-4-ecom-f-065` | pending |
+| f-066 | Product feeds to Google Shopping, Facebook, Instagram and TikTok | `mb-4-ecom-f-066` | pending |
+| f-067 | Gift cards | `mb-4-ecom-f-067` | pending |
+| f-068 | Returns Policy and Delivery Policy clauses | `mb-4-ecom-f-068` | pending |
+| f-069 | Website layouts for shops | `mb-4-ecom-f-069` | pending |
+
+## 6. Open issues
+
+| # | Issue | Released by | Stage |
+|---|---|---|---|
+| 1 | Project documents still describe shared features (for example sections of the `mb-1-fda` architecture reference) | Stage 3, feature by feature | 3 |
+| 2 | `mb-5-mgmt` has no features in the register and no register column | Stage 2 | 2 |
+| 3 | `adr-business-insurance.md` and `adr-company-compliance.md` in `adr-global` are business documents (learning L11) and belong in `data-mybizz-mgt\business\` | David's approval of the move | outside the stages |
+| 4 | The live DNS records `mb-3-cs-app5` and `mb-4-ecom-app5` in Cloudflare still carry the old App 5 name; the documents name them as they are | David's decision to rename them in Cloudflare | outside the stages |
+
+## 7. Current position and next action
+
+**Position:** stage 0 is done (2026-12-16). The feature organisation standard, the feature register, 36 shared and 28 project feature folders, the schema split into feature `schema.md` files, the names Mgmt and Ecom, screens and tickets in PDLF, this record, [[[default:docs-standard-global/docstd-feature-scoping]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-scoping.md) and the `plan-feature` command are in place. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+
+**Next action:** start stage 1 with `mb-3-cs`. Read its library (concept, architecture reference, `planned-work\rerun-from-step-12.md`, PDLF ledger state), list what is out of step against the stage 1 done test, decide re-run from Step 12 or restart, and present the `mb-3-cs` rescoping change list to David, with any intent questions.
+
+## 8. Deviations
+
+| Date | Deviation | Why |
+|---|---|---|
+| 2026-12-16 | Project features are scoped after the shared features (stage 4), not with their product in stage 1 | A project feature builds on the shared features, so designing them first avoids rework; agreed with David |
