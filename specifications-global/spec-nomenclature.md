@@ -186,9 +186,9 @@ Rules:
 
 **Data tables:** table names lowercase with underscores, no prefix; link columns `{table}_id` or the singular name of the target table; `created_at` on every table; `updated_at` on every table whose rows are edited after creation; `metadata` (Simple Object) on every core table, as [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md) common aspect 4 sets out.
 
-### 1.7 UI form folders
+### 1.7 Screen requirements
 
-Each form folder, `{slug}-project-library\ui\<package path>\<FormName>\`, mirrors the form's module path in `client_code` and holds exactly one file, the form's screen requirement, `<FormName>-requirement.md`, with front matter. The form's spec sheet is `{slug}-app1\theme\assets\docs\app1\<package path>\<FormName>.md`, without front matter, because it lives in the app.
+A form's screen requirement is one section of the `screens.md` of the feature that owns the form, headed by the form's name and naming its module path in `client_code` (`docstd-feature-organisation`, section 10). The form's spec sheet is `{slug}-app1\theme\assets\docs\app1\<package path>\<FormName>.md`, without front matter, because it lives in the app.
 
 ### 1.8 Planning units
 
