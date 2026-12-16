@@ -52,7 +52,7 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 
 | No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom |
 |---|---|---|---|---|---|---|
-| f-016 | CRM: contacts, leads and lead stages | `shared-f-016` | ✔ | ✔ | ✔ | ✔ |
+| f-016 | CRM: contacts, leads and lead stages | `shared-f-016` | A | ✔ | ✔ | ✔ |
 | f-017 | Sales pipeline, companies and quotes | `shared-f-017` | | ✔ | ✔ | ✔ |
 | f-018 | Email on Amazon SES: forwarding mode and domain mailboxes with a team inbox | `shared-f-018` | | | | |
 | f-018.1 | Email forwarding mode: enquiries forwarded to a unique inbound address | `shared-f-018` | ✔ | | | |

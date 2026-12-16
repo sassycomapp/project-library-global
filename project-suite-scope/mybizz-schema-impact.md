@@ -31,7 +31,7 @@ The changes the suite design made to `authoritative-schema.md`, and each product
 
 | Application | Tables applied | Scope document |
 |---|---|---|
-| Mybizz-FDA | 36 | `dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-schema-scope.md` |
+| Mybizz-FDA | 36 | none: tables applied whole (suite design section 4.2); retired, last held at `0e84ff2` |
 | Mybizz-Subs | 105 | `dev-mb-2-subs/mb-2-subs-project-library/docs-local/mb-2-subs-schema-scope.md` |
 | Mybizz-CS | 96 | none: tables applied whole (suite design section 4.2) |
 | Mybizz-Ecom | 99 | `dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-schema-scope.md` |
