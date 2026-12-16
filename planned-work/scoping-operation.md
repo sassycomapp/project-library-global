@@ -37,7 +37,7 @@ Every product and every feature of the Mybizz suite is scoped to [[[default:docs
 
 | Product | Stage 1 | Stage 4 | Notes |
 |---|---|---|---|
-| `mb-3-cs` | next | pending | Its first PDLF run (Steps 3 and 11 to 22 complete) predates the standard and is retired in stage 1; `mb-3-cs` starts PDLF again as a new run when the build stage begins (decision 15). `planned-work\rerun-from-step-12.md` in its library is replaced accordingly |
+| `mb-3-cs` | done 2026-12-16 | pending | The first PDLF run's material is retired to Git history (last commit holding it: `45ac144` in its library), including the three unapplied changes of `schema-migration-log.md`; business content and the three client agreements are in `data-mybizz-mgt\business\mybizz-cs\`; living documents carry the register's numbers; `planned-work\new-pdlf-run.md` holds the new run (decision 15) |
 | `mb-1-fda` | pending | pending | |
 | `mb-2-subs` | pending | pending | |
 | `mb-4-ecom` | pending | pending | |
@@ -135,12 +135,15 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | 3 | `adr-business-insurance.md` and `adr-company-compliance.md` in `adr-global` are business documents (learning L11) and belong in `data-mybizz-mgt\business\` | David's approval of the move | outside the stages |
 | 4 | The live DNS records `mb-3-cs-app5` and `mb-4-ecom-app5` in Cloudflare still carry the old App 5 name; the documents name them as they are | David's decision to rename them in Cloudflare | outside the stages |
 | 5 | PDLF has no procedure to retire an earlier run of a project when the project starts again as a new run (its ledger rows; `a01-explainer` says a run resumes and never restarts) | A PDLF change before `mb-3-cs`'s new run starts | build stage |
+| 6 | `project-template\legal-local` still holds Mybizz's own client agreements (learning L11), so every new project would inherit them | Stage 1 for `mb-1-fda`, the next product | 1 |
+| 7 | Each product's client-facing feature list in `data-mybizz-mgt\business\` (for example `mb-3-cs-feature-list.md`) repeats feature numbers held by the register, a second copy that can drift | Stage 5 consistency check | 5 |
+| 8 | `mb-3-cs-app1` still holds the first run's schema; the new run replaces it | `mb-3-cs`'s new PDLF run (decision 15) | outside the stages |
 
 ## 7. Current position and next action
 
-**Position:** stage 0 is done (2026-12-16). The feature organisation standard, the feature register, 36 shared and 28 project feature folders, the schema split into feature `schema.md` files, the names Mgmt and Ecom, screens and tickets in PDLF, this record, [[[default:docs-standard-global/docstd-feature-scoping]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-scoping.md) and the `plan-feature` command are in place. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stage 0 is done (2026-12-16). Stage 1 is done for `mb-3-cs` (2026-12-16); `mb-doc-check` reports no broken links. A corrected `AGENTS.md` for the `mb-3-cs` library waits in `C:\temp\mb-3-cs-agents\agents-md-draft.md` for David to put in place. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 1 with `mb-3-cs`, to the corrected stage 1 done test and decision 15: present one change list that (1) retires the first run's material to Git history, recording the commit; (2) moves the business content of the concept and Mybizz's own client agreements in `legal-local` to `data-mybizz-mgt` (learning L11, no question needed); (3) renumbers the shared-feature descriptions in the living documents; (4) replaces `rerun-from-step-12.md`. The `mb-3-cs` register column was checked on 2026-12-16 against the suite design and its concept; the one error found, email forwarding mode (f-018.1) ticked for every product, was corrected to Mybizz-FDA only, as suite design section 5.3 and correction 4.3 set out.
+**Next action:** stage 1 with `mb-1-fda`, to the stage 1 done test: read its library and PDLF ledger state, check its register column against the suite design and its concept, and present one change list, including open issue 6.
 
 ## 8. Deviations
 
