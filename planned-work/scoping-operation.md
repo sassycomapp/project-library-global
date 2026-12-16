@@ -19,7 +19,7 @@ Every product and every feature of the Mybizz suite is scoped to [[[default:docs
 1. One product or one feature per session.
 2. Changes to this file (status, issues, handover) need no approval; they are reported to David at the end of each session.
 3. Every content change is approved once per unit of work (one product or one feature), as one change list naming every file and change.
-4. Questions of intent go to David in batches, each with Claude's recommended answer. Answers are recorded in [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md), never here.
+4. Before any conflict or question goes to David, it is researched: GBrain `query` and `search` across all sources, then the canonical files they point to, the suite decisions and the suite corrections. Every technical point, and every point the documents already settle, is decided by Claude and stated in the change list. A question that reaches David states what was searched, what was found, and why the documents do not settle it; a question without that evidence breaks this rule. Questions of intent go to David in batches, each with Claude's recommended answer. Answers are recorded in [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md), never here.
 5. At the end of every session, section 7 is rewritten, then David runs `commit-all.sh`.
 
 ## 3. Stages
