@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-design"
-updated: "2026-12-15"
+updated: "2026-12-16"
 doc-id: "mb-d1fbfa7e"
 ---
 # Mybizz Project Suite — Design
@@ -21,7 +21,7 @@ doc-id: "mb-d1fbfa7e"
 ## 2. How the products relate
 
 1. **Four separate applications.** Each product is its own application, with its own design, its own five apps, its own client instances and its own release image. No application takes design, architecture or code from another, and the built applications share nothing at runtime.
-2. **One design.** `project-library-global` defines every global feature (`G-nn`) once. A product that uses a global feature builds that one design, in full or in the reduced form the features matrix states. A product's own features (`FDA-nn`, `SUB-nn`, `CS-nn`, `SHOP-nn`), and its own variations of a global feature, are defined in that product's project library; a variation is recorded there as an `adr-local`, and becomes global only when two or more products need it.
+2. **One design.** `project-library-global` defines every global feature (`G-nn`) once. A product that uses a global feature builds that one design, in full or in the reduced form the features matrix states. A product's own features (`FDA-nn`, `SUB-nn`, `CS-nn`, `SHOP-nn`), and its own adaptation of a global feature, are defined in that product's project library: the scope in `docs-local`, the specification in `specifications-local`. An adaptation becomes global only when two or more products need it. An `adr-local` records only a real architectural decision.
 3. **Common part and trade part.** In every product, the global features form the common part and the product's own features form the trade part. The trade part may use the common part; the common part never uses the trade part, and no common table links to a trade table.
 4. **Mybizz-FDA and Mybizz-CS.** Mybizz-FDA builds the global features it shares with Mybizz-CS (accounts, CRM, pipeline stages, email, lead capture, follow-up, booking, AI, Clause Builder) from their designs in `project-library-global`, in reduced form, plus its own channel and approval features. Because both build the same designs, a Mybizz-FDA client that moves to Mybizz-CS finds the same contacts, pipeline, booking and policies, and its data moves by the standard export and import.
 5. **The selling module** (G-38 to G-41: catalogue, stock, orders and counter sales, collection and downloads) is used by Mybizz-Subs, Mybizz-CS and Mybizz-Ecom. **Shipping** (G-42) is used by Mybizz-Subs (subscription boxes) and Mybizz-Ecom. Carts, the storefront and the other shop-only features stay in Mybizz-Ecom.
@@ -31,7 +31,13 @@ doc-id: "mb-d1fbfa7e"
 
 1. **One PDLF instance per application.** Each application is built by its own PDLF run in its own Claude session. A session writes only to its own application's repositories.
 2. **At most two builds at once.** Two keeps every build reviewable by David and within the token budget.
-3. **Scoping first.** All four products are scoped in full, and the one schema (section 4) is complete, before any application is built.
+3. **Order of scoping and building.** Work runs in six stages, each complete before the next starts:
+   1. The four products (`mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`) are scoped and designed, each in its own project library.
+   2. `mb-5-mgmt` is scoped as fully as possible, including how it works with each of the four products, because many global features serve App 5.
+   3. Every global feature is designed once in `project-library-global`, in the Projects-Global workspace, with its shared acceptance tests, and the one schema (section 4) is completed.
+   4. The four products are built, each from the global designs.
+   5. A standards audit in the Projects-Global workspace checks each product against the global designs and the shared acceptance tests, and checks the four products against each other.
+   6. `mb-5-mgmt`'s scope is adjusted from the audit findings, then `mb-5-mgmt` is built.
 4. **Every application builds from the global designs.** Each application builds every global feature it uses from that feature's one design in `project-library-global`, in its own App 1, in the form its concept states. No design or code passes from one application to another, or into the project template.
 5. **One home for every global change.** A build that finds a global design must change writes the change to `project-library-global` first (feature register, suite design, schema), as one change at a time, then applies it to its own application. Every other application takes the change at its next release. Once any client instance is live, schema changes are additive only (section 4).
 6. **Commits.** Each session leaves its repositories at a clean stopping point; David runs `commit-all.sh` only while no session is writing.
