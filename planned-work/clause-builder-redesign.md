@@ -5,7 +5,7 @@ doc-id: "mb-120fa4ee"
 ---
 # Clause Builder redesign
 
-**Amend the Clause Builder.** The Clause Builder is a custom component designed once in `project-library-global`; each application builds it, with its own adaptation written in its project library (scope in `docs-local`, specification in `specifications-local`). The approved design (2026-11-25) replaces the policy tables of Mybizz-CS (`privacy_policy`, `t_and_c`, `cookie_policy`) and Mybizz-Ecom (`returns_policy`, `delivery_policy`) with three tables.
+**Amend the Clause Builder.** The Clause Builder is part of the shared feature f-026, designed once in `shared-features/shared-f-026/`; a product's additions go in its `features/{slug}-f-026-a/` folder (`docstd-feature-organisation`). The approved design (2026-11-25) replaces the policy tables of Mybizz-CS (`privacy_policy`, `t_and_c`, `cookie_policy`) and Mybizz-Ecom (`returns_policy`, `delivery_policy`) with three tables.
 
 - **Design:**
   - `policies`: one row per policy (name, version, published date, page address, active).
@@ -19,6 +19,6 @@ doc-id: "mb-120fa4ee"
   2. `mb-4-ecom-f-068/schema.md` in the mb-4-ecom library: `returns_policy` and `delivery_policy` are replaced by the same three tables.
   3. `shared-features/shared-f-026/specification.md` and `shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md`: the design above.
   4. The rule that policies are published before go-live is removed from the legal spec, `pol-common-aspects-for-mybizz-anvil-applications.md`, `test-suite/ts-conformance-checks.md`, ticket 40, `GLOSSARY.md` and both design documents.
-  5. Screen requirements: `ClauseBuilder`, `PolicyEditorForm`; `PrivacyPolicyPage`, `TermsConditionsPage` and `CookiePolicyPage` become one `PolicyPage`; `FooterComponent` shows only published policies. `custom-component-requirements-matrix.md`, `DESIGN.md`, the SRS, ticket 12, `mb-3-cs-architecture-reference.md` and `adr-local/adr-schema-scope-reduction.md` follow the new tables.
-- **Why it waits:** a design change across three repositories that needs its own session. It is done before the mb-3-cs re-run from Step 12 (`mb-3-cs-project-library/planned-work/rerun-from-step-12.md`), because Step 12 reads these documents.
-- **Released by:** David opening the session for it.
+  5. Screens (written into f-026's `screens.md` by PDLF Step 22, `docstd-feature-scoping` section 2): `ClauseBuilder`, `PolicyEditorForm`; `PrivacyPolicyPage`, `TermsConditionsPage` and `CookiePolicyPage` become one `PolicyPage`; `FooterComponent` shows only published policies. `custom-component-requirements-matrix.md`, `DESIGN.md`, the SRS, ticket 12, `mb-3-cs-architecture-reference.md` and `adr-local/adr-schema-scope-reduction.md` follow the new tables.
+- **Why it waits:** the design is approved and is applied when f-026 is scoped, in stage 3 of the scoping operation (`scoping-operation.md`); the mb-3-cs material it names is handled by the mb-3-cs rescoping in stage 1. This file is the design's only home until then, and is deleted once f-026 is scoped.
+- **Released by:** f-026 reaching its turn in stage 3.

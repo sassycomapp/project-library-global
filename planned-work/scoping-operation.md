@@ -45,7 +45,7 @@ Every product and every feature of the Mybizz suite is scoped to [[[default:docs
 
 ## 5. Feature status
 
-Status is one of: pending, in progress, scoped (passes the done test), blocked (with the reason in section 6).
+Status is one of: pending, in progress, scoped (passes the done test), blocked (with the reason in section 6). A folder named here that does not exist yet is created when it first gets content.
 
 ### 5.1 Shared features (stage 3)
 
@@ -76,7 +76,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-023 | WhatsUp voice | `shared-f-023` | pending |
 | f-024 | Reviews and testimonials | `shared-f-024` | pending |
 | f-025 | Customer portal | `shared-f-025` | pending |
-| f-026 | Clause Builder, legal acknowledgement and consent records | `shared-f-026` | pending |
+| f-026 | Clause Builder, legal acknowledgement and consent records | `shared-f-026` | pending; apply the approved design in `clause-builder-redesign.md`, then delete that file |
 | f-027 | Public website | `shared-f-027` | pending |
 | f-028 | Landing pages | `shared-f-028` | pending |
 | f-029 | Visual and media presentation | `shared-f-029` | pending |
