@@ -1,7 +1,7 @@
 ---
 title: "docstd-business-requirements-document"
 doc-id: "mb-db640d1e"
-updated: "2026-12-10"
+updated: "2026-12-16"
 ---
 # {Project Name} — Business Requirements Document (BRD)
 
@@ -114,7 +114,7 @@ this document.
 **Anvil-specific prompts, address explicitly rather than leaving to be discovered later:**
 - Is this a single-instance app, or does it join the dependency-based multi-instance model
   (client instances tracking a template app)? This changes almost every downstream document.
-- Currency follows [[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md) in every Mybizz application:
+- Currency follows [[[default:shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md) in every Mybizz application:
   one system currency for the books; the storefront shows the system currency, one nominated currency, or the currency of the customer's region.
 - Single timezone per instance, UTC storage with display-time conversion — confirm this is
   the assumption, or state the deviation.

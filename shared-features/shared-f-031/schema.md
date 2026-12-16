@@ -1,0 +1,206 @@
+---
+title: "shared-f-031-schema"
+updated: "2026-12-16"
+doc-id: "mb-9b513ecc"
+---
+# shared-f-031 — Schema
+
+The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
+
+## f-031.1
+
+### `services`
+The service catalogue (f-054).
+
+| Column | Type | Notes |
+|---|---|---|
+| `service_id` | string | Unique id |
+| `name` | string | |
+| `slug` | string | Unique; public address `/services/{slug}` |
+| `description` | string | |
+| `category` | string | |
+| `pricing_model` | string | `duration` (time slots) / `unit` (delivered work, ordered, no slot) |
+| `price` | number | In the system currency, excluding tax |
+| `duration_minutes` | number | For `duration` services |
+| `hourly_rate` | number | Default rate for time entries, in the system currency |
+| `practitioners` | links → users | Practitioners who deliver the service |
+| `meeting_types` | simpleObject | List of `at_business` / `at_customer` / `video` / `phone` |
+| `travel_buffer_minutes` | number | Before and after a booking at the customer's location |
+| `buffer_minutes` | number | Kept free after every booking of the service |
+| `is_group` | bool | Booked by places in a group session |
+| `required_resources` | links → resources | A booking needs one of these free; empty = none needed |
+| `payment_option` | string | `full` / `deposit` / `on_the_day` / `invoice` |
+| `deposit_amount` | number | For `deposit`, in the system currency |
+| `tax_code` | string | Stripe tax code |
+| `free_cancel_hours` | number | Hours before start for free cancellation |
+| `refund_percentage` | number | Refunded after that point |
+| `no_show_forfeit_deposit` | bool | Default True |
+| `payment_terms_days` | number | For `invoice`; empty = `business_profile.default_payment_terms_days` |
+| `intake_schema_id` | link → booking_metadata_schemas | Intake form; empty = none |
+| `images` | simpleObject | List of image addresses |
+| `video_url` | string | Empty hides the video |
+| `video_type` | string | `youtube` / `vimeo` / `dailymotion` / `direct` |
+| `is_active` | bool | Only active services are public |
+| `from_price` | string | Price text as the client approves it, e.g. "from £300" |
+| `delivery_expectation` | string | |
+| `ideal_client` | string | |
+| `qualifying_questions` | simpleObject | List of strings |
+| `created_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
+| `metadata` | simpleObject | Client-level attributes (common aspect 4) |
+
+### `availability_rules`
+Weekly hours. A row with no practitioner is the business's opening hours.
+
+| Column | Type | Notes |
+|---|---|---|
+| `practitioner_id` | link → users | Empty = the business |
+| `day_of_week` | number | `0` Monday to `6` Sunday |
+| `start_time` | string | `HH:MM`, business time zone |
+| `end_time` | string | `HH:MM` |
+| `is_active` | bool | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
+
+### `availability_exceptions`
+Blocked dates and one-off changes. A row with no practitioner applies to the whole business.
+
+| Column | Type | Notes |
+|---|---|---|
+| `practitioner_id` | link → users | Empty = the business |
+| `exception_date` | date | |
+| `start_time` | string | `HH:MM`; empty = the whole day |
+| `end_time` | string | `HH:MM` |
+| `is_available` | bool | False = blocked |
+| `reason` | string | Shown on the calendar as the block's title |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
+
+### `booking_metadata_schemas`
+Intake forms.
+
+| Column | Type | Notes |
+|---|---|---|
+| `schema_name` | string | |
+| `booking_type` | string | `appointment` / `order` |
+| `field_definitions` | simpleObject | Fields, types, labels, required flags |
+| `is_active` | bool | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
+
+### `bookings`
+Appointments and group places (f-031).
+
+| Column | Type | Notes |
+|---|---|---|
+| `booking_id` | string | Unique id |
+| `booking_number` | string | `BK-{year}-{sequence}` |
+| `contact_id` | link → contacts | |
+| `service_id` | link → services | |
+| `practitioner_id` | link → users | |
+| `resource_id` | link → resources | The room or equipment reserved; empty = none |
+| `group_session_id` | link → group_sessions | For a group booking |
+| `places` | number | Places booked in a group session; `1` otherwise |
+| `customer_package_id` | link → customer_packages | When a package session is used |
+| `recurring_series_id` | link → recurring_series | When part of a recurring booking |
+| `lead_id` | link → leads | Mybizz-FDA: the lead the meeting was booked for |
+| `booking_type` | string | `appointment` / `group` |
+| `meeting_type` | string | `at_business` / `at_customer` / `video` / `phone` |
+| `customer_address` | simpleObject | For `at_customer` |
+| `call_link` | string | For `video` |
+| `status` | string | `pending` / `confirmed` / `completed` / `no_show` / `cancelled` |
+| `start_datetime` | datetime | |
+| `end_datetime` | datetime | |
+| `travel_before_minutes` | number | For `at_customer` |
+| `travel_after_minutes` | number | For `at_customer` |
+| `currency` | string | The display currency the customer pays in |
+| `total_price` | number | In `currency` |
+| `payment_option` | string | `none` (no charge: Mybizz-FDA meetings and free consultations) / `full` / `deposit` / `on_the_day` / `invoice` / `package` / `membership` (Mybizz-Subs booking allowance) |
+| `deposit_amount` | number | For `deposit`, in `currency` |
+| `payment_status` | string | `none` / `unpaid` / `deposit_paid` / `paid` / `pay_on_day` / `invoiced` / `package` / `membership` / `refunded` |
+| `hold_expires_at` | datetime | For `pending`: 15 minutes after creation |
+| `special_requests` | string | |
+| `metadata` | simpleObject | Intake form answers |
+| `source` | string | Where the customer came from (blog, landing page, social, direct) |
+| `reminder_24h_sent_at` | datetime | Set when sent, so it is sent once |
+| `reminder_1h_sent_at` | datetime | Set when sent |
+| `cancelled_at` | datetime | |
+| `google_event_id` | string | The event written to the practitioner's Google Calendar, when connected |
+| `invoice_ids` | links → invoice | Invoices issued for this record |
+| `payment_ids` | links → payments | Payments, refunds and chargebacks |
+| `credit_note_ids` | links → credit_notes | Credit Notes |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+
+Status lifecycle: `DESIGN.md`, Booking Status Lifecycle.
+
+## f-031.2
+
+### `calendar_connections`
+A team member's Google Calendar (f-031). Busy times block the team member's availability; bookings are written to the calendar. Tokens are in the Vault.
+
+| Column | Type | Notes |
+|---|---|---|
+| `user_id` | link → users | |
+| `google_calendar_id` | string | |
+| `connected` | bool | |
+| `sync_token` | string | Google's incremental sync token |
+| `watch_channel_id` | string | Google push-notification channel |
+| `watch_expires_at` | datetime | Renewed before expiry by a scheduled task |
+| `last_synced_at` | datetime | |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+
+## f-031.3
+
+### `group_sessions`
+Sessions of a group service (f-031, UF-07).
+
+| Column | Type | Notes |
+|---|---|---|
+| `service_id` | link → services | A service with `is_group` |
+| `practitioner_id` | link → users | |
+| `resource_id` | link → resources | Optional |
+| `start_datetime` | datetime | |
+| `end_datetime` | datetime | |
+| `place_limit` | number | |
+| `places_taken` | number | Updated in the same call as each booking and cancellation |
+| `location` | string | For an in-person session |
+| `call_link` | string | For an online session |
+| `status` | string | `scheduled` / `completed` / `cancelled` |
+| `created_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
+| `metadata` | simpleObject | Client-level attributes (common aspect 4) |
+
+## f-031.4
+
+### `resources`
+Rooms and equipment that can be booked (f-031).
+
+| Column | Type | Notes |
+|---|---|---|
+| `name` | string | |
+| `resource_type` | string | `room` / `equipment` |
+| `description` | string | |
+| `is_active` | bool | |
+| `created_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
+| `metadata` | simpleObject | Client-level attributes (common aspect 4) |
+
+## f-031.6
+
+### `recurring_series`
+A recurring booking's pattern (f-031).
+
+| Column | Type | Notes |
+|---|---|---|
+| `contact_id` | link → contacts | |
+| `service_id` | link → services | |
+| `practitioner_id` | link → users | |
+| `pattern` | string | `weekly` / `fortnightly` / `monthly` |
+| `start_date` | date | |
+| `end_date` | date | Empty = until cancelled |
+| `status` | string | `active` / `ended` / `cancelled` |
+| `created_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
+| `metadata` | simpleObject | Client-level attributes (common aspect 4) |

@@ -1,7 +1,7 @@
 ---
 title: "sec-email-service-trust-boundary"
 doc-id: "mb-c25dc5f1"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Email Service Trust Boundary
 
@@ -19,7 +19,7 @@ Amazon SES is the single email service of every Mybizz application, for every em
 
 ## Approved Pattern
 
-- The AWS access keys and the SES SMTP password are read only from the Vault, per [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) and [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md); mb-5-mgmt writes them, scoped to the client's own SES tenant and S3 prefix.
+- The AWS access keys and the SES SMTP password are read only from the Vault, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) and [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md); mb-5-mgmt writes them, scoped to the client's own SES tenant and S3 prefix.
 - A received email is read from the client's own S3 prefix only after its SNS notification has been validated.
 - The instance calls SES only through its one email service module.
 
@@ -46,7 +46,7 @@ Treat SES notifications with the same seriousness as payment webhooks. A bounce,
 - [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md) — Amazon SES, its flows and its Vault credentials
 - [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) §2.4, §2.5 — the SES endpoints and the shared webhook handler requirements
 - [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md) — `webhook_log` and dispatch
-- [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) — credential storage
+- [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) — credential storage
 
 ## Known Exceptions
 

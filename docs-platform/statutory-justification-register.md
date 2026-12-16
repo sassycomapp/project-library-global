@@ -1,17 +1,17 @@
 ---
 title: "statutory-justification-register"
 doc-id: "mb-e0057978"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz Architectural Decision Record (ADR) & Statutory Justification Register
 
 ## 1. Purpose & Governance Rules
 
-- **Document Role:** Canonical reference register supporting the *Master Implementation Plan: Mybizz Financial Management System* inside `project-library-global`. The register catalogues the ten ratified Financial ADRs in `adr-global/`: `adr-single-tenant-database-isolation-and-repository-hierarchy.md`, `adr-strict-one-way-schema-dependency.md`, `adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md`, `adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md`, `adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md`, `adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md`, `adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md`, `adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md`, `adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md`, and `adr-structured-b2b-e-invoicing-and-canonical-accounting-exports.md`.
+- **Document Role:** Canonical reference register supporting the *Master Implementation Plan: Mybizz Financial Management System* inside `project-library-global`. The register catalogues the ten ratified Financial ADRs in `adr-global/`: `adr-single-tenant-database-isolation-and-repository-hierarchy.md`, `adr-strict-one-way-schema-dependency.md`, `adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md`, `shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md`, `adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md`, `shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md`, `shared-features/shared-f-035/decisions/adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md`, `adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md`, `adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md`, and `adr-structured-b2b-e-invoicing-and-canonical-accounting-exports.md`.
 
 - **Credo:** Simple, secure, robust, fit for purpose.
 
-- **Terminology Rule:** No pronouns (`we`, `us`, `they`, `them`); every entry names the explicit actor or artifact (`Mybizz-Live`, `Client`, `Customer`, `Visitor`, `App1`, `App2`, `App3`, `App4`, `App5`, `project-library-global`).
+- **Terminology Rule:** No pronouns (`we`, `us`, `they`, `them`); every entry names the explicit actor or artifact (`Mybizz-Live`, `Client`, `Customer`, `Visitor`, `App1`, `App2`, `App3`, `App4`, `Mgmt`, `project-library-global`).
 
 - **Immutability Rule:** Any future modification to a ratified decision requires a formal superseding entry referencing the original Decision ID and statutory basis.
 
@@ -27,7 +27,7 @@ updated: "2026-12-13"
 
 ### adr-strict-one-way-schema-dependency.md: Strict One-Way Schema Dependency (Common-to-Trade Isolation)
 
-- **Decision:** Core financial tables (`exchange_rates`, `invoice`, `invoice_items`, `credit_notes`, `credit_note_items`, `payments`, `webhook_log`, `financial_audit_log`) reside in the common ledger layer of `App2` and contain zero foreign keys referencing vertical trade tables (`bookings`, `service_orders`, `customer_packages`, `shop_orders`, `carts`, `gift_cards`). Vertical tables hold upward link arrays (`invoice_ids`, `payment_ids`, `credit_note_ids`), and vertical order tables are explicitly disambiguated (`service_orders` vs. `shop_orders`).
+- **Decision:** Core financial tables (`exchange_rates`, `invoice`, `invoice_items`, `credit_notes`, `credit_note_items`, `payments`, `webhook_log`, `financial_audit_log`) reside in the common ledger layer of `App2` and contain zero foreign keys referencing vertical trade tables (`bookings`, `service_orders`, `customer_packages`, `sales_orders`, `carts`, `gift_cards`). Vertical tables hold upward link arrays (`invoice_ids`, `payment_ids`, `credit_note_ids`), and vertical order tables are explicitly disambiguated (`service_orders` vs. `sales_orders`).
 
 - **Authoritative Basis:** *IFRS Conceptual Framework* & *GAAP General Ledger / Subledger Isolation Principles* (domain-agnostic general ledger architecture).
 

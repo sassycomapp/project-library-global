@@ -1,13 +1,13 @@
 ---
 title: "sec-client-provisioning-security"
 doc-id: "mb-70793251"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Client Instance Provisioning Security
 
 ## Applicable Threat
 
-Provisioning a new client instance involves creating its container and database from the release image, and generating a real, unique management bearer token, `encryption_key` and two container keys, per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §2 and [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) §7. A flaw in this process — a reused token or key, a database user able to reach another client's database, a secret stored insecurely at generation time — compromises that client instance from its very first moment. App 5 reaches the platform through each server's provisioning runner and through Hetzner and Ubicloud API keys; a runner able to run any command, or a key with wider scope than its use, could harm every client.
+Provisioning a new client instance involves creating its container and database from the release image, and generating a real, unique management bearer token, `encryption_key` and two container keys, per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §2 and [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) §7. A flaw in this process — a reused token or key, a database user able to reach another client's database, a secret stored insecurely at generation time — compromises that client instance from its very first moment. Mgmt reaches the platform through each server's provisioning runner and through Hetzner and Ubicloud API keys; a runner able to run any command, or a key with wider scope than its use, could harm every client.
 
 ## Security Requirement
 
@@ -17,9 +17,9 @@ Each client instance's management token is uniquely generated at provisioning an
 
 Token generation and storage exactly as specified — unique per instance, encrypted at rest in both locations, never reused from a prior provisioning.
 
-**The provisioning runner.** A small Python service on each application server connects out to App 5 through Anvil Uplink, so no inbound port is opened for it. It exposes only fixed functions (create, release, resize, suspend, resume and remove an instance, approve a domain, report server health), each running fixed commands with checked arguments, and never a free-form command. Each server's Uplink key is held in App 5's Vault and on that server, readable only by the system administrator account.
+**The provisioning runner.** A small Python service on each application server connects out to Mgmt through Anvil Uplink, so no inbound port is opened for it. It exposes only fixed functions (create, release, resize, suspend, resume and remove an instance, approve a domain, report server health), each running fixed commands with checked arguments, and never a free-form command. Each server's Uplink key is held in Mgmt's Vault and on that server, readable only by the system administrator account.
 
-**Platform keys,** in App 5's Vault:
+**Platform keys,** in Mgmt's Vault:
 
 | Key | Scope | Used by |
 |---|---|---|

@@ -1,6 +1,6 @@
 ---
 title: "ts-method"
-updated: "2026-11-12"
+updated: "2026-12-16"
 doc-id: "mb-2fad9223"
 ---
 # Test Suite — Method
@@ -30,7 +30,7 @@ Every application is **designed and reviewed against OWASP ASVS 5.0 Level 2 prin
 |---|---|---|
 | Phishing-resistant sign-in for owners | Every user signs in with a second factor; the Owner of a client instance uses only a hardware key or the device's own passkey (FIDO2) | SC-02 |
 | Detailed audit trail | Price changes, refunds, role changes, exports, payment actions, gateway changes and Vault access each record who, what, when, before and after | SC-12 |
-| Separate planes | Customers, the client's staff and Mybizz's own administration (App 5) cannot reach each other's functions | SC-08 |
+| Separate planes | Customers, the client's staff and Mybizz's own administration (Mgmt) cannot reach each other's functions | SC-08 |
 | Independent testing | A threat model at Step 15; an independent penetration test before the first public launch, every year, and before an enterprise sale | DC-06, SC-16, SC-17 |
 | Secure development controls | Code review gate, static analysis (SAST), dynamic testing of the running app (DAST), dependency scanning, developer approval of every release | SC-15, ST-13, SC-18, RL-01 |
 | Fresh second factor for high-value actions | Vault, refunds above the set limit, role changes, exports, gateway and price changes | SC-03 |
@@ -84,7 +84,7 @@ The app's Users service must be switched on before the runtime can sign in a `TE
 - Each function is tested with valid input, its boundaries, empty and odd input, hostile input (the corpus in `conftest.py`) and, at Level 2, every role that must be refused.
 - Time is passed in as an input, so tests can set it. Money is whole cents.
 - Access tests are generated from the application's `access-matrix.yaml`.
-- Every outside service (gateways, email, storage, AI, App 5) sits behind one small module, so tests can replace it locally.
+- Every outside service (gateways, email, storage, AI, Mgmt) sits behind one small module, so tests can replace it locally.
 - Tests live in each app repository in `tests\logic\`, `tests\integration\` and `tests\security\`. Secrets come only from `.env`, which is never committed.
 
 ## 5. Evidence and findings

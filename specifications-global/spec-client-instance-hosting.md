@@ -1,7 +1,7 @@
 ---
 title: "spec-client-instance-hosting"
 doc-id: "mb-0a52a7a2"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz — Client Instance Hosting (Specification)
 
@@ -23,7 +23,7 @@ updated: "2026-12-13"
 - **Application servers:** Hetzner Cloud `CPX42` servers (x86, 8 vCPU, 16 GB memory), Ubuntu LTS, in Nuremberg (`nbg1`). Each Mybizz project has its own servers in its own Hetzner project. Mybizz runs Docker, Caddy and the provisioning runner on each server (section 7). Operating-system security updates install automatically, and a reboot an update needs happens in the Sunday 06:00 UK maintenance window. Hetzner's automatic server backups are on for every server.
 - **Database:** one Ubicloud managed PostgreSQL service in Germany, on Hetzner hardware, shared by every Mybizz project, with a standby from the first client. Ubicloud runs the database's patching, backups, point-in-time recovery and failover (section 4).
 - **Firewalls:** each server's Hetzner firewall allows ports 80 and 443 from anywhere and port 22 (SSH, key only) from the developer's addresses. The database's Ubicloud firewall accepts connections only from Mybizz's Hetzner servers.
-- **Web addresses and certificates:** Caddy, the web server on each application server, routes each client's domain to the client's container and obtains the domain's HTTPS certificate on demand, only for domains App 5 has approved (section 3).
+- **Web addresses and certificates:** Caddy, the web server on each application server, routes each client's domain to the client's container and obtains the domain's HTTPS certificate on demand, only for domains Mgmt has approved (section 3).
 - The demo instances (`demo.mybizz.live`, `try.mybizz.live`) run on Mybizz's Anvil Business account. The test client instance runs on Hetzner, as a client.
 
 ---
@@ -38,9 +38,9 @@ Each project's release image is defined in the project's deployment repository, 
 
 - One Docker container per client, named `[client-name]-{vertical}`, started from the release image with a memory limit of 1 GiB and restarted by Docker whenever it stops.
 - The start script caps the App Server's Java memory at 400 MB (`JAVA_TOOL_OPTIONS=-Xmx400m`). The rest of the container's memory is left for the Python processes that run the server code, the background tasks and the PDF building, so the container's memory use stays predictable.
-- The provisioning runner reports each container's memory use to App 5. Above 80%, App 5 raises that container's limit to 2 GiB through the runner and messages the developer. 2 GiB is the largest size App 5 chooses ([[[default:adr-global/adr-automatic-resizing]]](C:/dev/project-library-global/adr-global/adr-automatic-resizing.md)). The client keeps its address and its data.
+- The provisioning runner reports each container's memory use to Mgmt. Above 80%, Mgmt raises that container's limit to 2 GiB through the runner and messages the developer. 2 GiB is the largest size Mgmt chooses ([[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md)). The client keeps its address and its data.
 - **Places:** an application server holds 12 places. A 1 GiB container takes one place and a 2 GiB container takes two. The remaining memory serves the operating system, Docker, Caddy and the runner.
-- **Certificates:** Caddy asks the runner before it obtains a certificate for a domain, and the runner answers yes only for a domain App 5 has approved for one of that server's clients. A client domain proxied through Cloudflare passes the certificate check through Cloudflare.
+- **Certificates:** Caddy asks the runner before it obtains a certificate for a domain, and the runner answers yes only for a domain Mgmt has approved for one of that server's clients. A client domain proxied through Cloudflare passes the certificate check through Cloudflare.
 - Each container's output is kept by Docker, rotated at 10 MB with three files kept.
 
 ### App Server settings
@@ -55,7 +55,7 @@ Each container starts the App Server with these settings, held in the client's s
 | `ignore-invalid-schema` | Off. On after a rollback, until the next release |
 | `origin` | `https://` and the client's domain |
 | `disable-tls` | On (Caddy ends TLS) |
-| `secret` | `encryption_key`, the Vault's master key ([[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md)) |
+| `secret` | `encryption_key`, the Vault's master key ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md)) |
 | `smtp-host`, `smtp-port`, `smtp-encryption`, `smtp-username`, `smtp-password` | `email-smtp.eu-west-1.amazonaws.com`, port `587`, STARTTLS, and the client's scoped SES SMTP credentials |
 | `google-*`, `microsoft-*`, `facebook-*` | Mybizz's own sign-in keys, for each sign-in method the application uses |
 
@@ -65,14 +65,14 @@ The App Server keeps two keys in its data folder: `secret.key` and `anvil-live-o
 
 ### Settings backup
 
-At provisioning and after every settings change, App 5 keeps an encrypted copy of the client's settings file, including the master key and the two container keys, in its own database. The copy is encrypted with Mybizz's backup public key, using `age`. Only the matching private key can read it, and that key is held only in the developer's password manager. App 5 can write copies but never read them.
+At provisioning and after every settings change, Mgmt keeps an encrypted copy of the client's settings file, including the master key and the two container keys, in its own database. The copy is encrypted with Mybizz's backup public key, using `age`. Only the matching private key can read it, and that key is held only in the developer's password manager. Mgmt can write copies but never read them.
 
 ### What runs in the container
 
 - Every server function, form and background task, from App 2.
 - Every scheduled task, from App 3, with no timeout.
 - The management endpoints, the webhook endpoints and the inbound email endpoint `/_/api/email/inbound`.
-- The heartbeat to App 5 every 15 minutes, carrying the client's database size and its AI and voice spend for the month ([[[default:adr-global/adr-mybizz-management-visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md)).
+- The heartbeat to Mgmt every 15 minutes, carrying the client's database size and its AI and voice spend for the month ([[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)).
 - AI and voice metering and the AI request rate limit of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md).
 
 The instance's own `error_log`, `health_log` and `activity_log` tables carry the application's records ([[[default:adr-global/adr-observability-architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md)).
@@ -101,7 +101,7 @@ Each client's App Server holds at most 3 database connections, through Ubicloud'
 | 2 | 60 to 129 | `standard-4` (4 vCPU, 16 GB, 128 GB storage), with a standby | £232.44 |
 | 3 | 130 and more | `standard-8` (8 vCPU, 32 GB, 256 GB storage), with a standby | £466.37 |
 
-App 5 raises the service to each stage through Ubicloud's API in the next maintenance window and messages the developer ([[[default:adr-global/adr-automatic-resizing]]](C:/dev/project-library-global/adr-global/adr-automatic-resizing.md)). No client moves. App 5 also messages the developer when the service's storage passes 80%.
+Mgmt raises the service to each stage through Ubicloud's API in the next maintenance window and messages the developer ([[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md)). No client moves. Mgmt also messages the developer when the service's storage passes 80%.
 
 ---
 
@@ -111,7 +111,7 @@ App 5 raises the service to each stage through Ubicloud's API in the next mainte
 |---|---|---|
 | Email sent and received | Amazon SES, `eu-west-1` | Mybizz |
 | Files, backups and history | The client's own Cloudflare R2 bucket, kept below 10 GB | Free tier, in the client's account |
-| Speech-to-text | Groq Whisper, through App 5 | Mybizz |
+| Speech-to-text | Groq Whisper, through Mgmt | Mybizz |
 | Invoices and quotes | PDF built on the server with `reportlab`, stored in private R2 ([[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md)) | — |
 
 ---
@@ -123,11 +123,11 @@ App 5 raises the service to each stage through Ubicloud's API in the next mainte
 3. The image build stops if App 3 holds any form or server module ([[[default:adr-global/adr-client-instance-readme-five-app-system]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md)). The table-change check compares App 3's table definitions with the previous release. The release stops if any table or column is removed, renamed or changed in type. After a project's first release, releases only add tables and nullable columns.
 4. The full test suite passes on the release image.
 5. The test client instance moves to the release image and passes its smoke test.
-6. App 5's **Release** action, through each server's provisioning runner, moves every client container to the release image. Each container restarts on it; its App Server adds the release's new tables and columns to the client's database as it starts.
+6. Mgmt's **Release** action, through each server's provisioning runner, moves every client container to the release image. Each container restarts on it; its App Server adds the release's new tables and columns to the client's database as it starts.
 7. **Staged rollout:** every release goes to the test client instance, then to 10% of clients, then to all clients. Each stage passes its health check before the next starts. A failed health check rolls that stage back automatically ([[[default:adr-global/adr-dependency-update-model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md)).
 8. **Signed images:** each release image is signed when it is built. Each client container runs the image by its digest, never by a tag, and the runner starts only an image whose signature verifies.
 9. **Registry clean-up:** at every release, images older than the last three releases are deleted.
-10. **Rollback:** App 5 moves the containers back to the previous release image, with `auto-migrate` off and `ignore-invalid-schema` on. The previous release then runs on the newer schema, and the App Server never removes the newer tables and columns. The next release switches `auto-migrate` back on.
+10. **Rollback:** Mgmt moves the containers back to the previous release image, with `auto-migrate` off and `ignore-invalid-schema` on. The previous release then runs on the newer schema, and the App Server never removes the newer tables and columns. The next release switches `auto-migrate` back on.
 
 ---
 
@@ -135,42 +135,42 @@ App 5 raises the service to each stage through Ubicloud's API in the next mainte
 
 ### The provisioning runner
 
-- A small Python service, the provisioning runner, runs on every application server and connects out to App 5 through Anvil Uplink. No inbound port is opened for it.
-- The runner exposes only these functions to App 5: create instance, release instance, resize container, suspend instance, resume instance, remove instance, approve domain, and report server health (each container's memory and data transfer, and the server's disk).
+- A small Python service, the provisioning runner, runs on every application server and connects out to Mgmt through Anvil Uplink. No inbound port is opened for it.
+- The runner exposes only these functions to Mgmt: create instance, release instance, resize container, suspend instance, resume instance, remove instance, approve domain, and report server health (each container's memory and data transfer, and the server's disk).
 - Each function uses fixed commands with checked arguments; the runner never runs free-form commands.
-- Each server's Uplink key and the provisioning database role's password are held on the server, readable only by the system administrator account, and in App 5's Vault ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)).
+- Each server's Uplink key and the provisioning database role's password are held on the server, readable only by the system administrator account, and in Mgmt's Vault ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)).
 
 ### Once for Mybizz
 
 1. The Ubicloud managed PostgreSQL service in Germany, `standard-2` with one standby, its firewall and the provisioning database role (section 4).
-2. A Ubicloud API key in App 5's Vault, used only to change the service's size.
+2. A Ubicloud API key in Mgmt's Vault, used only to change the service's size.
 
 ### Once per project
 
 1. A Hetzner project for the project, with its firewall (section 1).
-2. A Hetzner API key with read and write access to that project only, in App 5's Vault.
-3. The first application server, created by App 5's **Add server** action: the action orders a `CPX42` through the Hetzner API with backups on, and the server's start-up script installs Docker, Caddy and the runner and joins the server to App 5.
+2. A Hetzner API key with read and write access to that project only, in Mgmt's Vault.
+3. The first application server, created by Mgmt's **Add server** action: the action orders a `CPX42` through the Hetzner API with backups on, and the server's start-up script installs Docker, Caddy and the runner and joins the server to Mgmt.
 4. The server's address added to the Ubicloud firewall.
 5. The test client instance: a container and a database of its own, run as a client.
 
 ### Once per client
 
-App 5's **New client** action, after registration and the client's Cloudflare set-up ([[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)):
+Mgmt's **New client** action, after registration and the client's Cloudflare set-up ([[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)):
 
-1. Chooses the server with a free place; when the project's last server has 2 places left, App 5 runs **Add server** first.
+1. Chooses the server with a free place; when the project's last server has 2 places left, Mgmt runs **Add server** first.
 2. Creates the client's database and database user through the runner, with the user's three limits (section 4).
 3. Creates the client's `encryption_key`, management Bearer token and two container keys.
 4. Creates the client's container from the current release image, with every setting in section 3.
-5. Approves the client's domain on the runner; App 5 writes the domain's DNS record through the Cloudflare API, proxied through Cloudflare with the web application firewall, DDoS protection and bot blocking switched on.
+5. Approves the client's domain on the runner; Mgmt writes the domain's DNS record through the Cloudflare API, proxied through Cloudflare with the web application firewall, DDoS protection and bot blocking switched on.
 6. Starts the container; the App Server builds the client's tables.
 
 ---
 
 ## 8. Client Exit
 
-1. The client gives notice, and the service runs to the end of the paid month; or the client has not paid 37 days after a failed renewal payment ([[[default:specifications-global/spec-client-billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md) section 5).
-2. App 5 exports all the client's data into the client's own R2 bucket ([[[default:adr-global/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/adr-global/adr-client-r2-storage-and-exit-handover.md)).
-3. App 5's **Remove** action, through the runner, deletes the client's container, settings file and domain approval, and the client's database and database user. App 5 also deletes its encrypted copy of the client's settings file. The client's place on the server is free at once.
+1. The client gives notice, and the service runs to the end of the paid month; or the client has not paid 37 days after a failed renewal payment ([[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 5).
+2. Mgmt exports all the client's data into the client's own R2 bucket ([[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md)).
+3. Mgmt's **Remove** action, through the runner, deletes the client's container, settings file and domain approval, and the client's database and database user. Mgmt also deletes its encrypted copy of the client's settings file. The client's place on the server is free at once.
 
 ---
 
@@ -178,17 +178,17 @@ App 5's **New client** action, after registration and the client's Cloudflare se
 
 | Failure | Effect | Response |
 |---|---|---|
-| One container fails | One client | Docker restarts it; if it does not recover, App 5 recreates it from the current release image |
-| One application server fails | The up to 12 clients on that server | App 5's **Rebuild server** action orders a new server through the Hetzner API and recreates each client's container from the release image, and restores each client's settings file from App 5's encrypted copy, once the developer enters the backup private key. Client data is in the database, so none is lost |
+| One container fails | One client | Docker restarts it; if it does not recover, Mgmt recreates it from the current release image |
+| One application server fails | The up to 12 clients on that server | Mgmt's **Rebuild server** action orders a new server through the Hetzner API and recreates each client's container from the release image, and restores each client's settings file from Mgmt's encrypted copy, once the developer enters the backup private key. Client data is in the database, so none is lost |
 | Database primary fails | Every client, for minutes | Ubicloud promotes the standby automatically |
 | Hetzner location outage | Every client of the project | **Rebuild server** for each server, in Falkenstein (`fsn1`) |
-| Ubicloud service lost or suspended | Every client | App 5's **Rebuild** action restores every client into a new managed PostgreSQL service from each client's nightly copy, at most 24 hours of data lost ([[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)) |
+| Ubicloud service lost or suspended | Every client | Mgmt's **Rebuild** action restores every client into a new managed PostgreSQL service from each client's nightly copy, at most 24 hours of data lost ([[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)) |
 
-- Every client's data is copied to the client's own R2 bucket every night, outside Hetzner and Ubicloud. Each copy is locked for its whole retention period, so no key can delete or overwrite it ([[[default:adr-global/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/adr-global/adr-client-r2-storage-and-exit-handover.md)).
-- **Backup check:** App 5 checks every day that each client's nightly copy arrived, with the right date and a plausible size.
-- **Restore drill:** once a month, the test client instance restores one client's nightly copy into a scratch database, compares its row counts with the source, deletes the scratch database and reports the result to App 5.
+- Every client's data is copied to the client's own R2 bucket every night, outside Hetzner and Ubicloud. Each copy is locked for its whole retention period, so no key can delete or overwrite it ([[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md)).
+- **Backup check:** Mgmt checks every day that each client's nightly copy arrived, with the right date and a plausible size.
+- **Restore drill:** once a month, the test client instance restores one client's nightly copy into a scratch database, compares its row counts with the source, deletes the scratch database and reports the result to Mgmt.
 - **Spare place:** every project keeps at least 2 free places on its servers, so a container can always be recreated at once.
-- **Uptime check:** UptimeRobot checks App 5's status endpoint every 5 minutes and emails the developer on a fault ([[[default:adr-global/adr-observability-architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md)).
+- **Uptime check:** UptimeRobot checks Mgmt's status endpoint every 5 minutes and emails the developer on a fault ([[[default:adr-global/adr-observability-architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md)).
 
 ---
 
@@ -236,4 +236,4 @@ The database is shared, so a second project adds only its own application server
 | [[[default:adr-global/adr-client-instance-architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) | The decision this specification carries out |
 | [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) | Release, rollback, backup and failure procedures |
 | [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) | Price and subscription terms |
-| [[[default:specifications-global/spec-client-billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md) | How clients pay, and the exit of a client that does not pay |
+| [[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) | How clients pay, and the exit of a client that does not pay |

@@ -1,7 +1,7 @@
 ---
 title: "adr-dependency-update-model"
 doc-id: "mb-bf8aa7d8"
-updated: "2026-12-15"
+updated: "2026-12-16"
 ---
 # `dependency-update-model` ADR — Dependency Update Model
 
@@ -26,7 +26,7 @@ Every client instance runs the release image: the Anvil App Server with App 3, A
 | App 1 — `{slug}-app1` | Development workspace | Daily development; each release is tagged `vMAJOR.MINOR.PATCH` |
 | App 2 — `master_template` | Published dependency | The developer pushes App 1's tagged release into App 2's repository (Step 42) |
 | App 3 — `blank_client_template` | The client app | Its table definitions carry the released schema |
-| App 4 — each client instance | Runs the release image | App 5's Release action |
+| App 4 — each client instance | Runs the release image | Mgmt's Release action |
 | App 5 — `mb-5-mgmt` | Mybizz management tooling | Its own repository |
 
 ### Update Flow
@@ -37,7 +37,7 @@ App 1 (tagged release)
 master_template + blank_client_template
     ↓ built into the release image, stored under the release tag
 Test client instance
-    ↓ App 5's Release action
+    ↓ Mgmt's Release action
 Every client instance
 ```
 
@@ -46,12 +46,12 @@ Every client instance
 3. The release image is built and stored under the release tag
 4. The table-change check passes, and the full test suite passes on the release image
 5. The test client instance moves to the release image and passes its smoke test
-6. App 5's Release action moves every client instance to the release image; each client's App Server adds the release's new tables and columns as it starts
-7. App 5 sends each client a release notification email
+6. Mgmt's Release action moves every client instance to the release image; each client's App Server adds the release's new tables and columns as it starts
+7. Mgmt sends each client a release notification email
 
 ### Client Notification
 
-Clients receive a release notification email from App 5 containing:
+Clients receive a release notification email from Mgmt containing:
 - What changed (release notes)
 - Any action required on their part (rarely, if ever)
 
@@ -61,7 +61,7 @@ The email does not trigger a technical update action. The update has already hap
 
 Every release is staged:
 
-1. App 5's Release action moves the test client instance to the new release image
+1. Mgmt's Release action moves the test client instance to the new release image
 2. Then 10% of client instances; the rest stay on the previous image
 3. Then every client instance
 
@@ -71,12 +71,12 @@ Each stage passes its health check before the next starts: every container in th
 
 - Each release image is signed when it is built, by the image build workflow in `{slug}-deploy`.
 - Each client container runs the image by its digest, never by a tag, so the image a container runs cannot be swapped under the same name.
-- App 5's Release action verifies the image's signature before it moves any container, and refuses an image whose signature does not verify.
+- Mgmt's Release action verifies the image's signature before it moves any container, and refuses an image whose signature does not verify.
 
 ### Image Security
 
-- The image build workflow scans the release image for known vulnerabilities at every build, and again every week. Each finding is reported to App 5.
-- A high or critical finding (vendor-rated high or critical, CVSS 7 or above, or with no rating given) is fixed and released to every client within 14 days of the vendor's fix. App 5 counts the days and messages the developer on days 7 and 10. The patched image is released once the developer approves it.
+- The image build workflow scans the release image for known vulnerabilities at every build, and again every week. Each finding is reported to Mgmt.
+- A high or critical finding (vendor-rated high or critical, CVSS 7 or above, or with no rating given) is fixed and released to every client within 14 days of the vendor's fix. Mgmt counts the days and messages the developer on days 7 and 10. The patched image is released once the developer approves it.
 - The base image and the Java runtime are kept on versions their vendors support. A build containing end-of-life software fails.
 - These rules meet the Cyber Essentials security update control ([[[default:security-global/compliance/sec-cyber-essentials-compliance]]](C:/dev/project-library-global/security-global/compliance/sec-cyber-essentials-compliance.md)).
 
@@ -86,7 +86,7 @@ At every release, the image build workflow deletes images older than the last th
 
 ### Rollback
 
-App 5 moves the client instances back to the previous release image, with the App Server's `auto-migrate` off and `ignore-invalid-schema` on. Because a release only adds tables and nullable columns, the previous release runs on the newer schema, and no table or column is removed. The next release switches `auto-migrate` back on.
+Mgmt moves the client instances back to the previous release image, with the App Server's `auto-migrate` off and `ignore-invalid-schema` on. Because a release only adds tables and nullable columns, the previous release runs on the newer schema, and no table or column is removed. The next release switches `auto-migrate` back on.
 
 ---
 
@@ -102,7 +102,7 @@ App 5 moves the client instances back to the previous release image, with the Ap
 
 ## Release Discipline
 
-Because a release reaches every client instance in one action, the quality gate is the release decision itself. The following must be true before App 5's Release action runs:
+Because a release reaches every client instance in one action, the quality gate is the release decision itself. The following must be true before Mgmt's Release action runs:
 
 - Every feature of the release has passed `build-verified` and the whole test suite passes on the release image
 - The table-change check passes: no table or column is removed, renamed or retyped
@@ -128,7 +128,7 @@ Releasing to the test client instance, a staged rollout, and rollback to the pre
 - ✅ Only signed images run, each by its digest
 - ✅ Known vulnerabilities closed within 14 days
 - ✅ New tables and nullable columns reach every client's database with the release
-- ⚠️ Running App 5's Release action is a production action — release discipline is mandatory
+- ⚠️ Running Mgmt's Release action is a production action — release discipline is mandatory
 - ⚠️ After a business's first release, a release never removes, renames or retypes a table or column
 
 ---
@@ -138,5 +138,5 @@ Releasing to the test client instance, a staged rollout, and rollback to the pre
 | Document | Relationship |
 |---|---|
 | [[[default:adr-global/adr-client-instance-architecture\|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) | Defines what lives in client instance vs master_template |
-| [[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) | The release image and App 5's actions |
+| [[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) | The release image and Mgmt's actions |
 | [[[default:specifications-global/spec-deployment\|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) | Release, rollback and backup procedures |

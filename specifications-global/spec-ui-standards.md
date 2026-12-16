@@ -1,7 +1,7 @@
 ---
 title: "spec-ui-standards"
 doc-id: "mb-8d841a9d"
-updated: "2026-12-02"
+updated: "2026-12-16"
 ---
 # Mybizz — UI Standards
 
@@ -48,6 +48,35 @@ Why: one theme and one source of component facts stop two component sets, or two
 7. Code opens a form through its imported class or its route, never through a bare name string.
 8. Package folders are permanent. Removing a form removes only that form's own folder.
 9. Form files are written to the rules of Anvil's own `client-forms` skill, and every change is validated with `anvil --json validate`.
+10. Every form sits in one of the client packages below, named exactly so. An application creates only the packages it uses.
+
+| Package | What it holds | Used by |
+|---|---|---|
+| `auth` | Sign-in, sign-up, second factor and password reset | Every application |
+| `layouts` | The page layouts: admin, customer, blank and error | Every application |
+| `components` | Custom components shared across packages | Every application |
+| `public_pages` | Home, about, contact, privacy policy and terms pages | Every application |
+| `dashboard` | The admin dashboard and its cards | Every application |
+| `onboarding` | The client's first-run setup | Every application |
+| `settings` | Business settings, users, email, payment gateways, theme and vault | Every application |
+| `analytics` | Reports and analytics | Every application |
+| `crm` | Contacts, leads, segments, tasks and email campaigns | Every application |
+| `blog` | Posts, categories and comments | Every application |
+| `landing_pages` | Landing pages and their editor | Every application |
+| `invoices` | Invoices | Every application |
+| `services` | Services and service categories | Services businesses |
+| `bookings` | Bookings, availability and the calendar | Services businesses |
+| `storefront` | The public catalogue pages: catalogue, product page and search | E-commerce businesses |
+| `products` | Products, variants, attributes, categories and collections | E-commerce businesses |
+| `inventory` | Stock levels and stock locations | E-commerce businesses |
+| `cart` | The cart | E-commerce businesses |
+| `checkout` | Checkout and payment | E-commerce businesses |
+| `orders` | Orders, fulfilment, returns and exchanges | E-commerce businesses |
+| `customers` | Customer accounts, addresses, groups and company accounts | E-commerce businesses |
+| `promotions` | Discounts, promotions and price lists | E-commerce businesses |
+| `shipping` | Shipping options and fulfilment providers | E-commerce businesses |
+| `regions` | Regions, currencies and tax | E-commerce businesses |
+| `channels` | Sales channels and marketplace synchronisation | E-commerce businesses |
 
 Why: HTML templates are the format Anvil's own agent rules prefer, they are readable in review and in version control, and a module path is the only form name Anvil guarantees to be unique.
 
@@ -156,9 +185,9 @@ Each form has two documents, both named after the form.
 
 ### 14.1 Screen Requirement
 
-- **Location:** `{slug}-project-library/ui/<package path>/<FormName>/<FormName>-requirement.md`.
+- **Location:** one section, headed by the form's name, in the `screens.md` of the feature that owns the form, modelled on `docstd-screens-model` in `project-library-global`.
 - **Read by:** OpenCode and Claude.
-- **Front matter:** `status: draft` until David approves it, then `status: approved`. Only an approved screen requirement is built.
+- **Front matter:** the `screens.md` says `status: draft` until David approves every form in it, then `status: approved`. Only an approved screen requirement is built.
 - **Contents:**
   1. the form's module path, purpose, layout and route;
   2. every element of the screen, with the theme component chosen for it and the reason;

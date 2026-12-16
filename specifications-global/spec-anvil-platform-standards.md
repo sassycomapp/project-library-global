@@ -1,7 +1,7 @@
 ---
 title: "spec-anvil-platform-standards"
 doc-id: "mb-57f2e70b"
-updated: "2026-12-12"
+updated: "2026-12-16"
 ---
 # Anvil Platform Mechanics
 
@@ -102,7 +102,7 @@ finally:
 
 The Anvil agent wires forms to server functions that already exist: it fills the empty event handlers a form's spec sheet names, and changes nothing else, as [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) sets out.
 
-**Vault System:** For the two-level secrets model, enforcement/masking pattern, implementation, and second-factor recovery — see [[[default:specifications-global/spec-vault-system|Vault System Specification]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md). This document does not duplicate that content.
+**Vault System:** For the two-level secrets model, enforcement/masking pattern, implementation, and second-factor recovery — see [[[default:shared-features/shared-f-002/specification|Vault System Specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md). This document does not duplicate that content.
 
 ## 10. RBAC and Data Access Pattern
 
@@ -158,7 +158,7 @@ override and the reason — never silently diverge.
 ## 14. Constants
 
 No hardcoded URLs, API keys, or magic strings in code. Use a dedicated `constants.py` module.
-Sensitive values go in the Vault (see [[[default:specifications-global/spec-vault-system|Vault System Specification]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md)), never in `constants.py`. Anvil Secrets holds exactly one item, `encryption_key`.
+Sensitive values go in the Vault (see [[[default:shared-features/shared-f-002/specification|Vault System Specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md)), never in `constants.py`. Anvil Secrets holds exactly one item, `encryption_key`.
 
 ## 15. Global Client-Side Error Handler
 

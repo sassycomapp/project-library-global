@@ -1,6 +1,6 @@
 ---
 title: "stripe-config"
-updated: "2026-12-13"
+updated: "2026-12-16"
 doc-id: "mb-8c705cc6"
 ---
 
@@ -20,7 +20,7 @@ The single home of every Stripe setting, value and control in Mybizz-CS and Mybi
 | Stripe Tax | Mandatory for every sale, online and offline | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) |
 | Stripe Tax plan | Stripe Tax Basic only; Mybizz does not offer, set up or rely on Stripe Tax Complete | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) |
 | Ways to pay | Online by Stripe Checkout; counter by QR code to Stripe Checkout; cash and bank transfer recorded by hand; Mybizz-Subs memberships also by Stripe Direct Debit through Stripe Billing | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) |
-| Not offered | Card readers (Stripe Terminal), Tap to Pay, Stripe bank transfers (customer balance), Payment Links, Stripe Adaptive Pricing; Stripe Billing outside Mybizz-Subs | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md), [[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md) |
+| Not offered | Card readers (Stripe Terminal), Tap to Pay, Stripe bank transfers (customer balance), Payment Links, Stripe Adaptive Pricing; Stripe Billing outside Mybizz-Subs | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md), [[[default:shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md) |
 
 ## 2. Client establishment zones
 
@@ -132,7 +132,7 @@ Online and counter card payment is available only while every condition holds. A
 | `physical` | `txcd_99999999` | General - Tangible Goods |
 | `digital` | `txcd_10000000` | General - Electronically Supplied Services |
 
-The `Client` may set a more specific Stripe code per item ([[[default:adr-global/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/adr-global/adr-explicit-product-tax-code-per-catalog-item.md)).
+The `Client` may set a more specific Stripe code per item ([[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md)).
 
 ### 7.2 Tax location per line
 

@@ -1,7 +1,7 @@
 ---
 title: "adr-single-tenant-database-isolation-and-repository-hierarchy"
 doc-id: "mb-1fa06cc0"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 
 # Single-Tenant Database Isolation (App2 / App4) and Repository Hierarchy
@@ -20,7 +20,7 @@ Ratified
    - `App2` (Master-Template) is packaged as a self-contained, standalone dependency containing all executable server logic, UI forms, and schema contracts for a single commercial product, carrying zero `Client` or `Customer` data.
    - `App3` serves as the cloning master used to provision isolated `App4` instances from `App2`.
    - `App4` (Client Instance) operates as a dedicated, single-tenant production application hosted on Anvil Server / Hetzner with its own private PostgreSQL database, inheriting `App2` as a dependency with zero local code overrides (strictly non-multi-tenant).
-   - `App5` serves exclusively as `Mybizz-Live`'s internal management application (governing `Mybizz-Live` subscriptions via Paddle.com; outside `App4` financial ledger scope).
+   - `Mgmt` serves exclusively as `Mybizz-Live`'s internal management application (governing `Mybizz-Live` subscriptions via Paddle.com; outside `App4` financial ledger scope).
    - `Mybizz-FDA` operates as a Front Desk Assistant CRM variant and excludes trade and financial ledger modules.
 
 ## Authoritative Citations

@@ -1,6 +1,6 @@
 ---
 title: "stripe-reference"
-updated: "2026-12-15"
+updated: "2026-12-16"
 doc-id: "mb-29eb542f"
 ---
 
@@ -19,7 +19,7 @@ How, where and when the Stripe implementation works in Mybizz-CS, Mybizz-Subs an
 | HTTP endpoint for webhooks, raw body as `anvil.Media` | Anvil (`@anvil.server.http_endpoint`, `anvil.server.request.body`) | Confirmed in Anvil documentation |
 | Background tasks for webhook processing and daily refresh | Anvil | Confirmed; used under [[[default:adr-global/adr-real-time-and-background-tasks]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) |
 | Official `stripe` package in the server environment | Anvil App Server Python environment | Confirmed in Anvil documentation |
-| Encrypted credential storage | Mybizz Vault | Built by Mybizz ([[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md)) |
+| Encrypted credential storage | Mybizz Vault | Built by Mybizz ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md)) |
 | Stripe Checkout, Tax, Billing (Mybizz-Subs), Refunds, Webhook Endpoints | Stripe API through the `stripe` package | Built by Mybizz |
 | Anvil Stripe service (`anvil.stripe`, `stripe.checkout`) | Not used | Uses Stripe Connect ([[[default:docs-platform/stripe-learnings]]](C:/dev/project-library-global/docs-platform/stripe-learnings.md)) |
 
@@ -149,7 +149,7 @@ These columns join the authoritative schema ([[[default:docs-platform/authoritat
 
 | Phase | Work | Needs | Done when |
 |---|---|---|---|
-| 1 | Schema additions (2.2) in the authoritative schema and schema scopes | This document | Schema committed |
+| 1 | Schema additions (2.2) in the schema | This document | Schema committed |
 | 2 | Vault entries, connect sequence 3.1, status refresh 3.2 | Phase 1 | T-01 to T-06 pass in test mode |
 | 3 | Settings Payment Gateway tab ([[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) 9) | Phase 2 | T-07 to T-10 pass |
 | 4 | Webhook endpoint, verification, event handlers | Phase 2 | T-11 to T-14 pass |
@@ -175,10 +175,10 @@ Each application that takes payments builds this in its own App 1, from this des
 | Zero tax without registration | Onboarding tax rule | FR-05 | 6 A-7, 7.4 | R-06 | N-09, N-10 | T-28, T-29 |
 | Tax settings must be active | [[[default:adr-global/adr-stripe-direct-client-account-without-connect]]](C:/dev/project-library-global/adr-global/adr-stripe-direct-client-account-without-connect.md) | FR-04 | 6 A-5 | R-05 | N-07 | T-06 |
 | Webhooks per instance | [[[default:adr-global/adr-stripe-official-python-library-not-anvil-stripe-service]]](C:/dev/project-library-global/adr-global/adr-stripe-official-python-library-not-anvil-stripe-service.md) | FR-06 | 4 | R-07 | N-08 | T-11 to T-14 |
-| Services are not digital | [[[default:adr-global/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/adr-global/adr-explicit-product-tax-code-per-catalog-item.md) | FR-07 | 7.1 | R-08 | N-12 | T-15, T-16 |
-| Tax location of goods taken in person | [[[default:adr-global/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/adr-global/adr-explicit-product-tax-code-per-catalog-item.md) | FR-08 | 7.2 | R-08 | — | T-20, T-22 |
+| Services are not digital | [[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md) | FR-07 | 7.1 | R-08 | N-12 | T-15, T-16 |
+| Tax location of goods taken in person | [[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md) | FR-08 | 7.2 | R-08 | — | T-20, T-22 |
 | Offline sales in Stripe Tax | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) | FR-09 | 7.3 | R-09 | — | T-18, T-19 |
 | Tap to Pay needs a native app | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) | FR-10 | 8 | R-10 | — | T-20 to T-24 |
 | Stripe bank transfers differ by zone | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) | FR-11 | 1 | R-10 | — | T-19 |
 | Tax Basic does not register or file | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) | FR-12 | 9.3 | R-11 | N-13 | T-10 |
-| Payment coverage is not tax coverage | [[[default:adr-global/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/adr-global/adr-explicit-product-tax-code-per-catalog-item.md) | FR-13 | 9.3, 9.4 | R-12 | N-12 | T-10 |
+| Payment coverage is not tax coverage | [[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md) | FR-13 | 9.3, 9.4 | R-12 | N-12 | T-10 |

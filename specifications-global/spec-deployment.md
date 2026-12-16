@@ -1,7 +1,7 @@
 ---
 title: "spec-deployment"
 doc-id: "mb-4a8a251d"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz — Deployment Specification
 
@@ -11,7 +11,7 @@ updated: "2026-12-13"
 
 ## 1. Deployment Model
 
-Every project has App 1, App 2 and App 3 and its deployment repository `{slug}-deploy`; App 5, `mb-5-mgmt`, is one app shared by every project (see [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)). Each app has one environment and one database; Mybizz uses no staging environment. Apps 1, 2, 3 and 5 run on Mybizz's Anvil Business account. Each client instance runs on the Anvil App Server on a Mybizz Hetzner application server ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
+Every project has App 1, App 2 and App 3 and its deployment repository `{slug}-deploy`; Mgmt, `mb-5-mgmt`, is one app shared by every project (see [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)). Each app has one environment and one database; Mybizz uses no staging environment. Apps 1, 2, 3 and 5 run on Mybizz's Anvil Business account. Each client instance runs on the Anvil App Server on a Mybizz Hetzner application server ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
 
 | App | Role in deployment |
 |---|---|
@@ -36,7 +36,7 @@ App 1 (tagged release, e.g. v1.4.0)
 App 2 — master_template + App 3 — blank_client_template
     ↓ built into the release image
 Test client instance
-    ↓ App 5's Release action
+    ↓ Mgmt's Release action
 Every client instance
 ```
 
@@ -51,12 +51,12 @@ Every client instance
 7. **Check** the table definitions: the table-change check passes
 8. **Test** the release image: the whole test suite passes on it
 9. **Release to the test client instance** and pass its smoke test (Step 43)
-10. **Release to every client instance** with App 5's Release action (Step 44)
-11. **Send release notification** to clients from App 5
+10. **Release to every client instance** with Mgmt's Release action (Step 44)
+11. **Send release notification** to clients from Mgmt
 
 ### Pre-Release Checklist
 
-Before App 5's Release action runs:
+Before Mgmt's Release action runs:
 
 - [ ] Every feature of the release has passed `build-verified`
 - [ ] The table-change check passes: no table or column is removed, renamed or retyped
@@ -74,7 +74,7 @@ Before App 5's Release action runs:
 
 Every release is staged ([[[default:adr-global/adr-dependency-update-model|Dependency Update Model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md)):
 
-1. App 5's Release action moves the test client instance to the new release image, by its digest
+1. Mgmt's Release action moves the test client instance to the new release image, by its digest
 2. Then 10% of client instances
 3. Then every client instance
 
@@ -88,7 +88,7 @@ Rollback moves client instances back to the previous release image. It is not a 
 
 **Steps:**
 1. Identify the last good release tag
-2. App 5 moves the affected client instances to that release image, with `auto-migrate` off and `ignore-invalid-schema` on
+2. Mgmt moves the affected client instances to that release image, with `auto-migrate` off and `ignore-invalid-schema` on
 3. Verify the rollback on the test client instance and in the heartbeats
 4. The next release switches `auto-migrate` back on
 
@@ -133,8 +133,8 @@ Test runs on the local Anvil App Server need no backup: they start from an empty
 
 ### Backup Checks
 
-- **Daily:** App 5 checks that each client's nightly copy arrived, with the right date and a plausible size.
-- **Monthly:** the restore drill. The test client instance restores one client's nightly copy into a scratch database, compares its row counts with the source, deletes the scratch database and reports the result to App 5.
+- **Daily:** Mgmt checks that each client's nightly copy arrived, with the right date and a plausible size.
+- **Monthly:** the restore drill. The test client instance restores one client's nightly copy into a scratch database, compares its row counts with the source, deletes the scratch database and reports the result to Mgmt.
 - Each client's backup copies sit under `backups/` in its R2 bucket, and each copy is locked for its whole retention period: a daily copy (`backups/daily/`, the last 7 kept) for 7 days, and a weekly copy (`backups/weekly/`, the last 4 kept) for 28 days. No key, Mybizz's included, can delete or overwrite a copy while it is locked.
 
 ### Backup Method
@@ -150,9 +150,9 @@ Test runs on the local Anvil App Server need no backup: they start from an empty
 
 Each client instance is one container running the release image, with its own database. Deployment to client instances is through the release image:
 
-- **Code updates:** App 5's Release action
+- **Code updates:** Mgmt's Release action
 - **Schema updates:** carried by the release image; applied by each client's App Server as its container starts
-- **Configuration updates:** per client instance, in its settings file on the server, through App 5 and the runner
+- **Configuration updates:** per client instance, in its settings file on the server, through Mgmt and the runner
 
 ### Post-Release Verification
 
@@ -171,12 +171,12 @@ Mybizz's Anvil account holds Apps 1, 2, 3 and 5. Each Mybizz project's own Hetzn
 
 | Scenario | Detection | Recovery | Prevention |
 |---|---|---|---|
-| Anvil account suspension | Email from Anvil; App 1, App 2 and App 5 unavailable | Client instances keep running; contact Anvil support; releases and provisioning wait until App 5 is back | Monitor billing status |
-| One client container fails | That client's heartbeats stop | Docker restarts the container; if it does not recover, App 5 recreates the container from the current release image | Container size checked against the client's use in App 5 |
-| One application server fails | The heartbeats of every client on that server stop; the runner stops reporting | App 5's **Rebuild server** action orders a new server and recreates each client's container from the release image; no data is lost | Two free places kept on every project's servers; Hetzner server backups |
+| Anvil account suspension | Email from Anvil; App 1, App 2 and App 5 unavailable | Client instances keep running; contact Anvil support; releases and provisioning wait until Mgmt is back | Monitor billing status |
+| One client container fails | That client's heartbeats stop | Docker restarts the container; if it does not recover, Mgmt recreates the container from the current release image | Container size checked against the client's use in Mgmt |
+| One application server fails | The heartbeats of every client on that server stop; the runner stops reporting | Mgmt's **Rebuild server** action orders a new server and recreates each client's container from the release image; no data is lost | Two free places kept on every project's servers; Hetzner server backups |
 | Database primary fails | Database errors in heartbeats | Ubicloud promotes the standby automatically; clients are back within minutes | Standby from the first client |
-| Hetzner location outage | Every client's heartbeats stop; UptimeRobot reports App 5's status endpoint fault | **Rebuild server** for each server in Falkenstein (`fsn1`) | Release images in GitHub's registry; settings and keys in App 5's Vault |
-| Ubicloud service lost or account suspended | Database errors in every heartbeat | App 5's **Rebuild** action (section 10) | Locked R2 backup copies; the rebuild tested before the first paying client |
+| Hetzner location outage | Every client's heartbeats stop; UptimeRobot reports Mgmt's status endpoint fault | **Rebuild server** for each server in Falkenstein (`fsn1`) | Release images in GitHub's registry; settings and keys in Mgmt's Vault |
+| Ubicloud service lost or account suspended | Database errors in every heartbeat | Mgmt's **Rebuild** action (section 10) | Locked R2 backup copies; the rebuild tested before the first paying client |
 | Account compromise | Unauthorized changes, unknown collaborators | Contact the provider's support; rotate all credentials; audit all instances; follow the project's incident response plan | Hardware security keys on every supplier account; scoped Hetzner and Ubicloud keys; the database firewall; locked nightly copies |
 
 ## 9. Rollback Trigger Thresholds
@@ -195,20 +195,20 @@ instances:
 - Performance degradation > 50% (response time, throughput)
 - Increasing pattern of customer complaints
 
-Rollback mechanism: App 5 moves the client instances back to the previous release image (section 4).
+Rollback mechanism: Mgmt moves the client instances back to the previous release image (section 4).
 
 ---
 
 ## 10. Rebuild
 
-App 5's **Rebuild** action restores every client into a new managed PostgreSQL service when Mybizz's Ubicloud service is lost. **Rebuild server** replaces one application server ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 9).
+Mgmt's **Rebuild** action restores every client into a new managed PostgreSQL service when Mybizz's Ubicloud service is lost. **Rebuild server** replaces one application server ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 9).
 
-1. The developer starts **Rebuild** in App 5.
-2. The developer creates a new Ubicloud service at the current stage of [[[default:adr-global/adr-automatic-resizing]]](C:/dev/project-library-global/adr-global/adr-automatic-resizing.md), with its standby and its firewall, and enters its address and provisioning role in App 5's Vault.
-3. Through each server's runner, App 5 creates each client's database and database user with its three limits.
+1. The developer starts **Rebuild** in Mgmt.
+2. The developer creates a new Ubicloud service at the current stage of [[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md), with its standby and its firewall, and enters its address and provisioning role in Mgmt's Vault.
+3. Through each server's runner, Mgmt creates each client's database and database user with its three limits.
 4. Each client's data is restored from the client's latest nightly copy in its R2 bucket. At most 24 hours of data is lost.
-5. App 5 points each client's container to its new database and restarts it.
-6. Each client is checked by its heartbeat; App 5 reports every client restored and any that failed.
-7. App 5 messages every client about the interruption.
+5. Mgmt points each client's container to its new database and restarts it.
+6. Each client is checked by its heartbeat; Mgmt reports every client restored and any that failed.
+7. Mgmt messages every client about the interruption.
 
 The rebuild restores the test client instance into a new database service before the first paying client ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 10).

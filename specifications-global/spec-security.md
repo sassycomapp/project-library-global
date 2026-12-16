@@ -1,18 +1,18 @@
 ---
 title: "spec-security"
 doc-id: "mb-d16f800e"
-updated: "2026-11-17"
+updated: "2026-12-16"
 ---
 # Security Specification
 
 **Location:** `C:\dev\project-library-global\specifications-global\spec-security.md`
-**Vault System:** [[[default:specifications-global/spec-vault-system|Vault System Specification]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) — the single authoritative Vault document.
+**Vault System:** [[[default:shared-features/shared-f-002/specification|Vault System Specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) — the single authoritative Vault document.
 **Scope:** Project-agnostic security patterns. A project's specific roles, regulatory
 posture, and implementation details belong in that project's own canonical security document.
 
 ---
 
-**The Vault System:** The two-level secrets model, enforcement/masking pattern, and Vault implementation are now the single authoritative document [[[default:specifications-global/spec-vault-system|Vault System Specification]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md). This file does not duplicate that content — reference [[[default:specifications-global/spec-vault-system|Vault System Specification]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) for all Vault-related patterns.
+**The Vault System:** The two-level secrets model, enforcement/masking pattern, and Vault implementation are now the single authoritative document [[[default:shared-features/shared-f-002/specification|Vault System Specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md). This file does not duplicate that content — reference [[[default:shared-features/shared-f-002/specification|Vault System Specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) for all Vault-related patterns.
 
 ## 1. RBAC and Data Access
 
@@ -38,7 +38,7 @@ across a multi-server environment.
 | Context words in passwords | Refused: the app's name, the business's name and the user's email; sign-up and password change run through a server function that checks them first |
 | Second factor | Required for every account holder (Anvil's "Require 2-factor authentication", which applies to the whole app) |
 | Owner's second factor | FIDO2 only (a hardware key or the device's passkey) |
-| Vault second factor | In addition to sign-in, a code from the Owner's authenticator app (TOTP) on every open, with no remembered session ([[[default:specifications-global/spec-vault-system\|The Vault System]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md)) |
+| Vault second factor | In addition to sign-in, a code from the Owner's authenticator app (TOTP) on every open, with no remembered session ([[[default:shared-features/shared-f-002/specification\|The Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md)) |
 | Lost second factor | Reset by the user through Anvil's "Allow 2-factor reset by email": a link valid for 10 minutes; the reset form asks for the password |
 | Shoppers | Buy as guests, without an account, so they never need a second factor |
 | Remember-me and remembered second factor | At most 7 days |

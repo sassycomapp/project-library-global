@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-server-function"
 doc-id: "mb-db1f93bd"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Requirement — New Server Function
 
@@ -17,7 +17,7 @@ Before a new server function handling application data is considered complete, a
 
 1. It carries the RBAC decorator appropriate to the roles allowed to call it, per [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) §1.
 2. If it returns or modifies role-scoped data, its scope is derived server-side, per [[[default:security-global/principles/sec-server-side-authority]]](C:/dev/project-library-global/security-global/principles/sec-server-side-authority.md) and [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md) — never from a client-supplied identifier, unless the calling role is explicitly permitted broader access.
-3. If it reads a secret, it reads it via `get_vault_secret()`, never hardcoded, per [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md).
+3. If it reads a secret, it reads it via `get_vault_secret()`, never hardcoded, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md).
 4. Any exception handler within it does not log the raw exception if the function touches a secret, per [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md).
 
 ## Approved Pattern
@@ -39,7 +39,7 @@ For each new server function touching application data, confirm items 1–4 expl
 ## Authoritative Sources
 
 - `mb-sentinel-review` step-intensity table — Step 35
-- [[[default:security-global/principles/sec-server-side-authority]]](C:/dev/project-library-global/security-global/principles/sec-server-side-authority.md), [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md), [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md), [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md)
+- [[[default:security-global/principles/sec-server-side-authority]]](C:/dev/project-library-global/security-global/principles/sec-server-side-authority.md), [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md), [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md), [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md)
 
 ## Known Exceptions
 

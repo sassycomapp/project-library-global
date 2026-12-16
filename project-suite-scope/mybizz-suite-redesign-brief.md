@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-redesign-brief"
-updated: "2026-12-15"
+updated: "2026-12-16"
 doc-id: "mb-73dd9fce"
 ---
 # Mybizz Project Suite Redesign — Brief
@@ -24,7 +24,7 @@ Claude may create the `mb-2-subs-project-library` git repository when it is need
 | `mb-1-fda` | Mybizz-FDA, Mybizz Front Desk Assistant (AI front desk) | Scoped. |
 | `mb-2-subs` | Mybizz-Subs, Mybizz Subscriptions Platform | Not started; scoped from nothing. |
 | `mb-3-cs` | Mybizz-CS, Mybizz Consulting and Services | In development. |
-| `mb-4-ecom` | Mybizz-Shop, Mybizz e-commerce platform | Partly scoped. |
+| `mb-4-ecom` | Mybizz-Ecom, Mybizz e-commerce platform | Partly scoped. |
 
 `mb-1-edu` was replaced by `mb-1-fda`. `mb-5-hosp` is discontinued.
 
@@ -37,14 +37,14 @@ Every product is fully scoped before the Mybizz-CS build continues, so that the 
 3. One authoritative schema for all four applications. Each application selects only the tables and columns it uses, recorded in its schema scope file. After go-live no schema change is possible in any client instance, so the schema is complete before the build resumes.
 4. Five-app structure, never multi-tenant; one database and one R2 bucket per client. App 4 holds no code.
 5. The only documents that travel with an application are those in its code repository's `theme/assets/docs` (help files). Every project-library document describes the application, mandates specifications, records decisions, or guides the PDLF build.
-6. Prices. Platform applications (Mybizz-CS, Mybizz-Subs, Mybizz-Shop): £119 a month or £1,190 a year. AI solutions (Mybizz-FDA): £45 a month, no annual plan. Enterprise (upgraded Hetzner hosting): £299 a month or £2,990 a year.
+6. Prices. Platform applications (Mybizz-CS, Mybizz-Subs, Mybizz-Ecom): £119 a month or £1,190 a year. AI solutions (Mybizz-FDA): £45 a month, no annual plan. Enterprise (upgraded Hetzner hosting): £299 a month or £2,990 a year.
 7. Referral concession. A subscriber to a platform application who refers a new client that signs up for an annual subscription receives one free month on the subscriber's next annual subscription, per referred client, up to 5 referred clients (at most 5 free months). Not for AI solutions or Enterprise.
 8. Mybizz-Live sells subscriptions to its clients through Paddle.com. Clients never sell through Paddle.com.
 9. Client instances use Stripe Payments and Stripe Tax Basic only: no Stripe Connect, no Stripe Tax Complete. The documented Stripe research is applied exactly (`docs-platform/stripe-*.md`, `mybizz-stripe-research.md`, the Stripe ADRs, policy and specification). This subject is delicate.
 10. Payment methods: online credit or debit card; QR code at the point of sale (Stripe Checkout on the customer's phone); bank transfer to the client's own account; cash. No card readers. The client may offer invoice terms (for example 30 days net). No credit applications, credit accounts or credit limits.
 11. Mybizz-FDA takes no payments.
 12. The Clause Builder applies to all four products, Mybizz-FDA included: each client sets its own policies for its own customers; Mybizz never dictates them.
-13. Website and landing pages are common to Mybizz-CS, Mybizz-Shop and Mybizz-Subs, with layouts and templates of their own for each business. Mybizz-FDA has no client website.
+13. Website and landing pages are common to Mybizz-CS, Mybizz-Ecom and Mybizz-Subs, with layouts and templates of their own for each business. Mybizz-FDA has no client website.
 14. Brand, five languages, security target (OWASP ASVS Level 2; Level 3 for payment and admin paths) and the `m3-custom-theme` rules apply unchanged.
 
 ## 4. Sources

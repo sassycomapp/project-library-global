@@ -1,0 +1,112 @@
+---
+title: "shared-f-040-schema"
+updated: "2026-12-16"
+doc-id: "mb-a70a83c4"
+---
+# shared-f-040 — Schema
+
+The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
+
+## `selling_settings`
+One row: how the client's shop works (f-038, f-039, f-060, f-061, f-041, f-042, f-063, f-033, f-037). Set in onboarding and changed in Settings.
+
+| Column | Type | Notes |
+|---|---|---|
+| `selling_open` | bool | When False, the storefront shows the catalogue but checkout is closed |
+| `sells_to` | string | `consumers` / `businesses` / `both` |
+| `governing_law_country` | string | ISO 3166-1 alpha-2; the law of the Terms; set to `business_profile.country` at onboarding |
+| `guest_checkout` | bool | True: customers may buy without creating an account |
+| `default_stock_location_id` | link → stock_locations | Where stock is taken from when a variant has stock in several locations and no other rule applies |
+| `low_stock_threshold` | number | Default threshold for the low-stock alert; a variant may set a threshold of the variant's own |
+| `cart_hold_minutes` | number | How long stock stays reserved for a cart at payment; default `30` |
+| `abandoned_cart_hours` | number | Hours after the last change to a cart with an email before the abandoned-cart email is sent; default `4`; `0` turns the abandoned-cart email off |
+| `return_window_days` | number | Days after delivery within which a customer may request a return; default `30`; never below the `min_cancellation_days` of any active zone's consumer rule set |
+| `return_shipping_paid_by` | string | `customer` / `business` |
+| `digital_download_limit` | number | Downloads allowed per purchased digital item; default `5` |
+| `digital_link_days` | number | Days a download link stays valid; default `30` |
+| `order_confirmation_note` | string | Text added to the order confirmation email |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+
+## `selling_counters`
+Sequence numbers for order and return numbers. One row per counter and year.
+
+| Column | Type | Notes |
+|---|---|---|
+| `name` | string | `order` / `return` |
+| `year` | number | |
+| `last_value` | number | Raised by one, inside a transaction, for each new number |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+
+## `sales_orders`
+A customer's order (f-040). Placed when the order's payment succeeds, or created by a team member.
+
+| Column | Type | Notes |
+|---|---|---|
+| `order_number` | string | `ORD-{year}-{sequence}` |
+| `contact_id` | link → contacts | |
+| `email` | string | |
+| `channel` | string | `online` / `team` |
+| `buyer_type` | string | `consumer` / `business` |
+| `status` | string | `draft` / `placed` / `completed` / `cancelled` |
+| `payment_status` | string | `unpaid` / `paid` / `partially_refunded` / `refunded` |
+| `fulfilment_status` | string | `not_shipped` / `partially_shipped` / `shipped` / `delivered` / `handed_over` (every physical line taken by the customer at the counter or on collection) |
+| `shipping_address` | simpleObject | Snapshot at placing |
+| `billing_address` | simpleObject | Snapshot at placing |
+| `zone_id` | link → sales_zones | |
+| `currency` | string | The customer's currency at placing |
+| `shipping_option_id` | link → shipping_options | |
+| `shipping_name` | string | Snapshot of the option's name |
+| `prices_include_tax` | bool | True when the order's prices were shown including tax |
+| `items_subtotal` | number | All amounts in cents of the order's currency, fixed at placing |
+| `discount_total` | number | |
+| `shipping_total` | number | |
+| `tax_total` | number | |
+| `total` | number | |
+| `gift_card_total` | number | Amount paid by gift cards |
+| `refunded_total` | number | Sum of succeeded refunds |
+| `system_amount` | number | In the system currency: the sum of the `system_amount` of the order's payments less refunds, from the common `payments` table |
+| `pay_on_invoice` | bool | True: paid against the order's invoice, on the customer's invoice terms (`contacts.pay_on_invoice_allowed`) |
+| `tax_reference` | string | The Stripe Tax transaction id, when `stripe_tax` |
+| `consumer_rule_set_id` | link → consumer_rule_sets | Snapshot at placing; empty for a business customer |
+| `digital_waiver_accepted_at` | datetime | When the customer waived the cancellation right for digital items |
+| `discount_ids` | links → discounts | |
+| `payment_ids` | links → payments | Every payment and refund of the order |
+| `invoice_ids` | links → invoice | The invoices issued for the order |
+| `credit_note_ids` | links → credit_notes | The order's Credit Notes |
+| `customer_note` | string | Note from the customer at checkout |
+| `internal_note` | string | |
+| `created_by` | link → users | For a `team` order |
+| `placed_at` | datetime | |
+| `completed_at` | datetime | |
+| `cancelled_at` | datetime | |
+| `cancel_reason` | string | |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+| `metadata` | simpleObject | Client-level attributes (common aspect 4); extra checkout fields |
+
+## `order_items`
+One line of an order, with the line's snapshot (f-040).
+
+| Column | Type | Notes |
+|---|---|---|
+| `order_id` | link → sales_orders | |
+| `variant_id` | link → product_variants | |
+| `product_title` | string | Snapshot |
+| `variant_title` | string | Snapshot |
+| `sku` | string | Snapshot |
+| `kind` | string | `physical` / `digital`; snapshot |
+| `quantity` | number | |
+| `unit_price` | number | Snapshot, in cents of the order's currency |
+| `discount_amount` | number | This line's share of discounts |
+| `tax_code` | string | Snapshot |
+| `tax_rate` | number | Snapshot |
+| `tax_amount` | number | |
+| `line_total` | number | |
+| `shipped_quantity` | number | |
+| `returned_quantity` | number | |
+| `download_count` | number | For a digital line |
+| `download_expires_at` | datetime | For a digital line |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |

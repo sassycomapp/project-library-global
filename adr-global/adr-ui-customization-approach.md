@@ -1,7 +1,7 @@
 ---
 title: "adr-ui-customization-approach"
 doc-id: "mb-426881de"
-updated: "2026-11-06"
+updated: "2026-12-16"
 ---
 # `ui-customization-approach` ADR — UI Customization Approach
 
@@ -47,4 +47,4 @@ A styling need the theme cannot meet is met by changing `m3-custom-theme` itself
 | [[[default:adr-global/adr-htmltemplate-use\|HTMLTemplate Use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) | Native layouts for every layout shell |
 | [[[default:adr-global/adr-navigation-lambda-link-open-form\|Navigation Lambda/Link/open_form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) | How navigation works inside the layouts |
 | [[[default:adr-global/adr-role-property-assignment-mechanism\|Role Property Assignment]]](C:/dev/project-library-global/adr-global/adr-role-property-assignment-mechanism.md) | Where roles are set |
-| [[[default:adr-global/adr-dark-mode\|Dark Mode]]](C:/dev/project-library-global/adr-global/adr-dark-mode.md) | Light and dark mode from the theme's palettes |
+| [[[default:shared-features/shared-f-010/decisions/adr-dark-mode\|Dark Mode]]](C:/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md) | Light and dark mode from the theme's palettes |

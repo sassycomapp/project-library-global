@@ -1,7 +1,7 @@
 ---
 title: "spec-nomenclature"
 doc-id: "mb-a3648afc"
-updated: "2026-12-15"
+updated: "2026-12-16"
 ---
 # Nomenclature and Naming Conventions
 
@@ -36,7 +36,7 @@ Why one document for common names: separate nomenclature documents overlap, and 
 |---|---|---|
 | Project slug | the project's short name, lowercase, hyphens kept, supplied once at Step 11 | `mb-3-cs` |
 | Project folder | `C:\dev\dev-{slug}\` | `C:\dev\dev-mb-3-cs\` |
-| Code repositories | `{slug}-app1`, `{slug}-app2`, `{slug}-app3` (Anvil apps) and `{slug}-deploy` (the release image definition, GitHub only); full path `C:\dev\dev-{slug}\{slug}-app{n}\` and `C:\dev\dev-{slug}\{slug}-deploy\`. Client instances have no repository; they run on Mybizz's Hetzner application servers. App 5 is the separate project `mb-5-mgmt` | `mb-3-cs-app1` |
+| Code repositories | `{slug}-app1`, `{slug}-app2`, `{slug}-app3` (Anvil apps) and `{slug}-deploy` (the release image definition, GitHub only); full path `C:\dev\dev-{slug}\{slug}-app{n}\` and `C:\dev\dev-{slug}\{slug}-deploy\`. Client instances have no repository; they run on Mybizz's Hetzner application servers. Mgmt is the separate project `mb-5-mgmt` | `mb-3-cs-app1` |
 | Documentation repository | `dev-{slug}\{slug}-project-library\`, one per project | `dev-mb-3-cs\mb-3-cs-project-library\` |
 | GitHub organisation | `sassycomapp` | |
 
@@ -81,7 +81,7 @@ The parties, roles and every other term common to the Mybizz applications (clien
 | The Vault | The encrypted store for a client's API keys and secrets. |
 | Client instance | One client's own Anvil App Server, in its own container on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service, running the release image. |
 | Data isolation | Every client instance is a separate App Server with a separate database. No database is ever shared between clients. |
-| Updates | A client instance receives every release through the release image and App 5's Release action. |
+| Updates | A client instance receives every release through the release image and Mgmt's Release action. |
 
 ### 1.6 Anvil application code
 

@@ -1,7 +1,7 @@
 ---
 title: "adr-company-compliance"
 doc-id: "mb-9475f979"
-updated: "2026-11-11"
+updated: "2026-12-16"
 ---
 # Company Compliance
 
@@ -30,7 +30,7 @@ Mybizz-Live Ltd is a private company limited by shares, registered in England an
 | ICO data protection fee | Yearly | Tier 1, by direct debit |
 | Registered office | Continuous | A UK address package: registered office and director's service address from one provider |
 
-2. **Reminders.** App 5 reads every tax and accounts deadline from FreeAgent's tax timeline each day ([[[default:adr-global/adr-freeagent-integration]]](C:/dev/project-library-global/adr-global/adr-freeagent-integration.md)) and holds the confirmation statement date itself, because that filing is made at Companies House. App 5 sends David a reminder 30 days before each deadline.
+2. **Reminders.** Mgmt reads every tax and accounts deadline from FreeAgent's tax timeline each day ([[[mb-5-mgmt-project-library:adr-local/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/adr-local/adr-freeagent-integration.md)) and holds the confirmation statement date itself, because that filing is made at Companies House. Mgmt sends David a reminder 30 days before each deadline.
 
 3. **The year end** is the last day of the month in which the company was registered.
 
@@ -41,7 +41,7 @@ Mybizz-Live Ltd is a private company limited by shares, registered in England an
 ## Rationale
 
 1. FreeAgent prepares and files the VAT returns, the accounts and the company tax return, so the filings that need accounting knowledge are produced by software, not by David.
-2. Reading deadlines from FreeAgent's tax timeline means App 5 never holds a second, drifting copy of dates FreeAgent already calculates.
+2. Reading deadlines from FreeAgent's tax timeline means Mgmt never holds a second, drifting copy of dates FreeAgent already calculates.
 3. The ICO fee by direct debit renews itself.
 4. Voluntary VAT registration removes VAT from almost every supplier cost and adds none to Mybizz's sales, because Paddle accounts for the VAT on payouts.
 
@@ -49,13 +49,13 @@ Mybizz-Live Ltd is a private company limited by shares, registered in England an
 
 ## Consequences
 
-- App 5 carries the statutory deadline calendar ([[[default:adr-global/adr-mybizz-management-visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md)).
+- Mgmt carries the statutory deadline calendar ([[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)).
 - The budget carries each fee: ICO £47 a year, confirmation statement £50 a year, FreeAgent £33 a month, address package about £60 a year.
 
 ---
 
 ## Related Documents
 
-- [[[default:adr-global/adr-freeagent-integration]]](C:/dev/project-library-global/adr-global/adr-freeagent-integration.md)
+- [[[mb-5-mgmt-project-library:adr-local/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/adr-local/adr-freeagent-integration.md)
 - [[[default:adr-global/adr-business-insurance]]](C:/dev/project-library-global/adr-global/adr-business-insurance.md)
-- [[[default:specifications-global/spec-client-billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md)
+- [[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md)

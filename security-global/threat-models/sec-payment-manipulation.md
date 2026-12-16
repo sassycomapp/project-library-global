@@ -1,7 +1,7 @@
 ---
 title: "sec-payment-manipulation"
 doc-id: "mb-14e0973e"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Threat Model — Payment Manipulation
 
@@ -50,7 +50,7 @@ Accepting `amount` as a client-supplied argument. A user can call this function 
 ## Authoritative Sources
 
 - [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) §2, §2.4 — webhook endpoints, handler requirements
-- [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) — gateway secret key handling
+- [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) — gateway secret key handling
 
 ## Known Exceptions
 

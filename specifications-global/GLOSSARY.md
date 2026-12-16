@@ -1,6 +1,6 @@
 ---
 title: "GLOSSARY"
-updated: "2026-12-13"
+updated: "2026-12-16"
 doc-id: "mb-eadd0899"
 ---
 # Mybizz — Common Glossary
@@ -78,11 +78,11 @@ _Avoid_: test user, sample user.
 ### Money
 
 **System currency**:
-The client's one currency for books, reports and tax returns, chosen at onboarding and fixed once confirmed; every price is set in the system currency (G-34).
+The client's one currency for books, reports and tax returns, chosen at onboarding and fixed once confirmed; every price is set in the system currency (f-034).
 _Avoid_: base currency, default currency, account currency.
 
 **Display currency**:
-The currency a customer sees and pays in, set by the client's storefront choice: the system currency, one nominated currency, or the currency of the customer's region. The system currency is unchanged (G-34).
+The currency a customer sees and pays in, set by the client's storefront choice: the system currency, one nominated currency, or the currency of the customer's region. The system currency is unchanged (f-034).
 _Avoid_: local currency, second currency.
 
 **Expense**:
@@ -410,7 +410,7 @@ The record of every notification attempt: channel, status, tries, error.
 _Avoid_: email log (that is sent email's own record), audit.
 
 **Morning briefing**:
-The user's optional spoken morning summary — today's bookings, outstanding invoices, overdue tasks, new leads, flagged items — switched on or off per user (G-23).
+The user's optional spoken morning summary — today's bookings, outstanding invoices, overdue tasks, new leads, flagged items — switched on or off per user (f-023).
 _Avoid_: daily digest, wake-up call.
 
 **At-risk alert**:

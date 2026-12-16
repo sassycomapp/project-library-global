@@ -1,21 +1,21 @@
 ---
 title: "sec-master-encryption-key-protection"
 doc-id: "mb-e441ad3d"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Master Encryption Key Protection
 
 ## Applicable Threat
 
-Per [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) §1, exactly one item lives in Anvil Secrets: the master encryption key, used exclusively to encrypt and decrypt everything else in the Vault. Its compromise is categorically worse than any single Vault secret's compromise — it exposes every secret the Vault holds, at once, retroactively, for as long as those encrypted values have existed.
+Per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1, exactly one item lives in Anvil Secrets: the master encryption key, used exclusively to encrypt and decrypt everything else in the Vault. Its compromise is categorically worse than any single Vault secret's compromise — it exposes every secret the Vault holds, at once, retroactively, for as long as those encrypted values have existed.
 
 ## Security Requirement
 
-The master key is never rotated, per [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) §1 — this is intentional, since rotating it would require re-encrypting every Vault secret. Its protection instead relies on three things. First, the key is held in the client's settings file on the Mybizz Hetzner application server, readable only by the system administrator account, and passed to the client's App Server as its one App Secret when the container starts ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3). Second, no application code ever calls `anvil.secrets.get_secret()` directly outside the one dedicated vault-service module. Third, a copy is kept for disaster recovery only in App 5, inside the client's encrypted settings backup ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3). It is readable only with Mybizz's backup private key, held only in the developer's password manager.
+The master key is never rotated, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1 — this is intentional, since rotating it would require re-encrypting every Vault secret. Its protection instead relies on three things. First, the key is held in the client's settings file on the Mybizz Hetzner application server, readable only by the system administrator account, and passed to the client's App Server as its one App Secret when the container starts ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3). Second, no application code ever calls `anvil.secrets.get_secret()` directly outside the one dedicated vault-service module. Third, a copy is kept for disaster recovery only in Mgmt, inside the client's encrypted settings backup ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3). It is readable only with Mybizz's backup private key, held only in the developer's password manager.
 
 ## Approved Pattern
 
-Exactly one module in the entire codebase calls `anvil.secrets.get_secret()` for this key, per [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) §1 — no other code path touches it at all.
+Exactly one module in the entire codebase calls `anvil.secrets.get_secret()` for this key, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1 — no other code path touches it at all.
 
 ## Prohibited Pattern
 
@@ -27,11 +27,11 @@ Treat any new code that calls `anvil.secrets.get_secret()` as a Sentinel-relevan
 
 ## Verification Requirements
 
-Grep the full codebase for `anvil.secrets.get_secret()`; confirm exactly one real call site exists, inside the designated vault-service module. Confirm App 5 holds only encrypted settings copies, and never the backup private key.
+Grep the full codebase for `anvil.secrets.get_secret()`; confirm exactly one real call site exists, inside the designated vault-service module. Confirm Mgmt holds only encrypted settings copies, and never the backup private key.
 
 ## Authoritative Sources
 
-- [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) §1 — two-level secrets model
+- [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1 — two-level secrets model
 
 ## Known Exceptions
 

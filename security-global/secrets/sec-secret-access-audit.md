@@ -1,17 +1,17 @@
 ---
 title: "sec-secret-access-audit"
 doc-id: "mb-89026379"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Secret Access Audit
 
 ## Applicable Threat
 
-[[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) §1 requires a notification on every Vault access, but a single notification per event is not the same as an ongoing review of the access pattern over time — a slow, low-and-slow pattern of access by a compromised account could still go unnoticed if nobody reviews the accumulated history.
+[[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1 requires a notification on every Vault access, but a single notification per event is not the same as an ongoing review of the access pattern over time — a slow, low-and-slow pattern of access by a compromised account could still go unnoticed if nobody reviews the accumulated history.
 
 ## Security Requirement
 
-Vault access notifications (already required, per [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) §1) are periodically reviewed as an aggregate pattern, not only reacted to individually as they arrive.
+Vault access notifications (already required, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1) are periodically reviewed as an aggregate pattern, not only reacted to individually as they arrive.
 
 ## Approved Pattern
 
@@ -23,7 +23,7 @@ Treating each Vault access notification as fully handled once read, with no aggr
 
 ## Implementation Guidance
 
-This is a genuinely open gap, not yet resolved by anything in this project — no periodic review process currently exists beyond the individual, real-time notification already required by [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md).
+This is a genuinely open gap, not yet resolved by anything in this project — no periodic review process currently exists beyond the individual, real-time notification already required by [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md).
 
 ## Verification Requirements
 
@@ -31,7 +31,7 @@ Confirm a real, periodic review of Vault access history actually occurs, not jus
 
 ## Authoritative Sources
 
-- [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) §1 — access control, per-access notification requirement
+- [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1 — access control, per-access notification requirement
 
 ## Known Exceptions
 

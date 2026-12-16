@@ -1,7 +1,7 @@
 ---
 title: "sec-cyber-essentials-compliance"
 doc-id: "mb-98a2bbec"
-updated: "2026-11-17"
+updated: "2026-12-16"
 ---
 # Cyber Essentials Compliance
 
@@ -50,7 +50,7 @@ Each of these fails the assessment automatically.
 
 1. Keep the asset and software register current: every device, its operating system and version; every cloud service and its multi-factor method; every application and its supported-until date.
 2. Answer the self-assessment from the register.
-3. App 5 records the certificate's issue and expiry dates and sends the renewal reminder 60 days before expiry.
+3. Mgmt records the certificate's issue and expiry dates and sends the renewal reminder 60 days before expiry.
 4. The yearly business insurance renewal is answered from the same register ([[[default:adr-global/adr-business-insurance]]](C:/dev/project-library-global/adr-global/adr-business-insurance.md)).
 
 ## Verification Requirements

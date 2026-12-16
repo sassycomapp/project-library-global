@@ -1,7 +1,7 @@
 ---
 title: "sec-least-privilege"
 doc-id: "mb-c845ae9d"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Principle — Least Privilege
 
@@ -12,7 +12,7 @@ Every role, credential, and process is granted the minimum access it needs to do
 ## Real Precedent in This Project
 
 - RBAC: Owner (full access), Manager (operational, no Vault/financial config), Admin (bookings/customers only), Staff (own calendar only) — each role's access is explicitly bounded, per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §1.
-- Vault access restricted to Owner role only, with step-up authentication, per [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) §1.
+- Vault access restricted to Owner role only, with step-up authentication, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1.
 - Database roles scoped per-instance, per-writer, per [[[default:security-global/infrastructure/sec-database-access-control]]](C:/dev/project-library-global/security-global/infrastructure/sec-database-access-control.md) — confirmed live, `ledger_writer` correctly blocked from an operation outside its scope.
 
 ## Why This Matters

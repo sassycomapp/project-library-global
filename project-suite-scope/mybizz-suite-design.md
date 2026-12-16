@@ -21,11 +21,11 @@ doc-id: "mb-d1fbfa7e"
 ## 2. How the products relate
 
 1. **Four separate applications.** Each product is its own application, with its own design, its own five apps, its own client instances and its own release image. No application takes design, architecture or code from another, and the built applications share nothing at runtime.
-2. **One design.** `project-library-global` defines every global feature (`G-nn`) once. A product that uses a global feature builds that one design, in full or in the reduced form the features matrix states. A product's own features (`FDA-nn`, `SUB-nn`, `CS-nn`, `SHOP-nn`), and its own adaptation of a global feature, are defined in that product's project library: the scope in `docs-local`, the specification in `specifications-local`. An adaptation becomes global only when two or more products need it. An `adr-local` records only a real architectural decision.
+2. **One design.** Every feature, its number and its folder follow [[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md); the feature register, [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md), records which product uses or adapts each. A shared feature is designed once in `project-library-global/shared-features`. A product that uses it builds that one design, whole or in the parts the register gives it. A product's own features, and its adaptation of a shared feature, are in that product's library, in `features`. An adaptation holds only what the product adds, and becomes shared only when two or more products need it.
 3. **Common part and trade part.** In every product, the global features form the common part and the product's own features form the trade part. The trade part may use the common part; the common part never uses the trade part, and no common table links to a trade table.
 4. **Mybizz-FDA and Mybizz-CS.** Mybizz-FDA builds the global features it shares with Mybizz-CS (accounts, CRM, pipeline stages, email, lead capture, follow-up, booking, AI, Clause Builder) from their designs in `project-library-global`, in reduced form, plus its own channel and approval features. Because both build the same designs, a Mybizz-FDA client that moves to Mybizz-CS finds the same contacts, pipeline, booking and policies, and its data moves by the standard export and import.
-5. **The selling module** (G-38 to G-41: catalogue, stock, orders and counter sales, collection and downloads) is used by Mybizz-Subs, Mybizz-CS and Mybizz-Ecom. **Shipping** (G-42) is used by Mybizz-Subs (subscription boxes) and Mybizz-Ecom. Carts, the storefront and the other shop-only features stay in Mybizz-Ecom.
-6. **Recurring billing** belongs to Mybizz-Subs alone (SUB-02). Mybizz-CS and Mybizz-Ecom sell services, packages, orders and quotes, never subscriptions.
+5. **The selling module** (f-038 to f-041: catalogue, stock, orders and counter sales, collection and downloads) is used by Mybizz-Subs, Mybizz-CS and Mybizz-Ecom. **Shipping** (f-042) is used by Mybizz-Subs (subscription boxes) and Mybizz-Ecom. Carts, the storefront and the other Ecom-only features stay in Mybizz-Ecom.
+6. **Recurring billing** belongs to Mybizz-Subs alone (f-051). Mybizz-CS and Mybizz-Ecom sell services, packages, orders and quotes, never subscriptions.
 
 ## 3. Build method
 
@@ -33,7 +33,7 @@ doc-id: "mb-d1fbfa7e"
 2. **At most two builds at once.** Two keeps every build reviewable by David and within the token budget.
 3. **Order of scoping and building.** Work runs in six stages, each complete before the next starts:
    1. The four products (`mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`) are scoped and designed, each in its own project library.
-   2. `mb-5-mgmt` is scoped as fully as possible, including how it works with each of the four products, because many global features serve App 5.
+   2. `mb-5-mgmt` is scoped as fully as possible, including how it works with each of the four products, because many global features serve Mgmt.
    3. Every global feature is designed once in `project-library-global`, in the Projects-Global workspace, with its shared acceptance tests, and the one schema (section 4) is completed.
    4. The four products are built, each from the global designs.
    5. A standards audit in the Projects-Global workspace checks each product against the global designs and the shared acceptance tests, and checks the four products against each other.
@@ -44,8 +44,8 @@ doc-id: "mb-d1fbfa7e"
 
 ## 4. One schema
 
-1. `authoritative-schema.md` holds every table and column of every product. Each table belongs to one global feature or one product feature, named in the schema by its register number.
-2. Each product selects the tables and columns it uses, in its own `docs-local/{slug}-schema-scope.md`. A table is identical in every product that selects it.
+1. Each table belongs to one feature and is defined once, in that feature's `schema.md` ([[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md)). `authoritative-schema.md` holds the rules every table follows, the column types and the tables no feature owns.
+2. Each product applies every table of each feature and part the register gives it, whole, with all of its columns. A table is identical in every product that applies it.
 3. The schema is complete before any application is built. After go-live, a release may only add tables and optional columns; it never removes, renames or retypes a table or column, because each client's App Server applies the change to that client's own database at the next start, and a breaking change would destroy data or stop every instance at once (decision 6, `spec-deployment.md` section 5). The design aims for a schema that needs no change after go-live.
 
 ## 5. Common design rules
@@ -60,7 +60,7 @@ doc-id: "mb-d1fbfa7e"
 
 ### 5.2 AI
 
-One AI layer in the application code serves every product. Platform applications use Mybizz's keys, reached through App 5, within fair-use limits. AI solutions use the client's own OpenRouter key, held in the client's Vault. Voice transcription runs on Mybizz's Groq account in every product. No product's core work depends on the AI.
+One AI layer in the application code serves every product. Platform applications use Mybizz's keys, reached through Mgmt, within fair-use limits. AI solutions use the client's own OpenRouter key, held in the client's Vault. Voice transcription runs on Mybizz's Groq account in every product. No product's core work depends on the AI.
 
 ### 5.3 Email
 
@@ -75,7 +75,7 @@ One booking engine on Mybizz's own tables: services or meeting types, availabili
 
 ### 5.5 Website
 
-Mybizz-Subs, Mybizz-CS and Mybizz-Ecom share one website feature: the page sections, on-page editing, landing pages, blog and media. Each product has its own layouts and templates (`SUB-04`, `CS-05`, `ECOM-12`). Mybizz-FDA serves no client website: its web form and webchat are placed on the client's own website.
+Mybizz-Subs, Mybizz-CS and Mybizz-Ecom share one website feature: the page sections, on-page editing, landing pages, blog and media. Each product has its own layouts and templates (`f-053`, `f-058`, `f-069`). Mybizz-FDA serves no client website: its web form and webchat are placed on the client's own website.
 
 ### 5.6 Legal
 
@@ -90,14 +90,16 @@ Every product applies the Clause Builder. The client is solely responsible for i
 ### 5.8 Sign-in, support and backups
 
 - Two-factor authentication for every team member in every product.
-- The Help button opens a support ticket or feedback in App 5, in every product.
+- The Help button opens a support ticket or feedback in Mgmt, in every product.
 - 7 daily and 4 weekly backups in the client's own R2 bucket, in every product.
 
 ## 6. Where documents live
 
 | Content | Home |
 |---|---|
-| Global feature definitions, the suite design, the register, the schema, common specifications, ADRs and policies | `project-library-global` |
-| A product's concept, own features, schema scope, architecture documents and product ADRs | That product's project library, `docs-local` and `adr-local` |
+| Shared features, one folder each | `project-library-global/shared-features` |
+| The suite design, the register, the schema, and specifications, ADRs and policies that span several features | `project-library-global` |
+| A product's own features and its adaptations of shared features, one folder each | That product's project library, `features` |
+| A product's concept, architecture documents, and decisions about the product as a whole | That product's project library, `docs-local` and `adr-local` |
 | Help files that travel with the application | The code repository's `theme/assets/docs` |
 | Business and marketing documents | `C:\data-mybizz-mgt` |

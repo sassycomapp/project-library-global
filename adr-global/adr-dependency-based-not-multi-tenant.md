@@ -1,7 +1,7 @@
 ---
 title: "adr-dependency-based-not-multi-tenant"
 doc-id: "mb-e66b2305"
-updated: "2026-12-15"
+updated: "2026-12-16"
 ---
 # `dependency-based-not-multi-tenant` ADR — Dependency-Based, Not Multi-Tenant
 
@@ -211,7 +211,7 @@ Two facts were proven by test on Anvil, and are stated in [[[default:adr-global/
 | Security breach blast radius | All clients exposed if breach occurs | One client affected |
 | Regulatory compliance | Complex — all clients' data co-mingled | Simple — each client's data is physically separate |
 | Update mechanism | Immediate for all tenants (single instance) | One action for all clients (the release image) |
-| Client onboarding | Add a row to a tenants table | App 5 creates a container and a database from the release image |
+| Client onboarding | Add a row to a tenants table | Mgmt creates a container and a database from the release image |
 | Schema migration | Single migration | Carried by the release image; each client's App Server adds the new tables and columns — isolated per client |
 | Suitability for business clients | Poor — clients expect data sovereignty | Strong — data sovereignty is structural |
 

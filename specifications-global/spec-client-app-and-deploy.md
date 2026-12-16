@@ -1,6 +1,6 @@
 ---
 title: "spec-client-app-and-deploy"
-updated: "2026-12-13"
+updated: "2026-12-16"
 doc-id: "mb-a09cbf4e"
 ---
 # Mybizz — Client App and Deployment Repository (Specification)
@@ -23,7 +23,7 @@ Every project folder, `C:\dev\dev-{slug}\`, holds five repositories:
 
 - Every Anvil app repository is created in Anvil and synced through GitHub. Every other repository lives on GitHub only.
 - App 4, a client instance, has no repository: it is one container started from the project's release image ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
-- App 5, the Mybizz management app, is the separate project `mb-5-mgmt`, shared by every project.
+- Mgmt, the Mybizz management app, is the separate project `mb-5-mgmt`, shared by every project.
 - Nothing in `{slug}-project-library` is ever packaged with, copied into or loaded by the application ([[[default:policy-global/pol-documentation-and-decisions]]](C:/dev/project-library-global/policy-global/pol-documentation-and-decisions.md)).
 
 ---
@@ -34,7 +34,7 @@ Every project folder, `C:\dev\dev-{slug}\`, holds five repositories:
 
 | Part | Content |
 |---|---|
-| Table definitions | Every table and column the project applies, as its schema scope sets out from the authoritative schema; no data |
+| Table definitions | Every table of the features and parts the feature register gives the project, whole; no data |
 | Dependencies | The project's App 2 (`master_template`); App 2's own Anvil dependencies (`m3`, and Anvil Routing where the project uses it) travel with it |
 | Startup module | One module that imports the project's startup form from App 2 and opens it (section 2.3) |
 | Scheduled tasks | Each one calls a background task in App 2; App 3 holds the schedule only |
@@ -90,7 +90,7 @@ open_form(LoginForm())
 3. It runs the release checks; a failed check stops the build.
 4. It builds the image, signs it, and stores it as a public image in GitHub's container registry as `ghcr.io/sassycomapp/{slug}:vMAJOR.MINOR.PATCH`. The image is public, and GitHub stores and serves public images free. The image holds no settings, keys or client data; these stay in each client's settings file on the server and are written in when the container starts.
 5. The registry keeps the last three release images of each project; older ones are deleted at every release.
-6. The release steps that follow (testing the image, the test client instance, the staged rollout through App 5 and rollback) are set out in [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) and [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 6.
+6. The release steps that follow (testing the image, the test client instance, the staged rollout through Mgmt and rollback) are set out in [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) and [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 6.
 
 GitHub states that public images are stored and downloaded free, and that users are told at least one month before any charge starts. If GitHub ever charges for it, the image is built on each Hetzner application server from the same `{slug}-deploy` recipe instead, and nothing else changes.
 
@@ -100,7 +100,7 @@ GitHub states that public images are stored and downloaded free, and that users 
 
 Each project's architecture reference holds one section, "App 3 and `{slug}-deploy`", stating that project's:
 
-- tables applied (by reference to its schema scope);
+- tables applied (by reference to the feature register);
 - first form opened by the startup module;
 - scheduled tasks, each with its schedule and the App 2 background task it calls;
 - Users service settings;
@@ -116,7 +116,7 @@ These tasks serve global features that every project applies, so every App 3 hol
 
 | Task | Schedule (UTC) | Feature |
 |---|---|---|
-| Heartbeat to App 5: database size, AI and voice spend, health | Every 15 minutes | G-12 |
-| Backup of every data table to the client's R2 bucket; the Sunday copy kept as the weekly backup | Daily at 02:00 | G-08 |
-| History move: `activity_log` and `webhook_log` rows older than 30 days written to R2 and deleted | Daily at 02:30 | G-08 |
-| Daily summary: the day's figures written to `daily_summary` for the dashboard | Daily at 03:00 | G-05 |
+| Heartbeat to Mgmt: database size, AI and voice spend, health | Every 15 minutes | f-012 |
+| Backup of every data table to the client's R2 bucket; the Sunday copy kept as the weekly backup | Daily at 02:00 | f-008 |
+| History move: `activity_log` and `webhook_log` rows older than 30 days written to R2 and deleted | Daily at 02:30 | f-008 |
+| Daily summary: the day's figures written to `daily_summary` for the dashboard | Daily at 03:00 | f-005 |

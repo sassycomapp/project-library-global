@@ -1,7 +1,7 @@
 ---
 title: "adr-client-instance-architecture"
 doc-id: "mb-c7c61252"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # `client-instance-architecture` ADR — Client Instance Architecture
 
@@ -62,7 +62,7 @@ open_form(LoginForm())
 
 ## Consequences
 
-- ✅ Server logic, UI and form updates reach every client instance through the release image and App 5's Release action
+- ✅ Server logic, UI and form updates reach every client instance through the release image and Mgmt's Release action
 - ✅ New tables and nullable columns reach every client's database when its container starts on the release
 - ✅ Data is fully isolated per client — structural guarantee
 - ✅ No cross-client data access is architecturally possible

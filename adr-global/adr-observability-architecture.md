@@ -1,7 +1,7 @@
 ---
 title: "adr-observability-architecture"
 doc-id: "mb-d5da852f"
-updated: "2026-12-15"
+updated: "2026-12-16"
 ---
 # `observability-architecture` ADR — Observability Architecture
 
@@ -11,7 +11,7 @@ updated: "2026-12-15"
 
 ## Context
 
-The platform requires visibility into the health, activity, and status of up to 100 client instances from a single view in App 5. External monitoring tools (Prometheus, Grafana) were considered.
+The platform requires visibility into the health, activity, and status of up to 100 client instances from a single view in Mgmt. External monitoring tools (Prometheus, Grafana) were considered.
 
 ### The Platforms' Own Monitoring
 
@@ -47,13 +47,13 @@ Master_template includes server-side logic that writes key events and metrics to
 
 ### What mb-5-mgmt Displays
 
-Each client instance pushes a heartbeat to mb-5-mgmt on a schedule, without blocking its own work; mb-5-mgmt never polls instances. Its HTTP endpoints on each instance (see [[[default:adr-global/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) ADR) remain for control and on-demand checks. From the heartbeats it presents:
+Each client instance pushes a heartbeat to mb-5-mgmt on a schedule, without blocking its own work; mb-5-mgmt never polls instances. Its HTTP endpoints on each instance (see [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) ADR) remain for control and on-demand checks. From the heartbeats it presents:
 
 - Last active timestamp per client
 - Background task health (last run, success/failure)
 - Error count and last error per client
 - Subscription and billing status
-- Container memory use, from the provisioning runner's server report, with the 80% alert that triggers the container resize ([[[default:adr-global/adr-automatic-resizing]]](C:/dev/project-library-global/adr-global/adr-automatic-resizing.md))
+- Container memory use, from the provisioning runner's server report, with the 80% alert that triggers the container resize ([[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md))
 - Database size, and AI and voice spend for the month, from each heartbeat
 - Data transfer per container, from the provisioning runner's server report: a notice to the client and the developer at 500 GB a month
 - Each client's own Cloudflare storage: a notice to the client at 8 GB, before Cloudflare starts billing the client above 10 GB
@@ -106,5 +106,5 @@ The platforms' own observability tools are not replaced — they are complementa
 | Document | Relationship |
 |---|---|
 | [[[default:adr-global/adr-payment-security-boundary-vault\|Payment Security Boundary Vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) | Audit log pattern (existing) extended by this ADR |
-| [[[default:adr-global/adr-mybizz-management-visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) | HTTP endpoint mechanism by which management queries client metrics |
+| [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) | HTTP endpoint mechanism by which management queries client metrics |
 

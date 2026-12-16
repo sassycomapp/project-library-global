@@ -1,7 +1,7 @@
 ---
 title: "adr-single-contacts-table"
 doc-id: "mb-c307af98"
-updated: "2026-12-12"
+updated: "2026-12-16"
 ---
 # Single Contacts Table
 **Consolidated Contact Model for CRM**
@@ -14,7 +14,7 @@ Status: Accepted
 
 A person appears across an application in many roles: a lead, a customer who books or buys, a recipient of invoices and notes. Two overlapping person tables (one for CRM, one for bookings and invoices) force every query to know which table to join, and split one person's history in two.
 
-Leads and contacts are created together at capture time ([[[default:adr-global/adr-lead-capture-simultaneous-creation|Lead Capture Simultaneous Creation]]](C:/dev/project-library-global/adr-global/adr-lead-capture-simultaneous-creation.md)), so the contact exists from the person's first interaction.
+Leads and contacts are created together at capture time ([[[default:shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation|Lead Capture Simultaneous Creation]]](C:/dev/project-library-global/shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation.md)), so the contact exists from the person's first interaction.
 
 ---
 

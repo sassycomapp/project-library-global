@@ -1,7 +1,7 @@
 ---
 title: "adr-business-insurance"
 doc-id: "mb-e72ca98e"
-updated: "2026-11-12"
+updated: "2026-12-16"
 ---
 # Business Insurance
 
@@ -41,7 +41,7 @@ Mybizz-Live Ltd hosts every client's business on its own platform. A fault, an o
 | Supported software only | End-of-life software fails the image build | Release readiness check on end-of-life software |
 | Incidents reported to the insurer first | The incident response plan calls the insurer's incident line before engaging any outside supplier | Incident drill on the test client instance |
 
-6. **Renewal and raise.** App 5 records the policy dates and sends David a reminder 30 days before expiry, and a reminder to raise the covers when the business reaches 25 clients. The renewal proposal form is answered from the Cyber Essentials asset and software register.
+6. **Renewal and raise.** Mgmt records the policy dates and sends David a reminder 30 days before expiry, and a reminder to raise the covers when the business reaches 25 clients. The renewal proposal form is answered from the Cyber Essentials asset and software register.
 
 7. **Cost.** The budget figures are £75 a month for the starting covers and £141.67 a month from client 25, including Insurance Premium Tax, replaced by the quoted premium when the policy is bought. Paying monthly keeps money out of the business's set-up costs.
 
@@ -61,7 +61,7 @@ Mybizz-Live Ltd hosts every client's business on its own platform. A fault, an o
 
 - The client service agreement carries the liability cap and the breach notice clause.
 - The incident response plans of every business name the insurer's incident line as the first call.
-- App 5 holds the policy dates and the renewal reminder ([[[default:adr-global/adr-mybizz-management-visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md)).
+- Mgmt holds the policy dates and the renewal reminder ([[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)).
 
 ---
 
@@ -69,4 +69,4 @@ Mybizz-Live Ltd hosts every client's business on its own platform. A fault, an o
 
 - [[[default:security-global/compliance/sec-cyber-essentials-compliance]]](C:/dev/project-library-global/security-global/compliance/sec-cyber-essentials-compliance.md)
 - [[[default:adr-global/adr-company-compliance]]](C:/dev/project-library-global/adr-global/adr-company-compliance.md)
-- [[[default:adr-global/adr-mybizz-management-visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md)
+- [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)

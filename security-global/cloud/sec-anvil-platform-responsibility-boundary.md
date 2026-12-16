@@ -1,7 +1,7 @@
 ---
 title: "sec-anvil-platform-responsibility-boundary"
 doc-id: "mb-b889a077"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Anvil Platform Responsibility Boundary
 
@@ -21,7 +21,7 @@ Hetzner's responsibility, per [[[default:specifications-global/spec-client-insta
 
 Mybizz's release and provisioning procedures, per [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md): a separate database user per client, unique keys and tokens per client, the pinned App Server version, and the release checks.
 
-Application code's responsibility: everything documented elsewhere in this library — within-instance RBAC ([[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md)), payment logic ([[[default:security-global/threat-models/sec-payment-manipulation]]](C:/dev/project-library-global/security-global/threat-models/sec-payment-manipulation.md)), session validation ([[[default:security-global/threat-models/sec-authentication-session]]](C:/dev/project-library-global/security-global/threat-models/sec-authentication-session.md)), secret handling ([[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md), [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md)).
+Application code's responsibility: everything documented elsewhere in this library — within-instance RBAC ([[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md)), payment logic ([[[default:security-global/threat-models/sec-payment-manipulation]]](C:/dev/project-library-global/security-global/threat-models/sec-payment-manipulation.md)), session validation ([[[default:security-global/threat-models/sec-authentication-session]]](C:/dev/project-library-global/security-global/threat-models/sec-authentication-session.md)), secret handling ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md), [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md)).
 
 ## Prohibited Pattern
 

@@ -1,7 +1,7 @@
 ---
 title: "sec-secret-rotation-policy"
 doc-id: "mb-a7d05c2d"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Secret Rotation Policy
 
@@ -25,9 +25,9 @@ Treating "no known compromise" as equivalent to "no need to rotate" — the two 
 
 ## Implementation Guidance
 
-For each secret type in the Vault ([[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) §3), assign a real maximum age. Management tokens are rotated by hand, so their age is tracked explicitly.
+For each secret type in the Vault ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §3), assign a real maximum age. Management tokens are rotated by hand, so their age is tracked explicitly.
 
-**Platform keys.** App 5's Hetzner and Ubicloud API keys and each runner's Uplink key ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)) are replaced every year. App 5 sends the developer the rotation instructions 14 days before each key is due. The developer creates the replacement key with the same scope, enters it in App 5's Vault, confirms App 5's next check succeeds, and deletes the old key. The task takes about 10 minutes.
+**Platform keys.** Mgmt's Hetzner and Ubicloud API keys and each runner's Uplink key ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)) are replaced every year. Mgmt sends the developer the rotation instructions 14 days before each key is due. The developer creates the replacement key with the same scope, enters it in Mgmt's Vault, confirms Mgmt's next check succeeds, and deletes the old key. The task takes about 10 minutes.
 
 ## Verification Requirements
 
@@ -36,11 +36,11 @@ For each secret, confirm its actual age against its defined maximum; confirm any
 ## Authoritative Sources
 
 - [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §2 — token lifecycle, manual rotation in V1
-- [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) §3 — Vault contents
+- [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §3 — Vault contents
 
 ## Known Exceptions
 
-The master encryption key in Anvil Secrets is explicitly never rotated, per [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) §1 — this is a deliberate design decision, not an oversight; see [[[default:security-global/secrets/sec-master-encryption-key-protection]]](C:/dev/project-library-global/security-global/secrets/sec-master-encryption-key-protection.md) for why.
+The master encryption key in Anvil Secrets is explicitly never rotated, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1 — this is a deliberate design decision, not an oversight; see [[[default:security-global/secrets/sec-master-encryption-key-protection]]](C:/dev/project-library-global/security-global/secrets/sec-master-encryption-key-protection.md) for why.
 
 ## Lessons Learned
 

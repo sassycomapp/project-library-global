@@ -24,5 +24,6 @@ It is a reference library that every project reads from. It depends on nothing e
 | `project-suite-scope/`   | Suite design, feature register and suite decisions |
 | `rules-cupcake-global/`  | Source rules for Cupcake                          |
 | `security-global/`       | Security documents                                |
+| `shared-features/`       | Shared features, one folder each                  |
 | `specifications-global/` | Specifications                                    |
 | `test-suite/`            | Test method, catalogue and conformance checks     |

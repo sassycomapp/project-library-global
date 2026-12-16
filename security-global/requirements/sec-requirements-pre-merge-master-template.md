@@ -1,13 +1,13 @@
 ---
 title: "sec-requirements-pre-merge-master-template"
 doc-id: "mb-5b61d0dc"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Requirement — Before a Release into master_template
 
 ## Applicable Threat
 
-A release pushed into `master_template` (Step 42) is built into the release image and reaches every live client instance through App 5's Release action, per [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)'s Update Deployment Model. A security gap released here reaches every client at once, with no per-client review step to catch it.
+A release pushed into `master_template` (Step 42) is built into the release image and reaches every live client instance through Mgmt's Release action, per [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)'s Update Deployment Model. A security gap released here reaches every client at once, with no per-client review step to catch it.
 
 ## Security Requirement
 
@@ -29,7 +29,7 @@ Releasing because the feature works correctly in testing, without confirming the
 
 ## Implementation Guidance
 
-This document exists specifically because a release here is the single highest-consequence action in the whole deployment model — everything before it can be caught locally; once App 5's Release action has moved client instances to it, a fault has reached every client, and only a rollback to the previous release image withdraws it.
+This document exists specifically because a release here is the single highest-consequence action in the whole deployment model — everything before it can be caught locally; once Mgmt's Release action has moved client instances to it, a fault has reached every client, and only a rollback to the previous release image withdraws it.
 
 ## Verification Requirements
 

@@ -1,6 +1,6 @@
 ---
 title: "adr-shared-selling-module"
-updated: "2026-12-15"
+updated: "2026-12-16"
 doc-id: "mb-a01ffdfd"
 ---
 
@@ -11,18 +11,18 @@ Ratified
 
 ## Context
 - Service businesses on Mybizz-CS commonly sell goods and digital items as well as services: a studio with a retail shelf of 100 products, a content creator selling downloadable ready-made solutions with service packages, a plumber selling parts on a job invoice.
-- Mybizz-Ecom defines a catalogue with physical and digital products (G-38), stock per location (G-39), orders created online or by team members for in-person customers (G-40), collection from the `Client`'s own location and digital download links (G-41).
-- Every Mybizz application is a common part and a trade part. The trade part may use the common part; the common part never uses the trade part, and no common table links to a trade table. The catalogue, stock and order tables link to shop-only tables (sales zones, delivery options, carts), so they are trade tables.
-- An application applies the tables and columns it needs from the authoritative schema and records them in its own schema scope file.
+- Mybizz-Ecom defines a catalogue with physical and digital products (f-038), stock per location (f-039), orders created online or by team members for in-person customers (f-040), collection from the `Client`'s own location and digital download links (f-041).
+- Every Mybizz application is a common part and a trade part. The trade part may use the common part; the common part never uses the trade part, and no common table links to a trade table. The catalogue, stock and order tables link to Ecom-only tables (sales zones, delivery options, carts), so they are trade tables.
+- An application applies, whole, the tables of each feature and part it uses.
 - Mybizz Front Desk Assistant takes no payments.
 
 ## Decision
 1. **One selling module, shared:**
-   - The catalogue (G-38), stock (G-39), orders including counter sales (G-40), collection and digital downloads (G-41) form one selling module of the trade part.
+   - The catalogue (f-038), stock (f-039), orders including counter sales (f-040), collection and digital downloads (f-041) form one selling module of the trade part.
    - Mybizz-Subs, Mybizz-CS and Mybizz-Ecom apply the selling module. Its design is held once in `project-library-global`, and each of the three applications builds it the same way. Mybizz Front Desk Assistant does not apply it.
-   - Mybizz-CS applies the selling tables without their shipping-only columns, as listed in its schema scope file. The tables, their names and the feature numbers G-38 to G-41 stay as the authoritative schema and the suite feature register define them.
-2. **Ecom-only features:** Carts and the storefront, returns of shipped goods, discounts, price lists, product feeds and gift cards belong to Mybizz-Ecom alone. Shipping (G-42, through Easyship) belongs to Mybizz-Ecom and Mybizz-Subs (subscription boxes). A `Client` of Mybizz-CS that posts goods to `Customers` uses Mybizz-Ecom.
-3. **Every sale starts as a Mybizz record:** A booking, order, package or invoice is created in Mybizz before any payment. One sale may mix services, packages, physical goods and digital items, each line with its own item type and tax code ([[[default:adr-global/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/adr-global/adr-explicit-product-tax-code-per-catalog-item.md)).
+   - Mybizz-CS applies the selling tables whole and leaves their shipping columns unused. The tables, their names and the feature numbers f-038 to f-041 stay as the features' `schema.md` and the suite feature register define them.
+2. **Ecom-only features:** Carts and the storefront, returns of shipped goods, discounts, price lists, product feeds and gift cards belong to Mybizz-Ecom alone. Shipping (f-042, through Easyship) belongs to Mybizz-Ecom and Mybizz-Subs (subscription boxes). A `Client` of Mybizz-CS that posts goods to `Customers` uses Mybizz-Ecom.
+3. **Every sale starts as a Mybizz record:** A booking, order, package or invoice is created in Mybizz before any payment. One sale may mix services, packages, physical goods and digital items, each line with its own item type and tax code ([[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md)).
 4. **Three ways to pay, the same in Mybizz-CS and Mybizz-Ecom:**
    - **Online:** Stripe Checkout, hosted by Stripe.
    - **At the counter by card:** a QR code that opens Stripe Checkout on the `Customer`'s own phone, available to every `Client` with no hardware. Card readers are not used, and Tap to Pay is not offered, because it needs a native phone application.
@@ -39,7 +39,7 @@ Ratified
 - One selling module, designed once in `project-library-global`, gives Mybizz-CS a catalogue, stock, counter sales and downloads without a second design, and keeps the common/trade rule intact. Three payment routes that are identical in every application and every zone keep one rule for the build and for `Clients`. The QR route gives every `Client` card payment at the counter without hardware or a native application. Bank transfers to the `Client`'s own account work the same way in the UK, the EU, the US and Canada.
 
 ## Related Documents
-- [[[default:adr-global/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/adr-global/adr-explicit-product-tax-code-per-catalog-item.md)
+- [[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md)
 - [[[default:adr-global/adr-stripe-direct-client-account-without-connect]]](C:/dev/project-library-global/adr-global/adr-stripe-direct-client-account-without-connect.md)
 - [[[default:adr-global/adr-stripe-official-python-library-not-anvil-stripe-service]]](C:/dev/project-library-global/adr-global/adr-stripe-official-python-library-not-anvil-stripe-service.md)
 - [[[default:adr-global/adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock]]](C:/dev/project-library-global/adr-global/adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md)

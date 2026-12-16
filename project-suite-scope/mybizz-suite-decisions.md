@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-decisions"
-updated: "2026-12-15"
+updated: "2026-12-16"
 doc-id: "mb-e350d0b2"
 ---
 # Mybizz Project Suite — Decisions of Intent
@@ -9,9 +9,9 @@ Questions of intent for David, each with Claude's recommended answer and reason.
 
 ## 1. Who pays for AI
 
-**Question:** Mybizz-CS runs AI on Mybizz's own keys, paid by Mybizz through App 5. Mybizz-FDA makes the client bring and pay for its own OpenRouter key. Is that difference intended, by price: platform applications include AI, AI solutions do not?
+**Question:** Mybizz-CS runs AI on Mybizz's own keys, paid by Mybizz through Mgmt. Mybizz-FDA makes the client bring and pay for its own OpenRouter key. Is that difference intended, by price: platform applications include AI, AI solutions do not?
 
-**Recommended:** yes. One AI layer serves every product. Platform applications (£119) use Mybizz's keys through App 5, inside fair-use limits. AI solutions (£45) use the client's own key through the same layer, because AI use is the product's main cost and £45 cannot carry it. Voice transcription stays on Mybizz's Groq account in both.
+**Recommended:** yes. One AI layer serves every product. Platform applications (£119) use Mybizz's keys through Mgmt, inside fair-use limits. AI solutions (£45) use the client's own key through the same layer, because AI use is the product's main cost and £45 cannot carry it. Voice transcription stays on Mybizz's Groq account in both.
 
 **Settles:** correction 4.2.
 
@@ -82,9 +82,9 @@ The table-change check therefore stays: additive changes only, never breaking on
 
 **Question:** you agreed that Mybizz-Subs serves subscription boxes. A box sent by post needs shipping and courier labels, which today belong to Mybizz-Ecom alone (ECOM-05). Does Mybizz-Subs send boxes by post?
 
-**Recommended:** yes. Shipping and courier providers become a global feature (G-42), used by Mybizz-Subs and Mybizz-Ecom in one design. Mybizz-Ecom already leaves "subscriptions and repeat orders" to a separate Mybizz business, so posted boxes belong in Mybizz-Subs. `mb-2-subs-concept.md` (sections 3, 6 and 8) and the register follow.
+**Recommended:** yes. Shipping and courier providers become a global feature (f-042), used by Mybizz-Subs and Mybizz-Ecom in one design. Mybizz-Ecom already leaves "subscriptions and repeat orders" to a separate Mybizz business, so posted boxes belong in Mybizz-Subs. `mb-2-subs-concept.md` (sections 3, 6 and 8) and the register follow.
 
-**Settles:** the Mybizz-Subs scope; register entries ECOM-05 and G-42.
+**Settles:** the Mybizz-Subs scope; register entries ECOM-05 and f-042.
 
 **Answer:** Agreed, 2026-12-11. David adds: shipping runs through one common shipping aggregator, if one exists, that operates in all four client zones (UK, EU, US, Canada). See decision 10.
 
@@ -92,9 +92,9 @@ The table-change check therefore stays: additive changes only, never breaking on
 
 **Question:** the agreed payment methods are online card, QR code, bank transfer and cash. In the UK and much of Europe, memberships are normally paid by Direct Debit (Bacs in the UK, SEPA in the EU). Stripe Checkout offers Direct Debit on the client's own account, with lower fees and fewer failed payments than cards. Does Mybizz-Subs offer Direct Debit for recurring memberships?
 
-**Recommended:** yes, for recurring memberships only, as part of SUB-02: Bacs Direct Debit in the UK, SEPA Direct Debit in the EU, ACH in the US and pre-authorised debit in Canada, all through Stripe. Every other sale in every product keeps the agreed four methods.
+**Recommended:** yes, for recurring memberships only, as part of f-051: Bacs Direct Debit in the UK, SEPA Direct Debit in the EU, ACH in the US and pre-authorised debit in Canada, all through Stripe. Every other sale in every product keeps the agreed four methods.
 
-**Settles:** SUB-02 in `mb-2-subs-concept.md`.
+**Settles:** f-051 in `mb-2-subs-concept.md`.
 
 **Answer:** Agreed, 2026-12-11.
 
@@ -124,15 +124,15 @@ The table-change check therefore stays: additive changes only, never breaking on
 
 **To verify in an Easyship test account before any build starts, Mybizz-CS included:** the free plan's per-call charges, the API endpoints the free plan includes, the own-courier labelling fee, and the tracking webhooks. The sources disagree on the first three points.
 
-**Settles:** G-42 Shipping and courier providers.
+**Settles:** f-042 Shipping and courier providers.
 
 **Answer:** Design accepted, 2026-12-11.
 
 ## 11. Mybizz-Subs concept
 
-**Question:** Is `mb-2-subs-concept.md` approved, so the Mybizz-Subs features (SUB-01 to SUB-04) and Mybizz-Subs's use of the global features are settled?
+**Question:** Is `mb-2-subs-concept.md` approved, so the Mybizz-Subs features (f-050 to f-053) and Mybizz-Subs's use of the global features are settled?
 
-**Settles:** SUB-01 to SUB-04; the Mybizz-Subs column of `docs-platform/mybizz-feature-list.md`.
+**Settles:** f-050 to f-053; the Mybizz-Subs column of the feature register.
 
 **Answer:** Approved, 2026-12-13.
 
@@ -146,8 +146,8 @@ The table-change check therefore stays: additive changes only, never breaking on
 
 ## 13. Recurring meetings in Mybizz-FDA
 
-**Question:** Which projects offer recurring bookings (G-31.6)?
+**Question:** Which projects offer recurring bookings (f-031.6)?
 
-**Settles:** G-31.6; `recurring_series` in `mb-1-fda-schema-scope.md`.
+**Settles:** f-031.6; `recurring_series` in `mb-1-fda-schema-scope.md`.
 
 **Answer:** Mybizz-CS and Mybizz-FDA, 2026-12-13.

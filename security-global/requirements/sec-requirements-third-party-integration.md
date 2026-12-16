@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-third-party-integration"
 doc-id: "mb-f6f30b31"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Requirement — New Third-Party Integration
 
@@ -13,7 +13,7 @@ A new external service integration (a new payment gateway, a new email provider,
 
 Before a new third-party integration is considered complete, all of the following are explicitly true:
 
-1. Its credentials are stored in the Vault, per [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) — never hardcoded, never in `payment_config` or an equivalent plain table, never in Anvil Secrets.
+1. Its credentials are stored in the Vault, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) — never hardcoded, never in `payment_config` or an equivalent plain table, never in Anvil Secrets.
 2. Any inbound webhook validates its signature before processing, per the shared webhook handler requirements of [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) §2.5.
 3. Idempotency is checked before processing an inbound event, per the same section.
 4. The service and its dependency reviewed per [[[default:security-global/principles/sec-review-before-trust]]](C:/dev/project-library-global/security-global/principles/sec-review-before-trust.md) and [[[default:security-global/infrastructure/sec-dependency-skill-supply-chain]]](C:/dev/project-library-global/security-global/infrastructure/sec-dependency-skill-supply-chain.md) before being trusted.
@@ -37,7 +37,7 @@ For each new integration, confirm items 1–5 explicitly before considering it c
 
 ## Authoritative Sources
 
-- [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) §2, [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md), [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md), [[[default:security-global/principles/sec-review-before-trust]]](C:/dev/project-library-global/security-global/principles/sec-review-before-trust.md), [[[default:security-global/infrastructure/sec-dependency-skill-supply-chain]]](C:/dev/project-library-global/security-global/infrastructure/sec-dependency-skill-supply-chain.md), [[[default:security-global/cloud/sec-regulatory-compliance-cloud-processors]]](C:/dev/project-library-global/security-global/cloud/sec-regulatory-compliance-cloud-processors.md)
+- [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) §2, [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md), [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md), [[[default:security-global/principles/sec-review-before-trust]]](C:/dev/project-library-global/security-global/principles/sec-review-before-trust.md), [[[default:security-global/infrastructure/sec-dependency-skill-supply-chain]]](C:/dev/project-library-global/security-global/infrastructure/sec-dependency-skill-supply-chain.md), [[[default:security-global/cloud/sec-regulatory-compliance-cloud-processors]]](C:/dev/project-library-global/security-global/cloud/sec-regulatory-compliance-cloud-processors.md)
 
 ## Known Exceptions
 

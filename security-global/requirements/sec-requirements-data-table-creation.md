@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-data-table-creation"
 doc-id: "mb-81c33fe4"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Requirement — New Data Table Creation
 
@@ -17,7 +17,7 @@ Before a new Data Table is considered complete, all of the following are explici
 
 1. Which roles (per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §1) can read it, and which can write it, is explicitly decided — not left to whatever the first function happens to implement.
 2. If it holds role-scoped data (each user should only see their own rows), the ownership-filtering requirement in [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md) is confirmed to apply.
-3. No column intended to hold a secret (API key, credential) is a plain column — it goes through the Vault, per [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md).
+3. No column intended to hold a secret (API key, credential) is a plain column — it goes through the Vault, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md).
 4. Table-level access is set to "No access" for client code, per [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) §1 — all access goes through server functions.
 5. `credit_notes`, `credit_note_items`, `exchange_rates` and `financial_audit_log` are append-only: no server function updates or deletes their rows.
 
@@ -40,7 +40,7 @@ For each new Data Table, confirm items 1–5 above are each explicitly answered,
 ## Authoritative Sources
 
 - `mb-sentinel-review` step-intensity table — Step 17
-- [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §1, [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md), [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md)
+- [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §1, [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md), [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md)
 
 ## Known Exceptions
 

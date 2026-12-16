@@ -1,7 +1,7 @@
 ---
 title: "pol-security-and-data-governance"
 doc-id: "mb-e779e1b8"
-updated: "2026-11-08"
+updated: "2026-12-16"
 ---
 # Policy — Security and Data Governance
 
@@ -31,7 +31,7 @@ missing one is a finding.
 A client's data is theirs. Each client has its own R2 storage. On offboarding, a full,
 usable export of everything — Data Tables, encryption key, decrypted Vault contents — is
 written to the client's R2 bucket, which is in the client's own Cloudflare account; Mybizz
-then leaves that account and retains nothing of the client's data. See [[[default:adr-global/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/adr-global/adr-client-r2-storage-and-exit-handover.md). Each project library holds its offboarding procedure; this policy states the underlying principle it must never violate.
+then leaves that account and retains nothing of the client's data. See [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md). Each project library holds its offboarding procedure; this policy states the underlying principle it must never violate.
 
 ### Client-Facing Data Exposure
 

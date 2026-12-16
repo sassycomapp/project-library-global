@@ -1,6 +1,6 @@
 ---
 title: "pol-stripe-payments-and-tax"
-updated: "2026-12-13"
+updated: "2026-12-16"
 doc-id: "mb-bfea3ac2"
 ---
 # Policy — Stripe Payments and Tax
@@ -27,4 +27,4 @@ doc-id: "mb-bfea3ac2"
 | R-10 | Customers pay only by Stripe Checkout (card online, or by QR code at the counter), cash, or bank transfer to the `Client`'s own account; Mybizz-Subs memberships may also be paid by Stripe Direct Debit. | Payment screens; T-20 to T-24 |
 | R-11 | Registration, filing, payment of tax and tax advice are the `Client`'s responsibility. Mybizz never presents Stripe Tax as full tax compliance. Mybizz works only with Stripe Tax Basic and does not offer, set up or rely on Stripe Tax Complete. | Notices N-10, N-13; T-10 |
 | R-12 | No `Customer` country is blocked. The `Client` is warned where tax is not calculated. | Notice N-12; T-10 |
-| R-13 | The `Client` is liable for its own Stripe account, its tax codes, its prices, its refunds and disputes, and Stripe's and partners' charges. | Legal acknowledgement at onboarding ([[[default:policy-global/pol-legal-documents-and-consent]]](C:/dev/project-library-global/policy-global/pol-legal-documents-and-consent.md)) |
+| R-13 | The `Client` is liable for its own Stripe account, its tax codes, its prices, its refunds and disputes, and Stripe's and partners' charges. | Legal acknowledgement at onboarding ([[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md)) |

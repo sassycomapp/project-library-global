@@ -1,7 +1,7 @@
 ---
 title: "spec-accounting-implementation"
 doc-id: "mb-2f8dfea3"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 # Accounting Implementation (Specification)
 
@@ -22,7 +22,7 @@ updated: "2026-12-11"
 
 ### 2.1 One-Way Dependency Rule
 
-Core financial tables reside in the common ledger layer and hold zero foreign keys pointing into vertical trade tables such as `bookings`, `service_orders`, `customer_packages`, `shop_orders`, `carts` and `gift_cards`. Vertical tables hold upward link arrays: `invoice_ids`, `payment_ids` and `credit_note_ids`. Vertical order tables are disambiguated as `service_orders` (services) and `shop_orders` (commerce).
+Core financial tables reside in the common ledger layer and hold zero foreign keys pointing into vertical trade tables such as `bookings`, `service_orders`, `customer_packages`, `sales_orders`, `carts` and `gift_cards`. Vertical tables hold upward link arrays: `invoice_ids`, `payment_ids` and `credit_note_ids`. Vertical order tables are disambiguated as `service_orders` (services) and `sales_orders` (commerce).
 
 ### 2.2 Tables
 
@@ -271,13 +271,13 @@ The schema delta for an existing project is defined in that project's schema mig
 
 ## 13. Out of Scope
 
-Peppol Access Point transmission is deferred. Mybizz-Live's own subscription revenue through Paddle is outside this specification and is covered by [[[default:specifications-global/spec-client-billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md). Mybizz-FDA excludes trade and financial ledger modules.
+Peppol Access Point transmission is deferred. Mybizz-Live's own subscription revenue through Paddle is outside this specification and is covered by [[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md). Mybizz-FDA excludes trade and financial ledger modules.
 
 ## 14. Build Order
 
 The accounting layer is built in App 1 and released through App 2 in four phases. Each phase starts when the one before it passes its checks.
 
-1. **Schema.** The common financial tables of section 2.2 are defined with no link from a common table to a trade table. Trade tables (`bookings`, `service_orders`, `customer_packages`, `shop_orders`) link up to `invoice`, `payments` and `credit_notes`. `services` carries the cancellation policy columns. One schema migration is generated and verified for App 3 and App 4.
+1. **Schema.** The common financial tables of section 2.2 are defined with no link from a common table to a trade table. Trade tables (`bookings`, `service_orders`, `customer_packages`, `sales_orders`) link up to `invoice`, `payments` and `credit_notes`. `services` carries the cancellation policy columns. One schema migration is generated and verified for App 3 and App 4.
 2. **Services.** The exchange-rate service (section 4, including the `PL` previous-working-day rule, cross-rate triangulation and the daily storefront price recalculation), the tax service (section 5), the invoice, Credit Note, document and refund services (section 6), and the payment service and webhook handlers (sections 7 and 8).
 3. **Screens and exports.** The onboarding and Settings controls (section 10), the offline-payment and `awaiting_conversion` settlement forms, cancellation dialogs, invoice and Credit Note viewers, and the exports and reports (section 11).
 4. **Verification and release.** The conformance tests of section 12, covering every rate-source date boundary (`GB`, `CA`, `EU`, `PL`, `US`), cross-rate precision, zero-decimal currency scaling, tax-inclusive checkout parity, balance-transaction settlement parity, partial refunds and Credit Notes. Then an independent security and schema-isolation review (role checks, object-access checks, no link from common to trade tables, no gateway other than Stripe, no custom tax tables). Then the App 2 release, the App 3 update and deployment to App 4 instances.

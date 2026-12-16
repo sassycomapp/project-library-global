@@ -1,7 +1,7 @@
 ---
 title: "spec-integration"
 doc-id: "mb-a1d9a710"
-updated: "2026-12-12"
+updated: "2026-12-16"
 ---
 # Mybizz — Integration Specification
 
@@ -93,7 +93,7 @@ Each client's sending is limited so that one client cannot harm the shared SES a
 | Marketing email | 20,000 a month | 25,000 a month | Marketing sends pause until the next month; booking, invoice and sign-in emails continue |
 | All email | 40,000 a month | 50,000 a month | All sending except sign-in email pauses until the next month; the developer is notified |
 
-- **Tenant reputation policy:** each client's SES tenant carries SES's standard reputation policy. When that client's bounce or complaint rate reaches the policy's pause level, SES pauses that client's sending alone. App 5 notifies the client and the developer.
+- **Tenant reputation policy:** each client's SES tenant carries SES's standard reputation policy. When that client's bounce or complaint rate reaches the policy's pause level, SES pauses that client's sending alone. Mgmt notifies the client and the developer.
 - **Account alarms:** two AWS CloudWatch alarms on Mybizz's SES account warn the developer at a 4% bounce rate and a 0.08% complaint rate, below Amazon's review levels of 5% and 0.1%.
 
 ### 2.7 DNS Records
@@ -157,11 +157,11 @@ def verify_payment(payment_id) -> dict
 def refund_payment(payment_id, amount=None) -> dict
 ```
 
-**Currency:** the customer pays in the displayed currency, set by the storefront display mode: system currency, one nominated currency, or the currency of the customer's region. Stripe converts to the system currency at capture. Stripe Adaptive Pricing is not used. Refunds are paid in the currency of the payment ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)).
+**Currency:** the customer pays in the displayed currency, set by the storefront display mode: system currency, one nominated currency, or the currency of the customer's region. Stripe converts to the system currency at capture. Stripe Adaptive Pricing is not used. Refunds are paid in the currency of the payment ([[[default:shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)).
 
 **Offline payments:** the Owner or a Manager records a `bank_transfer` or `cash` payment with its date, reference and the system-currency amount received. Every sale is recorded in Stripe Tax exactly once: Stripe Checkout with automatic tax records an online sale and its Stripe refunds by itself; an invoice issued before payment is recorded by the application at issue (`POST /v1/tax/transactions/create_from_calculation`), and any Checkout session that pays it has automatic tax off; a credit note against an application-recorded sale is reversed with `POST /v1/tax/transactions/create_reversal`.
 
-**Accounting:** every payment, refund and chargeback is one row in the payments table. Each row holds `kind`, `method`, `status`, `amount` and `currency`, `system_amount` (the actual amount from Stripe's balance transaction or the bank), `actual_rate`, `fee` and `realised_fx_gain_loss`. The fee is shown as an expense, and realised exchange gains and losses on their own profit and loss line ([[[default:adr-global/adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss]]](C:/dev/project-library-global/adr-global/adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md)).
+**Accounting:** every payment, refund and chargeback is one row in the payments table. Each row holds `kind`, `method`, `status`, `amount` and `currency`, `system_amount` (the actual amount from Stripe's balance transaction or the bank), `actual_rate`, `fee` and `realised_fx_gain_loss`. The fee is shown as an expense, and realised exchange gains and losses on their own profit and loss line ([[[default:shared-features/shared-f-035/decisions/adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss]]](C:/dev/project-library-global/shared-features/shared-f-035/decisions/adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md)).
 
 **Language:** Stripe Checkout is given the app language as `locale`.
 
@@ -169,13 +169,13 @@ def refund_payment(payment_id, amount=None) -> dict
 
 ## 6. Secret Management
 
-All integration secrets follow the two-level model defined in [[[default:specifications-global/spec-vault-system|Vault System Specification]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md):
+All integration secrets follow the two-level model defined in [[[default:shared-features/shared-f-002/specification|Vault System Specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md):
 1. **Anvil Secrets** holds exactly one item: `encryption_key`
 2. **Vault** holds all integration credentials (Amazon SES, Stripe, R2)
 3. **`payment_config`** holds only publishable keys (safe for client-side)
 4. **`email_config`** holds only sender name and email (not credentials)
 
-**Enforcement:** Any server function that saves payment config must assert that secret key columns are not present. See [[[default:specifications-global/spec-vault-system|Vault System Specification]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) §2.
+**Enforcement:** Any server function that saves payment config must assert that secret key columns are not present. See [[[default:shared-features/shared-f-002/specification|Vault System Specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §2.
 
 ---
 
@@ -214,18 +214,18 @@ volume or reputation issues.
 
 ## 9. Client Domain Protection
 
-Each client's website record is proxied through Cloudflare, in the client's own Cloudflare account, with Cloudflare's free web application firewall managed rules, DDoS protection and bot blocking switched on. App 5 writes the record through the Cloudflare API at onboarding ([[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md) Step 10). The email records (2.7) stay unproxied, because mail cannot pass through Cloudflare's proxy. Cached public pages also lower the container's data transfer.
+Each client's website record is proxied through Cloudflare, in the client's own Cloudflare account, with Cloudflare's free web application firewall managed rules, DDoS protection and bot blocking switched on. Mgmt writes the record through the Cloudflare API at onboarding ([[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md) Step 10). The email records (2.7) stay unproxied, because mail cannot pass through Cloudflare's proxy. Cached public pages also lower the container's data transfer.
 
 ---
 
 ## 10. Mybizz's Own Integrations
 
-These serve Mybizz-Live Ltd, not client instances, and are used by App 5 only:
+These serve Mybizz-Live Ltd, not client instances, and are used by Mgmt only:
 
 | Service | Use | Decision |
 |---|---|---|
-| Paddle | Client subscriptions and billing | [[[default:specifications-global/spec-client-billing\|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md) |
-| FreeAgent | Read-only: tax and accounts deadlines, Corporation Tax returns, the Wise bank feed check, monthly income and costs | [[[default:adr-global/adr-freeagent-integration]]](C:/dev/project-library-global/adr-global/adr-freeagent-integration.md) |
+| Paddle | Client subscriptions and billing | [[[default:shared-features/shared-f-013/specification\|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) |
+| FreeAgent | Read-only: tax and accounts deadlines, Corporation Tax returns, the Wise bank feed check, monthly income and costs | [[[mb-5-mgmt-project-library:adr-local/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/adr-local/adr-freeagent-integration.md) |
 | Hetzner Cloud | Application servers: provisioning, releases, resizing and checks, through the provisioning runner | [[[default:specifications-global/spec-client-instance-hosting\ |
 | Ubicloud | Managed PostgreSQL: client databases and the size stage | [[[default:specifications-global/spec-client-instance-hosting\ |
 | Groq | AI and voice for every client, with an organisation spend limit of £1,700 a month and alerts at 50%, 75% and 90% | [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) |

@@ -1,11 +1,11 @@
 ---
 title: "spec-security-architecture"
 doc-id: "mb-9112b5a3"
-updated: "2026-12-12"
+updated: "2026-12-16"
 ---
 # Mybizz — Security & Secrets Architecture
 
-**Related ADRs:** [[[default:adr-global/adr-payment-security-boundary-vault|Payment Security Boundary Vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) (Vault), [[[default:adr-global/adr-client-instance-architecture|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md), [[[default:adr-global/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md)
+**Related ADRs:** [[[default:adr-global/adr-payment-security-boundary-vault|Payment Security Boundary Vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) (Vault), [[[default:adr-global/adr-client-instance-architecture|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md), [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)
 
 **Note:** Reusable security patterns (the two-level secrets model, secret enforcement/masking,
 RBAC/data access pattern, rate limiting) live in [[[default:specifications-global/spec-security|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md). The
@@ -30,7 +30,7 @@ Five roles, per the standard RBAC pattern (see [[[default:specifications-global/
 
 - Every account holder signs in with a password and a second factor. Anvil can require a second factor only for the whole app, so every account holder has one, a Customer with a portal account included. Shoppers who only buy check out as guests, without an account.
 - The Owner uses only FIDO2 (a hardware key or the device's passkey), which resists phishing. The Owner's high-value functions are refused while any other kind of second factor is enrolled.
-- Vault access, refunds above the set limit, role changes, exports, gateway changes and price changes need a second factor given in the last five minutes. The user re-confirms by signing in again with password and second factor (for FIDO2, Anvil's `anvil.users.mfa.get_fido_mfa_login` and `anvil.users.login_with_email`); the server accepts these calls only within five minutes of the user's `last_login`. Vault access needs this on every open, and the Vault also asks for its own code from the Owner's authenticator app ([[[default:specifications-global/spec-vault-system|The Vault System]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md)).
+- Vault access, refunds above the set limit, role changes, exports, gateway changes and price changes need a second factor given in the last five minutes. The user re-confirms by signing in again with password and second factor (for FIDO2, Anvil's `anvil.users.mfa.get_fido_mfa_login` and `anvil.users.login_with_email`); the server accepts these calls only within five minutes of the user's `last_login`. Vault access needs this on every open, and the Vault also asks for its own code from the Owner's authenticator app ([[[default:shared-features/shared-f-002/specification|The Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md)).
 
 ### Ending a user's sessions
 
@@ -38,7 +38,7 @@ A user who loses a second factor resets it through Anvil's "Allow 2-factor reset
 
 The Owner can end any user's sessions. A server function clears that user's remembered logins and remembered second factor, and records the time; every server function refuses a session that began before that time.
 
-## 2. mb-5-mgmt Token Security (per [[[default:adr-global/adr-mybizz-management-visibility|mb-5-mgmt Visibility and Control]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) ADR)
+## 2. mb-5-mgmt Token Security (per [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility|mb-5-mgmt Visibility and Control]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) ADR)
 
 mb-5-mgmt communicates with client instances via bidirectional HTTP endpoints secured
 with per-client Bearer tokens. This is the standard Mybizz service-to-service authentication
@@ -88,7 +88,7 @@ The regulatory baseline (UK GDPR, the client's own privacy law, PCI DSS, standar
 
 - **Cyber Essentials:** Mybizz-Live Ltd holds whole-organisation Cyber Essentials certification, renewed yearly. Every cloud service Mybizz uses requires a hardware security key (FIDO2) for sign-in, and AWS's root user is kept unused ([[[default:security-global/compliance/sec-cyber-essentials-compliance]]](C:/dev/project-library-global/security-global/compliance/sec-cyber-essentials-compliance.md)).
 - **Insurance:** technology professional indemnity, cyber liability and public liability under one policy; each policy condition is met by a safeguard and checked by a test ([[[default:adr-global/adr-business-insurance]]](C:/dev/project-library-global/adr-global/adr-business-insurance.md)).
-- **Incidents:** every business's incident response plan records each incident in App 5, calls the insurer's incident line before engaging any outside supplier, reports a personal data breach to the Information Commissioner's Office within 72 hours, and notifies affected clients without undue delay.
+- **Incidents:** every business's incident response plan records each incident in Mgmt, calls the insurer's incident line before engaging any outside supplier, reports a personal data breach to the Information Commissioner's Office within 72 hours, and notifies affected clients without undue delay.
 - **Company obligations:** [[[default:adr-global/adr-company-compliance]]](C:/dev/project-library-global/adr-global/adr-company-compliance.md).
 
 

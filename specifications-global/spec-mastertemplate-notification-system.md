@@ -1,20 +1,20 @@
 ---
 title: "spec-mastertemplate-notification-system"
 doc-id: "mb-387d1b6b"
-updated: "2026-12-15"
+updated: "2026-12-16"
 ---
 # `mastertemplate-notification-system` Spec — Notification Engine for Client Instances
 
 **Status:** Accepted
 **Lives in:** `master_template`, inherited by every `[client-name]-cs` instance via the standing dependency
 **Depends on:** [[[default:adr-global/adr-client-instance-architecture|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) ADR (Data Tables resolve per-instance; server modules and forms live only in `master_template`)
-**Companion document:** [[[default:specifications-global/spec-mybizz-management-app-notification-system|Platform-to-Client Notification Console]]](C:/dev/project-library-global/specifications-global/spec-mybizz-management-app-notification-system.md) (the platform-tier producer that calls into this engine — see §7)
+**Companion document:** [[[mb-5-mgmt-project-library:specifications-local/spec-mybizz-management-app-notification-system|Platform-to-Client Notification Console]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/specifications-local/spec-mybizz-management-app-notification-system.md) (the platform-tier producer that calls into this engine — see §7)
 
 ---
 
 ## 1. Status
 
-Built with master_template. mb-5-mgmt (App 5) is built before launch, so the platform-inbound endpoint (§6) is in use from the first client.
+Built with master_template. `mb-5-mgmt` is built before launch, so the platform-inbound endpoint (§6) is in use from the first client.
 
 ---
 
@@ -24,7 +24,7 @@ Every client instance needs a way to send notifications to its own members/custo
 
 `app_tables` calls inside `master_template` server modules resolve to the calling client instance's own Data Tables (confirmed, Test A). This means one shared notification engine, written once, produces fully data-isolated results per client with no per-client code and no per-client deployment step.
 
-This spec also reserves a second entry point (§6) so the same engine can receive notifications *from* Mybizz (via `mb-5-mgmt`, App 5) and render them through the identical in-app UI a client's own outbound notifications use — one rendering/delivery pipeline, two producers.
+This spec also reserves a second entry point (§6) so the same engine can receive notifications *from* Mybizz (via `mb-5-mgmt`) and render them through the identical in-app UI a client's own outbound notifications use — one rendering/delivery pipeline, two producers.
 
 The original source design this spec is derived from (`Notification-System-Design.md`) targets a 50M-DAU, Kafka/Redis-backed system. That design is not appropriate at this platform's scale or on Anvil's infrastructure. §5.4 states explicitly what was kept and what was deliberately dropped, and why.
 
@@ -50,7 +50,7 @@ The original source design this spec is derived from (`Notification-System-Desig
 ## 4. Architecture Overview
 
 ```
-Client's own server logic (master_template)          mb-5-mgmt (App 5, future)
+Client's own server logic (master_template)          mb-5-mgmt (Mgmt, future)
         │  send_notification()                                 │  HTTP POST (signed)
         ▼                                                       ▼
 ┌─────────────────────────────────────────────────────────────────┐
@@ -247,7 +247,7 @@ Anvil components map onto the source design's five frontend components closely e
 
 | Document | Relationship |
 |---|---|
-| [[[default:specifications-global/spec-mybizz-management-app-notification-system\|Platform-to-Client Notification Console]]](C:/dev/project-library-global/specifications-global/spec-mybizz-management-app-notification-system.md) | The platform-tier producer that calls `receive_platform_notification` |
+| [[[mb-5-mgmt-project-library:specifications-local/spec-mybizz-management-app-notification-system\|Platform-to-Client Notification Console]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/specifications-local/spec-mybizz-management-app-notification-system.md) | The platform-tier producer that calls `receive_platform_notification` |
 | [[[default:adr-global/adr-client-instance-architecture\|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) | Basis for the app_tables-resolves-per-instance guarantee this design depends on |
 | [[[default:adr-global/adr-client-instance-readme-five-app-system\|Client Instance Readme Five App System]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md) | Governs where this code may and may not live |
 | `Notification-System-Design.md` | Source design this spec derives from; §5.4 documents deviations |

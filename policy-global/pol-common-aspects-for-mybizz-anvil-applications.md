@@ -1,6 +1,6 @@
 ---
 title: "pol-common-aspects-for-mybizz-anvil-applications"
-updated: "2026-12-13"
+updated: "2026-12-16"
 doc-id: "mb-ab18d72d"
 ---
 # Policy — Common Aspects for Mybizz Anvil Applications
@@ -13,7 +13,7 @@ doc-id: "mb-ab18d72d"
 
 ### 1. The five-app structure, never multi-tenant
 
-Every project has App 1 (development workspace), App 2 (`master_template`, the published dependency) and App 3 (`blank_client_template`, the client app), with its deployment repository `{slug}-deploy` defining the release image ([[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md)). App 4 is one client instance per client, created from the release image, with no repository. App 5 (`mb-5-mgmt`, the Mybizz management app) is one app shared by every project. Every client has its own App Server and its own database. No application ever shares a database between clients or separates clients by filtering. [[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md), [[[default:adr-global/adr-dependency-based-not-multi-tenant|Dependency-Based, Not Multi-Tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md).
+Every project has App 1 (development workspace), App 2 (`master_template`, the published dependency) and App 3 (`blank_client_template`, the client app), with its deployment repository `{slug}-deploy` defining the release image ([[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md)). App 4 is one client instance per client, created from the release image, with no repository. Mgmt (`mb-5-mgmt`, the Mybizz management app) is one app shared by every project. Every client has its own App Server and its own database. No application ever shares a database between clients or separates clients by filtering. [[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md), [[[default:adr-global/adr-dependency-based-not-multi-tenant|Dependency-Based, Not Multi-Tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md).
 
 ### 2. Client instance hosting
 
@@ -32,7 +32,7 @@ App 4 runs the release image: App 3's table definitions and startup module, and 
 
 ### 5. Secrets in the Vault
 
-Every credential lives in the client's Vault. The one Anvil Secret is `encryption_key`. [[[default:specifications-global/spec-vault-system|Vault System]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md).
+Every credential lives in the client's Vault. The one Anvil Secret is `encryption_key`. [[[default:shared-features/shared-f-002/specification|Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md).
 
 ### 6. Payments, webhooks and outbound calls
 
@@ -46,12 +46,12 @@ Amazon SES for every email received and sent, one SES tenant per client; Anvil's
 
 ### 8. Client storage and exit
 
-Each client has one Cloudflare R2 bucket, in a free Cloudflare account in the client's own name; Mybizz is an invited member. Raw webhook payloads, archived logs, email bodies and backups go to the bucket; Data Tables keep an index row. When the client leaves, all its data is written to its bucket and Mybizz leaves the account. [[[default:adr-global/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/adr-global/adr-client-r2-storage-and-exit-handover.md).
+Each client has one Cloudflare R2 bucket, in a free Cloudflare account in the client's own name; Mybizz is an invited member. Raw webhook payloads, archived logs, email bodies and backups go to the bucket; Data Tables keep an index row. When the client leaves, all its data is written to its bucket and Mybizz leaves the account. [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md).
 
 ### 9. Management and health
 
-- Every client instance exposes the management endpoints from its first release, secured with a per-client token. [[[default:adr-global/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md).
-- Every client instance pushes a heartbeat of its health and resource use to App 5 on a schedule. App 5 never polls client instances. App 5 flags any client nearing its container's memory the project's servers nearing their last free places, and Mybizz nearing the next database stage. [[[default:adr-global/adr-observability-architecture|Observability Architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md).
+- Every client instance exposes the management endpoints from its first release, secured with a per-client token. [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md).
+- Every client instance pushes a heartbeat of its health and resource use to Mgmt on a schedule. Mgmt never polls client instances. Mgmt flags any client nearing its container's memory the project's servers nearing their last free places, and Mybizz nearing the next database stage. [[[default:adr-global/adr-observability-architecture|Observability Architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md).
 
 ### 10. Background work and real-time updates
 
@@ -59,11 +59,11 @@ Background tasks stay within each client container's memory. Near-real-time upda
 
 ### 11. Access, currency and time
 
-Role-based access with the same roles in every application. [[[default:specifications-global/spec-security-architecture|Security Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md). One system currency, set at onboarding, for books, reports and tax returns; the client prices in the system currency and displays in the system currency, one nominated currency, or the currency of the customer's region; each payment is recorded at the system-currency amount actually received; refunds are paid in the currency the customer paid in ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)). Times are stored in UTC and shown in the client's timezone. [[[default:adr-global/adr-timezone-utc-storage-display-conversion|Timezone]]](C:/dev/project-library-global/adr-global/adr-timezone-utc-storage-display-conversion.md).
+Role-based access with the same roles in every application. [[[default:specifications-global/spec-security-architecture|Security Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md). One system currency, set at onboarding, for books, reports and tax returns; the client prices in the system currency and displays in the system currency, one nominated currency, or the currency of the customer's region; each payment is recorded at the system-currency amount actually received; refunds are paid in the currency the customer paid in ([[[default:shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)). Times are stored in UTC and shown in the client's timezone. [[[default:adr-global/adr-timezone-utc-storage-display-conversion|Timezone]]](C:/dev/project-library-global/adr-global/adr-timezone-utc-storage-display-conversion.md).
 
 ### 12. Compliance
 
-UK GDPR in every application, with each client's own privacy law for the data it controls; PCI DSS where it applies; the required legal documents before go-live, with acceptance and cookie consent recorded; the standard offboarding. [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), [[[default:policy-global/pol-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/policy-global/pol-legal-documents-and-consent.md).
+UK GDPR in every application, with each client's own privacy law for the data it controls; PCI DSS where it applies; the required legal documents before go-live, with acceptance and cookie consent recorded; the standard offboarding. [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), [[[default:shared-features/shared-f-026/scope|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md).
 
 ### 13. User interface
 

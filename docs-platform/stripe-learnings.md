@@ -1,6 +1,6 @@
 ---
 title: "stripe-learnings"
-updated: "2026-12-11"
+updated: "2026-12-16"
 doc-id: "mb-6bc3fcf3"
 ---
 
@@ -38,7 +38,7 @@ Verified knowledge about the Stripe implementation in Mybizz `App4` instances. E
    - `txcd_99999999` "General - Tangible Goods".
    - `txcd_10000000` "General - Electronically Supplied Services" (category: digital products).
    - `txcd_00000000` "Nontaxable".
-7. **Preset tax code.** When no tax code is passed, Stripe uses the account's preset code ([[[default:adr-global/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/adr-global/adr-explicit-product-tax-code-per-catalog-item.md)).
+7. **Preset tax code.** When no tax code is passed, Stripe uses the account's preset code ([[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md)).
 8. **Tax behaviour.** A price's `tax_behavior` (`inclusive` or `exclusive`) cannot be changed once set.
 9. **Goods collected in person and in-person services.** The tax location is a performance location (a tax location of type `performance`) passed per line item, where the tax code permits one. Digital product codes cannot carry a performance location. A card payment taken in person does not by itself make the store the tax location.
 10. **Digital-only countries.** In countries marked "Digital products", Stripe calculates tax only for digital product codes.

@@ -1,7 +1,7 @@
 ---
 title: "spec-regulatory-compliance-baseline"
 doc-id: "mb-6f1553b6"
-updated: "2026-12-15"
+updated: "2026-12-16"
 ---
 # Mybizz — Regulatory Compliance Baseline (Specification)
 
@@ -15,7 +15,7 @@ should reference this baseline rather than restate it.
 ## Roles
 
 - **Each client is the controller** of the personal data of its own customers and staff. Mybizz-Live Ltd processes that data on the client's behalf, as **processor**, under the data processing agreement each client accepts.
-- **Mybizz-Live Ltd is the controller** of its own records of client businesses: their contacts, registry record and billing status in App 5.
+- **Mybizz-Live Ltd is the controller** of its own records of client businesses: their contacts, registry record and billing status in Mgmt.
 - All work with access to client personal data is carried out from the United Kingdom or from within the markets Mybizz serves, so that no other country's data protection law reaches Mybizz's processing.
 
 ## UK GDPR — Mandatory, Every App
@@ -71,11 +71,11 @@ Privacy Policy, Terms of Service, Cookie Policy — per app, since these are cus
 must reflect that app's actual data practices, even though the underlying regulatory posture
 above is shared. All three are built in the Clause Builder and published by the Owner before
 the client instance goes live. Their versions, the acceptance of the Terms and Conditions and the Privacy
-Policy, the cookie banner and every consent record follow [[[default:policy-global/pol-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/policy-global/pol-legal-documents-and-consent.md) and [[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md).
+Policy, the cookie banner and every consent record follow [[[default:shared-features/shared-f-026/scope|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) and [[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md).
 
 ## Standard Offboarding Data Handover Procedure
 
-On client offboarding, all the client's data is written to the client's own R2 bucket, and the client leaves in possession of that bucket. After the handover is confirmed, the platform retains nothing of the client's data except the records Mybizz is legally required to keep. [[[default:adr-global/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/adr-global/adr-client-r2-storage-and-exit-handover.md).
+On client offboarding, all the client's data is written to the client's own R2 bucket, and the client leaves in possession of that bucket. After the handover is confirmed, the platform retains nothing of the client's data except the records Mybizz is legally required to keep. [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md).
 
 **Handover package, written to the client's R2 bucket:**
 1. Full export of all Data Tables belonging to that client instance

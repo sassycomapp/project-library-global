@@ -1,7 +1,7 @@
 ---
 title: "adr-onboarding-finality"
 doc-id: "mb-e9266696"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 
 # Onboarding Finality
@@ -31,8 +31,8 @@ Ratified
 4. **Owner Data Rights & Retention Boundary:**
    - The `Owner` may export all `App4` business and financial records at any time in canonical formats (`Xero`, `QuickBooks Online`, `Wave`, `CSV`, and private `R2` invoice PDFs / `EN 16931` XMLs) in accordance with *UK GDPR / EU GDPR (EU) 2016/679, Art. 20*.
    - The `Owner` may not alter or delete immutable issued invoices, credit notes, or audit log records required for statutory tax retention (*UK VATA 1994, Sch. 11, para. 6*; *EU VAT Directive 2006/112/EC, Art. 242–244*).
-5. **Management Scope Isolation (`App5`):**
-   - `App5` (`Mybizz-Live` management application) governs `Mybizz-Live` subscription administration via Paddle.com and maintains separate data tables independent of `App4` PostgreSQL databases.
+5. **Management Scope Isolation (`Mgmt`):**
+   - `Mgmt` (`Mybizz-Live` management application) governs `Mybizz-Live` subscription administration via Paddle.com and maintains separate data tables independent of `App4` PostgreSQL databases.
 
 ## Authoritative Citations
 - *IAS 21, paras. 8–12 & 35–37* (Functional currency determination and restriction on arbitrary functional currency changes).
@@ -43,5 +43,5 @@ Ratified
 - `adr-onboarding-vs-settings-boundary.md`
 - `adr-single-tenant-database-isolation-and-repository-hierarchy.md`
 - `adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md`
-- `adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md`
-- `adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md`
+- `shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md`
+- `shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md`

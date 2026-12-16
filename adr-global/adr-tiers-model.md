@@ -1,7 +1,7 @@
 ---
 title: "adr-tiers-model"
 doc-id: "mb-beb7c182"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Tiers Model
 Status: Accepted
@@ -33,13 +33,13 @@ Prices are charged in the client's own currency at the fixed price for that curr
 | Price | The price of the application's kind, before tax; charged at the fixed price for the client's currency (below) |
 | Annual plan | Platform applications and Enterprise only: 12 months for the price of 10, paid up front |
 | Term | Monthly plan: month to month, with no contract and no minimum period. Annual plan: one year, renewed each year |
-| Billing | Monthly or yearly, in advance, through Paddle as Merchant of Record ([[[default:specifications-global/spec-client-billing\|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md)) |
+| Billing | Monthly or yearly, in advance, through Paddle as Merchant of Record ([[[default:shared-features/shared-f-013/specification\|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md)) |
 | Cancellation | At any time, effective at the end of the paid month or the paid year; no refund for part of a month or a year |
 | Features | Every feature of the application; no tiers |
 | Staff | Unlimited staff logins |
 | Add-ons | None; nothing is sold on top of the subscription |
 | Hosting | Each client instance on its own container and its own database, on a shared application server, included in the price; Enterprise on a dedicated server (below) ([[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)) |
-| Trial | None; prospects use the demo apps ([[[default:adr-global/adr-no-free-trial\|No Free Trial]]](C:/dev/project-library-global/adr-global/adr-no-free-trial.md)) |
+| Trial | None; prospects use the demo apps ([[[default:shared-features/shared-f-014/decisions/adr-no-free-trial\|No Free Trial]]](C:/dev/project-library-global/shared-features/shared-f-014/decisions/adr-no-free-trial.md)) |
 
 ### Price
 
@@ -61,14 +61,14 @@ Mybizz prices are set in pounds sterling (GBP) only, before tax. The annual pric
 - A credit is never paid out in cash. A client that leaves, or moves to the monthly plan, loses its credits.
 - A referred client gets the same offer: on the annual plan it has its own referral code and earns its own credits.
 - Mybizz gives each annual client a referral kit to share: its referral link, ready-made social posts, an email banner, and an optional badge and pop-up for its own website. Every kit item says that the client gains a discount when someone joins.
-- How credits are recorded, applied and shown is in [[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md) section 4.1.
+- How credits are recorded, applied and shown is in [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 4.1.
 
 ### Enterprise
 
 - **What it is.** A platform application client that is large all year (a very large catalogue or membership base, heavy daily traffic, high transaction volumes) runs on a dedicated Hetzner `CCX33` application server of the client's own: 8 processors reserved for the one client and 32 GB of memory.
 - **What it includes.** The client's container at 8 GiB of memory, with database connections sized to the client; a private test copy of the instance on the same server, holding the client's settings and catalogue and no customer data; every feature and every release on the same day as every other client instance, built from the same release image, with no custom features.
 - **Price.** £299 a month, or £2,990 a year. The dedicated server costs Mybizz about £139 a month with backups ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 11). £299 leaves a margin of about £160 a month, against about £113 for a standard client, and the higher margin pays for the extra server set-up and care. A fixed price needs no negotiation; no custom features keeps one template for every client.
-- **When.** A dedicated server is a long-term decision for a client that is permanently large. A short spike, such as a flash sale, is met by App 5 raising the container's memory on the shared server.
+- **When.** A dedicated server is a long-term decision for a client that is permanently large. A short spike, such as a flash sale, is met by Mgmt raising the container's memory on the shared server.
 - **Not for AI solutions.** An AI solution's load is small and fixed by design.
 
 ### Architectural rules
@@ -88,7 +88,7 @@ Mybizz prices are set in pounds sterling (GBP) only, before tax. The annual pric
 
 ### Negative
 - Each client's container and database put a hosting cost on Mybizz from the first day
-- The price must cover that hosting cost for every client; break-even is 9 clients ([[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md))
+- The price must cover that hosting cost for every client; break-even is 9 clients ([[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md))
 - An annual plan earns 10 months' revenue for 12 months of hosting
 
 ### Neutral
@@ -98,6 +98,6 @@ Mybizz prices are set in pounds sterling (GBP) only, before tax. The annual pric
 
 ## Related Documents
 
-- [[[default:specifications-global/spec-onboarding-implementation-plan|Onboarding System — Engineering Plan]]](C:/dev/project-library-global/specifications-global/spec-onboarding-implementation-plan.md) — Onboarding flow
-- [[[default:adr-global/adr-no-free-trial|No Free Trial]]](C:/dev/project-library-global/adr-global/adr-no-free-trial.md) — The demo apps
-- [[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md) — How the subscription is billed and collected
+- [[[default:shared-features/shared-f-003/specification|Onboarding System — Engineering Plan]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) — Onboarding flow
+- [[[default:shared-features/shared-f-014/decisions/adr-no-free-trial|No Free Trial]]](C:/dev/project-library-global/shared-features/shared-f-014/decisions/adr-no-free-trial.md) — The demo apps
+- [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) — How the subscription is billed and collected
