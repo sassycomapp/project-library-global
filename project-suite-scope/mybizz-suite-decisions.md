@@ -242,3 +242,22 @@ The table-change check therefore stays: additive changes only, never breaking on
 
 **Answer:** adapted, 2026-12-17: tooltips and the help menu on every page of Mgmt, in English only, recorded in `mb-5-mgmt-f-006-a`.
 
+## 23. Two sessions check each other's work
+
+**Question:** David relays every change list from the working session to the checking session and back, adding nothing but delay. Can the two sessions work together directly, keeping the second check?
+
+**Recommended:** yes, from stage 3 onwards. The working session drafts one feature at a time and sends its change list to the checking session, `Feature scoping information organization`, by session message. The checking session checks it against the files, the done test, the suite decisions and the register, and replies. A change list the checking session confirms is approved; the working session then writes it. Disagreements are settled between the two sessions. Only a genuine question of intent, with its research shown, goes to David. The working session asks David to run `commit-all.sh` after every three to five written features, or at a safe stopping point. The arrangement is tested on f-001 while David watches.
+
+**Settles:** section 2 of `planned-work/scoping-operation.md`; decision 14's "one feature per session" becomes one feature per change list.
+
+**Answer:** Agreed, 2026-12-17.
+
+## 24. Who can be the Owner
+
+**Question:** may an Owner hand the Owner role to someone else, when a business is sold or its Owner leaves?
+
+**Recommended:** yes, by transfer to a Manager.
+
+**Settles:** f-001 rules 2, 16, 17 and 19; section 1 of `spec-security-architecture.md`.
+
+**Answer:** 2026-12-17. The roles stay rigid, with no exception. An instance may have several Owners, each holding the whole Owner role with FIDO2. An Owner makes another team member an Owner, as a co-owner or a replacement, with a fresh second factor. An Owner may remove another Owner's role or deactivate that Owner, never themselves. At least one active Owner always remains. Mgmt's emails about the plan and the instance go to every Owner.

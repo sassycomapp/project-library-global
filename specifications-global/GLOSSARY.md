@@ -1,6 +1,6 @@
 ---
 title: "GLOSSARY"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-eadd0899"
 ---
 # Mybizz — Common Glossary
@@ -52,7 +52,7 @@ David, who runs Mybizz.
 _Avoid_: owner (for Mybizz or for the developer).
 
 **Owner**:
-The role of the person responsible for a client instance: the client who signed up, once onboarded. Never Mybizz and never the developer.
+The role of each person responsible for a client instance: the client who signed up, once onboarded, and every co-owner an Owner appoints (f-001). Never Mybizz and never the developer.
 _Avoid_: administrator, boss.
 
 **User**:

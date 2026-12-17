@@ -1,7 +1,7 @@
 ---
 title: "spec-translation"
 doc-id: "mb-9bdef25d"
-updated: "2026-12-09"
+updated: "2026-12-17"
 ---
 # Translation
 
@@ -78,7 +78,7 @@ updated: "2026-12-09"
 
 ## 7. Anvil's own screens and emails
 
-- Anvil's built-in sign-in, sign-up and two-factor forms are English only. Every application builds its own sign-in, sign-up, two-factor enrolment and two-factor login screens with Anvil's code functions (`anvil.users.login_with_email`, `anvil.users.signup_with_email`, `anvil.users.mfa`), translated like every other screen.
+- Anvil's built-in sign-in, sign-up and two-factor forms are English only. Every application builds its own sign-in, set-password, two-factor enrolment and two-factor login screens with Anvil's code functions (`anvil.users.login_with_email`, `anvil.users.mfa`), translated like every other screen.
 - Anvil's two-factor reset page and the browser's security-key prompt are shown by Anvil and the browser in their own language.
 - Anvil's Users service emails (password reset, email confirmation, two-factor reset) have one template per app, set in the editor. Each template holds all five languages, English first, in App 3, so every clone carries them and a language change needs no edit.
 
@@ -119,4 +119,4 @@ Add its phrase file, its `formats.py` and `glossary.py` entries and its plural r
 | Document | Relationship |
 |---|---|
 | [[[default:specifications-global/spec-integration\|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md) | Gateway locale |
-| [[[default:specifications-global/spec-security-architecture\|Security & Secrets Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) | Sign-in and two-factor rules the custom sign-in screens follow |
+| f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)) | Sign-in and two-factor rules the custom sign-in screens follow |

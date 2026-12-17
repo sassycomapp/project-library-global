@@ -1,7 +1,7 @@
 ---
 title: "spec-security-architecture"
 doc-id: "mb-9112b5a3"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz — Security & Secrets Architecture
 
@@ -14,29 +14,9 @@ regulatory baseline (UK GDPR, the client's own privacy law, PCI DSS, standard re
 
 ---
 
-## 1. RBAC — Roles
+## 1. Roles and sign-in
 
-Five roles, per the standard RBAC pattern (see [[[default:specifications-global/spec-security|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md)). Every instance has one Owner and any number of team members in the other roles:
-
-| Role | Access | Per instance |
-|---|---|---|
-| Owner | Full access including Vault, financial data, user management | 1 per instance |
-| Manager | Operational management — bookings, customers, marketing, reporting. No Vault or financial config | Any number |
-| Admin | Booking and customer management. No financial reporting, settings, or Vault | Any number |
-| Staff | Own calendar and bookings only | Any number |
-| Customer | Own bookings, invoices, account in the customer portal | Unlimited |
-
-### Sign-in
-
-- Every account holder signs in with a password and a second factor. Anvil can require a second factor only for the whole app, so every account holder has one, a Customer with a portal account included. Shoppers who only buy check out as guests, without an account.
-- The Owner uses only FIDO2 (a hardware key or the device's passkey), which resists phishing. The Owner's high-value functions are refused while any other kind of second factor is enrolled.
-- Vault access, refunds above the set limit, role changes, exports, gateway changes and price changes need a second factor given in the last five minutes. The user re-confirms by signing in again with password and second factor (for FIDO2, Anvil's `anvil.users.mfa.get_fido_mfa_login` and `anvil.users.login_with_email`); the server accepts these calls only within five minutes of the user's `last_login`. Vault access needs this on every open, and the Vault also asks for its own code from the Owner's authenticator app ([[[default:shared-features/shared-f-002/specification|The Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md)).
-
-### Ending a user's sessions
-
-A user who loses a second factor resets it through Anvil's "Allow 2-factor reset by email": the emailed link is valid for 10 minutes and the reset form asks for the password. The reset is written to the audit log.
-
-The Owner can end any user's sessions. A server function clears that user's remembered logins and remembered second factor, and records the time; every server function refuses a session that began before that time.
+The roles, sign-in, second factors, sessions and audit trail of every application are f-001, in [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md).
 
 ## 2. mb-5-mgmt Token Security (per [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility|mb-5-mgmt Visibility and Control]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) ADR)
 

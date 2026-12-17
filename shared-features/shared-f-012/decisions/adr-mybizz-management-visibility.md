@@ -1,7 +1,7 @@
 ---
 title: "adr-mybizz-management-visibility"
 doc-id: "mb-1962f48d"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # `mybizz-management-visibility` ADR — mb-5-mgmt Visibility and Control
 
@@ -171,7 +171,7 @@ mb-5-mgmt maintains a client registry table containing:
 | `payment_failed_at` | The date of the first failed renewal payment; empty when the client is paid up |
 | `onboarded_date` | Activation date |
 | `last_health_check` | Timestamp of the last heartbeat received |
-| `last_active` | Last user session timestamp (from health endpoint) |
+| `last_active` | The latest team member sign-in, from the heartbeat (f-001) |
 | `container_size` | 1 GiB or 2 GiB; 8 GiB for an Enterprise client, on its own dedicated server ([[[default:adr-global/adr-tiers-model\|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md), Enterprise) |
 | `database_size` | The client database's size, from the last heartbeat |
 | `ai_spend_month` | The client's AI and voice spend this month, from the last heartbeat |

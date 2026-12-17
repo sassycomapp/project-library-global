@@ -91,7 +91,7 @@ Every product applies the Clause Builder. The client is solely responsible for i
 
 ### 5.8 Sign-in, support and backups
 
-- Two-factor authentication for every team member in every product.
+- Accounts, roles, sign-in and the audit trail follow f-001 in every product.
 - The Help button opens a support ticket or feedback in Mgmt, in every product.
 - 7 daily and 4 weekly backups in the client's own R2 bucket, in every product.
 

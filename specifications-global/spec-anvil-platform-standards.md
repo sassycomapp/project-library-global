@@ -1,7 +1,7 @@
 ---
 title: "spec-anvil-platform-standards"
 doc-id: "mb-57f2e70b"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Anvil Platform Mechanics
 
@@ -128,11 +128,11 @@ canonical security document and its development policy, so they exist in exactly
 
 | Standard | Value |
 |---|---|
-| Passwords | As [[[default:specifications-global/spec-security\|Spec: Security]]](C:/dev/project-library-global/specifications-global/spec-security.md), section 3 |
+| Passwords | f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)) |
 | Rate limit — unauthenticated | 10 requests/minute/IP |
 | Rate limit — authenticated | 100 requests/minute/user |
-| Session inactivity timeout | 30 minutes |
-| Audit log retention | 2 years |
+| Session inactivity timeout | f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)) |
+| Audit log retention | [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md) |
 | Background-task threshold | Any operation expected to exceed ~22 seconds (75% of Anvil's 30-second server-call timeout) |
 
 A project may override any of these explicitly in its own canonical document, stating the

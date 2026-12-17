@@ -1,7 +1,7 @@
 ---
 title: "sec-authentication-session"
 doc-id: "mb-e628fe60"
-updated: "2026-12-14"
+updated: "2026-12-17"
 ---
 # Threat Model — Authentication and Session Threats
 
@@ -11,7 +11,7 @@ Weak password policy, session tokens that never expire, or a login/session mecha
 
 ## Security Requirement
 
-Real, existing numeric standards already apply and are binding, per [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) §3: password minimum length 8 characters, no composition rules, breached passwords and context words refused, session inactivity timeout 30 minutes. Every server function requiring a logged-in user must verify this server-side, never trust a client-side "is logged in" flag alone.
+Real, existing numeric standards already apply and are binding, per f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md), rules 9 to 15). Every server function requiring a logged-in user must verify this server-side, never trust a client-side "is logged in" flag alone.
 
 ## Approved Pattern
 

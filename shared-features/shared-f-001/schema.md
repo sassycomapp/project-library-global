@@ -1,55 +1,58 @@
 ---
 title: "shared-f-001-schema"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-23373611"
 ---
 # shared-f-001 — Schema
 
-The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
+The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md). Failed sign-ins are counted in `rate_limits`, owned by f-009.
 
 ## `activity_log`
-The audit trail (f-001, f-008). The last 30 days stay here; older rows are moved to R2 nightly.
+The audit trail (scope rules 20 to 22). Written by server functions only; no role can change or delete a row.
 
 | Column | Type | Notes |
 |---|---|---|
 | `actor` | string | `user` / `ai` / `system` |
 | `user_id` | link → users | Who acted, when `actor` is `user` |
-| `action_type` | string | e.g. `login`, `role_changed`, `vault_opened`, `payment_recorded`, `booking_created`, `booking_cancelled`, `reply_approved`, `reply_sent`, `contact_opted_out`, `setting_changed` |
-| `object_type` | string | The kind of record acted on, e.g. `contact` / `lead` / `message` / `booking` / `invoice` / `setting` / `channel` / `user` |
+| `actor_role` | string | The user's role at the time: `owner` / `manager` / `admin` / `staff` / `customer`; empty when `actor` is `ai` or `system` |
+| `action_type` | string | e.g. `login`, `logout`, `login_failed`, `login_locked`, `mfa_reset`, `user_invited`, `role_changed`, `user_deactivated`, `user_reactivated`, `sessions_ended`, `owner_appointed`, `vault_opened`, `payment_recorded`, `refund_issued`, `price_changed`, `data_exported`, `gateway_changed`, `setting_changed`; each feature names its own |
+| `object_type` | string | The kind of record acted on, e.g. `user` / `contact` / `booking` / `invoice` / `setting` / `channel` |
 | `object_id` | string | |
-| `description` | string | Readable description; redacted; never prompt or AI text |
+| `changes` | simpleObject | `{"field": [before, after]}` for each changed field; secrets shown as `***` |
+| `description` | string | Readable description; never prompt or AI text |
 | `metadata` | simpleObject | Row ids and context; never credentials or personal data beyond ids |
 | `created_at` | datetime | |
 | `ip_address` | string | |
 
 ## `users`
-Every user: team members and customers. Extends the Anvil Users service.
+Every user: team members and Customers with a portal account. Extends the Anvil Users service.
 
 | Column | Type | Notes |
 |---|---|---|
 | `email` | string | Unique; Anvil-managed |
-| `enabled` | bool | Anvil-managed |
+| `enabled` | bool | Anvil-managed; false while `account_status` is `deactivated` |
 | `password_hash` | string | Anvil-managed |
 | `n_password_failures` | number | Anvil-managed |
 | `confirmed_email` | bool | Anvil-managed |
 | `email_confirmation_key` | string | Anvil-managed |
 | `signed_up` | datetime | Anvil-managed |
 | `last_login` | datetime | Anvil-managed |
-| `remembered_logins` | simpleObject | Anvil-managed |
-| `mfa` | simpleObject | Anvil-managed; the user's two-factor sign-in methods |
+| `remembered_logins` | simpleObject | Anvil-managed; stays empty, as sign-in is never remembered |
+| `mfa` | simpleObject | Anvil-managed; the user's second factors |
 | `full_name` | string | |
 | `phone` | string | |
 | `role` | string | `owner` / `manager` / `admin` / `staff` / `customer` |
-| `account_status` | string | `active` / `deactivated`; a deactivated user cannot sign in |
-| `is_practitioner` | bool | Delivers services and has a calendar (Staff, and an Owner or Manager who also delivers) |
-| `photo` | media | Practitioner photo, shown in the booking flow |
-| `specialisations` | string | Practitioner specialisations, shown in the booking flow |
-| `contact_id` | link → contacts | For a customer: the customer's contact record |
-| `permissions` | simpleObject | Extra permission flags within the role |
-| `preferences` | simpleObject | `{"tooltips": bool, "morning_briefing": bool}` |
+| `account_status` | string | `invited` / `active` / `deactivated` |
+| `sessions_valid_after` | datetime | Sessions that began before this time are refused (scope rules 17 and 18) |
+| `permissions` | simpleObject | Permission flags a feature defines and the Owner grants (scope rule 4) |
+| `contact_id` | link → contacts | For a Customer: the Customer's contact record (`contacts` is owned by f-016) |
+| `is_practitioner` | bool | Delivers services and has a calendar (f-031) |
+| `photo` | media | Practitioner photo, shown in the booking flow (f-031) |
+| `specialisations` | string | Practitioner specialisations, shown in the booking flow (f-031) |
 | `is_demo_visitor` | bool | A demo app sign-in, removed at the nightly reset (f-014) |
-| `language` | string | Screen language code, default `en` |
-| `tooltips_on` | bool | f-018 |
+| `language` | string | Screen language code, default `en` (f-006) |
+| `tooltips_on` | bool | Tooltips switch (f-006) |
+| `preferences` | simpleObject | `{"morning_briefing": bool}` (f-023) |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |

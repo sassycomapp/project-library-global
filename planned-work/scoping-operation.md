@@ -16,11 +16,11 @@ Every product and every feature of the Mybizz suite is scoped to [[[default:docs
 
 ## 2. How the operation runs
 
-1. One product or one feature per session.
+1. One product or one feature per change list; a session works through features in order and hands over to a fresh session when its conversation grows long.
 2. Changes to this file (status, issues, handover) need no approval; they are reported to David at the end of each session.
-3. Every content change is approved once per unit of work (one product or one feature), as one change list naming every file and change.
+3. Every content change is approved once per unit of work (one product or one feature), as one change list naming every file and change. From stage 3, the checking session `Feature scoping information organization` approves it by session message after checking it against the files (decision 23); David approves only questions of intent.
 4. Before any conflict or question goes to David, it is researched: GBrain `query` and `search` across all sources, then the canonical files they point to, the suite decisions and the suite corrections. Every technical point, and every point the documents already settle, is decided by Claude and stated in the change list. A question that reaches David states what was searched, what was found, and why the documents do not settle it; a question without that evidence breaks this rule. Questions of intent go to David in batches, each with Claude's recommended answer. Answers are recorded in [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md), never here.
-5. At the end of every session, section 7 is rewritten, then David runs `commit-all.sh`.
+5. Section 7 is rewritten after every written feature. David runs `commit-all.sh` when the working session asks: after every three to five written features, or at a safe stopping point.
 
 ## 3. Stages
 
@@ -51,7 +51,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 | No. | Feature | Folder | Status |
 |---|---|---|---|
-| f-001 | Accounts, roles and sign-in | `shared-f-001` | pending |
+| f-001 | Accounts, roles and sign-in | `shared-f-001` | scoped 2026-12-17 |
 | f-002 | The Vault | `shared-f-002` | pending |
 | f-003 | Registration, onboarding and setup wizard | `shared-f-003` | pending |
 | f-004 | Settings hub and business profile | `shared-f-004` | pending |
@@ -62,7 +62,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-009 | Security and compliance | `shared-f-009` | pending |
 | f-010 | Design system | `shared-f-010` | pending |
 | f-011 | Hosting, with the Enterprise plan for platform applications | `shared-f-011` | pending; add the dedicated server section of `mb-5-mgmt` `planned-work\enterprise-dedicated-server-hosting.md`, then delete that file |
-| f-012 | Mybizz management app (`mb-5-mgmt`) looks after the instance | `shared-f-012` | pending |
+| f-012 | Mybizz management app (`mb-5-mgmt`) looks after the instance | `shared-f-012` | pending; the event push carries every change to a client instance's active Owners (f-001 rule 19, specification 1.7 step 4; decision 24) |
 | f-013 | Plan, billing and referrals | `shared-f-013` | pending |
 | f-014 | Demo and trial | `shared-f-014` | pending |
 | f-015 | Sample data | `shared-f-015` | pending |
@@ -125,7 +125,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-067 | Gift cards | `mb-4-ecom-f-067` | pending |
 | f-068 | Returns Policy and Delivery Policy clauses | `mb-4-ecom-f-068` | pending |
 | f-069 | Website layouts for shops | `mb-4-ecom-f-069` | pending |
-| f-070 | Client registry and Mybizz's records | `mb-5-mgmt-f-070` | pending |
+| f-070 | Client registry and Mybizz's records | `mb-5-mgmt-f-070` | pending; the registry record holds the emails of every active Owner, used by Mgmt's plan and instance emails (decision 24) |
 | f-071 | Client lifecycle: new client, suspension, removal and exit | `mb-5-mgmt-f-071` | pending |
 | f-072 | Releases | `mb-5-mgmt-f-072` | pending |
 | f-073 | Health monitoring and the status endpoint | `mb-5-mgmt-f-073` | pending |
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done: the four products are rescoped, and `mb-5-mgmt` has its concept, its features f-070 to f-081, its register column, and the rules of every global feature that serves it; `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-001 Accounts, roles and sign-in, scoped with `plan-feature` to the done test of `docstd-feature-scoping`, keeping the Mgmt rules already in its `scope.md`; present one change list.
+**Next action:** stage 3, f-002 The Vault, scoped with `plan-feature` to the done test of `docstd-feature-scoping`, keeping the Mgmt rules already in its folder; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

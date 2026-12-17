@@ -1,7 +1,7 @@
 ---
 title: "spec-ui-standards"
 doc-id: "mb-8d841a9d"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz — UI Standards
 
@@ -52,7 +52,7 @@ Why: one theme and one source of component facts stop two component sets, or two
 
 | Package | What it holds | Used by |
 |---|---|---|
-| `auth` | Sign-in, sign-up, second factor and password reset | Every application |
+| `auth` | Sign-in, set-password, second factor and password reset | Every application |
 | `layouts` | The page layouts: admin, customer, blank and error | Every application |
 | `components` | Custom components shared across packages | Every application |
 | `public_pages` | Home, about, contact, privacy policy and terms pages | Every application |

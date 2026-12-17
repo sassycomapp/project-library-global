@@ -21,7 +21,7 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 
 | No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
 |---|---|---|---|---|---|---|---|
-| f-001 | Accounts, roles and sign-in: five roles, two-factor authentication for every team member, audit trail | `shared-f-001` | ✔ | ✔ | ✔ | ✔ | ✔ |
+| f-001 | Accounts, roles and sign-in: five roles, two-factor authentication for every account holder, audit trail | `shared-f-001` | ✔ | ✔ | ✔ | ✔ | A |
 | f-002 | The Vault: encrypted store for the client's keys | `shared-f-002` | ✔ | ✔ | ✔ | ✔ | A |
 | f-003 | Registration, onboarding and setup wizard | `shared-f-003` | | | | | |
 | f-003.1 | Self-registration with the client reference number | `shared-f-003` | ✔ | ✔ | ✔ | ✔ | |
