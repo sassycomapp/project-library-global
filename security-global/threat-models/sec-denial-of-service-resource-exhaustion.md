@@ -1,7 +1,7 @@
 ---
 title: "sec-denial-of-service-resource-exhaustion"
 doc-id: "mb-bd1ea30a"
-updated: "2026-12-14"
+updated: "2026-12-17"
 ---
 # Threat Model — Denial of Service and Resource Exhaustion
 
@@ -11,7 +11,7 @@ A user or attacker sends a high volume of requests, or a single expensive reques
 
 ## Security Requirement
 
-Rate limits already defined in [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) §3 (10/minute/IP unauthenticated, 100/minute/user authenticated) are enforced on every endpoint, including background-task-triggering ones, not only on obviously public-facing forms.
+Rate limits already defined in [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) §3 are enforced on every endpoint, including background-task-triggering ones, not only on obviously public-facing forms.
 
 ## Approved Pattern
 

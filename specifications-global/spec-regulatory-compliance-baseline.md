@@ -1,7 +1,7 @@
 ---
 title: "spec-regulatory-compliance-baseline"
 doc-id: "mb-6f1553b6"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz — Regulatory Compliance Baseline (Specification)
 
@@ -61,6 +61,7 @@ SAQ A also requires that the payment page cannot be tampered with by scripts: ca
 | Acceptance records of the Terms and Conditions and the Privacy Policy | 7 years |
 | Email logs | 90 days |
 | Completed tasks | Auto-deleted after 90 days |
+| Data protection requests, once closed | 2 years (f-009) |
 
 A given app may need additional data categories beyond this list (recorded in that app's own
 security document) but should not override these defaults without a stated reason.

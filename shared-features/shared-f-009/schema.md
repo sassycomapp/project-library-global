@@ -1,6 +1,6 @@
 ---
 title: "shared-f-009-schema"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-d6856dfc"
 ---
 # shared-f-009 — Schema
@@ -12,9 +12,32 @@ Counters for rate limiting, sign-in lockout and the Vault lock.
 
 | Column | Type | Notes |
 |---|---|---|
-| `identifier` | string | e.g. `signin:{email}`, `ip:{address}`, `vault:{user row id}` |
+| `identifier` | string | e.g. `signin:{email}`, `ip:{address}`, `user:{user row id}`, `vault:{user row id}` |
 | `count` | number | Attempts in the current window |
 | `reset_time` | datetime | When the counter or lock ends; for `vault:` 15 minutes after the 5th wrong code |
 | `last_request` | datetime | |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |
+
+## `data_requests`
+One row per request about a person's data (scope rules 7 to 13). A closed request is kept for 2 years, the Baseline's period for data protection requests, then deleted by f-008's nightly run.
+
+| Column | Type | Notes |
+|---|---|---|
+| `kind` | string | `access` / `rectification` / `erasure` / `restriction` / `objection` / `portability` |
+| `subject_email` | string | The person's email address, lower-case; emptied when the erasure is done |
+| `subject_email_hash` | string | HMAC-SHA-256 of the lower-case address with the instance's `encryption_key`; set when the erasure is done |
+| `subject_name` | string | Emptied when the erasure is done |
+| `subject_rows` | simpleObject | The person's rows found, as table name and row ids; emptied when the erasure is done |
+| `received_at` | datetime | |
+| `received_via` | string | `email` / `portal` / `phone` / `letter` / `in_person` |
+| `due_at` | datetime | One month after `received_at`; up to two further months when extended |
+| `extension_reason` | string | Why the deadline was extended, and when the person was told |
+| `status` | string | `open` / `done` / `refused` |
+| `outcome` | string | What was done, or the reason for refusal |
+| `export_r2_key` | string | For access and portability |
+| `restricted` | bool | For a restriction: True until lifted |
+| `completed_by` | link → users | |
+| `completed_at` | datetime | |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |

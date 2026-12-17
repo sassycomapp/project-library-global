@@ -1,7 +1,7 @@
 ---
 title: "spec-api-specification"
 doc-id: "mb-639a7203"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz — API Specification (HTTP Endpoints)
 
@@ -174,14 +174,7 @@ See [[[default:specifications-global/spec-anvil-platform-standards|Anvil Platfor
 
 ## 5. Rate Limiting
 
-HTTP endpoints are subject to the same rate limits as all server functions:
-
-| Scope | Limit |
-|---|---|
-| Unauthenticated | 10 requests/minute/IP |
-| Authenticated | 100 requests/minute/user |
-
-Rate limits enforced via `rate_limits` Data Table. See [[[default:specifications-global/spec-security|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md).
+HTTP endpoints are subject to the same rate limits as all server functions: the limits of [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) section 3, counted in the `rate_limits` table (f-009).
 
 ---
 

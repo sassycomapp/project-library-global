@@ -44,7 +44,7 @@ Registered moves:
 ### 1.3 Pre-release copy and restore
 
 1. Mgmt calls `pre_release_backup` through the management endpoint (f-012) before a release reaches the instance; it writes a copy as 1.2 step 2 and returns its manifest.
-2. Mgmt calls `restore_from_backup(copy, tables)`; the instance checks the copy's manifest, empties each chosen table and loads it from the copy in one background task, compares row counts with the manifest, writes `data_restored` to the audit trail, and notifies the Owner.
+2. Mgmt calls `restore_from_backup(copy, tables)`; the instance checks the copy's manifest, empties each chosen table and loads it from the copy in one background task, compares row counts with the manifest, applies again every erasure made since the copy (f-009 `reapply_erasures`), writes `data_restored` to the audit trail, and notifies the Owner.
 
 ### 1.4 History view and export
 
@@ -57,7 +57,7 @@ Registered moves:
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
 | `list_history` | Owner | `kind`, `start`, `end`, `cursor` | Rows from the bucket | `not_allowed`, `bad_range`, `storage_unavailable` |
-| `start_export` | Owner | — | The export's id | `not_allowed`, `export_running`, `demo_read_only` |
+| `start_export` | Owner, fresh second factor (f-001 rule 15) | — | The export's id | `not_allowed`, `fresh_factor_needed`, `export_running`, `demo_read_only` |
 | `get_export_link` | Owner | `export` | A signed address valid 24 hours | `not_allowed`, `not_ready`, `expired` |
 
 Called by Mgmt through the management endpoint (f-012): `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check`.
@@ -89,6 +89,7 @@ Server-only functions:
 ## 5. Security
 
 - **Role scope:** the Owner only, as section 2.
+- **Fresh second factor:** a data export (f-001 rule 15).
 - **Credential:** the bucket token is a platform credential read with `get_platform_secret`; it reaches only this bucket.
 - **Locked copies:** no key can delete or overwrite a copy before its lock ends (test RL-18).
 - **Download:** an export's address is signed, expires after 24 hours and is shown only to the Owner.
