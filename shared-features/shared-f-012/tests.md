@@ -13,7 +13,7 @@ Shared by every product that uses f-012. Rule numbers are those of `scope.md`; g
 | f-012-AT-02 | One address | Call the endpoint with a wrong token 11 times in a minute | The 11th is refused by the rate limit | 2 | SC |
 | f-012-AT-03 | An instance | Call an action nobody registered | 404 | 3 | SC |
 | f-012-AT-04 | An instance | Call `health` with the right token | 200 with the health; `mgmt_call` with `health` in the audit trail | 3 | IN |
-| f-012-AT-05 | An active instance | Call `suspend`, then `unsuspend` | Every page shows the suspended state, then the normal page; the container ran throughout; no row changed but `account_state` | 4 | BR |
+| f-012-AT-05 | An active instance | Call `suspend`, then `unsuspend` | The team pages show the suspended state and the public pages follow `public`, then every page is normal; the container ran throughout; no row changed but `account_state` | 4 | BR |
 | f-012-AT-06 | Mgmt unreachable | Open the Vault | The opening completes at once; the event waits in `mgmt_outbox` | 5 | IN |
 | f-012-AT-07 | Three events waiting, Mgmt back | The next heartbeat | The events reach Mgmt in order; `mgmt_outbox` is empty | 5 | IN |
 | f-012-AT-08 | An event 8 days in the outbox | The next heartbeat | The row is gone; `events_dropped` is 1 | 5 | IN |

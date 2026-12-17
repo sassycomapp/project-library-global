@@ -182,7 +182,7 @@ Mgmt's **New client** action, after registration and the client's Cloudflare set
 
 ## 8. Client Exit
 
-1. The client gives notice, and the service runs to the end of the paid month; or the client has not paid 37 days after a failed renewal payment ([[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 5).
+1. The client gives notice, and the service runs to the end of the paid month; or the client has not paid 37 days after a failed renewal payment ([[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 1.6).
 2. Mgmt exports all the client's data into the client's own R2 bucket ([[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md)).
 3. Mgmt's **Remove** action, through the runner, deletes the client's container, settings file and domain approval, and the client's database and database user. Mgmt also deletes its encrypted copy of the client's settings file. The client's place on the server is free at once.
 

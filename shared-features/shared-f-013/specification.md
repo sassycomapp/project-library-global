@@ -1,140 +1,120 @@
 ---
 title: "shared-f-013-specification"
-doc-id: "mb-bc4cc414"
 updated: "2026-12-17"
+doc-id: "mb-bc4cc414"
 ---
-# Mybizz — Client Billing (Specification)
+# shared-f-013 — Specification
 
-**Scope:** Mybizz-wide. Covers how every client pays its subscription, how the money and the tax flow, what Mgmt does with each payment event, how a client that does not pay is handled, and Mybizz's cash flow per client. Applies to every Mybizz business.
+Rule numbers are those of `scope.md`. The prices and terms are in [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md); this specification does not repeat them.
 
----
+## 1. Behaviour
 
-## 1. Price and Terms
+### 1.1 Prices in Paddle
 
-- The price of the client's application kind, before tax: £119 a month for a platform application, £45 a month for an AI solution, £299 a month for Enterprise ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md)).
-- The annual plan, for platform applications and Enterprise only: 10 times the monthly price for 12 months, paid up front: £1,190, or £2,990 for Enterprise.
-- Assisted setup: one month's price, once, as a separate one-off Paddle price.
-- The terms (monthly or annual plan, billed in advance, cancel at any time with effect at the end of the paid month or year) and the referral credit are set in [[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md).
-- Paddle sells the subscription as Merchant of Record ([[[default:shared-features/shared-f-013/decisions/adr-client-billing-merchant-of-record|Client Billing Through a Merchant of Record]]](C:/dev/project-library-global/shared-features/shared-f-013/decisions/adr-client-billing-merchant-of-record.md)).
+- Each plan of each product is one Paddle price: monthly, annual, Enterprise monthly and Enterprise annual, as the tiers model offers them. Assisted setup is a separate one-off Paddle price of one month's price.
+- Mybizz's reference currency is the pound sterling (GBP); Mybizz's prices, revenue, margins and books are stated in GBP. Supplier costs billed in US dollars or euros are converted at Mybizz's planning rates of **$1 = £0.745** and **€1 = £0.834**, the only exchange rates used in Mybizz's documents. Paddle pays Mybizz out in GBP.
+- A client pays a fixed price in its market's currency: GBP in the United Kingdom, USD in the United States, CAD in Canada, EUR in the European Union. Each Paddle price is set in GBP, with one price override per other market currency: the price's `unit_price_overrides`, each a list of `country_codes` and a `unit_price` (`amount`, `currency_code`). Paddle shows a customer the override for its country before any automatic conversion ([Paddle: localized pricing](https://developer.paddle.com/build/products/offer-localized-pricing)).
+- Mybizz's public pricing page shows each visitor the price for its country with Paddle.js `Paddle.PricePreview()`, which runs in the browser and needs no server ([Paddle: PricePreview](https://developer.paddle.com/paddlejs/methods/paddle-pricepreview)).
+- Paddle's sandbox confirms, before launch, that the checkout charges each override's exact amount and that the overrides and the pricing-page script cost nothing beyond Paddle's fee; Paddle's documentation does not state either. It also confirms the exact call of 1.4 step 3, so that after a change from annual to monthly the next charge is the monthly price, on the renewal date.
 
----
+### 1.2 How a client pays
 
-## 2. Currency
+1. Registration accepts only businesses based in Mybizz's markets (the United States, Canada, the United Kingdom and the European Union), and Paddle's checkout is limited to the same countries.
+2. At registration (f-003) the client chooses its plan, and assisted setup if wanted, and pays the first month or year in Paddle's checkout. A referred client registers through the referring client's link or enters its code (1.5). The checkout collects the billing country and postal code, and optionally the business name and a VAT or tax number, which Paddle validates.
+3. Paddle adds the tax due in the client's country; a client with a valid business tax number pays no VAT where the reverse charge applies.
+4. Paddle renews the subscription in advance on the same day each month or year and emails the client its tax invoice for each payment.
+5. Paddle pays Mybizz once a month, in GBP: the subscriptions collected, less Paddle's fee (5% + about £0.37 per payment) and the tax, with Paddle's statement of every payment.
 
-- Mybizz's reference currency is the pound sterling (GBP). Mybizz's prices, revenue, margins and books are stated in GBP.
-- Every supplier cost is stated in GBP. Ubicloud, Amazon Web Services and Groq bill in US dollars, and Hetzner in euros; their costs are converted at Mybizz's planning rates of **$1 = £0.745** and **€1 = £0.834**. These planning rates are the only exchange rates used in Mybizz's documents.
-- Paddle pays Mybizz out in GBP.
-- A client pays a fixed price in its market's currency: GBP in the United Kingdom, USD in the United States, CAD in Canada, EUR in the European Union. Each Paddle price is set in GBP, with one price override per other market currency: the price's `unit_price_overrides`, each a list of `country_codes` and a `unit_price` (`amount`, `currency_code`), set in Paddle's dashboard (Catalog, the product, the price, country-specific prices) or through the API. Paddle shows a customer the override for its country before any automatic conversion ([Paddle: localized pricing](https://developer.paddle.com/build/products/offer-localized-pricing)).
-- Mybizz's public pricing page shows each visitor the price for its country with Paddle.js `Paddle.PricePreview()`: the page loads `https://cdn.paddle.com/paddle/v2/paddle.js`, starts Paddle with Mybizz's client-side token, and asks for the prices by price ID; Paddle finds the visitor's country from its IP address. The script runs in the browser and needs no server ([Paddle: PricePreview](https://developer.paddle.com/paddlejs/methods/paddle-pricepreview)).
-- Paddle's sandbox confirms, before launch, that the checkout charges each override's exact amount and that the overrides and the pricing-page script cost nothing beyond Paddle's fee in section 3; Paddle's documentation does not state either.
+### 1.3 Paddle's notifications to Mgmt
 
----
-
-## 3. How a Client Pays
-
-- Registration accepts only businesses based in Mybizz's markets: the United States, Canada, the United Kingdom and the European Union. Paddle's checkout is limited to the same countries.
-
-1. At registration, the client chooses the monthly or the annual plan, and assisted setup if wanted, and pays the first month or the first year in Paddle's checkout. A client referred by an annual client registers through that client's referral link or enters its referral code (section 4.1). Paddle's checkout collects the client's billing country and postal code, and optionally its business name and VAT or tax number, which Paddle validates.
-2. Paddle adds the tax due in the client's country. A client with a valid business tax number pays no VAT where the reverse charge applies.
-3. Paddle renews the subscription in advance, every month on the monthly plan or every year on the annual plan, on the same day, and emails the client its tax invoice for each payment.
-4. The client changes its card, downloads its invoices and cancels through Paddle's customer portal, reached from a link in every Paddle email.
-5. Paddle pays Mybizz once a month, in GBP: the subscriptions collected, less Paddle's fee (5% + about £0.37 per payment) and the tax. Each payout comes with Paddle's statement of every payment in it.
-
----
-
-## 4. Paddle Notifications to Mgmt
-
-Paddle sends a notification to Mgmt for every billing event. Mgmt receives them at its HTTP endpoint `/_/api/paddle`.
-
-- Mgmt checks each notification's `Paddle-Signature` header against Paddle's notification secret before it acts. A notification that fails the check is rejected and logged.
-- Every accepted notification is stored as received in Mybizz's R2 bucket, in the folder `paddle/YYYY-MM/`, before Mgmt acts on it. The stored notifications are Mybizz's record of every billing event.
-- Paddle's notification secret and the R2 token are held in Mgmt's Vault.
+Mgmt receives every Paddle notification at `/_/api/paddle`, checks its `Paddle-Signature` header against Paddle's notification secret (held in Mgmt's Vault), rejects and logs one that fails, and stores every accepted one as received in Mybizz's own R2 bucket, in `paddle/YYYY-MM/`, before acting. Mybizz's bucket is in Mybizz's own Cloudflare account and is used only by Mgmt.
 
 | Paddle notification | What Mgmt does |
 |---|---|
-| `subscription.activated` | Records the client's Paddle customer and subscription IDs in the client registry and sets `subscription_status` to active. Provisioning starts ([[[default:specifications-global/spec-client-activation-runbook\|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)) |
-| `transaction.completed` | Records the payment and the new `paid_until` date. If the client is suspended, unsuspends it (section 5). When the payment is a referred client's first annual payment, confirms the referral; when it is a renewal carrying referral credits, marks those credits used (section 4.1) |
-| `adjustment.created` (a refund) | When the refund is of a referred client's first annual payment, returns the referral to pending (section 4.1) |
+| `subscription.activated` | Records the client's Paddle customer and subscription in the client registry and sets it active; provisioning starts ([[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)) |
+| `subscription.updated` | Records the new plan. A move to an Enterprise price starts Move to Enterprise at the time the Owner chose; a move away from it starts Move to shared at the end of the paid period ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 12) |
+| `transaction.completed` | Records the payment and `paid_until`. If the client is suspended, unsuspends it (1.6). A referred client's first annual payment confirms its referral; a renewal carrying referral credits marks them used (1.5) |
+| `adjustment.created` (a refund) | A refund of a referred client's first annual payment returns its referral to pending (1.5) |
 | `transaction.payment_failed` | Records `payment_failed_at`, the date of the first failed payment, if not already set |
-| `subscription.past_due` | No action beyond recording; the timing of section 5 runs from `payment_failed_at` |
-| `subscription.canceled` | When the client cancelled: runs the client exit at the end of the paid month or year. When the cancellation follows unpaid renewals: the timing of section 5 continues |
+| `subscription.past_due` | Recorded only; 1.6 runs from `payment_failed_at` |
+| `subscription.canceled` | A cancellation by the client runs the exit at the end of the paid period; one after unpaid renewals leaves 1.6 to continue |
 
-### 4.1 Referral Credits
+After every change, Mgmt writes the `plan_summary` row through the management endpoint (f-012 `plan_summary`), and does so daily as well.
 
-The referral credit rewards an annual client that brings Mybizz new annual clients ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md)). Both the referring client and the referred client are on the annual plan.
+### 1.4 Changing the plan
 
-**Codes and links.** Mgmt gives every client on the annual plan a referral code and a referral link, `https://mybizz.live/r/{code}`. The link opens Mybizz's registration with the code filled in. A new client may also type the code at registration. The registration form tells the new client that the referring client will see its business name and whether it has subscribed.
+1. The Owner picks the new plan on the tab; `change_plan` checks the fresh second factor and sends the instance request `change_plan` to Mgmt (f-012).
+2. Monthly to annual, and to Enterprise: Mgmt changes the Paddle subscription's price at once, Paddle crediting the unused part of the paid period (`proration_billing_mode` `prorated_immediately`); the Enterprise move follows at a time the Owner chooses on the tab.
+3. Annual to monthly, and away from Enterprise: Paddle has no scheduled price change (its `scheduled_change` covers only pause, cancel and resume), so Mgmt keeps the request and changes the subscription's price itself when the paid period ends, before Paddle bills the renewal.
+4. The tab shows the change as requested (`requested_change`) until Paddle's `subscription.updated` reaches Mgmt and Mgmt writes the new `plan_summary`.
 
-**Referral states.** Mgmt records every referral as one row of its `referrals` table, with one of four states:
+### 1.5 Referral credits
 
-| State | When |
-|---|---|
-| `pending` | The referred client has registered with the code and has not paid an annual plan: it has not yet paid, or it is on the monthly plan |
-| `confirmed` | The referred client's first annual payment has completed. A confirmed referral is one credit |
-| `used` | The credit has been taken off a renewal of the referring client |
-| `void` | The referred client left Mybizz while pending |
+- **Codes and links.** Mgmt gives every annual client of a platform application a referral code and the link `https://mybizz.live/r/{code}`, which opens Mybizz's registration with the code filled in. The registration form tells a new client that the referring client will see its business name and whether it has subscribed.
+- **States**, one row per referral in Mgmt's `referrals` table: `pending` (registered with the code, no annual payment yet), `confirmed` (first annual payment completed: one credit), `used` (taken off a renewal), `void` (the referred client left while pending). A refund of the first annual payment returns a referral to `pending`; a referred client that moves from monthly to annual confirms it at its first annual payment.
+- **At renewal:** at most 5 credits; confirmed credits beyond 5 stand in reserve, replace a credit a refund returns to pending, and carry forward.
+- **The discount in Paddle.** After every change to a client's confirmed credits, Mgmt sets one flat discount on the referring client's Paddle subscription, in its currency, for the next billing period only: the credits to be used times the monthly price. When the renewal completes, Mgmt marks them `used`.
 
-A refund of the referred client's first annual payment returns the referral from `confirmed` to `pending`. A referred client that moves from the monthly plan to the annual plan confirms the referral at its first annual payment.
+### 1.6 A client that does not pay
 
-**Credits at renewal.**
-- A renewal takes at most 5 credits, so the referring client always pays more than its yearly cost to Mybizz.
-- Confirmed credits beyond 5 stand in reserve. A reserve credit replaces a confirmed credit that a refund returns to pending, and reserve credits carry forward to the next renewal.
-- A credit is never paid out in cash. A client that leaves, or moves to the monthly plan, loses its credits.
-
-**The discount in Paddle.** After every change to a client's confirmed credits, Mgmt sets on the referring client's Paddle subscription one flat discount, in the subscription's currency, for the next billing period only: the number of credits to be used (at most 5) times the monthly price. Paddle applies it at the renewal and removes it afterwards. When the renewal payment completes, Mgmt marks the credits taken as `used`.
-
-**The mock-up invoice.** The referring client's Owner sees the next renewal on the "Plan and billing" page of the client's app. Mgmt reads the next renewal from Paddle (the subscription's `next_transaction` preview) and sends the page its figures through `/management/plan-summary`, daily and after every change:
-
-| Line | Amount, at the GBP price |
-|---|---|
-| 12 months | £1,428 |
-| Annual plan saving: 2 months | −£238 |
-| Each confirmed referral, at most 5: 1 month | −£119 each |
-| **Next renewal total** | Paddle's figure, before tax |
-
-Below the total the page lists each pending referral by the referred business's name, the confirmed referrals in reserve, and the client's referral link.
-
-Mybizz's R2 bucket is in Mybizz's own Cloudflare account and is used only by Mgmt. It is separate from every client's R2 bucket, which sits in the client's own Cloudflare account.
-
----
-
-## 5. A Client That Does Not Pay
-
-Mgmt counts the days from `payment_failed_at`. Paddle's payment recovery retries the payment and emails the client throughout.
+Mgmt counts the days from `payment_failed_at`; Paddle's payment recovery retries the payment and emails the client throughout.
 
 | Day | What happens |
 |---|---|
-| 0 | A renewal payment fails. The client keeps full service |
-| 7 | If still unpaid, Mgmt suspends the client instance through the management endpoint's `suspend` (f-012) ([[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility\|Mybizz Management Visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)). Every page of the instance shows that payment is needed, with the link to Paddle's customer portal. The container and the database keep running, and no data is touched |
-| Any day up to 37 | A completed payment clears `payment_failed_at`. Mgmt unsuspends the instance through the management endpoint's `unsuspend` (f-012), and the client is back at once |
-| 37 | If still unpaid, Mgmt cancels the Paddle subscription, if Paddle has not already cancelled it, and runs the client exit ([[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 8) |
+| 0 | A renewal payment fails. Full service continues |
+| 7 | Mgmt calls `suspend` (f-012) with reason `payment` and `public` `open`: the team sees only the payment-needed page; the public website, customer portal and their emails to customers keep working |
+| 31 | Mgmt calls `suspend` with reason `payment` and `public` `closed`: the public website and customer portal show "temporarily unavailable", with no mention of payment; no automatic email, reminder or campaign goes to the client's customers; incoming payment webhooks are still recorded |
+| Any day up to 37 | A completed payment clears `payment_failed_at`; Mgmt calls `unsuspend` and the client is back at once |
+| 37 | Mgmt cancels the Paddle subscription if Paddle has not, and runs the client exit (spec-client-instance-hosting section 8) |
 
-- **Data is never withheld.** The client owns its data. Every night, the client's data is copied into the client's own R2 bucket, in the client's own Cloudflare account, and the exit export writes the full data there too. A missed payment stops the service, never the client's access to its data.
-- **An unpaid balance is never carried forward.** Billing is in advance, so every day of service up to the failed payment is paid for. A client that leaves owes nothing further to Mybizz.
-- **The most Mybizz can lose on one client** is the hosting cost of the 37 days between the failed payment and the exit: one container's place on an application server for 37 days, about £7. The database service's cost does not change with one client.
+- The nightly copy to the client's bucket (f-008) and the heartbeat (f-012) run throughout, so the client's data is never withheld.
+- Billing is in advance, so no unpaid balance is carried forward; the most Mybizz can lose on one client is the hosting of those 37 days, about £7.
 
----
+### 1.7 The Plan and billing tab
 
-## 6. Cash Flow
+1. Shows the plan, the next renewal date and, on the annual plan, the mock-up of the next renewal from `plan_summary`: the lines and total exactly as stored (Paddle's display text, before tax); below the total, each pending referral by business name, the confirmed referrals in reserve, and the referral link.
+2. On the monthly plan of a platform application it shows the annual plan's offer and the button to change; on Mybizz-FDA it shows the monthly plan only.
+3. "Manage payment and invoices" asks Mgmt for a Paddle customer portal link (instance request `portal_link`) and opens it in a new tab.
+4. The referral kit (rule 13), on the annual plan only: the link with a copy button; a post for LinkedIn, Facebook, X and WhatsApp, copied and opened in the platform's own share window as the blog's Share panel does (f-030); and the three switches `referral_banner_in_emails` (f-018 adds the banner to campaign emails, sequences and broadcasts), `referral_badge_on` (f-027's footer badge) and `referral_popup_on` (shown on the home page only, once per page load, with nothing stored on the visitor's device, since remembering a marketing pop-up is not strictly necessary storage under PECR regulation 6), all in `business_profile` (f-004) and False by default. The posts, banner, badge and pop-up ship in the release in the five languages.
 
-The cash flow, the cost per client and the hosting costs of Mybizz-CS are in [[[data-mybizz-mgt:business/mybizz-cs/mybizz-cs-business-plan]]](C:/data-mybizz-mgt/business/mybizz-cs/mybizz-cs-business-plan.md).
+### 1.8 The suspended pages
 
----
+1. While `account_state` is suspended, every team page is replaced by one page. With reason `payment` it says "Payment is needed to continue", with the date the business will be closed to customers (day 31) and the exit date (day 37); an Owner sees "Manage payment" (1.7 step 3) and other team members are told to ask an Owner. With any other reason (the abuse and fair-use Suspend of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)) it says "This account is suspended; contact support@mybizz.live".
+2. Settings, the Help button (f-007) and the data export (f-008) stay open to Owners.
+3. While `public` is `closed`, the public website and the customer portal show "temporarily unavailable", with no mention of the reason. A suspension for abuse or fair use is always `closed`, so a harmful site goes dark at once.
 
-## 7. Mybizz's Own Books
+## 2. Server functions
 
-- Mgmt has no accounting module. Paddle is Mybizz's only customer for subscriptions, and Paddle carries all client tax.
-- Mybizz-Live Ltd is registered for VAT from incorporation. Paddle's payouts carry no VAT, because Paddle accounts for the VAT itself. Overseas suppliers charge no VAT to a VAT-registered business, and VAT charged by UK suppliers is reclaimed on the quarterly VAT return. Every supplier price in Mybizz's documents excludes VAT.
-- Mybizz-Live Ltd's books are kept in GBP in FreeAgent, which receives every Wise transaction through its bank feed and files the VAT returns, the annual accounts and the company tax return ([[[default:adr-global/adr-company-compliance]]](C:/dev/project-library-global/adr-global/adr-company-compliance.md)). Mgmt reads FreeAgent's deadlines and figures, and never writes to it ([[[mb-5-mgmt-project-library:adr-local/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/adr-local/adr-freeagent-integration.md)).
+| Function | Roles | Inputs | Result | Errors |
+|---|---|---|---|---|
+| `get_plan_summary` | Owner | — | The `plan_summary` row | `not_allowed` |
+| `change_plan` | Owner, fresh second factor | `plan`, `move_at` (Enterprise only) | — | `not_allowed`, `fresh_factor_needed`, `plan_not_offered`, `mgmt_unavailable`, `demo_read_only` |
+| `get_portal_link` | Owner | — | A Paddle customer portal link | `not_allowed`, `mgmt_unavailable` |
+| `get_referral_kit` | Owner | `platform` | The post text and share link | `not_allowed`, `not_annual` |
 
----
+Registered with f-012: the management action `plan_summary` (writes the row); the instance requests `change_plan` and `portal_link` (answered by `mb-5-mgmt` f-076). The suspended pages read f-012 `is_suspended` and `account_state`.
 
-## Related Documents
+## 3. Data flow
 
-| Document | Relationship |
-|---|---|
-| [[[default:shared-features/shared-f-013/decisions/adr-client-billing-merchant-of-record\|Client Billing Through a Merchant of Record]]](C:/dev/project-library-global/shared-features/shared-f-013/decisions/adr-client-billing-merchant-of-record.md) | Why Paddle sells the subscription |
-| [[[default:adr-global/adr-tiers-model\|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) | The price and the subscription terms |
-| [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility\|Mybizz Management Visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) | The suspend and unsuspend endpoints and the client registry |
-| [[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) | Client exit and the monthly cost |
-| [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover\|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md) | The client's own R2 bucket and the exit export |
+| Table | Read | Written |
+|---|---|---|
+| `plan_summary` | `get_plan_summary`, the tab | The management action `plan_summary` only |
+| `business_profile` (f-004): `referral_banner_in_emails`, `referral_badge_on`, `referral_popup_on` | f-018, f-027, the pop-up | The tab, through f-004 |
+| `config` (f-004): `account_state` | Every layout | The management actions `suspend`, `unsuspend` (f-012) |
+| `activity_log` (f-001) | — | `plan_change_requested` |
+
+## 4. Integrations
+
+- Paddle, reached only by Mgmt (`mb-5-mgmt` f-076).
+- Mgmt, through f-012.
+
+## 5. Security
+
+- **Role scope:** Owners only, as section 2.
+- **Fresh second factor:** a plan change.
+- **No card data** in any instance or in Mgmt (f-009 rule 3).
+- **Audited:** every plan change request.
+
+## 6. Text and languages
+
+The tab, the referral kit, the payment-needed page and the "temporarily unavailable" page exist in English, French, German, Spanish and Italian: the tab and payment-needed page in the user's language, the public pages in the business's language (f-006). Amounts are shown as Paddle states them.

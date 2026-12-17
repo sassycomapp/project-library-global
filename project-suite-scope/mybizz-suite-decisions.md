@@ -283,3 +283,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Answer:** 2026-12-17. Each user reads the application in their own language, starting from the business's language (a Customer who registers starts from the browser's language when it is offered). The business's language sets the public website, documents, sample data and emails to people without an account.
 
 **Applied to spoken answers** (checking session, 2026-12-17; told to David): WhatsUp (f-023) answers a team member in that user's language; webchat voice (f-045) answers a visitor in the business language. The client's chosen voice speaks the business language; every other language uses one default Amazon Polly neural voice of that language, named in f-023's specification.
+
+## 27. What a suspended client's customers see
+
+**Question:** from day 7 to day 37 after a failed payment, the client instance is suspended. The documents said every page shows that payment is needed, which would tell the client's customers that the business has not paid Mybizz. What should the public website and customer portal show?
+
+**Recommended:** "temporarily unavailable", with no mention of payment, from the suspension; the team sees the payment-needed page.
+
+**Settles:** f-013 rules 4 and 5; f-013 specification 1.6 and 1.8.
+
+**Answer:** 2026-12-17. The team area is suspended from day 7. The public website and the customer portal keep working until day 30. From day 31 until the exit on day 37 they show that the business is temporarily unavailable, with no mention of payment.

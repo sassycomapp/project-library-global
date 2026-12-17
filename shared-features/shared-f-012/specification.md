@@ -19,7 +19,7 @@ Rule numbers are those of `scope.md`. Why the channels are built this way is in 
 |---|---|---|
 | `health` | Reads the health of 1.5 | The health |
 | `status` | Reads `account_state`, the release tag and the product's feature switches (f-004) | The status |
-| `suspend` | Sets `account_state` to `{"state": "suspended", "reason": reason, "since": now}` | — |
+| `suspend` | Sets `account_state` to `{"state": "suspended", "reason": reason, "since": now, "public": public}`, where `reason` is `payment`, `abuse` or `fair_use` and `public` (`open` or `closed`) is required; abuse and fair use are always `closed` (f-013 specification 1.6 and 1.8) | — |
 | `unsuspend` | Sets `account_state` to `{"state": "active"}` | — |
 
 Registered by other features (each in its own specification): `create_owner_account` (f-001), `create_wizard_steps` (f-003), the Mgmt-only `config` keys (f-004), `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check` (f-008), `push_notification` and `push_update_alert` (the notification system, spec-mastertemplate-notification-system), `plan_summary` (f-013).
@@ -34,7 +34,7 @@ Registered by other features (each in its own specification): `create_owner_acco
 
 1. `request_mgmt(action, data)` sends `POST` to Mgmt's `/_/api/instance/{action}` with `Authorization: Bearer` and the `event_push_token`, a JSON body and a 10-second timeout, and returns Mgmt's JSON answer.
 2. Mgmt answers 200 with `{"ok": true, "result": ...}`, or 409 with `{"ok": false, "error": code}`; a 401, any other status, a timeout or no connection raises `MgmtUnavailable`, which the calling function returns as `mgmt_unavailable`.
-3. The actions are Mgmt's (`mb-5-mgmt` f-071, f-078): `domain_records` (f-003 `request_domain_records`), `help_message`, `list_tickets`, `get_ticket`, `ticket_reply` (f-007). `data` follows rule 7: a Help message carries its sender's name, email address and role, as f-007 rule 2 names.
+3. The actions are Mgmt's (`mb-5-mgmt` f-071, f-078): `domain_records` (f-003 `request_domain_records`), `help_message`, `list_tickets`, `get_ticket`, `ticket_reply` (f-007); `change_plan`, `portal_link` (f-013, answered by `mb-5-mgmt` f-076). `data` follows rule 7: a Help message carries its sender's name, email address and role, as f-007 rule 2 names.
 4. A request is not queued: the calling feature decides what happens when Mgmt cannot be reached (scope rule 9).
 5. Mgmt knows the calling instance by the token's hash (rule 6) and answers `list_tickets`, `get_ticket` and `ticket_reply` only for that instance's tickets; the instance filters by user (f-007 rule 6).
 

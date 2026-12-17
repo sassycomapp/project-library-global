@@ -83,7 +83,7 @@ Each client instance runs a scheduled background task, every 15 minutes, that se
 
 ## Subscription Billing
 
-mb-5-mgmt learns of every subscription payment from Paddle, not from the client instance. Paddle's notifications reach mb-5-mgmt's endpoint `/_/api/paddle`; mb-5-mgmt stores each one in Mybizz's R2 bucket, updates the client registry, suspends a client 7 days after a failed payment, unsuspends it when it pays, and runs the client exit 37 days after the failed payment ([[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) sections 4 and 5).
+mb-5-mgmt learns of every subscription payment from Paddle, not from the client instance. Paddle's notifications reach mb-5-mgmt's endpoint `/_/api/paddle`; what mb-5-mgmt does with each one, suspension and exit included, is in [[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) sections 1.3 and 1.6.
 
 ---
 
