@@ -56,7 +56,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-003 | Registration, onboarding and setup wizard | `shared-f-003` | scoped 2026-12-17 |
 | f-004 | Settings hub and business profile | `shared-f-004` | scoped 2026-12-17 |
 | f-005 | Dashboard and analytics | `shared-f-005` | scoped 2026-12-17 |
-| f-006 | Ease of use, tooltips, help videos and language | `shared-f-006` | pending |
+| f-006 | Ease of use, tooltips, help videos and language | `shared-f-006` | scoped 2026-12-17 |
 | f-007 | Help button, support tickets and feedback | `shared-f-007` | pending |
 | f-008 | Data, backups and history | `shared-f-008` | pending |
 | f-009 | Security and compliance | `shared-f-009` | pending |
@@ -73,7 +73,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-020 | Lead capture forms | `shared-f-020` | pending |
 | f-021 | Tasks, follow-up and automation | `shared-f-021` | pending |
 | f-022 | AI layer and assists | `shared-f-022` | pending |
-| f-023 | WhatsUp voice | `shared-f-023` | pending: its whole design is today in the `mb-3-cs` documents (concept, architecture reference, `spec-ai-implementation`), including the PC, answer-switch and briefing rule of 2026-12-17; stage 3 moves it into `shared-f-023` for all three platform applications |
+| f-023 | WhatsUp voice | `shared-f-023` | pending: its whole design is today in the `mb-3-cs` documents (concept, architecture reference, `spec-ai-implementation`), including the PC, answer-switch and briefing rule of 2026-12-17; stage 3 moves it into `shared-f-023` for all three platform applications; WhatsUp answers each team member in that user's language (decision 26); name one default Amazon Polly neural voice per language in its specification |
 | f-024 | Reviews and testimonials | `shared-f-024` | pending |
 | f-025 | Customer portal | `shared-f-025` | pending |
 | f-026 | Clause Builder, legal acknowledgement and consent records | `shared-f-026` | pending; apply the approved design in `clause-builder-redesign.md`, then delete that file |
@@ -95,10 +95,10 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-042 | Shipping by Easyship | `shared-f-042` | pending |
 | f-043 | Knowledge, FAQs and saved replies | `shared-f-043` | pending |
 | f-044 | Webchat channel | `shared-f-044` | pending |
-| f-045 | Voice in webchat | `shared-f-045` | pending |
+| f-045 | Voice in webchat | `shared-f-045` | pending; webchat voice answers a visitor in the business language, in the client's chosen voice (decision 26); `natural_voice_name` is the voice of the business language; f-048 may refine with the visitor's language |
 | f-046 | WhatsApp channel | `shared-f-046` | pending |
 | f-047 | SMS channel | `shared-f-047` | pending |
-| f-048 | Enquiry handling | `shared-f-048` | pending |
+| f-048 | Enquiry handling | `shared-f-048` | pending; the AI reply-language rule (the customer's language when one of the five, else English) is held only in mb-1-fda's concept and reference; take it in |
 | f-049 | Approval modes and action queue | `shared-f-049` | pending |
 
 ### 5.2 Project features (stage 4)
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-006 Ease of use, tooltips, help videos and language, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-007 Help button, support tickets and feedback, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

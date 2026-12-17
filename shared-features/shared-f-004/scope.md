@@ -27,7 +27,7 @@ f-004 has no parts.
 
 ### The business profile
 
-8. The business profile holds the business's name, description, tagline, logos, contact details, address, time zone, entity type, social links and accreditations.
+8. The business profile holds the business's name, description, tagline, logos, contact details, address, time zone, business language (f-006), entity type, social links and accreditations.
 9. The business name (2 to 100 characters), contact email (a valid address), phone (E.164), country (ISO 3166-1) and time zone (an IANA zone) are required; the setup wizard's `business_profile` step is done when they are set (f-003).
 10. A logo is a PNG, JPEG or WebP file of at most 2 MB.
 

@@ -271,3 +271,15 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-002 rules 1, 2 and 18; section 3 of `spec-client-instance-hosting.md`; steps 4 to 6 of `spec-client-activation-runbook.md`.
 
 **Answer:** 2026-12-17. The Vault holds only the client's keys: those the Owner enters for the client's own accounts, and the secrets the instance receives for them. Credentials Mybizz creates for an instance (the management token, the event push token, the AWS keys and the R2 keys) are platform credentials, held in the instance's settings file on the application server; the Owner never sees or changes them.
+
+## 26. Whose language the screens show
+
+**Question:** spec-translation section 1 gave the whole instance one language; f-001 gives each user a language of their own. Which is meant?
+
+**Recommended:** each user's own language, starting from the business's language, because a team member or customer may not read the business's language, and every language is translated anyway.
+
+**Settles:** f-006 rules 2 and 3; spec-translation sections 1 and 6; `users.language` (f-001); the language of spoken answers set by decision 21.
+
+**Answer:** 2026-12-17. Each user reads the application in their own language, starting from the business's language (a Customer who registers starts from the browser's language when it is offered). The business's language sets the public website, documents, sample data and emails to people without an account.
+
+**Applied to spoken answers** (checking session, 2026-12-17; told to David): WhatsUp (f-023) answers a team member in that user's language; webchat voice (f-045) answers a visitor in the business language. The client's chosen voice speaks the business language; every other language uses one default Amazon Polly neural voice of that language, named in f-023's specification.

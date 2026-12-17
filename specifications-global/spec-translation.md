@@ -19,7 +19,7 @@ updated: "2026-12-17"
 | `de` | German | Germany | `de` / `de_DE` |
 | `it` | Italian | Italy | `it` / `it_IT` |
 
-- The client chooses one language for the whole instance: screens, public website, emails, documents and help videos. The choice is stored in `business_profile.app_language`, set at onboarding and changeable in Settings; a change reloads the application in the new language.
+- The business language (`business_profile.app_language`) sets the public website, documents, sample data and emails to people without an account; each user's screens, emails and help videos follow that user's own language (`users.language`). Which language each text uses is in [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) and its specification section 1.1 (decision 26).
 - English is the source language. A language is offered only when every phrase key exists in it.
 - No right-to-left language is offered.
 - Gateway locale: Stripe takes the first form.
@@ -73,7 +73,7 @@ updated: "2026-12-17"
 
 ## 6. Emails and documents
 
-- System emails and invoice, quote and statement PDFs are built on the server with `t()` and `formats.py` in the instance's language.
+- System emails and invoice, quote and statement PDFs are built on the server with `t()` and `formats.py`: an email to a user in that user's language; documents and emails to people without an account in the business language ([[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) rules 2 and 3).
 - Email templates the client edits are stored per language (`email_templates.language`); the defaults are created in the client's language from the phrase files.
 
 ## 7. Anvil's own screens and emails
@@ -106,7 +106,7 @@ Each help video is held per language. The help pop-up plays the version in the a
 | Every key in `en.py` exists in each offered language | Scanner |
 | Every language keeps the same `{name}` placeholders and plural forms | Scanner |
 | No English text and no raw key shows with another language set | Browser test of every admin screen in French and German |
-| Emails and PDFs come out in the instance's language | Test with the mail catcher |
+| Emails to a user come out in that user's language; documents and emails to people without an account in the business language | Test with the mail catcher |
 
 ## 12. Adding a language
 
