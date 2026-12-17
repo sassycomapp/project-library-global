@@ -1,17 +1,14 @@
 ---
 title: "shared-f-010-schema"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-5e9557b1"
 ---
 # shared-f-010 — Schema
 
-The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
+f-010 owns no table. It uses these columns of another feature's table:
 
-## `theme_config`
-One row: the public website's header style (Settings → Theme). Colours come from the palette.
-
-| Column | Type | Notes |
+| Table | Column | Owner |
 |---|---|---|
-| `header_style` | string | |
-| `updated_at` | datetime | |
-| `created_at` | datetime | When the row was created |
+| `business_profile` | `palette`, `palette_updated_at` | f-004 |
+
+The palettes' colour values are held in `m3-custom-theme`.

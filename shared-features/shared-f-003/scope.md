@@ -40,7 +40,7 @@ f-003 takes a business from its first visit to a working instance without help: 
 
 ### Palette, domain and payment gateway (f-003.3)
 
-16. The palette step offers the brand palettes of f-010 with a live preview; the default palette counts as a choice.
+16. The palette step offers the brand palettes of f-010 with a live preview; keeping `professional_blue` counts as a choice.
 17. The domain step opens with the client's choice of email mode (decision 16): forwarding, which keeps the client's existing mailbox (f-018.1), or domain mailboxes (f-018.3). Mgmt writes the records of that mode in the client's Cloudflare DNS, and the step checks them until every record is live. SPF is written on the MAIL FROM domain `mail.{domain}` only, never on the root domain, and DMARC is written only where the domain has none, so the client's own mail keeps working. Forwarding leaves MX untouched and shows the unique inbound address to forward enquiries to. Domain mailboxes move MX to Amazon SES; where the domain already receives email elsewhere, the Owner confirms first that all of the domain's email moves into the Team Inbox.
 18. The payment gateway step connects the client's Stripe account (f-032) in test or live mode. f-032's check also requires the account's settlement currency to equal the system currency and Stripe Tax to be on ([[[default:adr-global/adr-onboarding-vs-settings-boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md)).
 
