@@ -1,7 +1,7 @@
 ---
 title: "adr-data-access-patterns"
 doc-id: "mb-c468c49c"
-updated: "2026-12-13"
+updated: "2026-12-17"
 ---
 # `data-access-patterns` ADR — Data Access Patterns and Query Limitations
 
@@ -127,14 +127,7 @@ def get_contacts_page(cursor=None, page_size=50):
 
 ### Summary Tables
 
-For reporting and analytics, pre-computed summary tables store aggregated data:
-
-| Summary Table | Purpose | Computed By |
-|---|---|---|
-| `daily_summary` | Revenue, booking count, new contacts per day | Daily background task |
-| `service_performance` | Revenue and booking count per service | Daily background task |
-| `practitioner_performance` | Revenue and booking count per practitioner | Daily background task |
-| `campaign_metrics` | Open rates, click rates, conversions per campaign | Hourly background task |
+For reporting and analytics, pre-computed summary tables store aggregated data. The tables, their owners and the summary task are in [[[default:shared-features/shared-f-005/specification]]](C:/dev/project-library-global/shared-features/shared-f-005/specification.md) section 1.1.
 
 These tables are populated by background tasks ([[[default:adr-global/adr-real-time-and-background-tasks|Real-Time and Background Tasks]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) ADR) and read directly by dashboard and reporting forms.
 

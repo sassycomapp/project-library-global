@@ -55,7 +55,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-002 | The Vault | `shared-f-002` | scoped 2026-12-17 |
 | f-003 | Registration, onboarding and setup wizard | `shared-f-003` | scoped 2026-12-17 |
 | f-004 | Settings hub and business profile | `shared-f-004` | scoped 2026-12-17 |
-| f-005 | Dashboard and analytics | `shared-f-005` | pending |
+| f-005 | Dashboard and analytics | `shared-f-005` | scoped 2026-12-17 |
 | f-006 | Ease of use, tooltips, help videos and language | `shared-f-006` | pending |
 | f-007 | Help button, support tickets and feedback | `shared-f-007` | pending |
 | f-008 | Data, backups and history | `shared-f-008` | pending |
@@ -81,7 +81,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-028 | Landing pages | `shared-f-028` | pending |
 | f-029 | Visual and media presentation | `shared-f-029` | pending |
 | f-030 | Blog and content | `shared-f-030` | pending |
-| f-031 | Booking and scheduling | `shared-f-031` | pending |
+| f-031 | Booking and scheduling | `shared-f-031` | pending; `service_performance` and `practitioner_performance` are in its schema under f-031.1, written through f-005's summary task |
 | f-032 | Invoicing and payments | `shared-f-032` | pending; its payment gateway step check (f-003) covers the Stripe connection, settlement currency equal to the system currency, and Stripe Tax on (adr-onboarding-vs-settings-boundary) |
 | f-033 | Tax by Stripe Tax Basic | `shared-f-033` | pending |
 | f-034 | System and display currencies | `shared-f-034` | pending |
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003 and f-004 are scoped (2026-12-17); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-005 Dashboard and analytics, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-006 Ease of use, tooltips, help videos and language, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

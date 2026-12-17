@@ -99,6 +99,7 @@ Settings kept as keys (scope rules 11 to 13).
 | `blog_enabled` | features | bool | f-004, f-030 |
 | `demo_mode` | features | bool; True only in the demo apps | f-014 |
 | `home_config` | content | Homepage sections | f-027 |
+| `dashboard_last_runs` | platform | The local date of the last alert run and the last report run: `{"alerts": "2026-12-17", "reports": "2026-12-17"}` | f-005 |
 | `legal_versions` | content | The published version of each legal document: `{"privacy_policy": 3, "t_and_c": 2, "cookie_policy": 1}`; raised by one at each publish | f-026 |
 | `invoice_sequence` | sequence | Last invoice number used this year: `{"year": 2026, "last": 41}` | f-032 |
 | `quote_sequence` | sequence | As above, for `QT-` numbers | f-017 |

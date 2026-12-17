@@ -1,6 +1,6 @@
 ---
 title: "shared-f-005-schema"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-c97528a3"
 ---
 # shared-f-005 — Schema
@@ -8,45 +8,50 @@ doc-id: "mb-c97528a3"
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
 ## `daily_summary`
+One row per day, by the business's time zone. Each figure column is written by the registered summary function of the feature marked beside it (scope rule 3); a product that does not use that feature leaves the column empty.
 
 | Column | Type | Notes |
 |---|---|---|
-| `date` | date | |
-| `total_revenue` | number | |
-| `revenue_by_service` | simpleObject | |
-| `booking_count` | number | |
-| `new_contacts` | number | |
-| `enquiries_by_channel` | simpleObject | |
-| `answered_within` | simpleObject | Counts within 5, 15 and 60 minutes |
-| `meetings_booked` | number | |
-| `meetings_attended` | number | |
-| `followups_sent` | number | |
-| `stage_moves` | simpleObject | |
-| `approvals_unedited` | number | |
-| `ai_outcomes` | simpleObject | |
-| `activity_by_user` | simpleObject | Actions per team member |
+| `date` | date | Unique |
+| `total_revenue` | number | Payments received less refunds, excluding tax, in cents of the system currency (f-032) |
+| `booking_count` | number | Bookings made that day (f-031) |
+| `meetings_attended` | number | Bookings that day marked completed (f-031) |
+| `meetings_no_show` | number | Bookings that day marked no-show (f-031) |
+| `new_contacts` | number | (f-016) |
+| `stage_moves` | simpleObject | Contacts moved, per stage reached (f-016) |
+| `enquiries_by_channel` | simpleObject | (f-048) |
+| `answered_within` | simpleObject | Counts within 5, 15 and 60 minutes (f-048) |
+| `followups_sent` | number | (f-021.1) |
+| `approvals_total` | number | Drafts approved (f-049) |
+| `approvals_unedited` | number | Drafts approved without major edit (f-049) |
+| `ai_outcomes` | simpleObject | Successes and failures, per reason (f-022.1, f-022.2) |
+| `errors` | simpleObject | Channel and backup errors, per source (f-008, f-044 to f-047) |
+| `activity_by_user` | simpleObject | Actions per team member (f-001) |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
 
-## `service_performance`
+## `dashboard_alerts`
+One open row per alert key.
 
 | Column | Type | Notes |
 |---|---|---|
-| `service_id` | link → services | |
-| `date` | date | |
-| `revenue` | number | |
-| `booking_count` | number | |
-| `completed_count` | number | For the completion rate |
+| `key` | string | A key of specification 1.3 |
+| `status` | string | `open` / `dismissed` / `closed` |
+| `records` | simpleObject | Table name and row ids concerned |
+| `count` | number | |
+| `dismissed_by` | link → users | |
+| `dismissed_at` | datetime | |
 | `created_at` | datetime | |
-| `updated_at` | datetime | When the row was last changed |
+| `updated_at` | datetime | |
 
-## `practitioner_performance`
+## `report_schedules`
 
 | Column | Type | Notes |
 |---|---|---|
-| `practitioner_id` | link → users | |
-| `date` | date | |
-| `revenue` | number | |
-| `booking_count` | number | |
+| `user` | link → users | The only recipient |
+| `view` | string | A key of specification 1.4 |
+| `frequency` | string | `daily` / `weekly` / `monthly` |
+| `last_sent_at` | datetime | |
+| `active` | bool | False when cancelled or the user is deactivated |
 | `created_at` | datetime | |
-| `updated_at` | datetime | When the row was last changed |
+| `updated_at` | datetime | |

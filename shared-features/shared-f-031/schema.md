@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-schema"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-9b513ecc"
 ---
 # shared-f-031 — Schema
@@ -133,6 +133,31 @@ Appointments and group places (f-031).
 | `updated_at` | datetime | |
 
 Status lifecycle: `DESIGN.md`, Booking Status Lifecycle.
+
+### `service_performance`
+Figures per service per day, written through f-005's summary task.
+
+| Column | Type | Notes |
+|---|---|---|
+| `service_id` | link → services | |
+| `date` | date | By the business's time zone |
+| `revenue` | number | In cents of the system currency; empty where the product takes no payments |
+| `booking_count` | number | |
+| `completed_count` | number | For the completion rate |
+| `created_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
+
+### `practitioner_performance`
+Figures per practitioner per day, written through f-005's summary task.
+
+| Column | Type | Notes |
+|---|---|---|
+| `practitioner_id` | link → users | |
+| `date` | date | By the business's time zone |
+| `revenue` | number | In cents of the system currency; empty where the product takes no payments |
+| `booking_count` | number | |
+| `created_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
 
 ## f-031.2
 

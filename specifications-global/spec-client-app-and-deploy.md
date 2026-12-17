@@ -1,6 +1,6 @@
 ---
 title: "spec-client-app-and-deploy"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-a09cbf4e"
 ---
 # Mybizz — Client App and Deployment Repository (Specification)
@@ -119,4 +119,4 @@ These tasks serve global features that every project applies, so every App 3 hol
 | Heartbeat to Mgmt: database size, AI and voice spend, health | Every 15 minutes | f-012 |
 | Backup of every data table to the client's R2 bucket; the Sunday copy kept as the weekly backup | Daily at 02:00 | f-008 |
 | History move: `activity_log` and `webhook_log` rows older than 30 days written to R2 and deleted | Daily at 02:30 | f-008 |
-| Daily summary: the day's figures written to `daily_summary` for the dashboard | Daily at 03:00 | f-005 |
+| Dashboard: one hourly run refreshes today's and yesterday's figures by the business's time zone, refreshes the alerts when the local hour is 02 and sends the scheduled reports when it is 06, each once per local date | Hourly | f-005 |

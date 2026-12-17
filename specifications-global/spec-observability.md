@@ -61,7 +61,7 @@ background tasks and stored in summary Data Tables.
 
 1. A Scheduled Task runs at the required interval (hourly, daily)
 2. The task queries source tables, performs aggregation server-side
-3. Results are written to a summary table (`daily_metrics`, `service_performance`, etc.)
+3. Results are written to a summary table (f-005 scope rule 3)
 4. Dashboards and reports read from the summary table — never compute on-demand
 
 **Example:** Daily revenue is not queried from `appointments` joined with `payments` on
