@@ -1,7 +1,7 @@
 ---
 title: "adr-tiers-model"
 doc-id: "mb-beb7c182"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Tiers Model
 Status: Accepted
@@ -66,7 +66,7 @@ Mybizz prices are set in pounds sterling (GBP) only, before tax. The annual pric
 ### Enterprise
 
 - **What it is.** A platform application client that is large all year (a very large catalogue or membership base, heavy daily traffic, high transaction volumes) runs on a dedicated Hetzner `CCX33` application server of the client's own: 8 processors reserved for the one client and 32 GB of memory.
-- **What it includes.** The client's container at 8 GiB of memory, with database connections sized to the client; a private test copy of the instance on the same server, holding the client's settings and catalogue and no customer data; every feature and every release on the same day as every other client instance, built from the same release image, with no custom features.
+- **What it includes.** The client's container at 8 GiB of memory, with the database connections of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) for Enterprise; a private test copy of the instance on the same server, holding the client's settings and catalogue and no customer data; every feature and every release on the same day as every other client instance, built from the same release image, with no custom features.
 - **Price.** £299 a month, or £2,990 a year. The dedicated server costs Mybizz about £139 a month with backups ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 11). £299 leaves a margin of about £160 a month, against about £113 for a standard client, and the higher margin pays for the extra server set-up and care. A fixed price needs no negotiation; no custom features keeps one template for every client.
 - **When.** A dedicated server is a long-term decision for a client that is permanently large. A short spike, such as a flash sale, is met by Mgmt raising the container's memory on the shared server.
 - **Not for AI solutions.** An AI solution's load is small and fixed by design.

@@ -25,7 +25,7 @@ Mybizz is run by one person who does not watch supplier consoles. Every limit mu
 
 | Resource | Budgeted use | Warning to the client | Hard limit | At the hard limit |
 |---|---|---|---|---|
-| Database connections | Up to 3 | None | 3 | Further requests wait for a free connection. |
+| Database connections | Up to 3; 10 for an Enterprise client | None | 3; 10 for Enterprise | Further requests wait for a free connection. |
 | Database query time | Under 1 second | None | 60 seconds per query | The query is cancelled and logged. |
 | Idle open transaction | None | None | 120 seconds | The database session is ended. |
 | Database size | 100 MB a year | 1 GiB | 2 GiB | Bulk imports are switched off for that client, and David is notified. |

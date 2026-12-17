@@ -5,7 +5,7 @@ updated: "2026-12-17"
 ---
 # Mybizz — Client Instance Hosting (Specification)
 
-**Scope:** Mybizz-wide. Covers where and how every client instance (App 4) runs: the platform, the release image, the container, the database, releases, provisioning, exit, uptime, capacity and cost. Applies to every Mybizz project.
+**Scope:** Mybizz-wide. Covers where and how every client instance (App 4) runs: the platform, the release image, the container, the database, releases, provisioning, exit, uptime, capacity, cost and the Enterprise dedicated server. It is the design of f-011 ([[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md)).
 
 ---
 
@@ -42,6 +42,20 @@ Each project's release image is defined in the project's deployment repository, 
 - **Places:** an application server holds 12 places. A 1 GiB container takes one place and a 2 GiB container takes two. The remaining memory serves the operating system, Docker, Caddy and the runner.
 - **Certificates:** Caddy asks the runner before it obtains a certificate for a domain, and the runner answers yes only for a domain Mgmt has approved for one of that server's clients. A client domain proxied through Cloudflare passes the certificate check through Cloudflare.
 - Each container's output is kept by Docker, rotated at 10 MB with three files kept.
+
+### Security headers
+
+Caddy adds these headers to every response of a client instance:
+
+| Header | Value |
+|---|---|
+| `Strict-Transport-Security` | `max-age=31536000`. `includeSubDomains` is added only on a domain Mybizz owns (`*.fda.mybizz.live`): a client owns the other subdomains of its own domain, which may run services Mybizz does not control |
+| `X-Content-Type-Options` | `nosniff` |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `Content-Security-Policy` | `frame-ancestors 'self'; object-src 'none'; base-uri 'self'`; on an embed path registered by the feature that serves the embed (the web form and webchat of f-048), `frame-ancestors` lists the client's own website domains instead |
+| `Permissions-Policy` | `camera=(), geolocation=(), payment=(), microphone=(self)` |
+
+`script-src` is not set, because the Anvil runtime needs inline scripts and `eval`. Caddy removes the `Server` header. Scripts on payment pages are governed by the script list of PCI DSS SAQ A ([[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), PCI DSS).
 
 ### App Server settings
 
@@ -136,7 +150,7 @@ Mgmt raises the service to each stage through Ubicloud's API in the next mainten
 ### The provisioning runner
 
 - A small Python service, the provisioning runner, runs on every application server and connects out to Mgmt through Anvil Uplink. No inbound port is opened for it.
-- The runner exposes only these functions to Mgmt: create instance, release instance, resize container, suspend instance, resume instance, remove instance, approve domain, and report server health (each container's memory and data transfer, and the server's disk).
+- The runner exposes only these functions to Mgmt: create instance, release instance, resize container, suspend instance, resume instance, remove instance, approve domain, set database connection limit, refresh test copy, and report server health (each container's memory and data transfer, and the server's disk).
 - Each function uses fixed commands with checked arguments; the runner never runs free-form commands.
 - Each server's Uplink key and the provisioning database role's password are held on the server, readable only by the system administrator account, and in Mgmt's Vault ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)).
 
@@ -225,6 +239,46 @@ For one project, with the test client instance taking one place:
 | 100 | 9 | £629.64 | £232.44 | £862.08 |
 
 The database is shared, so a second project adds only its own application servers until the stage changes. Not in these figures: the usage costs per client (email, AI and voice), Paddle's fee, the Anvil account and Mybizz-Live Ltd's company costs. The company's figures are in `mybizz-live-budget.xlsx`.
+
+---
+
+## 12. The Enterprise Dedicated Server
+
+The Enterprise plan as sold is in [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md), Enterprise. Its container memory and database connections are in [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md).
+
+### The server
+
+- One Hetzner Cloud `CCX33` (8 dedicated vCPU, 32 GB memory) per Enterprise client, in the product's Hetzner project, in `nbg1`, with backups on and the project's firewall (section 1). It runs Docker, Caddy and the provisioning runner like every application server, and holds only that client's instance and its test copy.
+- The client's container runs the product's release image with the Enterprise memory limit, Java memory capped at 2 GB (`-Xmx2g`), and `db-connection-pool-size` equal to the client database user's Enterprise connection limit. It is never resized ([[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md)).
+- The client's database stays in Mybizz's Ubicloud service, and counts as one client for the database stage (section 4).
+
+### Moving onto the dedicated server
+
+Mgmt's **Move to Enterprise** action, when the Enterprise plan starts (f-013), at a time the client's Owner chooses:
+
+1. Orders the `CCX33` through the Hetzner API; its start-up script installs Docker, Caddy and the runner, and joins the server to Mgmt. The server's address is added to the Ubicloud firewall.
+2. Raises the client database user's connection limit to the Enterprise limit.
+3. Creates the client's container on the new server from the current release image, with the client's settings file, and approves the client's domain on the new runner.
+4. Changes the client's DNS record to the new server through the Cloudflare API; once the new container answers its health check, removes the container from the shared server. The place on the shared server is free at once.
+5. Creates the test copy.
+
+The client's database and domain do not change and no data is copied; the client's instance is unavailable only while the DNS change takes effect.
+
+### The test copy
+
+- A second container on the same server, `[client-name]-{vertical}-test`, of 2 GiB, at `test.` and the client's domain, with its own database and database user in the Ubicloud service (limit 3), and the `test_copy` platform setting on. The setting is held with the platform credentials as an App Server `secret` option, outside the database, because the test copy's tables are copied from the client's.
+- The runner's `refresh_test_copy` fills the test copy's database from the client's database with every table that holds no personal data under f-009's registration, and the client's active team members' accounts. It copies the files those rows refer to into the test copy's own media columns, and no customer, no Vault entry and no history. Mgmt runs it when the test copy is created, and the Owner asks for it again from Mgmt's client page (f-074).
+- The test copy holds no key to the client's bucket, so no backup, history, audit, email, webhook or export in it can reach the test copy; it takes payments only with the provider's test-mode keys, which the Owner enters in the test copy's own Vault; it sends email only to the client's team members ([[[default:shared-features/shared-f-011/specification]]](C:/dev/project-library-global/shared-features/shared-f-011/specification.md) section 1.1).
+- Releases reach the test copy at the test client instance stage, and the client's live container with the product's other clients, on the same day (section 6).
+
+### Backups, failure and rebuild
+
+- The client's data has the backups of every client: Ubicloud's, and the nightly copy to the client's own bucket (section 9). The test copy's database has no backup of its own; `refresh_test_copy` rebuilds it.
+- **Rebuild server** works on a dedicated server as on any server, ordering a `CCX33`.
+
+### Leaving the Enterprise plan
+
+When the Enterprise plan ends and the subscription continues, Mgmt's **Move to shared** action creates the client's container on a shared server with a free place, at 2 GiB, lowers the database user's connection limit to the standard limit, moves the DNS record and the domain approval, then deletes the test copy's container and database and the dedicated server. When the subscription ends, the exit of section 8 applies, and the dedicated server and test copy are removed with it.
 
 ---
 

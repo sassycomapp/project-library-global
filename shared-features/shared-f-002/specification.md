@@ -14,7 +14,7 @@ Rule numbers are those of `scope.md`.
 | Held in | What | Set by | Read by |
 |---|---|---|---|
 | App Server `encryption-key` option, name `encryption_key` | The instance's 128-bit AES key, base64 | Mgmt at New client, in the client's settings file | `vault_service` only, through `anvil.secrets.encrypt_with_key` and `decrypt_with_key` |
-| App Server `secret` options | The platform credentials: `mgmt_bearer_token`, `event_push_token`, `aws_access_key_id`, `aws_secret_access_key`, `r2_access_key_id`, `r2_secret_access_key` | Mgmt at New client and at each yearly replacement, in the client's settings file | `vault_service.get_platform_secret(name)` only |
+| App Server `secret` options | The platform credentials: `mgmt_bearer_token`, `event_push_token`, `aws_access_key_id`, `aws_secret_access_key`, `r2_access_key_id`, `r2_secret_access_key`, and the `test_copy` platform setting (`true` only in an Enterprise test copy, f-011), held here rather than in the database because the test copy's tables are copied from the client's | Mgmt at New client and at each yearly replacement, in the client's settings file | `vault_service.get_platform_secret(name)` only |
 | App Server `smtp-password` option | The SES SMTP password | Mgmt, in the client's settings file | Anvil's Email service |
 | `vault` table | The client's keys (rule 1) | The Owner, or the instance for an `instance` entry | `vault_service.get_vault_secret(name)` only |
 

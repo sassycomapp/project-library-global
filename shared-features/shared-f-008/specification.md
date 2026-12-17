@@ -26,7 +26,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.2 The nightly run
 
-1. One scheduled task, `nightly_storage_run`, runs every hour in UTC. It acts when the business's local hour is 01 or later and `storage_runs` holds no nightly run for that local date, so a clock change never runs it twice or skips it.
+1. One scheduled task, `nightly_storage_run`, runs every hour in UTC. It acts when the business's local hour is 01 or later and `storage_runs` holds no nightly run for that local date, so a clock change never runs it twice or skips it. It never acts in an Enterprise test copy (f-011).
 2. **Backup:** every data table is written to `backups/daily/{date}/`, page by page, with the media files of its media columns; `manifest.json` lists each table's row count and the files' sizes, and is written last. On Sunday the same copy is written to `backups/weekly/{date}/`. Copies beyond the last 7 daily and 4 weekly are deleted once their lock has ended.
 3. **History moves:** each move registered with `register_archive(table, age_days, folder, mode)` runs in turn. `mode` is `move` (write the rows to the folder, then delete them) or `body` (write the body to the folder, empty it, keep the row as the index). A row is deleted or emptied only after its write is confirmed.
 4. **History deletion:** objects in each registered folder, and raw payloads in `webhooks/` (7 years), older than their period in the bucket are deleted; the periods are those of the regulatory compliance baseline, named in the table below.
