@@ -1,6 +1,6 @@
 ---
 title: "scoping-operation"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-46d1a85b"
 ---
 # Scoping operation
@@ -39,7 +39,7 @@ Every product and every feature of the Mybizz suite is scoped to [[[default:docs
 |---|---|---|---|
 | `mb-3-cs` | done 2026-12-16 | pending | The first PDLF run's material is retired to Git history (last commit holding it: `45ac144` in its library), including the three unapplied changes of `schema-migration-log.md`; business content and the three client agreements are in `data-mybizz-mgt\business\mybizz-cs\`; living documents carry the register's numbers; `planned-work\new-pdlf-run.md` holds the new run (decision 15) |
 | `mb-1-fda` | done 2026-12-16 | pending | It has no PDLF run; its one earlier material, the schema scope file, was retired in stage 0 (last commit holding it: `0e84ff2` in its library). Mybizz's own legal texts moved to `data-mybizz-mgt\business\mybizz-fda\fda-legal-policies.md`; its concept names every feature in its register column; its f-016 cell is A (adaptation `mb-1-fda-f-016-a`); `planned-work\enter-pdlf.md` waits on stages 3 and 4 |
-| `mb-2-subs` | pending | pending | |
+| `mb-2-subs` | done 2026-12-17 | pending | It has no PDLF run; its one earlier material, the schema scope file, was retired in stage 0 (last commit holding it: `08d587f` in its library). Its concept is aligned with the settled `mb-4-ecom` concept section by section, its own features are a table pointing to their feature folders, and client churn is in `data-mybizz-mgt\business\mybizz-subs\mybizz-subs-business-plan.md`; its register column needed no correction; `planned-work\enter-pdlf.md` waits on stages 3 and 4 |
 | `mb-4-ecom` | pending | pending | |
 | `mb-5-mgmt` | (stage 2) pending | — | |
 
@@ -137,12 +137,13 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | 5 | PDLF has no procedure to retire an earlier run of a project when the project starts again as a new run (its ledger rows; `a01-explainer` says a run resumes and never restarts) | A PDLF change before `mb-3-cs`'s new run starts | build stage |
 | 7 | Each product's client-facing feature list in `data-mybizz-mgt\business\` (for example `mb-3-cs-feature-list.md`) repeats feature numbers held by the register, a second copy that can drift | Stage 5 consistency check | 5 |
 | 8 | `mb-3-cs-app1` still holds the first run's schema; the new run replaces it | `mb-3-cs`'s new PDLF run (decision 15) | outside the stages |
+| 9 | Mybizz-Subs has no market position document in `data-mybizz-mgt\business\mybizz-subs\`, as Mybizz-Ecom has (learning L11: business work, not a concept section) | David's decision to have it written | outside the stages |
 
 ## 7. Current position and next action
 
-**Position:** stage 0 is done (2026-12-16). Stage 1 is done for `mb-3-cs` and `mb-1-fda` (2026-12-16); `mb-doc-check` reports no broken links. Open issue 6 is closed: the project template no longer holds Mybizz's client agreements. A corrected `AGENTS.md` for the `mb-3-cs` library waits in `C:\temp\mb-3-cs-agents\agents-md-draft.md` for David to put in place. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stage 0 is done (2026-12-16). Stage 1 is done for `mb-3-cs`, `mb-1-fda` (2026-12-16) and `mb-2-subs` (2026-12-17); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 1 with `mb-2-subs`, to the stage 1 done test: read its library and PDLF ledger state, check its register column against the suite design and its concept, and present one change list.
+**Next action:** stage 1 with `mb-4-ecom`, to the stage 1 done test: read its library and PDLF ledger state, check its register column against the suite design and its concept, and present one change list. The change list includes three points found during `mb-2-subs`: concept section 11 still names "the one authoritative schema", which stage 0 split into feature `schema.md` files; concept section 12's paying clients, annual-plan share and client churn are business measures (learning L11); concept section 6 points to `mb-4-ecom-feature-list.md`, a second copy of the kind open issue 7 covers.
 
 ## 8. Deviations
 
