@@ -261,3 +261,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-001 rules 2, 16, 17 and 19; section 1 of `spec-security-architecture.md`.
 
 **Answer:** 2026-12-17. The roles stay rigid, with no exception. An instance may have several Owners, each holding the whole Owner role with FIDO2. An Owner makes another team member an Owner, as a co-owner or a replacement, with a fresh second factor. An Owner may remove another Owner's role or deactivate that Owner, never themselves. At least one active Owner always remains. Mgmt's emails about the plan and the instance go to every Owner.
+
+## 25. What the Vault holds
+
+**Question:** should the client's Vault hold only the keys the client enters, with the keys Mybizz creates for the client held in the instance's server settings file?
+
+**Recommended:** client keys only.
+
+**Settles:** f-002 rules 1, 2 and 18; section 3 of `spec-client-instance-hosting.md`; steps 4 to 6 of `spec-client-activation-runbook.md`.
+
+**Answer:** 2026-12-17. The Vault holds only the client's keys: those the Owner enters for the client's own accounts, and the secrets the instance receives for them. Credentials Mybizz creates for an instance (the management token, the event push token, the AWS keys and the R2 keys) are platform credentials, held in the instance's settings file on the application server; the Owner never sees or changes them.

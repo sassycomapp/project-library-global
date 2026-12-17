@@ -52,9 +52,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | No. | Feature | Folder | Status |
 |---|---|---|---|
 | f-001 | Accounts, roles and sign-in | `shared-f-001` | scoped 2026-12-17 |
-| f-002 | The Vault | `shared-f-002` | pending |
-| f-003 | Registration, onboarding and setup wizard | `shared-f-003` | pending |
-| f-004 | Settings hub and business profile | `shared-f-004` | pending |
+| f-002 | The Vault | `shared-f-002` | scoped 2026-12-17 |
+| f-003 | Registration, onboarding and setup wizard | `shared-f-003` | scoped 2026-12-17 |
+| f-004 | Settings hub and business profile | `shared-f-004` | scoped 2026-12-17 |
 | f-005 | Dashboard and analytics | `shared-f-005` | pending |
 | f-006 | Ease of use, tooltips, help videos and language | `shared-f-006` | pending |
 | f-007 | Help button, support tickets and feedback | `shared-f-007` | pending |
@@ -62,7 +62,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-009 | Security and compliance | `shared-f-009` | pending |
 | f-010 | Design system | `shared-f-010` | pending |
 | f-011 | Hosting, with the Enterprise plan for platform applications | `shared-f-011` | pending; add the dedicated server section of `mb-5-mgmt` `planned-work\enterprise-dedicated-server-hosting.md`, then delete that file |
-| f-012 | Mybizz management app (`mb-5-mgmt`) looks after the instance | `shared-f-012` | pending; the event push carries every change to a client instance's active Owners (f-001 rule 19, specification 1.7 step 4; decision 24) |
+| f-012 | Mybizz management app (`mb-5-mgmt`) looks after the instance | `shared-f-012` | pending; the event push carries every change to a client instance's active Owners (f-001 rule 19, specification 1.7 step 4; decision 24); the event push token is per instance (`event_push_token`, f-002 specification 1.1) while adr-mybizz-management-visibility and spec-security-architecture still call it "shared", to be settled here; Mgmt only checks that token, so Mgmt keeps its SHA-256 hash, not an encrypted copy, while Mgmt keeps the management bearer token itself because Mgmt sends it; settle `mb-5-mgmt-f-002-a` rule 2's event push token entry with it; platform credentials reach the instance through its settings file (decision 25), so the management endpoint carries no credential |
 | f-013 | Plan, billing and referrals | `shared-f-013` | pending |
 | f-014 | Demo and trial | `shared-f-014` | pending |
 | f-015 | Sample data | `shared-f-015` | pending |
@@ -82,7 +82,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-029 | Visual and media presentation | `shared-f-029` | pending |
 | f-030 | Blog and content | `shared-f-030` | pending |
 | f-031 | Booking and scheduling | `shared-f-031` | pending |
-| f-032 | Invoicing and payments | `shared-f-032` | pending |
+| f-032 | Invoicing and payments | `shared-f-032` | pending; its payment gateway step check (f-003) covers the Stripe connection, settlement currency equal to the system currency, and Stripe Tax on (adr-onboarding-vs-settings-boundary) |
 | f-033 | Tax by Stripe Tax Basic | `shared-f-033` | pending |
 | f-034 | System and display currencies | `shared-f-034` | pending |
 | f-035 | Built-in accounts and accounting exports | `shared-f-035` | pending |
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003 and f-004 are scoped (2026-12-17); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-002 The Vault, scoped with `plan-feature` to the done test of `docstd-feature-scoping`, keeping the Mgmt rules already in its folder; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-005 Dashboard and analytics, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

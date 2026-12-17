@@ -1,6 +1,6 @@
 ---
 title: "adr-client-r2-storage-and-exit-handover"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-f9c1cc3d"
 ---
 # `client-r2-storage-and-exit-handover` ADR — Each Client Has Its Own R2 Storage, and Leaves With It
@@ -24,7 +24,7 @@ Every client instance already has its own container and its own database. Shared
 
 1. **Each client instance has one Cloudflare R2 bucket of its own,** created at onboarding. No bucket is shared between clients, and no client's data is kept as a folder in a shared bucket or a shared account.
 2. **The bucket sits in a free Cloudflare account in the client's own name, on the client's own email address.** The client creates the account and invites Mybizz's Cloudflare user as a member with the roles R2 Admin and DNS. mb-5-mgmt creates the bucket and a token for that bucket only.
-3. **The bucket token is kept in the client's Vault.** They never appear in code, in Anvil Secrets or in any document.
+3. **The bucket token is a platform credential in the instance's settings** ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1). It never appears in code or in any document.
 4. **The bucket holds the client's cold data:** raw webhook payloads, the archived audit log, archived rows, email bodies and attachments, and backups. The client's Data Tables keep only an index row for each item (what it is, its status and its R2 key). Index rows older than the retention period are pruned; the item itself stays in R2.
 5. **The backup copies are locked.** Each night the client instance's data is copied into the bucket under `backups/daily/`, and each week under `backups/weekly/`. Bucket lock rules on those prefixes mean each copy is locked for its whole retention period: a daily copy (`backups/daily/`, the last 7 kept) for 7 days, and a weekly copy (`backups/weekly/`, the last 4 kept) for 28 days. No key, Mybizz's included, can delete or overwrite a copy while it is locked.
 6. **When the client leaves Mybizz, all the client's data is written to its R2 bucket:** a full export of every Data Table, the client's `encryption_key`, and the Vault contents in decrypted form, beside everything the bucket already holds.
@@ -46,7 +46,7 @@ Every client instance already has its own container and its own database. Shared
 
 ## Consequences
 
-- Provisioning a client accepts its Cloudflare invitation, creates its bucket and token, and enters the token in its Vault ([[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)).
+- Provisioning a client accepts its Cloudflare invitation, creates its bucket and token, and writes the token into the instance's settings ([[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)).
 - Every Mybizz application writes to R2 through the S3-compatible API from App 2's server code. The library it uses must run on Anvil's server Python, confirmed before it is adopted.
 - Offboarding follows this ADR; each application's project library holds its offboarding procedure ([[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md)).
 - The exit export is a function of every Mybizz application, proven on the test client before the application's first release.

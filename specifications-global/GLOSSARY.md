@@ -330,7 +330,7 @@ One approved, tagged release of the development workspace, pushed into the maste
 _Avoid_: deploy.
 
 **Provisioning**:
-The management app's New client action: it creates the client's container and database from the release image, writes the client's keys and token into the Vault, loads the sample data for the client's trade, and sets up the client's email sending.
+The management app's New client action: it creates the client's container and database from the release image, writes the instance's encryption key and platform credentials into its settings (f-002), loads the sample data for the client's trade, and sets up the client's email sending.
 _Avoid_: onboarding (onboarding is the Owner's wizard), setup (assisted setup is a paid service).
 
 **Sample data**:
@@ -350,7 +350,7 @@ The flag inside an app that makes it a demo: email is delivered only to the sign
 _Avoid_: test mode (that is the gateways'), staging.
 
 **Secret**:
-One credential a client's instance keeps in the Vault, encrypted, masked on every read, never logged and never round-tripped — the gateway keys, the email keys, the storage keys, the management token, the Vault's own authenticator code.
+One credential an instance keeps encrypted, masked on every read, never logged and never round-tripped: a client's key in the Vault, or a platform credential in the instance's settings (f-002).
 _Avoid_: key (alone), password, credential (as the stored item).
 
 **Audit log**:

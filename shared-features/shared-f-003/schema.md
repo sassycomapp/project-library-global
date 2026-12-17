@@ -1,0 +1,43 @@
+---
+title: "shared-f-003-schema"
+updated: "2026-12-17"
+doc-id: "mb-b3dbbf53"
+---
+# shared-f-003 — Schema
+
+The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
+
+## `registrations` (held in Mgmt)
+
+A registration until its first payment (f-003.1).
+
+| Column | Type | Notes |
+|---|---|---|
+| `product` | string | `mb-1-fda` / `mb-2-subs` / `mb-3-cs` / `mb-4-ecom` |
+| `business_name` | string | |
+| `trade` | string | One of the product's trades (f-015) |
+| `country` | string | ISO 3166-1 alpha-2; one of Mybizz's markets (f-013) |
+| `owner_full_name` | string | |
+| `owner_email` | string | |
+| `domain` | string | The client's domain; empty for `mb-1-fda` |
+| `instance_name` | string | Unique among registrations and clients |
+| `language` | string | `en` / `fr` / `de` / `es` / `it` |
+| `referral_code` | string | Empty when none |
+| `terms_accepted_at` | datetime | Mybizz's Terms of Service and Privacy Policy |
+| `state` | string | `email_sent` / `email_confirmed` / `cloudflare_ready` |
+| `email_token_hash` | string | SHA-256 of the confirmation token |
+| `email_token_expires_at` | datetime | 24 hours after sending |
+| `created_at` | datetime | The row is deleted 7 days after this |
+
+## `onboarding_steps`
+
+One row per wizard step of the instance's product (f-003.2).
+
+| Column | Type | Notes |
+|---|---|---|
+| `key` | string | Unique; a key of specification 1.4 |
+| `state` | string | `open` / `done` / `skipped` |
+| `completed_at` | datetime | |
+| `completed_by` | link → users | |
+
+`business_profile.onboarding_status` and `onboarding_completed_at` (f-004) are written by f-003.

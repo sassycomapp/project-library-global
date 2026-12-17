@@ -1,7 +1,7 @@
 ---
 title: "adr-amazon-ses-email-and-crm"
 doc-id: "mb-9399478f"
-updated: "2026-12-12"
+updated: "2026-12-17"
 ---
 # Amazon SES for Email; CRM Built In
 Status: Accepted
@@ -47,14 +47,9 @@ Written by mb-5-mgmt through the client's Cloudflare DNS, or copied by the Owner
 | SPF | `v=spf1 include:amazonses.com ~all` |
 | DMARC | `v=DMARC1; p=quarantine; adkim=r; aspf=r` |
 
-### Vault credentials
+### Credentials
 
-| Vault key | Purpose |
-|---|---|
-| `aws_access_key_id`, `aws_secret_access_key` | SES sending and the client's received-email prefix in S3 |
-| `ses_smtp_password` | Anvil's Custom Mail Server |
-
-All three are written by mb-5-mgmt. The SMTP host and port are the same for every client and are not stored in the Vault.
+The client's AWS keys and SES SMTP password are platform credentials, written by mb-5-mgmt into the instance's settings; where each is held is in [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1. The SMTP host and port are the same for every client.
 
 ---
 

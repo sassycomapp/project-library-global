@@ -1,7 +1,7 @@
 ---
 title: "spec-client-activation-runbook"
 doc-id: "mb-b575e9fd"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Client Instance Activation Runbook
 
@@ -45,7 +45,7 @@ Before beginning activation:
 mb-5-mgmt's **New client** action:
 
 1. Creates the client's database and database user in Mybizz's Ubicloud service, through the provisioning runner, with a connection limit of 3, a statement timeout of 60 seconds and an idle-in-transaction timeout of 120 seconds ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md))
-2. Generates the client's `encryption_key` (a new Fernet symmetric key; never reused from any other instance) and the two container keys (`secret.key`, `anvil-live-object-key.txt`)
+2. Generates the client's `encryption_key` (a new 128-bit AES key, base64; never reused from any other instance) and the two container keys (`secret.key`, `anvil-live-object-key.txt`)
 3. Creates the client's container on a server with a free place, named in the client identifier format `[client-name]-{vertical}` (e.g. `acme-cs`), from the current release image, with every App Server setting of Client Instance Hosting section 3
 4. Starts the container
 
@@ -78,7 +78,7 @@ mb-5-mgmt:
 
 1. Accepts the client's Cloudflare invitation
 2. Creates the client's R2 bucket
-3. Creates a token limited to that bucket and writes it into the instance's Vault (`r2_access_key_id`, `r2_secret_access_key`)
+3. Creates a token limited to that bucket and writes it into the client's settings file (`r2_access_key_id`, `r2_secret_access_key`, [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1)
 4. Sets the bucket's lock rules: `backups/daily/` locked for 7 days and `backups/weekly/` for 28 days, so no key, Mybizz's included, can delete or overwrite a backup copy during its retention period
 
 - [ ] A test object written under `backups/` cannot be deleted
@@ -92,15 +92,15 @@ mb-5-mgmt creates in Mybizz's AWS account, for this client only:
 1. The client's SES tenant and domain identity
 2. The receipt rule that stores the client's received email in the client's S3 prefix
 3. The SNS topics that call the instance's `/_/api/email/inbound` and `/_/api/email/events`
-4. AWS keys scoped to this client, written into the instance's Vault (`aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password`); the SES SMTP credentials are also set as the container's SMTP settings
+4. AWS keys scoped to this client, written into the client's settings file (`aws_access_key_id`, `aws_secret_access_key`); the SES SMTP credentials are set as the container's SMTP settings
 
 See [[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md).
 
 ### Step 6 — Generate Management Token
 
 1. Generate a unique Bearer token for this client instance (use a cryptographically secure method)
-2. Store the token in the mb-5-mgmt client registry (encrypted field)
-3. Store the token in the client instance's Vault (`mgmt_bearer_token`)
+2. Store the token in Mgmt's Vault (`mb-5-mgmt-f-002-a`)
+3. Store the token in the client's settings file (`mgmt_bearer_token`, [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1)
 
 ### Step 7 — Register in Client Registry
 
@@ -153,8 +153,8 @@ The Owner completes the onboarding wizard in the instance, helped by its help vi
 
 ### Step 10 — Domain
 
-- [ ] The wizard's domain step has mb-5-mgmt write the client's DNS records through the Cloudflare API: the website record, MX `inbound-smtp.eu-west-1.amazonaws.com`, the three DKIM CNAME records, MAIL FROM `mail.{domain}` with MX `feedback-smtp.eu-west-1.amazonses.com`, SPF `v=spf1 include:amazonses.com ~all` and DMARC `v=DMARC1; p=quarantine; adkim=r; aspf=r`
-- [ ] mb-5-mgmt approves the client's domain on the server's runner, so Caddy obtains its certificate, and sets the App Server's `origin` to it
+- [ ] At New client, mb-5-mgmt wrote the website record through the Cloudflare API, approved the client's domain on the server's runner, so Caddy obtains its certificate, and set the App Server's `origin` to it
+- [ ] The wizard's domain step has mb-5-mgmt write the email records of the client's email mode through the Cloudflare API ([[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) section 1.5): the three DKIM CNAME records, MAIL FROM `mail.{domain}` with MX `feedback-smtp.eu-west-1.amazonses.com`, SPF `v=spf1 include:amazonses.com ~all` on `mail.{domain}` only, never on the root domain, and DMARC `v=DMARC1; p=quarantine; adkim=r; aspf=r` only where the domain has no DMARC record, and for domain mailboxes MX `inbound-smtp.eu-west-1.amazonaws.com`
 - [ ] The website record is proxied through Cloudflare, with Cloudflare's free web application firewall managed rules, DDoS protection and bot blocking switched on in the client's Cloudflare account; the email records stay unproxied
 - [ ] SES shows the domain identity as verified
 

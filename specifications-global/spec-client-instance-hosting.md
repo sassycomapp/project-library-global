@@ -1,7 +1,7 @@
 ---
 title: "spec-client-instance-hosting"
 doc-id: "mb-0a52a7a2"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz — Client Instance Hosting (Specification)
 
@@ -55,7 +55,7 @@ Each container starts the App Server with these settings, held in the client's s
 | `ignore-invalid-schema` | Off. On after a rollback, until the next release |
 | `origin` | `https://` and the client's domain |
 | `disable-tls` | On (Caddy ends TLS) |
-| `secret` | `encryption_key`, the Vault's master key ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md)) |
+| `encryption-key`, `secret` | `encryption_key` and the platform credentials, named in [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1 |
 | `smtp-host`, `smtp-port`, `smtp-encryption`, `smtp-username`, `smtp-password` | `email-smtp.eu-west-1.amazonaws.com`, port `587`, STARTTLS, and the client's scoped SES SMTP credentials |
 | `google-*`, `microsoft-*`, `facebook-*` | Mybizz's own sign-in keys, for each sign-in method the application uses |
 
@@ -159,7 +159,7 @@ Mgmt's **New client** action, after registration and the client's Cloudflare set
 
 1. Chooses the server with a free place; when the project's last server has 2 places left, Mgmt runs **Add server** first.
 2. Creates the client's database and database user through the runner, with the user's three limits (section 4).
-3. Creates the client's `encryption_key`, management Bearer token and two container keys.
+3. Creates the client's `encryption_key`, platform credentials ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1) and two container keys.
 4. Creates the client's container from the current release image, with every setting in section 3.
 5. Approves the client's domain on the runner; Mgmt writes the domain's DNS record through the Cloudflare API, proxied through Cloudflare with the web application firewall, DDoS protection and bot blocking switched on.
 6. Starts the container; the App Server builds the client's tables.

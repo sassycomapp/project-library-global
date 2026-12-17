@@ -29,8 +29,8 @@ service-to-service auth" idea, which isn't specific enough to be worth extractin
 
 | Direction | Token Type | Storage |
 |---|---|---|
-| Mybizz → Client | Per-client Bearer token (unique per instance) | mb-5-mgmt client registry (encrypted); client instance management config |
-| Client → Mybizz | Shared event push token | Each client instance's Vault |
+| Mybizz → Client | Per-client Bearer token (unique per instance) | Mgmt's Vault; the client's settings file ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1) |
+| Client → Mybizz | Shared event push token | Mgmt's Vault; the client's settings file ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1) |
 
 ### Security Properties
 
@@ -47,11 +47,8 @@ service-to-service auth" idea, which isn't specific enough to be worth extractin
 
 - **Generation:** unique token generated at provisioning (see [[[default:specifications-global/spec-client-activation-runbook|Client Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md) in
   `specifications/`).
-- **Storage:** stored in both the mb-5-mgmt registry (encrypted) and the client
-  instance's own config.
-- **Rotation:** not automated in V1 — manual rotation via re-provisioning if compromise is
-  suspected.
-- **Revocation:** delete from both the mb-5-mgmt registry and the client instance config.
+- **Storage and rotation:** f-002 rules 2 and 18 ([[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md)).
+- **Revocation:** delete from Mgmt's Vault and the client's settings file.
 
 ## 3. Regulatory Compliance
 

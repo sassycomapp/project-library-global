@@ -1,7 +1,7 @@
 ---
 title: "sec-secret-access-audit"
 doc-id: "mb-89026379"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Secret Access Audit
 
@@ -23,7 +23,7 @@ Treating each Vault access notification as fully handled once read, with no aggr
 
 ## Implementation Guidance
 
-This is a genuinely open gap, not yet resolved by anything in this project — no periodic review process currently exists beyond the individual, real-time notification already required by [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md).
+Every active Owner receives a monthly summary of Vault events, and Mgmt receives every event (f-002 rules 10 and 11, [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md)).
 
 ## Verification Requirements
 
@@ -35,7 +35,7 @@ Confirm a real, periodic review of Vault access history actually occurs, not jus
 
 ## Known Exceptions
 
-None identified — this document names a real, currently unaddressed gap rather than a solved pattern.
+None.
 
 ## Lessons Learned
 

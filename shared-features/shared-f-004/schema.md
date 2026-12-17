@@ -27,96 +27,95 @@ One row: the client's business.
 | `postal_code` | string | |
 | `timezone` | string | IANA time zone, e.g. `Europe/London` |
 | `system_currency` | string | ISO 4217; set at onboarding; fixed once confirmed (f-034) |
-| `app_language` | string | `en` / `fr` / `pt` / `es` / `de` / `it`; default `en`; set in onboarding step 1 (f-006) |
-| `trade` | string | The client's trade, chosen at registration; selects the sample data set |
+| `app_language` | string | `en` / `fr` / `de` / `es` / `it`; default `en`; set in the setup wizard's `language` step (f-006) |
+| `trade` | string | The client's trade, chosen at registration; selects the sample data set (f-003, f-015) |
 | `entity_type` | string | `individual` / `business` |
 | `social_facebook` | string | |
 | `social_instagram` | string | |
 | `social_x` | string | |
 | `social_linkedin` | string | |
 | `accreditations` | string | |
-| `google_maps_embed_url` | string | Map on Contact and in the footer; empty hides the map |
-| `home_video_url` | string | Homepage video; empty hides the section |
-| `home_video_type` | string | `youtube` / `vimeo` / `dailymotion` / `direct`, detected on save |
-| `services_video_url` | string | Services page video; empty hides the section |
-| `services_video_type` | string | As `home_video_type` |
-| `palette` | string | `default` / `professional_blue` / `warm_coral` / `calm_teal` / `sophisticated_purple` / `sky_blue` / `forest_green` / `desert_rose`; default `professional_blue` |
-| `palette_updated_at` | datetime | |
-| `homepage_template` | string | `classic` / `services` / `booking` / `minimalist` |
-| `blog_list_view` | string | `tiled` / `list` |
-| `enable_comments` | bool | Blog comments on or off |
-| `tax_country` | string | ISO 3166-1 alpha-2; confirmed once at onboarding |
+| `google_maps_embed_url` | string | Map on Contact and in the footer; empty hides the map (f-027) |
+| `home_video_url` | string | Homepage video; empty hides the section (f-029) |
+| `home_video_type` | string | `youtube` / `vimeo` / `dailymotion` / `direct`, detected on save (f-029) |
+| `services_video_url` | string | Services page video; empty hides the section (f-029) |
+| `services_video_type` | string | As `home_video_type` (f-029) |
+| `palette` | string | `default` / `professional_blue` / `warm_coral` / `calm_teal` / `sophisticated_purple` / `sky_blue` / `forest_green` / `desert_rose`; default `professional_blue` (f-010) |
+| `palette_updated_at` | datetime | (f-010) |
+| `homepage_template` | string | `classic` / `services` / `booking` / `minimalist` (f-027) |
+| `blog_list_view` | string | `tiled` / `list` (f-030) |
+| `enable_comments` | bool | Blog comments on or off (f-030) |
+| `tax_country` | string | ISO 3166-1 alpha-2; confirmed once at onboarding (f-034) |
 | `home_tax_registered` | string | `yes` / `no`; whether the business is tax-registered in `tax_country`; answered at onboarding (`stripe-config` section 7.4) |
-| `rate_source` | string | `hmrc_monthly` / `boc_daily` / `ecb_daily`; from `tax_country`, fixed |
-| `rate_timing` | string | From `tax_country`, fixed |
-| `storefront_currency_mode` | string | `system` / `single` / `region` |
-| `storefront_currency` | string | For `single`: the nominated currency |
-| `storefront_rounding` | string | Commercial rounding rule |
-| `storefront_margin_percent` | number | Commercial margin on conversion; default `0` |
-| `tax_label` | string | e.g. `VAT`, `GST`, `Sales Tax` |
-| `tax_registration_number` | string | Shown on invoices when set |
-| `default_payment_terms_days` | number | Default for new invoices; `0` = due on receipt |
-| `cancellation_window_hours` | number | How long before a booking a customer may cancel and have a package session returned |
-| `onboarding_status` | string | `in_progress` / `completed` |
-| `onboarding_completed` | bool | |
-| `onboarding_completed_at` | datetime | |
-| `legal_compliance_enabled` | bool | Legal Compliances switch; cannot be switched off once on |
+| `rate_source` | string | `hmrc_monthly` / `boc_daily` / `ecb_daily`; from `tax_country`, fixed (f-034) |
+| `rate_timing` | string | From `tax_country`, fixed (f-034) |
+| `storefront_currency_mode` | string | `system` / `single` / `region` (f-034) |
+| `storefront_currency` | string | For `single`: the nominated currency (f-034) |
+| `storefront_rounding` | string | Commercial rounding rule (f-034) |
+| `storefront_margin_percent` | number | Commercial margin on conversion; default `0` (f-034) |
+| `tax_label` | string | e.g. `VAT`, `GST`, `Sales Tax` (f-033) |
+| `tax_registration_number` | string | Shown on invoices when set (f-033) |
+| `default_payment_terms_days` | number | Default for new invoices; `0` = due on receipt (f-032) |
+| `cancellation_window_hours` | number | How long before a booking a customer may cancel and have a package session returned (f-031, f-056) |
+| `onboarding_status` | string | `in_progress` / `completed` (f-003) |
+| `onboarding_completed_at` | datetime | (f-003) |
+| `legal_compliance_enabled` | bool | Legal Compliances switch; cannot be switched off once on (f-026) |
 | `referral_banner_in_emails` | bool | The referral kit's email banner is added to the client's campaign emails, sequences and broadcasts (f-013); default False |
 | `referral_badge_on` | bool | The referral kit's badge shows in the public website's footer (f-013); default False |
 | `referral_popup_on` | bool | The referral kit's pop-up shows on the public website (f-013); default False |
-| `legal_compliance_enabled_at` | datetime | |
-| `legal_ack_accepted` | bool | Recorded once, cannot be reversed |
-| `legal_ack_accepted_at` | datetime | |
-| `data_governance_ack_accepted` | bool | Recorded once, cannot be reversed |
-| `data_governance_ack_accepted_at` | datetime | |
-| `audience` | string | |
-| `tone` | string | `warm` / `formal` / `concise` / `technical` |
-| `signature` | string | |
-| `prohibited_claims` | simpleObject | List of strings |
-| `lead_rules` | simpleObject | Qualified, urgent and decline rules |
-| `email_domain` | string | Verified sending domain, or empty |
-| `email_from_address` | string | |
+| `legal_compliance_enabled_at` | datetime | (f-026) |
+| `legal_ack_accepted` | bool | Recorded once, cannot be reversed (f-026.2) |
+| `legal_ack_accepted_at` | datetime | (f-026.2) |
+| `data_governance_ack_accepted` | bool | Recorded once, cannot be reversed (f-026.2) |
+| `data_governance_ack_accepted_at` | datetime | (f-026.2) |
+| `audience` | string | (f-043) |
+| `tone` | string | `warm` / `formal` / `concise` / `technical` (f-043) |
+| `signature` | string | (f-043) |
+| `prohibited_claims` | simpleObject | List of strings (f-043) |
+| `lead_rules` | simpleObject | Qualified, urgent and decline rules (f-048) |
+| `email_domain` | string | Verified sending domain, or empty (f-018) |
+| `email_from_address` | string | (f-018) |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ## `config`
-Key–value settings.
+Settings kept as keys (scope rules 11 to 13).
 
 | Column | Type | Notes |
 |---|---|---|
-| `key` | string | Unique |
+| `key` | string | Unique; a registered key (below) |
 | `value` | simpleObject | |
-| `category` | string | `features` / `content` / `sequence` / `integration` |
-| `approval_mode` | string | `draft_only` / `approve_before_send` / `autonomous_low_risk` |
-| `followup_delay_hours` | number | |
-| `followup_max_attempts` | number | |
-| `ai_preset` | string | `fast` / `balanced` / `premium` |
-| `ai_monthly_ceiling` | number | In the currency of the client's OpenRouter account |
-| `ai_month_spend` | number | Reset on the first day of each month |
-| `ai_fallback_active` | bool | True when draft-only fallback is in force (f-032) |
-| `natural_voice_name` | string | The Amazon Polly neural voice the client chose, from the voices of the application's language (decision 21) |
-| `allowed_origins` | simpleObject | Website domains allowed to use the embeds |
-| `whatsapp_available` | bool | Set by Mgmt for every instance at once (f-046, `mb-5-mgmt` f-077) |
-| `created_at` | datetime | When the row was created |
+| `category` | string | `features` / `content` / `sequence` / `integration` / `ai` / `channels` / `platform` |
+| `created_at` | datetime | |
 | `updated_at` | datetime | |
-| `updated_by` | link → users | |
+| `updated_by` | link → users | Empty when written by the instance or Mgmt |
 
-**Keys:**
+**Registered keys.** Each feature that keeps a setting here adds its keys, marked with its number:
 
-| Key | Category | Value |
-|---|---|---|
-| `marketing_enabled` | features | bool |
-| `blog_enabled` | features | bool |
-| `home_config` | content | Homepage sections (UF-17) |
-| `invoice_sequence` | sequence | Last invoice number used this year: `{"year": 2026, "last": 41}` |
-| `quote_sequence` | sequence | As above, for `QT-` numbers |
-| `booking_sequence` | sequence | As above, for `BK-` numbers |
-| `order_sequence` | sequence | As above, for `ORD-` numbers |
-| `r2_bucket` | integration | Bucket name and endpoint; the keys are in the Vault |
-| `mgmt_endpoint` | integration | Mgmt's base address |
-| `ses` | integration | SES region, tenant name, configuration set and the S3 prefix for received email; the keys are in the Vault |
-| `demo_mode` | features | bool; True only in the demo apps (f-014) |
-| `legal_versions` | content | The published version of each legal document: `{"privacy_policy": 3, "t_and_c": 2, "cookie_policy": 1}`; raised by one at each publish (f-026) |
+| Key | Category | Value | Feature |
+|---|---|---|---|
+| `marketing_enabled` | features | bool | f-004, f-019 |
+| `blog_enabled` | features | bool | f-004, f-030 |
+| `demo_mode` | features | bool; True only in the demo apps | f-014 |
+| `home_config` | content | Homepage sections | f-027 |
+| `legal_versions` | content | The published version of each legal document: `{"privacy_policy": 3, "t_and_c": 2, "cookie_policy": 1}`; raised by one at each publish | f-026 |
+| `invoice_sequence` | sequence | Last invoice number used this year: `{"year": 2026, "last": 41}` | f-032 |
+| `quote_sequence` | sequence | As above, for `QT-` numbers | f-017 |
+| `booking_sequence` | sequence | As above, for `BK-` numbers | f-031 |
+| `order_sequence` | sequence | As above, for `ORD-` numbers | f-040 |
+| `r2_bucket` | integration | Bucket name and endpoint; the keys are platform credentials (f-002) | f-008 |
+| `ses` | integration | SES region, tenant name, configuration set and the S3 prefix for received email; the keys are platform credentials (f-002) | f-018 |
+| `mgmt_endpoint` | platform | Mgmt's base address; Mgmt only | f-004, f-012 |
+| `whatsapp_available` | platform | bool; Mgmt only | f-046, `mb-5-mgmt` f-077 |
+| `approval_mode` | channels | `draft_only` / `approve_before_send` / `autonomous_low_risk` | f-049 |
+| `followup_delay_hours` | channels | number | f-021.1 |
+| `followup_max_attempts` | channels | number | f-021.1 |
+| `allowed_origins` | channels | Website domains allowed to use the embeds | f-020.1, f-044 |
+| `natural_voice_name` | channels | The Amazon Polly neural voice the client chose, from the voices of the application's language (decision 21) | f-045 |
+| `ai_preset` | ai | `fast` / `balanced` / `premium` | f-022 |
+| `ai_monthly_ceiling` | ai | number, in the currency of the client's OpenRouter account | f-022.2 |
+| `ai_month_spend` | ai | number; reset on the first day of each month | f-022.2 |
+| `ai_fallback_active` | ai | bool; True while draft-only fallback is in force | f-022.2 |
 
-Sequence keys are read and incremented inside a transaction, so that no number repeats or is skipped.
+Keys of category `sequence` are read and raised inside one transaction, so that no number repeats or is skipped.

@@ -1,487 +1,126 @@
 ---
 title: "shared-f-003-specification"
 doc-id: "mb-edfcb7ed"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
-# Onboarding System — Engineering Plan
-
-> **Document status:** Rewritten 2026-06-01 per plan-tune adjustments. Key design decisions:
-> - **Onboarding is a separate form** that links to Settings for specific tasks
-> - **Settings is a single tabbed form** using M3 buttons, RBAC-governed
-> - **Bidirectional navigation** between Onboarding and Settings
-> - **mb-5-mgmt amendment log** — append-only credential change history
-> - **Client data rights** — Owner may remove details from Client Details Table, but not from Retained Records Table
-> - All ADR references use full file names (e.g., [[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md))
-
----
-
-## Executive Summary
-
-This plan defines the onboarding system for new client instances of every Mybizz application. The system distinguishes between **mb-5-mgmt provisioning** (Mybizz internal setup) and **Owner onboarding** (in-app guided setup).
-
-**The core architecture:**
-- **Onboarding form** — a guided first-run experience with required elements (currency selection, legal acknowledgement)
-- **Settings form** — a single tabbed form for all ongoing configuration, RBAC-governed
-- **Bidirectional navigation** — Onboarding has buttons to jump to specific Settings tabs; Settings has a "Return to Onboarding" button
-- **mb-5-mgmt** — maintains append-only amendment log of credential changes, with clear data rights (Owner-removable vs legally-retained)
-
-Two distinct flows:
-- mb-5-mgmt provisioning (Mybizz internal app)
-- Owner onboarding (client instance)
-
-Authentication and user signup flows are governed by the Authentication & Administration design, not this document.
-
-Onboarding is **resumable and revisitable**. The Owner may return to the onboarding page at any time to review or change any credential. **[[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md)**
-
----
-
-## 1. Onboarding Architecture
-
-### 1.1 Three Application Surfaces
-
-| Surface | Purpose | Location | RBAC |
-|---------|---------|----------|------|
-| **Onboarding Form** | Guided first-run with required elements | Client instance (master_template) | Owner |
-| **Settings Form** | Single tabbed form for all configuration | Client instance (master_template) | Owner, Manager (varies by tab) |
-| **mb-5-mgmt** | Platform operations, amendment log, data rights | Separate Anvil app | Mybizz internal |
-
-### 1.2 Key Architectural Principles
-
-1. **Onboarding is a separate form** — not embedded in Settings, but links to Settings for specific tasks **[New]**
-2. **Settings is a single tabbed form** — uses M3 buttons for tab navigation, RBAC-governed **[New]**
-3. **Bidirectional navigation** — Onboarding → Settings (for specific tabs) and Settings → Onboarding (return button) **[New]**
-4. **Onboarding is resumable** — Owner may leave and return without losing progress **[[[default:shared-features/shared-f-003/decisions/adr-onboarding-resumability|Onboarding Resumability]]](C:/dev/project-library-global/shared-features/shared-f-003/decisions/adr-onboarding-resumability.md)**
-5. **Credential changes are append-only** — mb-5-mgmt never overwrites, always appends **[[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md)**
-6. **Client data rights** — Owner may remove details from Client Details Table, but not from Retained Records Table **[[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md)**
-7. **System Currency is fixed once confirmed** — `system_currency` is derived from `tax_country` in onboarding and fixed; the storefront display is set in Settings as system currency, one nominated currency, or the currency of the customer's region. The internal system currency is unchanged ([[[default:shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md))
-8. **Payment gateway is configured in Settings** — RBAC-governed, not part of onboarding**
-9. **Palette selection is in Settings** — Onboarding has a button to jump to Settings → Palette tab **[[[default:adr-global/adr-onboarding-vs-settings-boundary|Onboarding vs Settings Boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md)**
-10. **Table and field names match the application's authoritative schema (in its own project library)** — `business_profile` (with underscore) **[[[default:shared-features/shared-f-003/decisions/adr-onboarding-data-schema-alignment|Onboarding Data Schema Alignment]]](C:/dev/project-library-global/shared-features/shared-f-003/decisions/adr-onboarding-data-schema-alignment.md)**
-11. **EU statutory notice:** for an EU `Client`, onboarding shows a one-time notice that the `Client` may have to notify its national tax authority before using ECB reference rates for VAT conversion (EU VAT Directive 2006/112/EC, Art. 91(2)). Stripe Tax does not make this election; the `Client` does.
-
----
-
-## 2. mb-5-mgmt Provisioning Flow
-
-### 2.1 Purpose
-Create a new Client instance shell with minimal configuration, then notify the Owner to complete onboarding.
-
-### 2.2 Steps
-
-| Step | Action | Data Created | Output |
-|------|--------|--------------|--------|
-| 1 | mb-5-mgmt's New client action creates the client's container and database from the release image ([[[default:specifications-global/spec-client-activation-runbook\|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)) | New container, new database | Instance ready |
-| 2 | Create Owner user account | `users` row with Owner role | Owner credentials |
-| 3 | Create empty `business_profile` row | `business_profile` row | Profile exists |
-| 4 | Set onboarding status | `business_profile.onboarding_status = "in_progress"` | State initialised |
-| 5 | Create client record in mb-5-mgmt | Client Details Table entry | Record exists |
-| 6 | Send welcome email with the link to set a password (no password is ever emailed) | Email through Amazon SES | Owner notified |
-
-> **Note:** Currency and payment gateway are NOT set by Mybizz during provisioning. The Owner configures these in Onboarding and Settings respectively. ([[[default:shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md))
-
-### 2.3 mb-5-mgmt Behaviour
-
-mb-5-mgmt maintains three data tables for client records:
-
-1. **Client Details Table (Owner-Modifiable):**
-   - Contains client details that the Owner has the right to change at any time
-   - The Owner may remove entries from this table
-   - Updates append new values; old values are retained in the amendment log
-
-2. **Retained Records Table (Legal/Financial):**
-   - Contains client details retained by Mybizz for legal or financial purposes
-   - The Owner has no right to remove these
-   - Held separately and immutable from the Owner's perspective
-
-3. **Amendment Log (Append-Only):**
-   - Full history of all credential and configuration changes
-   - Never overwritten — always holds the latest values plus the full history
-   - Outside the client instance scope but a system-level behaviour
-
-> **Note:** mb-5-mgmt is Mgmt; its client records follow [[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md).
-
----
-
-## 3. Owner Onboarding (Onboarding Form)
-
-### 3.1 Purpose
-Guide the Owner through required setup elements, with links to Settings for specific configuration tasks.
-
-### 3.2 Onboarding Form Structure
-
-The onboarding form is a separate form from Settings. It contains:
-
-- **Welcome section** — orientation and progress indicator
-- **Required elements** — currency selection and legal acknowledgement (one-time, irreversible)
-- **Navigation buttons** — links to specific Settings tabs for additional configuration
-
-### 3.3 Onboarding Sequence
-
-| Step | Element | Purpose | Type |
-|------|---------|---------|------|
-| 1 | Welcome | Brief welcome and orientation | Display only |
-| 2 | Business Profile | Core business information | Link to Settings → Business Profile tab |
-| 3 | Palette Selection | Brand colour selection | Link to Settings → Palette tab |
-| 4 | System Currency | Currency for internal operations | **Required element** (dropdown + confirm) |
-| 5 | Legal Acknowledgement | Legal responsibility acknowledgement | **Required element** (text + checkbox + confirm) |
-| 6 | Completion | Summary and next steps | Display only |
-
-### 3.4 Required Elements
-
-These are one-time elements that must be completed on the onboarding form. They cannot be deferred.
-
-#### 3.4.1 System Currency Selection
-
-**Purpose:** Select the currency for all internal operations (accounting, reporting, analytics).
-
-**UI Components:**
-- `Heading` (headline-small): "System Currency"
-- `Text` (body-medium): "Select the currency your business operates in. This will be used for all internal calculations, reporting, and analytics."
-- `Text` (caption, warning): "This selection is permanent once you confirm it. Your books, reports and tax returns will be in this currency. You can still display and sell in other currencies, set in Settings."
-- `DropdownMenu` — System Currency (required, list of supported ISO 4217 currencies)
-- `Button` (filled): "Confirm Currency Selection"
-
-**Inputs:**
-- `system_currency` (required, valid ISO 4217 currency code)
-
-**Behaviour:**
-- Dropdown shows currency options (e.g., GBP, USD, CAD, EUR, CHF, etc.)
-- Owner selects a currency from the dropdown
-- Owner clicks "Confirm Currency Selection" button
-- Confirmation is recorded: `business_profile.system_currency = selected_value`
-- **Once confirmed, this selection never changes** ([[[default:shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md))
-
-**Outputs:**
-- Updates `business_profile.system_currency`
-- Logs confirmation event in client-instance audit log (sync to mb-5-mgmt amendment log when mb-5-mgmt is built — out of scope for current project)
-
-#### 3.4.2 Legal Acknowledgement
-
-**Purpose:** Owner acknowledges legal responsibility for Privacy Policy and Terms & Conditions content, and understands the data governance boundary.
-
-**UI Components:**
-- `Heading` (headline-small): "Legal Acknowledgement"
-- **Data governance section:**
-  - `Text` (body-medium): "Mybizz retains certain records (Client identity, transaction records between Client and Mybizz) in mb-5-mgmt for legal and compliance purposes. Your operational data (bookings, customers, services, etc.) is held in your own instance database."
-  - `Text` (body-medium): "You can download a copy of the data Mybizz holds about you at any time from your Dashboard. Go to Dashboard → Account → Download My Mybizz Data."
-- **Legal responsibility section:**
-  - `Text` (body-medium, critical excerpts): "You are responsible for configuring your own Privacy Policy and Terms & Conditions. Mybizz does not provide legal advice and does not provide these documents."
-  - `Link` (body-medium): "Read more about Legal Compliance →" (links to Legal Compliance page)
-  - `CheckBox` — `legal_ack_checkbox`: "I understand I must configure my own Privacy Policy and Terms & Conditions in Settings → Website. Mybizz is not responsible for the content of those pages."
-- `Button` (filled): "Confirm Acknowledgement" (enabled only when checkbox ticked)
-
-**Inputs:**
-- `legal_ack_checkbox` (required, must be True)
-
-**Behaviour:**
-- Owner reads the critical excerpts
-- Owner may click "Read more" to visit the Legal Compliance page for full details
-- Owner ticks the checkbox
-- Owner clicks "Confirm Acknowledgement" button
-- Confirmation is logged in mb-5-mgmt amendment log
-- **This acknowledgement is recorded once and cannot be reversed**
-
-**Outputs:**
-- Updates `business_profile.legal_ack_accepted: True`
-- Updates `business_profile.legal_ack_accepted_at: datetime.now()`
-- Updates `business_profile.data_governance_ack_accepted: True`
-- Updates `business_profile.data_governance_ack_accepted_at: datetime.now()`
-- Logs acknowledgement event in client-instance audit log (sync to mb-5-mgmt amendment log when mb-5-mgmt is built — out of scope for current project)
-
-### 3.5 Navigation to Settings
-
-The onboarding form includes buttons that link to specific Settings tabs:
-
-| Onboarding Section | Settings Tab Button | Purpose |
-|-------------------|---------------------|---------|
-| Business Profile | "Configure in Settings →" | Jump to Settings → Business Profile tab |
-| Palette Selection | "Choose Palette in Settings →" | Jump to Settings → Palette tab |
-| Completion | "Configure Gateway in Settings →" | Jump to Settings → Payment Gateway tab (post-onboarding) |
-
-> **Note:** These are convenience navigation affordances within the onboarding form, not required onboarding steps. Payment Gateway configuration is a post-onboarding Settings concern (see Settings, RBAC-governed). The gateway link appears in the completion step as a suggested next action.
-
-**Navigation behaviour:**
-- Clicking the button opens the Settings form with the relevant tab active
-- Settings form displays a "Return to Onboarding" button in the header
-- Clicking "Return to Onboarding" returns the Owner to the onboarding form with progress preserved
-
-### 3.6 Onboarding Completion
-
-Onboarding is complete when:
-1. System Currency has been confirmed
-2. Legal Acknowledgement has been confirmed
-
-After completion:
-- `business_profile.onboarding_status = "completed"`
-- `business_profile.onboarding_completed = True`
-- `business_profile.onboarding_completed_at = datetime.now()`
-- The Owner is directed to the Dashboard
-- The onboarding form remains accessible for credential review and updates
-
----
-
-## 4. Settings Form Structure
-
-### 4.1 Purpose
-Single tabbed form for all ongoing configuration. RBAC-governed.
-
-### 4.2 Tab Structure
-
-The Settings form uses M3 buttons for tab navigation:
-
-| Tab | Content | RBAC |
-|-----|---------|------|
-| **Business Profile** | Name, email, phone, address, timezone, entity type | Owner, Manager |
-| **Palette** | Brand colour selection | Owner, Manager |
-| **System Currency** | Currency display (fixed once confirmed in onboarding) | Owner only |
-| **Legal Acknowledgement** | Read-only view of acknowledgements | Owner only |
-| **Storefront Currency** | Display mode (system currency, one nominated currency, or the currency of the customer's region), commercial rounding and margin | Owner, Manager |
-| **Payment Gateway** | Stripe configuration (API keys stored in The Vault) | Owner only |
-| **Services** | Service catalogue management | Owner, Manager, Admin |
-| **Users & Permissions** | User management and RBAC | Owner only |
-| **Email Configuration** | Sender name and addresses on the client's domain; SES credentials are set by mb-5-mgmt in The Vault | Owner only |
-| **Theme** | M3 theme customisation | Owner, Manager |
-| **Feature Flags** | Feature activation toggles | Owner only |
-
-### 4.3 Return to Onboarding Button
-
-The Settings form includes a "Return to Onboarding" button in the header:
-
-- Visible only when `business_profile.onboarding_status = "in_progress"`
-- Hidden after onboarding is completed
-- Clicking the button returns the Owner to the onboarding form with progress preserved
-
-### 4.4 RBAC Governance
-
-Each tab is RBAC-governed:
-- Owner: Full access to all tabs
-- Manager: Access to Business Profile, Palette, Storefront Currency, Services, Theme
-- Admin: Access to Services only
-- Staff: No access to Settings
-- Customer: No access to Settings
-
----
-
-## 5. Data State Transitions
-
-### 5.1 Initial state (after mb-5-mgmt provisioning)
-
-```
-business_profile:
-  - onboarding_status: "in_progress"
-  - onboarding_completed: False
-  - onboarding_completed_at: null
-  - legal_ack_accepted: False
-  - legal_ack_accepted_at: null
-  - data_governance_ack_accepted: False
-  - data_governance_ack_accepted_at: null
-```
-
-### 5.2 After onboarding completion
-
-```
-business_profile:
-  - onboarding_status: "completed"
-  - onboarding_completed: True
-  - onboarding_completed_at: 2026-XX-XX XX:XX:XX
-  - system_currency: "USD"
-  - legal_ack_accepted: True
-  - legal_ack_accepted_at: 2026-XX-XX XX:XX:XX
-  - data_governance_ack_accepted: True
-  - data_governance_ack_accepted_at: 2026-XX-XX XX:XX:XX
-```
-
----
-
-## 6. Failure Modes and Recovery
-
-### 6.1 Partial Completion Handling
-
-| Scenario | Behaviour | Recovery |
-|----------|-----------|----------|
-| Owner exits mid-onboarding | `onboarding_status = "in_progress"`, data saved | Owner re-enters onboarding on next login |
-| Owner completes onboarding | `onboarding_status = "completed"` | Owner can still return to onboarding to change credentials |
-| Owner changes credentials post-completion | Append-only log in mb-5-mgmt | New values appended, old values retained |
-
-### 6.2 Re-entry Rules
-
-- **Before completion:** Owner can re-enter onboarding at any time; form state is preserved
-- **After completion:** Owner can still return to onboarding to review or change credentials
-- **System Currency:** Cannot be changed once confirmed in onboarding ([[[default:shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md))
-- **Legal Acknowledgement:** Recorded once, cannot be reversed **[[[default:adr-global/adr-onboarding-finality|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md)**
-- **Payment Gateway:** Stripe only; the Owner rotates Stripe credentials with a second factor ([[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md))
-
----
-
-## 7. Data Table Changes Required
-
-> **Note:** All table and field names match the application's authoritative schema (in its own project library). `business_profile` (with underscore) is used throughout. **[[[default:shared-features/shared-f-003/decisions/adr-onboarding-data-schema-alignment|Onboarding Data Schema Alignment]]](C:/dev/project-library-global/shared-features/shared-f-003/decisions/adr-onboarding-data-schema-alignment.md)**
-
-### 7.1 business_profile Table Additions
-
-| Column | Type | Required | Default | Notes |
-|--------|------|----------|---------|-------|
-| `onboarding_status` | Text | Yes | `"in_progress"` | `"in_progress"` or `"completed"` |
-| `onboarding_completed` | True/False | Yes | False | Overall completion flag |
-| `onboarding_completed_at` | Date/Time | No | null | When onboarding completed |
-| `entity_type` | Text | No | null | `Individual` or `Business` |
-| `palette` | Text | No | null | Selected brand palette identifier |
-| `legal_ack_accepted` | True/False | Yes | False | Legal responsibility acknowledgement |
-| `legal_ack_accepted_at` | Date/Time | No | null | When acknowledgement recorded |
-| `data_governance_ack_accepted` | True/False | Yes | False | Data governance boundary acknowledgement |
-| `data_governance_ack_accepted_at` | Date/Time | No | null | When acknowledgement recorded |
-
----
-
-## 8. Validation Rules Summary
-
-### 8.1 Required Validations (Onboarding Form)
-
-| Element | Field | Validation |
-|---------|-------|------------|
-| System Currency | `system_currency` | Required, valid ISO 4217 currency code, must click Confirm |
-| Legal Acknowledgement | `legal_ack_checkbox` | Required, must be ticked, must click Confirm |
-
-### 8.2 Required Validations (Settings Form — Business Profile Tab)
-
-| Field | Validation |
-|-------|------------|
-| `business_name` | Required, 2–100 chars |
-| `contact_email` | Required, valid email |
-| `phone` | Required, E.164 format |
-| `timezone` | Required, valid IANA timezone |
-
----
-
-## 9. Canonical V1 Onboarding Flow
-
-### 9.1 Summary
-
-```
-mb-5-mgmt Provisioning
-├── Create instance shell
-├── Create Owner account
-├── Set onboarding_status = "in_progress"
-├── Create client record in mb-5-mgmt
-├── Append-only amendment log entry
-└── Send welcome email with the link to set a password
-
-Owner Onboarding (Onboarding Form)
-├── Step 1: Welcome and orientation
-├── Step 2: Business Profile → link to Settings → Business Profile tab
-├── Step 3: Palette Selection → link to Settings → Palette tab
-├── Step 4: System Currency → dropdown + confirm (required, fixed once confirmed)
-├── Step 5: Legal Acknowledgement → text + checkbox + confirm (required, logged in mb-5-mgmt)
-├── Step 6: Completion → onboarding complete
-└── → Dashboard
-
-Post-Onboarding (accessible at any time)
-├── Owner may return to Onboarding to change credentials
-├── Settings form for ongoing configuration (tabbed, RBAC-governed)
-├── mb-5-mgmt amendment log tracks all changes
-└── Client Details Table: Owner may remove entries
-    Retained Records Table: Owner may NOT remove (legal/financial)
-```
-
-### 9.2 Required Forms
-
-**mb-5-mgmt (Provisioning):**
-- Instance provisioning interface (mb-5-mgmt app — outside client instance scope)
-
-**Client Instance (Owner Onboarding):**
-1. `OnboardingForm` — the guided first-run experience with required elements
-2. `SettingsForm` — single tabbed form for all configuration (RBAC-governed)
-3. `BusinessProfileForm` — business profile section within Settings
-4. `PaletteSettingsForm` — palette selection within Settings (custom component)
-5. `VaultForm` — payment gateway configuration in Settings (RBAC-governed)
-
-### 9.3 Wireframes Required
-
-**Onboarding form wireframe (must be created):**
-- `wireframe-onboarding-OnboardingForm.html` — the main onboarding form
-
-**Existing wireframes reused:**
-- `wireframe-settings-SettingsForm.html` — the Settings form (tabbed)
-- `wireframe-settings-BusinessProfileForm.html` — business profile section
-- `wireframe-custom-component-PaletteSettingsForm.html` — palette selection
-
-**mb-5-mgmt wireframes (outstanding):**
-- `wireframe-management-InstanceProvisionForm.html` — provisioning interface
-- `wireframe-management-ProvisionConfirmationForm.html` — provisioning confirmation
-
----
-
-## 10. Architectural Decisions (ADRs Referenced)
-
-> All ADR references use full file names from `adr/`.
-
-| ADR File | Title | Relevance |
-|----------|-------|-----------|
-| Immutable System Currency | Immutable System Currency and Dynamic Storefront Currency Localization | System currency derived from tax country and fixed once confirmed in onboarding; storefront display set in Settings as system currency, one nominated currency, or the currency of the customer's region. The internal system currency is unchanged |
-| [[[default:adr-global/adr-onboarding-vs-settings-boundary\|Onboarding vs Settings Boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md) | Onboarding vs Settings Boundary | Onboarding is a separate form; Settings is the single configuration surface |
-| [[[default:shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture\|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) | Legal Policy Responsibility Acknowledgement | Legal acknowledgement logged in mb-5-mgmt |
-| Payment Gateway Configuration Is a Settings Function and Is RBAC-Governed | Payment Gateway Configuration Is Settings | Gateway configured in Settings, not onboarding |
-| [[[default:shared-features/shared-f-003/decisions/adr-onboarding-data-schema-alignment\|Onboarding Data Schema Alignment]]](C:/dev/project-library-global/shared-features/shared-f-003/decisions/adr-onboarding-data-schema-alignment.md) | Onboarding Data Schema Alignment | All field names match authoritative-schema.md |
-| [[[default:adr-global/adr-client-data-management-rights-and-mybizz-retention-boundary\|Client Data Management Rights and Mybizz Retention Boundary]]](C:/dev/project-library-global/adr-global/adr-client-data-management-rights-and-mybizz-retention-boundary.md) | Client Data Management Rights | Owner may remove details from Client Details Table, not Retained Records Table |
-| [[[default:adr-global/adr-tiers-model\|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) | Tiers Model | One price, £119 a month or £1,190 a year, or the fixed price in the client's currency; setup services separate |
-| [[[default:shared-features/shared-f-003/decisions/adr-onboarding-resumability\|Onboarding Resumability]]](C:/dev/project-library-global/shared-features/shared-f-003/decisions/adr-onboarding-resumability.md) | Onboarding Resumability | Progress preserved, can leave and return |
-| Stripe-Only Gateway | Stripe-Only Online Gateway | Stripe only; the Owner rotates credentials with a second factor |
-| [[[default:adr-global/adr-onboarding-finality\|Onboarding Finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md) | Onboarding Finality | Onboarding is resumable; credential changes are append-only |
-
----
-
-## 11. Price and Setup Support Model
-
-- **Price:** one price, £119 a month or £1,190 a year per client, or the fixed price in the client's currency, with every feature; there are no tiers. **[[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md)**
-- **Setup support** is a separate operational offering:
-  - Self-setup with the onboarding wizard and its help videos is included
-  - Assisted setup costs one month's subscription, once; Mybizz does the onboarding wizard with the client on a call. It is an operational service, not a different software onboarding flow
-- The onboarding implementation plan does not vary by support option
-
----
-
-## 12. Next Steps
-
-### 12.1 Immediate Actions Required
-
-1. **Implement OnboardingForm** — welcome, required elements (currency + legal), navigation to Settings
-2. **Implement tabbed SettingsForm** — M3 button tabs, RBAC-governed, "Return to Onboarding" button
-3. **Implement system currency selection** — dropdown + confirmation button, fixed once confirmed
-4. **Implement legal acknowledgement** — text with critical excerpts, "Read more" link, checkbox, confirmation button
-5. **Implement client-instance audit log** — append-only credential change logging, synced to the mb-5-mgmt amendment log
-6. **Add new columns to `business_profile` table** (9 columns listed in Section 7.1)
-
-### 12.2 Dependencies
-
-- **mb-5-mgmt app** is built before launch and receives the client-instance audit log through its event endpoint.
-- **`business_profile` table schema** must be updated with new columns
-- **`PaletteSettingsForm` custom component** must be available for palette selection in Settings
-- **The Vault** must be available for post-onboarding API key storage
-- **Authentication system** must be in place (governed by separate Authentication & Administration design)
-
----
-
-## 13. Final Conclusion
-
-This plan defines an updated, implementation-ready onboarding system for every Mybizz application that:
-
-1. **Uses Onboarding as a separate form** — guided first-run with required elements, links to Settings for specific tasks
-2. **Uses Settings as a single tabbed form** — RBAC-governed, M3 button tabs, all configuration in one place
-3. **Enables bidirectional navigation** — Onboarding → Settings and Settings → Onboarding
-4. **Supports credential changes** — Owner may return to onboarding to change any credential at any time
-5. **Uses append-only logging** — mb-5-mgmt amendment log never overwrites
-6. **Respects client data rights** — Owner may remove details from Client Details Table, but not from Retained Records Table
-7. **Uses authoritative schema names** — `business_profile` (with underscore), aligned with [[[default:shared-features/shared-f-003/decisions/adr-onboarding-data-schema-alignment|Onboarding Data Schema Alignment]]](C:/dev/project-library-global/shared-features/shared-f-003/decisions/adr-onboarding-data-schema-alignment.md)
-
-**The canonical V1 onboarding flow is:**
-- Mybizz provisions instance shell and Owner account (no currency or gateway pre-set)
-- Owner logs in → Onboarding form opens with welcome and progress indicator
-- Owner configures Business Profile and Palette via links to Settings tabs
-- Owner selects System Currency (dropdown + confirm, fixed once confirmed)
-- Owner confirms Legal Acknowledgement (text + checkbox + confirm, logged in mb-5-mgmt)
-- Onboarding complete → Owner directed to Dashboard
-- Owner may return to Onboarding at any time to change credentials
-- Settings form accessible at any time for ongoing configuration
-
-**This plan is ready for implementation.**
-
+# shared-f-003 — Specification
+
+Rule numbers are those of `scope.md`.
+
+## 1. Behaviour
+
+### 1.1 Registration (f-003.1)
+
+1. The visitor opens the registration page of one product, served by Mgmt at `mybizz.live/register/{product}`; a referral link (f-013) opens it with the referral code filled in.
+2. The visitor enters the fields of rule 1 and accepts Mybizz's Terms of Service and Privacy Policy. `register_start` checks rule 2, writes a `registrations` row with `state` `email_sent`, and emails the confirmation link.
+3. The link calls `register_confirm_email`; the row moves to `email_confirmed` and the page shows the Cloudflare guide (rule 4).
+4. The client chooses "I have sent the invitation". `register_check_cloudflare` asks Cloudflare's API for a pending invitation to Mybizz's Cloudflare user from the account of the Owner's email, holding the client's domain where one is needed. When found, the row moves to `cloudflare_ready`; otherwise the page says what is missing.
+5. The page opens Paddle's checkout with the plan, assisted setup and referral code, and the registration id in Paddle's `custom_data` (f-013).
+6. On Paddle's `subscription.activated` for that registration id, Mgmt creates the registry record and the client reference number from the row (`mb-5-mgmt` f-070), runs New client (`mb-5-mgmt` f-071), and deletes the row.
+7. `registration_cleanup`, daily, deletes every row older than 7 days.
+
+### 1.2 The wizard (f-003.2)
+
+1. New client creates one `onboarding_steps` row, `state` `open`, for each step of the product in 1.4, and sets `business_profile.onboarding_status` to `in_progress`.
+2. While `onboarding_status` is `in_progress`, every Owner sign-in opens the wizard at the first step not `done` or `skipped`. Other team members see a page saying setup is under way.
+3. Each step shows its title, a short text, its help video and an action: a form shown in the wizard, or a button that opens the Settings tab with "Return to setup" (rule 11).
+4. "Done" calls `complete_step`, which runs the owning feature's check. A check that passes sets the step `done`; one that fails returns the feature's message and the step stays `open`.
+5. "Skip" is offered only on a step marked skippable in 1.4; it sets the step `skipped`. A skipped step stays in the progress list and can be completed later.
+6. When every required step is `done`, `complete_step` sets `onboarding_status` to `completed` and `onboarding_completed_at`, pushes `onboarding_completed` to Mgmt, and opens the finish screen of 1.4.
+7. After completion, Settings → Setup shows the steps with their states; an Owner may reopen any step that is not fixed (rule 12).
+
+### 1.3 Going live
+
+1. While `onboarding_status` is `in_progress`, every public page answers with a holding page in the application's language, and every channel, booking and order entry point refuses the public with "This business is getting ready".
+2. A signed-in Owner's own tests go through (for example `mb-1-fda`'s test enquiry).
+3. On completion every entry point opens at once.
+
+### 1.4 Steps
+
+The order of the table is the order of the wizard. R: required. S: skippable. Empty: the product has no such step.
+
+| Key | Step | Feature | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom |
+|---|---|---|---|---|---|---|
+| `language` | App language | f-006 | R | R | R | R |
+| `business_profile` | Business profile | f-004 | R | R | R | R |
+| `tone` | Tone of voice and signature | f-043 | R | | | |
+| `services` | Services, "from" prices and qualifying questions | f-043 | R | | | |
+| `lead_rules` | Lead rules: qualified, urgent, politely declined | f-048 | R | | | |
+| `team` | Team members and their calendars | f-031 | S | | | |
+| `channels` | Channel connections | f-018.1, f-044, f-046, f-047 | R | | | |
+| `storage` | Storage check | f-008 | R | | | |
+| `approval` | Approval policy and the one-to-one pledge | f-049 | R | | | |
+| `follow_up` | Follow-up rules | f-021.1 | R | | | |
+| `palette` | Brand palette | f-003.3, f-010 | | S | S | S |
+| `tax_country` | Tax country and system currency | f-034 | | R | R | R |
+| `sells_to` | Who the shop sells to | f-037 | | | | R |
+| `legal` | Legal acknowledgement, then the Privacy Policy, Terms and Cookie Policy published | f-026.1, f-026.2, f-026.4 | R | R | R | R |
+| `payment_gateway` | Payment gateway | f-003.3, f-032 | | R | R | R |
+| `domain` | Email for the client's domain: forwarding or domain mailboxes | f-003.3, f-018.1, f-018.3 | | R | R | R |
+| `website_code` | Lead capture line for the client's website | f-020.1 | S | | | |
+| `contact_import` | Import existing contacts | f-016 | S | S | S | S |
+| `ai_line` | AI key and monthly spending ceiling | f-022.2 | R | | | |
+
+Finish screen: `mb-1-fda` runs a test enquiry through the web form channel end to end and shows the channel status, booking link, first AI draft, the contact created and the follow-up status. The platform applications open the Dashboard, with the sample data banner (f-015).
+
+### 1.5 Domain step (f-003.3)
+
+1. The Owner chooses the email mode: forwarding (f-018.1) or domain mailboxes (f-018.3). The step saves the choice in f-018's setting.
+2. The step lists the records of that mode, each with its state. Forwarding: the sending records (three DKIM CNAME records, MAIL FROM, SPF and DMARC); MX is not touched. Domain mailboxes: the sending records and MX to Amazon SES. In both modes SPF goes on the MAIL FROM domain `mail.{domain}` only, never on the root domain, and DMARC is written only where the domain has no DMARC record; an existing one is kept.
+3. For domain mailboxes, if the domain has MX records pointing elsewhere, the Owner must confirm that all of the domain's email moves into the Team Inbox.
+4. `request_domain_records` asks Mgmt, through the management endpoint (f-012), to write the mode's records in the client's Cloudflare DNS (`mb-5-mgmt` f-071).
+5. `check_domain_records` looks each record up in public DNS and asks SES for the domain identity's state; the form calls it every 30 seconds while open, and the Owner may leave and come back.
+6. The step's check passes when every record is live and SES reports the identity verified. Forwarding: the step then shows the unique inbound address to forward enquiries to (f-018.1). Domain mailboxes: f-018 creates the Owner's personal address and the default sender address.
+
+## 2. Server functions
+
+| Function | Roles | Inputs | Result | Errors |
+|---|---|---|---|---|
+| `register_start` (Mgmt, public) | Visitor | Fields of rule 1, acceptance of Mybizz's terms | — | `country_not_served`, `instance_name_invalid`, `instance_name_taken`, `email_invalid`, `rate_limited` |
+| `register_confirm_email` (Mgmt, public) | Visitor with the link | `token` | — | `link_invalid`, `link_expired` |
+| `register_check_cloudflare` (Mgmt, public) | Visitor with a confirmed registration | `registration_id` | Ready, or what is missing | `not_confirmed`, `invitation_not_found`, `domain_not_in_account` |
+| `get_wizard` | Owner | — | Steps of the product with states, the current step | `not_allowed` |
+| `complete_step` | Owner | `key`, the step's values where shown in the wizard | New state | `not_allowed`, `unknown_step`, `check_failed` with the feature's message, `step_fixed` |
+| `skip_step` | Owner | `key` | — | `not_allowed`, `not_skippable` |
+| `request_domain_records` | Owner | `mode` (`forwarding` / `mailboxes`); confirmation when `mailboxes` and MX points elsewhere | — | `not_allowed`, `invalid_mode`, `confirmation_needed`, `mgmt_unreachable` |
+| `check_domain_records` | Owner | — | Each record's state; SES state | `not_allowed` |
+
+Server-only functions:
+
+| Function | Used by | Does |
+|---|---|---|
+| `register_step(key, check)` | Each feature named in 1.4 | Adds the feature's check for its step |
+| `create_wizard_steps(product)` | New client, through the management endpoint (f-012) | 1.2 step 1 |
+| `is_live()` | Every public page, channel, booking and order entry point | True when `onboarding_status` is `completed` |
+| `registration_cleanup` (Mgmt, scheduled daily) | — | 1.1 step 7 |
+
+## 3. Data flow
+
+| Table | Read | Written |
+|---|---|---|
+| `registrations` (Mgmt) | Registration functions; Paddle `subscription.activated` | Registration functions; deleted at provisioning or by cleanup |
+| `onboarding_steps` | `get_wizard`, `complete_step` | `create_wizard_steps`, `complete_step`, `skip_step` |
+| `business_profile` (f-004): `onboarding_status`, `onboarding_completed_at` | `is_live`, sign-in | `create_wizard_steps`, `complete_step` |
+| Each step's own tables | That feature's check | That feature's form |
+
+## 4. Integrations
+
+| Provider | Sent and received | On failure |
+|---|---|---|
+| Cloudflare API (Mgmt) | The pending invitation to Mybizz's Cloudflare user and the account's zones | The page says Mybizz cannot check yet and offers to try again; the failure is in Mgmt's `error_log` |
+| Paddle checkout (f-013) | Plan, assisted setup, referral code, registration id | The client stays on the page and may pay again; nothing is provisioned without `subscription.activated` |
+| Email through Amazon SES (f-018.2) | The confirmation link | `register_start` shows "Email not sent" and offers to resend |
+| Mgmt (f-012) | Domain record requests, completion and fixed confirmations | The step shows "Mybizz could not be reached" and offers to try again; events are retried with the next heartbeat |
+| Public DNS and SES | Record states, identity verification | The record stays "waiting" |
+
+## 5. Security
+
+- **Role scope:** the wizard functions are Owner only; the registration functions are public, in Mgmt, and rate limited per address (f-009).
+- **Fresh second factor:** none of its own; a step that needs one asks through its feature (for example f-032's key entry in the Vault).
+- **Audited:** every `complete_step` and `skip_step`, and every domain record request, in `activity_log` (f-001); in Mgmt, every registration state change.
+- **Level 3 controls:** the payment gateway step follows f-032 and f-002.
+- **Personal data:** a registration holds the Owner's name and email only until provisioning or 7 days; the confirmation token is stored as a SHA-256 hash.
+
+## 6. Text and languages
+
+The registration page, its emails and the Cloudflare guide videos exist in English, French, German, Spanish and Italian, in the language the visitor chooses. Every wizard text, help video, holding page and finish screen exists in the five languages, in the language chosen in the `language` step. Each step's own texts are its feature's.

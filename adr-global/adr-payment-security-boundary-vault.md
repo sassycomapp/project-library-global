@@ -1,7 +1,7 @@
 ---
 title: "adr-payment-security-boundary-vault"
 doc-id: "mb-dbb54a8c"
-updated: "2026-12-09"
+updated: "2026-12-17"
 ---
 # Payment Security Boundary: Secret Keys Deferred to the Vault
 Status: Accepted
@@ -25,10 +25,8 @@ Secret keys are entered only in the Vault.
 For each gateway, the SettingsForm shows a note that its secret key is entered in the Vault.
 This is a documented architectural boundary — not an oversight or incomplete work.
 
-The Vault (`vault` Data Table) stores all API keys and credentials as encrypted values.
-Only the `encryption_key` in Anvil Secrets is used for encryption/decryption — nothing
-else goes in Anvil Secrets. The Vault is accessible to the Owner role only and requires
-a code from the Owner's authenticator app (TOTP) on every access.
+The Vault holds the client's keys, encrypted, and is opened only by an Owner with an
+authenticator code every time ([[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md)).
 
 ### Enforcement pattern
 

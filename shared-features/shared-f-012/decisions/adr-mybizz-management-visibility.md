@@ -63,7 +63,7 @@ POST /events/receive  → logs incoming client event to mb-5-mgmt event table
 
 Master_template's server modules call this endpoint when key events occur. The call is non-blocking — it fires and does not wait for a response so that the client instance's own processing is not delayed.
 
-**Authentication:** Each client instance includes a shared event push token (stored in its Vault or management configuration). mb-5-mgmt validates this token on receipt.
+**Authentication:** Each client instance includes an event push token, held as f-002 sets out ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1). mb-5-mgmt validates this token on receipt.
 
 **Events pushed:**
 - Payment success / failure in the client's own payment gateway
@@ -144,8 +144,8 @@ Each security incident is recorded in mb-5-mgmt with its timeline: detected, con
 
 | Direction | Token type | Stored in |
 |---|---|---|
-| Mybizz → Client | Per-client Bearer token (unique per instance) | mb-5-mgmt client registry (encrypted) |
-| Client → Mybizz | Shared event push token | Each client instance Vault |
+| Mybizz → Client | Per-client Bearer token (unique per instance) | Mgmt's Vault; the client's settings file (f-002) |
+| Client → Mybizz | Shared event push token | Mgmt's Vault; the client's settings file (f-002) |
 
 Per-client tokens ensure that compromise of one client instance does not affect any other. Token generation is part of the client activation process (see [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)).
 

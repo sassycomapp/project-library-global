@@ -13,7 +13,7 @@ updated: "2026-12-17"
 
 All external service integrations follow the same pattern:
 
-1. **Credentials stored in Vault** — secret keys encrypted at rest, never in config tables
+1. **Credentials held as f-002 sets out** — never in config tables ([[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md))
 2. **Server-side only** — integration code lives in server modules, never client code
 3. **Response envelope** — all integration calls return `{'success': bool, 'data': ...}` or `{'success': bool, 'error': ...}`
 4. **Error logging** — all integration failures logged to `error_log` table
@@ -27,12 +27,7 @@ Amazon SES is the single email service: every email received and sent. The CRM i
 
 ### 2.1 Credentials
 
-| Vault Key | Purpose | Used By |
-|---|---|---|
-| `aws_access_key_id`, `aws_secret_access_key` | SES API and the client's received-email prefix in S3, scoped to this client | Sending, receiving |
-| `ses_smtp_password` | Anvil's Custom Mail Server | System email |
-
-All three are written by mb-5-mgmt at provisioning. Each client has its own SES tenant and domain identity in Mybizz's AWS account, region `eu-west-1`.
+The AWS keys, scoped to this client for the SES API and the client's received-email prefix in S3, and the SES SMTP password are platform credentials ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1), written by mb-5-mgmt at provisioning. Each client has its own SES tenant and domain identity in Mybizz's AWS account, region `eu-west-1`.
 
 ### 2.2 Sending
 
@@ -169,13 +164,7 @@ def refund_payment(payment_id, amount=None) -> dict
 
 ## 6. Secret Management
 
-All integration secrets follow the two-level model defined in [[[default:shared-features/shared-f-002/specification|Vault System Specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md):
-1. **Anvil Secrets** holds exactly one item: `encryption_key`
-2. **Vault** holds all integration credentials (Amazon SES, Stripe, R2)
-3. **`payment_config`** holds only publishable keys (safe for client-side)
-4. **`email_config`** holds only sender name and email (not credentials)
-
-**Enforcement:** Any server function that saves payment config must assert that secret key columns are not present. See [[[default:shared-features/shared-f-002/specification|Vault System Specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §2.
+Where every integration credential is held, and the guard on settings saves, are in [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) sections 1.1 and 1.8. `payment_config` holds only publishable keys; `email_config` holds only sender names and addresses.
 
 ---
 

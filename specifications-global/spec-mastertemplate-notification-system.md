@@ -1,7 +1,7 @@
 ---
 title: "spec-mastertemplate-notification-system"
 doc-id: "mb-387d1b6b"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # `mastertemplate-notification-system` Spec — Notification Engine for Client Instances
 
@@ -238,7 +238,7 @@ Anvil components map onto the source design's five frontend components closely e
 ## 9. Dependencies
 
 1. **Platform.** Every client instance runs on its own Anvil App Server, which runs background tasks with no runtime cap and Scheduled Tasks ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
-2. **Platform auth token.** `receive_platform_notification` validates every inbound call with a per-client token. The token is the client instance's management Bearer token, generated at provisioning ([[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md), Step 6), held encrypted in the mb-5-mgmt client registry and in the instance's Vault.
+2. **Platform auth token.** `receive_platform_notification` validates every inbound call with a per-client token. The token is the client instance's management Bearer token, generated at provisioning ([[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md), Step 6), held as f-002 sets out ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1).
 3. **Email.** Email notifications are sent through Amazon SES ([[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md)).
 
 ---

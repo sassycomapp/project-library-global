@@ -5,8 +5,57 @@ doc-id: "mb-a8146b8c"
 ---
 # shared-f-003 — Scope
 
+## Purpose
+
+f-003 takes a business from its first visit to a working instance without help: it registers and pays, Mgmt builds its instance, and a guided wizard sets the instance up in a natural order, with a help video on every step. This is how Mybizz is virtually plug-and-play.
+
+## Parts
+
+- **f-003.1 Self-registration with the client reference number:** the registration page, the email check, the Cloudflare guide and the hand-over to payment and provisioning.
+- **f-003.2 Guided setup wizard:** the wizard itself, its order of steps for each product, saving and resuming, and going live.
+- **f-003.3 Setup wizard steps for brand palette, domain and payment gateway:** the three steps used by the platform applications.
+
 ## Rules
 
-1. Self-registration (f-003.1) takes the client reference number that Mgmt issues (`mb-5-mgmt` f-070).
-2. Mgmt's New client action carries out the provisioning steps of [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) section 2 (`mb-5-mgmt` f-071).
-3. The Owner's onboarding confirmation is sent to Mgmt's amendment log (`mb-5-mgmt` f-070).
+### Registration (f-003.1)
+
+1. A business registers on Mybizz's registration page, which Mgmt serves, for one product. The page asks for the business name, trade, country, the Owner's full name and email, the client's domain (not for `mb-1-fda`), the instance name and the language.
+2. Registration accepts only a country in Mybizz's markets (f-013) and an instance name of 3 to 30 lowercase letters, digits and hyphens not already in use.
+3. The Owner's email is confirmed by a link valid for 24 hours before the registration goes on.
+4. The page then guides the client, with a short video, through opening the client's own free Cloudflare account, switching R2 on, adding the client's domain to Cloudflare DNS (not for `mb-1-fda`), and inviting Mybizz's Cloudflare user. The registration goes on only when Mgmt sees the invitation.
+5. The client then chooses its plan and assisted setup, and pays in Paddle's checkout (f-013). Mgmt issues the client reference number (`mb-5-mgmt` f-070) and runs New client (`mb-5-mgmt` f-071) only after the first payment.
+6. A registration not paid within 7 days is deleted with everything it holds.
+
+### The wizard (f-003.2)
+
+7. The Owner's first sign-in opens the wizard. Only an Owner uses it.
+8. The wizard runs the steps of its product, in the order of the step table in `specification.md`. Each step belongs to the feature named beside it, which holds the step's data and its check.
+9. A step is done when its feature's check passes, or skipped where the table allows a skip. Each step saves when it is done; an Owner who leaves returns to the first step not done.
+10. Every step has a help video and a tooltip (f-006). The wizard shows its progress throughout and allows going back to any earlier step.
+11. A step that sets a Settings value opens that Settings tab, which shows "Return to setup" until the wizard is complete.
+12. Values that are fixed once confirmed (f-034's tax country and currency, f-026's acknowledgement) are confirmed in their step and never changed afterwards.
+13. The wizard is complete when every required step of the product is done. Then the instance goes live: its public pages, channels, bookings and orders open to the public. Before that, the public sees a holding page and only the Owner's own tests reach a channel.
+14. Completion and every fixed confirmation are pushed to Mgmt as events (f-012), and Mgmt records them in its amendment log (`mb-5-mgmt` f-070).
+15. Assisted setup is Mybizz taking the Owner through the wizard on a call. The Owner operates the instance throughout; Mybizz never signs in to it (f-001).
+
+### Palette, domain and payment gateway (f-003.3)
+
+16. The palette step offers the brand palettes of f-010 with a live preview; the default palette counts as a choice.
+17. The domain step opens with the client's choice of email mode (decision 16): forwarding, which keeps the client's existing mailbox (f-018.1), or domain mailboxes (f-018.3). Mgmt writes the records of that mode in the client's Cloudflare DNS, and the step checks them until every record is live. SPF is written on the MAIL FROM domain `mail.{domain}` only, never on the root domain, and DMARC is written only where the domain has none, so the client's own mail keeps working. Forwarding leaves MX untouched and shows the unique inbound address to forward enquiries to. Domain mailboxes move MX to Amazon SES; where the domain already receives email elsewhere, the Owner confirms first that all of the domain's email moves into the Team Inbox.
+18. The payment gateway step connects the client's Stripe account (f-032) in test or live mode. f-032's check also requires the account's settlement currency to equal the system currency and Stripe Tax to be on ([[[default:adr-global/adr-onboarding-vs-settings-boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md)).
+
+## Limits
+
+- The website record of the client's domain is written by Mgmt at New client, so the instance is reached at the client's own domain from the first sign-in (`mb-5-mgmt` f-071).
+- Each step's own fields, texts and checks belong to the feature named in the step table, not to f-003.
+- Changing the email mode after setup is done in Settings, by f-018.
+- The Owner's account, password and second factor are f-001.
+
+## Depends on
+
+- f-001: the Owner account and the welcome email.
+- f-006: help videos, tooltips and the app language.
+- f-012: events to Mgmt.
+- f-013: the markets, plans and Paddle checkout.
+- Every feature named in the step table.
+- `mb-5-mgmt` f-070 and f-071: the reference number, the amendment log, New client and the DNS records.

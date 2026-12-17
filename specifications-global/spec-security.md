@@ -33,7 +33,7 @@ Passwords, second factors and sessions are f-001 ([[[default:shared-features/sha
 
 | Standard | Value |
 |---|---|
-| Vault second factor | In addition to sign-in, a code from the Owner's authenticator app (TOTP) on every open, with no remembered session ([[[default:shared-features/shared-f-002/specification\|The Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md)) |
+| Vault second factor | f-002 rules 7 to 9 ([[[default:shared-features/shared-f-002/scope\|The Vault]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md)) |
 | Rate limit — unauthenticated | 10 requests/minute/IP |
 | Rate limit — authenticated | 100 requests/minute/user |
 

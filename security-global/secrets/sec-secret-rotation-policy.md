@@ -1,7 +1,7 @@
 ---
 title: "sec-secret-rotation-policy"
 doc-id: "mb-a7d05c2d"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Secret Rotation Policy
 
@@ -13,7 +13,7 @@ A secret that has never been rotated remains valid indefinitely. If it was ever 
 
 ## Security Requirement
 
-Every secret has a defined maximum age before rotation is required, even with no known incident. Management service tokens are explicitly documented as manual-rotation-only in V1, per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §2 — a real, current limitation, not silently assumed to be handled.
+Every secret has a defined maximum age before rotation is required, even with no known incident.
 
 ## Approved Pattern
 
@@ -25,7 +25,7 @@ Treating "no known compromise" as equivalent to "no need to rotate" — the two 
 
 ## Implementation Guidance
 
-For each secret type in the Vault ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §3), assign a real maximum age. Management tokens are rotated by hand, so their age is tracked explicitly.
+Client keys in the Vault reach their maximum age after one year, and platform credentials are replaced by Mgmt once a year (f-002 rules 14 and 18, [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md)).
 
 **Platform keys.** Mgmt's Hetzner and Ubicloud API keys and each runner's Uplink key ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)) are replaced every year. Mgmt sends the developer the rotation instructions 14 days before each key is due. The developer creates the replacement key with the same scope, enters it in Mgmt's Vault, confirms Mgmt's next check succeeds, and deletes the old key. The task takes about 10 minutes.
 

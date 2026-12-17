@@ -1,7 +1,7 @@
 ---
 title: "pol-security-and-data-governance"
 doc-id: "mb-e779e1b8"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Policy — Security and Data Governance
 
@@ -14,9 +14,9 @@ conform. No exceptions without documented justification.
 
 ### Secrets Never Leave the Vault
 
-Every credential — payment gateway keys, SMTP keys, API keys, any third-party secret —
-lives in the Vault only, encrypted at rest, retrieved via `get_vault_secret()` in server
-code. Never stored in plain columns, never hardcoded, never logged in plaintext.
+Every credential is held as f-002 sets out: the client's keys in the Vault, platform
+credentials in the instance's settings ([[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md)). Never stored in plain
+columns, never hardcoded, never logged in plaintext.
 
 ### RBAC Is Mandatory, Not Optional
 
