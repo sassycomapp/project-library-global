@@ -117,6 +117,5 @@ These tasks serve global features that every project applies, so every App 3 hol
 | Task | Schedule (UTC) | Feature |
 |---|---|---|
 | Heartbeat to Mgmt: database size, AI and voice spend, health | Every 15 minutes | f-012 |
-| Backup of every data table to the client's R2 bucket; the Sunday copy kept as the weekly backup | Daily at 02:00 | f-008 |
-| History move: `activity_log` and `webhook_log` rows older than 30 days written to R2 and deleted | Daily at 02:30 | f-008 |
+| Nightly storage run: the backup to the client's R2 bucket, then the history moves, acting at 01:00 by the business's time zone, once per local date (f-008 specification 1.2) | Hourly | f-008 |
 | Dashboard: one hourly run refreshes today's and yesterday's figures by the business's time zone, refreshes the alerts when the local hour is 02 and sends the scheduled reports when it is 06, each once per local date | Hourly | f-005 |

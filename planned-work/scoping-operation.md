@@ -58,7 +58,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-005 | Dashboard and analytics | `shared-f-005` | scoped 2026-12-17 |
 | f-006 | Ease of use, tooltips, help videos and language | `shared-f-006` | scoped 2026-12-17 |
 | f-007 | Help button, support tickets and feedback | `shared-f-007` | scoped 2026-12-17 |
-| f-008 | Data, backups and history | `shared-f-008` | pending |
+| f-008 | Data, backups and history | `shared-f-008` | scoped 2026-12-17 |
 | f-009 | Security and compliance | `shared-f-009` | pending |
 | f-010 | Design system | `shared-f-010` | pending |
 | f-011 | Hosting, with the Enterprise plan for platform applications | `shared-f-011` | pending; add the dedicated server section of `mb-5-mgmt` `planned-work\enterprise-dedicated-server-hosting.md`, then delete that file |
@@ -126,7 +126,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-068 | Returns Policy and Delivery Policy clauses | `mb-4-ecom-f-068` | pending |
 | f-069 | Website layouts for shops | `mb-4-ecom-f-069` | pending |
 | f-070 | Client registry and Mybizz's records | `mb-5-mgmt-f-070` | pending; the registry record holds the emails of every active Owner, used by Mgmt's plan and instance emails (decision 24) |
-| f-071 | Client lifecycle: new client, suspension, removal and exit | `mb-5-mgmt-f-071` | pending |
+| f-071 | Client lifecycle: new client, suspension, removal and exit | `mb-5-mgmt-f-071` | pending; mb-3-cs `client-exit-handover.md` holds the exit steps: take them in as f-071's, calling f-008's `exit_export` |
 | f-072 | Releases | `mb-5-mgmt-f-072` | pending |
 | f-073 | Health monitoring and the status endpoint | `mb-5-mgmt-f-073` | pending |
 | f-074 | Servers, capacity and platform access keys | `mb-5-mgmt-f-074` | pending |
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 is scoped (2026-12-17); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 and f-008 are scoped (2026-12-17); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-008 Data, backups and history, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-009 Security and compliance, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

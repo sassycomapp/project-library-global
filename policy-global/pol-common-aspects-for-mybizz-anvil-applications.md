@@ -1,6 +1,6 @@
 ---
 title: "pol-common-aspects-for-mybizz-anvil-applications"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-ab18d72d"
 ---
 # Policy — Common Aspects for Mybizz Anvil Applications
@@ -32,7 +32,7 @@ App 4 runs the release image: App 3's table definitions and startup module, and 
 
 ### 5. Secrets in the Vault
 
-Every credential lives in the client's Vault. The one Anvil Secret is `encryption_key`. [[[default:shared-features/shared-f-002/specification|Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md).
+The client's own keys live in the Vault; the credentials Mybizz creates for the instance are platform credentials in its settings (f-002, decision 25). [[[default:shared-features/shared-f-002/specification|Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md).
 
 ### 6. Payments, webhooks and outbound calls
 

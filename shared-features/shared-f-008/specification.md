@@ -1,0 +1,100 @@
+---
+title: "shared-f-008-specification"
+updated: "2026-12-17"
+doc-id: "mb-8aa3b5ea"
+---
+# shared-f-008 — Specification
+
+Rule numbers are those of `scope.md`.
+
+## 1. Behaviour
+
+### 1.1 The bucket's folders
+
+| Folder | Holds | Written by |
+|---|---|---|
+| `backups/daily/{date}/` | The daily copy: one gzip JSON Lines file per table, the media files, and `manifest.json` | The nightly run; the pre-release copy |
+| `backups/weekly/{date}/` | The Sunday copy, as above | The nightly run |
+| `history/{table}/{year}/{month}/` | Rows moved out of the tables, as JSON Lines | The nightly run |
+| `audit/{year}/{month}/` | `activity_log` rows older than 30 days | The nightly run (f-001) |
+| `webhooks/{sender}/{year}/{month}/` | Raw webhook payloads | Each webhook endpoint, on receipt |
+| `email/messages/{address}/{year}/{month}/`, `email/attachments/` | Email bodies and attachments | f-018 |
+| `expenses/receipts/` | Expense receipts | f-035 |
+| `exports/` | Data exports and the exit export | `start_export`, `exit_export` |
+
+`{date}` is the business's local date. The lock rules on `backups/daily/` (7 days) and `backups/weekly/` (28 days) are set by Mgmt with the bucket.
+
+### 1.2 The nightly run
+
+1. One scheduled task, `nightly_storage_run`, runs every hour in UTC. It acts when the business's local hour is 01 or later and `storage_runs` holds no nightly run for that local date, so a clock change never runs it twice or skips it.
+2. **Backup:** every data table is written to `backups/daily/{date}/`, page by page, with the media files of its media columns; `manifest.json` lists each table's row count and the files' sizes, and is written last. On Sunday the same copy is written to `backups/weekly/{date}/`. Copies beyond the last 7 daily and 4 weekly are deleted once their lock has ended.
+3. **History moves:** each move registered with `register_archive(table, age_days, folder, mode)` runs in turn. `mode` is `move` (write the rows to the folder, then delete them) or `body` (write the body to the folder, empty it, keep the row as the index). A row is deleted or emptied only after its write is confirmed.
+4. **History deletion:** objects in each registered folder, and raw payloads in `webhooks/` (7 years), older than their period in the bucket are deleted; the periods are those of the regulatory compliance baseline, named in the table below.
+5. The run writes one `storage_runs` row per step with its counts and outcome; a failed step is retried at the next hour, and its failure shows on the dashboard's errors card (f-005).
+
+Registered moves:
+
+| Table | After | Folder | Mode | Kept in the bucket | Feature |
+|---|---|---|---|---|---|
+| `activity_log` | 30 days | `audit/` | `move` | 2 years (audit logs) | f-001 |
+| `webhook_log` | 30 days | `history/webhook_log/` | `move` | 7 years (transactions) | f-008 |
+| `consents` | 30 days | `history/consents/` | `move` | 2 years for cookie consent, 7 years for acceptance of the Terms and Conditions and the Privacy Policy | f-026 |
+| `email_messages` (`body_text`, `body_html`) | 90 days | `email/messages/` | `body` | As long as its row; deleted with it (f-018) | f-018 |
+
+### 1.3 Pre-release copy and restore
+
+1. Mgmt calls `pre_release_backup` through the management endpoint (f-012) before a release reaches the instance; it writes a copy as 1.2 step 2 and returns its manifest.
+2. Mgmt calls `restore_from_backup(copy, tables)`; the instance checks the copy's manifest, empties each chosen table and loads it from the copy in one background task, compares row counts with the manifest, writes `data_restored` to the audit trail, and notifies the Owner.
+
+### 1.4 History view and export
+
+1. `list_history(kind, start, end, cursor)` lists the bucket's objects of one kind (`audit`, `webhooks`, `backups`) for the period and returns their rows, 50 at a time, read from the bucket.
+2. `start_export` starts a background task that writes every data table as CSV into one zip file in `exports/`, records it in `data_exports`, and emails the Owner when it is ready. `get_export_link` returns a signed download address valid for 24 hours.
+3. `exit_export`, called by Mgmt (f-071), writes the exit contents of rule 11 into `exports/exit-{date}/` and returns its manifest.
+
+## 2. Server functions
+
+| Function | Roles | Inputs | Result | Errors |
+|---|---|---|---|---|
+| `list_history` | Owner | `kind`, `start`, `end`, `cursor` | Rows from the bucket | `not_allowed`, `bad_range`, `storage_unavailable` |
+| `start_export` | Owner | — | The export's id | `not_allowed`, `export_running`, `demo_read_only` |
+| `get_export_link` | Owner | `export` | A signed address valid 24 hours | `not_allowed`, `not_ready`, `expired` |
+
+Called by Mgmt through the management endpoint (f-012): `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check`.
+
+Server-only functions:
+
+| Function | Used by | Does |
+|---|---|---|
+| `r2_service` (`put`, `get`, `list`, `delete`, `signed_url`) | Every feature that stores in the bucket | The only access to the bucket, with the platform credential (f-002 `get_platform_secret`) |
+| `register_archive` | f-001, f-018, f-026, f-008 | Registers a history move (1.2 step 3) |
+| `nightly_storage_run` | Scheduled task, hourly in UTC | 1.2 |
+| `storage_check` | f-003's `storage` step (mb-1-fda), Mgmt | Writes, reads and deletes a test object outside `backups/`, and confirms the lock rules exist |
+
+## 3. Data flow
+
+| Table | Read | Written |
+|---|---|---|
+| Every data table | The backup; `start_export`; `exit_export` | `restore_from_backup` |
+| `storage_runs` | `nightly_storage_run`; f-005's errors card | `nightly_storage_run`, `pre_release_backup`, `restore_from_backup` |
+| `data_exports` | `get_export_link` | `start_export` |
+| `activity_log` (f-001), `webhook_log` (`authoritative-schema`), `consents` (f-026), `email_messages` (f-018) | The history moves | The history moves (delete or empty the body) |
+| `config` key `r2_bucket` (f-004) | `r2_service` | Mgmt at New client |
+
+## 4. Integrations
+
+- Cloudflare R2 through its S3-compatible API, with the bucket-only token.
+- Mgmt, through the management endpoint (f-012), for the pre-release copy, restore, exit export and storage check.
+
+## 5. Security
+
+- **Role scope:** the Owner only, as section 2.
+- **Credential:** the bucket token is a platform credential read with `get_platform_secret`; it reaches only this bucket.
+- **Locked copies:** no key can delete or overwrite a copy before its lock ends (test RL-18).
+- **Download:** an export's address is signed, expires after 24 hours and is shown only to the Owner.
+- **Audited:** every export, restore and exit export.
+- **Exit export:** it holds the decrypted Vault; the Owner is told to change those keys once the instance is closed (f-071).
+
+## 6. Text and languages
+
+The Data tab, the history view, the export email and every message of f-008 exist in English, French, German, Spanish and Italian, in the user's language (f-006). CSV column names are the tables' own column names and are not translated.
