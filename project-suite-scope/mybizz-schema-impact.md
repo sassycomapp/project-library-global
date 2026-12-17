@@ -34,7 +34,7 @@ The changes the suite design made to `authoritative-schema.md`, and each product
 | Mybizz-FDA | 36 | none: tables applied whole (suite design section 4.2); retired, last held at `0e84ff2` |
 | Mybizz-Subs | 105 | none: tables applied whole (suite design section 4.2); retired, last held at `08d587f` |
 | Mybizz-CS | 96 | none: tables applied whole (suite design section 4.2) |
-| Mybizz-Ecom | 99 | `dev-mb-4-ecom/mb-4-ecom-project-library/docs-local/mb-4-ecom-schema-scope.md` |
+| Mybizz-Ecom | 99 | none: tables applied whole (suite design section 4.2); retired, last held at `a81318d` |
 
 Every one of the 132 tables is applied by at least one application. Each scope lists the columns it applies where it applies fewer than all.
 

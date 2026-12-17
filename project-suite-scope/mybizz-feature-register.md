@@ -1,6 +1,6 @@
 ---
 title: "mybizz-feature-register"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-f48ee3f7"
 ---
 # Mybizz Project Suite — Feature Register
@@ -28,7 +28,7 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 | f-003.2 | Guided setup wizard, resumable, with a help video on every step | `shared-f-003` | ✔ | ✔ | ✔ | ✔ |
 | f-003.3 | Setup wizard steps for brand palette, domain and payment gateway | `shared-f-003` | | ✔ | ✔ | ✔ |
 | f-004 | Settings hub and business profile | `shared-f-004` | ✔ | ✔ | ✔ | ✔ |
-| f-005 | Dashboard and analytics | `shared-f-005` | ✔ | ✔ | ✔ | ✔ |
+| f-005 | Dashboard and analytics | `shared-f-005` | ✔ | ✔ | ✔ | A |
 | f-006 | Ease of use, tooltips, help videos and language | `shared-f-006` | ✔ | ✔ | ✔ | ✔ |
 | f-007 | Help button, support tickets and feedback | `shared-f-007` | ✔ | ✔ | ✔ | ✔ |
 | f-008 | Data, backups and history: 7 daily and 4 weekly backups in the client's R2 bucket; export and exit | `shared-f-008` | ✔ | ✔ | ✔ | ✔ |
@@ -70,7 +70,7 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 | f-022.1 | AI layer and assists on Mybizz's keys | `shared-f-022` | | ✔ | ✔ | ✔ |
 | f-022.2 | AI on the client's own OpenRouter key, with a monthly spending ceiling | `shared-f-022` | ✔ | | | |
 | f-023 | WhatsUp voice | `shared-f-023` | | ✔ | ✔ | ✔ |
-| f-024 | Reviews and testimonials | `shared-f-024` | | ✔ | ✔ | ✔ |
+| f-024 | Reviews and testimonials | `shared-f-024` | | ✔ | ✔ | A |
 | f-025 | Customer portal | `shared-f-025` | | ✔ | ✔ | ✔ |
 | f-026 | Clause Builder, legal acknowledgement and consent records | `shared-f-026` | | | | |
 | f-026.1 | Clause Builder: Privacy Policy and Terms on the instance's public pages | `shared-f-026` | ✔ | ✔ | ✔ | ✔ |
