@@ -97,7 +97,7 @@ Key–value settings.
 | `ai_fallback_active` | bool | True when draft-only fallback is in force (f-032) |
 | `natural_voice_name` | string | The Amazon Polly neural voice the client chose, from the voices of the application's language (decision 21) |
 | `allowed_origins` | simpleObject | Website domains allowed to use the embeds |
-| `whatsapp_available` | bool | Set by Mgmt (f-028) |
+| `whatsapp_available` | bool | Set by Mgmt for every instance at once (f-046, `mb-5-mgmt` f-077) |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | |
 | `updated_by` | link → users | |

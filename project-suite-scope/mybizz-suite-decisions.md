@@ -232,3 +232,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 
 **Answer:** Agreed, 2026-12-17 (David proposed Amazon Polly; Claude concurs).
 
+## 22. Ease of use in Mgmt
+
+**Question:** f-006 (tooltips, help videos and five languages) is required on every page of every Mybizz application. Mgmt's users are Mybizz's own developer and support person. Does Mgmt use f-006?
+
+**Recommended:** used whole, because the rule names every page with no exception.
+
+**Settles:** the register's f-006 row for `mb-5-mgmt`; `mb-5-mgmt-f-006-a`.
+
+**Answer:** adapted, 2026-12-17: tooltips and the help menu on every page of Mgmt, in English only, recorded in `mb-5-mgmt-f-006-a`.
+

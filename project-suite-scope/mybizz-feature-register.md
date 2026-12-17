@@ -19,150 +19,162 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 
 ### Foundation
 
-| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom |
-|---|---|---|---|---|---|---|
-| f-001 | Accounts, roles and sign-in: five roles, two-factor authentication for every team member, audit trail | `shared-f-001` | ✔ | ✔ | ✔ | ✔ |
-| f-002 | The Vault: encrypted store for the client's keys | `shared-f-002` | ✔ | ✔ | ✔ | ✔ |
-| f-003 | Registration, onboarding and setup wizard | `shared-f-003` | | | | |
-| f-003.1 | Self-registration with the client reference number | `shared-f-003` | ✔ | ✔ | ✔ | ✔ |
-| f-003.2 | Guided setup wizard, resumable, with a help video on every step | `shared-f-003` | ✔ | ✔ | ✔ | ✔ |
-| f-003.3 | Setup wizard steps for brand palette, domain and payment gateway | `shared-f-003` | | ✔ | ✔ | ✔ |
-| f-004 | Settings hub and business profile | `shared-f-004` | ✔ | ✔ | ✔ | ✔ |
-| f-005 | Dashboard and analytics | `shared-f-005` | ✔ | ✔ | ✔ | A |
-| f-006 | Ease of use, tooltips, help videos and language | `shared-f-006` | ✔ | ✔ | ✔ | ✔ |
-| f-007 | Help button, support tickets and feedback | `shared-f-007` | ✔ | ✔ | ✔ | ✔ |
-| f-008 | Data, backups and history: 7 daily and 4 weekly backups in the client's R2 bucket; export and exit | `shared-f-008` | ✔ | ✔ | ✔ | ✔ |
-| f-009 | Security and compliance | `shared-f-009` | ✔ | ✔ | ✔ | ✔ |
-| f-010 | Design system: palettes, light and dark mode | `shared-f-010` | ✔ | ✔ | ✔ | ✔ |
-| f-011 | Hosting, with the Enterprise plan for platform applications | `shared-f-011` | | | | |
-| f-011.1 | Hosting on a shared Mybizz application server | `shared-f-011` | ✔ | ✔ | ✔ | ✔ |
-| f-011.2 | Enterprise hosting plan: a dedicated server | `shared-f-011` | | ✔ | ✔ | ✔ |
-| f-012 | Mybizz management app (`mb-5-mgmt`) looks after the instance | `shared-f-012` | ✔ | ✔ | ✔ | ✔ |
-| f-013 | Plan, billing and referrals | `shared-f-013` | | | | |
-| f-013.1 | Monthly plan, with the Plan and billing tab | `shared-f-013` | ✔ | ✔ | ✔ | ✔ |
-| f-013.2 | Annual plan | `shared-f-013` | | ✔ | ✔ | ✔ |
-| f-013.3 | Referrals and the referral kit | `shared-f-013` | | ✔ | ✔ | ✔ |
-| f-014 | Demo and trial | `shared-f-014` | | | | |
-| f-014.1 | Demo app with sample data (`demo.mybizz.live`) | `shared-f-014` | | ✔ | ✔ | ✔ |
-| f-014.2 | Try app, an empty instance (`try.mybizz.live`) | `shared-f-014` | | ✔ | ✔ | ✔ |
-| f-014.3 | Trial on Mybizz's own front desk at `mybizz.live` | `shared-f-014` | ✔ | | | |
-| f-015 | Sample data | `shared-f-015` | | ✔ | ✔ | ✔ |
+| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
+|---|---|---|---|---|---|---|---|
+| f-001 | Accounts, roles and sign-in: five roles, two-factor authentication for every team member, audit trail | `shared-f-001` | ✔ | ✔ | ✔ | ✔ | ✔ |
+| f-002 | The Vault: encrypted store for the client's keys | `shared-f-002` | ✔ | ✔ | ✔ | ✔ | A |
+| f-003 | Registration, onboarding and setup wizard | `shared-f-003` | | | | | |
+| f-003.1 | Self-registration with the client reference number | `shared-f-003` | ✔ | ✔ | ✔ | ✔ | |
+| f-003.2 | Guided setup wizard, resumable, with a help video on every step | `shared-f-003` | ✔ | ✔ | ✔ | ✔ | |
+| f-003.3 | Setup wizard steps for brand palette, domain and payment gateway | `shared-f-003` | | ✔ | ✔ | ✔ | |
+| f-004 | Settings hub and business profile | `shared-f-004` | ✔ | ✔ | ✔ | ✔ | |
+| f-005 | Dashboard and analytics | `shared-f-005` | ✔ | ✔ | ✔ | A | |
+| f-006 | Ease of use, tooltips, help videos and language | `shared-f-006` | ✔ | ✔ | ✔ | ✔ | A |
+| f-007 | Help button, support tickets and feedback | `shared-f-007` | ✔ | ✔ | ✔ | ✔ | |
+| f-008 | Data, backups and history: 7 daily and 4 weekly backups in the client's R2 bucket; export and exit | `shared-f-008` | ✔ | ✔ | ✔ | ✔ | |
+| f-009 | Security and compliance | `shared-f-009` | ✔ | ✔ | ✔ | ✔ | ✔ |
+| f-010 | Design system: palettes, light and dark mode | `shared-f-010` | ✔ | ✔ | ✔ | ✔ | ✔ |
+| f-011 | Hosting, with the Enterprise plan for platform applications | `shared-f-011` | | | | | |
+| f-011.1 | Hosting on a shared Mybizz application server | `shared-f-011` | ✔ | ✔ | ✔ | ✔ | |
+| f-011.2 | Enterprise hosting plan: a dedicated server | `shared-f-011` | | ✔ | ✔ | ✔ | |
+| f-012 | Mybizz management app (`mb-5-mgmt`) looks after the instance | `shared-f-012` | ✔ | ✔ | ✔ | ✔ | |
+| f-013 | Plan, billing and referrals | `shared-f-013` | | | | | |
+| f-013.1 | Monthly plan, with the Plan and billing tab | `shared-f-013` | ✔ | ✔ | ✔ | ✔ | |
+| f-013.2 | Annual plan | `shared-f-013` | | ✔ | ✔ | ✔ | |
+| f-013.3 | Referrals and the referral kit | `shared-f-013` | | ✔ | ✔ | ✔ | |
+| f-014 | Demo and trial | `shared-f-014` | | | | | |
+| f-014.1 | Demo app with sample data (`demo.mybizz.live`) | `shared-f-014` | | ✔ | ✔ | ✔ | |
+| f-014.2 | Try app, an empty instance (`try.mybizz.live`) | `shared-f-014` | | ✔ | ✔ | ✔ | |
+| f-014.3 | Trial on Mybizz's own front desk at `mybizz.live` | `shared-f-014` | ✔ | | | | |
+| f-015 | Sample data | `shared-f-015` | | ✔ | ✔ | ✔ | |
 
 ### Customers and communication
 
-| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom |
-|---|---|---|---|---|---|---|
-| f-016 | CRM: contacts, leads and lead stages | `shared-f-016` | A | ✔ | ✔ | ✔ |
-| f-017 | Sales pipeline, companies and quotes | `shared-f-017` | | ✔ | ✔ | ✔ |
-| f-018 | Email on Amazon SES: forwarding mode and domain mailboxes with a team inbox | `shared-f-018` | | | | |
-| f-018.1 | Email forwarding mode: enquiries forwarded to a unique inbound address | `shared-f-018` | ✔ | ✔ | ✔ | ✔ |
-| f-018.2 | Email sent from the client's verified domain through Amazon SES | `shared-f-018` | ✔ | ✔ | ✔ | ✔ |
-| f-018.3 | Domain mailboxes with a team inbox | `shared-f-018` | | ✔ | ✔ | ✔ |
-| f-019 | Marketing email: sequences and broadcasts | `shared-f-019` | | ✔ | ✔ | ✔ |
-| f-020 | Lead capture forms | `shared-f-020` | | | | |
-| f-020.1 | Lead capture form, including one placed on the client's own website by one line of code | `shared-f-020` | ✔ | ✔ | ✔ | ✔ |
-| f-020.2 | Lead capture on the client's Mybizz website and landing pages | `shared-f-020` | | ✔ | ✔ | ✔ |
-| f-021 | Tasks, follow-up and automation | `shared-f-021` | | | | |
-| f-021.1 | Automatic follow-up of a quiet conversation, stopping on reply, opt-out or the set number of attempts | `shared-f-021` | ✔ | ✔ | ✔ | ✔ |
-| f-021.2 | Tasks | `shared-f-021` | | ✔ | ✔ | ✔ |
-| f-021.3 | Automation rules | `shared-f-021` | | ✔ | ✔ | ✔ |
-| f-022 | AI layer and assists: Mybizz's keys for platform applications, the client's own key for AI solutions | `shared-f-022` | | | | |
-| f-022.1 | AI layer and assists on Mybizz's keys | `shared-f-022` | | ✔ | ✔ | ✔ |
-| f-022.2 | AI on the client's own OpenRouter key, with a monthly spending ceiling | `shared-f-022` | ✔ | | | |
-| f-023 | WhatsUp voice | `shared-f-023` | | ✔ | ✔ | ✔ |
-| f-024 | Reviews and testimonials | `shared-f-024` | | ✔ | ✔ | A |
-| f-025 | Customer portal | `shared-f-025` | | ✔ | ✔ | ✔ |
-| f-026 | Clause Builder, legal acknowledgement and consent records | `shared-f-026` | | | | |
-| f-026.1 | Clause Builder: the client's own policies and clauses, with Mybizz's suggested clauses, on the instance's public pages | `shared-f-026` | ✔ | ✔ | ✔ | ✔ |
-| f-026.2 | Legal acknowledgement at onboarding | `shared-f-026` | ✔ | ✔ | ✔ | ✔ |
-| f-026.3 | Consent records | `shared-f-026` | ✔ | ✔ | ✔ | ✔ |
-| f-026.4 | Cookie Policy and cookie banner | `shared-f-026` | | ✔ | ✔ | ✔ |
+| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
+|---|---|---|---|---|---|---|---|
+| f-016 | CRM: contacts, leads and lead stages | `shared-f-016` | A | ✔ | ✔ | ✔ | |
+| f-017 | Sales pipeline, companies and quotes | `shared-f-017` | | ✔ | ✔ | ✔ | |
+| f-018 | Email on Amazon SES: forwarding mode and domain mailboxes with a team inbox | `shared-f-018` | | | | | |
+| f-018.1 | Email forwarding mode: enquiries forwarded to a unique inbound address | `shared-f-018` | ✔ | ✔ | ✔ | ✔ | |
+| f-018.2 | Email sent from the client's verified domain through Amazon SES | `shared-f-018` | ✔ | ✔ | ✔ | ✔ | ✔ |
+| f-018.3 | Domain mailboxes with a team inbox | `shared-f-018` | | ✔ | ✔ | ✔ | |
+| f-019 | Marketing email: sequences and broadcasts | `shared-f-019` | | ✔ | ✔ | ✔ | |
+| f-020 | Lead capture forms | `shared-f-020` | | | | | |
+| f-020.1 | Lead capture form, including one placed on the client's own website by one line of code | `shared-f-020` | ✔ | ✔ | ✔ | ✔ | |
+| f-020.2 | Lead capture on the client's Mybizz website and landing pages | `shared-f-020` | | ✔ | ✔ | ✔ | |
+| f-021 | Tasks, follow-up and automation | `shared-f-021` | | | | | |
+| f-021.1 | Automatic follow-up of a quiet conversation, stopping on reply, opt-out or the set number of attempts | `shared-f-021` | ✔ | ✔ | ✔ | ✔ | |
+| f-021.2 | Tasks | `shared-f-021` | | ✔ | ✔ | ✔ | |
+| f-021.3 | Automation rules | `shared-f-021` | | ✔ | ✔ | ✔ | |
+| f-022 | AI layer and assists: Mybizz's keys for platform applications, the client's own key for AI solutions | `shared-f-022` | | | | | |
+| f-022.1 | AI layer and assists on Mybizz's keys | `shared-f-022` | | ✔ | ✔ | ✔ | |
+| f-022.2 | AI on the client's own OpenRouter key, with a monthly spending ceiling | `shared-f-022` | ✔ | | | | |
+| f-023 | WhatsUp voice | `shared-f-023` | | ✔ | ✔ | ✔ | |
+| f-024 | Reviews and testimonials | `shared-f-024` | | ✔ | ✔ | A | |
+| f-025 | Customer portal | `shared-f-025` | | ✔ | ✔ | ✔ | |
+| f-026 | Clause Builder, legal acknowledgement and consent records | `shared-f-026` | | | | | |
+| f-026.1 | Clause Builder: the client's own policies and clauses, with Mybizz's suggested clauses, on the instance's public pages | `shared-f-026` | ✔ | ✔ | ✔ | ✔ | |
+| f-026.2 | Legal acknowledgement at onboarding | `shared-f-026` | ✔ | ✔ | ✔ | ✔ | |
+| f-026.3 | Consent records | `shared-f-026` | ✔ | ✔ | ✔ | ✔ | |
+| f-026.4 | Cookie Policy and cookie banner | `shared-f-026` | | ✔ | ✔ | ✔ | |
 
 ### Public presence
 
-| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom |
-|---|---|---|---|---|---|---|
-| f-027 | Public website: common sections and editing | `shared-f-027` | | ✔ | ✔ | ✔ |
-| f-028 | Landing pages | `shared-f-028` | | ✔ | ✔ | ✔ |
-| f-029 | Visual and media presentation | `shared-f-029` | | ✔ | ✔ | ✔ |
-| f-030 | Blog and content | `shared-f-030` | | ✔ | ✔ | ✔ |
+| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
+|---|---|---|---|---|---|---|---|
+| f-027 | Public website: common sections and editing | `shared-f-027` | | ✔ | ✔ | ✔ | |
+| f-028 | Landing pages | `shared-f-028` | | ✔ | ✔ | ✔ | |
+| f-029 | Visual and media presentation | `shared-f-029` | | ✔ | ✔ | ✔ | |
+| f-030 | Blog and content | `shared-f-030` | | ✔ | ✔ | ✔ | |
 
 ### Scheduling
 
-| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom |
-|---|---|---|---|---|---|---|
-| f-031 | Booking and scheduling: one engine on Mybizz's own tables, optional Google Calendar busy-time sync per team member | `shared-f-031` | | | | |
-| f-031.1 | Appointments: free times per team member, meeting types, confirmations, and reminders 24 hours and 1 hour before | `shared-f-031` | ✔ | ✔ | ✔ | |
-| f-031.2 | Google Calendar busy-time sync per team member | `shared-f-031` | ✔ | ✔ | ✔ | |
-| f-031.3 | Group sessions and classes | `shared-f-031` | | ✔ | ✔ | |
-| f-031.4 | Rooms and equipment booked with a booking | `shared-f-031` | | ✔ | ✔ | |
-| f-031.5 | Payment at booking: in full, by deposit or on the day | `shared-f-031` | | | ✔ | |
-| f-031.6 | Recurring bookings | `shared-f-031` | ✔ | | ✔ | |
+| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
+|---|---|---|---|---|---|---|---|
+| f-031 | Booking and scheduling: one engine on Mybizz's own tables, optional Google Calendar busy-time sync per team member | `shared-f-031` | | | | | |
+| f-031.1 | Appointments: free times per team member, meeting types, confirmations, and reminders 24 hours and 1 hour before | `shared-f-031` | ✔ | ✔ | ✔ | | |
+| f-031.2 | Google Calendar busy-time sync per team member | `shared-f-031` | ✔ | ✔ | ✔ | | |
+| f-031.3 | Group sessions and classes | `shared-f-031` | | ✔ | ✔ | | |
+| f-031.4 | Rooms and equipment booked with a booking | `shared-f-031` | | ✔ | ✔ | | |
+| f-031.5 | Payment at booking: in full, by deposit or on the day | `shared-f-031` | | | ✔ | | |
+| f-031.6 | Recurring bookings | `shared-f-031` | ✔ | | ✔ | | |
 
 ### Money
 
-| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom |
-|---|---|---|---|---|---|---|
-| f-032 | Invoicing and payments: online card and QR code by Stripe Checkout, bank transfer and cash recorded by hand, invoice terms set by the client | `shared-f-032` | | ✔ | ✔ | ✔ |
-| f-033 | Tax by Stripe Tax Basic: tax code per item, business tax numbers, reverse charge, inclusive or exclusive display | `shared-f-033` | | ✔ | ✔ | ✔ |
-| f-034 | System and display currencies | `shared-f-034` | | ✔ | ✔ | ✔ |
-| f-035 | Built-in accounts and accounting exports | `shared-f-035` | | ✔ | ✔ | ✔ |
-| f-036 | Stripe disputes | `shared-f-036` | | ✔ | ✔ | ✔ |
-| f-037 | Consumer protection rule sets | `shared-f-037` | | ✔ | ✔ | ✔ |
+| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
+|---|---|---|---|---|---|---|---|
+| f-032 | Invoicing and payments: online card and QR code by Stripe Checkout, bank transfer and cash recorded by hand, invoice terms set by the client | `shared-f-032` | | ✔ | ✔ | ✔ | |
+| f-033 | Tax by Stripe Tax Basic: tax code per item, business tax numbers, reverse charge, inclusive or exclusive display | `shared-f-033` | | ✔ | ✔ | ✔ | |
+| f-034 | System and display currencies | `shared-f-034` | | ✔ | ✔ | ✔ | |
+| f-035 | Built-in accounts and accounting exports | `shared-f-035` | | ✔ | ✔ | ✔ | |
+| f-036 | Stripe disputes | `shared-f-036` | | ✔ | ✔ | ✔ | |
+| f-037 | Consumer protection rule sets | `shared-f-037` | | ✔ | ✔ | ✔ | |
 
 ### Selling module
 
-| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom |
-|---|---|---|---|---|---|---|
-| f-038 | Catalogue of physical and digital products | `shared-f-038` | | ✔ | ✔ | ✔ |
-| f-039 | Stock | `shared-f-039` | | ✔ | ✔ | ✔ |
-| f-040 | Orders and counter sales | `shared-f-040` | | ✔ | ✔ | ✔ |
-| f-041 | Collection and digital downloads | `shared-f-041` | | ✔ | ✔ | ✔ |
+| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
+|---|---|---|---|---|---|---|---|
+| f-038 | Catalogue of physical and digital products | `shared-f-038` | | ✔ | ✔ | ✔ | |
+| f-039 | Stock | `shared-f-039` | | ✔ | ✔ | ✔ | |
+| f-040 | Orders and counter sales | `shared-f-040` | | ✔ | ✔ | ✔ | |
+| f-041 | Collection and digital downloads | `shared-f-041` | | ✔ | ✔ | ✔ | |
 
 ### Shipping
 
-| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom |
-|---|---|---|---|---|---|---|
-| f-042 | Shipping by Easyship: live courier rates, labels, automatic tracking, the client's own courier through Easyship or by hand | `shared-f-042` | | | | |
-| f-042.1 | Shipping labels through the client's Easyship account, with tracking emailed and shown in the customer portal | `shared-f-042` | | ✔ | | ✔ |
-| f-042.2 | Delivery options at checkout: live courier rates, flat rates, weight bands, free over a set value | `shared-f-042` | | ✔ | | ✔ |
-| f-042.3 | Prepaid return labels | `shared-f-042` | | | | ✔ |
+| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
+|---|---|---|---|---|---|---|---|
+| f-042 | Shipping by Easyship: live courier rates, labels, automatic tracking, the client's own courier through Easyship or by hand | `shared-f-042` | | | | | |
+| f-042.1 | Shipping labels through the client's Easyship account, with tracking emailed and shown in the customer portal | `shared-f-042` | | ✔ | | ✔ | |
+| f-042.2 | Delivery options at checkout: live courier rates, flat rates, weight bands, free over a set value | `shared-f-042` | | ✔ | | ✔ | |
+| f-042.3 | Prepaid return labels | `shared-f-042` | | | | ✔ | |
 
 ### Front desk
 
-| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom |
-|---|---|---|---|---|---|---|
-| f-043 | Knowledge, FAQs and saved replies | `shared-f-043` | ✔ | ✔ | ✔ | ✔ |
-| f-044 | Webchat channel | `shared-f-044` | ✔ | ✔ | ✔ | ✔ |
-| f-045 | Voice in webchat | `shared-f-045` | ✔ | ✔ | ✔ | ✔ |
-| f-046 | WhatsApp channel | `shared-f-046` | ✔ | ✔ | ✔ | ✔ |
-| f-047 | SMS channel | `shared-f-047` | ✔ | ✔ | ✔ | ✔ |
-| f-048 | Enquiry handling: every channel in one place, replies drafted | `shared-f-048` | ✔ | ✔ | ✔ | ✔ |
-| f-049 | Approval modes and action queue | `shared-f-049` | ✔ | ✔ | ✔ | ✔ |
+| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
+|---|---|---|---|---|---|---|---|
+| f-043 | Knowledge, FAQs and saved replies | `shared-f-043` | ✔ | ✔ | ✔ | ✔ | |
+| f-044 | Webchat channel | `shared-f-044` | ✔ | ✔ | ✔ | ✔ | |
+| f-045 | Voice in webchat | `shared-f-045` | ✔ | ✔ | ✔ | ✔ | |
+| f-046 | WhatsApp channel | `shared-f-046` | ✔ | ✔ | ✔ | ✔ | |
+| f-047 | SMS channel | `shared-f-047` | ✔ | ✔ | ✔ | ✔ | |
+| f-048 | Enquiry handling: every channel in one place, replies drafted | `shared-f-048` | ✔ | ✔ | ✔ | ✔ | |
+| f-049 | Approval modes and action queue | `shared-f-049` | ✔ | ✔ | ✔ | ✔ | |
 
 ## 2. Project features
 
 Folders in `C:\dev\dev-{slug}\{slug}-project-library\features\`.
 
-| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom |
-|---|---|---|---|---|---|---|
-| f-050 | Membership plans | `mb-2-subs-f-050` | | ✔ | | |
-| f-051 | Recurring billing by Stripe Billing, with Direct Debit for memberships | `mb-2-subs-f-051` | | ✔ | | |
-| f-052 | Member access | `mb-2-subs-f-052` | | ✔ | | |
-| f-053 | Website layouts for membership businesses | `mb-2-subs-f-053` | | ✔ | | |
-| f-054 | Service catalogue | `mb-3-cs-f-054` | | | ✔ | |
-| f-055 | Orders for delivered work | `mb-3-cs-f-055` | | | ✔ | |
-| f-056 | Session packages | `mb-3-cs-f-056` | | | ✔ | |
-| f-057 | Time tracking | `mb-3-cs-f-057` | | | ✔ | |
-| f-058 | Website layouts for consulting and service businesses | `mb-3-cs-f-058` | | | ✔ | |
-| f-059 | Pricing and price lists | `mb-4-ecom-f-059` | | | | ✔ |
-| f-060 | Cart | `mb-4-ecom-f-060` | | | | ✔ |
-| f-061 | Checkout | `mb-4-ecom-f-061` | | | | ✔ |
-| f-062 | Storefront | `mb-4-ecom-f-062` | | | | ✔ |
-| f-063 | Returns and refunds of shipped goods | `mb-4-ecom-f-063` | | | | ✔ |
-| f-064 | Discounts | `mb-4-ecom-f-064` | | | | ✔ |
-| f-065 | Delivery zones | `mb-4-ecom-f-065` | | | | ✔ |
-| f-066 | Product feeds to Google Shopping, Facebook, Instagram and TikTok | `mb-4-ecom-f-066` | | | | ✔ |
-| f-067 | Gift cards | `mb-4-ecom-f-067` | | | | ✔ |
-| f-068 | Returns Policy and Delivery Policy clauses | `mb-4-ecom-f-068` | | | | ✔ |
-| f-069 | Website layouts for shops | `mb-4-ecom-f-069` | | | | ✔ |
+| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
+|---|---|---|---|---|---|---|---|
+| f-050 | Membership plans | `mb-2-subs-f-050` | | ✔ | | | |
+| f-051 | Recurring billing by Stripe Billing, with Direct Debit for memberships | `mb-2-subs-f-051` | | ✔ | | | |
+| f-052 | Member access | `mb-2-subs-f-052` | | ✔ | | | |
+| f-053 | Website layouts for membership businesses | `mb-2-subs-f-053` | | ✔ | | | |
+| f-054 | Service catalogue | `mb-3-cs-f-054` | | | ✔ | | |
+| f-055 | Orders for delivered work | `mb-3-cs-f-055` | | | ✔ | | |
+| f-056 | Session packages | `mb-3-cs-f-056` | | | ✔ | | |
+| f-057 | Time tracking | `mb-3-cs-f-057` | | | ✔ | | |
+| f-058 | Website layouts for consulting and service businesses | `mb-3-cs-f-058` | | | ✔ | | |
+| f-059 | Pricing and price lists | `mb-4-ecom-f-059` | | | | ✔ | |
+| f-060 | Cart | `mb-4-ecom-f-060` | | | | ✔ | |
+| f-061 | Checkout | `mb-4-ecom-f-061` | | | | ✔ | |
+| f-062 | Storefront | `mb-4-ecom-f-062` | | | | ✔ | |
+| f-063 | Returns and refunds of shipped goods | `mb-4-ecom-f-063` | | | | ✔ | |
+| f-064 | Discounts | `mb-4-ecom-f-064` | | | | ✔ | |
+| f-065 | Delivery zones | `mb-4-ecom-f-065` | | | | ✔ | |
+| f-066 | Product feeds to Google Shopping, Facebook, Instagram and TikTok | `mb-4-ecom-f-066` | | | | ✔ | |
+| f-067 | Gift cards | `mb-4-ecom-f-067` | | | | ✔ | |
+| f-068 | Returns Policy and Delivery Policy clauses | `mb-4-ecom-f-068` | | | | ✔ | |
+| f-069 | Website layouts for shops | `mb-4-ecom-f-069` | | | | ✔ | |
+| f-070 | Client registry and Mybizz's records | `mb-5-mgmt-f-070` | | | | | ✔ |
+| f-071 | Client lifecycle: new client, suspension, removal and exit | `mb-5-mgmt-f-071` | | | | | ✔ |
+| f-072 | Releases | `mb-5-mgmt-f-072` | | | | | ✔ |
+| f-073 | Health monitoring and the status endpoint | `mb-5-mgmt-f-073` | | | | | ✔ |
+| f-074 | Servers, capacity and platform access keys | `mb-5-mgmt-f-074` | | | | | ✔ |
+| f-075 | Fair-use limits | `mb-5-mgmt-f-075` | | | | | ✔ |
+| f-076 | Subscription billing and referrals by Paddle | `mb-5-mgmt-f-076` | | | | | ✔ |
+| f-077 | Platform notifications and settings pushed to instances | `mb-5-mgmt-f-077` | | | | | ✔ |
+| f-078 | Support tickets and feedback | `mb-5-mgmt-f-078` | | | | | ✔ |
+| f-079 | AI and voice gateway | `mb-5-mgmt-f-079` | | | | | ✔ |
+| f-080 | Audit record, incident record and messages to the developer | `mb-5-mgmt-f-080` | | | | | ✔ |
+| f-081 | Company operations | `mb-5-mgmt-f-081` | | | | | ✔ |

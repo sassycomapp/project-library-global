@@ -60,7 +60,7 @@ doc-id: "mb-d1fbfa7e"
 
 ### 5.2 AI
 
-One AI layer in the application code serves every product. Platform applications use Mybizz's keys, reached through Mgmt, within fair-use limits. AI solutions use the client's own OpenRouter key, held in the client's Vault. Voice transcription runs on Mybizz's Groq account in every product. No product's core work depends on the AI.
+One AI layer in the application code serves every product. Platform applications use Mybizz's keys through Mgmt's AI and voice gateway (`mb-5-mgmt` f-079), which holds the keys, within fair-use limits; no Mybizz AI or voice key is held in a client instance. AI solutions use the client's own OpenRouter key, held in the client's Vault. Voice transcription runs on Mybizz's Groq account in every product. No product's core work depends on the AI.
 
 **Voice (decision 21).** Every spoken answer, in every product, is given in the language the client set for its application: English, French, German, Spanish or Italian. Groq Whisper understands the speech; Amazon Polly's neural voices, in Mybizz's Amazon account in `eu-west-1`, speak the answer, in the one Polly voice of that language the client chose. Polly is reached the same way as Groq in each product and paid by Mybizz. If Polly does not answer, or the client's AI and voice cap is reached, the device's own voice speaks the answer in the same language. No voice is ever cloned or imitated.
 
