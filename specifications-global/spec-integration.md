@@ -1,7 +1,7 @@
 ---
 title: "spec-integration"
 doc-id: "mb-a1d9a710"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz — Integration Specification
 
@@ -228,5 +228,6 @@ These serve Mybizz-Live Ltd, not client instances, and are used by Mgmt only:
 | FreeAgent | Read-only: tax and accounts deadlines, Corporation Tax returns, the Wise bank feed check, monthly income and costs | [[[mb-5-mgmt-project-library:adr-local/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/adr-local/adr-freeagent-integration.md) |
 | Hetzner Cloud | Application servers: provisioning, releases, resizing and checks, through the provisioning runner | [[[default:specifications-global/spec-client-instance-hosting\ |
 | Ubicloud | Managed PostgreSQL: client databases and the size stage | [[[default:specifications-global/spec-client-instance-hosting\ |
-| Groq | AI and voice for every client, with an organisation spend limit of £1,700 a month and alerts at 50%, 75% and 90% | [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) |
+| Groq | AI writing and speech-to-text for every client, with an organisation spend limit of £1,700 a month and alerts at 50%, 75% and 90% | [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) |
+| Amazon Polly | Every spoken answer, in the language of the client's application (decision 21) | [[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) |
 

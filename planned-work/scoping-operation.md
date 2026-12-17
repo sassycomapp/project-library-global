@@ -29,8 +29,8 @@ Every product and every feature of the Mybizz suite is scoped to [[[default:docs
 | 0 | Foundations: the feature organisation standard, the register, feature folders, schema split, names, screens and tickets in PDLF; this record; the scoping procedure and `plan-feature` | The scoping procedure and `plan-feature` are approved and in place | done 2026-12-16 |
 | 1 | Each product rescoped, in this order: `mb-3-cs`, `mb-1-fda`, `mb-2-subs`, `mb-4-ecom` | For each product: its concept holds only facts about the product as a whole and matches the suite design; business content is in `data-mybizz-mgt` (learning L11); its register column is checked by Claude against the suite design and the product's concept, with any question of intent put to David; the material of any PDLF run made before the feature organisation standard is retired to Git history (schema scope files, per-form screens, tickets, step outputs), with the commit that holds it recorded; descriptions of shared features in its living documents carry the new numbers and stay until stage 3 replaces them (open issue 1) | done 2026-12-17 |
 | 2 | `mb-5-mgmt` scoped, including how it works with each product | Its concept and features are scoped; its features are in the register with their own numbers and a Mgmt column; every global feature that serves Mgmt names what Mgmt needs from it | pending |
-| 3 | Every shared feature designed once (f-001 to f-042), in register order unless a dependency says otherwise | Every shared feature passes the done test of [[[default:docs-standard-global/docstd-feature-scoping]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-scoping.md); every project document's description of a shared feature is replaced by a pointer or an adaptation; the schema is complete | pending |
-| 4 | Every project feature scoped (f-043 to f-069), one product at a time | Every project feature passes the done test of [[[default:docs-standard-global/docstd-feature-scoping]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-scoping.md) | pending |
+| 3 | Every shared feature designed once (f-001 to f-049), in register order unless a dependency says otherwise | Every shared feature passes the done test of [[[default:docs-standard-global/docstd-feature-scoping]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-scoping.md); every project document's description of a shared feature is replaced by a pointer or an adaptation; the schema is complete | pending |
+| 4 | Every project feature scoped (f-050 to f-069), one product at a time | Every project feature passes the done test of [[[default:docs-standard-global/docstd-feature-scoping]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-scoping.md) | pending |
 | 5 | Consistency check across the four products | Every shared feature is used the same way by every product that uses it, or the difference is an adaptation; every register cell matches the feature folders | pending |
 
 ## 4. Product status
@@ -45,7 +45,7 @@ Every product and every feature of the Mybizz suite is scoped to [[[default:docs
 
 ## 5. Feature status
 
-Status is one of: pending, in progress, scoped (passes the done test), blocked (with the reason in section 6). A folder named here that does not exist yet is created when it first gets content.
+Status is one of: pending, in progress, scoped (passes the done test), blocked (with the reason in section 6). A folder named here that does not exist yet is created when it first gets content. f-043 to f-049 moved from `mb-1-fda` to the shared features (decision 17); when each is scoped, what is Mybizz-FDA's alone goes to `mb-1-fda-f-nnn-a` and its register cell becomes A.
 
 ### 5.1 Shared features (stage 3)
 
@@ -73,7 +73,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-020 | Lead capture forms | `shared-f-020` | pending |
 | f-021 | Tasks, follow-up and automation | `shared-f-021` | pending |
 | f-022 | AI layer and assists | `shared-f-022` | pending |
-| f-023 | WhatsUp voice | `shared-f-023` | pending |
+| f-023 | WhatsUp voice | `shared-f-023` | pending: its whole design is today in the `mb-3-cs` documents (concept, architecture reference, `spec-ai-implementation`), including the PC, answer-switch and briefing rule of 2026-12-17; stage 3 moves it into `shared-f-023` for all three platform applications |
 | f-024 | Reviews and testimonials | `shared-f-024` | pending |
 | f-025 | Customer portal | `shared-f-025` | pending |
 | f-026 | Clause Builder, legal acknowledgement and consent records | `shared-f-026` | pending; apply the approved design in `clause-builder-redesign.md`, then delete that file |
@@ -93,18 +93,18 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-040 | Orders and counter sales | `shared-f-040` | pending |
 | f-041 | Collection and digital downloads | `shared-f-041` | pending |
 | f-042 | Shipping by Easyship | `shared-f-042` | pending |
+| f-043 | Knowledge, FAQs and saved replies | `shared-f-043` | pending |
+| f-044 | Webchat channel | `shared-f-044` | pending |
+| f-045 | Voice in webchat | `shared-f-045` | pending |
+| f-046 | WhatsApp channel | `shared-f-046` | pending |
+| f-047 | SMS channel | `shared-f-047` | pending |
+| f-048 | Enquiry handling | `shared-f-048` | pending |
+| f-049 | Approval modes and action queue | `shared-f-049` | pending |
 
 ### 5.2 Project features (stage 4)
 
 | No. | Feature | Folder | Status |
 |---|---|---|---|
-| f-043 | Knowledge, FAQs and saved replies | `mb-1-fda-f-043` | pending |
-| f-044 | Webchat channel | `mb-1-fda-f-044` | pending |
-| f-045 | Voice in webchat | `mb-1-fda-f-045` | pending |
-| f-046 | WhatsApp channel | `mb-1-fda-f-046` | pending |
-| f-047 | SMS channel | `mb-1-fda-f-047` | pending |
-| f-048 | Enquiry handling | `mb-1-fda-f-048` | pending |
-| f-049 | Approval modes and action queue | `mb-1-fda-f-049` | pending |
 | f-050 | Membership plans | `mb-2-subs-f-050` | pending |
 | f-051 | Recurring billing by Stripe Billing, with Direct Debit for memberships | `mb-2-subs-f-051` | pending |
 | f-052 | Member access | `mb-2-subs-f-052` | pending |

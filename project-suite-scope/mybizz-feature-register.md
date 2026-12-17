@@ -55,7 +55,7 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 | f-016 | CRM: contacts, leads and lead stages | `shared-f-016` | A | ✔ | ✔ | ✔ |
 | f-017 | Sales pipeline, companies and quotes | `shared-f-017` | | ✔ | ✔ | ✔ |
 | f-018 | Email on Amazon SES: forwarding mode and domain mailboxes with a team inbox | `shared-f-018` | | | | |
-| f-018.1 | Email forwarding mode: enquiries forwarded to a unique inbound address | `shared-f-018` | ✔ | | | |
+| f-018.1 | Email forwarding mode: enquiries forwarded to a unique inbound address | `shared-f-018` | ✔ | ✔ | ✔ | ✔ |
 | f-018.2 | Email sent from the client's verified domain through Amazon SES | `shared-f-018` | ✔ | ✔ | ✔ | ✔ |
 | f-018.3 | Domain mailboxes with a team inbox | `shared-f-018` | | ✔ | ✔ | ✔ |
 | f-019 | Marketing email: sequences and broadcasts | `shared-f-019` | | ✔ | ✔ | ✔ |
@@ -73,7 +73,7 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 | f-024 | Reviews and testimonials | `shared-f-024` | | ✔ | ✔ | A |
 | f-025 | Customer portal | `shared-f-025` | | ✔ | ✔ | ✔ |
 | f-026 | Clause Builder, legal acknowledgement and consent records | `shared-f-026` | | | | |
-| f-026.1 | Clause Builder: Privacy Policy and Terms on the instance's public pages | `shared-f-026` | ✔ | ✔ | ✔ | ✔ |
+| f-026.1 | Clause Builder: the client's own policies and clauses, with Mybizz's suggested clauses, on the instance's public pages | `shared-f-026` | ✔ | ✔ | ✔ | ✔ |
 | f-026.2 | Legal acknowledgement at onboarding | `shared-f-026` | ✔ | ✔ | ✔ | ✔ |
 | f-026.3 | Consent records | `shared-f-026` | ✔ | ✔ | ✔ | ✔ |
 | f-026.4 | Cookie Policy and cookie banner | `shared-f-026` | | ✔ | ✔ | ✔ |
@@ -125,8 +125,20 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 |---|---|---|---|---|---|---|
 | f-042 | Shipping by Easyship: live courier rates, labels, automatic tracking, the client's own courier through Easyship or by hand | `shared-f-042` | | | | |
 | f-042.1 | Shipping labels through the client's Easyship account, with tracking emailed and shown in the customer portal | `shared-f-042` | | ✔ | | ✔ |
-| f-042.2 | Delivery options at checkout: live courier rates, flat rates, weight bands, free over a set value | `shared-f-042` | | | | ✔ |
+| f-042.2 | Delivery options at checkout: live courier rates, flat rates, weight bands, free over a set value | `shared-f-042` | | ✔ | | ✔ |
 | f-042.3 | Prepaid return labels | `shared-f-042` | | | | ✔ |
+
+### Front desk
+
+| No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom |
+|---|---|---|---|---|---|---|
+| f-043 | Knowledge, FAQs and saved replies | `shared-f-043` | ✔ | ✔ | ✔ | ✔ |
+| f-044 | Webchat channel | `shared-f-044` | ✔ | ✔ | ✔ | ✔ |
+| f-045 | Voice in webchat | `shared-f-045` | ✔ | ✔ | ✔ | ✔ |
+| f-046 | WhatsApp channel | `shared-f-046` | ✔ | ✔ | ✔ | ✔ |
+| f-047 | SMS channel | `shared-f-047` | ✔ | ✔ | ✔ | ✔ |
+| f-048 | Enquiry handling: every channel in one place, replies drafted | `shared-f-048` | ✔ | ✔ | ✔ | ✔ |
+| f-049 | Approval modes and action queue | `shared-f-049` | ✔ | ✔ | ✔ | ✔ |
 
 ## 2. Project features
 
@@ -134,13 +146,6 @@ Folders in `C:\dev\dev-{slug}\{slug}-project-library\features\`.
 
 | No. | Feature | Folder | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom |
 |---|---|---|---|---|---|---|
-| f-043 | Knowledge, FAQs and saved replies | `mb-1-fda-f-043` | ✔ | | | |
-| f-044 | Webchat channel | `mb-1-fda-f-044` | ✔ | | | |
-| f-045 | Voice in webchat | `mb-1-fda-f-045` | ✔ | | | |
-| f-046 | WhatsApp channel | `mb-1-fda-f-046` | ✔ | | | |
-| f-047 | SMS channel | `mb-1-fda-f-047` | ✔ | | | |
-| f-048 | Enquiry handling: every channel in one place, replies drafted | `mb-1-fda-f-048` | ✔ | | | |
-| f-049 | Approval modes and action queue | `mb-1-fda-f-049` | ✔ | | | |
 | f-050 | Membership plans | `mb-2-subs-f-050` | | ✔ | | |
 | f-051 | Recurring billing by Stripe Billing, with Direct Debit for memberships | `mb-2-subs-f-051` | | ✔ | | |
 | f-052 | Member access | `mb-2-subs-f-052` | | ✔ | | |

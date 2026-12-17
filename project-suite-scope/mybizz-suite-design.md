@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-design"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-d1fbfa7e"
 ---
 # Mybizz Project Suite — Design
@@ -23,7 +23,7 @@ doc-id: "mb-d1fbfa7e"
 1. **Four separate applications.** Each product is its own application, with its own design, its own five apps, its own client instances and its own release image. No application takes design, architecture or code from another, and the built applications share nothing at runtime.
 2. **One design.** Every feature, its number and its folder follow [[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md); the feature register, [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md), records which product uses or adapts each. A shared feature is designed once in `project-library-global/shared-features`. A product that uses it builds that one design, whole or in the parts the register gives it. A product's own features, and its adaptation of a shared feature, are in that product's library, in `features`. An adaptation holds only what the product adds, and becomes shared only when two or more products need it.
 3. **Common part and trade part.** In every product, the global features form the common part and the product's own features form the trade part. The trade part may use the common part; the common part never uses the trade part, and no common table links to a trade table.
-4. **Mybizz-FDA and Mybizz-CS.** Mybizz-FDA builds the global features it shares with Mybizz-CS (accounts, CRM, pipeline stages, email, lead capture, follow-up, booking, AI, Clause Builder) from their designs in `project-library-global`, in reduced form, plus its own channel and approval features. Because both build the same designs, a Mybizz-FDA client that moves to Mybizz-CS finds the same contacts, pipeline, booking and policies, and its data moves by the standard export and import.
+4. **Mybizz-FDA and Mybizz-CS.** Mybizz-FDA builds the global features it shares with Mybizz-CS (accounts, CRM, pipeline stages, email, lead capture, follow-up, booking, AI, Clause Builder) from their designs in `project-library-global`, in reduced form. The front desk features (f-043 to f-049: knowledge and saved replies, webchat, voice in webchat, WhatsApp, SMS, enquiry handling, approval modes and the action queue) are shared by all four products (decision 17). Because both build the same designs, a Mybizz-FDA client that moves to Mybizz-CS finds the same contacts, pipeline, booking and policies, and its data moves by the standard export and import.
 5. **The selling module** (f-038 to f-041: catalogue, stock, orders and counter sales, collection and downloads) is used by Mybizz-Subs, Mybizz-CS and Mybizz-Ecom. **Shipping** (f-042) is used by Mybizz-Subs (subscription boxes) and Mybizz-Ecom. Carts, the storefront and the other Ecom-only features stay in Mybizz-Ecom.
 6. **Recurring billing** belongs to Mybizz-Subs alone (f-051). Mybizz-CS and Mybizz-Ecom sell services, packages, orders and quotes, never subscriptions.
 
@@ -62,12 +62,14 @@ doc-id: "mb-d1fbfa7e"
 
 One AI layer in the application code serves every product. Platform applications use Mybizz's keys, reached through Mgmt, within fair-use limits. AI solutions use the client's own OpenRouter key, held in the client's Vault. Voice transcription runs on Mybizz's Groq account in every product. No product's core work depends on the AI.
 
+**Voice (decision 21).** Every spoken answer, in every product, is given in the language the client set for its application: English, French, German, Spanish or Italian. Groq Whisper understands the speech; Amazon Polly's neural voices, in Mybizz's Amazon account in `eu-west-1`, speak the answer, in the one Polly voice of that language the client chose. Polly is reached the same way as Groq in each product and paid by Mybizz. If Polly does not answer, or the client's AI and voice cap is reached, the device's own voice speaks the answer in the same language. No voice is ever cloned or imitated.
+
 ### 5.3 Email
 
 One email feature on Amazon SES, paid by Mybizz, with two inbound modes:
 
-- **Domain mailboxes** (platform applications): unlimited addresses on the client's own domain, a team inbox, and marketing email.
-- **Forwarding** (Mybizz-FDA): the client forwards enquiries to a unique inbound address; replies go from the client's verified domain, or from a Mybizz-FDA address with the client's reply address. One to one only.
+- **Forwarding** (every product): the client keeps its existing mailbox and forwards enquiries to a unique inbound address; replies go from the client's verified domain, or from a product address with the client's reply address. In Mybizz-FDA, one to one only (decision 16).
+- **Domain mailboxes** (platform applications): the client moves its domain's mail record to Amazon SES and gets unlimited addresses on its own domain, a team inbox, and marketing email. Each client of a platform application uses forwarding or domain mailboxes, as it chooses.
 
 ### 5.4 Booking
 

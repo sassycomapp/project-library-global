@@ -1,7 +1,7 @@
 ---
 title: "adr-fair-use-limits"
 doc-id: "mb-f903b927"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Fair-Use Limits
 
@@ -33,7 +33,7 @@ Mybizz is run by one person who does not watch supplier consoles. Every limit mu
 | Marketing email | About 10,000 a month | 20,000 | 25,000 a month | Marketing sends pause until the next month. Booking, invoice and sign-in emails continue. |
 | All email | About 12,000 a month | 40,000 | 50,000 a month | All sending except sign-in email pauses until the next month; David is notified. |
 | Email reputation | Bounces under 2%, complaints under 0.05% | SES warns at its reputation policy's warning level | SES reputation policy pause level | SES pauses that client's sending alone. Mgmt notifies the client and David. |
-| AI and natural voice spend | £5.60 a month | £5.60 | £16.80 a month | AI and natural voice pause until the next month. The browser's built-in voice continues. |
+| AI and natural voice spend | £5.60 a month | £5.60 | £16.80 a month | AI and the Amazon Polly voice pause until the next month. Spoken answers continue in the device's own voice, in the client's language. |
 | AI request rate | A few a minute | None | 20 a minute | Further requests wait. |
 | Data transfer | Within 150 GB | 150 GB | 500 GB a month | The client and David are notified, and the fair-use terms apply. |
 | Client's own Cloudflare storage | Under 10 GB | 8 GB | None | Cloudflare bills the client directly above 10 GB. |

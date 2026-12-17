@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-decisions"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-e350d0b2"
 ---
 # Mybizz Project Suite — Decisions of Intent
@@ -171,3 +171,64 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** `mb-3-cs` in stage 1 of `planned-work/scoping-operation.md`; open issue 5 there.
 
 **Answer:** Agreed, 2026-12-16 (David's own view; Claude concurs).
+
+## 16. Email forwarding in the platform applications
+
+**Question:** email forwarding mode (f-018.1) is given to Mybizz-FDA only. A platform application's team inbox needs the client's domain mail record moved to Amazon SES, which moves all of the domain's email away from Google Workspace or Microsoft 365. Do the platform applications also offer forwarding?
+
+**Recommended:** yes, in Mybizz-Subs, Mybizz-CS and Mybizz-Ecom, one rule for all three. A client that keeps its existing mailbox forwards enquiries into the team inbox; a client that moves its mail record uses domain mailboxes. Both modes build the one f-018 design.
+
+**Settles:** the register's f-018.1 row; suite design sections 2.4 and 5.3.
+
+**Answer:** Agreed, 2026-12-17 (David's own view; Claude concurs).
+
+## 17. The front desk features in the platform applications
+
+**Question:** knowledge and saved replies, webchat, voice in webchat, WhatsApp, SMS, enquiry handling, and approval modes with the action queue (f-043 to f-049) are Mybizz-FDA's own features. Do the platform applications have them too?
+
+**Recommended:** yes, in Mybizz-Subs, Mybizz-CS and Mybizz-Ecom, one rule for all three. A Mybizz-FDA client that moves to a platform application keeps its front desk, and a shop receives enquiries on every channel as a service business does. The seven features become shared features under `docstd-feature-organisation` section 8, keeping their numbers; what is Mybizz-FDA's alone goes to its adaptation folders. In the platform applications the AI runs on Mybizz's keys (f-022.1).
+
+**Settles:** the register's f-043 to f-049 rows; suite design section 2.4.
+
+**Answer:** Agreed, 2026-12-17 (David's own view; Claude concurs).
+
+## 18. Delivery options in Mybizz-Subs
+
+**Question:** Mybizz-Subs ships subscription boxes with shipping labels (f-042.1). Does it also take delivery options at checkout (f-042.2) and prepaid return labels (f-042.3)?
+
+**Recommended:** delivery options yes, because a box sign-up must charge for delivery; return labels no, because returns handling is Mybizz-Ecom's own feature and a box return is handled by hand.
+
+**Settles:** the register's f-042.2 and f-042.3 rows.
+
+**Answer:** Agreed, 2026-12-17 (David's own view; Claude concurs).
+
+## 19. Who edits the public website
+
+**Question:** front-end editing (f-027) is open to the Owner and the Manager. Do other roles edit the public website?
+
+**Recommended:** no. Admin and Staff run the daily work; the public website is a management decision. The server enforces the roles.
+
+**Settles:** f-027.
+
+**Answer:** Agreed, 2026-12-17.
+
+## 20. WhatsUp voice and Mybizz-FDA
+
+**Question:** WhatsUp voice (f-023), the team's voice control of the business system, is used by the platform applications only. Does Mybizz-FDA use it?
+
+**Recommended:** no. Most of its work (tasks, invoices, revenue, quotes, form filling) acts on parts Mybizz-FDA does not have, and it runs on Mybizz's AI keys, which belong to the platform applications. A Mybizz-FDA owner approves drafted replies with one tap; a client who wants voice control of the whole business moves to a platform application.
+
+**Settles:** the register's f-023 row.
+
+**Answer:** Agreed, 2026-12-17.
+
+## 21. Spoken answers in the client's language
+
+**Question:** Groq's speech service speaks English and Arabic only, so French, German, Spanish and Italian clients would hear no natural voice in their own language. Which service speaks every answer?
+
+**Recommended:** Amazon Polly's neural voices speak every spoken answer in every product, in the language the client set for its application (English, French, German, Spanish or Italian). Polly runs in Mybizz's existing Amazon account, in `eu-west-1`, at $16 per million characters, below Groq's $22. Groq stays for speech-to-text (Whisper, all five languages, $0.111 an hour of speech) and for AI writing. If Polly does not answer, or the client's AI and voice cap is reached, the device's own voice speaks in the same language.
+
+**Settles:** suite design section 5.2; f-004, f-023 and f-045.
+
+**Answer:** Agreed, 2026-12-17 (David proposed Amazon Polly; Claude concurs).
+

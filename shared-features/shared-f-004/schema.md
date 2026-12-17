@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-schema"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-00dd8f89"
 ---
 # shared-f-004 — Schema
@@ -95,8 +95,7 @@ Key–value settings.
 | `ai_monthly_ceiling` | number | In the currency of the client's OpenRouter account |
 | `ai_month_spend` | number | Reset on the first day of each month |
 | `ai_fallback_active` | bool | True when draft-only fallback is in force (f-032) |
-| `natural_voice_on` | bool | f-058 |
-| `natural_voice_name` | string | One of Groq's stock voices |
+| `natural_voice_name` | string | The Amazon Polly neural voice the client chose, from the voices of the application's language (decision 21) |
 | `allowed_origins` | simpleObject | Website domains allowed to use the embeds |
 | `whatsapp_available` | bool | Set by Mgmt (f-028) |
 | `created_at` | datetime | When the row was created |
