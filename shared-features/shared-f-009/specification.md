@@ -17,7 +17,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.2 Events to Mgmt
 
-1. A background task that fails, or an unhandled exception, is written to `error_log`; when the same error passes the threshold of [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) it is pushed to Mgmt as an event (f-012), with no personal data (rule 4).
+1. A background task that fails, or an unhandled exception, is written to `error_log`; when it passes the threshold of [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) section 1.4 it is pushed to Mgmt as an event (f-012), with no personal data (rule 4).
 
 ### 1.3 Data requests
 

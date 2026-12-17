@@ -36,16 +36,16 @@ The client instances' containers and databases are created, released to and remo
 Master_template includes a `server_modules/management_endpoints.py` module that exposes secured HTTP endpoints. These ship with every client instance automatically.
 
 ```
-GET  /management/health           → returns health metrics, last active, error summary
-GET  /management/status           → returns subscription status, feature flags
-POST /management/suspend          → writes suspended flag to client tables
-POST /management/unsuspend        → clears suspended flag
-POST /management/push-notification → writes notification row to client notifications table
-POST /management/push-update-alert → writes update available notice to client tables
-POST /management/plan-summary     → writes the plan, the next renewal preview and the referrals to the client's plan_summary table
+POST /_/api/management/health             → returns health metrics, last active, error summary
+POST /_/api/management/status             → returns the account state, the release and the feature switches
+POST /_/api/management/suspend            → sets the account state to suspended
+POST /_/api/management/unsuspend          → sets the account state to active
+POST /_/api/management/push_notification  → writes a notification row to the client's notifications table
+POST /_/api/management/push_update_alert  → writes an update-available notice
+POST /_/api/management/plan_summary       → writes the plan, the next renewal preview and the referrals to the client's plan_summary table
 ```
 
-**Authentication:** Each request must include a Bearer token in the `Authorization` header. The token is validated against a value stored in the client instance's management configuration. Requests without a valid token are rejected with HTTP 403.
+**Authentication:** Each request must include a Bearer token in the `Authorization` header. The token is compared with the instance's `mgmt_bearer_token`, held in its settings file (f-002). Requests without a valid token are rejected with HTTP 401. Every action and its handling are in [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) section 1.1.
 
 **Triggered by:** mb-5-mgmt UI (actions by Mybizz) and on-demand checks.
 
@@ -58,17 +58,17 @@ POST /management/plan-summary     → writes the plan, the next renewal preview 
 mb-5-mgmt exposes an event receiver HTTP endpoint:
 
 ```
-POST /events/receive  → logs incoming client event to mb-5-mgmt event table
+POST /_/api/events/receive  → logs incoming client event to mb-5-mgmt event table
 ```
 
-Master_template's server modules call this endpoint when key events occur. The call is non-blocking — it fires and does not wait for a response so that the client instance's own processing is not delayed.
+Master_template's server modules call this endpoint when key events occur. The call is non-blocking: each event is written to an outbox and sent in the background, and an unsent event is sent again with the next heartbeat ([[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) section 1.2).
 
-**Authentication:** Each client instance includes an event push token, held as f-002 sets out ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1). mb-5-mgmt validates this token on receipt.
+**Authentication:** Each client instance includes its own event push token, held as f-002 sets out ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1). mb-5-mgmt keeps the token's SHA-256 hash, checks each call against it, and knows the instance by it.
 
 **Events pushed:**
 - Payment success / failure in the client's own payment gateway
 - Background task failure
-- Unhandled exception (error threshold)
+- Unhandled exception (error threshold, [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) section 1.4)
 - Vault access (every occurrence)
 
 ---
@@ -145,7 +145,7 @@ Each security incident is recorded in mb-5-mgmt with its timeline: detected, con
 | Direction | Token type | Stored in |
 |---|---|---|
 | Mybizz → Client | Per-client Bearer token (unique per instance) | Mgmt's Vault; the client's settings file (f-002) |
-| Client → Mybizz | Shared event push token | Mgmt's Vault; the client's settings file (f-002) |
+| Client → Mybizz | Per-client event push token (unique per instance) | Its SHA-256 hash in Mgmt; the token in the client's settings file (f-002) |
 
 Per-client tokens ensure that compromise of one client instance does not affect any other. Token generation is part of the client activation process (see [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)).
 
@@ -216,7 +216,7 @@ The following steps are added to the provisioning process:
 
 - Generate unique management Bearer token for the new client instance
 - Store token in mb-5-mgmt client registry (encrypted)
-- Store token in client instance management configuration
+- Store token in the client's settings file (f-002)
 - Record client instance base URL in mb-5-mgmt client registry
 - Verify management endpoint responds correctly before completing activation
 

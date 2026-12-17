@@ -1,7 +1,7 @@
 ---
 title: "shared-f-013-specification"
 doc-id: "mb-bc4cc414"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz — Client Billing (Specification)
 
@@ -105,8 +105,8 @@ Mgmt counts the days from `payment_failed_at`. Paddle's payment recovery retries
 | Day | What happens |
 |---|---|
 | 0 | A renewal payment fails. The client keeps full service |
-| 7 | If still unpaid, Mgmt suspends the client instance through `/management/suspend` ([[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility\|Mybizz Management Visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)). Every page of the instance shows that payment is needed, with the link to Paddle's customer portal. The container and the database keep running, and no data is touched |
-| Any day up to 37 | A completed payment clears `payment_failed_at`. Mgmt unsuspends the instance through `/management/unsuspend`, and the client is back at once |
+| 7 | If still unpaid, Mgmt suspends the client instance through the management endpoint's `suspend` (f-012) ([[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility\|Mybizz Management Visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)). Every page of the instance shows that payment is needed, with the link to Paddle's customer portal. The container and the database keep running, and no data is touched |
+| Any day up to 37 | A completed payment clears `payment_failed_at`. Mgmt unsuspends the instance through the management endpoint's `unsuspend` (f-012), and the client is back at once |
 | 37 | If still unpaid, Mgmt cancels the Paddle subscription, if Paddle has not already cancelled it, and runs the client exit ([[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 8) |
 
 - **Data is never withheld.** The client owns its data. Every night, the client's data is copied into the client's own R2 bucket, in the client's own Cloudflare account, and the exit export writes the full data there too. A missed payment stops the service, never the client's access to its data.

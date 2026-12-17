@@ -68,7 +68,7 @@ Finish screen: `mb-1-fda` runs a test enquiry through the web form channel end t
 1. The Owner chooses the email mode: forwarding (f-018.1) or domain mailboxes (f-018.3). The step saves the choice in f-018's setting.
 2. The step lists the records of that mode, each with its state. Forwarding: the sending records (three DKIM CNAME records, MAIL FROM, SPF and DMARC); MX is not touched. Domain mailboxes: the sending records and MX to Amazon SES. In both modes SPF goes on the MAIL FROM domain `mail.{domain}` only, never on the root domain, and DMARC is written only where the domain has no DMARC record; an existing one is kept.
 3. For domain mailboxes, if the domain has MX records pointing elsewhere, the Owner must confirm that all of the domain's email moves into the Team Inbox.
-4. `request_domain_records` asks Mgmt, through the management endpoint (f-012), to write the mode's records in the client's Cloudflare DNS (`mb-5-mgmt` f-071).
+4. `request_domain_records` asks Mgmt, through an instance request to Mgmt (f-012), to write the mode's records in the client's Cloudflare DNS (`mb-5-mgmt` f-071).
 5. `check_domain_records` looks each record up in public DNS and asks SES for the domain identity's state; the form calls it every 30 seconds while open, and the Owner may leave and come back.
 6. The step's check passes when every record is live and SES reports the identity verified. Forwarding: the step then shows the unique inbound address to forward enquiries to (f-018.1). Domain mailboxes: f-018 creates the Owner's personal address and the default sender address.
 

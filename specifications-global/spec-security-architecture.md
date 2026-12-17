@@ -30,7 +30,7 @@ service-to-service auth" idea, which isn't specific enough to be worth extractin
 | Direction | Token Type | Storage |
 |---|---|---|
 | Mybizz → Client | Per-client Bearer token (unique per instance) | Mgmt's Vault; the client's settings file ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1) |
-| Client → Mybizz | Shared event push token | Mgmt's Vault; the client's settings file ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1) |
+| Client → Mybizz | Per-client event push token | Its SHA-256 hash in Mgmt; the token in the client's settings file ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1) |
 
 ### Security Properties
 

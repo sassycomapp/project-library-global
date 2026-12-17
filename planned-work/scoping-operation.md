@@ -62,13 +62,13 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-009 | Security and compliance | `shared-f-009` | scoped 2026-12-17 |
 | f-010 | Design system | `shared-f-010` | scoped 2026-12-17 |
 | f-011 | Hosting, with the Enterprise plan for platform applications | `shared-f-011` | scoped 2026-12-17 |
-| f-012 | Mybizz management app (`mb-5-mgmt`) looks after the instance | `shared-f-012` | pending; the event push carries every change to a client instance's active Owners (f-001 rule 19, specification 1.7 step 4; decision 24); the event push token is per instance (`event_push_token`, f-002 specification 1.1) while adr-mybizz-management-visibility and spec-security-architecture still call it "shared", to be settled here; Mgmt only checks that token, so Mgmt keeps its SHA-256 hash, not an encrypted copy, while Mgmt keeps the management bearer token itself because Mgmt sends it; settle `mb-5-mgmt-f-002-a` rule 2's event push token entry with it; platform credentials reach the instance through its settings file (decision 25), so the management endpoint carries no credential; the instance's calls to Mgmt (f-007 Help messages and ticket reads) use `event_push_token`, and f-007's ticket reads need it per instance, which settles the shared-token question |
-| f-013 | Plan, billing and referrals | `shared-f-013` | pending; the start and end of the Enterprise plan trigger Mgmt's Move to Enterprise and Move to shared (spec-client-instance-hosting section 12) |
+| f-012 | Mybizz management app (`mb-5-mgmt`) looks after the instance | `shared-f-012` | scoped 2026-12-17 |
+| f-013 | Plan, billing and referrals | `shared-f-013` | pending; the start and end of the Enterprise plan trigger Mgmt's Move to Enterprise and Move to shared (spec-client-instance-hosting section 12); show the suspended state from f-012 `is_suspended`; register `plan_summary` with `register_management_action` |
 | f-014 | Demo and trial | `shared-f-014` | pending |
 | f-015 | Sample data | `shared-f-015` | pending |
 | f-016 | CRM | `shared-f-016` | pending; register its personal data for erasure and access (f-009 `register_personal_data`) |
 | f-017 | Sales pipeline, companies and quotes | `shared-f-017` | pending |
-| f-018 | Email on Amazon SES | `shared-f-018` | pending; register its personal data for erasure and access, including the email bodies in the bucket (f-009 `register_personal_data`, `bucket_fn`); in an Enterprise test copy (`is_test_copy`, f-011), send email only to active team members; write `email_held` to the audit trail for any other |
+| f-018 | Email on Amazon SES | `shared-f-018` | pending; register its personal data for erasure and access, including the email bodies in the bucket (f-009 `register_personal_data`, `bucket_fn`); in an Enterprise test copy (`is_test_copy`, f-011), send email only to active team members; write `email_held` to the audit trail for any other; register email volume with f-012 `register_usage` |
 | f-019 | Marketing email | `shared-f-019` | pending; register its personal data (f-009); call `is_restricted` before any marketing |
 | f-020 | Lead capture forms | `shared-f-020` | pending |
 | f-021 | Tasks, follow-up and automation | `shared-f-021` | pending; call f-009 `is_restricted` before any automatic message |
@@ -81,9 +81,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-028 | Landing pages | `shared-f-028` | pending |
 | f-029 | Visual and media presentation | `shared-f-029` | pending |
 | f-030 | Blog and content | `shared-f-030` | pending |
-| f-031 | Booking and scheduling | `shared-f-031` | pending; `service_performance` and `practitioner_performance` are in its schema under f-031.1, written through f-005's summary task |
+| f-031 | Booking and scheduling | `shared-f-031` | pending; `service_performance` and `practitioner_performance` are in its schema under f-031.1, written through f-005's summary task; register the last booking date with f-012 `register_usage` |
 | f-032 | Invoicing and payments | `shared-f-032` | pending; its payment gateway step check (f-003) covers the Stripe connection, settlement currency equal to the system currency, and Stripe Tax on (adr-onboarding-vs-settings-boundary); register its personal data with mode `keep` for 7 years (f-009); in an Enterprise test copy, use only the provider's test-mode keys (f-011) |
-| f-033 | Tax by Stripe Tax Basic | `shared-f-033` | pending |
+| f-033 | Tax by Stripe Tax Basic | `shared-f-033` | pending; register order volume with f-012 `register_usage` |
 | f-034 | System and display currencies | `shared-f-034` | pending |
 | f-035 | Built-in accounts and accounting exports | `shared-f-035` | pending |
 | f-036 | Stripe disputes | `shared-f-036` | pending |
@@ -105,7 +105,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 | No. | Feature | Folder | Status |
 |---|---|---|---|
-| f-050 | Membership plans | `mb-2-subs-f-050` | pending |
+| f-050 | Membership plans | `mb-2-subs-f-050` | pending; register the active member count with f-012 `register_usage` |
 | f-051 | Recurring billing by Stripe Billing, with Direct Debit for memberships | `mb-2-subs-f-051` | pending |
 | f-052 | Member access | `mb-2-subs-f-052` | pending |
 | f-053 | Website layouts for membership businesses | `mb-2-subs-f-053` | pending |
@@ -125,15 +125,15 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-067 | Gift cards | `mb-4-ecom-f-067` | pending |
 | f-068 | Returns Policy and Delivery Policy clauses | `mb-4-ecom-f-068` | pending |
 | f-069 | Website layouts for shops | `mb-4-ecom-f-069` | pending |
-| f-070 | Client registry and Mybizz's records | `mb-5-mgmt-f-070` | pending; the registry record holds the emails of every active Owner, used by Mgmt's plan and instance emails (decision 24) |
-| f-071 | Client lifecycle: new client, suspension, removal and exit | `mb-5-mgmt-f-071` | pending; mb-3-cs `client-exit-handover.md` holds the exit steps: take them in as f-071's, calling f-008's `exit_export` |
+| f-070 | Client registry and Mybizz's records | `mb-5-mgmt-f-070` | pending; the registry record holds the emails of every active Owner, used by Mgmt's plan and instance emails (decision 24); keep the SHA-256 hash of each client's event push token in the registry (f-012 rule 6); take in the client registry section of adr-mybizz-management-visibility |
+| f-071 | Client lifecycle: new client, suspension, removal and exit | `mb-5-mgmt-f-071` | pending; mb-3-cs `client-exit-handover.md` holds the exit steps: take them in as f-071's, calling f-008's `exit_export`; answer the instance request `domain_records` at `/_/api/instance/{action}` (f-012 specification 1.3) |
 | f-072 | Releases | `mb-5-mgmt-f-072` | pending |
-| f-073 | Health monitoring and the status endpoint | `mb-5-mgmt-f-073` | pending |
+| f-073 | Health monitoring and the status endpoint | `mb-5-mgmt-f-073` | pending; receive events and heartbeats at `/_/api/events/receive` (f-012 specification 1.2, 1.5); take in the scheduled checks and actions of adr-mybizz-management-visibility, and the at-risk thresholds held now only in mb-3-cs observability-requirements line 118 and PRD FR-34 |
 | f-074 | Servers, capacity and platform access keys | `mb-5-mgmt-f-074` | pending |
 | f-075 | Fair-use limits | `mb-5-mgmt-f-075` | pending |
 | f-076 | Subscription billing and referrals by Paddle | `mb-5-mgmt-f-076` | pending |
 | f-077 | Platform notifications and settings pushed to instances | `mb-5-mgmt-f-077` | pending |
-| f-078 | Support tickets and feedback | `mb-5-mgmt-f-078` | pending; from f-007: on each reply Mgmt emails the user and sends an f-077 notification; it returns only the calling instance's tickets; `T-` references; demo-marked messages |
+| f-078 | Support tickets and feedback | `mb-5-mgmt-f-078` | pending; from f-007: on each reply Mgmt emails the user and sends an f-077 notification; it returns only the calling instance's tickets; `T-` references; demo-marked messages; answer the instance requests `help_message`, `list_tickets`, `get_ticket`, `ticket_reply` only for the calling instance (f-012 specification 1.3) |
 | f-079 | AI and voice gateway | `mb-5-mgmt-f-079` | pending |
 | f-080 | Audit record, incident record and messages to the developer | `mb-5-mgmt-f-080` | pending |
 | f-081 | Company operations | `mb-5-mgmt-f-081` | pending |
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-011 are scoped (2026-12-17); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-012 are scoped (2026-12-17); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-012 Mybizz management app (`mb-5-mgmt`) looks after the instance, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-013 Plan, billing and referrals, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

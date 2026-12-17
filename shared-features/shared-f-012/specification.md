@@ -1,0 +1,99 @@
+---
+title: "shared-f-012-specification"
+updated: "2026-12-17"
+doc-id: "mb-eba28179"
+---
+# shared-f-012 — Specification
+
+Rule numbers are those of `scope.md`. Why the channels are built this way is in [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md).
+
+## 1. Behaviour
+
+### 1.1 The management endpoint
+
+1. `@anvil.server.http_endpoint("/management/:action", methods=["POST"])` serves `/_/api/management/{action}`. It reads the `Authorization: Bearer` header and compares it in constant time with `mgmt_bearer_token` (f-002 `get_platform_secret`). A missing or wrong token returns 401, writes `mgmt_call_refused` to the audit trail and counts against `ip:{address}` (f-009); an action not registered returns 404.
+2. The body is JSON; the action's function receives it as keyword arguments and returns a JSON-safe result. The endpoint returns 200 with `{"ok": true, "result": ...}`, or 409 with `{"ok": false, "error": code}` for a refused action. Every call writes `mgmt_call` with the action name to the audit trail.
+3. Each feature registers its actions with `register_management_action(name, fn)` at import. The endpoint's own actions:
+
+| Action | Does | Result |
+|---|---|---|
+| `health` | Reads the health of 1.5 | The health |
+| `status` | Reads `account_state`, the release tag and the product's feature switches (f-004) | The status |
+| `suspend` | Sets `account_state` to `{"state": "suspended", "reason": reason, "since": now}` | — |
+| `unsuspend` | Sets `account_state` to `{"state": "active"}` | — |
+
+Registered by other features (each in its own specification): `create_owner_account` (f-001), `create_wizard_steps` (f-003), the Mgmt-only `config` keys (f-004), `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check` (f-008), `push_notification` and `push_update_alert` (the notification system, spec-mastertemplate-notification-system), `plan_summary` (f-013).
+
+### 1.2 The event push
+
+1. `push_event(kind, data)` checks that `data` holds no value of the never-logged list (f-009 rule 4), writes a `mgmt_outbox` row and launches `send_outbox` as a background task; it returns at once.
+2. `send_outbox` sends the waiting rows oldest first to Mgmt's `POST /_/api/events/receive`, with `Authorization: Bearer` and the `event_push_token`, 10 s timeout. A row is deleted when Mgmt answers 200; on any other answer it stops, records the attempt, and leaves the rest for the next heartbeat.
+3. The heartbeat calls `send_outbox` first. Rows older than 7 days are deleted and their number is carried in the next heartbeat as `events_dropped`.
+
+### 1.3 Instance requests
+
+1. `request_mgmt(action, data)` sends `POST` to Mgmt's `/_/api/instance/{action}` with `Authorization: Bearer` and the `event_push_token`, a JSON body and a 10-second timeout, and returns Mgmt's JSON answer.
+2. Mgmt answers 200 with `{"ok": true, "result": ...}`, or 409 with `{"ok": false, "error": code}`; a 401, any other status, a timeout or no connection raises `MgmtUnavailable`, which the calling function returns as `mgmt_unavailable`.
+3. The actions are Mgmt's (`mb-5-mgmt` f-071, f-078): `domain_records` (f-003 `request_domain_records`), `help_message`, `list_tickets`, `get_ticket`, `ticket_reply` (f-007). `data` follows rule 7: a Help message carries its sender's name, email address and role, as f-007 rule 2 names.
+4. A request is not queued: the calling feature decides what happens when Mgmt cannot be reached (scope rule 9).
+5. Mgmt knows the calling instance by the token's hash (rule 6) and answers `list_tickets`, `get_ticket` and `ticket_reply` only for that instance's tickets; the instance filters by user (f-007 rule 6).
+
+### 1.4 The error threshold
+
+1. A background task failure writes `error_log` and pushes `task_failed` with the task name.
+2. An unhandled server error writes `error_log` with its place (module and function). When the same place has 5 rows within 15 minutes, `error_threshold` is pushed with the place and the count; the same place is pushed again at most once an hour.
+
+### 1.5 The heartbeat
+
+1. `send_heartbeat` runs every 15 minutes and sends to `POST /_/api/events/receive` with kind `heartbeat`:
+
+| Field | From |
+|---|---|
+| `release` | The release tag of the running image |
+| `schema_fingerprint` | A SHA-256 of the instance's table names and columns |
+| `errors_15m`, `task_failures_15m` | `error_log` |
+| `tasks_running` | The background tasks running now |
+| `database_size` | PostgreSQL's size of the client's database |
+| `ai_spend_month` | f-022's metering ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)) |
+| `last_active` | f-001 `latest_team_sign_in` |
+| `events_waiting`, `events_dropped` | `mgmt_outbox` |
+| `account_state` | `config` |
+
+2. Once per local day, when `usage_last_sent` is not today, the heartbeat also carries `usage`: each figure registered with `register_usage(name, fn)`, for example email volume (f-018), last booking date (f-031), active members (mb-2-subs f-050) or order volume (f-033); then `usage_last_sent` is set.
+3. If Mgmt cannot be reached the heartbeat is not queued; the next one carries the current figures.
+
+## 2. Server functions
+
+No server function is callable from the browser. Server-only:
+
+| Function | Used by | Does |
+|---|---|---|
+| `register_management_action(name, fn)` | Every feature Mgmt calls | 1.1 step 3 |
+| `push_event(kind, data)` | f-001, f-002, f-003, f-009 and every feature that tells Mgmt something | 1.2 |
+| `register_usage(name, fn)` | Every feature with a usage figure | 1.5 step 2 |
+| `request_mgmt(action, data)` | f-003, f-007 | 1.3 |
+| `send_outbox`, `send_heartbeat` | Background task; scheduled task every 15 minutes | 1.2, 1.5 |
+| `is_suspended()` | f-013's suspended state, every layout | Reads `account_state` |
+
+## 3. Data flow
+
+| Table | Read | Written |
+|---|---|---|
+| `mgmt_outbox` | `send_outbox`, `send_heartbeat` | `push_event`, `send_outbox` |
+| `config` (f-004): `account_state`, `usage_last_sent` | `status`, `is_suspended`, `send_heartbeat` | `suspend`, `unsuspend`, `send_heartbeat` |
+| `error_log` (`authoritative-schema`) | 1.4, `send_heartbeat` | 1.4 |
+| `activity_log` (f-001) | — | `mgmt_call`, `mgmt_call_refused` |
+
+## 4. Integrations
+
+Mgmt only: its `/_/api/events/receive` endpoint for events and heartbeats (`mb-5-mgmt` f-073), and its `/_/api/instance/{action}` endpoint for instance requests (f-071, f-078).
+
+## 5. Security
+
+- **Two tokens per instance:** `mgmt_bearer_token` (Mgmt to the instance) and `event_push_token` (the instance to Mgmt), held as platform credentials in the settings file (f-002), each unique to the instance, so one instance's tokens reach no other.
+- **Constant-time comparison**, a refused call audited and rate limited, TLS only.
+- **Content:** rule 7, checked by `push_event` and by test.
+
+## 6. Text and languages
+
+f-012 has no screen. The suspended state's wording is f-013's.
