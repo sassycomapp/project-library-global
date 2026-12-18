@@ -1,7 +1,7 @@
 ---
 title: "spec-integration"
 doc-id: "mb-a1d9a710"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz — Integration Specification
 
@@ -58,26 +58,13 @@ MX record on the client's domain → SES → the client's S3 prefix → SNS → 
 
 ### 2.4 Events and Unsubscribe
 
-- SES reports deliveries, bounces, complaints, opens and clicks through SNS to `[base_url]/_/api/email/events`.
+- SES reports deliveries, bounces, complaints and clicks through SNS to `[base_url]/_/api/email/events`.
 - A hard bounce or a complaint adds the address to the suppression list; no email is sent to a suppressed address.
 - Every marketing email carries an unsubscribe link to `[base_url]/_/api/email/unsubscribe` and the `List-Unsubscribe` and `List-Unsubscribe-Post` headers.
 
 ### 2.5 Marketing Email
 
-**Campaign types:**
-- **Sequences** — automated email sequences triggered by events (new client welcome, appointment follow-up, re-engagement, referral request)
-- **Broadcasts** — one-time email announcements sent to selected segments
-
-**Integration pattern:**
-1. The application's campaign tables hold the campaign and its enrolled contacts
-2. An hourly background task sends the next email of each enrolment through SES
-3. Opens and clicks arrive as SES events (2.4)
-4. Unsubscribes are handled automatically (2.4)
-
-**Error handling:**
-- Throttling → skip contact, retry on next hourly run
-- API errors → log to `error_log`, continue with next contact
-- Maximum 3 retries per contact per campaign run
+Designed in [[[default:shared-features/shared-f-019/scope]]](C:/dev/project-library-global/shared-features/shared-f-019/scope.md).
 
 ### 2.6 Volume and Reputation Limits
 
@@ -192,7 +179,7 @@ separate stream appropriate to its purpose:
 
 **Tier 3 additional requirements:**
 - Unsubscribe management per contact
-- Open and click tracking
+- Click tracking; no open tracking
 - Campaign performance reporting
 - Separation from transactional stream (marketing failures do not block transactional delivery)
 

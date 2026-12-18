@@ -32,7 +32,7 @@ An outside email-and-CRM product per client means a second account the client mu
 | Received email | MX record on the client's domain → SES → the client's S3 prefix → SNS → the instance's `/_/api/email/inbound` |
 | Transactional and marketing email | SES API from the instance's email service module |
 | System email (sign-in, password reset) | Anvil's Users service, Custom Mail Server: `email-smtp.eu-west-1.amazonaws.com`, port `587` (STARTTLS) |
-| Deliveries, bounces, complaints, opens, clicks | SES → SNS → the instance's `/_/api/email/events` (Webhook Architecture) |
+| Deliveries, bounces, complaints, clicks | SES → SNS → the instance's `/_/api/email/events` (Webhook Architecture) |
 | Unsubscribe | The instance's `/_/api/email/unsubscribe` |
 
 ### DNS records on the client's domain

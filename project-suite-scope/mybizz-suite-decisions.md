@@ -323,3 +323,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-016 rules 11 and 12; f-017 rules 1 to 3; the `deals` table.
 
 **Answer:** 2026-12-18. One board. Every sale is a lead on f-016's board, from enquiry to won or lost; f-017 keeps companies and quotes.
+
+## 31. Email open tracking
+
+**Question:** the feature lists promise open and click tracking for marketing email; the ICO treats the tracking pixel that detects opens as needing the recipient's consent under PECR, and Apple Mail Privacy Protection opens every email automatically, so open figures are unreliable. Does Mybizz track opens?
+
+**Recommended:** clicks only: no open tracking; campaign figures show sent, delivered, clicks, unsubscribes, conversions and revenue.
+
+**Settles:** f-019 rule 9; f-018 specification 1.1 and 1.4; the `opens` columns.
+
+**Answer:** 2026-12-18. Clicks only. No marketing email carries an open-tracking pixel.

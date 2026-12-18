@@ -48,7 +48,7 @@ None is permitted. Stripe is the only payment webhook source.
 
 **URLs:**
 - `[base_url]/_/api/email/inbound` — a received email, stored by SES in the client's S3 prefix
-- `[base_url]/_/api/email/events` — delivery, bounce, complaint, open and click events
+- `[base_url]/_/api/email/events` — delivery, bounce, complaint and click events
 - `[base_url]/_/api/email/unsubscribe` — the unsubscribe link in marketing email (signed link, no SNS)
 
 **Method:** POST (unsubscribe: GET and POST)

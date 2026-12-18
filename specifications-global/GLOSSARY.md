@@ -128,7 +128,7 @@ One execution of an automation rule for one triggering event — one run per rul
 _Avoid_: job, execution.
 
 **Campaign**:
-An email campaign of one of two kinds: a sequence (a series of emails sent over days to each contact in it) or a broadcast (one email to many); draft, scheduled, active, paused or completed; sent to a segment, or to every contact that has not opted out; opens, clicks, unsubscribes and revenue tracked.
+An email campaign of one of two kinds: a sequence (a series of emails sent over days to each contact in it) or a broadcast (one email to many); draft, scheduled, active, paused or completed; sent to a segment, or to every contact that has not opted out; clicks, unsubscribes, conversions and revenue tracked; opens are not.
 _Avoid_: newsletter (a broadcast is the term), drip.
 
 **Enrolment**:

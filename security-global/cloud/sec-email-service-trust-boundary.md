@@ -1,13 +1,13 @@
 ---
 title: "sec-email-service-trust-boundary"
 doc-id: "mb-c25dc5f1"
-updated: "2026-12-16"
+updated: "2026-12-18"
 ---
 # Email Service Trust Boundary
 
 ## Applicable Threat
 
-Amazon SES is the single email service of every Mybizz application, for every email sent and received, per [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md). SES reports received email, deliveries, bounces, complaints, opens and clicks to the instance through Amazon SNS, and marketing email carries an unsubscribe link, per [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) §2.4. A forged notification or a forged unsubscribe could falsely suppress a real contact, falsify engagement data, or plant a false email in the shared inbox. Every client sends through Mybizz's one SES account, so one client's bad mailing list could also lead Amazon to review or pause the whole account, stopping every client's email.
+Amazon SES is the single email service of every Mybizz application, for every email sent and received, per [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md). SES reports received email, deliveries, bounces, complaints and clicks to the instance through Amazon SNS, and marketing email carries an unsubscribe link, per [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) §2.4. A forged notification or a forged unsubscribe could falsely suppress a real contact, falsify engagement data, or plant a false email in the shared inbox. Every client sends through Mybizz's one SES account, so one client's bad mailing list could also lead Amazon to review or pause the whole account, stopping every client's email.
 
 ## Security Requirement
 

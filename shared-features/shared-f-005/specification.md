@@ -1,6 +1,6 @@
 ---
 title: "shared-f-005-specification"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-80220979"
 ---
 # shared-f-005 — Specification
@@ -64,7 +64,7 @@ The order of the table is the order on the dashboard. ✔: the product has the c
 |---|---|---|---|
 | `revenue_by_service` | Bookings, completion rate and, where the product takes payments, revenue by service | f-031.1 | mb-1-fda, mb-2-subs, mb-3-cs |
 | `revenue_by_practitioner` | Bookings and, where the product takes payments, revenue by practitioner | f-031.1 | mb-1-fda, mb-2-subs, mb-3-cs |
-| `marketing_return` | Revenue against sends, opens and clicks per campaign and landing page; top lead sources by revenue | f-019, f-028 | mb-2-subs, mb-3-cs, mb-4-ecom |
+| `marketing_return` | Revenue against sends and clicks per campaign and landing page; top lead sources by revenue | f-019, f-028 | mb-2-subs, mb-3-cs, mb-4-ecom |
 | `channels` | Enquiries, response times and outcomes per channel | f-048 | All |
 | `team_activity` | Actions per team member | f-001 | All |
 | `product_performance` | Sales, returns, views and cart additions per product | `mb-4-ecom-f-005-a` | mb-4-ecom |

@@ -13,13 +13,13 @@ Rule numbers are those of `scope.md`.
 
 1. `find_or_create_contact(email, phone, first_name, last_name, source, consent)` is the only way a feature reaches a contact for a person. It normalises the email address (trimmed, lowercase) and the telephone number (E.164, using the business country when no country code is given), looks for a match on email, then on telephone, and creates a contact with the next `C-{number}` from `contact_counter` inside a transaction when none matches.
 2. On a match it fills only the empty fields; a different name or address given later is recorded on the timeline as an `update_suggested` event for a team member to apply.
-3. It writes `contact_created` or nothing to the timeline, and returns the contact.
+3. It writes `contact_created` or nothing to the timeline, calls f-019's `sequence_event("contact_created", contact)` for a new contact where the product has f-019, and returns the contact.
 
 ### 1.2 Status, lifecycle and totals
 
 1. `add_contact_event` with type `booking`, `order`, `payment` or `membership` sets `status` from `lead` to `customer`.
-2. `record_contact_payment(contact, system_amount)` adds a payment, or subtracts a refund, in `total_spent`, `total_transactions` and `average_order_value`, in the same transaction as the payment (f-032).
-3. The scheduled task `update_lifecycle_stages` runs every hour in UTC (Anvil schedules run in UTC) and acts once per local date, at the business's local 02:00 or later, when `config.lifecycle_last_run` (f-004) is not that date; it sets `lifecycle_stage` for every customer as rule 3 sets out and refreshes every segment's `contact_count`, then sets `lifecycle_last_run`.
+2. `record_contact_payment(contact, system_amount)` adds a payment, or subtracts a refund, in `total_spent`, `total_transactions` and `average_order_value`, in the same transaction as the payment (f-032); for a payment, where the product has f-019, it then calls `sequence_event("payment_received", contact)`.
+3. The scheduled task `update_lifecycle_stages` runs every hour in UTC (Anvil schedules run in UTC) and acts once per local date, at the business's local 02:00 or later, when `config.lifecycle_last_run` (f-004) is not that date; it sets `lifecycle_stage` for every customer as rule 3 sets out, calls f-019's `sequence_event("customer_lapsed", contact)` for each customer newly `at_risk` where the product has f-019, refreshes every segment's `contact_count`, then sets `lifecycle_last_run`.
 
 ### 1.3 The timeline
 
