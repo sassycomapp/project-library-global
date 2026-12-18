@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-schema"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-9b513ecc"
 ---
 # shared-f-031 — Schema
@@ -37,9 +37,10 @@ The service catalogue (f-054).
 | `no_show_forfeit_deposit` | bool | Default True |
 | `payment_terms_days` | number | For `invoice`; empty = `business_profile.default_payment_terms_days` |
 | `intake_schema_id` | link → booking_metadata_schemas | Intake form; empty = none |
-| `images` | simpleObject | List of image addresses |
-| `video_url` | string | Empty hides the video |
-| `video_type` | string | `youtube` / `vimeo` / `dailymotion` / `direct` |
+| `min_notice_hours` | number | Default 2 |
+| `max_days_ahead` | number | Default 90 |
+| `images` | links → files | Images of the media library (f-029) |
+| `video_url` | string | Empty hides the video (f-029) |
 | `is_active` | bool | Only active services are public |
 | `from_price` | string | Price text as the client approves it, e.g. "from £300" |
 | `delivery_expectation` | string | |
@@ -118,10 +119,13 @@ Appointments and group places (f-031).
 | `payment_option` | string | `none` (no charge: Mybizz-FDA meetings and free consultations) / `full` / `deposit` / `on_the_day` / `invoice` / `package` / `membership` (Mybizz-Subs booking allowance) |
 | `deposit_amount` | number | For `deposit`, in `currency` |
 | `payment_status` | string | `none` / `unpaid` / `deposit_paid` / `paid` / `pay_on_day` / `invoiced` / `package` / `membership` / `refunded` |
-| `hold_expires_at` | datetime | For `pending`: 15 minutes after creation |
+| `hold_expires_at` | datetime | For `pending`: 30 minutes after creation |
 | `special_requests` | string | |
 | `metadata` | simpleObject | Intake form answers |
 | `source` | string | Where the customer came from (blog, landing page, social, direct) |
+| `source_detail` | simpleObject | `utm_source`, `utm_medium`, `utm_campaign` and referrer (f-020 rule 2) |
+| `manage_token_hash` | string | Hash of the manage link's token (specification 1.6) |
+| `needs_attention` | bool | Set when the Google event was moved or deleted (specification 1.8 step 4) |
 | `reminder_24h_sent_at` | datetime | Set when sent, so it is sent once |
 | `reminder_1h_sent_at` | datetime | Set when sent |
 | `cancelled_at` | datetime | |
@@ -132,7 +136,7 @@ Appointments and group places (f-031).
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
 
-Status lifecycle: `DESIGN.md`, Booking Status Lifecycle.
+Status lifecycle: specification 1.5.
 
 ### `service_performance`
 Figures per service per day, written through f-005's summary task.
@@ -190,6 +194,7 @@ Sessions of a group service (f-031, UF-07).
 | `end_datetime` | datetime | |
 | `place_limit` | number | |
 | `places_taken` | number | Updated in the same call as each booking and cancellation |
+| `series_key` | string | Shared by the sessions of one weekly series |
 | `location` | string | For an in-person session |
 | `call_link` | string | For an online session |
 | `status` | string | `scheduled` / `completed` / `cancelled` |

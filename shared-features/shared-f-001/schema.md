@@ -52,6 +52,7 @@ Every user: team members and Customers with a portal account. Extends the Anvil 
 | `is_practitioner` | bool | Delivers services and has a calendar (f-031) |
 | `photo` | media | Practitioner photo, shown in the booking flow (f-031) |
 | `specialisations` | string | Practitioner specialisations, shown in the booking flow (f-031) |
+| `meeting_link` | string | The practitioner's own video meeting address, used when no Google Calendar is connected (f-031) |
 | `is_demo_visitor` | bool | A demo app sign-in, removed at the nightly reset (f-014) |
 | `language` | string | Screen language code, default `en` (f-006) |
 | `voice_answers` | string | `text` / `voice` / `both`, default `both` (f-023) |

@@ -1,0 +1,143 @@
+---
+title: "shared-f-031-specification"
+updated: "2026-12-18"
+doc-id: "mb-a4d19245"
+---
+# shared-f-031 — Specification
+
+Rule numbers are those of `scope.md`. Times are stored in UTC and computed in the business time zone (`business_profile.timezone`, f-004).
+
+## 1. Behaviour
+
+### 1.1 Set-up
+
+1. Services → each service sets its duration, price, practitioners, meeting types, buffers, travel time, required room or equipment, group flag, payment option and cancellation terms, intake form, minimum notice (`min_notice_hours`, default 2) and booking window (`max_days_ahead`, default 90). Its images come from the media library (f-029); its video address shows through f-029's component. The `service_description` assist (f-022) writes the description.
+2. Settings → Hours sets the business's opening hours (`availability_rules` with no practitioner) and closures; each practitioner's weekly hours and exceptions are set by the Owner or Manager, or by the practitioner for their own.
+3. A practitioner is a user with `is_practitioner` (f-001), with photo, specialisations and `meeting_link`.
+
+### 1.2 Free times
+
+1. `get_free_times(service, practitioner_or_any, date_from, date_to, places)` returns start times on the quarter hour that satisfy rule 1, for at most 31 days per call. For `at_customer` it reserves the service's travel time before and after; for a group service it returns the sessions with places left instead.
+2. Busy time comes from: confirmed and pending bookings with their buffers and travel times, availability exceptions, the business's closures, and the practitioner's Google busy times (1.8).
+3. With "any available", a time is free when at least one practitioner who delivers the service is free; at booking, the free practitioner with the fewest bookings that day is chosen, then by name.
+4. The public booking page shows times in the visitor's own time zone, named, with a switch to the business's; in-person meetings show the business's time zone.
+
+### 1.3 Booking
+
+1. The flow: service → practitioner or "any available" → time (or session and places) → meeting type (and address for `at_customer`) → details (name, email, phone; pre-filled for a signed-in customer) → intake form when the service has one → notes → the payment option, with the alternatives of the price rules (1.10) → the f-026 acceptance box → confirm.
+2. `create_booking(...)` runs in one transaction: re-checks the slot, practitioner, resource and places (rule 4); on a clash returns `slot_taken` with the nearest free times; creates or updates the contact (f-016 `register_contact_link`, `add_contact_event`); records the source and the `utm_*` values from the page (f-020 rule 2, f-028), and `lead_id` when the booking follows a lead; calls f-026 `record_acceptance`; creates the booking with `booking_number` `BK-{year}-{sequence}`; for a group booking adds the places to `places_taken`.
+3. The meeting link: for `video`, a Google Meet link is created with the calendar event when the practitioner's calendar is connected (1.8), else the practitioner's `meeting_link`; a video booking with neither is refused at set-up, since the service cannot offer `video` to that practitioner.
+4. A booking with nothing to pay now is `confirmed` at once (rule 6). For `full` or `deposit`, the booking is `pending` with `hold_expires_at` 30 minutes ahead, and f-032 creates a Stripe Checkout Session for the amount with `expires_at` equal to `hold_expires_at`, embedded in the booking page so the flow has no outside redirect; the emailed payment link is that same session, so it ends with the hold.
+5. On confirmation: the confirmation email (f-018 transactional) with the `.ics` invite, the manage link, the call link or address, and "Create your account" when the contact has no Customer account (f-025 specification 1.1 step 1); the event `booking_confirmed` (f-021); for Mybizz-FDA, the lead moves to `meeting_booked` (`mb-1-fda-f-016-a`).
+6. The booking voice form is registered with f-023 `register_voice_form("booking", …)`; the team books by the same `create_booking`, with the acceptance box left out for bookings made by the team.
+
+### 1.4 Payment at booking (f-031.5)
+
+1. `full`: the price is paid at Checkout; `deposit`: the deposit is paid and the balance is invoiced at completion; `on_the_day`: invoiced at completion; `invoice`: an invoice with the service's payment terms is issued at booking (f-032).
+2. f-032 calls `on_booking_paid(booking, payment)`: in one transaction the booking becomes `confirmed` and `payment_status` `paid` or `deposit_paid`. A payment that arrives after the hold released the booking confirms it only when the slot, practitioner, resource and places are all still free; otherwise f-032 refunds it in full and the customer and the Owner are told.
+3. The task `release_expired_holds` runs every 5 minutes and cancels each `pending` booking whose hold has expired, freeing its time, resource and places; f-032's `checkout.session.expired` webhook releases the booking at once. The late-payment re-check of step 2 stays for the rare payment completed in the last moment before expiry.
+
+### 1.5 Statuses
+
+| From | To | When |
+|---|---|---|
+| `pending` | `confirmed` | Payment succeeds, or the team confirms |
+| `pending` | `cancelled` | The hold expires, or it is cancelled |
+| `confirmed` | `completed` | The team marks it; f-032 invoices `on_the_day` or the deposit balance; event `booking_completed` |
+| `confirmed` | `no_show` | The team marks it; recorded on the contact; event `booking_no_show` |
+| `confirmed` | `cancelled` | Cancelled by the customer or the business |
+| `cancelled` | `confirmed` | Only the late payment of 1.4 step 2 |
+
+`completed` and `no_show` are final. `booking_completed` is fired with the booking's id as the occurrence and `fields` `service_name`, `team_member_id` and `service_id`, for f-021's follow-up and f-024's review request (f-021 rule 5, f-024 specification 1.1).
+
+### 1.6 Reschedule and cancel
+
+1. The manage link `/booking/{token}` carries a random token stored only as `manage_token_hash`; it is valid until the booking's start. Calls count against `check_rate("booking_manage:"+IP hash, 20, 1 hour)` (f-009).
+2. The customer reschedules or cancels there or in the portal's My Bookings until `free_cancel_hours` before the start; after it the page shows the business's contact details. A reschedule moves the booking in one transaction with the checks of rule 4 and sends a new invite.
+3. Cancellation: the slot, resource and places are freed; refunds follow rule 9 through f-032 `refund_payment`; a package session returns to the balance within the window (f-056); event `booking_cancelled`; an updated invite cancels the calendar entry.
+4. The business cancels or reschedules from the booking at any time, with a full refund of anything paid.
+
+### 1.7 Reminders
+
+The task `send_booking_reminders` runs every 15 minutes and sends, once each, the 24-hour and 1-hour reminders of every confirmed booking, with the call link or address and the manage link; `reminder_24h_sent_at` and `reminder_1h_sent_at` record them.
+
+### 1.8 Google Calendar (f-031.2)
+
+1. Settings → My calendar connects the signed-in team member's Google Calendar through one Mybizz-owned Google Cloud OAuth client, verified by Google for the scopes `calendar.freebusy` and `calendar.events`, whose consent screen links the Mybizz privacy notice (`mybizz.live/privacy.html`). The client id and secret are delivered to each instance's Vault by Mgmt (`mb-5-mgmt` f-074).
+   - The instance sends the team member to Google with a signed `state`: the instance address, the user, a nonce and a 10-minute expiry, signed with HMAC by a key Mgmt and that instance share.
+   - Google returns to the one fixed redirect `https://connect.mybizz.live/google/callback`, a stateless relay served by Mgmt. It checks the signature and expiry and forwards the code and `state` to that instance's `connect_calendar` by POST; it stores nothing and never sees a token. A `state` that fails is refused.
+   - The instance checks the `state` again (signature, expiry, user, unused nonce), exchanges the code for the tokens with the relay's address as `redirect_uri`, and stores the refresh token in the Vault (f-002).
+   - The watch endpoint of step 4 stays on the instance's own domain.
+2. Free times subtract the free/busy answer for the period asked, cached for 5 minutes.
+3. Each booking of the team member is written as an event (`google_event_id`), with a Meet link for video meetings; reschedule moves it and cancellation deletes it.
+4. A watch channel per connection, renewed before `watch_expires_at`, reports changes; a deleted or moved Mybizz event is fetched by `sync_token`, and the booking is flagged for the team member to reschedule or cancel. Nothing else from the calendar is read.
+5. Disconnect revokes the token and removes the Vault entry. A failed token marks the connection disconnected and alerts the team member (f-005).
+
+### 1.9 Group sessions, resources and recurring bookings
+
+1. Group sessions (f-031.3): Services → a group service → add a session, or a weekly series until a date (`series_key` shared). Cancelling a session cancels its bookings with full refunds and tells each customer. f-031 registers the session booking route `/services/:slug/sessions` with f-027 `register_public_page` and offers open sessions to f-028's Event Registration template through `open_group_sessions(service)`.
+2. Resources (f-031.4): Services → Resources lists rooms and equipment; a service's `required_resources` makes a time free only when one of them is free; the booking reserves it.
+3. Recurring bookings (f-031.6): after a confirmed appointment the customer or the team may repeat it weekly, every two weeks or monthly until a date or for up to 12 months ahead; `recurring_series` holds the pattern; each occurrence is a booking created in one transaction; occurrences that clash are listed to be moved. Cancelling the series cancels its future occurrences.
+
+### 1.10 Price rules
+
+`register_booking_price_rule(key, feature, fn)` is called at start-up by product features; `fn(contact, service, places)` returns an alternative (`package` with the package, `membership` with the remaining allowance) or nothing. The booking page offers each alternative beside the service's own option; a chosen alternative sets `payment_option` and `payment_status` to it.
+
+### 1.11 The calendar
+
+1. Sales & Operations → Bookings → Calendar shows month, week (seven days across, times down) and day views, with practitioner and resource filters, and a status legend.
+2. `get_calendar_items(start, end, practitioner, resource, show_cancelled)` returns only the bookings, sessions and blocked periods of the visible period, as plain items with a status and never a colour; for Staff the practitioner is always the signed-in user. The open calendar refreshes every 60 seconds.
+3. Selecting a booking opens it; selecting an empty slot starts a booking with the practitioner, date and time filled in (Owner, Manager, Admin).
+4. The colours come from the status tokens of `DESIGN.md` (f-010); each product's forms are built by `mb-form-builder`.
+
+### 1.12 Figures, registrations and sample rows
+
+1. `register_summary("f-031", summarise_bookings, …)` writes `service_performance` and `practitioner_performance` per day (f-005); revenue is filled only where the product takes payments.
+2. `register_usage("last_booking_date", …)` (f-012).
+3. f-031 registers with f-023 the voice questions (today's and tomorrow's schedule), the booking voice form, the insights `busiest_days` and `popular_slots`, and today's bookings in the briefing; with f-022 the assists `service_description` and `booking_insights`; with f-025 My Bookings (`register_portal_section("my_bookings", …)`, upcoming bookings as its summary); with f-021 the events `booking_confirmed`, `booking_completed`, `booking_no_show` and `booking_cancelled`; with f-029 its image places (`services.images`); with f-009 `bookings` (found through the contact; erase mode removes `special_requests`, `customer_address` and intake answers and keeps the booking for the accounts).
+4. Every read leaves out sample rows outside demo mode (f-015 `is_sample`), and the reminders and figures skip them.
+
+## 2. Server functions
+
+| Function | Roles | Inputs | Result | Errors |
+|---|---|---|---|---|
+| `get_free_times` | Anyone | Service, practitioner, dates, places | Times or sessions | `invalid` |
+| `create_booking` | Anyone; team members for others | Booking fields | Booking, checkout | `slot_taken`, `invalid`, `acceptance_required` |
+| `get_booking_by_token`, `reschedule_by_token`, `cancel_by_token` | Anyone with the link | Token, time | Booking | `not_found`, `window_passed`, `slot_taken`, `rate_limited` |
+| `confirm_booking`, `complete_booking`, `mark_no_show`, `cancel_booking`, `reschedule_booking` | Owner, Manager, Admin; Staff for their own | Booking | Booking | `invalid_status`, `slot_taken` |
+| `get_calendar_items` | Team members | Period, filters | Items | — |
+| `save_service`, `save_availability`, `save_exception`, `save_resource`, `save_group_session` | Owner, Manager; practitioners for their own hours | Fields | Row | `invalid` |
+| `create_recurring_series`, `cancel_recurring_series` | Customer for their own; team members | Booking, pattern, end | Series, clashes | `invalid` |
+| `connect_calendar`, `disconnect_calendar` | The team member | OAuth code | Connection | `oauth_failed` |
+| `open_group_sessions` | Anyone | Service | Sessions with places left | — |
+
+Server-only: `on_booking_paid` (f-032), `register_booking_price_rule`, the tasks `release_expired_holds` (every 5 minutes), `send_booking_reminders` (every 15 minutes), `renew_calendar_watches` (daily), and the Google watch endpoint.
+
+## 3. Data flow
+
+| Data | Read | Written |
+|---|---|---|
+| `services`, `availability_rules`, `availability_exceptions`, `resources`, `group_sessions` | Free times, booking page, calendar | Set-up screens |
+| `bookings`, `recurring_series` | Calendar, portal, manage page, figures | Booking, statuses, tasks |
+| `calendar_connections`, the Vault | Free times, event writing | Connect, sync |
+| `service_performance`, `practitioner_performance` | f-005 | f-005 summary task |
+
+## 4. Integrations
+
+| Service | Use | On failure |
+|---|---|---|
+| Google OAuth through the Mybizz relay `connect.mybizz.live` (Mgmt) | Connecting a calendar (1.8 step 1) | Connecting fails with `oauth_failed`; bookings go on without the sync |
+| Google Calendar API | Free/busy, events, Meet links, watch | Free times are computed without busy times for that member, and the member is alerted; event writes are retried |
+| Stripe Checkout (through f-032) | Payment at booking | The hold and the emailed payment link remain |
+| Amazon SES (through f-018) | Confirmations, invites, reminders | Retried by f-018 |
+
+## 5. Security
+
+- Every team function checks the role on the server; Staff are limited to their own bookings in every function, the calendar included.
+- Manage tokens are random, stored only as a hash, valid until the start, and rate-limited.
+- Google tokens are in the Vault; the sync reads free/busy and its own events only. The OAuth `state` is signed, expires in 10 minutes and is used once; the relay holds no data.
+- Money and time logic run on the server only.
+
+## 6. Text and languages
+
+Emails, invites and the manage page are in the customer's own language when the customer has an account, else in the business language (decision 26). Service texts are in the business language. Fixed texts exist in the five languages.
