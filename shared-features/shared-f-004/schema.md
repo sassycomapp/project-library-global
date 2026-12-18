@@ -106,6 +106,7 @@ Settings kept as keys (scope rules 11 to 13).
 | `invoice_sequence` | sequence | Last invoice number used this year: `{"year": 2026, "last": 41}` | f-032 |
 | `quote_sequence` | sequence | As above, for `QT-` numbers | f-017 |
 | `quote_valid_days` | invoicing | number; default 30; a new quote's validity | f-017 |
+| `review_requests_on` | features | bool; default true; review requests after the product's events | f-024 |
 | `booking_sequence` | sequence | As above, for `BK-` numbers | f-031 |
 | `order_sequence` | sequence | As above, for `ORD-` numbers | f-040 |
 | `r2_bucket` | integration | Bucket name and endpoint; the keys are platform credentials (f-002) | f-008 |

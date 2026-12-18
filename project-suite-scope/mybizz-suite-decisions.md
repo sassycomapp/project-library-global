@@ -333,3 +333,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-019 rule 9; f-018 specification 1.1 and 1.4; the `opens` columns.
 
 **Answer:** 2026-12-18. Clicks only. No marketing email carries an open-tracking pixel.
+
+## 32. Who decides which reviews are published
+
+**Question:** every product document says the client approves each review before it shows; consumer law in the UK (Digital Markets, Competition and Consumers Act 2024) and the EU forbids a business to publish reviews misleadingly, for example by hiding the negative ones. Does Mybizz limit why a client may decline a review?
+
+**Recommended:** decline only for a stated reason, never for a low rating, with the true average shown.
+
+**Settles:** f-024 rules 5 and 6; the review approval screen.
+
+**Answer:** 2026-12-18. The client approves or declines each review for any reason. Mybizz provides the tool and neither checks nor limits that choice; the client is responsible for following the review law of its own market.

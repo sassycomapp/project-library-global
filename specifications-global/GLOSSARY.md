@@ -175,8 +175,12 @@ _Avoid_: web form (the channel name of the message), contact form.
 A landing page template (f-028) where a visitor registers for a group session; the template name is `event_registration`.
 _Avoid_: event (an event is out of scope), booking.
 
+**Review**:
+A customer's star rating from 1 to 5 and optional comment, given after a review request; shown on the public website once the client approves it (f-024).
+_Avoid_: testimonial, feedback.
+
 **Testimonial**:
-A recommendation the client types in itself, shown on the public website when the client approves it.
+A recommendation the client types in itself, shown on the public website as provided by the business (f-024).
 _Avoid_: quote, review.
 
 ### Content and legal

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-024-schema"
-updated: "2026-12-16"
+updated: "2026-12-18"
 doc-id: "mb-6f72de3a"
 ---
 # shared-f-024 — Schema
@@ -8,19 +8,25 @@ doc-id: "mb-6f72de3a"
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
 ## `reviews`
-Customer reviews (f-024).
+Customer reviews (f-024.1).
 
 | Column | Type | Notes |
 |---|---|---|
 | `contact_id` | link → contacts | |
-| `booking_id` | link → bookings | |
-| `practitioner_id` | link → users | |
-| `service_id` | link → services | |
-| `request_token` | string | Unique; public address `/review/{token}` |
+| `trigger_reference` | string | Unique; `{event}:{occurrence_id}` (specification 1.1 step 2) |
+| `related_type` | string | `booking` / `membership` / `order` |
+| `related_id` | string | The row the review is about |
+| `subject` | string | The service, class or product name at the time |
+| `team_member_id` | link → users | Optional; who delivered the service |
+| `token_hash` | string | SHA-256 of the review link's token; cleared once used |
+| `token_expires_at` | datetime | |
 | `rating` | number | `1` to `5` |
-| `comment` | string | |
-| `status` | string | `requested` / `awaiting_approval` / `approved` / `declined`; only `approved` can be public |
+| `comment` | string | Up to 2,000 characters |
+| `language` | string | The language the review was written in |
+| `status` | string | `requested` / `not_sent` / `awaiting_approval` / `approved` / `declined`; only `approved` can be public |
 | `show_on_homepage` | bool | |
+| `homepage_order` | number | |
+| `request_due_at` | datetime | |
 | `requested_at` | datetime | |
 | `submitted_at` | datetime | |
 | `approved_at` | datetime | |
@@ -29,7 +35,7 @@ Customer reviews (f-024).
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ## `testimonials`
-Testimonials typed in by the business (f-024).
+Testimonials typed in by the business (f-024.2).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -38,7 +44,7 @@ Testimonials typed in by the business (f-024).
 | `rating` | number | `1` to `5`; optional |
 | `photo` | media | Optional |
 | `show_on_homepage` | bool | |
-| `sort_order` | number | |
+| `homepage_order` | number | |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
