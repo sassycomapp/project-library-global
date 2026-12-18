@@ -172,7 +172,7 @@ The form a visitor uses to send the business a message, on the client's own webs
 _Avoid_: web form (the channel name of the message), contact form.
 
 **Event registration**:
-A landing page template (f-028) where a visitor registers for a group session; the template name is `event_registration`.
+A landing page template (f-028) where a visitor books a place in one group session, offered in products with group sessions (f-031.3); the template name is `event_registration`.
 _Avoid_: event (an event is out of scope), booking.
 
 **Review**:
