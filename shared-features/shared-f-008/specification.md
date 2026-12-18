@@ -13,7 +13,7 @@ Rule numbers are those of `scope.md`.
 
 | Folder | Holds | Written by |
 |---|---|---|
-| `backups/daily/{date}/` | The daily copy: one gzip JSON Lines file per table, the media files, and `manifest.json` | The nightly run; the pre-release copy |
+| `backups/daily/{date}/` | The daily copy: one gzip JSON Lines file per table, the media files except the media library's images (f-029), and `manifest.json` | The nightly run; the pre-release copy |
 | `backups/weekly/{date}/` | The Sunday copy, as above | The nightly run |
 | `history/{table}/{year}/{month}/` | Rows moved out of the tables, as JSON Lines | The nightly run |
 | `audit/{year}/{month}/` | `activity_log` rows older than 30 days | The nightly run (f-001) |
@@ -27,7 +27,7 @@ Rule numbers are those of `scope.md`.
 ### 1.2 The nightly run
 
 1. One scheduled task, `nightly_storage_run`, runs every hour in UTC. It acts when the business's local hour is 01 or later and `storage_runs` holds no nightly run for that local date, so a clock change never runs it twice or skips it. It never acts in an Enterprise test copy (f-011).
-2. **Backup:** every data table is written to `backups/daily/{date}/`, page by page, with the media files of its media columns; `manifest.json` lists each table's row count and the files' sizes, and is written last. On Sunday the same copy is written to `backups/weekly/{date}/`. Copies beyond the last 7 daily and 4 weekly are deleted once their lock has ended.
+2. **Backup:** every data table is written to `backups/daily/{date}/`, page by page, with the media files of its media columns; the `files` rows of `kind` `image` are copied without their media files, whose originals the client keeps (decision 33); `manifest.json` lists each table's row count and the files' sizes, and is written last. On Sunday the same copy is written to `backups/weekly/{date}/`. Copies beyond the last 7 daily and 4 weekly are deleted once their lock has ended.
 3. **History moves:** each move registered with `register_archive(table, age_days, folder, mode)` runs in turn. `mode` is `move` (write the rows to the folder, then delete them) or `body` (write the body to the folder, empty it, keep the row as the index). A row is deleted or emptied only after its write is confirmed.
 4. **History deletion:** objects in each registered folder, and raw payloads in `webhooks/` (7 years), older than their period in the bucket are deleted; the periods are those of the regulatory compliance baseline, named in the table below.
 5. The run writes one `storage_runs` row per step with its counts and outcome; a failed step is retried at the next hour, and its failure shows on the dashboard's errors card (f-005).
@@ -44,7 +44,7 @@ Registered moves:
 ### 1.3 Pre-release copy and restore
 
 1. Mgmt calls `pre_release_backup` through the management endpoint (f-012) before a release reaches the instance; it writes a copy as 1.2 step 2 and returns its manifest.
-2. Mgmt calls `restore_from_backup(copy, tables)`; the instance checks the copy's manifest, empties each chosen table and loads it from the copy in one background task, compares row counts with the manifest, applies again every erasure made since the copy (f-009 `reapply_erasures`), writes `data_restored` to the audit trail, and notifies the Owner.
+2. Mgmt calls `restore_from_backup(copy, tables)`; the instance checks the copy's manifest, empties each chosen table and loads it from the copy in one background task (for `files`, only the rows not of `kind` `image`, which stay as they are), compares row counts with the manifest, applies again every erasure made since the copy (f-009 `reapply_erasures`), writes `data_restored` to the audit trail, and notifies the Owner.
 
 ### 1.4 History view and export
 
@@ -94,7 +94,7 @@ Server-only functions:
 - **Locked copies:** no key can delete or overwrite a copy before its lock ends (test RL-18).
 - **Download:** an export's address is signed, expires after 24 hours and is shown only to the Owner.
 - **Audited:** every export, restore and exit export.
-- **Exit export:** it holds the decrypted Vault; the Owner is told to change those keys once the instance is closed (f-071).
+- **Exit export:** it holds the decrypted Vault; the Owner is told to change those keys once the instance is closed (f-071), and that the website's images are not in the export, since the client holds the originals (f-029 rule 4).
 
 ## 6. Text and languages
 

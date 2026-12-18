@@ -29,6 +29,7 @@ Mybizz is run by one person who does not watch supplier consoles. Every limit mu
 | Database query time | Under 1 second | None | 60 seconds per query | The query is cancelled and logged. |
 | Idle open transaction | None | None | 120 seconds | The database session is ended. |
 | Database size | 100 MB a year | 1 GiB | 2 GiB | Bulk imports are switched off for that client, and David is notified. |
+| Website images | About 200; about 600 for a shop | 80% of the limit | 500 images; 1,000 on Mybizz-Ecom; 3,000 on Enterprise | Uploads are refused until images are deleted or the client takes Enterprise; nothing stored is removed (f-029). |
 | Container memory | 1 GiB; 8 GiB, fixed, for an Enterprise client ([[[default:adr-global/adr-tiers-model\|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md), Enterprise) | At 80% use | 2 GiB container; 8 GiB for Enterprise | No further raise; David is notified. |
 | Marketing email | About 10,000 a month | 20,000 | 25,000 a month | Marketing sends pause until the next month. Booking, invoice and sign-in emails continue. |
 | All email | About 12,000 a month | 40,000 | 50,000 a month | All sending except sign-in email pauses until the next month; David is notified. |
@@ -42,6 +43,7 @@ Mybizz is run by one person who does not watch supplier consoles. Every limit mu
 
 4. **Mgmt measures every other limit.**
    - Database size arrives with each client container's heartbeat.
+   - Website images are counted by the instance itself at each upload (f-029).
    - Container memory comes from the provisioning runner's server report.
    - Email volumes come from each client's SES tenant; email reputation is enforced by the SES tenant reputation policy itself.
    - AI and voice spend is counted per request by Mgmt's AI and voice gateway (`mb-5-mgmt` f-079), which also holds the request rate.

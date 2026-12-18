@@ -1,7 +1,7 @@
 ---
 title: "authoritative-schema"
 doc-id: "mb-8b83e940"
-updated: "2026-12-16"
+updated: "2026-12-18"
 ---
 # Mybizz — Authoritative Database Schema
 
@@ -49,13 +49,21 @@ The rules every table of every Mybizz application follows, the column types, and
 The notification engine (`spec-mastertemplate-notification-system`) owns `notifications`, `user_preferences` and `delivery_logs`.
 
 ### `files`
-Files held by the instance: the media library, order briefs and deliveries.
+Files held by the instance: the website's images (the media library, f-029), order briefs and deliveries.
 
 | Column | Type | Notes |
 |---|---|---|
 | `path` | string | |
-| `file` | media | |
+| `file` | media | For an image, the web copy (f-029) |
 | `file_version` | string | |
+| `kind` | string | `image` / `brief` / `delivery` |
+| `alt_text` | string | Images: the alternative text |
+| `decorative` | bool | Images: shown with empty alternative text |
+| `thumbnail` | media | Images: the 400-pixel thumbnail |
+| `width` | number | Images: pixels |
+| `height` | number | Images: pixels |
+| `bytes` | number | |
+| `uploaded_by` | link → users | |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |

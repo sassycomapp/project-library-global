@@ -1,7 +1,7 @@
 ---
 title: "spec-deployment"
 doc-id: "mb-4a8a251d"
-updated: "2026-12-16"
+updated: "2026-12-18"
 ---
 # Mybizz — Deployment Specification
 
@@ -176,7 +176,7 @@ Mybizz's Anvil account holds Apps 1, 2, 3 and 5. Each Mybizz project's own Hetzn
 | One application server fails | The heartbeats of every client on that server stop; the runner stops reporting | Mgmt's **Rebuild server** action orders a new server and recreates each client's container from the release image; no data is lost | Two free places kept on every project's servers; Hetzner server backups |
 | Database primary fails | Database errors in heartbeats | Ubicloud promotes the standby automatically; clients are back within minutes | Standby from the first client |
 | Hetzner location outage | Every client's heartbeats stop; UptimeRobot reports Mgmt's status endpoint fault | **Rebuild server** for each server in Falkenstein (`fsn1`) | Release images in GitHub's registry; settings and keys in Mgmt's Vault |
-| Ubicloud service lost or account suspended | Database errors in every heartbeat | Mgmt's **Rebuild** action (section 10) | Locked R2 backup copies; the rebuild tested before the first paying client |
+| Ubicloud service lost or account suspended | Database errors in every heartbeat | Mgmt's **Rebuild** action (section 10); the website's images are not in the copies, so the Owner uploads them again from the originals (f-029 rule 4) | Locked R2 backup copies; the rebuild tested before the first paying client |
 | Account compromise | Unauthorized changes, unknown collaborators | Contact the provider's support; rotate all credentials; audit all instances; follow the project's incident response plan | Hardware security keys on every supplier account; scoped Hetzner and Ubicloud keys; the database firewall; locked nightly copies |
 
 ## 9. Rollback Trigger Thresholds

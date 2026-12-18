@@ -218,7 +218,7 @@ A visitor's remark on a blog post, shown only after the client approves it, wher
 _Avoid_: review, reply.
 
 **Media file**:
-A file the instance holds in the client's media library; the same home holds an order's brief and delivery files.
+A website image the instance holds in the client's media library (f-029); the client keeps the original. The same table holds an order's brief and delivery files.
 _Avoid_: upload, attachment (an email attachment is a message part).
 
 **Palette**:

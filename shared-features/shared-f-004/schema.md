@@ -36,10 +36,7 @@ One row: the client's business.
 | `social_linkedin` | string | |
 | `accreditations` | string | |
 | `google_maps_embed_url` | string | Map on Contact and in the footer; empty hides the map (f-027) |
-| `home_video_url` | string | Homepage video; empty hides the section (f-029) |
-| `home_video_type` | string | `youtube` / `vimeo` / `dailymotion` / `direct`, detected on save (f-029) |
 | `services_video_url` | string | Services page video; empty hides the section (f-029) |
-| `services_video_type` | string | As `home_video_type` (f-029) |
 | `palette` | string | `default` / `professional_blue` / `warm_coral` / `calm_teal` / `sophisticated_purple` / `sky_blue` / `forest_green` / `desert_rose`; default `professional_blue` (f-010) |
 | `palette_updated_at` | datetime | (f-010) |
 | `homepage_template` | string | The homepage layout; its values are set by the product's layouts feature (`mb-3-cs` f-058, `mb-2-subs` f-053, `mb-4-ecom` f-069) (f-027) |

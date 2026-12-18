@@ -17,7 +17,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.2 Sections and the homepage
 
-1. A page's content is `pages.components`: an ordered list of sections, each with its type, visibility and its editable elements keyed by element id. Section types: `hero`, `text`, `features` (up to 5 items), `showcase` (1 to 6 services or products, from the product's feature), `testimonials` (f-024 `get_homepage_testimonials`), `video`, `gallery` (f-029), `cta`, `map`, `contact` (the f-020.1 enquiry form).
+1. A page's content is `pages.components`: an ordered list of sections, each with its type, visibility and its editable elements keyed by element id. Section types: `hero`, `text`, `features` (up to 5 items), `showcase` (1 to 6 services or products, from the product's feature), `testimonials` (f-024 `get_homepage_testimonials`), `video`, `audio`, `gallery` (f-029), `cta`, `map`, `contact` (the f-020.1 enquiry form).
 2. The Home page's layout comes from `business_profile.homepage_template` (f-004), whose values and section orders are set by the product's layouts feature; changing the layout keeps every section's content.
 3. Content & Website → Pages → Homepage chooses the layout and switches optional sections on or off; content is edited on the page (1.3).
 4. A section whose content is empty is not shown to visitors.

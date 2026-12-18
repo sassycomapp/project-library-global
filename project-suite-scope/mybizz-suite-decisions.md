@@ -343,3 +343,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-024 rules 5 and 6; the review approval screen.
 
 **Answer:** 2026-12-18. The client approves or declines each review for any reason. Mybizz provides the tool and neither checks nor limits that choice; the client is responsible for following the review law of its own market.
+
+## 33. Where website media is kept, and how much
+
+**Question:** the f-029 media library holds the website's images. Do client media go to the client's Cloudflare storage with the nightly copies, and how many images does each client get?
+
+**Recommended:** 500 MB of images for every product, copied nightly.
+
+**Settles:** f-029; f-008 rule 3; the fair-use limits.
+
+**Answer:** 2026-12-18. Client media never go to the client's Cloudflare storage. The client keeps the originals in its own storage and loads an image into the website when required; videos and podcasts stay on their hosts (for example YouTube) and are shown by address. The limit is a realistic count of images, set from what the website, shop and blog actually display, following common practice: 500 images for Mybizz-CS and Mybizz-Subs, 1,000 for Mybizz-Ecom, 3,000 on the Enterprise plan. A client who needs more takes Enterprise.
