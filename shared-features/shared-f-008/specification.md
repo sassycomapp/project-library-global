@@ -17,6 +17,7 @@ Rule numbers are those of `scope.md`.
 | `backups/weekly/{date}/` | The Sunday copy, as above | The nightly run |
 | `history/{table}/{year}/{month}/` | Rows moved out of the tables, as JSON Lines | The nightly run |
 | `audit/{year}/{month}/` | `activity_log` rows older than 30 days | The nightly run (f-001) |
+| `financial-audit/{year}/{month}/` | `financial_audit_log` rows older than 30 days | The nightly run (f-035) |
 | `webhooks/{sender}/{year}/{month}/` | Raw webhook payloads | Each webhook endpoint, on receipt |
 | `email/messages/{address}/{year}/{month}/`, `email/attachments/` | Email bodies and attachments | f-018 |
 | `expenses/receipts/` | Expense receipts | f-035 |
@@ -37,6 +38,7 @@ Registered moves:
 | Table | After | Folder | Mode | Kept in the bucket | Feature |
 |---|---|---|---|---|---|
 | `activity_log` | 30 days | `audit/` | `move` | 2 years (audit logs) | f-001 |
+| `financial_audit_log` | 30 days | `financial-audit/` | `move` | 10 years (decision 34) | f-035 |
 | `webhook_log` | 30 days | `history/webhook_log/` | `move` | 10 years (transactions) | f-008 |
 | `consents` | 30 days | `history/consents/` | `move` | 2 years for cookie consent, 7 years for acceptance of the Terms and Conditions and the Privacy Policy | f-026 |
 | `email_messages` (`body_text`, `body_html`) | 90 days | `email/messages/` | `body` | As long as its row; deleted with it (f-018) | f-018 |
@@ -48,7 +50,7 @@ Registered moves:
 
 ### 1.4 History view and export
 
-1. `list_history(kind, start, end, cursor)` lists the bucket's objects of one kind (`audit`, `webhooks`, `backups`) for the period and returns their rows, 50 at a time, read from the bucket.
+1. `list_history(kind, start, end, cursor)` lists the bucket's objects of one kind (`audit`, `financial_audit`, `webhooks`, `backups`) for the period and returns their rows, 50 at a time, read from the bucket.
 2. `start_export` starts a background task that writes every data table as CSV into one zip file in `exports/`, records it in `data_exports`, and emails the Owner when it is ready. `get_export_link` returns a signed download address valid for 24 hours.
 3. `exit_export`, called by Mgmt (f-071), writes the exit contents of rule 11 into `exports/exit-{date}/` and returns its manifest.
 

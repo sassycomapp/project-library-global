@@ -1,6 +1,6 @@
 ---
 title: "shared-f-035-schema"
-updated: "2026-12-16"
+updated: "2026-12-18"
 doc-id: "mb-f24d6b7c"
 ---
 # shared-f-035 — Schema
@@ -8,7 +8,7 @@ doc-id: "mb-f24d6b7c"
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
 ## `financial_audit_log`
-Append-only trail of financial actions.
+Append-only trail of financial actions (specification 1.5); rows older than 30 days move to the client's private bucket (f-008).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -35,7 +35,7 @@ Expenses of the business (f-035).
 | `tax_amount` | number | Tax included in `amount`; `0` when none |
 | `currency` | string | The system currency |
 | `payment_method` | string | `card` / `bank_transfer` / `cash` / `other` |
-| `receipt_r2_key` | string | The receipt image in R2 (`expenses/receipts/`) |
+| `receipt_r2_key` | string | The receipt image or PDF in the client's private bucket (`expenses/receipts/`) |
 | `status` | string | `recorded` / `void`; a void expense is left out of every report and export |
 | `recorded_by` | link → users | |
 | `notes` | string | |

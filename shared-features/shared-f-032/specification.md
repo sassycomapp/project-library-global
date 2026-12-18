@@ -43,7 +43,7 @@ Rule numbers are those of `scope.md`. Stripe's settings, events, keys and status
 ### 1.4 Recording payments
 
 1. Every Stripe event is verified and de-duplicated by `event.id` before any write, and its payload kept by f-008; the actions are [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) 4.1.
-2. `record_manual_payment(invoice, method, amount, date)` records `bank_transfer` or `cash` (Owner, Manager, Admin).
+2. `record_manual_payment(invoice, method, amount, date, system_amount)` records `bank_transfer` or `cash` (Owner, Manager, Admin). For an invoice not in the system currency, `system_amount` is the amount received in the system currency; left empty, the payment is `awaiting_conversion` until it is entered in the accounts (f-035 specification 1.3).
 3. Each payment and refund calls f-016 `record_contact_payment`, which fires `payment_received` (f-021), and `add_contact_event`; the payment confirmation email carries "Create your account" while the contact has no Customer account (f-025 specification 1.1 step 1).
 4. `payment_intent.succeeded` fills `system_amount`, `fee` and `actual_rate` from the balance transaction; `payout.paid` stamps `payout_id`.
 
@@ -70,7 +70,7 @@ Rule numbers are those of `scope.md`. Stripe's settings, events, keys and status
 |---|---|---|---|---|
 | `save_draft_invoice`, `cancel_draft_invoice` | Owner, Manager | Fields | Invoice | `invalid`, `not_draft` |
 | `issue_invoice` | Owner, Manager | Draft | Invoice | `invalid`, `tax_failed`, `storage_failed` |
-| `record_manual_payment` | Owner, Manager, Admin | Invoice, method, amount, date | Payment | `invalid`, `overpaid` |
+| `record_manual_payment` | Owner, Manager, Admin | Invoice, method, amount, date, system amount | Payment | `invalid`, `overpaid` |
 | `refund_payment`, `issue_credit_note` | Owner, Manager | Payment or invoice, amount, reason | Credit note | `invalid`, `exceeds_paid`, `stripe_failed` |
 | `get_invoice_pdf` | Owner, Manager; the invoice's Customer | Invoice | PDF | `not_allowed` |
 | `get_pay_page`, `start_pay_session` | Anyone with the link | Token | Invoice and session | `not_found`, `paid`, `card_unavailable`, `rate_limited` |
@@ -101,6 +101,7 @@ Server-only: `start_checkout`, `register_checkout_handler`, `create_invoice_from
 - Webhooks are verified on the raw body before any write and de-duplicated.
 - Pay tokens are random, stored as a hash and rate-limited; PDFs are served only after the role or ownership check.
 - All money arithmetic is on the server in `Decimal` with exact minor units.
+- Every issue, payment, refund, credit note and payment setting change calls f-035 `log_financial_action` in its own transaction.
 
 ## 6. Text and languages
 
