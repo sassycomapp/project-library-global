@@ -1,6 +1,6 @@
 ---
 title: "mybizz-schema-impact"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-d4a62dbc"
 ---
 # Mybizz Project Suite — Schema Impact
@@ -21,7 +21,7 @@ The changes the suite design made to `authoritative-schema.md`, and each product
 | 8 | `team_calendars` and `appointments` removed; `calendar_connections` added (section 2.9); `bookings` gains `lead_id` and `google_event_id`; `payment_option` and `payment_status` gain `none` and `membership`; `services` gains `buffer_minutes` and loses its duplicate `team_members` and `active` columns | One booking engine for every product (f-031) |
 | 9 | `leads`: duplicate `contact` removed (`converted_to_contact_id` stays); `service` and `assigned_to` renamed `service_id` and `assigned_to_id` | One naming rule; lead stages are f-016 |
 | 10 | Mybizz-FDA tables (section 12): every link column named `{target}_id`; `messages.email_message_id` added | One naming rule; the email channel uses the common email tables (f-018) |
-| 11 | `ai_usage` moved to the common tables (section 1.12), with `provider` `mybizz` / `openrouter` / `groq` | One AI layer (f-022, decision 1) |
+| 11 | `ai_usage` moved to the common tables (section 1.12), its columns as [[[default:shared-features/shared-f-022/schema]]](C:/dev/project-library-global/shared-features/shared-f-022/schema.md) sets out | One AI layer (f-022, decision 1) |
 | 12 | Section 27 added: ten subscription tables for Mybizz-Subs | f-050 to f-052 |
 | 13 | Table groups regrouped (selling settings, shipping, product feeds, subscriptions); total 132 tables | The register's homes; the previous total missed two policy tables |
 

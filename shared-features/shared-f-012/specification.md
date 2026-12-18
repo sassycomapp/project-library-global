@@ -54,7 +54,6 @@ Registered by other features (each in its own specification): `create_owner_acco
 | `errors_15m`, `task_failures_15m` | `error_log` |
 | `tasks_running` | The background tasks running now |
 | `database_size` | PostgreSQL's size of the client's database |
-| `ai_spend_month` | f-022's metering ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)) |
 | `last_active` | f-001 `latest_team_sign_in` |
 | `events_waiting`, `events_dropped` | `mgmt_outbox` |
 | `account_state` | `config` |

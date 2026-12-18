@@ -89,6 +89,7 @@ Server-only and endpoints:
 | Item | Used by | Does |
 |---|---|---|
 | `send_email` | Every feature that emails | 1.3 |
+| `register_assist("email_reply", …)` (f-022) | At start-up | Registers the AI-drafted reply in the team inbox's reply composer only; the front desk registers its own use (f-048) ([[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md) 1.2) |
 | `/_/api/email/inbound`, `process_inbound` | SNS | 1.2 |
 | `/_/api/email/events` | SNS | 1.4 steps 1 and 2 |
 | `/_/api/email/unsubscribe` | Recipients | 1.4 step 3 |

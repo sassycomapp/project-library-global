@@ -118,9 +118,8 @@ Settings kept as keys (scope rules 11 to 13).
 | `followup_max_attempts` | channels | number | f-021.1 |
 | `allowed_origins` | channels | Website domains allowed to use the embeds | f-020.1, f-044 |
 | `natural_voice_name` | channels | The Amazon Polly neural voice the client chose, from the voices of the application's language (decision 21) | f-045 |
-| `ai_preset` | ai | `fast` / `balanced` / `premium` | f-022 |
-| `ai_monthly_ceiling` | ai | number, in the currency of the client's OpenRouter account | f-022.2 |
-| `ai_month_spend` | ai | number; reset on the first day of each month | f-022.2 |
-| `ai_fallback_active` | ai | bool; True while draft-only fallback is in force | f-022.2 |
+| `ai_preset` | ai | `fast` / `balanced` / `premium` | f-022.2 |
+| `ai_monthly_ceiling` | ai | number, in US dollars, as OpenRouter bills | f-022.2 |
+| `ai_fallback` | ai | `none` / `ceiling` / `error`; the AI fallback in force (f-022 specification 1.3 step 3) | f-022.2 |
 
 Keys of category `sequence` are read and raised inside one transaction, so that no number repeats or is skipped.

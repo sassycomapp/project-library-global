@@ -1,0 +1,13 @@
+---
+title: "shared-f-022-readme"
+updated: "2026-12-18"
+doc-id: "mb-17b5e075"
+---
+# shared-f-022 — Readme
+
+The feature's name, number, parts and the products that use each part are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md).
+
+## Decisions of this feature
+
+- [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md): the AI and voice spend limits and request rate.
+- Suite design section 5.2 in [[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md): one AI layer; Mybizz's keys for platform applications, the client's own key for AI solutions.

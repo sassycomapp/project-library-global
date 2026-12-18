@@ -1,7 +1,7 @@
 ---
 title: "adr-fair-use-limits"
 doc-id: "mb-f903b927"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Fair-Use Limits
 
@@ -44,7 +44,7 @@ Mybizz is run by one person who does not watch supplier consoles. Every limit mu
    - Database size arrives with each client container's heartbeat.
    - Container memory comes from the provisioning runner's server report.
    - Email volumes come from each client's SES tenant; email reputation is enforced by the SES tenant reputation policy itself.
-   - AI and voice spend is metered per request in the client instance and reported with the heartbeat; the request rate is enforced in the client instance.
+   - AI and voice spend is counted per request by Mgmt's AI and voice gateway (`mb-5-mgmt` f-079), which also holds the request rate.
    - Data transfer comes from the provisioning runner's server report for the client's container.
    - Sizes and monthly totals are checked once a day; the rest continuously.
 
@@ -75,7 +75,7 @@ Mybizz is run by one person who does not watch supplier consoles. Every limit mu
 - The highest cost of one client, with every limit reached, is £42.40 a month, which each client's £119 covers: two places on an application server £11.66, email £3.75, AI and voice £16.80, Paddle's fee £6.32 and a share of the database service at 30 clients £3.87; data transfer stays within each server's included allowance (the Mybizz budget, `mybizz-live-budget.xlsx` in `data-mybizz-mgt\business\mybizz-live`).
 - Client provisioning creates each database user with the limits of point 3 ([[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)).
 - Mgmt carries the measurements, notifications and the **Suspend** action ([[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)).
-- The client instance meters AI and voice spend and enforces the request rate.
+- Mgmt's AI and voice gateway counts AI and voice spend and holds the request rate.
 - The test suite tests every limit against simulated suppliers ([[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md)).
 
 ---

@@ -76,6 +76,7 @@ Server-only:
 | Function | Used by | Does |
 |---|---|---|
 | `find_or_create_contact` | Every feature that meets a person | 1.1 |
+| `register_assist("contact_summary", …)` (f-022) | At start-up | Registers the contact summary on the contact record ([[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md) 1.2) |
 | `/_/api/consent/confirm` | Recipients of the confirmation email | 1.1 step 4 |
 | `add_contact_event` | Features of 1.3 step 1 | 1.3 |
 | `record_contact_payment` | f-032 | 1.2 step 2 |

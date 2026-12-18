@@ -1,7 +1,7 @@
 ---
 title: "adr-mybizz-management-visibility"
 doc-id: "mb-1962f48d"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # `mybizz-management-visibility` ADR — mb-5-mgmt Visibility and Control
 
@@ -174,7 +174,7 @@ mb-5-mgmt maintains a client registry table containing:
 | `last_active` | The latest team member sign-in, from the heartbeat (f-001) |
 | `container_size` | 1 GiB or 2 GiB; 8 GiB for an Enterprise client, on its own dedicated server ([[[default:adr-global/adr-tiers-model\|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md), Enterprise) |
 | `database_size` | The client database's size, from the last heartbeat |
-| `ai_spend_month` | The client's AI and voice spend this month, from the last heartbeat |
+| `ai_spend_month` | The client's AI and voice spend this month, counted by the AI and voice gateway (f-079) |
 
 mb-5-mgmt also keeps a `referrals` table, one row per referral: `referrer_id` and `referred_id` (each a `client_id`), `state` (`pending`, `confirmed`, `used` or `void`), `registered_at`, `confirmed_at` and `used_at`. The states and the rules for credits are in [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 4.1.
 

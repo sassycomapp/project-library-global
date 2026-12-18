@@ -47,7 +47,7 @@ f-017 registers with f-009: `quotes` and `quote_items` (`keep` for 7 years when 
 | `save_quote`, `send_quote`, `revise_quote` | Owner, Manager, Admin; Staff for own leads | Quote and lines | The quote | `not_allowed`, `not_draft`, `no_lines`, `tax_failed`, `validity_too_long` |
 | `accept_quote`, `decline_quote` | Anyone with the token; Customer in the portal | `token` | Invoice payment link, or — | `not_found`, `expired`, `superseded`, `rate_limited` |
 
-Server-only: `expire_quotes` (scheduled, hourly in UTC).
+Server-only: `expire_quotes` (scheduled, hourly in UTC). At start-up f-017 registers the `quote_text` assist with f-022 `register_assist` on the quote editor ([[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md) 1.2).
 
 ## 3. Data flow
 

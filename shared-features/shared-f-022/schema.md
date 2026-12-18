@@ -1,6 +1,6 @@
 ---
 title: "shared-f-022-schema"
-updated: "2026-12-16"
+updated: "2026-12-18"
 doc-id: "mb-513030ae"
 ---
 # shared-f-022 — Schema
@@ -8,15 +8,15 @@ doc-id: "mb-513030ae"
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
 ## `ai_usage`
-Every AI call (f-022). Platform applications report the totals to Mgmt; Mybizz-FDA shows them to the Owner against the monthly spending ceiling.
+Every AI call (rule 1); no prompt or answer is stored; rows deleted after 90 days.
 
 | Column | Type | Values / notes |
 |---|---|---|
-| `purpose` | string | The assist or task, e.g. `classify_draft` / `followup` / `webchat` / `transcribe` / `speech` / `blog_draft` |
-| `practitioner` | string | `mybizz` (Mybizz's keys through Mgmt) / `openrouter` (the client's own key) / `groq` |
+| `purpose` | string | A registered assist or server task, e.g. `front_desk_draft` / `followup` / `blog_draft` |
+| `provider` | string | `mybizz` (Mgmt's gateway) / `openrouter` (the client's own key) |
 | `model` | string | |
 | `input_tokens` | number | |
 | `output_tokens` | number | |
-| `cost` | number | Estimated, in minor units of USD as the practitioner prices it |
-| `outcome` | string | `ok` / `invalid_output` / `practitioner_error` |
+| `cost` | number | OpenRouter calls only: the call's cost as OpenRouter reports it, in US dollars, the currency of the ceiling |
+| `outcome` | string | `ok` / `invalid_output` / `provider_error` / `capped` / `rate_limited` / `restricted` |
 | `created_at` | datetime | |

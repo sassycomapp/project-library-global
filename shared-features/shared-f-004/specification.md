@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-specification"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-ccb8c043"
 ---
 # shared-f-004 — Specification
@@ -80,6 +80,7 @@ Server-only functions:
 | Function | Used by | Does |
 |---|---|---|
 | `register_tab(key, check_roles)` | Each feature named in 1.2 | Adds the feature's tab and its role check |
+| `register_assist("bio", …)` (f-022) | At start-up | Registers the profile and bio writer on the Business profile tab ([[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md) 1.2) |
 | `business_profile_complete()` | f-003 | The check of rule 9 |
 | `get_config(key)`, `set_config(key, value)` | The owning feature of each key | 1.5 |
 | `next_sequence(key)` | f-031, f-032, f-040, f-017 | Raises a `sequence` key inside a transaction and returns the new number |
