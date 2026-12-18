@@ -22,7 +22,7 @@ Rules 1 to 4 and 12 to 14 apply to both parts.
 
 1. Each submission creates or finds the contact (`find_or_create_contact`, f-016) and creates a lead at `new_enquiry` (`create_lead`, f-016) in the same server call, with its source.
 2. The source is recorded from the page's `utm_source`, `utm_medium` and `utm_campaign` values, the referring page, the landing page and the form.
-3. Each form asks for marketing consent with a box that is not ticked in advance. A ticked box is pending until the person confirms it from the confirmation email (double opt-in, f-016); until then, and without the tick, the contact receives no marketing (f-018). A link to the client's Privacy Policy (f-026) sits beside every form.
+3. Each form asks for marketing consent with a box that is not ticked in advance. A ticked box is pending until the person confirms it from the confirmation email (double opt-in, f-016); until then, and without the tick, the contact receives no marketing (f-018). The published Privacy Policy is linked beside every form (f-026 rule 11).
 4. Spam is stopped by a hidden field, a minimum filling time of 3 seconds and a limit of 5 submissions an hour from one network address, counted by f-009's rate limiting. A stopped submission sees the same thank-you message and creates nothing.
 
 ### f-020.1 Enquiry form

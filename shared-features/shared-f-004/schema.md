@@ -102,7 +102,6 @@ Settings kept as keys (scope rules 11 to 13).
 | `dashboard_last_runs` | platform | The local date of the last alert run and the last report run: `{"alerts": "2026-12-17", "reports": "2026-12-17"}` | f-005 |
 | `account_state` | platform | Mgmt only: `{"state": "active"}` or `{"state": "suspended", "reason": ..., "since": ..., "public": "open" / "closed"}` | f-012, f-013 |
 | `usage_last_sent` | platform | The local date the heartbeat last carried the usage figures | f-012 |
-| `legal_versions` | content | The published version of each legal document: `{"privacy_policy": 3, "t_and_c": 2, "cookie_policy": 1}`; raised by one at each publish | f-026 |
 | `invoice_sequence` | sequence | Last invoice number used this year: `{"year": 2026, "last": 41}` | f-032 |
 | `quote_sequence` | sequence | As above, for `QT-` numbers | f-017 |
 | `quote_valid_days` | invoicing | number; default 30; a new quote's validity | f-017 |

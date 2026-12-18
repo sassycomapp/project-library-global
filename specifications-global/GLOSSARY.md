@@ -226,7 +226,7 @@ The colour scheme the client picks from the named palettes for its whole applica
 _Avoid_: theme, brand.
 
 **Clause Builder**:
-Where the client builds the three legal documents from pre-written clauses and publishes them.
+Where the client builds its own policies from Mybizz's suggested clauses and its own, and publishes them (f-026).
 _Avoid_: contract builder, template editor.
 
 **Domain**:
@@ -234,11 +234,11 @@ The client's own domain name, which its public website and its email use; the Se
 _Avoid_: email domain, website domain.
 
 **Legal document**:
-One of the three — the Privacy Policy, the Terms and Conditions, the Cookie Policy — built and published in one system; publishing raises its version and keeps a copy of the published text in the client's storage; the instance does not go live until all three are published.
-_Avoid_: policy (alone — the Cookie Policy is one of them), terms (alone), Terms of Service (the client's document is the Terms and Conditions).
+A policy the client publishes from the Clause Builder: the Privacy Policy, the Terms and Conditions, the Cookie Policy, a policy its product adds, or one the client names; publishing raises its version and keeps a copy of the published text in the client's storage. Every policy is optional.
+_Avoid_: terms (alone), Terms of Service (the client's document is the Terms and Conditions).
 
 **Legal acknowledgement**:
-The Owner's recorded, one-time acceptance of responsibility for the legal documents' content.
+The Owner's recorded, one-time acceptance that the business alone is responsible for its policies and its legal obligations.
 _Avoid_: consent (that is the customer's or visitor's choice), agreement.
 
 **Client service agreement**:

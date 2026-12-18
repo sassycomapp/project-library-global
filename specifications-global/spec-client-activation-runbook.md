@@ -1,7 +1,7 @@
 ---
 title: "spec-client-activation-runbook"
 doc-id: "mb-b575e9fd"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Client Instance Activation Runbook
 
@@ -190,10 +190,8 @@ The first set-up depends on the project:
 
 The Owner is responsible for the content of every legal document ([[[default:shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility]]](C:/dev/project-library-global/shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md)).
 
-- [ ] The Owner has reviewed the seeded clauses of each legal document of the project in the Clause Builder, and accepted or changed each one: the Privacy Policy and the Terms and Conditions in every project; the Cookie Policy in Mybizz-CS, Mybizz-Subs and Mybizz-Ecom; the Returns Policy and the Delivery Policy in Mybizz-Ecom (f-068)
-- [ ] Every one of those documents is published to its public page
 - [ ] The Owner's acknowledgement of responsibility is recorded
-- [ ] Mybizz-CS, Mybizz-Subs and Mybizz-Ecom: the cookie banner shows on a first visit to the public site, and Refuse all loads no embedded content ([[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md), section 12)
+- [ ] Mybizz-CS, Mybizz-Subs and Mybizz-Ecom: the cookie banner shows on a first visit to the public site, and Refuse all loads no embedded content ([[[default:shared-features/shared-f-026/specification]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md) 1.5)
 
 ### Step 15 — Email Test
 

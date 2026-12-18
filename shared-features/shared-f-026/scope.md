@@ -1,65 +1,62 @@
 ---
 title: "shared-f-026-scope"
 doc-id: "mb-48f56d2b"
-updated: "2026-12-16"
+updated: "2026-12-18"
 ---
-# Policy — Legal Documents and Consent
+# shared-f-026 — Scope
 
-**Binding.** Every Mybizz application conforms. No exceptions without documented justification.
+## Purpose
 
-**How it is built:** [[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md).
+Lets each client write and publish its own policies from Mybizz's suggested clauses, records that the client is responsible for them, records every acceptance and cookie choice with the exact version shown, and asks visitors for cookie consent in the way the law expects.
 
----
+## Parts
 
-## What
+| Part | Name | Holds |
+|---|---|---|
+| f-026.1 | Clause Builder | The client's policies and clauses, Mybizz's suggested clauses, publishing, versions and kept copies, the public policy pages |
+| f-026.2 | Legal acknowledgement | The Owner's recorded acknowledgement of responsibility for the business's policies, at onboarding |
+| f-026.3 | Consent records | Acceptance of the Terms and the Privacy Policy at every agreement, notices shown on forms, every cookie choice |
+| f-026.4 | Cookie banner | The banner, the consent cookie and embedded content held back until consent |
 
-### Three Legal Documents, One System
+## Rules
 
-Every client site publishes a Privacy Policy, Terms and Conditions and a Cookie Policy. All three are built in the Clause Builder from seeded clauses, published by the Owner, and handled by the same versioning and consent rules.
+### f-026.1 Clause Builder
 
-### The Owner Is Responsible for the Content
+1. The client's policies are its own. Mybizz suggests clauses; the client decides. A policy is optional, and no policy has to be published before the instance goes live.
+2. The Owner or a Manager creates a policy by naming it, or by choosing one of the product's standard policies: the Privacy Policy and the Terms and Conditions in every product, the Cookie Policy in every product with the cookie banner (f-026.4), and the policies each product adds (for example the Returns Policy and the Delivery Policy of Mybizz-Ecom).
+3. Clauses are picked from Mybizz's suggested clauses, each pick copied into the client's policy, or written by the client. Every clause can be edited, switched off, reordered or deleted.
+4. Mybizz's suggested clauses are read-only to the client, exist in the five languages, and are updated by Mybizz releases; an update never changes a clause already copied into a client's policy.
+5. When a feature that sets cookies is switched on, the Clause Builder suggests the matching Cookie Policy clause; the client decides whether to add it.
+6. Publishing a policy raises its version by one, shows the published text on its public page at once, and keeps a copy of that exact text for the life of the client's data. Editing a published policy changes nothing public until it is published again.
+7. Every published policy has its own public page, linked from the footer of every public page; only published policies are linked anywhere.
 
-The Owner accepts or changes the seeded clauses and publishes all three documents before the client instance goes live, under a recorded acknowledgement of responsibility. [[[default:shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility]]](C:/dev/project-library-global/shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md).
+### f-026.2 Legal acknowledgement
 
-### Every Published Version Is Kept
+8. During onboarding the Owner switches on the acknowledgement that the business alone is responsible for its policies and its legal obligations. The acknowledgement is recorded once, with the Owner and the time, in the instance and in Mgmt, and is never reversed.
 
-Each publish creates a new version of the document, and a copy of that exact version is kept in the client's R2 bucket for the life of the client's data.
+### f-026.3 Consent records
 
-### Customers Accept the Terms Where They Enter an Agreement
+9. At every point where a customer enters an agreement with the business, the customer ticks one box, never ticked in advance, accepting the published Terms and Conditions and confirming the published Privacy Policy has been read; the agreement does not proceed without it. Where neither is published, no box shows.
+10. A new published version of either is accepted at the customer's next agreement or next customer-portal sign-in.
+11. Every form that collects personal details links the published Privacy Policy beside its submit button and records that it was shown.
+12. Every acceptance, every notice shown and every cookie choice is recorded with the policy, the choice, the version and the time. A cookie record holds no name, email address or IP address. Cookie records are kept 2 years and acceptance records 7 years, also after the person's erasure.
 
-At every point where a customer enters an agreement with the business, the customer ticks a box, never ticked in advance: "I accept the Terms and Conditions and have read the Privacy Policy." The agreement does not proceed without it. Every form that collects personal details links to the Privacy Policy. A new version of either document is accepted at the customer's next agreement or next customer-portal sign-in.
+### f-026.4 Cookie banner
 
-### Consent Before Any Optional Cookie
+13. A public site sets only the cookies and storage it needs to work until the visitor chooses. The first visit shows a banner with Accept all, Refuse all and More info, equally visible and each one click; closing it, scrolling or browsing on is never consent, and nothing is ticked in advance.
+14. Embedded maps and videos load only after acceptance, or one item at a time with its Load button.
+15. A Cookie settings link in the footer of every public page opens the banner again. The choice lasts 12 months, and is asked again after 12 months or when a new Cookie Policy version is published.
+16. Every cookie a site can set comes from a feature Mybizz built, is listed in the product's cookie register, and has a suggested Cookie Policy clause before the feature is released. Mybizz's help videos set no cookie.
 
-A client's site sets only the cookies and browser storage it needs to work until the visitor chooses: sign-in, security, payment fraud checks and the record of the visitor's choice. Every other cookie, including those of embedded maps and videos, is set only after the visitor accepts.
+### All parts
 
-### Refusing Is as Easy as Accepting
+17. Every screen, suggested clause, banner and notice exists in the five languages. A client's policies are written in the business language and shown in it (f-006).
 
-The first visit shows a banner with **Accept all**, **Refuse all** and **More info**. Accept all and Refuse all are equally visible and each takes one click. Closing the banner, scrolling or carrying on browsing is never taken as consent. Nothing is ticked in advance.
+## Limits
 
-### The Choice Can Be Changed at Any Time
+- Mybizz gives no legal advice and never checks a client's policies.
+- Mybizz's own terms with its clients are not part of f-026.
 
-A **Cookie settings** link in the footer of every public page opens the banner again. Changing the choice is as easy as making it. The choice is remembered for 12 months, and asked again after 12 months or when the Cookie Policy is published in a new version.
+## Depends on
 
-### Every Choice and Every Acceptance Is Recorded
-
-Every cookie choice and every acceptance of the Terms and Conditions or the Privacy Policy is recorded with the document, the choice, the version shown and the date and time. Cookie records hold no name, email address or IP address. Acceptance records hold the contact who accepted. Cookie records are kept for 2 years; acceptance records for 7 years.
-
-### Every Cookie Is Known at Build Time
-
-Clients never add code, so clients never add cookies. Every cookie a site can set comes from a feature MyBizz built, and is listed in the application's cookie register when that feature is built. A feature that brings a new cookie is not released until its register entry and its Cookie Policy clause exist.
-
-### Help Videos Set No Outside Cookies
-
-Help and explainer videos are stored once per language in a Mybizz-owned Cloudflare R2 bucket published at `media.mybizz.live`, and play as direct video addresses. No Cloudflare feature that sets cookies is enabled on that address, so the videos play at once with no consent needed.
-
----
-
-## Why
-
-- The EU ePrivacy rules, as applied by the UK and French regulators, require consent before any non-essential cookie is set, a refusal as easy as acceptance, and proof of each consent (GDPR Article 7(1)).
-- A record of acceptance proves an agreement only when the exact text accepted can be shown, so each published version is kept beside the records that point to it.
-- Acceptance records prove the terms behind bookings, orders and invoices, so they are kept as long as those transactions: 7 years.
-- One system for all three documents means one mechanism to build, test and maintain.
-- Recording no personal data in a cookie record keeps that record outside the data it would otherwise have to protect.
-- Self-hosted help videos remove the one case where the consent rule would add friction for the client's own staff.
+- f-003 onboarding; f-004 business profile; f-006 languages; f-008 the private bucket and the nightly history task; f-009 personal data; f-012 Mgmt; f-016 contacts; f-022 the `terms_explained` assist; f-025 portal sign-in; f-027 public pages and footer.

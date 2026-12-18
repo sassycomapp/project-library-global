@@ -1,128 +1,116 @@
 ---
 title: "shared-f-026-specification"
 doc-id: "mb-cb15091a"
-updated: "2026-12-16"
+updated: "2026-12-18"
 ---
-# Mybizz — Legal Documents and Consent
+# shared-f-026 — Specification
 
-**Scope:** Mybizz-wide. The single authoritative document on how every Mybizz application builds, publishes and versions its legal documents, and asks for, records and honours consent and acceptance. The rules it implements: [[[default:shared-features/shared-f-026/scope|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md).
+Rule numbers are those of `scope.md`.
 
----
+## 1. Behaviour
 
-## 1. The Documents
+### 1.1 Policies and clauses (f-026.1)
 
-The Privacy Policy, the Terms and Conditions and the Cookie Policy are the Clause Builder's three standard documents, each in its own table: `privacy_policy`, `t_and_c` and `cookie_policy`.
+1. Settings → Legal pages lists the client's policies with their status (draft, published, version) and the standard policies the client has not made yet. `create_policy(policy_key, name)` adds a `policies` row: `policy_key` is `privacy`, `terms`, `cookies`, a product's own key (`returns`, `delivery` in mb-4-ecom) or `custom`; a custom policy's page address is made from its name.
+2. The policy editor (`PolicyEditorForm`) shows the policy's clauses by category, and beside them the suggested clauses of `clause_library` for that `policy_key`, in the business language. `add_suggested_clause(policy, library_key)` copies the suggestion into `policy_clauses`, filling its placeholders from the business profile and the services in use; `save_clause`, `set_clause_active`, `reorder_clauses` and `delete_clause` change the client's own clauses. Nothing here changes the public page.
+3. `clause_library` rows ship with each product's App 2 release, one row per suggestion, with its text in the five languages. The common suggestions are those of Appendices A and B; a product's own suggestions are named in its design documents (for example `mb-1-fda` `legal-policies.md` section 7; mb-4-ecom f-068 for returns and delivery). A release never changes a `policy_clauses` row.
+4. When a feature with a `feature_key` (`maps`, `video`, `payments`) is in use and the client's Cookie Policy has no clause with that key, the editor shows the matching suggestion at the top, marked as suggested for a feature in use; the client adds it or leaves it.
+5. The editor registers the `terms_explained` assist with f-022 `register_assist`: a team member selects a clause and reads a plain-language explanation of it in the user's language; the assist never changes a clause.
 
-| Column | Type | Notes |
-|---|---|---|
-| `category` | string | |
-| `title` | string | |
-| `clause` | string | |
-| `sort_order` | number | Order within the category |
-| `is_seeded` | bool | Seeded clauses can be edited, not deleted |
-| `is_active` | bool | Published |
-| `created_at` | datetime | |
-| `updated_at` | datetime | |
+### 1.2 Publishing and the public pages (f-026.1)
 
-`cookie_policy` has one further column, `feature_key` (string): the feature whose cookies the clause describes, empty for a general clause. A clause with a `feature_key` is active exactly while its feature is in use; the application switches it on and off with the feature, and the Owner cannot switch it off while the feature is on. The Owner can edit its wording.
+1. `publish_policy(policy_id)` (Owner, Manager) renders the active clauses, in order, as HTML; raises `version` by one; stores the HTML in `published_html` with `published_at`; and writes the same HTML to the client's private bucket at `legal/{policy_key or slug}/v{version}.html` (f-008). The write to the bucket and the row update succeed together, or the publish is refused with `storage_failed`.
+2. `PolicyPage` shows one published policy at `/legal/{slug}` from `published_html`, with its version date. `unpublish_policy` takes the page and every link to it down; its kept copies stay.
+3. The public footer (f-027) and every acceptance box and form link show only published policies, through `get_published_policies()`.
+4. Kept copies are never changed or deleted while the client's data exists, and are part of the client's data at exit.
 
-The application seeds each document's clauses at provisioning; the Cookie Policy's seeds are in Appendix A. Each published document shows on its own public page, linked from the footer of every public page.
+### 1.3 Legal acknowledgement (f-026.2)
 
-**Added documents.** An application may add further policy documents to the Clause Builder, each in its own table named after the document (for example `returns_policy` and `delivery_policy` in Mybizz-Ecom). An added document has the same columns as `privacy_policy`, is seeded at provisioning, and follows every rule in this document for versions, kept copies, publishing, the public page, the footer link, consent records and go-live. The application states each added document, its seeded clauses and its acceptance points in its own design documents.
+1. The onboarding step `legal` (f-003) shows the acknowledgement text and one switch. `acknowledge_legal()` (Owner) sets `business_profile.legal_ack_accepted` and `legal_ack_accepted_at` (f-004) once, writes the audit row (f-001) and sends the time to Mgmt in the event push (f-012). A second call is refused with `already_acknowledged`.
+2. Settings → Legal acknowledgement shows the record, read-only (f-004 tab `legal_ack`).
 
-## 2. Versions and Kept Copies
+### 1.4 Acceptance and notices (f-026.3)
 
-- Every publish of a document raises that document's version by one. Every document's version is held in the application's configuration.
-- At every publish, the application writes the published text, as an HTML page, to the client's R2 bucket at `legal/{document}/v{version}.html`, where `{document}` is the document's table name.
-- Kept copies are never changed or deleted while the client's data exists. They are part of the client's data at exit.
+1. Each agreement point calls `acceptance_box()` for its form: with both the Terms and the Privacy Policy published, the box reads "I accept the Terms and Conditions and have read the Privacy Policy"; with only one published, the box names that one; with neither, no box shows. Both links open the published pages.
+2. On submit, the agreement's server function calls `record_acceptance(contact, shown)` in the same transaction as the agreement: one `consents` row per policy named in the box, choice `accepted`, with the published version. Without the ticked box the agreement is refused with `acceptance_needed`.
+3. Each product lists its agreement points in its design documents, typically a booking, an order, a purchase, an online payment, joining a plan, Customer account creation and accepting a quote.
+4. At a Customer's portal sign-in (f-025), `pending_acceptance(contact)` compares the contact's last accepted versions with the published ones; when either is newer, the portal shows the box before anything else.
+5. Every form that collects personal details shows "See our Privacy Policy" beside its submit button while the Privacy Policy is published, and its server function calls `record_notice(contact, "privacy")`, writing a `shown` row.
 
-## 3. Acceptance of the Terms and Conditions and the Privacy Policy
+### 1.5 Cookie banner and consent cookie (f-026.4)
 
-- At every point where a customer enters an agreement with the business, the customer ticks one box, never ticked in advance: "I accept the Terms and Conditions and have read the Privacy Policy." Both documents are linked beside the box. The agreement does not proceed without it.
-- Each application lists its acceptance points in its own design documents. Typical points: a booking, an order, a purchase, an online payment, signing up to the customer portal, and accepting a quote.
-- When either document is published in a new version, the customer accepts the new version at the next agreement or the next customer-portal sign-in.
-- Every form that collects personal details links to the Privacy Policy beside its submit button. Sending the form records that the person was shown the current version.
-
-## 4. Cookie Categories
+1. Cookie categories:
 
 | Category | Consent | What it holds |
 |---|---|---|
-| Necessary | Not needed | Sign-in session, security, payment fraud checks by the payment services, the consent cookie (section 7) |
+| Necessary | Not needed | Sign-in session, security, payment fraud checks by the payment services, the consent cookie |
 | Embedded content | Needed | Cookies set by embedded maps and videos from outside services |
 
-No Mybizz application uses advertising or analytics cookies. A feature that would bring a cookie of another category is a policy change, decided before the feature is built.
+   No Mybizz product uses advertising or analytics cookies; a feature that would bring another category is a policy change, decided before it is built.
+2. The banner shows on the first visit to any public page, at the bottom of the screen, without blocking it. Text: "This site uses cookies. Some are needed for the site to work. Others, from embedded maps and videos, are used only if you accept." Buttons Accept all, Refuse all and, while a Cookie Policy is published, More info, which opens it. Accept all and Refuse all have the same size, style and position weight. Closing without choosing sets nothing optional, and the banner shows again on the next page. The text is in the business language.
+3. The first-party necessary cookie `mb_consent` holds the consent number, the choice (`accepted` or `refused`), the Cookie Policy version shown (0 when none is published) and the date. It lasts 12 months; the banner shows again when it is missing, older than 12 months or holds a version lower than the published one.
+4. Before a choice and after Refuse all, each embedded map or video shows a placeholder naming the service with a Load button; Load loads that item for that page view and records `item:{service}` without changing the banner choice. After Accept all, embedded content loads with no further click.
+5. The Cookie settings link in the footer of every public page opens the banner again and shows the consent number.
+6. Each product keeps a cookie register in its security document: one row per cookie source, with its category, the feature that brings it, its use, its duration and its suggested clause. A row and its suggestion are added when the feature is built (rule 16).
+7. Help videos are stored once per language in Mybizz's R2 bucket published at `media.mybizz.live` and play as direct video addresses; no Cloudflare feature that sets cookies is enabled on that address.
 
-## 5. The Cookie Register
+### 1.6 The consent record (f-026.3)
 
-Each application keeps a cookie register in its own security document: one row per cookie source, giving the source, its category, the feature that brings it, what it is used for, how long it lasts and the Cookie Policy clause that describes it. A row is added when the feature is built. The register and the seeded clauses always agree.
+1. `record_acceptance`, `record_notice` and `record_cookie_choice(consent_id, choice, version)` write `consents` rows; nothing in the browser writes one.
+2. The last 30 days stay in the table. f-008's nightly task moves older rows to the client's private bucket in `consents/{policy_key}/{year}/{month}/` and deletes files past their retention: 2 years under `consents/cookies/`, 7 years under every other folder. The moved files are part of the client's data at exit.
+3. A cookie record is found by the consent number; an acceptance record by the contact, matched to the kept copy of the version accepted.
+4. f-026 calls f-016 `register_contact_link("consents", "contact_id")` and f-009 `register_personal_data("consents", …)` with erase mode keep and `keep_for` 7 years, since an acceptance record proves the agreement; the person's other data is erased as f-009 sets out.
 
-## 6. The Cookie Banner
+## 2. Server functions
 
-- Shown on the first visit to any public page, at the bottom of the screen, without blocking the page.
-- Text: "This site uses cookies. Some are needed for the site to work. Others, from embedded maps and videos, are used only if you accept." Buttons: **Accept all**, **Refuse all**, **More info**.
-- Accept all and Refuse all have the same size, style and position weight. More info opens the Cookie Policy page.
-- Closing the banner without choosing sets nothing optional, and the banner shows again on the next page.
-- A **Cookie settings** link in the footer of every public page opens the banner again, and shows the visitor's consent number.
-- The banner text is a phrase key of the translation module, so it shows in the visitor's language.
+| Function | Roles | Inputs | Result | Errors |
+|---|---|---|---|---|
+| `list_policies` | Owner, Manager | — | Policies and status | — |
+| `create_policy` | Owner, Manager | `policy_key`, `name` | Row | `exists`, `invalid` |
+| `get_policy_editor` | Owner, Manager | `policy_id` | Clauses, suggestions | `not_found` |
+| `add_suggested_clause`, `save_clause`, `set_clause_active`, `reorder_clauses`, `delete_clause` | Owner, Manager | Clause fields | Clause | `not_found`, `invalid` |
+| `publish_policy`, `unpublish_policy` | Owner, Manager | `policy_id` | Version | `not_found`, `empty_policy`, `storage_failed` |
+| `delete_policy` | Owner, Manager | `policy_id` | — | `published` (unpublish first) |
+| `acknowledge_legal` | Owner | — | — | `already_acknowledged` |
+| `get_published_policies`, `get_policy_page` | Anyone | Slug | Policy HTML | `not_found` |
+| `acceptance_box` | Anyone | — | Box text and links, or none | — |
+| `record_cookie_choice` | Anyone | `consent_id`, `choice`, `version` | — | `invalid`, `rate_limited` |
+| `get_pending_acceptance`, `accept_pending` | Customer | — | Versions to accept | — |
 
-## 7. The Consent Cookie
+Server-only: `record_acceptance`, `record_notice` (agreement points and forms), `pending_acceptance` (f-025).
 
-A first-party necessary cookie, `mb_consent`, holds the consent number, the choice (`accepted` or `refused`), the Cookie Policy version shown and the date of the choice. It lasts 12 months. The banner shows again when the cookie is missing, older than 12 months, or holds a version lower than the published Cookie Policy version.
+## 3. Data flow
 
-## 8. Before and After the Cookie Choice
-
-- Before a choice, and after Refuse all, no embedded content is loaded. Each embedded map or video shows a placeholder naming the service, with a **Load** button.
-- **Load** loads that one item on that page view. It is recorded as a choice of `item:{service}` and does not change the visitor's banner choice.
-- After Accept all, embedded content loads and plays as built, with no further click.
-
-## 9. Help Videos
-
-Help and explainer videos are stored once per language in a Mybizz-owned Cloudflare R2 bucket published at `media.mybizz.live`, and play in the video component as direct video addresses. They are never stored in `theme/assets/` and never embedded from an outside video service. No Cloudflare feature that sets cookies is enabled on `media.mybizz.live`, so the videos play at once with no consent needed.
-
-## 10. The Consent Record
-
-Every cookie choice, every change of choice, every **Load** click, every acceptance and every privacy notice shown on a form is recorded by a server function in one table, `consents`:
-
-| Column | Type | Notes |
+| Data | Read | Written |
 |---|---|---|
-| `consent_id` | string | A random record number; for a cookie record, the same as in `mb_consent` |
-| `document` | string | The document's table name: `cookie_policy` / `privacy_policy` / `t_and_c` / an added document |
-| `choice` | string | `accepted` / `refused` / `item:{service}` / `shown` |
-| `policy_version` | number | The version of the document shown |
-| `contact_id` | link → contacts | The contact who accepted or was shown the notice; empty for a cookie record |
-| `created_at` | datetime | UTC |
+| `policies`, `policy_clauses` | Editor, public pages, acceptance box | Owner, Manager |
+| `clause_library` | Editor | Releases only |
+| `consents` | Proof; f-008 history | Agreement points, forms, banner |
+| `business_profile.legal_ack_*` (f-004) | Settings | `acknowledge_legal` |
+| Private bucket `legal/`, `consents/` | Proof, exit | Publish, nightly task |
 
-A cookie record holds no name, email address or IP address. Access: `client: none`, `server: full`.
+## 4. Integrations
 
-**Retention.** The last 30 days stay in the table. A nightly background task moves older rows to the client's R2 bucket, in `consents/{document}/{year}/{month}/`, and deletes R2 files older than their retention: 2 years under `consents/cookie_policy/`, 7 years under every other document's folder. The moved files are part of the client's data at exit.
+| Service | Use | On failure |
+|---|---|---|
+| Cloudflare R2, client's private bucket | Kept copies and moved consent records | Publish refused with `storage_failed`; the nightly move retries next night |
+| Mgmt event push (f-012) | The acknowledgement time | Retried by f-012 |
 
-**Proof.** A cookie record is found by the consent number shown in Cookie settings. An acceptance record is found by the contact, and is matched to the kept copy of the version accepted (section 2).
+## 5. Security
 
-## 11. Before Go-Live
+- Consent rows are written only by server functions. `record_cookie_choice` is limited by `check_rate("cookie:" + client IP hash, 30, 1 hour)` (f-009) and stores no IP address.
+- Published HTML is rendered from plain-text clauses, with every clause escaped.
+- Only the Owner acknowledges; only the Owner and Managers edit and publish.
 
-The Owner reviews the seeded clauses of every document, accepts or changes them, and publishes every document under the recorded acknowledgement of responsibility. The client instance does not go live until every document is published. [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md).
+## 6. Text and languages
 
-## 12. What Is Tested
-
-- A publish raises the document's version and writes `legal/{document}/v{version}.html`.
-- An added document follows every test in this list that applies to the Privacy Policy.
-- An agreement does not proceed without the acceptance box ticked, and writes one `consents` row for each of `t_and_c` and `privacy_policy` with the published versions and the contact.
-- A new version of either document is asked for at the customer's next agreement or portal sign-in.
-- A form that collects personal details writes one `shown` row for the Privacy Policy.
-- On a first visit, the cookie banner shows and no embedded-content cookie is set.
-- Refuse all sets no embedded-content cookie; each map and video shows its placeholder.
-- Accept all loads embedded content with no further click.
-- Each cookie choice, change and **Load** writes one `consents` row with the published version and no contact.
-- A new Cookie Policy version shows the banner again.
-- The nightly task moves rows older than 30 days to `consents/{document}/{year}/{month}/`, and deletes cookie files older than 2 years and acceptance files older than 7 years.
-- A Cookie Policy clause with a `feature_key` is active exactly while its feature is in use.
-- `media.mybizz.live` sets no cookie.
+Every screen, suggested clause, banner and notice of f-026 exists in English, French, German, Spanish and Italian. Suggestions are copied in the business language, and policies show in it.
 
 ---
 
-## Appendix A — Seeded Cookie Policy Clauses
+## Appendix A — Suggested Cookie Policy clauses
 
-These clauses show how cookie policies are typically written. They are seeded as examples. The Owner accepts or changes them, and is responsible for their content, before the client instance goes live. `{business_name}` and `{contact_email}` are filled from the business profile, `{policy_date}` from the date of publication, `{payment_services}` from the payment services the client has switched on, and `{provider_policy_links}` from the outside services in use. Each outside service's cookie-policy link is checked when the feature that brings it is built.
+These are the suggested Cookie Policy clauses of `clause_library`. The client picks, changes or leaves each one, and is responsible for the published content (rule 1). `{business_name}` and `{contact_email}` are filled from the business profile, `{policy_date}` from the date of publication, `{payment_services}` from the payment services the client has switched on, and `{provider_policy_links}` from the outside services in use. Each outside service's cookie-policy link is checked when the feature that brings it is built.
 
 | # | Category | Title | `feature_key` |
 |---|---|---|---|
@@ -162,3 +150,26 @@ These clauses show how cookie policies are typically written. They are seeded as
 **11. Outside services' own policies.** The outside services named in this policy are responsible for the cookies they set: {provider_policy_links}.
 
 **12. Changes and contact.** We may update this policy when the site changes. When we do, the date below changes and you are asked for your choice again. If you have a question about cookies on this site, contact us at {contact_email}. Last updated: {policy_date}.
+
+## Appendix B — Suggested Privacy Policy and Terms clauses
+
+The topics of the common suggested clauses of `clause_library`; each product's design documents add its own. The client picks, changes or leaves each one (rule 1).
+
+| Policy | Category | Title | What the suggestion says |
+|---|---|---|---|
+| Privacy | About us | Who we are | The business, its contact details, and that it is responsible for the personal data it holds |
+| Privacy | What we collect | Bookings, orders and payments | Details given to book, buy or pay, and why they are needed |
+| Privacy | What we collect | Forms and enquiries | Details sent through the website's forms and chat; a hashed form of the sender's network address, kept briefly to stop misuse (f-020) |
+| Privacy | What we collect | Email confirmation | That signing up for news sends one email to confirm the address, and nothing more is sent until it is confirmed (f-016, f-020) |
+| Privacy | How we use it | Emails we send | Service emails about bookings, orders and invoices; marketing email only with consent, with an unsubscribe link in every one (f-018, f-019) |
+| Privacy | How we use it | Link clicks in our emails | That marketing emails record which link was clicked and when, to see what interests readers; no email opens are tracked (f-019, decision 31) |
+| Privacy | How we use it | AI assistance | That replies and texts may be drafted with the help of artificial intelligence, checked by the business; no message is used to train AI and no AI service keeps a copy (f-022) |
+| Privacy | Who we share it with | Service providers | The kinds of provider that process data for the business: hosting, email, payment and AI services |
+| Privacy | Your rights | Your rights | Access, correction, erasure, objection and complaint to the regulator, and how to ask, including from the customer portal (f-009, f-025) |
+| Privacy | Keeping data | How long we keep it | Records needed for tax and contracts kept as the law requires; the rest kept only while needed |
+| Privacy | About this policy | Changes and contact | How changes are announced, and the contact address |
+| Terms | Using our services | Bookings and orders | How a booking or order is made and confirmed |
+| Terms | Payment | Prices and payment | Prices, taxes, deposits and when payment is due |
+| Terms | Changes | Cancellations and changes | How the customer and the business cancel or change, and any charge |
+| Terms | Responsibility | Liability | The limits of the business's liability, as far as the law allows |
+| Terms | General | Governing law and contact | The law that applies, and how to contact the business |

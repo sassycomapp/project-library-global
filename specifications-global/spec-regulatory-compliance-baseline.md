@@ -67,13 +67,9 @@ SAQ A also requires that the payment page cannot be tampered with by scripts: ca
 A given app may need additional data categories beyond this list (recorded in that app's own
 security document) but should not override these defaults without a stated reason.
 
-## Required Legal Documents Before Any App Goes Live
+## The Client's Policies
 
-Privacy Policy, Terms of Service, Cookie Policy — per app, since these are customer-facing and
-must reflect that app's actual data practices, even though the underlying regulatory posture
-above is shared. All three are built in the Clause Builder and published by the Owner before
-the client instance goes live. Their versions, the acceptance of the Terms and Conditions and the Privacy
-Policy, the cookie banner and every consent record follow [[[default:shared-features/shared-f-026/scope|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) and [[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md).
+Each client writes its own Privacy Policy, Terms and Conditions and, where its product has the cookie banner, Cookie Policy in the Clause Builder, from Mybizz's suggested clauses. The policies are optional and the client is responsible for them, under its recorded acknowledgement. Their versions, the acceptance of the Terms and Conditions and the Privacy Policy, the cookie banner and every consent record follow [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) and [[[default:shared-features/shared-f-026/specification]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md).
 
 ## Standard Offboarding Data Handover Procedure
 

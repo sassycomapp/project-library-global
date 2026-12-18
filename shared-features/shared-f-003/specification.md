@@ -54,7 +54,7 @@ The order of the table is the order of the wizard. R: required. S: skippable. Em
 | `palette` | Brand palette | f-003.3, f-010 | | S | S | S |
 | `tax_country` | Tax country and system currency | f-034 | | R | R | R |
 | `sells_to` | Who the shop sells to | f-037 | | | | R |
-| `legal` | Legal acknowledgement, then the Privacy Policy, Terms and Cookie Policy published | f-026.1, f-026.2, f-026.4 | R | R | R | R |
+| `legal` | Legal acknowledgement; the Clause Builder is offered, and no policy has to be published | f-026.2 | R | R | R | R |
 | `payment_gateway` | Payment gateway | f-003.3, f-032 | | R | R | R |
 | `domain` | Email for the client's domain: forwarding or domain mailboxes | f-003.3, f-018.1, f-018.3 | | R | R | R |
 | `website_code` | Lead capture line for the client's website | f-020.1 | S | | | |

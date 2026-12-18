@@ -1,6 +1,6 @@
 ---
 title: "pol-common-aspects-for-mybizz-anvil-applications"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-ab18d72d"
 ---
 # Policy — Common Aspects for Mybizz Anvil Applications
@@ -63,7 +63,7 @@ Role-based access with the same roles in every application. [[[default:specifica
 
 ### 12. Compliance
 
-UK GDPR in every application, with each client's own privacy law for the data it controls; PCI DSS where it applies; the required legal documents before go-live, with acceptance and cookie consent recorded; the standard offboarding. [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), [[[default:shared-features/shared-f-026/scope|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md).
+UK GDPR in every application, with each client's own privacy law for the data it controls; PCI DSS where it applies; the Owner's legal acknowledgement before go-live, with every acceptance of the client's published policies and every cookie choice recorded; the standard offboarding. [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), [[[default:shared-features/shared-f-026/scope|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md).
 
 ### 13. User interface
 

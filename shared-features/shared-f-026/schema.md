@@ -1,38 +1,70 @@
 ---
 title: "shared-f-026-schema"
-updated: "2026-12-16"
+updated: "2026-12-18"
 doc-id: "mb-47f5c1d4"
 ---
 # shared-f-026 — Schema
 
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
-## `privacy_policy`, `t_and_c` and `cookie_policy`
-Clauses of the Privacy Policy, the Terms and Conditions and the Cookie Policy (f-026), as [[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md) sets out. The three tables have the same columns; `cookie_policy` has one more, `feature_key`.
+## f-026.1
+
+### `policies`
+One row per policy of the client.
 
 | Column | Type | Notes |
 |---|---|---|
+| `policy_key` | string | `privacy` / `terms` / `cookies` / a product's own key (`returns`, `delivery`) / `custom`; unique except `custom` |
+| `name` | string | Shown as the page title |
+| `slug` | string | Unique; the page address `/legal/{slug}` |
+| `version` | number | `0` until first published; raised by one at each publish |
+| `published_html` | string | The text of the published version, shown on the public page |
+| `published_at` | datetime | |
+| `is_published` | bool | The page and its links show |
+| `created_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
+| `metadata` | simpleObject | Client-level attributes (common aspect 4) |
+
+### `policy_clauses`
+The client's own clauses.
+
+| Column | Type | Notes |
+|---|---|---|
+| `policy_id` | link → policies | |
 | `category` | string | |
 | `title` | string | |
-| `clause` | string | |
-| `sort_order` | number | Order within the category |
-| `is_seeded` | bool | Seeded clauses can be edited and switched off, not deleted |
-| `is_active` | bool | Published |
-| `feature_key` | string | `cookie_policy` only: `maps` / `video` / `payments`, the feature whose cookies the clause describes; empty for a general clause. The clause is active exactly while its feature is in use |
+| `text` | string | Plain text |
+| `sort_order` | number | |
+| `is_active` | bool | Included at the next publish |
+| `feature_key` | string | `maps` / `video` / `payments` for a cookie clause about that feature; empty otherwise |
+| `library_key` | string | The suggestion it was copied from; empty for the client's own clause |
 | `created_at` | datetime | |
-| `updated_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
+
+### `clause_library`
+Mybizz's suggested clauses; shipped with each release, read-only to every role.
+
+| Column | Type | Notes |
+|---|---|---|
+| `library_key` | string | Unique |
+| `policy_key` | string | The policy the suggestion belongs to |
+| `category` | string | |
+| `title` | simpleObject | One text per language: `en`, `fr`, `de`, `es`, `it` |
+| `text` | simpleObject | One text per language, with placeholders such as `{business_name}` |
+| `feature_key` | string | As in `policy_clauses` |
+| `sort_order` | number | |
 
 ## f-026.3
 
 ### `consents`
-Every cookie choice, every acceptance of the Terms and Conditions or the Privacy Policy, and every Privacy Policy notice shown on a form (f-026, f-009). The last 30 days stay here; older rows are moved to R2 nightly.
+Every acceptance, every notice shown on a form and every cookie choice. The last 30 days stay here; older rows are moved to the private bucket nightly.
 
 | Column | Type | Notes |
 |---|---|---|
 | `consent_id` | string | A random record number; for a cookie record, the same as in the visitor's `mb_consent` cookie |
-| `document` | string | `cookie_policy` / `privacy_policy` / `t_and_c` |
+| `policy_key` | string | The policy concerned: `cookies` / `privacy` / `terms` / another key |
 | `choice` | string | `accepted` / `refused` / `item:{service}` / `shown` |
-| `policy_version` | number | The version of the document shown |
+| `policy_version` | number | The version shown; `0` for a cookie choice while no Cookie Policy is published |
 | `contact_id` | link → contacts | The contact who accepted or was shown the notice; empty for a cookie record |
-| `created_at` | datetime | |
+| `created_at` | datetime | UTC |

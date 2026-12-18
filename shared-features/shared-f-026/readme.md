@@ -1,0 +1,12 @@
+---
+title: "shared-f-026-readme"
+updated: "2026-12-18"
+doc-id: "mb-c29013ae"
+---
+# shared-f-026 — Readme
+
+The feature's name, parts, number and the products that use them are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md).
+
+## Decisions of this feature
+
+- [[[default:shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture]]](C:/dev/project-library-global/shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md): the client is responsible for its policies; Mybizz suggests clauses.

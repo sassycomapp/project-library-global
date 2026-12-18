@@ -1,7 +1,7 @@
 ---
 title: "spec-nomenclature"
 doc-id: "mb-a3648afc"
-updated: "2026-12-16"
+updated: "2026-12-18"
 ---
 # Nomenclature and Naming Conventions
 
@@ -93,7 +93,7 @@ The parties, roles and every other term common to the Mybizz applications (clien
 | `EditorForm` | Create or edit | `ContactEditorForm` |
 | `ViewerForm` | Read-only detail | `ContactViewerForm` |
 | `DashboardForm` | Summary with metrics | `DashboardForm` |
-| `Page` | Public read-only page | `PrivacyPolicyPage` |
+| `Page` | Public read-only page | `PolicyPage` |
 
 **Packages:** lowercase, by feature (`auth/`, `bookings/`); server packages carry `server_` (`server_bookings/`).
 

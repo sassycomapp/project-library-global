@@ -1,7 +1,7 @@
 ---
 title: "adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture"
 doc-id: "mb-62159214"
-updated: "2026-12-16"
+updated: "2026-12-18"
 ---
 # Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture
 Status: Accepted
@@ -68,7 +68,7 @@ The platform needs to support policy creation and publication while maintaining 
 
 ### Clause-Builder Architecture
 1. Reusable component accessible from onboarding and settings
-2. Common clause library for privacy policies, terms and cookie policies; the cookie policy's clauses are seeded as [[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md), Appendix A, sets out
+2. Mybizz's suggested clauses (`clause_library`), read-only and updated by releases; the client copies a suggestion into its own policy or writes its own clause, and edits, switches off, reorders or deletes any clause ([[[default:shared-features/shared-f-026/specification]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md) 1.1, Appendices A and B). Every policy is optional; none has to be published before go-live
 3. Custom editing and customization capabilities
 4. Preview and publication workflow
 
