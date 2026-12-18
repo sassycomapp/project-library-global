@@ -28,7 +28,7 @@ Rule numbers are those of `scope.md`.
 4. The page `/quote/{token}` shows the quote laid out like its PDF, with the links to the client's Terms and Conditions and Privacy Policy (f-026). It answers a superseded quote with "A newer quote has been sent", and an expired or unknown one without detail. Calls to it count against `ip:{address}` (f-009).
 5. `accept_quote(token)` runs in one transaction: when the quote is `sent` and not past `valid_until` by the business's local date, it sets `accepted` and `accepted_at`, creates the invoice from the quote's lines, tax and currency (f-032 `create_invoice_from_quote`), sets `invoice_id`, moves a linked lead to `won`, records the acceptance with the network address in the audit trail, and adds a timeline event; it then emails the invoice with its payment link and notifies the lead's assignee, or the Owner. When the quote is already `accepted`, it returns the same invoice and changes nothing.
 6. `decline_quote(token, reason)` sets `declined`, notifies as above, and leaves the lead's stage unchanged.
-7. The portal's My Quotes (f-025) lists the signed-in Customer's sent, accepted and declined quotes and calls the same functions.
+7. The portal's My Quotes lists the signed-in Customer's sent, accepted and declined quotes and calls the same functions; f-017 registers it at start-up with f-025 `register_portal_section`, with open quotes as its dashboard summary ([[[default:shared-features/shared-f-025/specification]]](C:/dev/project-library-global/shared-features/shared-f-025/specification.md) 1.2).
 8. The hourly task `expire_quotes`, run in UTC, sets `expired` on every `sent` quote whose `valid_until` is before the business's local date.
 
 ### 1.4 Personal data

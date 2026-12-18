@@ -1,6 +1,6 @@
 ---
 title: "shared-f-001-specification"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-11c348b8"
 ---
 # shared-f-001 — Specification
@@ -76,6 +76,13 @@ The sign-in, set-password and second-factor screens are the application's own, s
 1. `write_audit` writes one `activity_log` row per significant action, in the same transaction as the change it records (rules 20 and 21).
 2. In a client instance, f-008's nightly history task moves rows older than 30 days to the client's R2 bucket (rule 22).
 
+### 1.9 Changing the sign-in email
+
+1. `request_email_change(new_email)` needs a fresh second factor (1.5 step 3). It refuses an address held by another user (`email_taken`) and, for a Customer, an address held by another contact (`email_taken`). It stores `pending_email`, the SHA-256 hash of a 32-byte token and its expiry 24 hours later, and sends the link to the new address through f-018 `send_email` with `kind` `system`.
+2. A GET of the link shows a Confirm page; the POST `confirm_email_change(token)` checks the token is valid, unexpired and unused, then in one transaction sets `users.email` to `pending_email` with `confirmed_email` true, changes the linked contact's email for a Customer (f-016), clears the token, writes the audit row (rule 20) and ends every other session of the user.
+3. A notice goes to the old address with the time of the change and what to do if the user did not make it: contact the business, or Mybizz for an Owner.
+4. Owners and Managers have no function that changes another user's sign-in email.
+
 ## 2. Server functions
 
 | Function | Roles | Inputs | Result | Errors |
@@ -89,6 +96,8 @@ The sign-in, set-password and second-factor screens are the application's own, s
 | `set_password` | The user signed in through the set-password link, or any signed-in user changing a password | `new_password`; `old_password` when changing | — | `password_too_short`, `password_breached`, `password_has_context_word`, `wrong_password` |
 | `get_my_account` | Any signed-in user | — | Own name, phone, language, tooltips, preferences | — |
 | `update_my_account` | Any signed-in user | `full_name`, `phone`, `language`, `tooltips_on`, `preferences` | — | `invalid_value` |
+| `request_email_change` | Any signed-in user, own account, fresh second factor | `new_email` | — | `fresh_second_factor_needed`, `email_taken`, `invalid_value` |
+| `confirm_email_change` | Anyone with the link | `token` | — | `not_found`, `expired`, `used`, `email_taken` |
 | `list_audit` | Owner | filters: dates, user, action, object | Audit rows still in the instance | `not_allowed` |
 
 Server-only functions, not callable from the browser:

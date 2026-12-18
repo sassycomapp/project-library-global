@@ -1,6 +1,6 @@
 ---
 title: "shared-f-001-tests"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-58e059ec"
 ---
 # shared-f-001 — Acceptance tests
@@ -34,3 +34,5 @@ Shared by every product that uses f-001. Rule numbers are those of `scope.md`; g
 | f-001-AT-23 | Audit rows and a signed-in Owner | Searches rows for secrets; tries to change or delete a row through any function | No password, code, key, card data, prompt or AI text is found; no function changes or deletes a row | 21 | SC |
 | f-001-AT-24 | Audit rows aged 31 days in a client instance | The nightly history task runs | The rows are in the client's R2 bucket and no longer in `activity_log` | 22 | IN |
 | f-001-AT-25 | A team member signs in, then a Customer signs in | The heartbeat is sent | `last_active` equals the team member's sign-in time | 23 | IN |
+| f-001-AT-26 | A Staff user signed in 10 minutes ago, with a second session open | Changes the sign-in email: first without, then with a fresh second factor; opens the link from the new address and confirms | The first attempt is refused as `fresh_second_factor_needed`; after confirming, sign-in uses the new address, the old address receives a notice, the other session ends and an audit row is written | 15, 20, 24 | SC |
+| f-001-AT-27 | A Manager | Looks for a way to change a Staff user's sign-in email | There is none; `request_email_change` changes only the caller's own account | 24 | SC |

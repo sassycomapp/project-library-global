@@ -36,7 +36,7 @@ Rule numbers are those of `scope.md`.
 | Order | Check | Reason |
 |---|---|---|
 | 1 | The address, or its keyed hash, is in `email_suppressions` | `suppressed` |
-| 2 | The contact has `do_not_contact` (f-016), for every kind but `system` sent to the user's own sign-in | `do_not_contact` |
+| 2 | The contact has `do_not_contact` (f-016), for every kind but `system` sent to the user's own sign-in or pending sign-in address (f-001 rule 24) | `do_not_contact` |
 | 3 | `is_sample` of the contact or related row (f-015), outside demo mode | `sample` |
 | 4 | `account_state.public` is `closed` and the recipient is not a team member (f-013) | `suspended` |
 | 5 | `is_test_copy` and the recipient is not an active team member (f-011); also writes `email_held` to the audit trail | `test_copy` |

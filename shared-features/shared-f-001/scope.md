@@ -52,7 +52,7 @@ f-001 has no parts. Every product the register names uses it whole.
 
 13. Five failed sign-ins for one email address within 15 minutes lock sign-in for that address for 15 minutes, and the user is emailed that sign-in was locked.
 14. A session ends after 30 minutes without activity; the user signs in again and returns to the same place. Sign-in is never remembered between sessions.
-15. An action that needs a fresh second factor is accepted only within 5 minutes of a sign-in with password and second factor; otherwise the user signs in again first. The actions that need it are at least: Vault access, refunds above the set limit, role changes, Owner appointment, exports, payment gateway changes and price changes. The feature that owns each action names it in its specification.
+15. An action that needs a fresh second factor is accepted only within 5 minutes of a sign-in with password and second factor; otherwise the user signs in again first. The actions that need it are at least: Vault access, refunds above the set limit, role changes, Owner appointment, exports, payment gateway changes, price changes and a change of sign-in email (rule 24). The feature that owns each action names it in its specification.
 
 ### Managing users
 
@@ -63,13 +63,17 @@ f-001 has no parts. Every product the register names uses it whole.
 
 ### Audit trail
 
-20. Every significant action writes one audit row: who acted (a user, the AI or the system), the user's role, the action, the record acted on, the values before and after, the time in UTC and the IP address. The significant actions are at least: sign-in, sign-out, failed sign-in, sign-in lock, second-factor reset, invitation, role change, deactivation, reactivation, ending sessions and Owner appointment; and, in the features that own them, Vault access, payments, refunds, price changes, exports, payment gateway changes and setting changes. Each feature names its own in its specification.
+20. Every significant action writes one audit row: who acted (a user, the AI or the system), the user's role, the action, the record acted on, the values before and after, the time in UTC and the IP address. The significant actions are at least: sign-in, sign-out, failed sign-in, sign-in lock, second-factor reset, invitation, role change, deactivation, reactivation, ending sessions, Owner appointment and sign-in email change; and, in the features that own them, Vault access, payments, refunds, price changes, exports, payment gateway changes and setting changes. Each feature names its own in its specification.
 21. An audit row never holds a password, second-factor code, key, card data, prompt or AI text; personal data appears only as row ids. No role can change or delete an audit row.
 22. In a client instance, audit rows stay in the instance for 30 days and are then moved to the client's R2 bucket (f-008). Audit rows are kept for the audit log period of [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md).
 
 ### Mgmt
 
 23. A client instance reports the time of its latest team member sign-in to Mgmt in the heartbeat as `last_active` ([[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)).
+
+### Changing the sign-in email
+
+24. Only the user changes the user's own sign-in email: a team member in the user's own account settings, a Customer in the portal's Account (f-025). The change needs a fresh second factor (rule 15). A single-use link valid for 24 hours goes to the new address, and the email changes only when the link is confirmed. A notice then goes to the old address with the time and what to do if the user did not make the change; every other session of the user ends. For a Customer, the linked contact's email changes with it, and an address that another contact already holds is refused (f-016 rule 8 merges the two).
 
 ## Limits
 

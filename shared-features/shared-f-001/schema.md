@@ -34,6 +34,9 @@ Every user: team members and Customers with a portal account. Extends the Anvil 
 | `password_hash` | string | Anvil-managed |
 | `n_password_failures` | number | Anvil-managed |
 | `confirmed_email` | bool | Anvil-managed |
+| `pending_email` | string | The new sign-in email awaiting confirmation (rule 24) |
+| `email_change_token_hash` | string | SHA-256 of the change link's token; cleared once used |
+| `email_change_expires_at` | datetime | 24 hours after the request |
 | `email_confirmation_key` | string | Anvil-managed |
 | `signed_up` | datetime | Anvil-managed |
 | `last_login` | datetime | Anvil-managed |

@@ -52,7 +52,7 @@ Rule numbers are those of `scope.md`.
 | `save_testimonial`, `delete_testimonial` | Owner, Manager | Fields | Row | `invalid` |
 | `set_homepage_selection` | Owner, Manager | Ordered list | — | `too_many`, `not_approved` |
 
-Server-only: `register_review_trigger` (product features at start-up), `on_event` (f-021 `fire_event`), `send_review_requests` (scheduled, hourly).
+Server-only: `register_review_trigger` (product features at start-up), `register_portal_section("my_reviews", …)` (f-025, at start-up: My Reviews, with requested reviews as its dashboard summary; [[[default:shared-features/shared-f-025/specification]]](C:/dev/project-library-global/shared-features/shared-f-025/specification.md) 1.2), `on_event` (f-021 `fire_event`), `send_review_requests` (scheduled, hourly).
 
 ## 3. Data flow
 
