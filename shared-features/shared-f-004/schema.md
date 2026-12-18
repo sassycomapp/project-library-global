@@ -98,6 +98,7 @@ Settings kept as keys (scope rules 11 to 13).
 | `marketing_enabled` | features | bool | f-004, f-019 |
 | `blog_enabled` | features | bool | f-004, f-030 |
 | `demo_mode` | features | bool; True only in the demo apps | f-014 |
+| `lifecycle_last_run` | features | date; the local date `update_lifecycle_stages` last ran | f-016 |
 | `sample_set` | features | `{"trade": ..., "loaded_at": ...}`; set once, when the sample business is loaded | f-015 |
 | `home_config` | content | Homepage sections | f-027 |
 | `dashboard_last_runs` | platform | The local date of the last alert run and the last report run: `{"alerts": "2026-12-17", "reports": "2026-12-17"}` | f-005 |

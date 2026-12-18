@@ -1,6 +1,6 @@
 ---
 title: "shared-f-016-schema"
-updated: "2026-12-16"
+updated: "2026-12-18"
 doc-id: "mb-19da9e40"
 ---
 # shared-f-016 — Schema
@@ -8,35 +8,34 @@ doc-id: "mb-19da9e40"
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
 ## `contacts`
-One record per person (f-016).
+One record per person (rule 1).
 
 | Column | Type | Notes |
 |---|---|---|
 | `contact_id` | string | `C-{number}` |
 | `first_name` | string | |
 | `last_name` | string | |
-| `email` | string | Matching key for automatic creation; may be empty for walk-ins |
-| `phone` | string | |
+| `email` | string | Trimmed, lowercase; the first matching key (rule 2); may be empty for walk-ins |
+| `phone` | string | E.164; the second matching key (rule 2) |
 | `company_id` | link → companies | Optional (f-017) |
 | `address` | simpleObject | Shown on invoices; keys `address_line_1`, `address_line_2`, `city`, `region`, `postal_code`, `country` |
-| `status` | string | `lead` / `customer` / `inactive` |
-| `lifecycle_stage` | string | `new` / `active` / `at_risk` / `lost`; recalculated nightly |
-| `source` | string | `booking` / `order` / `enquiry` / `landing_page` / `social` / `email` / `import` / `manual` |
+| `status` | string | `lead` / `customer` / `inactive` (rule 3) |
+| `lifecycle_stage` | string | `new` / `active` / `at_risk` / `lost`, for customers only; recalculated nightly (rule 3) |
+| `source` | string | `booking` / `order` / `enquiry` / `landing_page` / `social` / `email` / `whatsapp` / `sms` / `webchat` / `import` / `manual` |
 | `tags` | simpleObject | List of tags |
 | `total_spent` | number | In the system currency, from `payments.system_amount`; updated with each payment |
 | `total_transactions` | number | |
 | `average_order_value` | number | |
-| `last_contact_date` | datetime | |
+| `last_contact_date` | datetime | The latest message to or from the contact |
 | `email_opt_out` | bool | Unsubscribed from marketing email |
-| `internal_notes` | string | |
+| `internal_notes` | string | One standing note shown at the top of the contact; dated notes are timeline events |
 | `pay_on_invoice_allowed` | bool | The client lets this customer pay on invoice, with invoice terms (f-032) |
 | `payment_terms_days` | number | This customer's invoice terms; empty = `business_profile.default_payment_terms_days` |
 | `preferences` | simpleObject | |
-| `date_added` | datetime | |
-| `company` | string | |
+| `company` | string | Company name as given, in a product without f-017 companies |
 | `language` | string | Language of the customer's messages |
-| `consent` | simpleObject | Consent given at import or capture, with date and source |
-| `do_not_contact` | bool | Hard Rule 4 |
+| `consent` | simpleObject | `{"marketing": bool, "given_at": ..., "source": ...}` (rule 4) |
+| `do_not_contact` | bool | Stops every automated and marketing message (rule 4) |
 | `do_not_contact_at` | datetime | |
 | `email_undeliverable` | bool | Set by SES bounces and complaints |
 | `created_at` | datetime | |
@@ -59,21 +58,23 @@ The contact timeline.
 |---|---|---|
 | `event_id` | string | Unique id |
 | `contact_id` | link → contacts | |
-| `event_type` | string | `booking` / `order` / `payment` / `email` / `enquiry` / `note` / `review` / `no_show` / `quote` / `deal` |
+| `event_type` | string | `contact_created` / `update_suggested` / `booking` / `no_show` / `order` / `payment` / `refund` / `membership` / `quote` / `deal` / `review` / `note` / `stage_move` / `consent` / `contacts_merged` |
 | `event_date` | datetime | |
 | `event_data` | simpleObject | |
 | `related_id` | string | Id of the related row |
 | `user_visible` | bool | Shown on the timeline |
+| `actor` | string | `user` / `ai` / `system` |
+| `author_id` | link → users | The user, when `actor` is `user` |
 | `created_at` | datetime | When the row was created |
 
 ## `segments`
-Contact segments (f-016).
+Contact segments (rule 13).
 
 | Column | Type | Notes |
 |---|---|---|
 | `segment_id` | string | Unique id |
 | `segment_name` | string | |
-| `segment_type` | string | `prebuilt` / `custom` |
+| `segment_type` | string | `prebuilt` (cannot be edited or deleted) / `custom` |
 | `filter_criteria` | simpleObject | Rules and `all` / `any` |
 | `contact_count` | number | Recalculated nightly |
 | `is_active` | bool | |
@@ -81,21 +82,19 @@ Contact segments (f-016).
 | `updated_at` | datetime | When the row was last changed |
 
 ## `leads`
-Captured leads and the enquiry pipeline (f-016, f-020).
-
-**Lead stages:** `stage` is the enquiry pipeline of every application; Mybizz-FDA moves it automatically, the other applications by team members.
+One enquiry of one contact (rule 11).
 
 | Column | Type | Notes |
 |---|---|---|
 | `lead_id` | string | Unique id |
-| `email` | string | |
-| `name` | string | |
-| `phone` | string | |
+| `email` | string | As the enquiry gave it |
+| `name` | string | As the enquiry gave it |
+| `phone` | string | As the enquiry gave it |
 | `source` | string | |
 | `landing_page_id` | link → landing_pages | |
 | `capture_id` | link → lead_captures | |
 | `converted_to_contact_id` | link → contacts | Set in the same call that creates the lead |
-| `status` | string | `new` / `converted` / `archived` |
+| `status` | string | `open` / `archived`; an archived lead leaves the pipeline view |
 | `captured_at` | datetime | |
 | `stage` | string | `new_enquiry` / `responded` / `meeting_booked` / `proposal_quote` / `won` / `lost_not_fit` / `stalled` |
 | `service_id` | link → services | Service of interest |

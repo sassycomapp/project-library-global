@@ -1,6 +1,6 @@
 ---
 title: "shared-f-013-tests"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-d4b8bbdb"
 ---
 # shared-f-013 — Acceptance tests
@@ -19,7 +19,7 @@ Shared by every product that uses f-013. Rule numbers are those of `scope.md`; g
 | f-013-AT-08 | A client unpaid on day 37 | Advance to day 37 | The subscription is cancelled and the exit runs; the client's bucket holds its data | 4 | DM |
 | f-013-AT-09 | Signed in as Manager | Open the Plan and billing tab | Refused | 6 | SC |
 | f-013-AT-10 | An annual client with 2 confirmed and 1 pending referral | Open the tab as Owner | The mock-up shows 12 months, the 2-month saving, 2 referral lines and Paddle's total exactly as stored; the pending business is listed | 6, 11 | BR |
-| f-013-AT-11 | An Owner on the monthly plan, signed in 6 minutes ago | Change to annual | Refused with `fresh_factor_needed`; after a fresh second factor, Paddle bills the annual price at once with the month's credit, and the tab shows the change as requested until `plan_summary` is rewritten | 7, 9 | BR |
+| f-013-AT-11 | An Owner on the monthly plan, signed in 6 minutes ago | Change to annual | Refused with `fresh_second_factor_needed`; after a fresh second factor, Paddle bills the annual price at once with the month's credit, and the tab shows the change as requested until `plan_summary` is rewritten | 7, 9 | BR |
 | f-013-AT-12 | An annual client with 3 credits, in the Paddle sandbox | Change to monthly; advance to the renewal date | Paddle charges the monthly price on that date and not before; the credits are lost | 9, 12 | BR |
 | f-013-AT-13 | A Mybizz-FDA client | Open the tab | Only the monthly plan shows; no annual offer, no referral kit | 8, 10 | LG |
 | f-013-AT-14 | A new client registered through a referral link | Pay its first annual plan, then refund it | The referral is pending, then confirmed, then pending again | 10 | BR |

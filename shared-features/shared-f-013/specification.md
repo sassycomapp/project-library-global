@@ -1,6 +1,6 @@
 ---
 title: "shared-f-013-specification"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-bc4cc414"
 ---
 # shared-f-013 — Specification
@@ -88,7 +88,7 @@ Mgmt counts the days from `payment_failed_at`; Paddle's payment recovery retries
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
 | `get_plan_summary` | Owner | — | The `plan_summary` row | `not_allowed` |
-| `change_plan` | Owner, fresh second factor | `plan`, `move_at` (Enterprise only) | — | `not_allowed`, `fresh_factor_needed`, `plan_not_offered`, `mgmt_unavailable`, `demo_read_only` |
+| `change_plan` | Owner, fresh second factor | `plan`, `move_at` (Enterprise only) | — | `not_allowed`, `fresh_second_factor_needed`, `plan_not_offered`, `mgmt_unavailable`, `demo_read_only` |
 | `get_portal_link` | Owner | — | A Paddle customer portal link | `not_allowed`, `mgmt_unavailable` |
 | `get_referral_kit` | Owner | `platform` | The post text and share link | `not_allowed`, `not_annual` |
 

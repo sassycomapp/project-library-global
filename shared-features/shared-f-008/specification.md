@@ -1,6 +1,6 @@
 ---
 title: "shared-f-008-specification"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-8aa3b5ea"
 ---
 # shared-f-008 — Specification
@@ -57,7 +57,7 @@ Registered moves:
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
 | `list_history` | Owner | `kind`, `start`, `end`, `cursor` | Rows from the bucket | `not_allowed`, `bad_range`, `storage_unavailable` |
-| `start_export` | Owner, fresh second factor (f-001 rule 15) | — | The export's id | `not_allowed`, `fresh_factor_needed`, `export_running`, `demo_read_only` |
+| `start_export` | Owner, fresh second factor (f-001 rule 15) | — | The export's id | `not_allowed`, `fresh_second_factor_needed`, `export_running`, `demo_read_only` |
 | `get_export_link` | Owner | `export` | A signed address valid 24 hours | `not_allowed`, `not_ready`, `expired` |
 
 Called by Mgmt through the management endpoint (f-012): `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check`.

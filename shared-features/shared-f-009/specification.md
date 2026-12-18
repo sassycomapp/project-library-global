@@ -1,6 +1,6 @@
 ---
 title: "shared-f-009-specification"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-41c2bb6b"
 ---
 # shared-f-009 — Specification
@@ -36,9 +36,9 @@ Rule numbers are those of `scope.md`.
 | `list_data_requests` | Owner | `status` | Requests with their deadlines | `not_allowed` |
 | `record_data_request` | Owner | `kind`, `subject_email`, `subject_name`, `received_at`, `received_via` | The request | `not_allowed`, `field_invalid` |
 | `find_subject` | Owner | `request` | The person's rows, per table | `not_allowed` |
-| `run_access_export` | Owner, fresh second factor | `request` | A signed link | `not_allowed`, `fresh_factor_needed` |
-| `run_erasure` | Owner, fresh second factor | `request` | — | `not_allowed`, `fresh_factor_needed`, `demo_read_only` |
-| `set_restriction` | Owner; lifting needs a fresh second factor | `request`, `on` | — | `not_allowed`, `fresh_factor_needed` |
+| `run_access_export` | Owner, fresh second factor | `request` | A signed link | `not_allowed`, `fresh_second_factor_needed` |
+| `run_erasure` | Owner, fresh second factor | `request` | — | `not_allowed`, `fresh_second_factor_needed`, `demo_read_only` |
+| `set_restriction` | Owner; lifting needs a fresh second factor | `request`, `on` | — | `not_allowed`, `fresh_second_factor_needed` |
 | `extend_data_request` | Owner | `request`, `months` (1 or 2), `reason` | The new deadline | `not_allowed`, `too_late`, `too_long` |
 | `close_data_request` | Owner | `request`, `status`, `outcome` | — | `not_allowed` |
 | `request_my_data` | Customer | `kind` (`access` / `erasure`) | — | `not_allowed`, `request_open` |

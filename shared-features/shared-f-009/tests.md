@@ -1,6 +1,6 @@
 ---
 title: "shared-f-009-tests"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-ecaef31f"
 ---
 # shared-f-009 — Acceptance tests
@@ -24,7 +24,7 @@ Shared by every product that uses f-009. Rule numbers are those of `scope.md`; g
 | f-009-AT-13 | A restricted contact in a sequence | The sequence's next send falls due | Nothing is sent; no AI draft is made for that contact | 10 | BR |
 | f-009-AT-14 | A contact's wrong address corrected | Record a rectification request and close it | The request shows done with its outcome | 11 | BR |
 | f-009-AT-15 | Signed in as Customer | Ask for erasure in the portal | A portal erasure request exists; every active Owner is notified | 12 | LG |
-| f-009-AT-16 | Signed in as Owner 6 minutes after sign-in | Run an erasure | Refused with `fresh_factor_needed` | 13 | SC |
+| f-009-AT-16 | Signed in as Owner 6 minutes after sign-in | Run an erasure | Refused with `fresh_second_factor_needed` | 13 | SC |
 | f-009-AT-17 | An open request received 20 days ago | Extend by two months with a reason; then try 3 | The deadline moves two months; 3 is refused with `too_long` | 7 | BR |
 | f-009-AT-18 | A done erasure | Read its request | `subject_email`, `subject_name` and `subject_rows` are empty; only the keyed hash remains | 9 | SC |
 | f-009-AT-19 | A contact with an email body already moved to the bucket | Run the erasure, then the access export of another contact | The body is gone from the bucket; the other export includes that contact's bucket history | 8, 9 | BR |
