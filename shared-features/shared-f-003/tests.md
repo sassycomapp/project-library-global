@@ -1,6 +1,6 @@
 ---
 title: "shared-f-003-tests"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-6e7d04bf"
 ---
 # shared-f-003 — Acceptance tests
@@ -35,4 +35,4 @@ Shared by every product that uses f-003. Rule numbers are those of `scope.md`; g
 | f-003-AT-27 | A domain whose MX points to Google Workspace | Choose forwarding and request the records | Only the sending records are written; MX, the root SPF and an existing DMARC record are unchanged; once SES reports the identity verified the step is done and shows the inbound address | 17 | IN |
 | f-003-AT-24 | The `payment_gateway` step | Connect Stripe in test mode | The step is done | 18 | IN |
 | f-003-AT-25 | The `mb-1-fda` wizard complete | The finish screen | A test enquiry has run end to end and its results show | 13 | IN |
-| f-003-AT-26 | A demo instance | Open the wizard | Every step shows read-only (f-014) | Limits | DM |
+| f-003-AT-26 | A demo instance | Open the wizard | Every step shows the sample business's answers, read-only (f-014) | Limits | DM |

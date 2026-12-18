@@ -1,7 +1,7 @@
 ---
 title: "adr-no-free-trial"
 doc-id: "mb-4d9be554"
-updated: "2026-12-16"
+updated: "2026-12-18"
 ---
 # No Free Trial
 
@@ -17,16 +17,11 @@ A Mybizz application does nothing useful until it is configured: Vault, payment 
 
 ## Decision
 
-**No Mybizz application offers a free trial or a money-back guarantee.** Prospects use two demo apps instead.
+**No Mybizz application offers a free trial or a money-back guarantee.** Prospects use one demo app per platform application instead: a complete sample business, in which the prospect sees the product working in every role. Mybizz-FDA is tried on Mybizz's own front desk. How the demo app works is in [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md).
 
-| Demo app | What it holds | Use |
-|---|---|---|
-| `demo.{domain}` | A complete sample business with sample data | The prospect sees the product working, in every role |
-| `try.{domain}` | An empty instance | The prospect sets up a business of their own with the onboarding wizard |
-
-- Both run the current release, in demo mode: email goes only to the visitor's own address, payments use the gateways' test mode, and the Vault and account settings are read-only.
-- Both are reset every night.
-- Both run on Mybizz's own account; no client data is ever in them.
+- The demo app runs the current release, in demo mode: email goes only to the prospect who caused it, payments use the gateways' test mode, and the Vault and account settings are read-only.
+- It is reset every night.
+- It runs on Mybizz's own account; no client data is ever in it.
 
 Every paying client receives its own client instance, with its own container and its own database, from the first day.
 

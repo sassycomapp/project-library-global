@@ -1,6 +1,6 @@
 ---
 title: "scoping-operation"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-46d1a85b"
 ---
 # Scoping operation
@@ -64,15 +64,15 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-011 | Hosting, with the Enterprise plan for platform applications | `shared-f-011` | scoped 2026-12-17 |
 | f-012 | Mybizz management app (`mb-5-mgmt`) looks after the instance | `shared-f-012` | scoped 2026-12-17 |
 | f-013 | Plan, billing and referrals | `shared-f-013` | scoped 2026-12-17 |
-| f-014 | Demo and trial | `shared-f-014` | pending |
-| f-015 | Sample data | `shared-f-015` | pending |
+| f-014 | Demo and trial | `shared-f-014` | scoped 2026-12-18 |
+| f-015 | Sample data | `shared-f-015` | pending; the sample business is loaded by f-014's nightly reset, with its dates moved to the current day (f-014 specification 1.3) |
 | f-016 | CRM | `shared-f-016` | pending; register its personal data for erasure and access (f-009 `register_personal_data`) |
 | f-017 | Sales pipeline, companies and quotes | `shared-f-017` | pending |
-| f-018 | Email on Amazon SES | `shared-f-018` | pending; register its personal data for erasure and access, including the email bodies in the bucket (f-009 `register_personal_data`, `bucket_fn`); in an Enterprise test copy (`is_test_copy`, f-011), send email only to active team members; write `email_held` to the audit trail for any other; register email volume with f-012 `register_usage`; send nothing to customers while `account_state.public` is `closed` (f-013 1.6); add the referral banner when `referral_banner_in_emails` is on |
+| f-018 | Email on Amazon SES | `shared-f-018` | pending; register its personal data for erasure and access, including the email bodies in the bucket (f-009 `register_personal_data`, `bucket_fn`); in an Enterprise test copy (`is_test_copy`, f-011), send email only to active team members; write `email_held` to the audit trail for any other; register email volume with f-012 `register_usage`; send nothing to customers while `account_state.public` is `closed` (f-013 1.6); add the referral banner when `referral_banner_in_emails` is on; in demo mode send only for a demo user's own action, to that user, with "Demo" in the subject; record and do not send any other (f-014 specification 1.2) |
 | f-019 | Marketing email | `shared-f-019` | pending; register its personal data (f-009); call `is_restricted` before any marketing; send nothing while `account_state.public` is `closed` (f-013 1.6) |
 | f-020 | Lead capture forms | `shared-f-020` | pending |
 | f-021 | Tasks, follow-up and automation | `shared-f-021` | pending; call f-009 `is_restricted` before any automatic message; send nothing while `account_state.public` is `closed` (f-013 1.6) |
-| f-022 | AI layer and assists | `shared-f-022` | pending; call f-009 `is_restricted` before AI processing of a person's records |
+| f-022 | AI layer and assists | `shared-f-022` | pending; call f-009 `is_restricted` before AI processing of a person's records; demo allowance: 20 AI requests and 10 voice answers a day per demo user (f-014 specification 1.2) |
 | f-023 | WhatsUp voice | `shared-f-023` | pending: its whole design is today in the `mb-3-cs` documents (concept, architecture reference, `spec-ai-implementation`), including the PC, answer-switch and briefing rule of 2026-12-17; stage 3 moves it into `shared-f-023` for all three platform applications; WhatsUp answers each team member in that user's language (decision 26); name one default Amazon Polly neural voice per language in its specification |
 | f-024 | Reviews and testimonials | `shared-f-024` | pending |
 | f-025 | Customer portal | `shared-f-025` | pending; offer f-009's `request_my_data` (access, erasure) in the portal; show "temporarily unavailable" while `account_state.public` is `closed` (f-013 1.8) |
@@ -82,7 +82,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-029 | Visual and media presentation | `shared-f-029` | pending |
 | f-030 | Blog and content | `shared-f-030` | pending |
 | f-031 | Booking and scheduling | `shared-f-031` | pending; `service_performance` and `practitioner_performance` are in its schema under f-031.1, written through f-005's summary task; register the last booking date with f-012 `register_usage` |
-| f-032 | Invoicing and payments | `shared-f-032` | pending; its payment gateway step check (f-003) covers the Stripe connection, settlement currency equal to the system currency, and Stripe Tax on (adr-onboarding-vs-settings-boundary); register its personal data with mode `keep` for 7 years (f-009); in an Enterprise test copy, use only the provider's test-mode keys (f-011) |
+| f-032 | Invoicing and payments | `shared-f-032` | pending; its payment gateway step check (f-003) covers the Stripe connection, settlement currency equal to the system currency, and Stripe Tax on (adr-onboarding-vs-settings-boundary); register its personal data with mode `keep` for 7 years (f-009); in an Enterprise test copy, use only the provider's test-mode keys (f-011); in demo mode use the test keys Mybizz entered once in the demo's Vault (f-014 specification 1.3) |
 | f-033 | Tax by Stripe Tax Basic | `shared-f-033` | pending; register order volume with f-012 `register_usage` |
 | f-034 | System and display currencies | `shared-f-034` | pending |
 | f-035 | Built-in accounts and accounting exports | `shared-f-035` | pending |
@@ -134,7 +134,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-076 | Subscription billing and referrals by Paddle | `mb-5-mgmt-f-076` | pending; answer the instance requests `change_plan` and `portal_link`; hold `requested_change` and change the Paddle price when the paid period ends; act on `subscription.updated`; call `suspend` with reason `payment`, `public` open on day 7 and closed on day 31 (f-013 specification 1.4, 1.6) |
 | f-077 | Platform notifications and settings pushed to instances | `mb-5-mgmt-f-077` | pending |
 | f-078 | Support tickets and feedback | `mb-5-mgmt-f-078` | pending; from f-007: on each reply Mgmt emails the user and sends an f-077 notification; it returns only the calling instance's tickets; `T-` references; demo-marked messages; answer the instance requests `help_message`, `list_tickets`, `get_ticket`, `ticket_reply` only for the calling instance (f-012 specification 1.3) |
-| f-079 | AI and voice gateway | `mb-5-mgmt-f-079` | pending |
+| f-079 | AI and voice gateway | `mb-5-mgmt-f-079` | pending; a daily AI cap per demo app, with the demo AI-limit message (f-014 specification 1.2) |
 | f-080 | Audit record, incident record and messages to the developer | `mb-5-mgmt-f-080` | pending |
 | f-081 | Company operations | `mb-5-mgmt-f-081` | pending |
 
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 (2026-12-18); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-014 Demo and trial, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-015 Sample data, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-001-scope"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-cac8704c"
 ---
 # shared-f-001 — Scope
@@ -44,7 +44,7 @@ f-001 has no parts. Every product the register names uses it whole.
 ### Passwords and second factors
 
 9. A password has at least 8 characters, and at least 64 are allowed. No mix of upper case, lower case, numbers or symbols is required. A password found in a breach list is refused, as is one containing the application's name, the business's name or the user's email address.
-10. Every account holder signs in with a password and a second factor: an authenticator app, a security key or the device's passkey.
+10. Every account holder signs in with a password and a second factor: an authenticator app, a security key or the device's passkey. Demo sign-ins (f-014 rule 4) are the only sign-ins without a second factor; they exist only where `demo_mode` is on.
 11. Every Owner's second factor is FIDO2 only (a security key or the device's passkey), which resists phishing. While any other kind of second factor is enrolled on an Owner's account, every Owner-only function is refused to that Owner. The Vault's own code (f-002) is not a sign-in second factor.
 12. A user who loses a second factor resets it alone, through an emailed link valid for 10 minutes; the reset asks for the password. Mybizz never resets a user's password or second factor.
 

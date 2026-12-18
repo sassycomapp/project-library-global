@@ -1,0 +1,30 @@
+---
+title: "shared-f-014-tests"
+updated: "2026-12-18"
+doc-id: "mb-a6ac9e1c"
+---
+# shared-f-014 — Acceptance tests
+
+Shared by every product that uses f-014. Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md).
+
+| Test | Starting state | Action | Passes when | Rule | Group |
+|---|---|---|---|---|---|
+| f-014-AT-01 | Mybizz's registration | Look for a trial or money-back offer | None exists | 1 | BR |
+| f-014-AT-02 | Each platform application | Open `demo-{product}.mybizz.live` | The product's current release shows its sample business | 2, 3, 9 | LG |
+| f-014-AT-03 | A demo app | Request a code for an address, sign in with a wrong code, then the right one | The wrong code is refused; the right one signs in as Owner | 4 | SC |
+| f-014-AT-04 | One address | Request 4 codes in an hour | The 4th is refused | 4 | SC |
+| f-014-AT-05 | Signed in to a demo | Switch to Staff, then Customer | The menus change to the role's; Customer opens the portal | 4 | LG |
+| f-014-AT-06 | A client instance | Call `switch_demo_role` and `demo_sign_in` | Both refused with `not_demo` | 4 | SC |
+| f-014-AT-07 | Any demo page | Look at the top | The shared-demo banner shows | 5 | LG |
+| f-014-AT-08 | A demo, prospect A signed in | A books for a sample customer; a sample reminder falls due | A receives the confirmation, marked Demo; the reminder is recorded and not sent | 6 | BR |
+| f-014-AT-09 | A demo | Pay with the shown test card | The payment completes in the provider's test mode | 6 | BR |
+| f-014-AT-10 | A demo user | Make 21 AI requests in a day | The 21st is refused with the allowance message | 6 | BR |
+| f-014-AT-11 | A demo, as Owner | Save in the Vault, the business profile and the users tab; open the setup wizard | Each save is refused with `demo_read_only`; the wizard shows every step filled in, read-only | 7 | DM |
+| f-014-AT-12 | A demo after a day of use | Run the reset | Every table but `config` and the Vault holds only the sample business, dated to today; no demo user remains; the Vault's test keys are still there | 8 | DM |
+| f-014-AT-13 | A reset that fails | Watch Mgmt | A `task_failed` event arrives | 8 | IN |
+| f-014-AT-14 | A demo | Press Register | The product's registration opens | 10 | LG |
+| f-014-AT-15 | `mybizz.live` | Send an enquiry through the web form and the webchat | Mybizz's front desk replies under Mybizz-FDA's rules | 11 | IN |
+| f-014-AT-16 | Prospects A and B signed in to one demo, both as Owner | B opens the users list, the activity log and every screen that lists users | A's address appears nowhere | 5 | SC |
+| f-014-AT-17 | A demo app at its daily AI cap | A new demo user makes an AI request | Refused with the demo AI-limit message | 6 | BR |
+| f-014-AT-18 | The sign-in page | Read it | The notice says the address is used only for the demo, deleted nightly and never used for marketing, and links to `mybizz.live`'s privacy policy | 4 | LG |
+| f-014-AT-19 | The sign-in page, banner and role switcher | Open each in the five languages | Every text is in that language | — | LG |

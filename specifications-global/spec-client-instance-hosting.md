@@ -1,7 +1,7 @@
 ---
 title: "spec-client-instance-hosting"
 doc-id: "mb-0a52a7a2"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz — Client Instance Hosting (Specification)
 
@@ -24,7 +24,7 @@ updated: "2026-12-17"
 - **Database:** one Ubicloud managed PostgreSQL service in Germany, on Hetzner hardware, shared by every Mybizz project, with a standby from the first client. Ubicloud runs the database's patching, backups, point-in-time recovery and failover (section 4).
 - **Firewalls:** each server's Hetzner firewall allows ports 80 and 443 from anywhere and port 22 (SSH, key only) from the developer's addresses. The database's Ubicloud firewall accepts connections only from Mybizz's Hetzner servers.
 - **Web addresses and certificates:** Caddy, the web server on each application server, routes each client's domain to the client's container and obtains the domain's HTTPS certificate on demand, only for domains Mgmt has approved (section 3).
-- The demo instances (`demo.mybizz.live`, `try.mybizz.live`) run on Mybizz's Anvil Business account. The test client instance runs on Hetzner, as a client.
+- The demo apps (`demo-cs.mybizz.live`, `demo-subs.mybizz.live`, `demo-ecom.mybizz.live`, f-014) run on Mybizz's Anvil Business account. The test client instance runs on Hetzner, as a client.
 
 ---
 

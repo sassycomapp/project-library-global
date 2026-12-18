@@ -1,6 +1,6 @@
 ---
 title: "mybizz-feature-register"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-f48ee3f7"
 ---
 # Mybizz Project Suite — Feature Register
@@ -43,9 +43,8 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 | f-013.2 | Annual plan | `shared-f-013` | | ✔ | ✔ | ✔ | |
 | f-013.3 | Referrals and the referral kit | `shared-f-013` | | ✔ | ✔ | ✔ | |
 | f-014 | Demo and trial | `shared-f-014` | | | | | |
-| f-014.1 | Demo app with sample data (`demo.mybizz.live`) | `shared-f-014` | | ✔ | ✔ | ✔ | |
-| f-014.2 | Try app, an empty instance (`try.mybizz.live`) | `shared-f-014` | | ✔ | ✔ | ✔ | |
-| f-014.3 | Trial on Mybizz's own front desk at `mybizz.live` | `shared-f-014` | ✔ | | | | |
+| f-014.1 | Demo app with sample data (`demo-{product}.mybizz.live`) | `shared-f-014` | | ✔ | ✔ | ✔ | |
+| f-014.2 | Trial on Mybizz's own front desk at `mybizz.live` | `shared-f-014` | ✔ | | | | |
 | f-015 | Sample data | `shared-f-015` | | ✔ | ✔ | ✔ | |
 
 ### Customers and communication

@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-decisions"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-e350d0b2"
 ---
 # Mybizz Project Suite — Decisions of Intent
@@ -293,3 +293,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-013 rules 4 and 5; f-013 specification 1.6 and 1.8.
 
 **Answer:** 2026-12-17. The team area is suspended from day 7. The public website and the customer portal keep working until day 30. From day 31 until the exit on day 37 they show that the business is temporarily unavailable, with no mention of payment.
+
+## 28. How prospects try setup
+
+**Question:** the try app (`try.mybizz.live`, an empty instance for trying setup) is one instance shared by every prospect at once, so prospects would see each other's entries until the nightly reset, and f-003 makes the setup wizard read-only in demo apps. How should prospects try setup?
+
+**Recommended:** drop the try app; the demo app's setup wizard shows every step filled in with the sample business's answers, read-only.
+
+**Settles:** f-014 parts and rules 2 and 7; the register's f-014 rows.
+
+**Answer:** 2026-12-18. The try app is dropped. Each platform application has one demo app with sample data, whose setup wizard shows the sample business's answers read-only.
