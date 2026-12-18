@@ -42,7 +42,7 @@ One row: the client's business.
 | `services_video_type` | string | As `home_video_type` (f-029) |
 | `palette` | string | `default` / `professional_blue` / `warm_coral` / `calm_teal` / `sophisticated_purple` / `sky_blue` / `forest_green` / `desert_rose`; default `professional_blue` (f-010) |
 | `palette_updated_at` | datetime | (f-010) |
-| `homepage_template` | string | `classic` / `services` / `booking` / `minimalist` (f-027) |
+| `homepage_template` | string | The homepage layout; its values are set by the product's layouts feature (`mb-3-cs` f-058, `mb-2-subs` f-053, `mb-4-ecom` f-069) (f-027) |
 | `blog_list_view` | string | `tiled` / `list` (f-030) |
 | `enable_comments` | bool | Blog comments on or off (f-030) |
 | `tax_country` | string | ISO 3166-1 alpha-2; confirmed once at onboarding (f-034) |
@@ -98,7 +98,6 @@ Settings kept as keys (scope rules 11 to 13).
 | `demo_mode` | features | bool; True only in the demo apps | f-014 |
 | `lifecycle_last_run` | features | date; the local date `update_lifecycle_stages` last ran | f-016 |
 | `sample_set` | features | `{"trade": ..., "loaded_at": ...}`; set once, when the sample business is loaded | f-015 |
-| `home_config` | content | Homepage sections | f-027 |
 | `dashboard_last_runs` | platform | The local date of the last alert run and the last report run: `{"alerts": "2026-12-17", "reports": "2026-12-17"}` | f-005 |
 | `account_state` | platform | Mgmt only: `{"state": "active"}` or `{"state": "suspended", "reason": ..., "since": ..., "public": "open" / "closed"}` | f-012, f-013 |
 | `usage_last_sent` | platform | The local date the heartbeat last carried the usage figures | f-012 |

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-027-schema"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-ae21ae20"
 ---
 # shared-f-027 — Schema
@@ -13,22 +13,36 @@ One row: the public website's header style (Settings → Theme). Colours come fr
 | Column | Type | Notes |
 |---|---|---|
 | `header_style` | string | `standard` / `centered` / `minimal` |
-| `updated_at` | datetime | |
 | `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | |
 
 ## `pages`
-Website pages (About, Contact and the others managed under Content & Website → Pages).
+Home, About, Contact and the client's own pages.
 
 | Column | Type | Notes |
 |---|---|---|
+| `page_key` | string | `home` / `about` / `contact` / `custom` |
 | `name` | string | Internal name |
-| `page_name` | string | Public name |
+| `page_name` | string | Public name, shown in the menu |
 | `page_title` | string | SEO title |
-| `slug` | string | |
-| `components` | simpleObject | Page content, one entry per editable element, keyed by element id; written by edit mode (f-027) |
+| `description` | string | SEO description |
+| `slug` | string | Unique; the address `/p/{slug}` of a custom page |
+| `components` | simpleObject | The ordered sections and their editable elements (specification 1.2) |
+| `in_menu` | bool | |
+| `menu_order` | number | |
 | `updated_by` | link → users | |
 | `is_published` | bool | |
-| `view_count` | number | |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
+
+## `page_views`
+Page views per route per day, counted on the server (specification 1.6 step 3).
+
+| Column | Type | Notes |
+|---|---|---|
+| `route` | string | The page's route, for example `/`, `/about`, `/p/our-team` |
+| `date` | date | The local date |
+| `views` | number | Views that day, crawlers left out |
+
+One row per route and date.

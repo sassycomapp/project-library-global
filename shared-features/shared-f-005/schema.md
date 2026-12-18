@@ -1,6 +1,6 @@
 ---
 title: "shared-f-005-schema"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-c97528a3"
 ---
 # shared-f-005 — Schema
@@ -22,6 +22,7 @@ One row per day, by the business's time zone. Each figure column is written by t
 | `enquiries_by_channel` | simpleObject | (f-048) |
 | `answered_within` | simpleObject | Counts within 5, 15 and 60 minutes (f-048) |
 | `followups_sent` | number | (f-021.1) |
+| `website_views` | number | Public website views that day, crawlers left out (f-027) |
 | `approvals_total` | number | Drafts approved (f-049) |
 | `approvals_unedited` | number | Drafts approved without major edit (f-049) |
 | `ai_outcomes` | simpleObject | Successes and failures, per reason (f-022.1, f-022.2) |
