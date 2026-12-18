@@ -1,0 +1,77 @@
+---
+title: "shared-f-017-specification"
+updated: "2026-12-18"
+doc-id: "mb-07340b6f"
+---
+# shared-f-017 — Specification
+
+Rule numbers are those of `scope.md`.
+
+## 1. Behaviour
+
+### 1.1 The sales board
+
+1. `get_sales_board(filters)` returns f-016's open leads grouped by stage, with each stage's count and total `value` in the system currency, and the same leads as a list; Staff receive only leads assigned to them. Filters: assignee, company, expected close month, source.
+2. Moving a card calls f-016's `move_lead_stage`; moving to `lost_not_fit` asks for the reason, stored in `leads.lost_reason`. `set_lead_value(lead_id, value, expected_close_date, company_id)` sets the sales fields.
+
+### 1.2 Companies
+
+1. `save_company` creates or edits a company; `set_contact_company(contact_id, company_id)` links a contact.
+2. `get_company(company_id)` returns the company with its contacts, leads, quotes and invoices.
+3. `delete_company` refuses with `has_links` while any contact, lead, quote or invoice links to it.
+
+### 1.3 Quotes
+
+1. `save_quote` saves a `draft` with its lines; each line's `amount` is `quantity` × `unit_price`, `subtotal` their sum. Tax is calculated by f-033 when the quote is sent, and `total_amount` is `subtotal` plus `tax_amount`. `currency` is the contact's or company's customer currency (f-034); every amount is in it.
+2. `send_quote(quote_id)` gives a draft its number with f-004's `next_sequence("quote_sequence")`, sets `issue_date` (the business's local date) and `valid_until` (`issue_date` plus `quote_valid_days` unless set; refused with `validity_too_long` when more than 90 days after `issue_date`, the life of a Stripe Tax calculation), creates `accept_token` (32 random bytes, URL-safe), writes the PDF to the private bucket (`pdf_r2_key`), emails it with the link `/quote/{token}` (f-018), sets `sent`, moves a linked lead to `proposal_quote` when its stage is `new_enquiry`, `responded` or `meeting_booked`, and calls f-016's `add_contact_event` with type `quote`.
+3. `revise_quote(quote_id)` copies a sent quote into a new draft linked by `replaces_quote_id`; when the new quote is sent, the old one becomes `superseded`.
+4. The page `/quote/{token}` shows the quote laid out like its PDF, with the links to the client's Terms and Conditions and Privacy Policy (f-026). It answers a superseded quote with "A newer quote has been sent", and an expired or unknown one without detail. Calls to it count against `ip:{address}` (f-009).
+5. `accept_quote(token)` runs in one transaction: when the quote is `sent` and not past `valid_until` by the business's local date, it sets `accepted` and `accepted_at`, creates the invoice from the quote's lines, tax and currency (f-032 `create_invoice_from_quote`), sets `invoice_id`, moves a linked lead to `won`, records the acceptance with the network address in the audit trail, and adds a timeline event; it then emails the invoice with its payment link and notifies the lead's assignee, or the Owner. When the quote is already `accepted`, it returns the same invoice and changes nothing.
+6. `decline_quote(token, reason)` sets `declined`, notifies as above, and leaves the lead's stage unchanged.
+7. The portal's My Quotes (f-025) lists the signed-in Customer's sent, accepted and declined quotes and calls the same functions.
+8. The hourly task `expire_quotes`, run in UTC, sets `expired` on every `sent` quote whose `valid_until` is before the business's local date.
+
+### 1.4 Personal data
+
+f-017 registers with f-009: `quotes` and `quote_items` (`keep` for 7 years when `accepted`, the Baseline's Accepted quotes row; `delete` otherwise); `companies`, found through the person's contacts (`anonymise` when the erased person is the company's only contact: `email`, `phone`, `address` and `notes` emptied; `name` emptied too unless an invoice links to the company). An access request includes the person's company.
+
+## 2. Server functions
+
+| Function | Roles | Inputs | Result | Errors |
+|---|---|---|---|---|
+| `get_sales_board` | Team member (Staff: own leads) | Filters | Stages with counts, totals and leads | `not_allowed` |
+| `set_lead_value` | Owner, Manager, Admin; Staff own leads | `lead_id`, value, date, company | — | `not_allowed`, `field_invalid` |
+| `save_company`, `set_contact_company` | Owner, Manager, Admin | Fields | The company | `not_allowed`, `field_invalid` |
+| `get_company` | Owner, Manager, Admin | `company_id` | Company and links | `not_allowed`, `not_found` |
+| `delete_company` | Owner, Manager | `company_id` | — | `not_allowed`, `has_links` |
+| `save_quote`, `send_quote`, `revise_quote` | Owner, Manager, Admin; Staff for own leads | Quote and lines | The quote | `not_allowed`, `not_draft`, `no_lines`, `tax_failed`, `validity_too_long` |
+| `accept_quote`, `decline_quote` | Anyone with the token; Customer in the portal | `token` | Invoice payment link, or — | `not_found`, `expired`, `superseded`, `rate_limited` |
+
+Server-only: `expire_quotes` (scheduled, hourly in UTC).
+
+## 3. Data flow
+
+| Table | Read | Written |
+|---|---|---|
+| `leads` (f-016): `value`, `expected_close_date`, `company_id`, `lost_reason` | `get_sales_board` | `set_lead_value`, `move_lead_stage` |
+| `companies` | `get_company` | `save_company`, `delete_company` |
+| `contacts` (f-016): `company_id` | `get_company` | `set_contact_company` |
+| `quotes`, `quote_items` | Every quote function | `save_quote`, `send_quote`, `revise_quote`, `accept_quote`, `decline_quote`, `expire_quotes` |
+| `invoice` (f-032) | `get_company` | `accept_quote` through f-032 |
+| `config`: `quote_sequence`, `quote_valid_days` (f-004) | `send_quote` | `send_quote` |
+
+## 4. Integrations
+
+Stripe Tax through f-033; email through f-018.
+
+## 5. Security
+
+- The accept link carries an unguessable token; the page shows nothing for an unknown token and is rate limited.
+- `accept_quote` is idempotent and transactional, so one quote never yields two invoices.
+- Staff reach only their own leads and quotes, checked on the server.
+- Companies are registered as personal data with f-009 (1.4).
+- Quote PDFs are in the client's private bucket and served by short signed links.
+
+## 6. Text and languages
+
+Every screen text, the quote PDF, the accept page and the quote emails exist in English, French, German, Spanish and Italian; a quote's PDF and emails are in the contact's language (f-006).

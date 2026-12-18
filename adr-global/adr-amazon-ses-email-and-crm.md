@@ -1,7 +1,7 @@
 ---
 title: "adr-amazon-ses-email-and-crm"
 doc-id: "mb-9399478f"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Amazon SES for Email; CRM Built In
 Status: Accepted
@@ -20,7 +20,7 @@ An outside email-and-CRM product per client means a second account the client mu
 
 1. **Amazon SES is the single email service in every Mybizz application,** for every email received and sent. Mybizz holds one AWS account and gives each client its own SES tenant, domain identity and scoped keys, created by mb-5-mgmt at provisioning. SES runs in `eu-west-1`.
 2. **Anvil's Users service sends its system email through SES** too, with Anvil's Custom Mail Server set to the SES SMTP endpoint.
-3. **The CRM is built into the application:** contacts, interaction history, deals and campaigns are the application's own tables ([[[default:adr-global/adr-single-contacts-table|Single Contacts Table]]](C:/dev/project-library-global/adr-global/adr-single-contacts-table.md)). No outside CRM is integrated.
+3. **The CRM is built into the application:** contacts, interaction history, leads and campaigns are the application's own tables ([[[default:adr-global/adr-single-contacts-table|Single Contacts Table]]](C:/dev/project-library-global/adr-global/adr-single-contacts-table.md)). No outside CRM is integrated.
 4. **No other email service or outside CRM is used.** Any reference to one in a document, rule or code is an error and is corrected.
 
 ---

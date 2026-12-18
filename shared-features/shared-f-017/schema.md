@@ -1,6 +1,6 @@
 ---
 title: "shared-f-017-schema"
-updated: "2026-12-16"
+updated: "2026-12-18"
 doc-id: "mb-a1afd8bb"
 ---
 # shared-f-017 — Schema
@@ -8,7 +8,7 @@ doc-id: "mb-a1afd8bb"
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
 ## `companies`
-Business customers (f-017).
+Business customers (rule 4).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -20,34 +20,13 @@ Business customers (f-017).
 | `address` | simpleObject | |
 | `tax_number` | string | |
 | `industry` | string | |
-| `notes` | string | |
-| `created_at` | datetime | |
-| `updated_at` | datetime | |
-| `metadata` | simpleObject | Client-level attributes (common aspect 4) |
-
-## `deals`
-The sales pipeline (f-017).
-
-| Column | Type | Notes |
-|---|---|---|
-| `deal_id` | string | Unique id |
-| `title` | string | |
-| `contact_id` | link → contacts | |
-| `company_id` | link → companies | Optional |
-| `owner_id` | link → users | The salesperson; Staff see only their own deals |
-| `stage` | string | `lead` / `qualified` / `proposal` / `negotiation` / `won` / `lost` |
-| `value` | number | |
-| `expected_close_date` | date | |
-| `quote_id` | link → quotes | Optional |
-| `lost_reason` | string | For `lost` |
-| `won_at` | datetime | |
-| `lost_at` | datetime | |
+| `notes` | string | One standing note |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ## `quotes`
-Quotes (f-017).
+Priced offers (rules 6 to 12).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -55,19 +34,21 @@ Quotes (f-017).
 | `quote_number` | string | `QT-{year}-{sequence}` |
 | `contact_id` | link → contacts | |
 | `company_id` | link → companies | Optional |
-| `deal_id` | link → deals | Optional |
-| `issue_date` | datetime | |
-| `valid_until` | datetime | |
+| `lead_id` | link → leads | Optional; the sale the quote belongs to (f-016) |
+| `replaces_quote_id` | link → quotes | The quote this one revises |
+| `issue_date` | date | The business's local date of sending |
+| `valid_until` | date | At most 90 days after `issue_date` (rule 6) |
 | `subtotal` | number | Sum of `quote_items.amount` |
-| `tax_calculation_id` | string | Stripe Tax |
+| `tax_calculation_id` | string | Stripe Tax (f-033) |
 | `tax_amount` | number | |
 | `total_amount` | number | |
 | `currency` | string | The customer's currency; every amount of the quote is in this currency |
-| `status` | string | `draft` / `sent` / `accepted` / `declined` / `expired` |
-| `accept_token` | string | Unique; public address `/quote/{token}` |
+| `status` | string | `draft` / `sent` / `accepted` / `declined` / `expired` / `superseded` |
+| `accept_token` | string | 32 random bytes, URL-safe, unique; set on sending; public address `/quote/{token}` |
 | `accepted_at` | datetime | |
 | `declined_at` | datetime | |
-| `invoice_id` | link → invoice | Created on acceptance |
+| `invoice_id` | link → invoice | Created on acceptance (f-032) |
+| `decline_reason` | string | Given by the customer, optional |
 | `pdf_r2_key` | string | Private R2 |
 | `notes` | string | |
 | `created_at` | datetime | |

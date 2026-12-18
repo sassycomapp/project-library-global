@@ -58,7 +58,7 @@ The contact timeline.
 |---|---|---|
 | `event_id` | string | Unique id |
 | `contact_id` | link → contacts | |
-| `event_type` | string | `contact_created` / `update_suggested` / `booking` / `no_show` / `order` / `payment` / `refund` / `membership` / `quote` / `deal` / `review` / `note` / `stage_move` / `consent` / `contacts_merged` |
+| `event_type` | string | `contact_created` / `update_suggested` / `booking` / `no_show` / `order` / `payment` / `refund` / `membership` / `quote` / `review` / `note` / `stage_move` / `consent` / `contacts_merged` |
 | `event_date` | datetime | |
 | `event_data` | simpleObject | |
 | `related_id` | string | Id of the related row |
@@ -104,6 +104,11 @@ One enquiry of one contact (rule 11).
 | `next_action` | string | |
 | `next_action_at` | datetime | |
 | `followup_count` | number | |
+| `value` | number | Expected sale value in the system currency (f-017) |
+| `expected_close_date` | date | (f-017) |
+| `company_id` | link → companies | Optional (f-017) |
+| `lost_reason` | string | For `lost_not_fit` (f-017 rule 3) |
+| `closed_at` | datetime | When the lead reached `won` or `lost_not_fit` |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |

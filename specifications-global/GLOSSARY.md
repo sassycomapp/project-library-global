@@ -100,7 +100,7 @@ _Avoid_: VAT, GST as system terms (they are labels).
 ### Relationships and outreach
 
 **Contact event**:
-One recorded thing that happened with a contact — a booking, order, payment, email, enquiry, note, review, no-show, quote or deal — pointing at the row it came from.
+One recorded thing that happened with a contact — a booking, order, payment, email, enquiry, note, review, no-show, quote or a lead's stage move — pointing at the row it came from.
 _Avoid_: activity feed entry, history entry.
 
 **Timeline**:

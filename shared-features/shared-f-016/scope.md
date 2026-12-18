@@ -30,7 +30,7 @@ One part: rules 1 to 14.
 
 ### Leads
 
-11. A lead is one enquiry of one contact, created with its contact by an enquiry, a lead capture (f-020) or Add as lead; it moves through the fixed stages `new_enquiry`, `responded`, `meeting_booked`, `proposal_quote`, `won`, `lost_not_fit` and `stalled`. Stages are not customisable; tags are.
+11. A lead is one enquiry of one contact, created with its contact by an enquiry, a lead capture (f-020) or Add as lead; it moves through the fixed stages `new_enquiry`, `responded`, `meeting_booked`, `proposal_quote`, `won`, `lost_not_fit` and `stalled`. Stages are not customisable; tags are. A lead also carries its sales value, expected close date, company and lost reason, and sales are followed on this one board (f-017, decision 30).
 12. Team members move a lead's stage, assign it, set its next action and date, and archive it; every move is recorded on the contact's timeline and counted in the stage movement figure (f-005).
 
 ### Segments
@@ -40,7 +40,7 @@ One part: rules 1 to 14.
 
 ## Limits
 
-- Companies, deals and quotes are f-017's; lead capture forms are f-020's; tasks and follow-up are f-021's.
+- Companies, quotes and the sales board are f-017's; lead capture forms are f-020's; tasks and follow-up are f-021's.
 - Erasure and access requests are f-009's; f-016 registers its personal data with them.
 
 ## Depends on

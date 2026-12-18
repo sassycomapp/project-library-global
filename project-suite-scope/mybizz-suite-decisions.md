@@ -313,3 +313,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-015 rule 1; the trade list at registration (f-003).
 
 **Answer:** 2026-12-18. One sample business per trade group of each product's concept. The client chooses one of these trade groups as the trade at registration.
+
+## 30. One sales board
+
+**Question:** Mybizz-CS planned a deals board (lead, qualified, proposal, negotiation, won, lost), while f-016 gives every product an enquiry board with its own fixed stages; a team would move the same sale on two boards. How are sales tracked?
+
+**Recommended:** one board: f-016's leads carry a value, an expected close date and their quotes; the separate deals board and the `deals` table are dropped.
+
+**Settles:** f-016 rules 11 and 12; f-017 rules 1 to 3; the `deals` table.
+
+**Answer:** 2026-12-18. One board. Every sale is a lead on f-016's board, from enquiry to won or lost; f-017 keeps companies and quotes.
