@@ -69,6 +69,7 @@ Server-only:
 | `load_ready_made` | f-003 | 1.2 |
 | `send_due_campaigns` | Scheduled task, every 15 minutes | 1.4 |
 | `record_campaign_event` | f-018 | 1.5 |
+| `register_insight("campaign_results", …)` (f-023) | At start-up | Registers the campaign-results insight ([[[default:shared-features/shared-f-023/specification]]](C:/dev/project-library-global/shared-features/shared-f-023/specification.md) 1.6) |
 
 ## 3. Data flow
 

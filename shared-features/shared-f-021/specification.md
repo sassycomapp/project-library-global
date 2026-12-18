@@ -60,6 +60,7 @@ Server-only:
 | `create_task` | f-023, f-051, product features, automation | 1.2 step 2 |
 | `register_event`, `fire_event` | Every feature with an event | 1.3 |
 | `reset_followup` | f-048 | 1.1 step 4 |
+| `register_voice_question`, `register_voice_form("task", …)`, `register_briefing_line` (f-023) | At start-up | Registers the tasks-due and overdue-tasks questions, the task voice form and the user's overdue tasks in the briefing ([[[default:shared-features/shared-f-023/specification]]](C:/dev/project-library-global/shared-features/shared-f-023/specification.md) 1.4, 1.5, 1.7) |
 | `run_followups`, hourly; `send_task_reminders`, `run_automations`, every 15 minutes | Scheduled tasks | 1.1, 1.2, 1.4 |
 
 ## 3. Data flow

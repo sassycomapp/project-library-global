@@ -117,7 +117,7 @@ Settings kept as keys (scope rules 11 to 13).
 | `followup_delay_hours` | channels | number | f-021.1 |
 | `followup_max_attempts` | channels | number | f-021.1 |
 | `allowed_origins` | channels | Website domains allowed to use the embeds | f-020.1, f-044 |
-| `natural_voice_name` | channels | The Amazon Polly neural voice the client chose, from the voices of the application's language (decision 21) | f-045 |
+| `natural_voice_name` | channels | The Amazon Polly neural voice the client chose, from the neural voices of the business language (decision 21) | f-023, f-045 |
 | `ai_preset` | ai | `fast` / `balanced` / `premium` | f-022.2 |
 | `ai_monthly_ceiling` | ai | number, in US dollars, as OpenRouter bills | f-022.2 |
 | `ai_fallback` | ai | `none` / `ceiling` / `error`; the AI fallback in force (f-022 specification 1.3 step 3) | f-022.2 |
