@@ -1,7 +1,7 @@
 ---
 title: "shared-f-003-specification"
 doc-id: "mb-edfcb7ed"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # shared-f-003 — Specification
 
@@ -61,7 +61,7 @@ The order of the table is the order of the wizard. R: required. S: skippable. Em
 | `contact_import` | Import existing contacts | f-016 | S | S | S | S |
 | `ai_line` | AI key and monthly spending ceiling | f-022.2 | R | | | |
 
-Finish screen: `mb-1-fda` runs a test enquiry through the web form channel end to end and shows the channel status, booking link, first AI draft, the contact created and the follow-up status. The platform applications open the Dashboard, with the sample data banner (f-015).
+Finish screen: `mb-1-fda` runs a test enquiry through the web form channel end to end and shows the channel status, booking link, first AI draft, the contact created and the follow-up status. The platform applications load the sample business of the client's trade, then open the Dashboard with the sample data banner (f-015 specification 1.2).
 
 ### 1.5 Domain step (f-003.3)
 

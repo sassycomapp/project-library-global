@@ -1,6 +1,6 @@
 ---
 title: "GLOSSARY"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-eadd0899"
 ---
 # Mybizz — Common Glossary
@@ -330,11 +330,11 @@ One approved, tagged release of the development workspace, pushed into the maste
 _Avoid_: deploy.
 
 **Provisioning**:
-The management app's New client action: it creates the client's container and database from the release image, writes the instance's encryption key and platform credentials into its settings (f-002), loads the sample data for the client's trade, and sets up the client's email sending.
+The management app's New client action: it creates the client's container and database from the release image, writes the instance's encryption key and platform credentials into its settings (f-002), and sets up the client's email sending.
 _Avoid_: onboarding (onboarding is the Owner's wizard), setup (assisted setup is a paid service).
 
 **Sample data**:
-The realistic demonstration records loaded at provisioning for the client's trade, every one recorded so it can be removed exactly; sample records are never emailed, never paid and never exported.
+The demonstration records of a sample business in the client's trade, loaded when the onboarding wizard finishes and each recorded so it can be removed exactly (f-015); sample records are never sent, paid, published or exported.
 _Avoid_: test data, demo data (the demo apps have their own), dummy.
 
 **Clear sample data**:

@@ -65,41 +65,41 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-012 | Mybizz management app (`mb-5-mgmt`) looks after the instance | `shared-f-012` | scoped 2026-12-17 |
 | f-013 | Plan, billing and referrals | `shared-f-013` | scoped 2026-12-17 |
 | f-014 | Demo and trial | `shared-f-014` | scoped 2026-12-18 |
-| f-015 | Sample data | `shared-f-015` | pending; the sample business is loaded by f-014's nightly reset, with its dates moved to the current day (f-014 specification 1.3) |
+| f-015 | Sample data | `shared-f-015` | scoped 2026-12-18 |
 | f-016 | CRM | `shared-f-016` | pending; register its personal data for erasure and access (f-009 `register_personal_data`) |
 | f-017 | Sales pipeline, companies and quotes | `shared-f-017` | pending |
-| f-018 | Email on Amazon SES | `shared-f-018` | pending; register its personal data for erasure and access, including the email bodies in the bucket (f-009 `register_personal_data`, `bucket_fn`); in an Enterprise test copy (`is_test_copy`, f-011), send email only to active team members; write `email_held` to the audit trail for any other; register email volume with f-012 `register_usage`; send nothing to customers while `account_state.public` is `closed` (f-013 1.6); add the referral banner when `referral_banner_in_emails` is on; in demo mode send only for a demo user's own action, to that user, with "Demo" in the subject; record and do not send any other (f-014 specification 1.2) |
-| f-019 | Marketing email | `shared-f-019` | pending; register its personal data (f-009); call `is_restricted` before any marketing; send nothing while `account_state.public` is `closed` (f-013 1.6) |
+| f-018 | Email on Amazon SES | `shared-f-018` | pending; register its personal data for erasure and access, including the email bodies in the bucket (f-009 `register_personal_data`, `bucket_fn`); in an Enterprise test copy (`is_test_copy`, f-011), send email only to active team members; write `email_held` to the audit trail for any other; register email volume with f-012 `register_usage`; send nothing to customers while `account_state.public` is `closed` (f-013 1.6); add the referral banner when `referral_banner_in_emails` is on; in demo mode send only for a demo user's own action, to that user, with "Demo" in the subject; record and do not send any other (f-014 specification 1.2); skip and leave out sample rows through `is_sample` (f-015 specification 1.3) |
+| f-019 | Marketing email | `shared-f-019` | pending; register its personal data (f-009); call `is_restricted` before any marketing; send nothing while `account_state.public` is `closed` (f-013 1.6); skip and leave out sample rows through `is_sample` (f-015 specification 1.3) |
 | f-020 | Lead capture forms | `shared-f-020` | pending |
 | f-021 | Tasks, follow-up and automation | `shared-f-021` | pending; call f-009 `is_restricted` before any automatic message; send nothing while `account_state.public` is `closed` (f-013 1.6) |
-| f-022 | AI layer and assists | `shared-f-022` | pending; call f-009 `is_restricted` before AI processing of a person's records; demo allowance: 20 AI requests and 10 voice answers a day per demo user (f-014 specification 1.2) |
+| f-022 | AI layer and assists | `shared-f-022` | pending; call f-009 `is_restricted` before AI processing of a person's records; demo allowance: 20 AI requests and 10 voice answers a day per demo user (f-014 specification 1.2); AI answers to visitors and customers leave out sample rows outside demo mode; team assists may use them (f-015 rule 7) |
 | f-023 | WhatsUp voice | `shared-f-023` | pending: its whole design is today in the `mb-3-cs` documents (concept, architecture reference, `spec-ai-implementation`), including the PC, answer-switch and briefing rule of 2026-12-17; stage 3 moves it into `shared-f-023` for all three platform applications; WhatsUp answers each team member in that user's language (decision 26); name one default Amazon Polly neural voice per language in its specification |
 | f-024 | Reviews and testimonials | `shared-f-024` | pending |
 | f-025 | Customer portal | `shared-f-025` | pending; offer f-009's `request_my_data` (access, erasure) in the portal; show "temporarily unavailable" while `account_state.public` is `closed` (f-013 1.8) |
 | f-026 | Clause Builder, legal acknowledgement and consent records | `shared-f-026` | pending; apply the approved design in `clause-builder-redesign.md`, then delete that file |
-| f-027 | Public website | `shared-f-027` | pending; owns `theme_config` (the public website's header style), moved from f-010; show "temporarily unavailable" while `account_state.public` is `closed` (f-013 1.8); the referral badge and home-page pop-up, nothing stored (f-013 1.7) |
+| f-027 | Public website | `shared-f-027` | pending; owns `theme_config` (the public website's header style), moved from f-010; show "temporarily unavailable" while `account_state.public` is `closed` (f-013 1.8); the referral badge and home-page pop-up, nothing stored (f-013 1.7); public pages leave out sample rows outside demo mode (f-015 rule 7) |
 | f-028 | Landing pages | `shared-f-028` | pending |
 | f-029 | Visual and media presentation | `shared-f-029` | pending |
 | f-030 | Blog and content | `shared-f-030` | pending |
-| f-031 | Booking and scheduling | `shared-f-031` | pending; `service_performance` and `practitioner_performance` are in its schema under f-031.1, written through f-005's summary task; register the last booking date with f-012 `register_usage` |
-| f-032 | Invoicing and payments | `shared-f-032` | pending; its payment gateway step check (f-003) covers the Stripe connection, settlement currency equal to the system currency, and Stripe Tax on (adr-onboarding-vs-settings-boundary); register its personal data with mode `keep` for 7 years (f-009); in an Enterprise test copy, use only the provider's test-mode keys (f-011); in demo mode use the test keys Mybizz entered once in the demo's Vault (f-014 specification 1.3) |
+| f-031 | Booking and scheduling | `shared-f-031` | pending; `service_performance` and `practitioner_performance` are in its schema under f-031.1, written through f-005's summary task; register the last booking date with f-012 `register_usage`; skip and leave out sample rows through `is_sample` (f-015 specification 1.3) |
+| f-032 | Invoicing and payments | `shared-f-032` | pending; its payment gateway step check (f-003) covers the Stripe connection, settlement currency equal to the system currency, and Stripe Tax on (adr-onboarding-vs-settings-boundary); register its personal data with mode `keep` for 7 years (f-009); in an Enterprise test copy, use only the provider's test-mode keys (f-011); in demo mode use the test keys Mybizz entered once in the demo's Vault (f-014 specification 1.3); skip and leave out sample rows through `is_sample` (f-015 specification 1.3) |
 | f-033 | Tax by Stripe Tax Basic | `shared-f-033` | pending; register order volume with f-012 `register_usage` |
-| f-034 | System and display currencies | `shared-f-034` | pending |
-| f-035 | Built-in accounts and accounting exports | `shared-f-035` | pending |
+| f-034 | System and display currencies | `shared-f-034` | pending; the fixed currency factor table for sample amounts (f-015 specification 1.1) |
+| f-035 | Built-in accounts and accounting exports | `shared-f-035` | pending; skip and leave out sample rows through `is_sample` (f-015 specification 1.3) |
 | f-036 | Stripe disputes | `shared-f-036` | pending |
 | f-037 | Consumer protection rule sets | `shared-f-037` | pending |
 | f-038 | Catalogue of physical and digital products | `shared-f-038` | pending |
 | f-039 | Stock | `shared-f-039` | pending |
 | f-040 | Orders and counter sales | `shared-f-040` | pending |
 | f-041 | Collection and digital downloads | `shared-f-041` | pending |
-| f-042 | Shipping by Easyship | `shared-f-042` | pending |
-| f-043 | Knowledge, FAQs and saved replies | `shared-f-043` | pending |
-| f-044 | Webchat channel | `shared-f-044` | pending |
-| f-045 | Voice in webchat | `shared-f-045` | pending; webchat voice answers a visitor in the business language, in the client's chosen voice (decision 26); `natural_voice_name` is the voice of the business language; f-048 may refine with the visitor's language |
-| f-046 | WhatsApp channel | `shared-f-046` | pending |
-| f-047 | SMS channel | `shared-f-047` | pending |
-| f-048 | Enquiry handling | `shared-f-048` | pending; the AI reply-language rule (the customer's language when one of the five, else English) is held only in mb-1-fda's concept and reference; take it in; register its personal data (f-009); call `is_restricted` before drafting or sending; register the web form and webchat embed paths for the `frame-ancestors` exception of spec-client-instance-hosting section 3 |
-| f-049 | Approval modes and action queue | `shared-f-049` | pending |
+| f-042 | Shipping by Easyship | `shared-f-042` | pending; skip and leave out sample rows through `is_sample` (f-015 specification 1.3) |
+| f-043 | Knowledge, FAQs and saved replies | `shared-f-043` | pending; skip and leave out sample rows through `is_sample` (f-015 specification 1.3) |
+| f-044 | Webchat channel | `shared-f-044` | pending; skip and leave out sample rows through `is_sample` (f-015 specification 1.3) |
+| f-045 | Voice in webchat | `shared-f-045` | pending; webchat voice answers a visitor in the business language, in the client's chosen voice (decision 26); `natural_voice_name` is the voice of the business language; f-048 may refine with the visitor's language; skip and leave out sample rows through `is_sample` (f-015 specification 1.3) |
+| f-046 | WhatsApp channel | `shared-f-046` | pending; skip and leave out sample rows through `is_sample` (f-015 specification 1.3) |
+| f-047 | SMS channel | `shared-f-047` | pending; skip and leave out sample rows through `is_sample` (f-015 specification 1.3) |
+| f-048 | Enquiry handling | `shared-f-048` | pending; the AI reply-language rule (the customer's language when one of the five, else English) is held only in mb-1-fda's concept and reference; take it in; register its personal data (f-009); call `is_restricted` before drafting or sending; register the web form and webchat embed paths for the `frame-ancestors` exception of spec-client-instance-hosting section 3; skip and leave out sample rows through `is_sample` (f-015 specification 1.3) |
+| f-049 | Approval modes and action queue | `shared-f-049` | pending; skip and leave out sample rows through `is_sample` (f-015 specification 1.3) |
 
 ### 5.2 Project features (stage 4)
 
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 (2026-12-18); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 and f-015 (2026-12-18); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-015 Sample data, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-016 CRM, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

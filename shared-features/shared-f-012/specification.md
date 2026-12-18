@@ -1,6 +1,6 @@
 ---
 title: "shared-f-012-specification"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-eba28179"
 ---
 # shared-f-012 — Specification
@@ -59,7 +59,7 @@ Registered by other features (each in its own specification): `create_owner_acco
 | `events_waiting`, `events_dropped` | `mgmt_outbox` |
 | `account_state` | `config` |
 
-2. Once per local day, when `usage_last_sent` is not today, the heartbeat also carries `usage`: each figure registered with `register_usage(name, fn)`, for example email volume (f-018), last booking date (f-031), active members (mb-2-subs f-050) or order volume (f-033); then `usage_last_sent` is set.
+2. Once per local day, when `usage_last_sent` is not today, the heartbeat also carries `usage`: each figure registered with `register_usage(name, fn)`, counting no sample row (f-015), for example email volume (f-018), last booking date (f-031), active members (mb-2-subs f-050) or order volume (f-033); then `usage_last_sent` is set.
 3. If Mgmt cannot be reached the heartbeat is not queued; the next one carries the current figures.
 
 ## 2. Server functions

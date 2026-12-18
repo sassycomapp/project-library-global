@@ -33,7 +33,7 @@ Every paying client receives its own client instance, with its own container and
 - ✅ One provisioning process for every client; no trial-to-paid transition
 - ✅ No account is paid for a prospect who does not buy
 - ⚠️ Every application builds demo mode and the nightly reset
-- ⚠️ Mybizz keeps the sample business of `demo.{domain}` current with each release
+- ⚠️ Mybizz keeps the sample business of `demo-{product}.mybizz.live` (f-014 rule 2) current with each release
 
 ---
 

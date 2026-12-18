@@ -1,6 +1,6 @@
 ---
 title: "shared-f-008-scope"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-e89a0d33"
 ---
 # shared-f-008 — Scope
@@ -35,11 +35,11 @@ f-008 has no parts.
 ### Viewing and exporting
 
 9. The Owner views history from the bucket on the Settings Data tab (f-004): the audit trail, webhook records and the list of backups, by period.
-10. The Owner exports all the data at any time: every data table as CSV in one archive, written to `exports/` and offered for download for 24 hours. The export runs in the background and is recorded in the audit trail.
+10. The Owner exports all the data at any time: every data table as CSV in one archive, leaving out sample rows (f-015), written to `exports/` and offered for download for 24 hours. The export runs in the background and is recorded in the audit trail.
 
 ### Leaving Mybizz
 
-11. When the client leaves, the instance writes the exit export to `exports/` at Mgmt's request: every data table as CSV, every email still in the instance with its attachments, the accounting export (f-035), the instance's `encryption_key` and the Vault's contents decrypted (f-002). The exit itself is run by Mgmt (`mb-5-mgmt` f-071).
+11. When the client leaves, the instance writes the exit export to `exports/` at Mgmt's request: every data table as CSV without sample rows (f-015), every email still in the instance with its attachments, the accounting export (f-035), the instance's `encryption_key` and the Vault's contents decrypted (f-002). The exit itself is run by Mgmt (`mb-5-mgmt` f-071).
 
 ## Limits
 

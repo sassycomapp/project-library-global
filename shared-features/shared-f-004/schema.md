@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-schema"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-00dd8f89"
 ---
 # shared-f-004 — Schema
@@ -98,6 +98,7 @@ Settings kept as keys (scope rules 11 to 13).
 | `marketing_enabled` | features | bool | f-004, f-019 |
 | `blog_enabled` | features | bool | f-004, f-030 |
 | `demo_mode` | features | bool; True only in the demo apps | f-014 |
+| `sample_set` | features | `{"trade": ..., "loaded_at": ...}`; set once, when the sample business is loaded | f-015 |
 | `home_config` | content | Homepage sections | f-027 |
 | `dashboard_last_runs` | platform | The local date of the last alert run and the last report run: `{"alerts": "2026-12-17", "reports": "2026-12-17"}` | f-005 |
 | `account_state` | platform | Mgmt only: `{"state": "active"}` or `{"state": "suspended", "reason": ..., "since": ..., "public": "open" / "closed"}` | f-012, f-013 |

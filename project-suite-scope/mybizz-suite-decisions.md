@@ -303,3 +303,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-014 parts and rules 2 and 7; the register's f-014 rows.
 
 **Answer:** 2026-12-18. The try app is dropped. Each platform application has one demo app with sample data, whose setup wizard shows the sample business's answers read-only.
+
+## 29. How many sample businesses
+
+**Question:** every new client starts with sample data for a business in the client's own trade, and each sample business is written in five languages and kept current with every release. How many sample businesses does each product have?
+
+**Recommended:** one per trade group each product's concept lists: 6 for Mybizz-CS, 5 for Mybizz-Subs and 3 for Mybizz-Ecom, 14 in all.
+
+**Settles:** f-015 rule 1; the trade list at registration (f-003).
+
+**Answer:** 2026-12-18. One sample business per trade group of each product's concept. The client chooses one of these trade groups as the trade at registration.
