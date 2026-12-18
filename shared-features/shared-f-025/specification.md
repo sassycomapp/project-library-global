@@ -25,7 +25,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.3 Account
 
-1. `get_my_account()` and `update_my_details(name, phone, address)` read and change the Customer's contact through f-016. The sign-in email is changed through f-001 `request_email_change` (f-001 specification 1.9), which also changes the contact's email.
+1. `get_my_account()` and `update_my_details(name, phone, address)` read and change the Customer's contact through f-016. The sign-in email is changed through f-001 `request_email_change` (f-001 specification 1.9), which also changes the contact's email. In a product with f-017 companies, `update_my_company(name, tax_number)` sets the name and tax number of the Customer's company, creating it when absent, and calls f-033 `verify_tax_number`; a business customer's tax number is entered only here or by the team, never at Checkout (f-033 specification 1.3).
 2. Language: f-006 `users.language`. Password and second factor: f-001.
 3. Marketing email: `set_my_marketing(on)` sets f-016 `email_opt_out`, or records consent with `source` `portal`, confirmed at once because the Customer's email is already confirmed at sign-in (f-016 rule 4).
 4. Data: `request_my_data(kind)` (f-009) for a copy or erasure.
@@ -48,6 +48,7 @@ Rule numbers are those of `scope.md`.
 | `invite_to_portal` | Owner, Manager, Admin | `contact_id` | — | `not_found`, `no_email`, `already_active` |
 | `get_portal_sections`, `get_portal_dashboard` | Customer | — | Sections, summaries | `unavailable` |
 | `get_my_account`, `update_my_details` | Customer | Fields | Details | `invalid`, `unavailable` |
+| `update_my_company` | Customer | Name, tax number | Company with `tax_number_status` | `invalid`, `unavailable` |
 | `set_my_marketing` | Customer | `on` | — | `unavailable` |
 
 Server-only: `register_portal_section` (features at start-up).

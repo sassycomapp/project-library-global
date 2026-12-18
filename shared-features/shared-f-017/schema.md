@@ -18,7 +18,9 @@ Business customers (rule 4).
 | `phone` | string | |
 | `email` | string | |
 | `address` | simpleObject | |
-| `tax_number` | string | |
+| `tax_number` | string | Checked by Stripe (f-033 specification 1.3) |
+| `tax_number_status` | string | `verified` / `pending` / `unverified` / `unavailable` (f-033) |
+| `stripe_customer_id` | string | The company's Stripe Customer, holding its tax ID (f-033) |
 | `industry` | string | |
 | `notes` | string | One standing note |
 | `created_at` | datetime | |
