@@ -1,7 +1,7 @@
 ---
 title: "adr-real-time-and-background-tasks"
 doc-id: "mb-1684942d"
-updated: "2026-12-12"
+updated: "2026-12-18"
 ---
 # `real-time-and-background-tasks` ADR — Real-Time Updates and Background Task Architecture
 
@@ -87,7 +87,7 @@ All asynchronous operations use Anvil's `@anvil.server.background_task` decorato
 | Appointment reminders (24h) | Hourly check | Send reminders for appointments in next 24 hours | Medium |
 | Appointment reminders (1h) | Hourly check | Send reminders for appointments in next 1 hour | Medium |
 | Lifecycle stage updates | Daily 02:00 | Recalculate contact lifecycle stages | Low |
-| Automated task generation | Daily 03:00 | Create follow-up tasks based on upcoming bookings | Low |
+| Follow-up, task reminders and automation rules | Hourly and every 15 minutes | f-021 specification sections 1.1, 1.2 and 1.4 | Low |
 | Webhook processing | On event | Defer webhook payload processing from HTTP handler | Burst |
 
 **Total per client instance:** ~6 scheduled tasks + event-driven webhook processing

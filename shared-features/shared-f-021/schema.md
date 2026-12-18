@@ -1,30 +1,30 @@
 ---
 title: "shared-f-021-schema"
-updated: "2026-12-16"
+updated: "2026-12-18"
 doc-id: "mb-2f6d2f4f"
 ---
 # shared-f-021 — Schema
 
-The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
+The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md). Follow-up (f-021.1) owns no table: it uses `leads.next_action_at` and `followup_count` (f-016).
 
 ## f-021.2
 
 ### `tasks`
-Tasks (f-021).
+Tasks (rule 6).
 
 | Column | Type | Notes |
 |---|---|---|
 | `task_id` | string | Unique id |
-| `contact_id` | link → contacts | |
-| `assigned_to` | link → users | |
 | `task_title` | string | |
-| `task_type` | string | `manual` / `auto` |
-| `source` | string | `manual` / `automation` / `voice` / `system` |
-| `due_date` | datetime | |
-| `completed` | bool | |
-| `completed_date` | datetime | |
+| `contact_id` | link → contacts | Optional |
+| `lead_id` | link → leads | Optional |
+| `assigned_to` | link → users | |
+| `due_at` | datetime | |
 | `notes` | string | |
-| `auto_generated` | bool | |
+| `source` | string | `manual` / `automation` / `voice` / `system` |
+| `completed_at` | datetime | Empty while open |
+| `reminded_at` | datetime | When the due reminder was sent |
+| `created_by` | link → users | Empty when not created by hand |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
@@ -32,28 +32,31 @@ Tasks (f-021).
 ## f-021.3
 
 ### `automation_rules`
-Automations (f-021).
+Automation rules (rule 11).
 
 | Column | Type | Notes |
 |---|---|---|
+| `rule_id` | string | Unique id |
 | `name` | string | |
-| `trigger_event` | string | `booking_completed` / `enquiry_received` / `invoice_overdue` / `no_booking_90_days` / `lead_captured` |
-| `conditions` | simpleObject | Service, segment, tag |
+| `trigger_event` | string | A registered business event (rule 10) |
+| `conditions` | simpleObject | `service_id`, `segment_id`, `tag` |
+| `wait_days` | number | 0 = at once |
 | `actions` | simpleObject | List of `create_task` / `send_email` / `enrol_sequence` / `add_tag`, with settings |
 | `is_active` | bool | |
-| `last_run_at` | datetime | |
 | `created_at` | datetime | |
-| `updated_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
 
 ### `automation_runs`
-Each run of an automation.
+Each run of a rule for one event (rule 15).
 
 | Column | Type | Notes |
 |---|---|---|
 | `automation_rule_id` | link → automation_rules | |
-| `trigger_reference` | string | The triggering event, e.g. `booking:{row id}`; one run per rule and reference |
+| `trigger_reference` | string | `{event}:{occurrence_id}`; unique with the rule (specification 1.3 step 3) |
 | `contact_id` | link → contacts | |
-| `result` | string | `success` / `skipped` / `failed` |
-| `detail` | simpleObject | |
+| `due_at` | datetime | Event time plus the rule's wait |
+| `status` | string | `pending` / `running` / `success` / `skipped` / `failed` |
+| `detail` | simpleObject | Each action's outcome, or the reason skipped |
 | `ran_at` | datetime | |
 | `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |

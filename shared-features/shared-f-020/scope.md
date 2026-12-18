@@ -36,7 +36,7 @@ Rules 1 to 4 and 12 to 14 apply to both parts.
 8. The Owner and Managers create any number of capture forms: a heading, an offer text, the fields asked (name and email always; telephone, company and message as chosen), a thank-you text, and optionally a file to download and a sequence to join (f-019).
 9. A capture form is placed on any page of the Mybizz website (f-027) or on a landing page (f-028).
 10. After submitting, the visitor sees the thank-you text and the download link, and receives them by email once.
-11. A capture fires `lead_captured` for the sequences (f-019) and enrols the contact in the form's own sequence; a contact without confirmed marketing consent receives the download only, and is sent the sequence once the consent is confirmed and while the enrolment lasts.
+11. A capture fires the business event `lead_captured` (f-021) for sequences and automation rules, and enrols the contact in the form's own sequence; a contact without confirmed marketing consent receives the download only, and is sent the sequence once the consent is confirmed and while the enrolment lasts.
 
 ### Both parts
 

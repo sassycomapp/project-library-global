@@ -23,8 +23,8 @@ Rule numbers are those of `scope.md`.
 
 ### 1.3 Trigger events and enrolment
 
-1. `register_sequence_event(name, label)` registers a trigger or exit event. Every product registers `contact_created`, `lead_captured` (f-020), `customer_lapsed` (f-016 lifecycle `at_risk`) and `payment_received`; product features register their own, for example `appointment_completed` (mb-3-cs), `membership_started` and `membership_ended` (mb-2-subs), `cart_abandoned` and `order_delivered` (mb-4-ecom).
-2. `sequence_event(name, contact_id)`, called by the feature where the event happens, enrols the contact in every active sequence with that trigger and ends the contact's enrolments in every sequence with that exit event (`exit_reason` `exit_event`).
+1. Trigger and exit events are the business events of f-021 ([[[default:shared-features/shared-f-021/specification]]](C:/dev/project-library-global/shared-features/shared-f-021/specification.md), 1.3): registered with `register_event` and fired once with `fire_event` by the feature where they happen.
+2. `on_event(name, contact_id, occurrence_id)`, called by `fire_event`, enrols the contact in every active sequence with that trigger, writing `occurrence_id` on the enrolment and refusing a second enrolment in a sequence with the same `occurrence_id`, and ends the contact's enrolments in every sequence with that exit event (`exit_reason` `exit_event`).
 3. `enrol_contacts(campaign_id, contact_ids)` enrols by hand, from a segment (`segment_contact_ids`, f-016), or from an automation rule (f-021 `enrol_sequence`).
 4. A contact is not enrolled when already enrolled in that sequence, when `is_restricted` (f-009) is true, or when it is a sample row (f-015) outside demo mode. Enrolment writes `contact_campaigns` with `next_step` 1 and `next_send_at` from the first delay and the send hour.
 
@@ -64,7 +64,7 @@ Server-only:
 
 | Function | Used by | Does |
 |---|---|---|
-| `register_sequence_event`, `sequence_event` | Every feature with an event | 1.3 |
+| `on_event` | f-021 `fire_event` | 1.3 step 2 |
 | `enrol_contacts` | f-020, f-021 | 1.3 step 3 |
 | `load_ready_made` | f-003 | 1.2 |
 | `send_due_campaigns` | Scheduled task, every 15 minutes | 1.4 |

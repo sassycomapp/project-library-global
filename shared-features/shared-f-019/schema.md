@@ -51,6 +51,7 @@ Enrolment of a contact in a sequence (rule 4), and each recipient of a broadcast
 | `campaign_id` | link → email_campaigns | |
 | `next_step` | number | |
 | `next_send_at` | datetime | |
+| `occurrence_id` | string | The business event occurrence that enrolled the contact (f-021); a second enrolment in the sequence with the same occurrence is refused |
 | `claimed_until` | datetime | Set while a run sends this row's email (specification 1.4 step 2) |
 | `status` | string | `enrolled` / `completed` / `exited` |
 | `exit_reason` | string | `exit_event` / `unsubscribed` / `suppressed` / `do_not_contact` / `no_consent` / `restricted` / `manual` |
