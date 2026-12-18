@@ -73,8 +73,6 @@ One row: the client's business.
 | `signature` | string | (f-043) |
 | `prohibited_claims` | simpleObject | List of strings (f-043) |
 | `lead_rules` | simpleObject | Qualified, urgent and decline rules (f-048) |
-| `email_domain` | string | Verified sending domain, or empty (f-018) |
-| `email_from_address` | string | (f-018) |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
@@ -112,6 +110,7 @@ Settings kept as keys (scope rules 11 to 13).
 | `order_sequence` | sequence | As above, for `ORD-` numbers | f-040 |
 | `r2_bucket` | integration | Bucket name and endpoint; the keys are platform credentials (f-002) | f-008 |
 | `ses` | integration | SES region, tenant name, configuration set and the S3 prefix for received email; the keys are platform credentials (f-002) | f-018 |
+| `email_pause` | integration | `none` / `marketing` / `all`; set by Mgmt under the fair-use limits | f-018 |
 | `mgmt_endpoint` | platform | Mgmt's base address; Mgmt only | f-004, f-012 |
 | `whatsapp_available` | platform | bool; Mgmt only | f-046, `mb-5-mgmt` f-077 |
 | `approval_mode` | channels | `draft_only` / `approve_before_send` / `autonomous_low_risk` | f-049 |

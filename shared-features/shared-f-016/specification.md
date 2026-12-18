@@ -24,7 +24,7 @@ Rule numbers are those of `scope.md`.
 ### 1.3 The timeline
 
 1. `add_contact_event(contact, event_type, related_id, event_data, actor)` adds one `contact_events` row; `actor` is the user, `ai` or `system`. Features call it for: bookings and no-shows (f-031), payments and refunds (f-032), quotes (f-017), orders (f-040), reviews (f-024), membership events (product features), consent changes and notes (f-016).
-2. `get_timeline(contact_id, before, limit)` merges the contact's `contact_events` rows with the contact's `messages` rows (f-048) in time order, 50 at a time.
+2. `get_timeline(contact_id, before, limit)` merges the contact's `contact_events` rows with the contact's `messages` rows (f-048) and the contact's `email_messages` rows that no `messages` row points to (f-018), in time order, 50 at a time.
 3. `add_note(contact_id, body)` adds a `note` event; notes are never edited or deleted, except by erasure.
 
 ### 1.4 Links, merge and delete

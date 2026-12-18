@@ -1,6 +1,6 @@
 ---
 title: "shared-f-019-schema"
-updated: "2026-12-16"
+updated: "2026-12-18"
 doc-id: "mb-fffe220f"
 ---
 # shared-f-019 — Schema
@@ -8,7 +8,7 @@ doc-id: "mb-fffe220f"
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
 ## `email_campaigns`
-Sequences and broadcasts (f-018).
+Sequences and broadcasts (f-019).
 
 | Column | Type | Notes |
 |---|---|---|

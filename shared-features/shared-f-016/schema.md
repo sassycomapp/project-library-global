@@ -37,7 +37,6 @@ One record per person (rule 1).
 | `consent` | simpleObject | `{"marketing": bool, "given_at": ..., "source": ...}` (rule 4) |
 | `do_not_contact` | bool | Stops every automated and marketing message (rule 4) |
 | `do_not_contact_at` | datetime | |
-| `email_undeliverable` | bool | Set by SES bounces and complaints |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |

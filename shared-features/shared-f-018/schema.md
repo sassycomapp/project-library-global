@@ -1,6 +1,6 @@
 ---
 title: "shared-f-018-schema"
-updated: "2026-12-16"
+updated: "2026-12-18"
 doc-id: "mb-a6c556e9"
 ---
 # shared-f-018 — Schema
@@ -8,42 +8,48 @@ doc-id: "mb-a6c556e9"
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
 ## `email_config`
-One row: the email settings of the client's domain (f-018, `spec-team-inbox.md`).
+One row: the client's email mode and domain (rules 3 and 8).
 
 | Column | Type | Notes |
 |---|---|---|
-| `domain` | string | The client's own domain, e.g. `abc.com` |
-| `ses_tenant` | string | The client's SES tenant |
-| `default_from_address_id` | link → email_addresses | Sender of confirmations, reminders, invoices and receipts |
+| `mode` | string | `forwarding` / `mailboxes` |
+| `domain` | string | The client's own domain, e.g. `abc.com`; empty for a Mybizz-FDA client without one |
+| `inbound_address` | string | `{instance-name}@in.{product}.mybizz.live` (rule 5) |
+| `default_from` | string | Sender of confirmations, reminders, invoices and receipts: an address on the domain, or the reply address of rule 8 |
+| `reply_to` | string | The client's own address, when sending without a domain |
 | `dns_verified` | bool | Every record of the domain step is live |
 | `dkim_verified` | bool | |
 | `mail_from_verified` | bool | |
-| `mx_verified` | bool | Receiving into the Team Inbox is on |
+| `mx_verified` | bool | Receiving into the team inbox is on |
+| `last_checked_at` | datetime | |
 | `verified_at` | datetime | |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |
 
 ## `email_log`
-Emails sent.
+Every email sent or stopped outside the team inbox; deleted after 90 days (rule 13).
 
 | Column | Type | Notes |
 |---|---|---|
 | `recipient` | string | |
+| `contact_id` | link → contacts | |
+| `kind` | string | `transactional` / `marketing` / `system` |
+| `related_id` | string | The row the email is about |
 | `subject` | string | |
-| `template_id` | link → email_templates | |
 | `ses_message_id` | string | |
 | `sent_at` | datetime | |
-| `status` | string | `sent` / `failed` / `opened` / `clicked` |
+| `status` | string | `sent` / `delivered` / `bounced` / `complained` / `failed` / `stopped` |
+| `reason` | string | For `stopped`: `suppressed` / `do_not_contact` / `sample` / `suspended` / `test_copy` / `demo` / `no_consent` / `paused` |
 | `error_message` | string | |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |
 
 ## `email_messages`
-Every email received and sent through the Team Inbox. Bodies older than 90 days move to R2; the row stays as an index.
+Every email received, and every email sent from the team inbox. Bodies older than 90 days move to the bucket; the row stays as the index (rule 18).
 
 | Column | Type | Notes |
 |---|---|---|
-| `address_id` | link → email_addresses | Empty = Unassigned |
+| `address_id` | link → email_addresses | Empty = Unassigned, or the inbound address in forwarding mode |
 | `folder` | string | `inbox` / `drafts` / `sent` / `archive` / `spam` / `trash` |
 | `direction` | string | `incoming` / `outgoing` |
 | `from_address` | string | |
@@ -53,7 +59,7 @@ Every email received and sent through the Team Inbox. Bodies older than 90 days 
 | `subject` | string | |
 | `body_text` | string | Empty once archived to R2 |
 | `body_html` | string | Empty once archived to R2 |
-| `attachments` | simpleObject | List of R2 keys, names and sizes |
+| `attachments` | simpleObject | List of bucket keys, names and sizes |
 | `message_id` | string | The `Message-ID` header |
 | `in_reply_to` | string | The `In-Reply-To` header |
 | `thread_id` | string | The conversation |
@@ -63,7 +69,7 @@ Every email received and sent through the Team Inbox. Bodies older than 90 days 
 | `spam_verdict` | string | From SES |
 | `virus_verdict` | string | From SES |
 | `dmarc_verdict` | string | From SES |
-| `r2_key` | string | Bodies in R2, once archived |
+| `r2_key` | string | Bodies in the bucket, once archived |
 | `received_at` | datetime | |
 | `sent_at` | datetime | |
 | `deleted_at` | datetime | Moved to Trash; deleted for good 30 days later |
@@ -72,19 +78,19 @@ Every email received and sent through the Team Inbox. Bodies older than 90 days 
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ## `email_suppressions`
-Addresses no email is sent to.
+Addresses no email of any kind is sent to (rule 10); kept after erasure as a hash only (rule 19).
 
 | Column | Type | Notes |
 |---|---|---|
-| `email` | string | |
-| `reason` | string | `bounce` / `complaint` / `unsubscribe` |
-| `scope` | string | `all` / `marketing` |
+| `email` | string | Trimmed, lowercase; emptied on erasure |
+| `email_hash` | string | HMAC-SHA-256 of `email` with `encryption_key`; set on creation |
+| `reason` | string | `bounce` / `complaint` |
 | `created_at` | datetime | |
 
 ## f-018.3
 
 ### `email_addresses`
-The client's email addresses (f-018, `spec-team-inbox.md`).
+The client's addresses on its domain (rule 15).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -96,6 +102,7 @@ The client's email addresses (f-018, `spec-team-inbox.md`).
 | `auto_reply_text` | string | Empty = no auto-reply |
 | `auto_reply_from` | datetime | |
 | `auto_reply_until` | datetime | |
+| `feeds_front_desk` | bool | Email to the address also reaches the front desk (f-048) |
 | `is_active` | bool | |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |

@@ -1,7 +1,7 @@
 ---
 title: "spec-api-specification"
 doc-id: "mb-639a7203"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz — API Specification (HTTP Endpoints)
 
@@ -54,11 +54,7 @@ None is permitted. Stripe is the only payment webhook source.
 **Method:** POST (unsubscribe: GET and POST)
 **Authentication:** SNS message signature, checked with Amazon's signing certificate; the SNS subscription confirmation is accepted only for the client's own topic
 
-**Events handled:**
-- Received email → Read from S3, store in the shared inbox
-- Bounce or complaint → Add the address to the suppression list
-- Delivery, open, click → Update `email_log`
-- Unsubscribe → Add the address to the suppression list for marketing email
+**Events handled:** as in [[[default:shared-features/shared-f-018/specification]]](C:/dev/project-library-global/shared-features/shared-f-018/specification.md), sections 1.2 and 1.4.
 
 **Pattern:** Same as payment webhooks — validate, log, dispatch, return 200.
 
