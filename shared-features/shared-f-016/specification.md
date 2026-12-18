@@ -14,6 +14,7 @@ Rule numbers are those of `scope.md`.
 1. `find_or_create_contact(email, phone, first_name, last_name, source, consent)` is the only way a feature reaches a contact for a person. It normalises the email address (trimmed, lowercase) and the telephone number (E.164, using the business country when no country code is given), looks for a match on email, then on telephone, and creates a contact with the next `C-{number}` from `contact_counter` inside a transaction when none matches.
 2. On a match it fills only the empty fields; a different name or address given later is recorded on the timeline as an `update_suggested` event for a team member to apply.
 3. It writes `contact_created` or nothing to the timeline, calls f-019's `sequence_event("contact_created", contact)` for a new contact where the product has f-019, and returns the contact.
+4. Consent given as `pending` (a public form, f-020) sets `consent.pending_since` and `source` and sends one transactional confirmation email through f-018 with a signed link to `/_/api/consent/confirm`, valid 30 days; a contact whose consent is already confirmed gets none. A GET of the link only shows a page with a Confirm button, so a mail scanner confirms nothing; its POST sets `consent.marketing` true with `confirmed_at`, keeps the source, and adds a `consent` timeline event. An expired or invalid link changes nothing.
 
 ### 1.2 Status, lifecycle and totals
 
@@ -75,6 +76,7 @@ Server-only:
 | Function | Used by | Does |
 |---|---|---|
 | `find_or_create_contact` | Every feature that meets a person | 1.1 |
+| `/_/api/consent/confirm` | Recipients of the confirmation email | 1.1 step 4 |
 | `add_contact_event` | Features of 1.3 step 1 | 1.3 |
 | `record_contact_payment` | f-032 | 1.2 step 2 |
 | `register_contact_link` | Every feature linking to `contacts` | 1.4 |

@@ -34,7 +34,7 @@ One record per person (rule 1).
 | `preferences` | simpleObject | |
 | `company` | string | Company name as given, in a product without f-017 companies |
 | `language` | string | Language of the customer's messages |
-| `consent` | simpleObject | `{"marketing": bool, "given_at": ..., "source": ...}` (rule 4) |
+| `consent` | simpleObject | `{"marketing": bool, "given_at": ..., "source": ..., "pending_since": ..., "confirmed_at": ...}`; `marketing` is true only once consent is confirmed (rule 4) |
 | `do_not_contact` | bool | Stops every automated and marketing message (rule 4) |
 | `do_not_contact_at` | datetime | |
 | `created_at` | datetime | |
@@ -92,6 +92,7 @@ One enquiry of one contact (rule 11).
 | `source` | string | |
 | `landing_page_id` | link → landing_pages | |
 | `capture_id` | link → lead_captures | |
+| `source_detail` | simpleObject | `utm_source`, `utm_medium`, `utm_campaign`, referrer and page of a form submission (f-020 rule 2) |
 | `converted_to_contact_id` | link → contacts | Set in the same call that creates the lead |
 | `status` | string | `open` / `archived`; an archived lead leaves the pipeline view |
 | `captured_at` | datetime | |

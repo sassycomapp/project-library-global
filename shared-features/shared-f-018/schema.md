@@ -39,7 +39,7 @@ Every email sent or stopped outside the team inbox; deleted after 90 days (rule 
 | `ses_message_id` | string | |
 | `sent_at` | datetime | |
 | `status` | string | `sent` / `delivered` / `bounced` / `complained` / `failed` / `stopped` |
-| `reason` | string | For `stopped`: `suppressed` / `do_not_contact` / `sample` / `suspended` / `test_copy` / `demo` / `no_consent` / `paused` |
+| `reason` | string | For `stopped`: `suppressed` / `do_not_contact` / `sample` / `suspended` / `test_copy` / `demo` / `no_consent` / `consent_pending` / `paused` |
 | `error_message` | string | |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |

@@ -41,7 +41,7 @@ Rule numbers are those of `scope.md`.
 | 4 | `account_state.public` is `closed` and the recipient is not a team member (f-013) | `suspended` |
 | 5 | `is_test_copy` and the recipient is not an active team member (f-011); also writes `email_held` to the audit trail | `test_copy` |
 | 6 | Demo mode and the email has no demo user behind it, or goes to another address (f-014) | `demo` |
-| 7 | `kind` is `marketing` and the contact has no `consent.marketing` or has `email_opt_out` (f-016) | `no_consent` |
+| 7 | `kind` is `marketing` and the contact has no `consent.marketing` or has `email_opt_out` (f-016); `consent_pending` instead while `consent.pending_since` is less than 30 days ago | `no_consent` / `consent_pending` |
 | 8 | `config.email_pause` holds `marketing` for a marketing email, or `all` for any kind but `system` | `paused` |
 
 3. Otherwise it builds the message from the sender's address on the client's domain (for `team`, the chosen address; otherwise `email_config.default_from`), adds the address's signature for `team`, adds the referral banner to `transactional` email to customers when `referral_banner_in_emails` is on (f-013), adds for `marketing` the unsubscribe link and the headers `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`, sends it through the SES API in the client's tenant and configuration set, and writes `email_log` (`sent`, `ses_message_id`) or, for `team`, an `email_messages` row in Sent.

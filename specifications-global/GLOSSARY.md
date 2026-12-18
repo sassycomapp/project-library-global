@@ -164,11 +164,15 @@ A ready-made email of the client's business — a confirmation, reminder, invoic
 _Avoid_: snippet, draft, campaign email (a campaign email is written in its campaign).
 
 **Lead capture**:
-A form on a landing page that captures a lead — the lead and its contact created together in one step — of three kinds: a lead form, an event registration, or a video sales letter page.
+A form on a page of the Mybizz website or a landing page that captures a lead — the lead and its contact created together in one step — with an offer, an optional download and an optional sequence (f-020.2). The landing page around it has its own template (f-028).
 _Avoid_: signup form, opt-in.
 
+**Enquiry form**:
+The form a visitor uses to send the business a message, on the client's own website by one line of code or on the Mybizz website's contact page; each enquiry becomes a contact, a lead and a front-desk message (f-020.1).
+_Avoid_: web form (the channel name of the message), contact form.
+
 **Event registration**:
-A capture page where a visitor registers for a group session; the schema keeps the name event_registration for its kind.
+A landing page template (f-028) where a visitor registers for a group session; the template name is `event_registration`.
 _Avoid_: event (an event is out of scope), booking.
 
 **Testimonial**:

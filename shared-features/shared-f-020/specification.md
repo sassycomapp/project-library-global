@@ -1,0 +1,76 @@
+---
+title: "shared-f-020-specification"
+updated: "2026-12-18"
+doc-id: "mb-5318a13f"
+---
+# shared-f-020 — Specification
+
+Rule numbers are those of `scope.md`.
+
+## 1. Behaviour
+
+### 1.1 The line of code (f-020.1)
+
+1. `/_/api/embed.js` is one small script per instance; the client's line of code is `<script src="https://{instance address}/_/api/embed.js" async></script>`. The script adds the enquiry form where the client places an element with the id `mybizz-form`, and the chat bubble of f-044 when it is on.
+2. The form is an iframe of the instance's page `/_/embed/form`. f-020 registers `/_/embed/form` as an embed path (`spec-client-instance-hosting`), so its `frame-ancestors` lists the domains in `config.allowed_origins` (f-004) instead of `'self'`; any other website cannot show the form.
+3. `get_website_code()` returns the line for the wizard (f-003 `website_code`) and Settings → Channels.
+
+### 1.2 Submitting
+
+1. `submit_enquiry(fields, started_at, source)` for f-020.1 and `submit_capture(capture_id, fields, started_at, source)` for f-020.2 are public server functions.
+2. Each first checks, in order: `account_state.public` is not `closed` (else `unavailable`); the hidden field is empty; at least 3 seconds have passed since `started_at`; `check_rate("form:" + HMAC-SHA-256 of the network address with `encryption_key`, 5, 1 hour)` (f-009) does not raise. A failed spam check adds to the day's `spam_blocked` and returns the normal thank-you, creating nothing.
+3. It validates the fields (email format; telephone to E.164 by the business country; message up to 1,000 characters; at least an email or a telephone for f-020.1, an email for f-020.2), then in one transaction calls `find_or_create_contact` with the consent given (`pending` when the box is ticked, with `source` the form; f-016 then sends the confirmation email of the double opt-in, f-016 specification 1.1 step 4) and `create_lead` with `source`, `capture_id`, `landing_page_id` and `source_detail` (`utm_source`, `utm_medium`, `utm_campaign`, referrer, page).
+4. f-020.1: it passes the enquiry to f-048 as a `messages` row with channel `webform`.
+5. f-020.2: it calls f-019 `sequence_event("lead_captured", contact)` and, when the form names a sequence, `enrol_contacts(campaign_id, [contact])`; f-019 enrols a contact once. When the form has a download, it sends the thank-you text and the link through f-018 `send_email` with `kind` `transactional`. The link is a signed bucket link valid for 7 days.
+6. It adds to the day's `submissions` and returns the thank-you text.
+
+### 1.3 Capture forms (f-020.2)
+
+1. Marketing → Capture forms lists each form with its status, views, submissions and customers won in the last 30 days.
+2. `save_capture` sets the fields of rule 8; a download file is uploaded to the bucket under `captures/` (f-008). Status `draft` → `active` ↔ `inactive`; only an active form accepts submissions.
+3. A capture form is placed on a page by the page editor of f-027 or f-028, which stores the `capture_id`; a page view of a page holding a form adds to the form's `views`.
+
+### 1.4 Figures
+
+`capture_metrics` holds views, submissions and stopped spam per form and day; the enquiry form is the row with no `capture_id`. Customers won are the form's leads whose contact has `status` `customer` (f-016), counted when the figures are read. f-020 registers its daily figures with f-005 `register_summary`.
+
+### 1.5 Personal data and sample rows
+
+The contact, lead and message are registered by f-016 and f-048. The rate-limit row holds only a hash of the address and is deleted by f-009 after the hour. Public forms leave out sample rows (f-015) and outside demo mode count no sample submission.
+
+## 2. Server functions
+
+| Function | Roles | Inputs | Result | Errors |
+|---|---|---|---|---|
+| `submit_enquiry`, `submit_capture` | Visitor | As 1.2 | Thank-you text | `unavailable`, `invalid_field`, `form_inactive` |
+| `get_website_code` | Owner | — | The line of code | `not_allowed` |
+| `list_captures`, `get_capture`, `get_capture_figures` | Owner, Manager | Filters / id, dates | Forms and figures | `not_allowed` |
+| `save_capture`, `delete_capture` | Owner, Manager | Form fields | The form | `not_allowed`, `file_too_large` |
+
+Server-only: `/_/api/embed.js` and `/_/embed/form` (HTTP endpoints).
+
+## 3. Data flow
+
+| Table | Read | Written |
+|---|---|---|
+| `lead_captures` | Pages, submitting | `save_capture` |
+| `capture_metrics` | Figures, f-005 | Submitting, page views |
+| `rate_limits` (f-009) | `check_rate` | `check_rate` |
+| `contacts`, `leads` (f-016) | Figures | Submitting, through f-016 |
+| `messages` (f-048) | — | f-020.1 submitting, through f-048 |
+| `config.allowed_origins` (f-004) | Embed path | f-004 |
+
+## 4. Integrations
+
+None of its own: email through f-018, files in the client's bucket (f-008).
+
+## 5. Security
+
+- The form can be framed only by the client's listed domains; submissions are public, checked for spam and rate-limited per hashed network address.
+- Marketing consent from a public form counts only once the address owner confirms it (double opt-in), so a stranger typing someone's address gives no consent.
+- The public functions return the same answer for spam as for success, so a sender learns nothing.
+- The download link is signed and expires after 7 days.
+
+## 6. Text and languages
+
+Screens are in the user's language (f-006). Forms, thank-you texts and emails are in the business language; fixed form texts exist in all five languages.
