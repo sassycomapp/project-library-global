@@ -30,7 +30,7 @@ f-008 has no parts.
 ### History outside the tables
 
 7. Records past their time in the working tables move to the bucket in the same nightly run, after the backup. Each feature registers its own: the audit trail after 30 days (f-001 rule 22), webhook records after 30 days (`webhook_log`), consent records after 30 days (f-026), email bodies after 90 days (f-018). A moved row is written to the bucket before it is deleted, or, where its feature keeps an index row, before its body is emptied. Each move names how long the bucket keeps what it moved, from the retention periods of [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), and the nightly run deletes bucket history past that period.
-8. Webhook payloads are written to the bucket on receipt and kept for 7 years, as transaction records; the tables keep only the `webhook_log` index row and the state the event produced.
+8. Webhook payloads are written to the bucket on receipt and kept for 10 years, as transaction records; the tables keep only the `webhook_log` index row and the state the event produced.
 
 ### Viewing and exporting
 

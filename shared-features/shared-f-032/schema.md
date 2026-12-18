@@ -1,6 +1,6 @@
 ---
 title: "shared-f-032-schema"
-updated: "2026-12-16"
+updated: "2026-12-18"
 doc-id: "mb-90bb0899"
 ---
 # shared-f-032 — Schema
@@ -41,6 +41,8 @@ Invoices (f-032).
 | `invoice_id` | string | Unique id |
 | `invoice_number` | string | `INV-{year}-{sequence}` |
 | `contact_id` | link → contacts | |
+| `source_type` | string | `booking` / `order` / `quote` / `package` / `time` / `manual` |
+| `pay_token_hash` | string | Hash of the pay link's token (specification 1.3 step 2) |
 | `invoice_date` | datetime | Issue date |
 | `issued_at` | datetime | When the invoice was issued (UTC); empty while draft |
 | `payment_terms_days` | number | `0` = due on receipt |
@@ -71,7 +73,7 @@ Invoices (f-032).
 | `updated_at` | datetime | |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
-Status lifecycle: `DESIGN.md`, Invoice Status Lifecycle.
+Status lifecycle: specification 1.2 step 6.
 
 ## `invoice_items`
 Invoice lines.

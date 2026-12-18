@@ -1,6 +1,6 @@
 ---
 title: "adr-stripe-official-python-library-not-anvil-stripe-service"
-updated: "2026-12-11"
+updated: "2026-12-18"
 doc-id: "mb-0c0c6409"
 ---
 
@@ -21,7 +21,7 @@ Ratified
 2. **Key handling:**
    - Server code reads the restricted key from the Vault at call time and passes it to a `stripe.StripeClient` instance per request. No key is held in module-level state or sent to client code.
 3. **Payment surface:**
-   - Online payment uses Stripe-hosted Checkout Sessions with automatic tax, created server-side. Card details never pass through `App4`.
+   - Online payment uses Stripe-hosted Checkout Sessions with automatic tax, created server-side: in embedded mode on the instance's own pages, and as the session's hosted page for the counter QR code. Card details never pass through `App4`.
 4. **Webhooks:**
    - A server function decorated with `@anvil.server.http_endpoint` receives Stripe events at the instance's own URL.
    - The handler verifies the event with `stripe.Webhook.construct_event` using the raw body (`anvil.server.request.body.get_bytes()`), the `Stripe-Signature` header and the signing secret from the Vault, before any database write. Unverified events are rejected and logged.

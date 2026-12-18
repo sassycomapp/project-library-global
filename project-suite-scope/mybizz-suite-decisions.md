@@ -353,3 +353,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-029; f-008 rule 3; the fair-use limits.
 
 **Answer:** 2026-12-18. Client media never go to the client's Cloudflare storage. The client keeps the originals in its own storage and loads an image into the website when required; videos and podcasts stay on their hosts (for example YouTube) and are shown by address. The limit is a realistic count of images, set from what the website, shop and blog actually display, following common practice: 500 images for Mybizz-CS and Mybizz-Subs, 1,000 for Mybizz-Ecom, 3,000 on the Enterprise plan. A client who needs more takes Enterprise.
+
+## 34. How long transaction records are kept
+
+**Question:** invoices, credit notes, payments and accepted quotes are kept 7 years, but France and Italy require 10 years and Germany 8. Should the period follow the client's country, or be one figure everywhere?
+
+**Recommended:** a period per business country, checked at each official source, with the longest applying elsewhere.
+
+**Settles:** f-032 rule 12; the Baseline's Transactions and Accepted quotes rows; f-008 webhook payloads; f-017 rule 12.
+
+**Answer:** 2026-12-18. One period for every country: transactions, invoices, credit notes, payments, their raw gateway records and accepted quotes are kept 10 years, which meets the longest requirement among the suite's markets.

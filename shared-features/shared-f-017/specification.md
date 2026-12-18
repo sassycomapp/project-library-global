@@ -33,7 +33,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.4 Personal data
 
-f-017 registers with f-009: `quotes` and `quote_items` (`keep` for 7 years when `accepted`, the Baseline's Accepted quotes row; `delete` otherwise); `companies`, found through the person's contacts (`anonymise` when the erased person is the company's only contact: `email`, `phone`, `address` and `notes` emptied; `name` emptied too unless an invoice links to the company). An access request includes the person's company.
+f-017 registers with f-009: `quotes` and `quote_items` (`keep` for 10 years when `accepted`, the Baseline's Accepted quotes row; `delete` otherwise); `companies`, found through the person's contacts (`anonymise` when the erased person is the company's only contact: `email`, `phone`, `address` and `notes` emptied; `name` emptied too unless an invoice links to the company). An access request includes the person's company.
 
 ## 2. Server functions
 

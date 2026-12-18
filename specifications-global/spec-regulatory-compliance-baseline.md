@@ -54,7 +54,7 @@ SAQ A also requires that the payment page cannot be tampered with by scripts: ca
 | Data Type | Retention |
 |---|---|
 | Contacts | Indefinite, unless deletion requested |
-| Transactions, invoices and credit notes | 7 years (tax compliance) |
+| Transactions, invoices and credit notes | 10 years in every country, meeting the longest requirement among the suite's markets (France, Italy); decision 34 |
 | Financial audit log and exchange rates | Never deleted while the instance exists |
 | Audit logs | 2 years |
 | Cookie consent records | 2 years |
@@ -62,7 +62,7 @@ SAQ A also requires that the payment page cannot be tampered with by scripts: ca
 | Email logs | 90 days |
 | Completed tasks | Auto-deleted after 90 days |
 | Data protection requests, once closed | 2 years (f-009) |
-| Accepted quotes | 7 years (contract and tax records, f-017) |
+| Accepted quotes | 10 years (contract and tax records, f-017); decision 34 |
 
 A given app may need additional data categories beyond this list (recorded in that app's own
 security document) but should not override these defaults without a stated reason.

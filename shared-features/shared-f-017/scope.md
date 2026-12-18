@@ -34,7 +34,7 @@ One part: rules 1 to 12.
 9. The customer accepts or declines at the link or in the customer portal (f-025), with f-026's acceptance box (f-026 rule 9). Acceptance creates exactly one invoice from the quote (f-032), however often it is asked, moves a linked lead to `won`, and notifies the business.
 10. A quote past its valid-until date, by the business's time zone, can no longer be accepted and becomes `expired`.
 11. A declined quote leaves a linked lead open for follow-up.
-12. Accepted quotes are kept as contract records for 7 years ([[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), Accepted quotes); other quotes of an erased person are deleted. Companies are personal data where they identify a person: when an erased person is a company's only contact, the company's email, telephone, address and notes are emptied, and its name stays only while an invoice links to it; an access request includes the person's company (f-009).
+12. Accepted quotes are kept as contract records for 10 years ([[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), Accepted quotes); other quotes of an erased person are deleted. Companies are personal data where they identify a person: when an erased person is a company's only contact, the company's email, telephone, address and notes are emptied, and its name stays only while an invoice links to it; an access request includes the person's company (f-009).
 
 ## Limits
 
