@@ -1,6 +1,6 @@
 ---
 title: "shared-f-006-tests"
-updated: "2026-12-17"
+updated: "2026-12-19"
 doc-id: "mb-762e1889"
 ---
 # shared-f-006 — Acceptance tests
@@ -14,7 +14,7 @@ Shared by every product that uses f-006. Rule numbers are those of `scope.md`; g
 | f-006-AT-03 | Business language `fr` | Invite a team member | The invitation and the new member's screens are in French | 3 | LG |
 | f-006-AT-04 | Business language `fr`; a browser set to German | A Customer registers | The Customer's screens are in German | 3 | LG |
 | f-006-AT-05 | A user with language `fr` in a business in `de` | The user switches to `it` | The application reloads in Italian; the business language stays `de` | 3 | LG |
-| f-006-AT-19 | A team member with language `de` in a business in `fr`; webchat voice on | Ask WhatsUp a question; a visitor speaks to the webchat | WhatsUp answers in German with the German default voice; the webchat answers in French with the client's chosen voice | 3 | IN |
+| f-006-AT-19 | A team member with language `de` in a business in `fr`; webchat voice on | Ask WhatsUp a question; a visitor speaks French to the webchat | WhatsUp answers in German with the German default voice; the webchat answers in French with the client's chosen voice | 3 | IN |
 | f-006-AT-06 | Italian missing one phrase key | Try to offer Italian | Italian is not offered; the scanner names the missing key | 4 | BR |
 | f-006-AT-07 | Every form | Run the scanner of spec-translation section 11 | Every Designer text is a phrase key; every key exists in English | 5 | BR |
 | f-006-AT-08 | A server function that refuses an action | Call it with the screen in French | The message shows in French; the server returned a key and values | 5 | LG |

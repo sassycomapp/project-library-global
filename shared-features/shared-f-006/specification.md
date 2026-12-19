@@ -1,6 +1,6 @@
 ---
 title: "shared-f-006-specification"
-updated: "2026-12-17"
+updated: "2026-12-19"
 doc-id: "mb-0fdc472b"
 ---
 # shared-f-006 — Specification
@@ -19,7 +19,7 @@ Rule numbers are those of `scope.md`.
 | Public website, documents, sample data, emails to people without an account | `business_profile.app_language` |
 | Help videos | The language of the screen that opens them |
 | WhatsUp's spoken answers (f-023) | `users.language`, in the default Polly voice of that language, or the client's chosen voice where it is the business language |
-| Webchat voice answers to a visitor (f-045) | `business_profile.app_language`, in the client's chosen voice |
+| Webchat voice answers to a visitor (f-045) | The language of the reply (`messages.language`, f-048): the client's chosen voice when it is the business language, otherwise that language's default voice |
 | Stripe Checkout | The language of the screen that opens it, as its `locale` (spec-translation section 8) |
 
 A language that is no longer offered falls back to the business language, then to English.

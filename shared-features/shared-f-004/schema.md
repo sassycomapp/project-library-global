@@ -117,6 +117,7 @@ Settings kept as keys (scope rules 11 to 13).
 | `webchat_position` | channels | `right` / `left` | f-044 |
 | `webchat_greeting` | channels | Business language, at most 200 characters | f-044 |
 | `webchat_anonymous_days` | channels | number, 30 to 365, default 90 | f-044 |
+| `webchat_voice_enabled` | channels | bool, default off | f-045 |
 | `natural_voice_name` | channels | The Amazon Polly neural voice the client chose, from the neural voices of the business language (decision 21) | f-023, f-045 |
 | `ai_preset` | ai | `fast` / `balanced` / `premium` | f-022.2 |
 | `ai_monthly_ceiling` | ai | number, in US dollars, as OpenRouter bills | f-022.2 |

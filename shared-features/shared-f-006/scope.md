@@ -1,6 +1,6 @@
 ---
 title: "shared-f-006-scope"
-updated: "2026-12-17"
+updated: "2026-12-19"
 doc-id: "mb-f169bccd"
 ---
 # shared-f-006 — Scope
@@ -19,7 +19,7 @@ f-006 has no parts.
 
 1. The languages are English, French, German, Spanish (Spain) and Italian, as [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) section 1 sets them out. No other language is offered.
 2. The business language (`business_profile.app_language`) is chosen in the setup wizard's `language` step (f-003) and changed on the Settings Business profile tab (f-004). It sets the language of the public website, invoices, quotes, statements and other documents, sample data, and emails to people without an account.
-3. Each user reads the application in their own language (`users.language`, f-001; decision 26). A team member starts in the business language; a Customer who registers starts in the browser's language when that language is offered, otherwise in the business language. The user changes it in their own account. Screens, emails to that user, help videos and WhatsUp's spoken answers (f-023) follow it. Webchat voice (f-045) answers a visitor in the business language. The client's chosen voice (`natural_voice_name`, f-045) speaks the business language; every other language uses one default Amazon Polly neural voice of that language, named in f-023's specification.
+3. Each user reads the application in their own language (`users.language`, f-001; decision 26). A team member starts in the business language; a Customer who registers starts in the browser's language when that language is offered, otherwise in the business language. The user changes it in their own account. Screens, emails to that user, help videos and WhatsUp's spoken answers (f-023) follow it. Webchat voice (f-045) speaks each reply in the language the reply is written in (f-048). The client's chosen voice (`natural_voice_name`, f-045) speaks the business language; every other language uses one default Amazon Polly neural voice of that language, named in f-023's specification.
 4. A language is offered only when every phrase key exists in it and the tests of spec-translation section 11 pass.
 5. Every fixed text is a phrase key, translated as spec-translation sections 3 to 7 set out; server functions return phrase keys with their values, never finished text. The client's own content is not translated.
 
