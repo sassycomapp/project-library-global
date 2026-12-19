@@ -91,7 +91,6 @@ Invoice lines.
 | `tax_rate` | string |  |
 | `tax_amount` | number |  |
 | `line_total` | number |  |
-| `time_entry_id` | link → time_entries | When the line came from a time entry |
 | `sort_order` | number | |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |
