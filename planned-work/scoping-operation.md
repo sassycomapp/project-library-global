@@ -113,7 +113,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-055 | Orders for delivered work | `mb-3-cs-f-055` | scoped 2026-12-19 |
 | f-056 | Session packages | `mb-3-cs-f-056` | scoped 2026-12-19 |
 | f-057 | Time tracking | `mb-3-cs-f-057` | scoped 2026-12-19 |
-| f-058 | Website layouts for consulting and service businesses | `mb-3-cs-f-058` | pending; set the `homepage_template` values and each layout's section order and visibility from f-027's common sections (f-027 specification 1.2 step 2) |
+| f-058 | Website layouts for consulting and service businesses | `mb-3-cs-f-058` | scoped 2026-12-19 |
 | f-059 | Pricing and price lists | `mb-4-ecom-f-059` | pending |
 | f-060 | Cart | `mb-4-ecom-f-060` | pending; register `cart_abandoned` with f-021 `register_event` and fire it with `fire_event`, with the cart's id as the occurrence (f-021 specification 1.3); f-040: the cart drafts the f-040 order at payment; the order's Checkout session replaces `carts.gateway_session_ref` |
 | f-061 | Checkout | `mb-4-ecom-f-061` | pending |
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-057 (2026-12-19); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-058 (2026-12-19); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-058 Website layouts for consulting and service businesses, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-059 Pricing and price lists, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 
