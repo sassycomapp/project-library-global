@@ -11,7 +11,7 @@ Rule numbers are those of `scope.md`. Times are stored in UTC and computed in th
 
 ### 1.1 Set-up
 
-1. Services → each service sets its duration, price, practitioners, meeting types, buffers, travel time, required room or equipment, group flag, payment option and cancellation terms, intake form, minimum notice (`min_notice_hours`, default 2) and booking window (`max_days_ahead`, default 90). Its images come from the media library (f-029); its video address shows through f-029's component. The `service_description` assist (f-022) writes the description.
+1. Services → each service sets its duration, price, practitioners, meeting types, buffers, travel time, required room or equipment, group flag, payment option and cancellation terms, intake form, minimum notice (`min_notice_hours`, default 2) and booking window (`max_days_ahead`, default 90). Its images come from the media library (f-029); its video address shows through f-029's component. The `service_description` assist (f-022) writes the description. `save_service` also runs every check a product feature registers with `register_service_check(fn)`; `fn(service)` returns the fields it refuses, and the save is refused `invalid` with them.
 2. Settings → Hours sets the business's opening hours (`availability_rules` with no practitioner) and closures; each practitioner's weekly hours and exceptions are set by the Owner or Manager, or by the practitioner for their own.
 3. A practitioner is a user with `is_practitioner` (f-001), with photo, specialisations and `meeting_link`.
 
@@ -113,7 +113,7 @@ The task `send_booking_reminders` runs every 15 minutes and sends, once each, th
 | `connect_calendar`, `disconnect_calendar` | The team member | OAuth code | Connection | `oauth_failed` |
 | `open_group_sessions` | Anyone | Service | Sessions with places left | — |
 
-Server-only: `on_booking_paid` (f-032), `register_booking_price_rule`, the tasks `release_expired_holds` (every 5 minutes), `send_booking_reminders` (every 15 minutes), `renew_calendar_watches` (daily), and the Google watch endpoint.
+Server-only: `on_booking_paid` (f-032), `register_booking_price_rule`, `register_service_check`, the tasks `release_expired_holds` (every 5 minutes), `send_booking_reminders` (every 15 minutes), `renew_calendar_watches` (daily), and the Google watch endpoint.
 
 ## 3. Data flow
 

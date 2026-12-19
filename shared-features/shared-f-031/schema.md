@@ -10,7 +10,7 @@ The tables this feature owns. Every table follows the rules and column types of 
 ## f-031.1
 
 ### `services`
-The service catalogue (f-054).
+The services the business offers; each product presents them on its own pages.
 
 | Column | Type | Notes |
 |---|---|---|
