@@ -133,6 +133,7 @@ Online and counter card payment is available only while every condition holds. A
 | `service` | `txcd_20030000` | General - Services |
 | `physical` | `txcd_99999999` | General - Tangible Goods |
 | `digital` | `txcd_10000000` | General - Electronically Supplied Services |
+| `shipping` | `txcd_92010001` | Shipping (f-042) |
 
 The `Client` may set a more specific Stripe code per item ([[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md)).
 

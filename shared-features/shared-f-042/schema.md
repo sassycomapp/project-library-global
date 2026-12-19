@@ -31,13 +31,18 @@ One parcel sent (f-042). An order may have several; collections are f-041's.
 | `order_id` | link → sales_orders | |
 | `location_id` | link → stock_locations | Where the parcel left from |
 | `status` | string | `preparing` / `shipped` / `delivered` / `cancelled` |
-| `courier_connection_id` | link → courier_connections | When the label was bought through a courier practitioner |
-| `courier_shipment_ref` | string | The courier practitioner's shipment id |
-| `label_file_id` | link → files | The shipping label |
-| `label_cost` | number | In cents of the system currency; what the courier provider charged the client |
+| `courier_shipment_ref` | string | Easyship's shipment id; empty for a shipment entered by hand |
+| `courier_service` | string | Easyship's courier service for the label |
+| `label_status` | string | `none` / `pending` / `bought`; the once-only guard on Buy label |
+| `label_claimed_until` | datetime | While `pending`: when an unfinished claim may be taken again |
+| `label_file_id` | link → files | The shipping label, a `files` row of `kind` `delivery` |
+| `label_cost` | number | In minor units of `label_currency`; what Easyship charged the client |
+| `label_currency` | string | ISO 4217 |
 | `carrier_name` | string | |
 | `tracking_number` | string | |
-| `tracking_url` | string | Built from the option's template, or typed |
+| `tracking_url` | string | From Easyship, built from the option's template, or typed |
+| `tracking_status` | string | Easyship's latest tracking status |
+| `last_tracking_at` | datetime | |
 | `packed_by` | link → users | |
 | `shipped_at` | datetime | |
 | `delivered_at` | datetime | |
@@ -55,24 +60,25 @@ The order lines and quantities in one shipment (f-042).
 | `order_item_id` | link → order_items | |
 | `quantity` | number | |
 | `created_at` | datetime | |
+| `updated_at` | datetime | |
 
 ## f-042.2
 
 ### `shipping_options`
-A delivery choice offered at checkout in one zone (f-041, f-042).
+A delivery choice offered before payment (f-042).
 
 | Column | Type | Notes |
 |---|---|---|
-| `zone_id` | link → sales_zones | |
+| `countries` | simpleObject | ISO 3166-1 alpha-2 codes the option serves |
+| `zone_id` | link → sales_zones | Mybizz-Ecom: the delivery zone, in place of `countries` |
 | `name` | string | Shown at checkout, e.g. `Standard delivery (2–4 days)` |
-| `kind` | string | `flat` / `weight_band` / `live_rate` (the courier practitioner's price for the parcel) / `collection` |
-| `price` | number | In cents of the system currency, converted for display; `0` for free; for `live_rate`, an amount added to the courier's price |
-| `free_over_amount` | number | Optional, in the system currency; the option is free when the cart's items total reaches this amount |
+| `kind` | string | `flat` / `weight_band` / `live_rate` (Easyship's price for the parcel) / `collection` (f-041) |
+| `price` | number | In minor units of the system currency, shown through f-034; `0` for free; for `live_rate`, an amount added to Easyship's price |
+| `free_over_amount` | number | Optional, in the system currency; the option is free when the order's items total reaches this amount |
 | `min_weight_grams` | number | For `weight_band` |
 | `max_weight_grams` | number | For `weight_band` |
 | `pickup_location_id` | link → stock_locations | For `collection` |
-| `courier_connection_id` | link → courier_connections | For a courier-practitioner option: the courier practitioner that buys the label |
-| `courier_service_code` | string | The courier practitioner's code for the courier service, e.g. Royal Mail Tracked 48 |
+| `courier_service_code` | string | Easyship's code for a fixed courier service, e.g. Royal Mail Tracked 48 |
 | `carrier_name` | string | e.g. `Royal Mail`; shown with tracking |
 | `tracking_url_template` | string | e.g. `https://track.example.com/{tracking_number}` |
 | `is_active` | bool | |

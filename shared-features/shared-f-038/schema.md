@@ -30,6 +30,8 @@ What the shop sells (f-038). A product has one or more variants; the variant is 
 | `discountable` | bool | False: no discount applies to this product, including a member's plan discount |
 | `made_to_specification` | bool | Made to the customer's specification or personalised (f-037) |
 | `hygiene_sealed` | bool | Sealed for health or hygiene reasons (f-037) |
+| `hs_code` | string | Harmonised System code, for parcels across customs territories (f-042) |
+| `country_of_origin` | string | ISO 3166-1 alpha-2; for customs (f-042) |
 | `seo_title` | string | |
 | `seo_description` | string | |
 | `featured` | bool | Shown in the storefront's featured section |

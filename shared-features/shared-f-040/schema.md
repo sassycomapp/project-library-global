@@ -95,7 +95,7 @@ One line of an order, with the line's snapshot (f-040).
 | Column | Type | Notes |
 |---|---|---|
 | `order_id` | link → sales_orders | |
-| `item_type` | string | `physical` / `digital` / `service` / `package` / a type registered by `register_order_item`; `gift_card` in Mybizz-Ecom |
+| `item_type` | string | `physical` / `digital` / `service` / `package` / `shipping` (f-042) / a type registered by `register_order_item`; `gift_card` in Mybizz-Ecom |
 | `variant_id` | link → product_variants | For `physical` and `digital` |
 | `item_ref` | string | For other item types: the item, as `table:id` |
 | `product_title` | string | Snapshot |
