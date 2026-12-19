@@ -41,7 +41,6 @@ Units held for one sale line while payment is made, then for its order line (f-0
 | `variant_id` | link → product_variants | |
 | `location_id` | link → stock_locations | |
 | `quantity` | number | |
-| `cart_item_id` | link → cart_items | Mybizz-Ecom: the cart line while the cart is at payment |
 | `for_record` | string | The sale the hold is for, as `record_type:id` (for example the checkout's order); set on every row |
 | `order_item_id` | link → order_items | Once the order is placed |
 | `status` | string | `held` / `committed` / `released` |

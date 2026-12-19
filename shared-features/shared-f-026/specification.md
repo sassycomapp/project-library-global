@@ -43,7 +43,7 @@ Rule numbers are those of `scope.md`.
 
 | Category | Consent | What it holds |
 |---|---|---|
-| Necessary | Not needed | Sign-in session, security, payment fraud checks by the payment services, the consent cookie, the webchat conversation key (f-044), held for 30 days after the last message |
+| Necessary | Not needed | Sign-in session, security, payment fraud checks by the payment services, the consent cookie, the webchat conversation key (f-044), held for 30 days after the last message, the shopping cart key, held for 30 days after the cart's last change |
 | Embedded content | Needed | Cookies set by embedded maps and videos from outside services |
 
    No Mybizz product uses advertising or analytics cookies; a feature that would bring another category is a policy change, decided before it is built.

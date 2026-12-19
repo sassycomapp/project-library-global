@@ -115,8 +115,8 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-057 | Time tracking | `mb-3-cs-f-057` | scoped 2026-12-19 |
 | f-058 | Website layouts for consulting and service businesses | `mb-3-cs-f-058` | scoped 2026-12-19 |
 | f-059 | Pricing and price lists | `mb-4-ecom-f-059` | scoped 2026-12-19 |
-| f-060 | Cart | `mb-4-ecom-f-060` | pending; register `cart_abandoned` with f-021 `register_event` and fire it with `fire_event`, with the cart's id as the occurrence (f-021 specification 1.3); f-040: the cart drafts the f-040 order at payment; the order's Checkout session replaces `carts.gateway_session_ref` |
-| f-061 | Checkout | `mb-4-ecom-f-061` | pending |
+| f-060 | Cart | `mb-4-ecom-f-060` | scoped 2026-12-19 |
+| f-061 | Checkout | `mb-4-ecom-f-061` | pending; f-060: checkout drafts the f-040 order from f-060 `cart_lines_for_order` and calls `attach_order`, and stores the email on the cart; beside the email field an unticked marketing box, whose tick records consent as `pending` through f-016 (confirmation email, then `confirmed_at`), so the abandoned-cart reminder reaches only contacts who confirmed |
 | f-062 | Storefront | `mb-4-ecom-f-062` | pending; register the f-024 review trigger `order_delivered` (3 days) and write one `product_reviews` row per order line; the adaptation `mb-4-ecom-f-024-a` states the per-product request (f-024 specification 1.1 step 1); register its image places with f-029 `register_image_place` and choose images from f-029's media library (f-029 specification 1.2 step 2); f-038: the storefront builds on the f-038 pages and routes; reduced prices through f-037 `reference_price` |
 | f-063 | Returns and refunds of shipped goods | `mb-4-ecom-f-063` | pending; f-037: the statutory 14-day cancellation and refund deadline are the floor of the return window; f-039: a return accepted to stock writes `returned` through `move_stock`; f-042: an approved return with a prepaid label calls f-042 `buy_return_label` |
 | f-064 | Discounts | `mb-4-ecom-f-064` | pending; f-038/f-037: a discount shown as a reduced price follows f-037 `reference_price`; f-040: discount redemptions recorded at f-040 placing and reversed at cancellation |
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-059 (2026-12-19); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-060 (2026-12-19); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-060 Cart, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-061 Checkout, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 
