@@ -19,13 +19,13 @@ Rule numbers are those of `scope.md`.
 
 ### 1.2 Buying online
 
-1. On a published product page (f-038 1.3) the buy action of a product without a cart is Buy now: the visitor chooses the variant and quantity, the delivery method the product allows (collection at a pickup location (f-041), download, or posting where f-042 is used), and gives name, email and the billing country, confirmed for tax (f-033 specification 1.4).
+1. On a published product page (f-038 1.3) the buy action of a product without a cart is Buy now, whose final button reads f-037's `buy_and_pay` (f-037 specification 1.2 step 9): the visitor chooses the variant and quantity, the delivery method the product allows (collection at a pickup location (f-041), download, or posting where f-042 is used), and gives name, email and the billing country, confirmed for tax (f-033 specification 1.4).
 2. `start_order_checkout` checks `selling_settings.selling_open`, creates a `draft` order of channel `online`, holds stock with f-039 `reserve(lines, location, hold_until, "order:{id}")` (an `out_of_stock` answer is shown on the page), shows the f-026 `acceptance_box` and, for a consumer buying a digital item, the f-037 early-access acceptance, records both with `record_acceptance` when the customer continues, and calls f-032 `start_checkout("order", order, lines, currency, expires_at)` with `expires_at` = now + `selling_settings.cart_hold_minutes`.
 3. f-040 registers `register_checkout_handler("order", on_order_paid, on_order_expired)`. `on_order_paid` runs inside f-032's transaction after the payment and the Paid Invoice are recorded: it places the order (1.1 step 4), re-reserving if the hold expired, and, if the stock is gone, cancels the order and calls f-032 `refund_payment` in full with the customer and the Owner emailed. `on_order_expired` cancels the draft and releases the hold.
 4. A billing or shipping country that differs from the confirmed one after payment marks the order `tax_country_mismatch` and holds fulfilment for a team member (f-033 specification 1.4).
 5. A signed-in Customer whose contact has `pay_on_invoice_allowed` may choose Pay on invoice instead of Checkout: no payment is opened, the order is placed at once with `payment_status` `unpaid` and `pay_on_invoice`, and its invoice is issued with the contact's `payment_terms_days` (1.4 step 2). Mybizz offers no credit limits; the client decides per contact.
 6. Guest buying follows `selling_settings.guest_checkout`; with it off, the visitor signs in or creates a Customer account first (f-025).
-7. Mybizz-Ecom's cart replaces Buy now and creates the order from the cart at payment; the rules from 1.1 step 3 on apply unchanged.
+7. Mybizz-Ecom's cart replaces Buy now: its checkout calls `start_order_checkout` with the cart's lines, the buyer, the delivery method, address and delivery line, and the discount and gift-card lines its own features price; the rules from 1.1 step 3 on apply unchanged.
 
 ### 1.3 Counter and team orders
 

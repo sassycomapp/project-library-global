@@ -19,6 +19,7 @@ Mybizz supplies these values, each from its official source (decision 35). A val
 | Services: days to cancel without reason, from the contract | 14 | 14 | — | — | CCRs reg. 30; CRD art. 9 |
 | Refund deadline, days: from the goods' return or proof of return, else from the cancellation | 14 | 14 | — | — | CCRs reg. 34; CRD art. 13 |
 | Refund includes the least expensive standard delivery | Yes | Yes | — | — | CCRs reg. 34; CRD art. 13(2) |
+| The button that places a paid order states unambiguously that it is an obligation to pay; otherwise the consumer is not bound | Yes | Yes | — | — | CCRs reg. 14(3)–(4); CRD art. 8(2); Germany BGB § 312j(3) |
 | Service started in the period only on express request; on cancellation the customer pays the part given; the right ends once fully given | Yes | Yes | — | — | CCRs reg. 36; CRD arts. 7(3), 8(8), 14(3), 16(a) |
 | Digital item released in the period only with consent and acknowledgement of losing the right | Yes | Yes | — | — | CCRs reg. 37; CRD art. 16(m) |
 | No right for leisure services on a set date | Yes | Yes | — | — | CCRs reg. 28(1)(h); CRD art. 16(l) |
@@ -53,6 +54,7 @@ These go beyond some zones' law and are kept everywhere, so one behaviour serves
 6. Consent to the renewal terms is an f-026 acceptance, kept with the membership (10 years, decision 34).
 7. No renewal payment before its period starts.
 8. Reference prices, one rule in every zone: `reference_price(variant)` reads f-038 `variant_price_history` and returns the lowest price of the 30 days before the current price began, capped at the variant's `compare_at_price` when one is set, only when `compare_at_price` is set or the current price is a timed sale for every customer recorded through f-038 `record_public_price`, that price is above the current price, and the current price has run no longer than the higher price ran before it; otherwise nothing, and the price is shown alone. A percentage saving is worked from the same figure.
+9. Every button that places a paid order, booking or membership reads a phrase that states the obligation to pay, from the phrase keys `buy_and_pay` ("Buy now and pay"), `order_and_pay` ("Order and pay"), `book_and_pay` ("Book and pay") and `join_and_pay` ("Join and pay"), in the five languages, each naming the payment (for `order_and_pay`: "Zahlungspflichtig bestellen", "Commander avec obligation de paiement", "Realizar pedido con obligación de pago", "Ordina con obbligo di pagamento"). The client cannot change these labels.
 
 ### 1.3 Which rule set applies
 
