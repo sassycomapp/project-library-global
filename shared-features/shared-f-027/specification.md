@@ -1,6 +1,6 @@
 ---
 title: "shared-f-027-specification"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-0f8675ba"
 ---
 # shared-f-027 — Specification
@@ -14,6 +14,7 @@ Rule numbers are those of `scope.md`.
 1. Public pages are served through Anvil Routing. Fixed routes: `/` (Home), `/about`, `/contact`, `/legal/:slug` (f-026), `/reviews` (f-024), `/p/:slug` for the client's own pages; each product feature registers its own routes (for example `/services`, `/blog`, `/shop`).
 2. `pages` holds Home, About, Contact and the client's own pages. Content & Website → Pages lists them with name, SEO title, address, published state and menu position; `create_page(name)` adds a page with a hero and a text section; `set_page_published`, `set_menu_order` and `delete_page` manage them (Home, About and Contact cannot be deleted).
 3. `register_public_page(route, feature, title_fn, in_menu)` is called at start-up by each feature with public pages, so the menu, the sitemap and the meta tags cover them.
+4. `register_access_guard(fn)` is called at start-up by a product feature that restricts content to some customers. Every public render of a page or of a record of a registered route calls `fn(contact, record_type, record)` on the server; a refused record renders the teaser the feature returns (title, excerpt and how to gain access), never its content, and its full view carries `robots` `noindex`. With no guard registered, every published page and record is public.
 
 ### 1.2 Sections and the homepage
 
@@ -57,7 +58,7 @@ Rule numbers are those of `scope.md`.
 | `save_page_edits` | Owner, Manager | Record, changes, `loaded_at` | — | `not_allowed`, `changed_elsewhere`, `invalid` |
 | `get_theme`, `save_theme` | Owner, Manager | `header_style` | — | `invalid` |
 
-Server-only: `register_public_page` (features at start-up); the `/sitemap.xml` and `/robots.txt` routes.
+Server-only: `register_public_page` and `register_access_guard` (features at start-up); the `/sitemap.xml` and `/robots.txt` routes.
 
 ## 3. Data flow
 

@@ -107,7 +107,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 |---|---|---|---|
 | f-050 | Membership plans | `mb-2-subs-f-050` | scoped 2026-12-19 |
 | f-051 | Recurring billing by Stripe Billing, with Direct Debit for memberships | `mb-2-subs-f-051` | scoped 2026-12-19 |
-| f-052 | Member access | `mb-2-subs-f-052` | pending |
+| f-052 | Member access | `mb-2-subs-f-052` | scoped 2026-12-19 |
 | f-053 | Website layouts for membership businesses | `mb-2-subs-f-053` | pending; set the `homepage_template` values and each layout's section order and visibility from f-027's common sections (f-027 specification 1.2 step 2) |
 | f-054 | Service catalogue | `mb-3-cs-f-054` | pending; register its image places with f-029 `register_image_place` and choose images from f-029's media library (f-029 specification 1.2 step 2) |
 | f-055 | Orders for delivered work | `mb-3-cs-f-055` | pending |
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-051 (2026-12-19); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-052 (2026-12-19); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-052 Member access, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-053 Website layouts for membership businesses, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

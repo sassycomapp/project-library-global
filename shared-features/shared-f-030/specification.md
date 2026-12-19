@@ -1,6 +1,6 @@
 ---
 title: "shared-f-030-specification"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-aaab2e4a"
 ---
 # shared-f-030 — Specification
@@ -21,8 +21,8 @@ Rule numbers are those of `scope.md`.
 ### 1.2 The public blog
 
 1. `/blog` lists published posts, newest first, 12 to a page, in `blog_list_view` (`tiled` or `list`), with each post's featured image, title, excerpt, category and date. Category and tag pages list the same way.
-2. `/blog/:slug` shows the post in its layout, with the author's name, the date, the video or audio through f-029's components, the reader share buttons (1.5) and, when comments are on, the approved comments and the comment form.
-3. `/blog/feed.xml` is an RSS 2.0 feed of the 20 newest published posts, leaving out sample rows outside demo mode.
+2. `/blog/:slug` shows the post, after f-027's access guard (f-027 specification 1.1 step 4), in its layout, with the author's name, the date, the video or audio through f-029's components, the reader share buttons (1.5) and, when comments are on, the approved comments and the comment form.
+3. `/blog/feed.xml` is an RSS 2.0 feed of the 20 newest published posts, leaving out sample rows outside demo mode and posts the access guard restricts; `/blog` lists a restricted post with its title, excerpt and a lock mark.
 4. Every post route sets its tags on the server through `Route.meta` (f-027 specification 1.5): `title` and `description` (the search-engine fields, else the title and excerpt), `og:title`, `og:description`, `og:image`, `og:url` on the client's domain, `og:type` `article`, `twitter:card` `summary_large_image`.
 5. The server endpoint `/_/api/blog-image/{slug}` serves a published post's featured image, or the business logo when it has none, so `og:image` has a permanent address; any other request answers 404.
 6. Views are f-027's `page_views` of the post's route (f-027 specification 1.6 step 3).
