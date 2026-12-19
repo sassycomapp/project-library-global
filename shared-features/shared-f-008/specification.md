@@ -20,6 +20,7 @@ Rule numbers are those of `scope.md`.
 | `financial-audit/{year}/{month}/` | `financial_audit_log` rows older than 30 days | The nightly run (f-035) |
 | `webhooks/{sender}/{year}/{month}/` | Raw webhook payloads | Each webhook endpoint, on receipt |
 | `email/messages/{address}/{year}/{month}/`, `email/attachments/` | Email bodies and attachments | f-018 |
+| `whatsapp/media/{year}/{month}/` | Images and PDF documents received on WhatsApp, kept with their message (f-048) | f-046 |
 | `expenses/receipts/` | Expense receipts | f-035 |
 | `disputes/{dispute_id}/` | Submitted dispute evidence packs | f-036 |
 | `downloads/{file_id}/` | Digital products sold, private; uploaded and served by signed addresses only (decision 36) | f-041 |
