@@ -1,6 +1,6 @@
 ---
 title: "shared-f-039-schema"
-updated: "2026-12-16"
+updated: "2026-12-19"
 doc-id: "mb-73bf7a91"
 ---
 # shared-f-039 — Schema
@@ -27,21 +27,22 @@ Stock of one variant at one location (f-039). Available stock is `on_hand` − `
 | `variant_id` | link → product_variants | |
 | `location_id` | link → stock_locations | One row per variant and location |
 | `on_hand` | number | Units physically held |
-| `reserved` | number | Units held for carts at payment and for placed orders not yet shipped |
+| `reserved` | number | Units held at payment and for placed orders whose goods have not left |
 | `incoming` | number | Units on order from suppliers, entered by the client |
 | `low_stock_alerted_at` | datetime | When the last low-stock alert was sent; cleared when stock rises above the threshold |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
 
 ## `stock_reservations`
-Units held for one cart line or order line (f-039, f-061).
+Units held for one sale line while payment is made, then for its order line (f-039).
 
 | Column | Type | Notes |
 |---|---|---|
 | `variant_id` | link → product_variants | |
 | `location_id` | link → stock_locations | |
 | `quantity` | number | |
-| `cart_item_id` | link → cart_items | While the cart is at payment |
+| `cart_item_id` | link → cart_items | Mybizz-Ecom: the cart line while the cart is at payment |
+| `for_record` | string | The sale the hold is for, as `record_type:id` (for example the checkout's order); set on every row |
 | `order_item_id` | link → order_items | Once the order is placed |
 | `status` | string | `held` / `committed` / `released` |
 | `expires_at` | datetime | For a `held` reservation: when the reservation is released if payment has not succeeded |
@@ -58,8 +59,9 @@ Every change to `on_hand`, with the reason for the change (f-039). The stock his
 | `change` | number | Positive adds stock, negative removes stock |
 | `reason` | string | `received` / `shipped` / `handed_over` (taken by the customer at the counter or on collection) / `returned` / `written_off` (damaged, lost or expired stock) / `count_correction` / `transfer_in` / `transfer_out` |
 | `order_item_id` | link → order_items | For `handed_over` |
-| `shipment_id` | link → shipments | For `shipped` |
-| `return_id` | link → returns | For `returned` |
+| `shipment_id` | link → shipments | For `shipped` (f-042) |
+| `return_id` | link → returns | For `returned` (Mybizz-Ecom returns) |
 | `note` | string | |
 | `user_id` | link → users | Who made the change; empty for automatic changes |
 | `created_at` | datetime | |
+| `updated_at` | datetime | Equal to `created_at`; movements are never changed |

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-040-schema"
-updated: "2026-12-16"
+updated: "2026-12-19"
 doc-id: "mb-a70a83c4"
 ---
 # shared-f-040 — Schema
@@ -18,7 +18,7 @@ One row: how the client's shop works (f-038, f-039, f-060, f-061, f-041, f-042, 
 | `guest_checkout` | bool | True: customers may buy without creating an account |
 | `default_stock_location_id` | link → stock_locations | Where stock is taken from when a variant has stock in several locations and no other rule applies |
 | `low_stock_threshold` | number | Default threshold for the low-stock alert; a variant may set a threshold of the variant's own |
-| `cart_hold_minutes` | number | How long stock stays reserved for a cart at payment; default `30` |
+| `cart_hold_minutes` | number | How long stock stays reserved at payment and the checkout stays open; default `30`, never below 30 (the shortest Checkout session Stripe allows; f-039 specification 1.2) |
 | `abandoned_cart_hours` | number | Hours after the last change to a cart with an email before the abandoned-cart email is sent; default `4`; `0` turns the abandoned-cart email off |
 | `return_window_days` | number | Days after delivery within which a customer may request a return; default `30`; never below the `min_cancellation_days` of any active zone's consumer rule set |
 | `return_shipping_paid_by` | string | `customer` / `business` |
