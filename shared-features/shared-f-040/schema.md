@@ -12,16 +12,16 @@ One row: how the client's shop works (f-038, f-039, f-060, f-061, f-041, f-042, 
 
 | Column | Type | Notes |
 |---|---|---|
-| `selling_open` | bool | When False, the storefront shows the catalogue but checkout is closed |
+| `selling_open` | bool | When False, the catalogue is shown but online buying is closed |
 | `sells_to` | string | `consumers` / `businesses` / `both` |
 | `governing_law_country` | string | ISO 3166-1 alpha-2; the law of the Terms; set to `business_profile.country` at onboarding |
 | `guest_checkout` | bool | True: customers may buy without creating an account |
 | `default_stock_location_id` | link → stock_locations | Where stock is taken from when a variant has stock in several locations and no other rule applies |
 | `low_stock_threshold` | number | Default threshold for the low-stock alert; a variant may set a threshold of the variant's own |
 | `cart_hold_minutes` | number | How long stock stays reserved at payment and the checkout stays open; default `30`, never below 30 (the shortest Checkout session Stripe allows; f-039 specification 1.2) |
-| `abandoned_cart_hours` | number | Hours after the last change to a cart with an email before the abandoned-cart email is sent; default `4`; `0` turns the abandoned-cart email off |
-| `return_window_days` | number | Days after delivery within which a customer may request a return; default `30`; never below the `min_cancellation_days` of any active zone's consumer rule set |
-| `return_shipping_paid_by` | string | `customer` / `business` |
+| `abandoned_cart_hours` | number | Mybizz-Ecom: hours after the last change to a cart with an email before the abandoned-cart email is sent; default `4`; `0` turns the abandoned-cart email off |
+| `return_window_days` | number | Mybizz-Ecom: days after delivery within which a customer may request a return; default `30`; never below f-037's goods cancellation period |
+| `return_shipping_paid_by` | string | Mybizz-Ecom: `customer` / `business` |
 | `digital_download_limit` | number | Downloads allowed per purchased digital item; default `5` |
 | `digital_link_days` | number | Days a download link stays valid; default `30` |
 | `order_confirmation_note` | string | Text added to the order confirmation email |
@@ -29,7 +29,7 @@ One row: how the client's shop works (f-038, f-039, f-060, f-061, f-041, f-042, 
 | `updated_at` | datetime | |
 
 ## `selling_counters`
-Sequence numbers for order and return numbers. One row per counter and year.
+Sequence numbers for order and return numbers. One row per counter and local year.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -45,39 +45,40 @@ A customer's order (f-040). Placed when the order's payment succeeds, or created
 | Column | Type | Notes |
 |---|---|---|
 | `order_number` | string | `ORD-{year}-{sequence}` |
-| `contact_id` | link → contacts | |
+| `contact_id` | link → contacts | The "Counter customer" contact for an anonymous counter sale |
 | `email` | string | |
-| `channel` | string | `online` / `team` |
+| `channel` | string | `online` / `counter` / `team` (phone or trade) |
 | `buyer_type` | string | `consumer` / `business` |
 | `status` | string | `draft` / `placed` / `completed` / `cancelled` |
 | `payment_status` | string | `unpaid` / `paid` / `partially_refunded` / `refunded` |
-| `fulfilment_status` | string | `not_shipped` / `partially_shipped` / `shipped` / `delivered` / `handed_over` (every physical line taken by the customer at the counter or on collection) |
+| `fulfilment_status` | string | `not_shipped` / `partially_shipped` / `shipped` / `delivered` / `handed_over` (every physical line taken by the customer at the counter or on collection) / `not_required` (no physical line) |
+| `delivery_method` | string | `handover` / `collection` / `shipping` / `download` |
+| `pickup_location_id` | link → stock_locations | For `collection` (f-041) |
+| `tax_country` | string | The country confirmed for tax before payment (f-033) |
+| `tax_country_mismatch` | bool | Billing or shipping country differs after payment; fulfilment held (f-033) |
 | `shipping_address` | simpleObject | Snapshot at placing |
 | `billing_address` | simpleObject | Snapshot at placing |
-| `zone_id` | link → sales_zones | |
+| `zone_id` | link → sales_zones | Mybizz-Ecom |
 | `currency` | string | The customer's currency at placing |
-| `shipping_option_id` | link → shipping_options | |
+| `shipping_option_id` | link → shipping_options | Where shipping (f-042) is used |
 | `shipping_name` | string | Snapshot of the option's name |
 | `prices_include_tax` | bool | True when the order's prices were shown including tax |
-| `items_subtotal` | number | All amounts in cents of the order's currency, fixed at placing |
+| `items_subtotal` | number | All amounts in minor units of the order's currency, fixed at placing |
 | `discount_total` | number | |
 | `shipping_total` | number | |
 | `tax_total` | number | |
 | `total` | number | |
-| `gift_card_total` | number | Amount paid by gift cards |
+| `gift_card_total` | number | Mybizz-Ecom: amount paid by gift cards |
 | `refunded_total` | number | Sum of succeeded refunds |
 | `system_amount` | number | In the system currency: the sum of the `system_amount` of the order's payments less refunds, from the common `payments` table |
 | `pay_on_invoice` | bool | True: paid against the order's invoice, on the customer's invoice terms (`contacts.pay_on_invoice_allowed`) |
-| `tax_reference` | string | The Stripe Tax transaction id, when `stripe_tax` |
-| `consumer_rule_set_id` | link → consumer_rule_sets | Snapshot at placing; empty for a business customer |
-| `digital_waiver_accepted_at` | datetime | When the customer waived the cancellation right for digital items |
-| `discount_ids` | links → discounts | |
+| `discount_ids` | links → discounts | Mybizz-Ecom |
 | `payment_ids` | links → payments | Every payment and refund of the order |
-| `invoice_ids` | links → invoice | The invoices issued for the order |
+| `invoice_ids` | links → invoice | The invoices issued for the order; each holds the order's tax record (f-033) |
 | `credit_note_ids` | links → credit_notes | The order's Credit Notes |
 | `customer_note` | string | Note from the customer at checkout |
 | `internal_note` | string | |
-| `created_by` | link → users | For a `team` order |
+| `created_by` | link → users | For a `counter` or `team` order |
 | `placed_at` | datetime | |
 | `completed_at` | datetime | |
 | `cancelled_at` | datetime | |
@@ -92,20 +93,24 @@ One line of an order, with the line's snapshot (f-040).
 | Column | Type | Notes |
 |---|---|---|
 | `order_id` | link → sales_orders | |
-| `variant_id` | link → product_variants | |
+| `item_type` | string | `physical` / `digital` / `service` / `package` / a type registered by `register_order_item`; `gift_card` in Mybizz-Ecom |
+| `variant_id` | link → product_variants | For `physical` and `digital` |
+| `item_ref` | string | For other item types: the item, as `table:id` |
 | `product_title` | string | Snapshot |
 | `variant_title` | string | Snapshot |
 | `sku` | string | Snapshot |
-| `kind` | string | `physical` / `digital`; snapshot |
 | `quantity` | number | |
-| `unit_price` | number | Snapshot, in cents of the order's currency |
-| `discount_amount` | number | This line's share of discounts |
+| `unit_price` | number | Snapshot, in minor units of the order's currency |
+| `tax_behavior` | string | `inclusive` / `exclusive`, from f-034 `price_in` |
+| `discount_amount` | number | This line's share of discounts, including a member's plan discount |
 | `tax_code` | string | Snapshot |
 | `tax_rate` | number | Snapshot |
 | `tax_amount` | number | |
 | `line_total` | number | |
 | `shipped_quantity` | number | |
-| `returned_quantity` | number | |
+| `handed_over_quantity` | number | Taken at the counter or collected (f-041) |
+| `handover_at_counter` | bool | The line leaves with the customer at the counter once paid |
+| `returned_quantity` | number | Mybizz-Ecom returns |
 | `download_count` | number | For a digital line |
 | `download_expires_at` | datetime | For a digital line |
 | `created_at` | datetime | |
