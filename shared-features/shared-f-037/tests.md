@@ -33,4 +33,5 @@ Shared by every product that uses f-037. Rule numbers are those of `scope.md`; g
 | f-037-AT-22 | An order within its period | Withdraw on `/withdraw` | Recorded; confirmation email at once; the refund starts | 8 | LG |
 | f-037-AT-23 | `/withdraw` | 11 attempts in an hour; an unknown reference | `rate_limited`; same answer as a known one | 8 | SC |
 | f-037-AT-24 | A Canadian consumer | Buy | Full terms shown before payment; copy emailed at once | 9 | LG |
-| f-037-AT-25 | A sale, then a release changing a value | View the sale's rights | Unchanged; the sale keeps its rule-set version | 10 | DM |
+| f-037-AT-25 | A variant at 20.00 for 60 days, then 25.00 for 10 days, then 18.00 with compare-at 25.00 | Any visitor opens the product | Earlier price 20.00 shown, not 25.00 | 10 | BR |
+| f-037-AT-26 | A sale, then a release changing a value | View the sale's rights | Unchanged; the sale keeps its rule-set version | 11 | DM |

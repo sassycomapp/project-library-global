@@ -1,6 +1,6 @@
 ---
 title: "shared-f-034-schema"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-5fe76c7e"
 ---
 # shared-f-034 — Schema
@@ -24,7 +24,7 @@ Each item's price in a storefront currency, recalculated once per local day (spe
 
 | Column | Type | Notes |
 |---|---|---|
-| `item_type` | string | `service` / `package` / `product` |
+| `item_type` | string | `service` / `package` / `variant` (f-038 prices each variant) |
 | `item_id` | string | The item's id |
 | `currency` | string | ISO 4217 |
 | `tax_country` | string | ISO 3166-1 alpha-2 for an inclusive-display country; empty for exclusive |

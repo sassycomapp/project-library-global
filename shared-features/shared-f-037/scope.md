@@ -27,7 +27,8 @@ Gives every private customer at least the consumer rights of the customer's own 
 7. Every subscription or membership is cancelled online as easily as it was joined, in every zone. Each zone's reminder notices, renewal cooling-off periods and price-change notices apply as its set states; the `US` set follows California's Automatic Renewal Law, the strictest state law.
 8. In the `EU` set, a withdrawal function is on every page of the client's website and in the portal, and confirms a withdrawal by email.
 9. In `US` and `CA` there is no general cancellation without reason; the full terms are shown before purchase and a copy is emailed at once, so the disclosure duties that would otherwise give a cancellation right are met.
-10. Every right shown to a customer comes from the applied rule set and the client's own more generous terms, and is recorded with the order, booking or membership.
+10. A reduced price shows as its earlier price only the lowest price of the 30 days before the reduction, in every zone, the strictest of the four zones' rules.
+11. Every right shown to a customer comes from the applied rule set and the client's own more generous terms, and is recorded with the order, booking or membership.
 
 ## Limits
 

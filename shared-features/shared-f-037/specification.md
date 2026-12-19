@@ -36,6 +36,7 @@ Mybizz supplies these values, each from its official source (decision 35). A val
 | Subscriptions: a retention offer online only beside a continuously shown "click to cancel" link | — | — | Yes | — | BPC § 17602(e)(2) |
 | Subscriptions: a price change only under a fair term; the reminder notice states the amount and any change | Yes | — | — | — | Consumer Rights Act 2015, Part 2 and Schedule 2 paras. 11 and 15; DMCCA Schedule 23 Part 3; DBT guidance Annex C |
 | Renewal payment not taken before its period starts | Yes | — | — | — | SCRs, DBT guidance §4.7 |
+| A reduced price shows as its earlier price only the lowest price of the 30 days before the reduction, and only while the reduction has run no longer than the earlier price did | Yes | Yes | Yes | Yes | EU: Directive 98/6/EC, art. 6a (added by Directive (EU) 2019/2161); UK: DMCCA ss. 226–227 and CTSI Guidance for Traders on Pricing Practices (April 2026) §17; US: 16 CFR § 233.1; CA: Competition Act, s. 74.01(2)–(3) |
 | Full terms before purchase and a copy given after | Yes | Yes | Yes | Yes | CCRs regs. 13–16; CRD arts. 6, 8; 15 U.S.C. § 8403; Ontario Consumer Protection Act, 2002, ss. 38–40 |
 
 The release carries the sets as `consumer_rules.json` with these values, their source citations and dates; `load_rule_sets` writes them into `consumer_rule_sets` at each release.
@@ -51,6 +52,7 @@ These go beyond some zones' law and are kept everywhere, so one behaviour serves
 5. A retention offer on cancelling is shown only beside a continuously shown "Cancel now" button that cancels in one step.
 6. Consent to the renewal terms is an f-026 acceptance, kept with the membership (10 years, decision 34).
 7. No renewal payment before its period starts.
+8. Reference prices, one rule in every zone: `reference_price(variant)` reads f-038 `variant_price_history` and returns the lowest price of the 30 days before the current price began, capped at the variant's `compare_at_price`, only when `compare_at_price` is set, that price is above the current price, and the current price has run no longer than the higher price ran before it; otherwise nothing, and the price is shown alone. A percentage saving is worked from the same figure.
 
 ### 1.3 Which rule set applies
 
@@ -84,7 +86,7 @@ These go beyond some zones' law and are kept everywhere, so one behaviour serves
 | `get_rule_sets`, `save_rule_overrides` | Owner, Manager | Set, values | Sets | `below_minimum` |
 | `withdraw` | Anyone (public page, portal) | Name, email, reference | Withdrawal | `not_found`, `period_ended`, `rate_limited` |
 
-Server-only: `load_rule_sets`, `rule_set_for`, `consumer_terms`, `schedule_price_change`, `register_withdrawal_handler(record_type, fn)`, the task `send_subscription_notices` (hourly).
+Server-only: `load_rule_sets`, `rule_set_for`, `consumer_terms`, `reference_price`, `schedule_price_change`, `register_withdrawal_handler(record_type, fn)`, the task `send_subscription_notices` (hourly).
 
 `withdraw` counts against f-009 `check_rate("withdraw:"+IP hash, 10, 1 hour)` and answers the same way for an unknown reference.
 
