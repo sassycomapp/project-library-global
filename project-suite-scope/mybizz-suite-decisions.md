@@ -383,3 +383,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-041; f-008 folders; the `files` kinds.
 
 **Answer:** 2026-12-19. A private `downloads/` folder in the client's own Cloudflare storage, up to 1 GB per file, uploaded straight from the browser and served only through short-lived signed addresses after the server checks the order, the download count and the expiry date. Decision 33 continues to govern website media.
+
+## 37. When a Direct Debit member's access starts
+
+**Question:** a member who joins by Direct Debit waits 3 to 7 working days for the first payment to clear, while a card payer is paid at once. When does a Direct Debit member's access start?
+
+**Recommended:** at once, as soon as the Direct Debit is set up; a first payment that fails stops access and runs the failed-payment steps.
+
+**Settles:** mb-2-subs f-051 joining; f-052 access while a first payment clears.
+
+**Answer:** 2026-12-19. The client decides, by a switch in its membership settings: access at once when the Direct Debit is set up (the default), or only when the first payment clears. Mybizz does not decide how a client runs its business.

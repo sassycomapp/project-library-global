@@ -1,6 +1,6 @@
 ---
 title: "stripe-reference"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-29eb542f"
 ---
 
@@ -93,10 +93,10 @@ These columns join the authoritative schema ([[[default:docs-platform/authoritat
 ### 3.5 Mybizz-Subs membership by Stripe Billing
 
 1. Plan on sale: server creates the plan's Product and Price in Stripe (`POST /v1/products`, `POST /v1/prices` with the plan's interval, `tax_behavior` and tax code); a price change creates a new Price.
-2. Joining: server creates a Checkout Session in subscription mode with automatic tax on, card and, where the plan allows it, the Direct Debit method of the `Client`'s country (Bacs, SEPA, ACH or pre-authorised debit).
+2. Joining: server creates a Checkout Session in subscription mode with automatic tax on, card and, where the plan allows it, the Direct Debit method of the `Client`'s country (Bacs, SEPA, ACH or pre-authorised debit); a free first period is `trial_end`, and a reduced first period is a Subscription Schedule created after Checkout.
 3. `customer.subscription.created` and `invoice.paid`: the membership becomes `active`; the charge is written to `membership_charges` with Stripe's invoice number, and the payment to `payments`. Stripe Billing has recorded the tax.
 4. `invoice.payment_failed`: the membership becomes `past_due` and the member receives the card-update link; Stripe retries the payment.
-5. Card updates, Direct Debit changes and cancellation: the member uses the Stripe customer portal, opened from the Mybizz customer portal (`POST /v1/billing_portal/sessions`).
+5. Card updates and Direct Debit changes: the member uses the Stripe customer portal, opened from the Mybizz customer portal (`POST /v1/billing_portal/sessions`), configured for payment methods and invoice history only. Cancellation and plan changes are made in the Mybizz customer portal, which sets the subscription's `cancel_at` from the plan's notice and minimum term.
 6. `customer.subscription.updated` and `customer.subscription.deleted`: the membership's plan, period or status follows, with a `membership_events` row.
 
 ### 3.6 Invoice issued before payment

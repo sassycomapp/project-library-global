@@ -74,9 +74,9 @@ The `Owner` creates the key in the Stripe Dashboard with exactly these permissio
 | Tax Settings | Read | Stripe Tax status |
 | Tax Registrations | Read | Registrations list |
 | Products and Prices | Write | Mybizz-Subs only: membership plans |
-| Subscriptions | Write | Mybizz-Subs only: memberships |
+| Subscriptions | Write | Mybizz-Subs only: memberships, with their subscription schedules for reduced first periods |
 | Invoices | Read | Mybizz-Subs only: Stripe Billing invoices |
-| Customer portal | Write | Mybizz-Subs only: card and Direct Debit updates, cancellation |
+| Customer portal | Write | Mybizz-Subs only: card and Direct Debit updates, invoice history |
 
 ## 4. Webhooks
 
@@ -92,7 +92,7 @@ The `Owner` creates the key in the Stripe Dashboard with exactly these permissio
 | `payment_intent.succeeded` | Expand `latest_charge.balance_transaction`; record `system_amount`, `fee`, `actual_rate`; status `awaiting_conversion` when the balance is not in the system currency |
 | `payment_intent.payment_failed` | Record the failure |
 | `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted` | Mybizz-Subs: update the membership's status and period; write a `membership_events` row |
-| `invoice.paid`, `invoice.payment_failed` | Mybizz-Subs: record the period's charge in `membership_charges` and the payment in the books; on failure, mark the membership `past_due` and send the card-update link |
+| `invoice.paid`, `invoice.payment_failed`, `invoice.payment_action_required` | Mybizz-Subs: record the period's charge in `membership_charges` and the payment in the books; on failure, mark the membership `past_due` and send the card-update link; on action required, send the link to complete the payment |
 | `charge.refunded` | Record the refund, issue a Credit Note, reverse the tax where the sale was recorded by the Stripe Tax API |
 | `charge.dispute.created` | Record the chargeback and dispute fee; alert the `Owner` with the evidence deadline |
 | `charge.dispute.updated` | Refresh the dispute's status and deadline (f-036) |
