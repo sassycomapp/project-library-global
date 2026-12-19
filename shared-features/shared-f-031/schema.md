@@ -33,6 +33,7 @@ The service catalogue (f-054).
 | `deposit_amount` | number | For `deposit`, in the system currency |
 | `tax_code` | string | Stripe tax code |
 | `free_cancel_hours` | number | Hours before start for free cancellation |
+| `leisure_dated` | bool | A leisure service on a set date, with no statutory cancellation right (f-037 specification 1.4 step 1) |
 | `refund_percentage` | number | Refunded after that point |
 | `no_show_forfeit_deposit` | bool | Default True |
 | `payment_terms_days` | number | For `invoice`; empty = `business_profile.default_payment_terms_days` |

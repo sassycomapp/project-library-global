@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-decisions"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-e350d0b2"
 ---
 # Mybizz Project Suite — Decisions of Intent
@@ -363,3 +363,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-032 rule 12; the Baseline's Transactions and Accepted quotes rows; f-008 webhook payloads; f-017 rule 12.
 
 **Answer:** 2026-12-18. One period for every country: transactions, invoices, credit notes, payments, their raw gateway records and accepted quotes are kept 10 years, which meets the longest requirement among the suite's markets.
+
+## 35. Consumer protection rule sets
+
+**Question:** Mybizz supplies the minimum consumer rights for private customers. Should there be one set for every customer at UK and EU level, or a set per zone (UK, EU, USA, Canada), each value checked at its official source?
+
+**Recommended:** a set per zone, checked online at official sources, as the Mybizz-Ecom documents promise, so USA and Canada clients are not held to European rules.
+
+**Settles:** f-037; the cancellation rules of f-031, f-040, f-041 and the membership and returns features.
+
+**Answer:** 2026-12-19. A rule set per zone (`GB`, `EU`, `US`, `CA`), each value checked at its official source and cited in f-037, kept current with each release; the client may only be more generous.

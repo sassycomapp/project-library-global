@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-scope"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-330f8e5b"
 ---
 # shared-f-031 — Scope
@@ -30,7 +30,7 @@ The one Mybizz booking engine, on the instance's own tables: customers book appo
 6. A booking with nothing to pay now (free, on the day, by invoice, a package session, a membership allowance) is confirmed at once. A booking paid online is held as `pending` for 30 minutes, the shortest life of a Stripe Checkout Session, with the same payment page also emailed; both end with the hold, and the booking is released.
 7. Every confirmation and reschedule email carries a calendar invite and a link to manage the booking. Reminders go 24 hours and 1 hour before, each with the call link or address. Emails go through f-018.
 8. The customer reschedules or cancels from the manage link or the customer portal (f-025) until the service's free-cancellation time; after it, the customer contacts the business. The business reschedules or cancels at any time.
-9. Cancellation and no-show money follow the service: cancelled by the customer before the free-cancellation time, a full refund; after it, the service's refund percentage; a no-show forfeits a deposit when the service says so; cancelled by the business, always a full refund. Refunds are made through f-032.
+9. Cancellation and no-show money follow the service: cancelled by the customer before the free-cancellation time, a full refund; after it, the service's refund percentage; a no-show forfeits a deposit when the service says so; cancelled by the business, always a full refund. Refunds are made through f-032. A consumer's statutory cancellation right gives more where it applies (f-037 specification 1.4 step 1).
 10. The calendar shows bookings, group sessions and blocked times by month, week and day. The Owner, Managers and Admins see every practitioner; Staff see only their own bookings, enforced on the server.
 11. Google Calendar sync (f-031.2) is the team member's choice: busy times leave the free times, each booking is written to the calendar, and a moved or deleted event there is picked up. The sync reads only busy times, never event details.
 12. A group session (f-031.3) has a place limit; each place is a booking against it; a full session cannot be booked. The business creates sessions one at a time or as a weekly series until a date.

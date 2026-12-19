@@ -1,6 +1,6 @@
 ---
 title: "shared-f-037-schema"
-updated: "2026-12-16"
+updated: "2026-12-19"
 doc-id: "mb-0c2ff673"
 ---
 # shared-f-037 — Schema
@@ -8,15 +8,45 @@ doc-id: "mb-0c2ff673"
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
 ## `consumer_rule_sets`
-The minimum consumer protections of a group of countries, applied to private customers in every zone that uses the set (f-037). Mybizz supplies the sets; the client may make any value more generous, never less.
+The minimum consumer rules of a zone, written from the release's `consumer_rules.json` (specification 1.1). Read-only to the client.
 
 | Column | Type | Notes |
 |---|---|---|
-| `name` | string | e.g. `United Kingdom`, `European Union`, `No statutory cancellation right` |
-| `supplied_by_mybizz` | bool | True for the sets Mybizz supplies and keeps current with each release |
-| `min_cancellation_days` | number | Days after delivery within which a consumer may cancel without reason, e.g. `14` |
-| `refund_deadline_days` | number | Days within which a refund is made after the goods come back or proof of posting is given, e.g. `14` |
-| `refund_basic_delivery` | bool | True: a cancellation refund includes the original standard delivery charge |
-| `digital_waiver_required` | bool | True: a digital item is released before the cancellation period ends only after the customer's waiver |
+| `zone` | string | `GB` / `EU` / `US` / `CA`; unique |
+| `name` | string | e.g. `United Kingdom` |
+| `version` | string | The release version of the values |
+| `rules` | simpleObject | Each value of specification 1.1 with its `applies_from` and `source` |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+
+## `consumer_rule_overrides`
+The client's more generous values (specification 1.3 step 2).
+
+| Column | Type | Notes |
+|---|---|---|
+| `zone` | string | |
+| `rule_key` | string | A key of `rules` |
+| `value` | simpleObject | Never below the supplied value |
+| `set_by` | link → users | |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+
+## `consumer_rights`
+The rights given at one sale, and what happened under them.
+
+| Column | Type | Notes |
+|---|---|---|
+| `record_type` | string | `booking` / `order` / `membership` / `digital` |
+| `record_id` | string | |
+| `contact_id` | link → contacts | |
+| `zone` | string | Empty for a business customer |
+| `rule_set_version` | string | |
+| `rights` | simpleObject | The merged rights of `consumer_terms` |
+| `period_ends_at` | datetime | End of the cancellation or cooling-off period |
+| `early_start_consent_id` | link → consents | The f-026 acceptance, when given |
+| `notices` | simpleObject | Reminders and cooling-off notices sent, with times |
+| `withdrawn_at` | datetime | |
+| `withdrawal_via` | string | `withdraw_page` / `portal` / `manage_link` / `team` |
+| `confirmed_at` | datetime | Withdrawal confirmation sent |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |

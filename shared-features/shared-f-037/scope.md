@@ -1,0 +1,38 @@
+---
+title: "shared-f-037-scope"
+updated: "2026-12-19"
+doc-id: "mb-da513044"
+---
+# shared-f-037 — Scope
+
+## Purpose
+
+Gives every private customer at least the consumer rights of the customer's own country, without the client studying consumer law: Mybizz supplies the minimum rules for the United Kingdom, the European Union, the United States and Canada, checked at their official sources and kept current with each release, and every feature that sells applies them.
+
+## Parts
+
+- .1 Rule sets and which one applies
+- .2 Cancellation of goods, services and digital items
+- .3 Subscriptions and memberships
+- .4 The withdrawal function and the customer's notices
+
+## Rules
+
+1. Mybizz supplies one rule set per zone: `GB`, `EU`, `US` and `CA` (decision 35). Each value cites its official source, carries the date it applies from, and changes only with a release. The client may make any value more generous for its own customers, never less.
+2. The rule set of a private customer is that of the customer's country: the zone it belongs to, else the client's own zone. A business customer (f-003 `sells_to`, a company with a verified tax number, f-033) gets no consumer rule set.
+3. Goods bought at a distance by a `GB` or `EU` consumer may be cancelled without reason within 14 days of delivery; the refund, including the least expensive standard delivery, is paid within 14 days of the goods coming back or proof of return, or of the cancellation when nothing is to come back.
+4. A service bought at a distance by a `GB` or `EU` consumer may be cancelled without reason within 14 days of the booking. It starts within that period only at the customer's express request with the acknowledgement that the right ends once the service is fully given; a cancellation after an early start pays only for the part given. A leisure service on a set date the client marks as such has no cancellation right.
+5. A digital item is released within the cancellation period only after the customer's express consent and acknowledgement that the right is then lost.
+6. Goods made to the customer's specification and sealed goods unsealed for health or hygiene reasons lose the right as the law states, when the client marks the product so.
+7. Every subscription or membership is cancelled online as easily as it was joined, in every zone. Each zone's reminder notices, renewal cooling-off periods and price-change notices apply as its set states; the `US` set follows California's Automatic Renewal Law, the strictest state law.
+8. In the `EU` set, a withdrawal function is on every page of the client's website and in the portal, and confirms a withdrawal by email.
+9. In `US` and `CA` there is no general cancellation without reason; the full terms are shown before purchase and a copy is emailed at once, so the disclosure duties that would otherwise give a cancellation right are met.
+10. Every right shown to a customer comes from the applied rule set and the client's own more generous terms, and is recorded with the order, booking or membership.
+
+## Limits
+
+- Mybizz supplies minimum rules, not legal advice; the client remains responsible for its trade's own rules (pol-stripe-payments-and-tax R-13). No set exists for countries outside the four zones. Mybizz-FDA does not sell and does not use f-037.
+
+## Depends on
+
+- f-003 `sells_to`; f-004 the client's zone; f-016 contacts; f-018 email; f-025 portal; f-026 acceptance and Terms; f-027 public pages; f-031 bookings; f-032 refunds; f-033 tax numbers; f-038 products; f-040 orders; membership and returns features.
