@@ -1,6 +1,6 @@
 ---
 title: "shared-f-043-schema"
-updated: "2026-12-17"
+updated: "2026-12-19"
 doc-id: "mb-650a2ab5"
 ---
 # shared-f-043 — Schema
@@ -8,21 +8,38 @@ doc-id: "mb-650a2ab5"
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
 ## `faqs`
+An FAQ the AI and the team may use once approved (f-043).
 
-| Column | Type | Values / notes |
+| Column | Type | Notes |
 |---|---|---|
 | `question` | string | |
-| `answer` | string | |
+| `answer` | string | At most 2,000 characters |
+| `category` | string | |
+| `status` | string | `draft` / `approved` / `archived` |
+| `replaces_id` | link → faqs | A draft edit of an approved FAQ |
+| `source` | string | `team` / `ai_assist` / `enquiry` |
+| `source_message_id` | link → messages | For `enquiry` (f-048) |
+| `created_by` | link → users | |
 | `approved_by_id` | link → users | |
-| `active` | bool | |
-| `created_at`, `updated_at` | datetime | |
+| `approved_at` | datetime | |
+| `sort_order` | number | |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
 
 ## `saved_replies`
+An approved message for reuse (f-043).
 
-| Column | Type | Values / notes |
+| Column | Type | Notes |
 |---|---|---|
 | `title` | string | |
-| `body` | string | |
+| `body` | string | At most 2,000 characters; placeholders in braces |
+| `channels` | simpleObject | List of `email` / `webchat` / `whatsapp` / `sms`; empty for all |
+| `category` | string | |
+| `status` | string | `draft` / `approved` / `archived` |
+| `replaces_id` | link → saved_replies | A draft edit of an approved reply |
+| `use_count` | number | |
+| `created_by` | link → users | |
 | `approved_by_id` | link → users | |
-| `active` | bool | |
-| `created_at`, `updated_at` | datetime | |
+| `approved_at` | datetime | |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |

@@ -1,0 +1,12 @@
+---
+title: "shared-f-043-readme"
+updated: "2026-12-19"
+doc-id: "mb-1e261e5d"
+---
+# shared-f-043 — Readme
+
+The feature's name, number and the products that use it are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md).
+
+## Decisions of this feature
+
+- Decision 17 (the front desk features in every product) and decision 26 (languages) in [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
