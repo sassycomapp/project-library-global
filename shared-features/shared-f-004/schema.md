@@ -109,6 +109,8 @@ Settings kept as keys (scope rules 11 to 13).
 | `email_pause` | integration | `none` / `marketing` / `all`; set by Mgmt under the fair-use limits | f-018 |
 | `mgmt_endpoint` | platform | Mgmt's base address; Mgmt only | f-004, f-012 |
 | `whatsapp_available` | platform | bool; Mgmt only | f-046, `mb-5-mgmt` f-077 |
+| `front_desk_assignee` | channels | The user notified of urgent enquiries without a lead assignee | f-048 |
+| `front_desk_high_value` | channels | number in the business currency; empty for none | f-048 |
 | `approval_mode` | channels | `draft_only` / `approve_before_send` / `autonomous_low_risk` | f-049 |
 | `followup_delay_hours` | channels | number | f-021.1 |
 | `followup_max_attempts` | channels | number | f-021.1 |

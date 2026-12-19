@@ -1,13 +1,92 @@
 ---
 title: "shared-f-048-specification"
-updated: "2026-12-17"
+updated: "2026-12-19"
 doc-id: "mb-bdd07902"
 ---
 # shared-f-048 — Specification
 
-- Every inbound message is stored first as an `inbound` row in `messages` with its external id; a repeat external id is ignored.
-- WhatsApp, SMS and webchat messages from the same sender within 12 seconds of each other are combined: each arrival writes a `pending_bursts` row and starts a background task that waits 12 seconds, and only the task holding the latest arrival processes the burst.
-- STOP, UNSUBSCRIBE, STOPALL, END, CANCEL, QUIT and OPT OUT (any case, the whole message) set `do_not_contact` at once and end processing (Hard Rule 4).
-- The contact is matched by normalised email or by phone number in E.164 form; otherwise created.
-- The AI returns strict JSON: classification, extracted details, urgency, whether the reply needs custom pricing or a commitment, a one-sentence summary and a draft in the customer's language when that is English, French, German, Spanish or Italian, and in English otherwise. The server validates every field; a failed validation raises an `ai_error` item.
-- Outbound rate limit: 40 messages per hour per channel per instance; a list or batch send function does not exist.
+Rule numbers are those of `scope.md`.
+
+## 1. Behaviour
+
+### 1.1 Intake (f-048.1)
+
+1. `receive_inbound(channel, external_id, sender, body, metadata)` is the only way a channel hands a message to the front desk:
+   - email: from f-018 `process_inbound`, in forwarding mode or from an address with `feeds_front_desk`, every email not in `spam`; it writes `email_message_id`;
+   - `webform`: each f-020.1 enquiry;
+   - `webchat`: f-044, with `thread_ref` and the burst `sender` the `webchat_sessions` id;
+   - `whatsapp`: f-046, with `metadata` `window_ends_at`, `voice_note`, `media`, `sent_from_phone` as it sets them;
+   - `sms`: f-047.
+2. It inserts the `inbound` `messages` row with `status` `received`, unless a row of that channel already holds the `external_id`, in which case it returns without doing anything.
+3. Opt-out (rule 3): when the trimmed body, in any case, is one of STOP, STOPALL, UNSUBSCRIBE, END, QUIT, OPT OUT, ARRÊT, ARRET, STOPP, BAJA or DISISCRIVIMI, `do_not_contact` is set on the matched contact (f-016), the message is marked `processed`, the opt-out confirmation is sent on SMS and WhatsApp only, in the customer's language, and processing ends. CANCEL and ANNULLA are not opt-out words: a customer answering a booking reminder with "Cancel" means the appointment, so such a message is handled as an ordinary enquiry (f-031).
+4. Burst (rule 2): for `webchat`, `whatsapp` and `sms`, the arrival writes or extends the sender's `pending_bursts` row and starts a background task that waits 12 seconds; only the task whose arrival is still the row's latest processes the burst, as one enquiry, with every message's `burst_head_id` set to the first.
+5. Spam: an email f-018 placed in `spam` is listed in Inbox → Spam (the front desk's Spam list) without a `messages` row; Release (team member) passes it to `receive_inbound`. A message the AI classifies as `spam` is marked `spam`, gets no draft, and shows in the same list, from which Release processes it again without the spam result.
+
+### 1.2 Customer and lead (f-048.2)
+
+1. `find_or_create_contact` (f-016) with the email address or the E.164 phone number, the name the message gives and `source` the channel; the message is linked to the contact.
+2. `is_restricted(email)` (f-009): a restricted contact's enquiry raises an `approve_reply` item with no draft and no AI call.
+3. A contact with no open lead whose enquiry is classified `new_lead` gets a lead through `create_lead(contact, source, service_id, summary, urgency)` (f-016); otherwise the message is linked to the open lead.
+4. Every inbound message calls f-021 `reset_followup(lead_id)` for the contact's open lead, and the first message of each enquiry fires `enquiry_received` with the message's id as the occurrence (f-021 `fire_event`).
+5. Sample rows (f-015 `is_sample`) are left out of every customer reply outside demo mode; a sample contact's enquiry outside demo mode is not drafted.
+
+### 1.3 Understanding and drafting (f-048.3)
+
+1. Unless rule 7 applies, `draft_enquiry(message)` calls `ai_request("front_desk_draft", messages, contact_ids, "public")` (f-022) with:
+   - the enquiry (the burst's messages together) and the last 10 messages of the thread;
+   - the knowledge pack `knowledge_for(text, "public")` (f-043);
+   - the instruction to answer only from the pack, about the business only, in the language of rule 6.
+2. The AI returns strict JSON: `classification` (`new_lead` / `existing_customer` / `supplier` / `spam` / `unsupported`), `language`, `extracted` (name, email, phone, service, preferred times, budget), `urgency` (`normal` / `urgent`), `custom_pricing` and `commitment` (bool), `unanswered_question` (bool, with the question), `summary` (one sentence) and `draft`. The server checks every field's type and allowed values, the language against the five, and the extracted email and phone formats.
+3. A valid draft is stored as an `outbound` `draft` message (`ai_generated`, `actor` `ai`, `language`), then `check_claims(draft, pack)` (f-043) runs; `custom_pricing`, `commitment`, a failed claim check or a failed validation set `needs_review` with its reasons. A failed validation also raises an `ai_error` item; the enquiry then waits for a team member.
+4. `unanswered_question` raises a `new_question` item, so the approval offers Save to FAQs (f-043).
+5. The reply language (rule 6) is the detected language when it is `en`, `fr`, `de`, `es` or `it`, otherwise `en`; f-021 follow-ups use the same rule.
+6. f-021 `run_followups` calls `draft_followup(lead)`, which drafts on the lead's last channel in the same way, with `purpose` `followup`; on WhatsApp outside the 24-hour window f-046 sends its template instead.
+7. f-048 adds the front desk inbox and the approval screen to the host pages of the `email_reply` assist (f-022 `register_assist`), so a team member can ask for a fresh draft.
+
+### 1.4 Routing and sending (f-048.4)
+
+1. Every draft goes to f-049, which approves, sends or holds it under the approval mode; `needs_review` drafts are never sent without approval.
+2. `urgency` `urgent`, or an extracted budget at or above `front_desk_high_value` (f-004, in the business currency; empty means never), raises an `urgent_enquiry` high-priority item and notifies, by in-app notification and email, the lead's assignee, else `front_desk_assignee` (f-004), and every Owner.
+3. `send_reply(message)` sends on the enquiry's channel: email by f-018 in the enquiry's thread (forwarding mode replies from the client's address); `webform` by email to the address given, or SMS when only a phone was given; `webchat` by f-044; `whatsapp` by f-046; `sms` by f-047. Before sending it checks `do_not_contact`, `is_restricted`, `account_state.public` not `closed` (f-013; nothing is sent automatically while closed), the test copy hold (f-011), and `check_rate("send:" + channel, 40, 1 hour)` (f-009); a refused send stays `approved` with the reason.
+4. A reply sent with no person's approval (f-049 `autonomous_low_risk`) ends with one line in its language: "Written by {business name}'s AI assistant."
+5. A hard bounce or complaint of a front desk email (f-018 1.4 step 2) marks the reply `failed` and raises a `send_failed` item.
+
+### 1.5 Timeline and personal data
+
+1. `messages` register with f-016's timeline: each message shows on its contact with channel, direction, status and the user or AI that acted.
+2. f-048 registers `messages` and `pending_bursts` with f-009 `register_personal_data`, found through the contact, erase mode `delete`.
+
+## 2. Server functions
+
+| Function | Roles | Inputs | Result | Errors |
+|---|---|---|---|---|
+| `list_inbox` | Team members | Filters (channel, status, classification) | Threads | — |
+| `get_thread` | Team members | Contact or thread | Messages | — |
+| `release_spam` | Team members | Message or email | Message | — |
+| `redraft` | Team members | Message | New draft | `capped`, `restricted` |
+| `save_front_desk_settings` | Owner, Manager | `front_desk_assignee`, `front_desk_high_value` | Settings | — |
+
+Server-only: `receive_inbound`, `draft_enquiry`, `draft_followup`, `send_reply`.
+
+## 3. Data flow
+
+| Data | Read | Written |
+|---|---|---|
+| `messages` | Inbox, timeline, f-049, f-021 | `receive_inbound`, drafting, f-049, `send_reply`, the channels' status events |
+| `pending_bursts` | The burst task | `receive_inbound` |
+| `channel_status` | Channel screens, f-049 | f-018, f-044, f-046, f-047 |
+| `contacts`, `leads` (f-016) | Matching, routing | Through f-016 functions |
+
+## 4. Integrations
+
+None of its own: the AI through f-022, each channel through its feature.
+
+## 5. Security
+
+- Every message from outside is untrusted text: shown as text, never as HTML; the AI's answer is validated and claim-checked before use.
+- No AI processing for restricted people; `do_not_contact` is absolute.
+- Every action names the user, the AI or the system (Hard Rule 6); edits make new rows (Hard Rule 5).
+
+## 6. Text and languages
+
+Replies by rule 6; the opt-out confirmation and the AI line in the reply's language; screens in the user's language (f-006).
