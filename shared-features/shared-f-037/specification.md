@@ -52,7 +52,7 @@ These go beyond some zones' law and are kept everywhere, so one behaviour serves
 5. A retention offer on cancelling is shown only beside a continuously shown "Cancel now" button that cancels in one step.
 6. Consent to the renewal terms is an f-026 acceptance, kept with the membership (10 years, decision 34).
 7. No renewal payment before its period starts.
-8. Reference prices, one rule in every zone: `reference_price(variant)` reads f-038 `variant_price_history` and returns the lowest price of the 30 days before the current price began, capped at the variant's `compare_at_price`, only when `compare_at_price` is set, that price is above the current price, and the current price has run no longer than the higher price ran before it; otherwise nothing, and the price is shown alone. A percentage saving is worked from the same figure.
+8. Reference prices, one rule in every zone: `reference_price(variant)` reads f-038 `variant_price_history` and returns the lowest price of the 30 days before the current price began, capped at the variant's `compare_at_price` when one is set, only when `compare_at_price` is set or the current price is a timed sale for every customer recorded through f-038 `record_public_price`, that price is above the current price, and the current price has run no longer than the higher price ran before it; otherwise nothing, and the price is shown alone. A percentage saving is worked from the same figure.
 
 ### 1.3 Which rule set applies
 

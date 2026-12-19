@@ -1,6 +1,6 @@
 ---
 title: "shared-f-034-specification"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-1a724738"
 ---
 # shared-f-034 — Specification
@@ -25,7 +25,7 @@ Rule numbers are those of `scope.md`. The rate sources and timings per country a
 1. Settings → Storefront currency (Owner, Manager): mode (`system`, `single`, `region`), the nominated currency for `single` (a list of Stripe-supported currencies from the currency table), margin percent (default 0) and rounding: `none`, `whole` (to the nearest whole unit) or `ninety_nine` (up to the next .99).
 2. `customer_currency(country)`: `system` gives the system currency; `single` the nominated currency; `region` the currency of the country in the currency table when Stripe supports it, else the system currency. The country is the visit country of f-033 (specification 1.4 step 1) or, for a contact or company, its address country; f-017 quotes and f-032 invoices use `customer_currency` of the contact or company.
 3. The task `refresh_storefront_prices` runs hourly in UTC and acts once per local date (`config.storefront_prices_last_run`, f-004): for each currency in use (the nominated one, or for `region` every currency of the countries seen in the last 30 days) it computes each item's net price as system price × latest rate × (1 + margin). Where display is exclusive, the net price is rounded by the rule and stored with `tax_behavior` `exclusive` and no `tax_country`. For each UK or EU consumer country seen in the last 30 days (f-033 specification 1.4 step 2), the net price plus tax at that country's cached rate (f-033 `tax_display_cache`) is rounded by the rule and stored with `tax_behavior` `inclusive` and that `tax_country`, so the rounding applies to the price the customer sees. All amounts are in minor units. A currency or country first seen is computed on first use.
-4. `price_in(item, currency, country)` returns the row matching the currency and, for an inclusive-display country, that country. f-033 displays it and f-032 passes it to Checkout with its `tax_behavior`, so the amount charged equals the amount shown.
+4. `price_in(item, currency, country, contact, quantity)` returns the row matching the currency and, for an inclusive-display country, that country. When a product feature has registered a price rule with `register_price_rule(fn)` and `fn(item, contact, quantity)` returns a system price below the item's own, `price_in` converts that price at the same row's rate, margin, rounding and tax display instead. `contact` and `quantity` are optional; without them the rule sees an anonymous visitor buying one. f-033 displays it and f-032 passes it to Checkout with its `tax_behavior`, so the amount charged equals the amount shown.
 
 ### 1.4 Valuation
 
@@ -44,9 +44,9 @@ The release carries one fixed table, `currencies.json`, the single source for: e
 |---|---|---|---|---|
 | `set_tax_country` | Owner (onboarding) | Country | Currency, source, timing | `invalid`, `locked` |
 | `get_storefront_settings`, `save_storefront_settings` | Owner, Manager | Mode, currency, margin, rounding | Settings | `invalid`, `unsupported_currency` |
-| `price_in` | Anyone | Item, currency, country | Price and tax behaviour | — |
+| `price_in` | Anyone | Item, currency, country, contact, quantity | Price and tax behaviour | — |
 
-Server-only: `get_rate`, `customer_currency`, `lock_valuation`, the tasks `fetch_exchange_rates` and `refresh_storefront_prices` (both hourly).
+Server-only: `get_rate`, `customer_currency`, `lock_valuation`, `register_price_rule`, the tasks `fetch_exchange_rates` and `refresh_storefront_prices` (both hourly).
 
 ## 3. Data flow
 
