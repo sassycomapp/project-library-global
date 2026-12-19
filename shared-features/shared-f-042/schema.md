@@ -1,6 +1,6 @@
 ---
 title: "shared-f-042-schema"
-updated: "2026-12-16"
+updated: "2026-12-19"
 doc-id: "mb-2fad4394"
 ---
 # shared-f-042 — Schema
@@ -24,7 +24,7 @@ The client's own Easyship account (f-042). One row. The API token is in the Vaul
 | `updated_at` | datetime | |
 
 ### `shipments`
-One parcel sent, or one collection handed over (f-041, f-042). An order may have several.
+One parcel sent (f-042). An order may have several; collections are f-041's.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -47,7 +47,7 @@ One parcel sent, or one collection handed over (f-041, f-042). An order may have
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### `shipment_items`
-The order lines and quantities in one shipment (f-041, f-042).
+The order lines and quantities in one shipment (f-042).
 
 | Column | Type | Notes |
 |---|---|---|

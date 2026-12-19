@@ -22,9 +22,10 @@ Rule numbers are those of `scope.md`.
 | `email/messages/{address}/{year}/{month}/`, `email/attachments/` | Email bodies and attachments | f-018 |
 | `expenses/receipts/` | Expense receipts | f-035 |
 | `disputes/{dispute_id}/` | Submitted dispute evidence packs | f-036 |
+| `downloads/{file_id}/` | Digital products sold, private; uploaded and served by signed addresses only (decision 36) | f-041 |
 | `exports/` | Data exports and the exit export | `start_export`, `exit_export` |
 
-`{date}` is the business's local date. The lock rules on `backups/daily/` (7 days) and `backups/weekly/` (28 days) are set by Mgmt with the bucket.
+`{date}` is the business's local date. The lock rules on `backups/daily/` (7 days) and `backups/weekly/` (28 days) are set by Mgmt with the bucket, and so is the bucket's one CORS rule: method `PUT` only, from the instance's own origins (the client's domain and its Mybizz address), header `Content-Type`, max age 3600 seconds, for f-041's browser uploads; no other method or origin.
 
 ### 1.2 The nightly run
 
@@ -69,7 +70,7 @@ Server-only functions:
 
 | Function | Used by | Does |
 |---|---|---|
-| `r2_service` (`put`, `get`, `list`, `delete`, `signed_url`) | Every feature that stores in the bucket | The only access to the bucket, with the platform credential (f-002 `get_platform_secret`) |
+| `r2_service` (`put`, `get`, `list`, `delete`, `signed_url`, `signed_upload_url`, `head`, `read_range`) | Every feature that stores in the bucket | The only access to the bucket, with the platform credential (f-002 `get_platform_secret`) |
 | `register_archive` | f-001, f-018, f-026, f-008 | Registers a history move (1.2 step 3) |
 | `nightly_storage_run` | Scheduled task, hourly in UTC | 1.2 |
 | `storage_check` | f-003's `storage` step (mb-1-fda), Mgmt | Writes, reads and deletes a test object outside `backups/`, and confirms the lock rules exist |

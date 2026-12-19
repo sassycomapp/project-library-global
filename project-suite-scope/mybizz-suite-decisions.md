@@ -373,3 +373,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-037; the cancellation rules of f-031, f-040, f-041 and the membership and returns features.
 
 **Answer:** 2026-12-19. A rule set per zone (`GB`, `EU`, `US`, `CA`), each value checked at its official source and cited in f-037, kept current with each release; the client may only be more generous.
+
+## 36. Where sold digital files are kept
+
+**Question:** decision 33 keeps website media out of the client's Cloudflare storage. Digital products the client sells (e-books, course videos, audio) must be held reliably, released only to a paying customer and counted per download, and the instance database is capped at 2 GiB. Where are they kept?
+
+**Recommended:** a private downloads folder in the client's own Cloudflare storage, up to 1 GB per file, uploaded straight from the browser and served through short-lived signed addresses after the server's checks.
+
+**Settles:** f-041; f-008 folders; the `files` kinds.
+
+**Answer:** 2026-12-19. A private `downloads/` folder in the client's own Cloudflare storage, up to 1 GB per file, uploaded straight from the browser and served only through short-lived signed addresses after the server checks the order, the download count and the expiry date. Decision 33 continues to govern website media.

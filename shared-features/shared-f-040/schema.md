@@ -25,6 +25,8 @@ One row: how the client's shop works (f-038, f-039, f-060, f-061, f-041, f-042, 
 | `digital_download_limit` | number | Downloads allowed per purchased digital item; default `5` |
 | `digital_link_days` | number | Days a download link stays valid; default `30` |
 | `order_confirmation_note` | string | Text added to the order confirmation email |
+| `collection_days` | number | Days a ready collection may wait before the Owner is alerted; default `14` (f-041) |
+| `collection_instructions` | string | Opening times and instructions in the "Ready for collection" email (f-041) |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
 
@@ -113,5 +115,7 @@ One line of an order, with the line's snapshot (f-040).
 | `returned_quantity` | number | Mybizz-Ecom returns |
 | `download_count` | number | For a digital line |
 | `download_expires_at` | datetime | For a digital line |
+| `download_file_id` | link → files | For a digital line: the file at placing (f-041) |
+| `download_token_hash` | string | SHA-256 of the line's download token (f-041) |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
