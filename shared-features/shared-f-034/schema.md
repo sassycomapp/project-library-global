@@ -24,7 +24,7 @@ Each item's price in a storefront currency, recalculated once per local day (spe
 
 | Column | Type | Notes |
 |---|---|---|
-| `item_type` | string | `service` / `package` / `variant` (f-038 prices each variant) |
+| `item_type` | string | `service` / `package` / `variant` (f-038 prices each variant) / `plan` (Mybizz-Subs membership plans) |
 | `item_id` | string | The item's id |
 | `currency` | string | ISO 4217 |
 | `tax_country` | string | ISO 3166-1 alpha-2 for an inclusive-display country; empty for exclusive |

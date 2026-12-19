@@ -13,7 +13,7 @@ Rule numbers are those of `scope.md`.
 
 1. `sales_orders.status`: `draft` → `placed` → `completed`; `draft` → `cancelled`; `placed` → `cancelled`. Each transition is one server function that checks the current status, applies the change and writes the activity entry in one `anvil.tables` transaction; any other transition is refused `invalid_transition`.
 2. `register_order_item(item_type, find_fn, on_placed, on_cancelled)` is called at start-up by each product feature whose items can go on an order (services, packages, and in Mybizz-Subs memberships), so a team member can add them beside products; `on_placed` creates what the item gives (a package's credits, for example) and `on_cancelled` removes it. An order that holds a membership is paid by one Checkout Session in `subscription` mode, with the order's other lines as one-time prices charged on the membership's first invoice; the membership feature handles that first invoice's payment and Paid Invoice and calls `place_order`.
-3. `add_line(order, item_type, item, quantity)` copies into `order_items` the title, SKU, `item_type` (`physical` / `digital` / `service` / `package`, or a registered type), `tax_code` (f-033), and the unit amount and `tax_behavior` from f-034 `price_in(item, order.currency, country)`; for a variant, the member plan discount where the variant is `discountable` (f-038).
+3. `add_line(order, item_type, item, quantity)` copies into `order_items` the title, SKU, `item_type` (`physical` / `digital` / `service` / `package`, or a registered type), `tax_code` (f-033), and the unit amount and `tax_behavior` from f-034 `price_in(item, order.currency, country)`; for a variant, a line discount where the variant is `discountable` (f-038), from the function registered with `register_line_discount(fn)`, `fn(contact)` returning a percentage; with none registered, no discount.
 4. Placing, `place_order(order)`, in one transaction: takes `ORD-{year}-{sequence}` from `selling_counters` (the local year in `business_profile.timezone`); matches the customer to a contact by email or creates one (source `order`) and calls f-016 `add_contact_event(contact, "order", order, …)`; calls f-039 `reserve` and `commit_reservations` with `for_record` `order:{id}` for lines with stock (the online path commits the hold taken at 1.2 step 2); calls f-037 `consumer_terms` for each line and writes `consumer_rights` (record type `order`); calls each registered `on_placed`; queues the confirmation email (1.5 step 2).
 5. A line whose item is digital only, or a service or package, counts as fulfilled at placing for rule 9; `completed` is set by `complete_if_done(order)`, called whenever a handover (f-041), collection, shipment (f-042) or delivery changes.
 
@@ -70,7 +70,7 @@ Settings → Selling holds the one `selling_settings` row. `sells_to`, `governin
 | `my_orders` | Customer | — | The customer's own orders | — |
 | `save_selling_settings` | Owner, Manager | Settings | Settings | `invalid` |
 
-Server-only: `register_order_item`, `complete_if_done`, `on_order_paid`, `on_order_expired`, `order_evidence`, `on_order_withdrawn`.
+Server-only: `register_order_item`, `register_line_discount`, `complete_if_done`, `on_order_paid`, `on_order_expired`, `order_evidence`, `on_order_withdrawn`.
 
 `start_order_checkout` counts against f-009 `check_rate("checkout:"+IP hash, 20, 1 hour)`.
 
