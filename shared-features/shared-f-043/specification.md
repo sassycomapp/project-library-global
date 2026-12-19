@@ -34,7 +34,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.3 Saved replies
 
-1. Knowledge → Saved replies lists replies by category and channel. A reply has a title, a body with placeholders `{first_name}`, `{business_name}`, `{service}`, `{booking_link}` and `{signature}`, its channels (email, webchat, WhatsApp, SMS, or all) and a category. Approval and limits as 1.2 step 1 and 2 (200 replies).
+1. Knowledge → Saved replies lists replies by category and channel. A reply has a title, a body with placeholders `{first_name}`, `{business_name}`, `{service}`, `{booking_link}` and `{signature}`, its channels (email, webchat, WhatsApp, SMS, or all) and a category. Approval and limits as 1.2 step 1 and 2 (200 replies). The category `acknowledgement` holds one reply per channel, seeded at onboarding in the business language from Mybizz's text in the five languages, with `{first_name}`, `{business_name}` and the next step; it is the only text f-049 sends automatically to a new enquiry.
 2. In the team inbox and the approval screen, Insert saved reply lists the approved replies for the channel; inserting fills the placeholders from the contact and the business, and raises `use_count`.
 3. A body for SMS over 160 characters is shown with its message count; a placeholder that cannot be filled is left visible and blocks sending until edited.
 

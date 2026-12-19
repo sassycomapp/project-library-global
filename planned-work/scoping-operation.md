@@ -99,7 +99,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-046 | WhatsApp channel | `shared-f-046` | scoped 2026-12-19 |
 | f-047 | SMS channel | `shared-f-047` | scoped 2026-12-19 |
 | f-048 | Enquiry handling | `shared-f-048` | scoped 2026-12-19 |
-| f-049 | Approval modes and action queue | `shared-f-049` | pending; skip and leave out sample rows through `is_sample` (f-015 specification 1.3); the post-meeting follow-up draft and each follow-up of f-021.1 enter the approval queue (f-021 specification 1.1); the AI fallback of f-022 specification 1.3 step 3: no AI call is made, and each enquiry waits in the action queue for a team member to write and send the reply; high-priority items `ai_ceiling_reached` and `ai_error`; f-043: never auto-send `needs_review`; offer Save to FAQs when approving a reply to an unanswered question; insert saved replies on the approval screen; f-044: never auto-send in a webchat session with `team_replied_at` set; f-048: the `action_queue.item_type` list takes in the items f-043 to f-048 raise: `approve_reply` with no draft (restricted, fallback), `urgent_enquiry`, `new_question`, `ai_error`, `send_failed`, and the channel items `webhook_refused`, `template_paused`, `number_quality`, `device_stale` and `voice_note_failed`; `urgent_enquiry` notifies the lead's assignee, else `front_desk_assignee`, and every Owner |
+| f-049 | Approval modes and action queue | `shared-f-049` | scoped 2026-12-19 |
 
 ### 5.2 Project features (stage 4)
 
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-048 (2026-12-19); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-049 (2026-12-19); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-049 Approval modes and action queue, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-050 Membership plans, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

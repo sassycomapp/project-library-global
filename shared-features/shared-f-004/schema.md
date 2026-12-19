@@ -63,6 +63,8 @@ One row: the client's business.
 | `legal_compliance_enabled_at` | datetime | (f-026) |
 | `legal_ack_accepted` | bool | Recorded once, cannot be reversed (f-026.2) |
 | `legal_ack_accepted_at` | datetime | (f-026.2) |
+| `one_to_one_pledge_at` | datetime | The Owner's one-to-one pledge (f-049) |
+| `one_to_one_pledge_by` | link → users | (f-049) |
 | `data_governance_ack_accepted` | bool | Recorded once, cannot be reversed (f-026.2) |
 | `data_governance_ack_accepted_at` | datetime | (f-026.2) |
 | `audience` | string | (f-043) |

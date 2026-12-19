@@ -28,7 +28,7 @@ Rule numbers are those of `scope.md`. Times are stored in UTC and computed in th
 2. `create_booking(...)` runs in one transaction: re-checks the slot, practitioner, resource and places (rule 4); on a clash returns `slot_taken` with the nearest free times; creates or updates the contact (f-016 `register_contact_link`, `add_contact_event`); records the source and the `utm_*` values from the page (f-020 rule 2, f-028), and `lead_id` when the booking follows a lead; calls f-026 `record_acceptance`; creates the booking with `booking_number` `BK-{year}-{sequence}`; for a group booking adds the places to `places_taken`.
 3. The meeting link: for `video`, a Google Meet link is created with the calendar event when the practitioner's calendar is connected (1.8), else the practitioner's `meeting_link`; a video booking with neither is refused at set-up, since the service cannot offer `video` to that practitioner.
 4. A booking with nothing to pay now is `confirmed` at once (rule 6). For `full` or `deposit`, the booking is `pending` with `hold_expires_at` 30 minutes ahead, and f-032 creates a Stripe Checkout Session for the amount with `expires_at` equal to `hold_expires_at`, embedded in the booking page so the flow has no outside redirect; the emailed payment link is that same session, so it ends with the hold.
-5. On confirmation: the confirmation email (f-018 transactional) with the `.ics` invite, the manage link, the call link or address, and "Create your account" when the contact has no Customer account (f-025 specification 1.1 step 1); the event `booking_confirmed` (f-021); for Mybizz-FDA, the lead moves to `meeting_booked` (`mb-1-fda-f-016-a`).
+5. On confirmation: the confirmation email (f-018 transactional) with the `.ics` invite, the manage link, the call link or address, and "Create your account" when the contact has no Customer account (f-025 specification 1.1 step 1); the event `booking_confirmed` (f-021); when the booking came from a front desk conversation on webchat, WhatsApp or SMS, a short fixed confirmation is also handed to f-049 `decide` on that channel with `metadata.reply_kind` `booking_confirmation`; for Mybizz-FDA, the lead moves to `meeting_booked` (`mb-1-fda-f-016-a`).
 6. The booking voice form is registered with f-023 `register_voice_form("booking", …)`; the team books by the same `create_booking`, with the acceptance box left out for bookings made by the team.
 
 ### 1.4 Payment at booking (f-031.5)
@@ -59,7 +59,7 @@ Rule numbers are those of `scope.md`. Times are stored in UTC and computed in th
 
 ### 1.7 Reminders
 
-The task `send_booking_reminders` runs every 15 minutes and sends, once each, the 24-hour and 1-hour reminders of every confirmed booking, with the call link or address and the manage link; `reminder_24h_sent_at` and `reminder_1h_sent_at` record them.
+The task `send_booking_reminders` runs every 15 minutes and sends, once each, the 24-hour and 1-hour reminders of every confirmed booking, with the call link or address and the manage link; `reminder_24h_sent_at` and `reminder_1h_sent_at` record them. For a booking from a front desk conversation on webchat, WhatsApp or SMS, each reminder is also handed to f-049 `decide` on that channel with `metadata.reply_kind` `booking_reminder`.
 
 ### 1.8 Google Calendar (f-031.2)
 
@@ -70,7 +70,7 @@ The task `send_booking_reminders` runs every 15 minutes and sends, once each, th
    - The watch endpoint of step 4 stays on the instance's own domain.
 2. Free times subtract the free/busy answer for the period asked, cached for 5 minutes.
 3. Each booking of the team member is written as an event (`google_event_id`), with a Meet link for video meetings; reschedule moves it and cancellation deletes it.
-4. A watch channel per connection, renewed before `watch_expires_at`, reports changes; a deleted or moved Mybizz event is fetched by `sync_token`, and the booking is flagged for the team member to reschedule or cancel. Nothing else from the calendar is read.
+4. A watch channel per connection, renewed before `watch_expires_at`, reports changes; a deleted or moved Mybizz event is fetched by `sync_token`, and the booking is flagged for the team member to reschedule or cancel, with a `booking_changed` item (f-049 `raise_item`). Nothing else from the calendar is read.
 5. Disconnect revokes the token and removes the Vault entry. A failed token marks the connection disconnected and alerts the team member (f-005).
 
 ### 1.9 Group sessions, resources and recurring bookings
