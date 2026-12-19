@@ -1,6 +1,6 @@
 ---
 title: "shared-f-026-schema"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-47f5c1d4"
 ---
 # shared-f-026 — Schema
@@ -36,7 +36,7 @@ The client's own clauses.
 | `text` | string | Plain text |
 | `sort_order` | number | |
 | `is_active` | bool | Included at the next publish |
-| `feature_key` | string | `maps` / `video` / `payments` for a cookie clause about that feature; empty otherwise |
+| `feature_key` | string | `maps` / `video` / `payments` / `webchat` for a cookie clause about that feature; empty otherwise |
 | `library_key` | string | The suggestion it was copied from; empty for the client's own clause |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |

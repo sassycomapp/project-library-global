@@ -1,7 +1,7 @@
 ---
 title: "shared-f-026-specification"
 doc-id: "mb-cb15091a"
-updated: "2026-12-18"
+updated: "2026-12-19"
 ---
 # shared-f-026 — Specification
 
@@ -14,7 +14,7 @@ Rule numbers are those of `scope.md`.
 1. Settings → Legal pages lists the client's policies with their status (draft, published, version) and the standard policies the client has not made yet. `create_policy(policy_key, name)` adds a `policies` row: `policy_key` is `privacy`, `terms`, `cookies`, a product's own key (`returns`, `delivery` in mb-4-ecom) or `custom`; a custom policy's page address is made from its name.
 2. The policy editor (`PolicyEditorForm`) shows the policy's clauses by category, and beside them the suggested clauses of `clause_library` for that `policy_key`, in the business language. `add_suggested_clause(policy, library_key)` copies the suggestion into `policy_clauses`, filling its placeholders from the business profile and the services in use; `save_clause`, `set_clause_active`, `reorder_clauses` and `delete_clause` change the client's own clauses. Nothing here changes the public page.
 3. `clause_library` rows ship with each product's App 2 release, one row per suggestion, with its text in the five languages. The common suggestions are those of Appendices A and B; a product's own suggestions are named in its design documents (for example `mb-1-fda` `legal-policies.md` section 7; mb-4-ecom f-068 for returns and delivery). A release never changes a `policy_clauses` row.
-4. When a feature with a `feature_key` (`maps`, `video`, `payments`) is in use and the client's Cookie Policy has no clause with that key, the editor shows the matching suggestion at the top, marked as suggested for a feature in use; the client adds it or leaves it.
+4. When a feature with a `feature_key` (`maps`, `video`, `payments`, `webchat`) is in use and the client's Cookie Policy has no clause with that key, the editor shows the matching suggestion at the top, marked as suggested for a feature in use; the client adds it or leaves it.
 5. The editor registers the `terms_explained` assist with f-022 `register_assist`: a team member selects a clause and reads a plain-language explanation of it in the user's language; the assist never changes a clause.
 
 ### 1.2 Publishing and the public pages (f-026.1)
@@ -43,7 +43,7 @@ Rule numbers are those of `scope.md`.
 
 | Category | Consent | What it holds |
 |---|---|---|
-| Necessary | Not needed | Sign-in session, security, payment fraud checks by the payment services, the consent cookie |
+| Necessary | Not needed | Sign-in session, security, payment fraud checks by the payment services, the consent cookie, the webchat conversation key (f-044), held for 30 days after the last message |
 | Embedded content | Needed | Cookies set by embedded maps and videos from outside services |
 
    No Mybizz product uses advertising or analytics cookies; a feature that would bring another category is a policy change, decided before it is built.
@@ -120,12 +120,13 @@ These are the suggested Cookie Policy clauses of `clause_library`. The client pi
 | 4 | Cookies we use | Embedded maps | `maps` |
 | 5 | Cookies we use | Embedded videos | `video` |
 | 6 | Cookies we use | Payment services | `payments` |
-| 7 | Cookies we use | Similar technologies | — |
-| 8 | Cookies we use | No advertising or tracking | — |
-| 9 | Your choices | Your choices | — |
-| 10 | Your choices | Records of your choice | — |
-| 11 | Your choices | Outside services' own policies | — |
-| 12 | About this policy | Changes and contact | — |
+| 7 | Cookies we use | Webchat | `webchat` |
+| 8 | Cookies we use | Similar technologies | — |
+| 9 | Cookies we use | No advertising or tracking | — |
+| 10 | Your choices | Your choices | — |
+| 11 | Your choices | Records of your choice | — |
+| 12 | Your choices | Outside services' own policies | — |
+| 13 | About this policy | Changes and contact | — |
 
 **1. What cookies are.** Cookies are small text files that a website stores in your browser when you visit it. They let the site remember things, such as that you are signed in, and let embedded services, such as a map or a video, work. Some cookies last only until you close your browser; others stay for a set time.
 
@@ -139,17 +140,19 @@ These are the suggested Cookie Policy clauses of `clause_library`. The client pi
 
 **6. Payment services.** When you pay online, the payment is handled by {payment_services}. These services set cookies on the payment pages to process the payment securely and to prevent fraud. These cookies are needed to make a payment and are set without asking you.
 
-**7. Similar technologies.** This site may also store small amounts of information in your browser's own storage, in the same way as cookies, for example to remember your cookie choice. This policy covers that storage in the same way as cookies.
+**7. Webchat.** The chat on this site is provided by {business_name}'s own system. When you send a first message in the chat, your browser stores a random key so that you can see the conversation again when you come back. Nothing is stored before you send a message. The key is needed for the chat to work and is set without asking you; it is removed after 30 days without a message, and you can delete it in your browser at any time.
 
-**8. No advertising or tracking.** This site does not use advertising cookies, does not use cookies to track you across other websites, and does not sell any information about your visit.
+**8. Similar technologies.** This site may also store small amounts of information in your browser's own storage, in the same way as cookies, for example to remember your cookie choice. This policy covers that storage in the same way as cookies.
 
-**9. Your choices.** When you first visit, you can accept or refuse the cookies that are not needed for the site to work. You can change your choice at any time through the Cookie settings link at the bottom of every page. You can also block or delete cookies in your browser's settings; your browser's help pages explain how.
+**9. No advertising or tracking.** This site does not use advertising cookies, does not use cookies to track you across other websites, and does not sell any information about your visit.
 
-**10. Records of your choice.** To show that we respect your choice, we record it with a random consent number, the date and time, and the version of this policy you were shown. The record does not include your name, email address or IP address. We keep it for 2 years. Your consent number is shown in Cookie settings.
+**10. Your choices.** When you first visit, you can accept or refuse the cookies that are not needed for the site to work. You can change your choice at any time through the Cookie settings link at the bottom of every page. You can also block or delete cookies in your browser's settings; your browser's help pages explain how.
 
-**11. Outside services' own policies.** The outside services named in this policy are responsible for the cookies they set: {provider_policy_links}.
+**11. Records of your choice.** To show that we respect your choice, we record it with a random consent number, the date and time, and the version of this policy you were shown. The record does not include your name, email address or IP address. We keep it for 2 years. Your consent number is shown in Cookie settings.
 
-**12. Changes and contact.** We may update this policy when the site changes. When we do, the date below changes and you are asked for your choice again. If you have a question about cookies on this site, contact us at {contact_email}. Last updated: {policy_date}.
+**12. Outside services' own policies.** The outside services named in this policy are responsible for the cookies they set: {provider_policy_links}.
+
+**13. Changes and contact.** We may update this policy when the site changes. When we do, the date below changes and you are asked for your choice again. If you have a question about cookies on this site, contact us at {contact_email}. Last updated: {policy_date}.
 
 ## Appendix B — Suggested Privacy Policy and Terms clauses
 

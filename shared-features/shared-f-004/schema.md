@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-schema"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-00dd8f89"
 ---
 # shared-f-004 — Schema
@@ -113,6 +113,10 @@ Settings kept as keys (scope rules 11 to 13).
 | `followup_delay_hours` | channels | number | f-021.1 |
 | `followup_max_attempts` | channels | number | f-021.1 |
 | `allowed_origins` | channels | Website domains allowed to use the embeds | f-020.1, f-044 |
+| `webchat_enabled` | channels | bool | f-044 |
+| `webchat_position` | channels | `right` / `left` | f-044 |
+| `webchat_greeting` | channels | Business language, at most 200 characters | f-044 |
+| `webchat_anonymous_days` | channels | number, 30 to 365, default 90 | f-044 |
 | `natural_voice_name` | channels | The Amazon Polly neural voice the client chose, from the neural voices of the business language (decision 21) | f-023, f-045 |
 | `ai_preset` | ai | `fast` / `balanced` / `premium` | f-022.2 |
 | `ai_monthly_ceiling` | ai | number, in US dollars, as OpenRouter bills | f-022.2 |
