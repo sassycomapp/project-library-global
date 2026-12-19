@@ -54,7 +54,7 @@ Rule numbers are those of `scope.md`. Times are stored in UTC and computed in th
 
 1. The manage link `/booking/{token}` carries a random token stored only as `manage_token_hash`; it is valid until the booking's start. Calls count against `check_rate("booking_manage:"+IP hash, 20, 1 hour)` (f-009).
 2. The customer reschedules or cancels there or in the portal's My Bookings until `free_cancel_hours` before the start; after it the page shows the business's contact details. A reschedule moves the booking in one transaction with the checks of rule 4 and sends a new invite.
-3. Cancellation: the slot, resource and places are freed; refunds follow rule 9 through f-032 `refund_payment`; a package session returns to the balance within the window (f-056); event `booking_cancelled`; an updated invite cancels the calendar entry.
+3. Cancellation: the slot, resource and places are freed; refunds follow rule 9 through f-032 `refund_payment`; a session paid through a price rule (1.10) returns to its package or allowance, which counts only bookings that are not cancelled; event `booking_cancelled`; an updated invite cancels the calendar entry.
 4. The business cancels or reschedules from the booking at any time, with a full refund of anything paid.
 
 ### 1.7 Reminders
@@ -81,7 +81,7 @@ The task `send_booking_reminders` runs every 15 minutes and sends, once each, th
 
 ### 1.10 Price rules
 
-`register_booking_price_rule(key, feature, fn)` is called at start-up by product features; `fn(contact, service, places)` returns an alternative (`package` with the package, `membership` with the remaining allowance) or nothing. The booking page offers each alternative beside the service's own option; a chosen alternative sets `payment_option` and `payment_status` to it.
+`register_booking_price_rule(key, feature, fn)` is called at start-up by product features; `fn(contact, service, places)` runs inside `create_booking`'s transaction, opened at Anvil's default serializable isolation and never `relaxed`, so two bookings drawing on the same balance cannot both succeed; it returns an alternative (`package` with the package, `membership` with the remaining allowance) or nothing. The booking page offers each alternative beside the service's own option; a chosen alternative sets `payment_option` and `payment_status` to it.
 
 ### 1.11 The calendar
 

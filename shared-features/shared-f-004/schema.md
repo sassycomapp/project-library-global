@@ -53,7 +53,6 @@ One row: the client's business.
 | `tax_label` | string | e.g. `VAT`, `GST`, `Sales Tax` (f-033) |
 | `tax_registration_number` | string | Shown on invoices when set (f-033) |
 | `default_payment_terms_days` | number | Default for new invoices; `0` = due on receipt (f-032) |
-| `cancellation_window_hours` | number | How long before a booking a customer may cancel and have a package session returned (f-031, f-056) |
 | `onboarding_status` | string | `in_progress` / `completed` (f-003) |
 | `onboarding_completed_at` | datetime | (f-003) |
 | `legal_compliance_enabled` | bool | Legal Compliances switch; cannot be switched off once on (f-026) |
