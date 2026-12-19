@@ -1,7 +1,7 @@
 ---
 title: "statutory-justification-register"
 doc-id: "mb-e0057978"
-updated: "2026-12-16"
+updated: "2026-12-19"
 ---
 # Mybizz Architectural Decision Record (ADR) & Statutory Justification Register
 
@@ -27,7 +27,7 @@ updated: "2026-12-16"
 
 ### adr-strict-one-way-schema-dependency.md: Strict One-Way Schema Dependency (Common-to-Trade Isolation)
 
-- **Decision:** Core financial tables (`exchange_rates`, `invoice`, `invoice_items`, `credit_notes`, `credit_note_items`, `payments`, `webhook_log`, `financial_audit_log`) reside in the common ledger layer of `App2` and contain zero foreign keys referencing vertical trade tables (`bookings`, `service_orders`, `customer_packages`, `sales_orders`, `carts`, `gift_cards`). Vertical tables hold upward link arrays (`invoice_ids`, `payment_ids`, `credit_note_ids`), and vertical order tables are explicitly disambiguated (`service_orders` vs. `sales_orders`).
+- **Decision:** Core financial tables (`exchange_rates`, `invoice`, `invoice_items`, `credit_notes`, `credit_note_items`, `payments`, `webhook_log`, `financial_audit_log`) reside in the common ledger layer of `App2` and contain zero foreign keys referencing vertical trade tables (`bookings`, `sales_orders`, `work_orders`, `customer_packages`, `carts`, `gift_cards`). Vertical tables hold upward link arrays (`invoice_ids`, `payment_ids`, `credit_note_ids`), and every product sells on one order table, `sales_orders`.
 
 - **Authoritative Basis:** *IFRS Conceptual Framework* & *GAAP General Ledger / Subledger Isolation Principles* (domain-agnostic general ledger architecture).
 

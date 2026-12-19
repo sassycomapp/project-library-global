@@ -110,7 +110,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-052 | Member access | `mb-2-subs-f-052` | scoped 2026-12-19 |
 | f-053 | Website layouts for membership businesses | `mb-2-subs-f-053` | scoped 2026-12-19 |
 | f-054 | Service catalogue | `mb-3-cs-f-054` | scoped 2026-12-19 |
-| f-055 | Orders for delivered work | `mb-3-cs-f-055` | pending |
+| f-055 | Orders for delivered work | `mb-3-cs-f-055` | scoped 2026-12-19 |
 | f-056 | Session packages | `mb-3-cs-f-056` | pending; register My Packages with f-025 `register_portal_section`, with balances as its dashboard summary (f-025 specification 1.1 step 1, 1.2); register the package price rule with f-031 `register_booking_price_rule` and return a session to the balance when a booking is cancelled within the window (f-031 specification 1.6 step 3, 1.10); packages carry `item_type` `service` and a `tax_code` (f-033 specification 1.1) |
 | f-057 | Time tracking | `mb-3-cs-f-057` | pending |
 | f-058 | Website layouts for consulting and service businesses | `mb-3-cs-f-058` | pending; set the `homepage_template` values and each layout's section order and visibility from f-027's common sections (f-027 specification 1.2 step 2) |
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-054 (2026-12-19); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-055 (2026-12-19); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-055 Orders for delivered work, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-056 Session packages, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 
