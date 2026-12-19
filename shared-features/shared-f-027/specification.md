@@ -18,7 +18,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.2 Sections and the homepage
 
-1. A page's content is `pages.components`: an ordered list of sections, each with its type, visibility and its editable elements keyed by element id. Section types: `hero`, `text`, `features` (up to 5 items), `showcase` (1 to 6 services or products, from the product's feature), `testimonials` (f-024 `get_homepage_testimonials`), `video`, `audio`, `gallery` (f-029), `cta`, `map`, `contact` (the f-020.1 enquiry form).
+1. A page's content is `pages.components`: an ordered list of sections, each with its type, visibility and its editable elements keyed by element id. Section types: `hero`, `text`, `features` (up to 5 items), `showcase` (1 to 6 services or products, from the product's feature), `testimonials` (f-024 `get_homepage_testimonials`), `video`, `audio`, `gallery` (f-029), `cta`, `map`, `contact` (the f-020.1 enquiry form). A product feature adds its own section types with `register_section_type(type, feature, label_key, data_fn)`; `data_fn(section, visitor)` runs on the server and returns only public data; a registered type appears in the section picker of edit mode and can be placed on any page.
 2. The Home page's layout comes from `business_profile.homepage_template` (f-004), whose values and section orders are set by the product's layouts feature; changing the layout keeps every section's content.
 3. Content & Website → Pages → Homepage chooses the layout and switches optional sections on or off; content is edited on the page (1.3).
 4. A section whose content is empty is not shown to visitors.
@@ -58,7 +58,7 @@ Rule numbers are those of `scope.md`.
 | `save_page_edits` | Owner, Manager | Record, changes, `loaded_at` | — | `not_allowed`, `changed_elsewhere`, `invalid` |
 | `get_theme`, `save_theme` | Owner, Manager | `header_style` | — | `invalid` |
 
-Server-only: `register_public_page` and `register_access_guard` (features at start-up); the `/sitemap.xml` and `/robots.txt` routes.
+Server-only: `register_public_page`, `register_access_guard` and `register_section_type` (features at start-up); the `/sitemap.xml` and `/robots.txt` routes.
 
 ## 3. Data flow
 
