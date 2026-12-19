@@ -1,6 +1,6 @@
 ---
 title: "stripe-config"
-updated: "2026-12-16"
+updated: "2026-12-19"
 doc-id: "mb-8c705cc6"
 ---
 
@@ -66,6 +66,7 @@ The `Owner` creates the key in the Stripe Dashboard with exactly these permissio
 | Balance transactions | Read | Amount received, fee, actual rate |
 | Refunds | Write | Refunds |
 | Disputes | Write | Dispute evidence |
+| Files | Write | Dispute evidence uploads (f-036) |
 | Customers | Write | Customer on Checkout Sessions |
 | Payouts | Read | Payout stamping |
 | Webhook Endpoints | Write | Endpoint creation and removal |
@@ -94,6 +95,7 @@ The `Owner` creates the key in the Stripe Dashboard with exactly these permissio
 | `invoice.paid`, `invoice.payment_failed` | Mybizz-Subs: record the period's charge in `membership_charges` and the payment in the books; on failure, mark the membership `past_due` and send the card-update link |
 | `charge.refunded` | Record the refund, issue a Credit Note, reverse the tax where the sale was recorded by the Stripe Tax API |
 | `charge.dispute.created` | Record the chargeback and dispute fee; alert the `Owner` with the evidence deadline |
+| `charge.dispute.updated` | Refresh the dispute's status and deadline (f-036) |
 | `charge.dispute.closed` | Won: record the reinstated funds. Lost: finalise the chargeback, issue a Credit Note, reverse the tax |
 | `payout.paid`, `payout.failed` | Stamp `payout_id` on the settled payments |
 | `account.updated` | Refresh account status (section 5) |

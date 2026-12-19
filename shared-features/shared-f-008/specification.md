@@ -1,6 +1,6 @@
 ---
 title: "shared-f-008-specification"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-8aa3b5ea"
 ---
 # shared-f-008 — Specification
@@ -21,6 +21,7 @@ Rule numbers are those of `scope.md`.
 | `webhooks/{sender}/{year}/{month}/` | Raw webhook payloads | Each webhook endpoint, on receipt |
 | `email/messages/{address}/{year}/{month}/`, `email/attachments/` | Email bodies and attachments | f-018 |
 | `expenses/receipts/` | Expense receipts | f-035 |
+| `disputes/{dispute_id}/` | Submitted dispute evidence packs | f-036 |
 | `exports/` | Data exports and the exit export | `start_export`, `exit_export` |
 
 `{date}` is the business's local date. The lock rules on `backups/daily/` (7 days) and `backups/weekly/` (28 days) are set by Mgmt with the bucket.
@@ -30,7 +31,7 @@ Rule numbers are those of `scope.md`.
 1. One scheduled task, `nightly_storage_run`, runs every hour in UTC. It acts when the business's local hour is 01 or later and `storage_runs` holds no nightly run for that local date, so a clock change never runs it twice or skips it. It never acts in an Enterprise test copy (f-011).
 2. **Backup:** every data table is written to `backups/daily/{date}/`, page by page, with the media files of its media columns; the `files` rows of `kind` `image` are copied without their media files, whose originals the client keeps (decision 33); `manifest.json` lists each table's row count and the files' sizes, and is written last. On Sunday the same copy is written to `backups/weekly/{date}/`. Copies beyond the last 7 daily and 4 weekly are deleted once their lock has ended.
 3. **History moves:** each move registered with `register_archive(table, age_days, folder, mode)` runs in turn. `mode` is `move` (write the rows to the folder, then delete them) or `body` (write the body to the folder, empty it, keep the row as the index). A row is deleted or emptied only after its write is confirmed.
-4. **History deletion:** objects in each registered folder, and raw payloads in `webhooks/` (10 years), older than their period in the bucket are deleted; the periods are those of the regulatory compliance baseline, named in the table below.
+4. **History deletion:** objects in each registered folder, raw payloads in `webhooks/` and dispute evidence packs in `disputes/` (f-036) (10 years each), older than their period in the bucket are deleted; the periods are those of the regulatory compliance baseline, named in the table below.
 5. The run writes one `storage_runs` row per step with its counts and outcome; a failed step is retried at the next hour, and its failure shows on the dashboard's errors card (f-005).
 
 Registered moves:

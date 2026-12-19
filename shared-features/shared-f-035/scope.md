@@ -1,6 +1,6 @@
 ---
 title: "shared-f-035-scope"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-88bcc80c"
 ---
 # shared-f-035 — Scope
@@ -22,7 +22,7 @@ Turns the invoices, payments and refunds the client already has in Mybizz into s
 1. Mybizz keeps no separate ledger: every figure is computed from the source records (`invoice`, `credit_notes`, `payments`, `expenses`) and from sales documents other features register, so no figure can disagree with its record.
 2. Every figure is in the system currency (f-034): documents at their values locked at issue, money movements at the amount actually received or paid out.
 3. An expense is recorded as paid, in the system currency, with its tax, category, payment method and an optional receipt photo kept in the client's private storage. An expense entered in error is made void, never deleted.
-4. Profit and loss is by month on a cash basis: payments less refunds and chargebacks, excluding tax, against expenses excluding tax and Stripe fees, with realised exchange gains and losses on their own line.
+4. Profit and loss is by month on a cash basis: payments less refunds and chargebacks, plus chargeback reversals, excluding tax, against expenses excluding tax and Stripe fees, with realised exchange gains and losses on their own line.
 5. Outstanding invoices are aged in bands of 0–30, 31–60, 61–90 and over 90 days past due.
 6. Tax collected comes from issued invoices less credit notes, by tax point; tax paid comes from expenses. The report is for information: the client's tax return is the client's own (f-033).
 7. A customer statement lists, for a period, the customer's invoices, credit notes and payments with a running balance; it is downloaded or emailed as a PDF.

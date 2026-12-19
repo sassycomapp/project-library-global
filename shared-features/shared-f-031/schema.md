@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-schema"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-9b513ecc"
 ---
 # shared-f-031 — Schema
@@ -118,7 +118,7 @@ Appointments and group places (f-031).
 | `total_price` | number | In `currency` |
 | `payment_option` | string | `none` (no charge: Mybizz-FDA meetings and free consultations) / `full` / `deposit` / `on_the_day` / `invoice` / `package` / `membership` (Mybizz-Subs booking allowance) |
 | `deposit_amount` | number | For `deposit`, in `currency` |
-| `payment_status` | string | `none` / `unpaid` / `deposit_paid` / `paid` / `pay_on_day` / `invoiced` / `package` / `membership` / `refunded` |
+| `payment_status` | string | `none` / `unpaid` / `deposit_paid` / `paid` / `pay_on_day` / `invoiced` / `package` / `membership` / `refunded` / `disputed` (a lost dispute, f-036) |
 | `hold_expires_at` | datetime | For `pending`: 30 minutes after creation |
 | `special_requests` | string | |
 | `metadata` | simpleObject | Intake form answers |

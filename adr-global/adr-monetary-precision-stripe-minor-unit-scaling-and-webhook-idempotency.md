@@ -1,7 +1,7 @@
 ---
 title: "adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency"
 doc-id: "mb-bf50592a"
-updated: "2026-12-18"
+updated: "2026-12-19"
 ---
 
 # Monetary Precision, Stripe Minor-Unit Scaling and Webhook Idempotency
@@ -18,7 +18,7 @@ Ratified
    - Stripe outbound and inbound amounts follow Stripe's currency rules, including zero-decimal currencies (`JPY`, `KRW`) and `ISK` and `UGX` two-decimal scaling (`×100` outbound, `÷100` inbound).
 2. **Webhook Verification, Idempotency & Event Scope:**
    - Every incoming Stripe webhook verifies cryptographic signatures prior to database writes and deduplicates by `event.id` in `webhook_log`.
-   - Canonical handled events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`, `payment_intent.succeeded` (expanding `latest_charge.balance_transaction`), `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed`, `payout.paid`, and `payout.failed`.
+   - Canonical handled events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`, `payment_intent.succeeded` (expanding `latest_charge.balance_transaction`), `charge.refunded`, `charge.dispute.created`, `charge.dispute.updated`, `charge.dispute.closed`, `payout.paid`, and `payout.failed`.
 3. **Private Document Storage & RBAC:**
    - Issued invoice and credit-note PDFs and XMLs reside in private Cloudflare `R2` storage (`pdf_r2_key`, `einvoice_xml_r2_key`), never as public URLs or Anvil `BlobMedia` columns, and are served exclusively via server calls enforcing `Owner`, `Manager`, or owning-`Customer` authorization.
 

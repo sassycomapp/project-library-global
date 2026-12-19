@@ -1,6 +1,6 @@
 ---
 title: "shared-f-035-specification"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-47a6848f"
 ---
 # shared-f-035 — Specification
@@ -19,7 +19,7 @@ Rule numbers are those of `scope.md`. The valuation rules are in [[[default:shar
 
 Finance & Reports → Accounts holds these, each for a chosen period and computed by the server from the source records, sample rows left out (f-015 `is_sample`):
 
-1. **Profit and loss by month:** income is succeeded payments less refunds and chargebacks, each at its `system_amount` less its tax share in the system currency; costs are expenses less their tax, by category, and Stripe fees; then realised exchange gains and losses; then the result.
+1. **Profit and loss by month:** income is succeeded payments less refunds and chargebacks, plus chargeback reversals (f-036), each at its `system_amount` less its tax share in the system currency; costs are expenses less their tax, by category, and Stripe fees; then realised exchange gains and losses; then the result.
 2. **Outstanding invoices:** each `sent`, `partially_paid` or `overdue` invoice with its amount due and its age band (rule 5), with totals per band.
 3. **Tax:** tax collected from issued invoices less credit notes, by month of tax point, at `tax_amount_system`, with reverse-charge sales listed apart; tax paid from expenses.
 4. **Customer statements:** `customer_statement(contact, from, to)` builds the PDF (opening balance, each document and payment, running and closing balance) in the customer's language and currency; it is downloaded or emailed through f-018.
