@@ -45,7 +45,8 @@ Rule numbers are those of `scope.md`.
 3. `refund_order(order, amount, reason, lines)` (Owner, Manager): amount up to paid less earlier refunds; calls f-032 `refund_payment` (Credit Note, Stripe refund or manual refund, tax reversal) and links the Credit Note in `credit_note_ids`. A line refunded in full releases its consumer right.
 4. `cancel_order(order, reason)`: a draft is discarded; a placed order only while no goods have left: reservations released (f-039), each registered `on_cancelled` called, a paid order refunded in full through 1.4 step 3, the customer emailed.
 5. f-040 registers `register_dispute_evidence("order", order_evidence, on_order_dispute_closed)` (f-036): the evidence is the lines, the billing and shipping address, the carrier, tracking and delivery, or the collection or handover record with its time and team member.
-6. f-040 registers `register_withdrawal_handler("order", on_order_withdrawn)` (f-037): a withdrawal of an unshipped order cancels it (1.4 step 4); of a delivered one it records the withdrawal and, once the goods are back or proof of return is given, refunds through 1.4 step 3 within f-037's deadline. A line of a registered type is passed to its `on_cancelled`, which settles that line's refund.
+6. f-040 registers `register_withdrawal_handler("order", on_order_withdrawn)` (f-037): a withdrawal of an unshipped order cancels it (1.4 step 4); of a delivered one it records the withdrawal and, once the goods are back or proof of return is given, refunds through 1.4 step 3 within f-037's deadline; where a returns feature has registered `register_goods_return(open_fn)` (Mybizz-Ecom f-063), f-040 calls `open_fn(order, lines, withdrawal)` instead, and that feature records the goods' return and makes the refund through 1.4 step 3. A line of a registered type is passed to its `on_cancelled`, which settles that line's refund.
+7. `place_replacement(order, lines, location)`, called by a returns feature, places an order of channel `replacement` with `replaces_order_id`, the same variants and quantities at a unit amount of zero, `payment_status` `not_required` and no invoice, its stock reserved at `location` and fulfilled as any order.
 
 ### 1.5 Order viewer, emails and the customer portal
 
@@ -70,7 +71,7 @@ Settings → Selling holds the one `selling_settings` row. `sells_to`, `governin
 | `my_orders` | Customer | — | The customer's own orders | — |
 | `save_selling_settings` | Owner, Manager | Settings | Settings | `invalid` |
 
-Server-only: `register_order_item`, `register_line_discount`, `register_order_completed`, `complete_if_done`, `on_order_paid`, `on_order_expired`, `order_evidence`, `on_order_withdrawn`.
+Server-only: `register_order_item`, `register_line_discount`, `register_order_completed`, `register_goods_return`, `place_replacement`, `complete_if_done`, `on_order_paid`, `on_order_expired`, `order_evidence`, `on_order_withdrawn`.
 
 `start_order_checkout` counts against f-009 `check_rate("checkout:"+IP hash, 20, 1 hour)`.
 

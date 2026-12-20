@@ -118,7 +118,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-060 | Cart | `mb-4-ecom-f-060` | scoped 2026-12-19 |
 | f-061 | Checkout | `mb-4-ecom-f-061` | scoped 2026-12-19 |
 | f-062 | Storefront | `mb-4-ecom-f-062` | scoped 2026-12-20 |
-| f-063 | Returns and refunds of shipped goods | `mb-4-ecom-f-063` | pending; f-037: the statutory 14-day cancellation and refund deadline are the floor of the return window; f-039: a return accepted to stock writes `returned` through `move_stock`; f-042: an approved return with a prepaid label calls f-042 `buy_return_label` |
+| f-063 | Returns and refunds of shipped goods | `mb-4-ecom-f-063` | scoped 2026-12-20 |
 | f-064 | Discounts | `mb-4-ecom-f-064` | pending; f-038/f-037: a discount shown as a reduced price follows f-037 `reference_price`; f-040: discount redemptions recorded at f-040 placing and reversed at cancellation; f-061: price a code on a checkout draft, returning its lines or the refusal reason; called at each checkout change and again at Pay |
 | f-065 | Delivery zones | `mb-4-ecom-f-065` | pending; f-037: drop `consumer_rule_set_id` from delivery zones; the set follows the customer's country; f-042: delivery zones fill `shipping_options.zone_id` |
 | f-066 | Product feeds to Google Shopping, Facebook, Instagram and TikTok | `mb-4-ecom-f-066` | pending; f-038: reads `in_product_feeds`, `brand`, `condition`, `google_product_category`; feed sale prices follow f-037 `reference_price` |
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-061 (2026-12-19), f-062 (2026-12-20); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-061 (2026-12-19), f-062 and f-063 (2026-12-20); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-063 Returns and refunds of shipped goods, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-064 Discounts, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

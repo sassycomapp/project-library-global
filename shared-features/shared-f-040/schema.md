@@ -1,6 +1,6 @@
 ---
 title: "shared-f-040-schema"
-updated: "2026-12-19"
+updated: "2026-12-20"
 doc-id: "mb-a70a83c4"
 ---
 # shared-f-040 — Schema
@@ -49,10 +49,11 @@ A customer's order (f-040). Placed when the order's payment succeeds, or created
 | `order_number` | string | `ORD-{year}-{sequence}` |
 | `contact_id` | link → contacts | The "Counter customer" contact for an anonymous counter sale |
 | `email` | string | |
-| `channel` | string | `online` / `counter` / `team` (phone or trade) |
+| `channel` | string | `online` / `counter` / `team` (phone or trade) / `replacement` (specification 1.4 step 7) |
+| `replaces_order_id` | link → sales_orders | For `replacement`: the order whose goods it replaces |
 | `buyer_type` | string | `consumer` / `business` |
 | `status` | string | `draft` / `placed` / `completed` / `cancelled` |
-| `payment_status` | string | `unpaid` / `paid` / `partially_refunded` / `refunded` |
+| `payment_status` | string | `unpaid` / `paid` / `partially_refunded` / `refunded` / `not_required` (a replacement) |
 | `fulfilment_status` | string | `not_shipped` / `partially_shipped` / `shipped` / `delivered` / `handed_over` (every physical line taken by the customer at the counter or on collection) / `not_required` (no physical line) |
 | `delivery_method` | string | `handover` / `collection` / `shipping` / `download` |
 | `pickup_location_id` | link → stock_locations | For `collection` (f-041) |

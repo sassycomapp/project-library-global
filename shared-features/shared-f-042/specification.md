@@ -1,6 +1,6 @@
 ---
 title: "shared-f-042-specification"
-updated: "2026-12-19"
+updated: "2026-12-20"
 doc-id: "mb-ee7b24cb"
 ---
 # shared-f-042 — Specification
@@ -37,7 +37,7 @@ Rule numbers are those of `scope.md`. The Easyship facts this design relies on a
 
 ### 1.5 Return labels (f-042.3, Mybizz-Ecom)
 
-1. When an Ecom return is approved with a prepaid label, `buy_return_label(return)` buys an Easyship label from the customer's address to the return location and emails it; its cost is recorded on the return.
+1. `buy_return_label(from_address, location, parcel)`, called by a returns feature (Mybizz-Ecom f-063) when a return at the business's cost is approved, buys an Easyship label from the customer's address to the stock location and returns the label file and its cost; the returns feature stores and emails them.
 
 ## 2. Server functions
 
@@ -47,7 +47,7 @@ Rule numbers are those of `scope.md`. The Easyship facts this design relies on a
 | `save_shipping_option` | Owner, Manager | Option | Option | `invalid` |
 | `create_shipment`, `buy_label`, `enter_tracking`, `mark_shipped`, `mark_delivered`, `cancel_shipment` | Team members | Shipment | Shipment | `exceeds_quantity`, `not_connected`, `easyship_error`, `label_in_progress`, `label_bought` |
 | `delivery_choices` | Anyone | Draft, address | Options with prices | `rate_limited`, `no_options` |
-| `buy_return_label` | Owner, Manager, Admin | Return | Label | `easyship_error` |
+| `buy_return_label` | Owner, Manager, Admin | Address, location, parcel | Label file and cost | `not_connected`, `easyship_error` |
 
 Server-only: the webhook endpoint `/_/api/webhooks/easyship`, the task `check_tracking` (daily, 05:30 UTC).
 

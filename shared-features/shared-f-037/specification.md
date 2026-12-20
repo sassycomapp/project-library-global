@@ -1,6 +1,6 @@
 ---
 title: "shared-f-037-specification"
-updated: "2026-12-19"
+updated: "2026-12-20"
 doc-id: "mb-f4adecd1"
 ---
 # shared-f-037 — Specification
@@ -19,6 +19,11 @@ Mybizz supplies these values, each from its official source (decision 35). A val
 | Services: days to cancel without reason, from the contract | 14 | 14 | — | — | CCRs reg. 30; CRD art. 9 |
 | Refund deadline, days: from the goods' return or proof of return, else from the cancellation | 14 | 14 | — | — | CCRs reg. 34; CRD art. 13 |
 | Refund includes the least expensive standard delivery | Yes | Yes | — | — | CCRs reg. 34; CRD art. 13(2) |
+| Faulty goods: period in which a claim can be made, from delivery | 6 years | 2 years (longer where the Member State provides) | No fixed period: implied warranty under state law; the team decides | No fixed period: provincial law; the team decides | UK: Limitation Act 1980 s. 5; EU: Directive (EU) 2019/771 art. 10(1) |
+| Faulty goods: a fault appearing within this period is taken to have been present at delivery | 6 months | 1 year (2 years where the Member State provides) | — | — | Consumer Rights Act 2015 (CRA) s. 19(14)–(15); Directive (EU) 2019/771 art. 11(1) |
+| Faulty goods: full refund (short-term right to reject), days from delivery | 30 | — | — | — | CRA s. 22(3)–(4) |
+| Faulty goods: repair or replacement first, free of charge; then a price reduction or a refund | Yes | Yes; repair where replacement costs as much or more (contracts from 31 July 2026) | — | — | CRA ss. 23–24; Directive (EU) 2019/771 arts. 13–14, as amended by Directive (EU) 2024/1799 |
+| Faulty goods: no deduction for use on a final rejection within, months of delivery | 6 | — | — | — | CRA s. 24(10)–(11) |
 | The button that places a paid order states unambiguously that it is an obligation to pay; otherwise the consumer is not bound | Yes | Yes | — | — | CCRs reg. 14(3)–(4); CRD art. 8(2); Germany BGB § 312j(3) |
 | Service started in the period only on express request; on cancellation the customer pays the part given; the right ends once fully given | Yes | Yes | — | — | CCRs reg. 36; CRD arts. 7(3), 8(8), 14(3), 16(a) |
 | Digital item released in the period only with consent and acknowledgement of losing the right | Yes | Yes | — | — | CCRs reg. 37; CRD art. 16(m) |
@@ -67,6 +72,7 @@ These go beyond some zones' law and are kept everywhere, so one behaviour serves
 1. **Services (f-031, and services ordered as delivered work).** For a `GB` or `EU` consumer ordering work, or booking a service at a distance whose appointment falls within the cancellation period, the booking step shows the f-026 acceptance box "Start my service within the 14-day cancellation period. I understand I will pay for any part given if I cancel, and lose the right to cancel once the service is fully given." Without it, the booking is offered only for a date after the period, and ordered work starts only when the period ends. A cancellation within the period refunds the price less the part given (nothing for an appointment not yet held), whatever the service's own cancellation policy says; after the period the service's policy applies. A service marked `leisure_dated` has no cancellation right, and the booking says so.
 2. **Goods (f-040, returns features).** A `GB` or `EU` consumer may cancel within 14 days of delivery from the portal or the withdrawal function; the refund, with the least expensive standard delivery, is due within 14 days of the goods' return or proof of return; f-032 `refund_payment` is called, and f-021 alerts the Owner on the 10th day if it is unpaid.
 3. **Digital items (f-041).** Release within the period requires the f-026 acceptance "Give me access now. I understand I lose my right to cancel once access begins."; without it, the item is released when the period ends.
+4. **Faulty goods (returns features).** `fault_remedies(contact, delivered_at)` returns, from the sale's rule set, the end of the claim period, whether a fault is taken to have been present at delivery, and the remedies open now: within the `GB` short-term period a full refund with no deduction; otherwise repair or replacement first, then a price reduction or a refund. With no rule set (a business customer, `US`, `CA`) it returns no period and every remedy, for the team to decide under the client's terms.
 
 ### 1.5 Subscriptions and memberships
 
@@ -88,7 +94,7 @@ These go beyond some zones' law and are kept everywhere, so one behaviour serves
 | `get_rule_sets`, `save_rule_overrides` | Owner, Manager | Set, values | Sets | `below_minimum` |
 | `withdraw` | Anyone (public page, portal) | Name, email, reference | Withdrawal | `not_found`, `period_ended`, `rate_limited` |
 
-Server-only: `load_rule_sets`, `rule_set_for`, `consumer_terms`, `reference_price`, `schedule_price_change`, `register_withdrawal_handler(record_type, fn)`, the task `send_subscription_notices` (hourly).
+Server-only: `load_rule_sets`, `rule_set_for`, `consumer_terms`, `fault_remedies`, `reference_price`, `schedule_price_change`, `register_withdrawal_handler(record_type, fn)`, the task `send_subscription_notices` (hourly).
 
 `withdraw` counts against f-009 `check_rate("withdraw:"+IP hash, 10, 1 hour)` and answers the same way for an unknown reference.
 
