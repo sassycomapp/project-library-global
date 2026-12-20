@@ -29,7 +29,7 @@ Rule numbers are those of `scope.md`.
 1. f-038 registers with f-027 `register_public_page` the routes `/shop`, `/shop/{handle}`, `/shop/c/{handle}` and `/shop/collection/{handle}`; published products, active categories and active collections are in the sitemap.
 2. The product page shows the images, the title, the description, the option choices, the chosen variant's price in the visitor's currency (f-034 `price_in`), with the struck-through earlier price only when f-037 `reference_price(variant)` returns one, converted at the same rate, its availability (f-039) and the buy action of the product's ordering feature (f-040, or the cart where one exists).
 3. Each page carries its SEO title and description (falling back to the title and the first 155 characters of the description) and schema.org `Product` structured data with price, currency and availability.
-4. The catalogue page lists published products by category, collection and tag, sorted by `sort_order`, newest or price, with a text search over title, SKU and tags.
+4. The catalogue page lists published products by category, collection and tag, sorted by `sort_order`, newest or price, with a text search over title, SKU and tags. Each product shows as a card from `product_cards(products, visitor)`: the thumbnail, the title, the lowest price of its active variants in the visitor's currency (f-034 `price_in`), prefixed "From" when its variants' prices differ, with that variant's struck-through earlier price only when f-037 `reference_price(variant)` returns one, and the link to `/shop/{handle}`. A product's layouts feature uses the same cards in its website sections; sample products are left out outside demo mode.
 5. f-038 registers its image places with f-029 `register_image_place("f-038", "product_images", "file_id")`, and the category and collection image columns likewise.
 6. `register_storefront(filters_fn, reviews_fn)` lets a product's storefront feature (Mybizz-Ecom) extend the public pages: when one is registered, the catalogue page takes its products and filter counts from `filters_fn(listing, query)`, and the product page shows the reviews `reviews_fn(product)` returns, adding `aggregateRating` and `review` to the `Product` structured data when there is at least one.
 
@@ -51,7 +51,7 @@ Rule numbers are those of `scope.md`.
 
 `import_products` counts against f-009 `check_rate("import:"+user, 10, 1 hour)`. Public reads return published products and active variants only.
 
-Server-only: `register_storefront` (a product's storefront feature, at start-up).
+Server-only: `register_storefront` (a product's storefront feature, at start-up), `product_cards` (the catalogue page and website sections).
 
 ## 3. Data flow
 
