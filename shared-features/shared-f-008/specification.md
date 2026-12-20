@@ -26,6 +26,7 @@ Rule numbers are those of `scope.md`.
 | `downloads/{file_id}/` | Digital products sold, and files a product feature restricts to its paying customers; private; uploaded and served by signed addresses only (decision 36) | f-041; product features |
 | `work/{work_order_id}/` | Briefs and delivered files of work ordered as a deliverable; private; served by signed addresses only | Product features |
 | `returns/{return_id}/` | Customers' photos of returned goods; private; served by signed addresses only; deleted 90 days after the return ends | Product features |
+| `feeds/{feed_id}` | The latest product feed file, replaced hourly; read only through the feed's own address | Product features |
 | `exports/` | Data exports and the exit export | `start_export`, `exit_export` |
 
 `{date}` is the business's local date. The lock rules on `backups/daily/` (7 days) and `backups/weekly/` (28 days) are set by Mgmt with the bucket, and so is the bucket's one CORS rule: method `PUT` only, from the instance's own origins (the client's domain and its Mybizz address), header `Content-Type`, max age 3600 seconds, for f-041's browser uploads; no other method or origin.
