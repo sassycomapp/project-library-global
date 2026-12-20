@@ -61,7 +61,6 @@ A customer's order (f-040). Placed when the order's payment succeeds, or created
 | `tax_country_mismatch` | bool | Billing or shipping country differs after payment; fulfilment held (f-033) |
 | `shipping_address` | simpleObject | Snapshot at placing |
 | `billing_address` | simpleObject | Snapshot at placing |
-| `zone_id` | link → sales_zones | Mybizz-Ecom |
 | `currency` | string | The customer's currency at placing |
 | `shipping_option_id` | link → shipping_options | Where shipping (f-042) is used |
 | `shipping_name` | string | Snapshot of the option's name |

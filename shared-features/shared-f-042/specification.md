@@ -31,7 +31,7 @@ Rule numbers are those of `scope.md`. The Easyship facts this design relies on a
 
 ### 1.4 Delivery options (f-042.2)
 
-1. Settings → Shipping → Delivery options lists `shipping_options`: `flat`, `weight_band`, `live_rate` or `collection` (pickup at an f-041 pickup point), each for `countries` (Mybizz-Ecom: for a delivery zone), with `free_over_amount` optional.
+1. Settings → Shipping → Delivery options lists `shipping_options`: `flat`, `weight_band`, `live_rate` or `collection` (pickup at an f-041 pickup point), each for `countries`, with `free_over_amount` optional. Where a product feature has registered `register_option_filter(fn, chooser)` (Mybizz-Ecom's delivery zones), an option serves the destinations for which `fn(option, country)` is true, and the option screen shows `chooser` in place of `countries`.
 2. Before payment (f-040 Buy now, or the cart), `delivery_choices(order_draft, address)` returns the active options for the destination country and the parcel weight: flat and weight-band prices from the option; live rates from Easyship's rates call, plus the option's `price`, cached 15 minutes per destination postcode and parcel, and kept within Easyship's 10 requests a second. Prices show in the customer's currency (f-034 `price_in`).
 3. The chosen option is copied to the order (`shipping_option_id`, `shipping_name`) and charged as an order line of `item_type` `shipping` with tax code `txcd_92010001`: a Checkout line item, or the `shipping_cost` of the f-033 Tax Calculation for an invoice. A live-rate choice stores the courier service so Buy label uses it.
 
@@ -49,7 +49,7 @@ Rule numbers are those of `scope.md`. The Easyship facts this design relies on a
 | `delivery_choices` | Anyone | Draft, address | Options with prices | `rate_limited`, `no_options` |
 | `buy_return_label` | Owner, Manager, Admin | Address, location, parcel | Label file and cost | `not_connected`, `easyship_error` |
 
-Server-only: the webhook endpoint `/_/api/webhooks/easyship`, the task `check_tracking` (daily, 05:30 UTC).
+Server-only: `register_option_filter` (a product feature, at start-up), the webhook endpoint `/_/api/webhooks/easyship`, the task `check_tracking` (daily, 05:30 UTC).
 
 `delivery_choices` counts against f-009 `check_rate("rates:"+IP hash, 60, 1 hour)`.
 

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-042-schema"
-updated: "2026-12-19"
+updated: "2026-12-20"
 doc-id: "mb-2fad4394"
 ---
 # shared-f-042 — Schema
@@ -69,8 +69,7 @@ A delivery choice offered before payment (f-042).
 
 | Column | Type | Notes |
 |---|---|---|
-| `countries` | simpleObject | ISO 3166-1 alpha-2 codes the option serves |
-| `zone_id` | link → sales_zones | Mybizz-Ecom: the delivery zone, in place of `countries` |
+| `countries` | simpleObject | ISO 3166-1 alpha-2 codes the option serves; unused where a product feature filters options (specification 1.4 step 1) |
 | `name` | string | Shown at checkout, e.g. `Standard delivery (2–4 days)` |
 | `kind` | string | `flat` / `weight_band` / `live_rate` (Easyship's price for the parcel) / `collection` (f-041) |
 | `price` | number | In minor units of the system currency, shown through f-034; `0` for free; for `live_rate`, an amount added to Easyship's price |
