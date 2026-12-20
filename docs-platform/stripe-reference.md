@@ -1,6 +1,6 @@
 ---
 title: "stripe-reference"
-updated: "2026-12-19"
+updated: "2026-12-20"
 doc-id: "mb-29eb542f"
 ---
 
@@ -79,7 +79,7 @@ These columns join the authoritative schema ([[[default:docs-platform/authoritat
 
 1. The booking, order, package or invoice exists in Mybizz with its lines, item types and tax codes.
 2. Customer country is confirmed and locked ([[[default:adr-global/adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock]]](C:/dev/project-library-global/adr-global/adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md)).
-3. Server creates a Checkout Session (`ui_mode=embedded`, mounted on the instance's own page, [[[default:shared-features/shared-f-032/specification]]](C:/dev/project-library-global/shared-features/shared-f-032/specification.md) 1.3): `mode=payment`, `line_items[].price_data` with `currency`, `unit_amount` in minor units, `product_data.name`, `product_data.tax_code`, `tax_behavior`; `automatic_tax[enabled]=true`; performance location per [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) 7.2; `billing_address_collection=required`; `customer_email` or `customer`; `metadata` holding the Mybizz record id; `success_url` and `cancel_url`.
+3. Server creates a Checkout Session (`ui_mode=embedded`, mounted on the instance's own page, [[[default:shared-features/shared-f-032/specification]]](C:/dev/project-library-global/shared-features/shared-f-032/specification.md) 1.3): `mode=payment`, `line_items[].price_data` with `currency`, `unit_amount` in minor units (a line with a discount share is sent at its amount after the discount: `unit_amount` = the line total after its discount share (in the line's own tax behaviour, f-033) ÷ quantity where that divides exactly, otherwise one item named "{name} × {quantity}" at the line total after its discount share (in the line's own tax behaviour, f-033), so Stripe Tax works on the amounts Mybizz invoices), `product_data.name`, `product_data.tax_code`, `tax_behavior`; `automatic_tax[enabled]=true`; performance location per [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) 7.2; `billing_address_collection=required`; `customer_email` or `customer`; `metadata` holding the Mybizz record id; `success_url` and `cancel_url`.
 4. Stock for physical lines is held (`stock_reservations` `held`, `expires_at` = session expiry).
 5. `checkout.session.completed` finalises the record and issues the Paid Invoice ([[[default:specifications-global/spec-integration]]](C:/dev/project-library-global/specifications-global/spec-integration.md)).
 

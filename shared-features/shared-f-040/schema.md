@@ -75,7 +75,6 @@ A customer's order (f-040). Placed when the order's payment succeeds, or created
 | `refunded_total` | number | Sum of succeeded refunds |
 | `system_amount` | number | In the system currency: the sum of the `system_amount` of the order's payments less refunds, from the common `payments` table |
 | `pay_on_invoice` | bool | True: paid against the order's invoice, on the customer's invoice terms (`contacts.pay_on_invoice_allowed`) |
-| `discount_ids` | links → discounts | Mybizz-Ecom |
 | `payment_ids` | links → payments | Every payment and refund of the order |
 | `invoice_ids` | links → invoice | The invoices issued for the order; each holds the order's tax record (f-033) |
 | `credit_note_ids` | links → credit_notes | The order's Credit Notes |

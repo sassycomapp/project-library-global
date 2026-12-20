@@ -25,7 +25,7 @@ Rule numbers are those of `scope.md`.
 4. A billing or shipping country that differs from the confirmed one after payment marks the order `tax_country_mismatch` and holds fulfilment for a team member (f-033 specification 1.4).
 5. A signed-in Customer whose contact has `pay_on_invoice_allowed` may choose Pay on invoice instead of Checkout: no payment is opened, the order is placed at once with `payment_status` `unpaid` and `pay_on_invoice`, and its invoice is issued with the contact's `payment_terms_days` (1.4 step 2). Mybizz offers no credit limits; the client decides per contact.
 6. Guest buying follows `selling_settings.guest_checkout`; with it off, the visitor signs in or creates a Customer account first (f-025).
-7. Mybizz-Ecom's cart replaces Buy now: its checkout calls `start_order_checkout` with the cart's lines, the buyer, the delivery method, address and delivery line, and the discount and gift-card lines its own features price; the rules from 1.1 step 3 on apply unchanged.
+7. Mybizz-Ecom's cart replaces Buy now: its checkout calls `start_order_checkout` with the cart's lines, the buyer, the delivery method, address and delivery line, each line's discount share (`discount_amount`) and the delivery discount its discount feature works out, and the gift-card amount; the rules from 1.1 step 3 on apply unchanged. A feature that adjusts an order's amounts registers `register_order_adjustment(kind, on_drafted, on_placed, on_released)`: `on_drafted(order)` runs in the transaction that drafts the order and may refuse with a reason (the draft is not made and checkout shows the change), `on_placed(order)` in the placing transaction, and `on_released(order)` when the draft is discarded or expires or the placed order is cancelled.
 
 ### 1.3 Counter and team orders
 
@@ -71,7 +71,7 @@ Settings → Selling holds the one `selling_settings` row. `sells_to`, `governin
 | `my_orders` | Customer | — | The customer's own orders | — |
 | `save_selling_settings` | Owner, Manager | Settings | Settings | `invalid` |
 
-Server-only: `register_order_item`, `register_line_discount`, `register_order_completed`, `register_goods_return`, `place_replacement`, `complete_if_done`, `on_order_paid`, `on_order_expired`, `order_evidence`, `on_order_withdrawn`.
+Server-only: `register_order_item`, `register_line_discount`, `register_order_completed`, `register_order_adjustment`, `register_goods_return`, `place_replacement`, `complete_if_done`, `on_order_paid`, `on_order_expired`, `order_evidence`, `on_order_withdrawn`.
 
 `start_order_checkout` counts against f-009 `check_rate("checkout:"+IP hash, 20, 1 hour)`.
 
