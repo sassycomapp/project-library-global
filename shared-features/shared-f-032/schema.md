@@ -1,6 +1,6 @@
 ---
 title: "shared-f-032-schema"
-updated: "2026-12-19"
+updated: "2026-12-20"
 doc-id: "mb-90bb0899"
 ---
 # shared-f-032 — Schema
@@ -142,7 +142,7 @@ Every payment, refund and chargeback (f-032).
 | `kind` | string | `payment` / `refund` / `chargeback` / `chargeback_reversal` (funds returned on a won dispute, f-036) |
 | `invoice_id` | link → invoice | |
 | `contact_id` | link → contacts | |
-| `method` | string | `stripe` (Stripe Checkout by card, online or by QR code) / `direct_debit` (Stripe Direct Debit: Bacs, SEPA, ACH or pre-authorised debit; Mybizz-Subs memberships only) / `bank_transfer` / `cash` |
+| `method` | string | `stripe` (Stripe Checkout by card, online or by QR code) / `direct_debit` (Stripe Direct Debit: Bacs, SEPA, ACH or pre-authorised debit; Mybizz-Subs memberships only) / `bank_transfer` / `cash` / `voucher` (a prepaid voucher's balance, Mybizz-Ecom gift cards; no money moves) |
 | `amount` | number | In `currency`: what the customer paid, or what the customer received back |
 | `currency` | string | The customer's currency |
 | `system_amount` | number | The amount actually received or paid out: Stripe balance transaction, or entered for a manual payment |

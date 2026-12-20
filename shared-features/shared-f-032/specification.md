@@ -1,6 +1,6 @@
 ---
 title: "shared-f-032-specification"
-updated: "2026-12-18"
+updated: "2026-12-20"
 doc-id: "mb-c1d8442d"
 ---
 # shared-f-032 — Specification
@@ -34,7 +34,7 @@ Rule numbers are those of `scope.md`. Stripe's settings, events, keys and status
 
 ### 1.3 Paying online
 
-1. `start_checkout(record_type, record, lines, currency, expires_at)` creates a Checkout Session as [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) 3.3 with `ui_mode=embedded`, returned to the page that mounts it; a booking passes `expires_at` equal to its `hold_expires_at` (f-031 specification 1.4). A session for an already-issued invoice has automatic tax off ([[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) 3.6).
+1. `start_checkout(record_type, record, lines, currency, expires_at)` creates a Checkout Session as [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) 3.3 with `ui_mode=embedded`, returned to the page that mounts it; a booking passes `expires_at` equal to its `hold_expires_at` (f-031 specification 1.4). A session for an already-issued invoice has automatic tax off ([[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) 3.6). So does a session for a record part-paid by a prepaid voucher: f-033 `calculate_tax` works out the tax on the full lines, the session carries one line for the amount still due, and `issue_paid_invoice` takes the tax from that calculation and records it with f-033 `record_tax`, since a voucher pays for goods and does not reduce their taxable amount.
 2. The pay link `/pay/{token}` (token stored only as `pay_token_hash`) opens a page on the instance that shows the invoice or held record and mounts its current session, creating a new one when the last has expired and the record can still be paid. Calls count against `check_rate("pay:"+IP hash, 30, 1 hour)` (f-009). The page carries the f-026 acceptance box where the record is an agreement point.
 3. At the counter, a hosted session's `url` is shown as a QR code ([[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) 3.4).
 4. `register_checkout_handler(record_type, on_paid, on_expired)` is called at start-up by each feature that sells: f-031 (`booking`: `on_booking_paid`, release), f-040 (`order`), f-017 (`quote`) and product features that sell packages or memberships. On `checkout.session.completed` or `async_payment_succeeded` f-032 records the payment, issues the Paid Invoice and calls `on_paid` in one transaction; on `checkout.session.expired` or `async_payment_failed` it calls `on_expired`.
@@ -46,6 +46,7 @@ Rule numbers are those of `scope.md`. Stripe's settings, events, keys and status
 2. `record_manual_payment(invoice, method, amount, date, system_amount)` records `bank_transfer` or `cash` (Owner, Manager, Admin). For an invoice not in the system currency, `system_amount` is the amount received in the system currency; left empty, the payment is `awaiting_conversion` until it is entered in the accounts (f-035 specification 1.3).
 3. Each payment and refund calls f-016 `record_contact_payment`, which fires `payment_received` (f-021), and `add_contact_event`; the payment confirmation email carries "Create your account" while the contact has no Customer account (f-025 specification 1.1 step 1).
 4. `payment_intent.succeeded` fills `system_amount`, `fee` and `actual_rate` from the balance transaction; `payout.paid` stamps `payout_id`.
+5. `record_voucher_payment(invoice, amount, reference)`, called by a voucher feature (Mybizz-Ecom gift cards), records a `voucher` payment at the invoice's rate, settled at once; `register_voucher(refund_fn)` lets that feature restore the balance when `refund_payment` refunds a `voucher` payment.
 
 ### 1.5 Refunds and credit notes
 
@@ -76,7 +77,7 @@ Rule numbers are those of `scope.md`. Stripe's settings, events, keys and status
 | `get_pay_page`, `start_pay_session` | Anyone with the link | Token | Invoice and session | `not_found`, `paid`, `card_unavailable`, `rate_limited` |
 | `connect_stripe`, `refresh_stripe_status`, `switch_mode`, `disconnect_stripe` | Owner (fresh second factor) | Key, mode | Status | Notices N-02 to N-09 |
 
-Server-only: `start_checkout`, `register_checkout_handler`, `create_invoice_from_quote`, `issue_paid_invoice`, `issue_balance_invoice`, `payments_for_contacts`, the webhook endpoint `/_/api/webhooks/stripe`, the tasks `mark_overdue_invoices` (hourly, once per local date) and `refresh_stripe_status` (daily).
+Server-only: `start_checkout`, `register_checkout_handler`, `record_voucher_payment`, `register_voucher`, `create_invoice_from_quote`, `issue_paid_invoice`, `issue_balance_invoice`, `payments_for_contacts`, the webhook endpoint `/_/api/webhooks/stripe`, the tasks `mark_overdue_invoices` (hourly, once per local date) and `refresh_stripe_status` (daily).
 
 ## 3. Data flow
 

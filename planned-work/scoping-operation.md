@@ -122,7 +122,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-064 | Discounts | `mb-4-ecom-f-064` | scoped 2026-12-20 |
 | f-065 | Delivery zones | `mb-4-ecom-f-065` | scoped 2026-12-20 |
 | f-066 | Product feeds to Google Shopping, Facebook, Instagram and TikTok | `mb-4-ecom-f-066` | scoped 2026-12-20 |
-| f-067 | Gift cards | `mb-4-ecom-f-067` | pending; f-040: gift-card amounts taken at f-040 placing; f-061: price a gift card on a checkout draft; a card covering the whole total places the order without Stripe Checkout; f-064: hold, place and release the gift-card amount through f-040 `register_order_adjustment` |
+| f-067 | Gift cards | `mb-4-ecom-f-067` | scoped 2026-12-20 |
 | f-068 | Returns Policy and Delivery Policy clauses | `mb-4-ecom-f-068` | pending; its suggested Returns and Delivery clauses (`clause_library`, `policy_key` `returns` and `delivery`) go in its specification; checkout links the published Returns Policy (f-026 specification 1.1 step 3); f-061: Returns Policy and Delivery Policy linked beside the f-026 box as information, never as an acceptance |
 | f-069 | Website layouts for shops | `mb-4-ecom-f-069` | pending; set the `homepage_template` values and each layout's section order and visibility from f-027's common sections (f-027 specification 1.2 step 2) |
 | f-070 | Client registry and Mybizz's records | `mb-5-mgmt-f-070` | pending; the registry record holds the emails of every active Owner, used by Mgmt's plan and instance emails (decision 24); keep the SHA-256 hash of each client's event push token in the registry (f-012 rule 6); take in the client registry section of adr-mybizz-management-visibility; f-046: the registry holds each instance's WhatsApp phone number id and account id |
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-061 (2026-12-19), f-062 to f-066 (2026-12-20); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-061 (2026-12-19), f-062 to f-067 (2026-12-20), with decision 38 (gift cards never expire); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-067 Gift cards, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-068 Returns Policy and Delivery Policy clauses, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

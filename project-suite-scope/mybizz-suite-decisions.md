@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-decisions"
-updated: "2026-12-19"
+updated: "2026-12-20"
 doc-id: "mb-e350d0b2"
 ---
 # Mybizz Project Suite — Decisions of Intent
@@ -393,3 +393,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** mb-2-subs f-051 joining; f-052 access while a first payment clears.
 
 **Answer:** 2026-12-19. The client decides, by a switch in its membership settings: access at once when the Direct Debit is set up (the default), or only when the first payment clears. Mybizz does not decide how a client runs its business.
+
+## 38. Whether gift cards expire
+
+**Question:** gift card expiry rules differ: the US Credit CARD Act requires at least 5 years, California bans most expiry dates, German courts strike down short periods, and the UK and EU set no minimum. Should Mybizz-Ecom gift cards ever expire?
+
+**Recommended:** never; one rule that is lawful everywhere, with no expiry for a client to set.
+
+**Settles:** mb-4-ecom f-067 gift cards.
+
+**Answer:** 2026-12-20. Gift cards never expire; a client cannot set an expiry.
