@@ -1,6 +1,6 @@
 ---
 title: "shared-f-024-specification"
-updated: "2026-12-18"
+updated: "2026-12-20"
 doc-id: "mb-c8be1d56"
 ---
 # shared-f-024 — Specification
@@ -21,6 +21,7 @@ Rule numbers are those of `scope.md`.
 2. `submit_review(token, rating, comment)` checks `check_rate("review:" + client IP hash, 10, 1 hour)` (f-009), that the token is valid, unexpired and unused, then sets `rating`, `comment`, `language`, `submitted_at` and status `awaiting_approval`, and clears the token. It calls f-016 `add_contact_event(contact, "review", review, {rating}, "system")` and f-021 `fire_event("review_received", contact, review_id, {rating})`.
 3. A Customer signed in to the portal sees requested reviews under My Reviews and submits them there without the token (f-025); `submit_review` by `review_id` checks that the review belongs to the signed-in Customer's contact and otherwise refuses with `not_found`, as `delete_my_review` does.
 4. f-005 `register_alert("reviews_awaiting", …)` shows the number of reviews awaiting approval to the Owner and Managers.
+5. `register_review_form(related_type, form_fn, submit_fn)` lets a product feature replace the form for its `related_type` (Mybizz-Ecom: one rating per product of an order, its adaptation): the token page and My Reviews show `form_fn(review)`, and `submit_review` passes the answers to `submit_fn(review, answers)` after its own checks of step 2, which writes the review rows inside the same transaction; the notice of step 1 is shown unchanged.
 
 ### 1.3 Approving and showing (f-024.1)
 
@@ -52,7 +53,7 @@ Rule numbers are those of `scope.md`.
 | `save_testimonial`, `delete_testimonial` | Owner, Manager | Fields | Row | `invalid` |
 | `set_homepage_selection` | Owner, Manager | Ordered list | — | `too_many`, `not_approved` |
 
-Server-only: `register_review_trigger` (product features at start-up), `register_portal_section("my_reviews", …)` (f-025, at start-up: My Reviews, with requested reviews as its dashboard summary; [[[default:shared-features/shared-f-025/specification]]](C:/dev/project-library-global/shared-features/shared-f-025/specification.md) 1.2), `on_event` (f-021 `fire_event`), `send_review_requests` (scheduled, hourly).
+Server-only: `register_review_trigger` and `register_review_form` (product features at start-up), `register_portal_section("my_reviews", …)` (f-025, at start-up: My Reviews, with requested reviews as its dashboard summary; [[[default:shared-features/shared-f-025/specification]]](C:/dev/project-library-global/shared-features/shared-f-025/specification.md) 1.2), `on_event` (f-021 `fire_event`), `send_review_requests` (scheduled, hourly).
 
 ## 3. Data flow
 

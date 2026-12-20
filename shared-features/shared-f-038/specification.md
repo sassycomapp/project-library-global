@@ -1,6 +1,6 @@
 ---
 title: "shared-f-038-specification"
-updated: "2026-12-19"
+updated: "2026-12-20"
 doc-id: "mb-5c6c7d5c"
 ---
 # shared-f-038 — Specification
@@ -31,6 +31,7 @@ Rule numbers are those of `scope.md`.
 3. Each page carries its SEO title and description (falling back to the title and the first 155 characters of the description) and schema.org `Product` structured data with price, currency and availability.
 4. The catalogue page lists published products by category, collection and tag, sorted by `sort_order`, newest or price, with a text search over title, SKU and tags.
 5. f-038 registers its image places with f-029 `register_image_place("f-038", "product_images", "file_id")`, and the category and collection image columns likewise.
+6. `register_storefront(filters_fn, reviews_fn)` lets a product's storefront feature (Mybizz-Ecom) extend the public pages: when one is registered, the catalogue page takes its products and filter counts from `filters_fn(listing, query)`, and the product page shows the reviews `reviews_fn(product)` returns, adding `aggregateRating` and `review` to the `Product` structured data when there is at least one.
 
 ### 1.4 Import and export
 
@@ -49,6 +50,8 @@ Rule numbers are those of `scope.md`.
 | `shop_page`, `product_page` | Anyone | Route | Page data | `not_found` |
 
 `import_products` counts against f-009 `check_rate("import:"+user, 10, 1 hour)`. Public reads return published products and active variants only.
+
+Server-only: `register_storefront` (a product's storefront feature, at start-up).
 
 ## 3. Data flow
 
