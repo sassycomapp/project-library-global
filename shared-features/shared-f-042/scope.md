@@ -1,6 +1,6 @@
 ---
 title: "shared-f-042-scope"
-updated: "2026-12-19"
+updated: "2026-12-20"
 doc-id: "mb-9aba54e6"
 ---
 # shared-f-042 — Scope
@@ -19,7 +19,7 @@ Sends the client's goods by courier through the client's own Easyship account: d
 
 1. The client connects its own Easyship account by pasting its API token and webhook secret into Settings; both are held in the Vault (f-002). Mybizz never opens, holds or pays for a client's courier account; Easyship charges the client.
 2. Mybizz connects to Easyship only, never to individual couriers. A courier Easyship does not reach is used by hand: the team member types the carrier and tracking number.
-3. A shipment is one parcel from one stock location: `preparing`, `shipped`, `delivered` or `cancelled`. Its label is bought once only, however often Buy label is pressed or retried. An order may need several; a shipment never holds more of a line than is unfulfilled.
+3. A shipment is one parcel from one stock location: `preparing`, `shipped`, `delivered`, `cancelled` or `lost`. A lost parcel is sent again or refunded, as the customer prefers, with its delivery charge. Its label is bought once only, however often Buy label is pressed or retried. An order may need several; a shipment never holds more of a line than is unfulfilled.
 4. Marking a shipment shipped takes the goods out of stock and releases their reservation (f-039), raises the lines' shipped quantity and completes the order when nothing is left (f-040), and emails the customer the tracking link.
 5. Easyship's signed tracking webhooks move a shipment to delivered; a team member may mark it delivered; a shipment shipped 14 days without either is marked delivered automatically. Tracking that stops arriving is detected and the Owner alerted.
 6. Delivery options are offered before payment: flat, weight band, live courier rate (Easyship's price plus the client's set amount) or collection (f-041), each for the countries it serves, optionally free over an order value.

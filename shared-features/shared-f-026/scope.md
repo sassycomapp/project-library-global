@@ -1,7 +1,7 @@
 ---
 title: "shared-f-026-scope"
 doc-id: "mb-48f56d2b"
-updated: "2026-12-18"
+updated: "2026-12-20"
 ---
 # shared-f-026 — Scope
 
@@ -25,7 +25,7 @@ Lets each client write and publish its own policies from Mybizz's suggested clau
 1. The client's policies are its own. Mybizz suggests clauses; the client decides. A policy is optional, and no policy has to be published before the instance goes live.
 2. The Owner or a Manager creates a policy by naming it, or by choosing one of the product's standard policies: the Privacy Policy and the Terms and Conditions in every product, the Cookie Policy in every product with the cookie banner (f-026.4), and the policies each product adds (for example the Returns Policy and the Delivery Policy of Mybizz-Ecom).
 3. Clauses are picked from Mybizz's suggested clauses, each pick copied into the client's policy, or written by the client. Every clause can be edited, switched off, reordered or deleted.
-4. Mybizz's suggested clauses are read-only to the client, exist in the five languages, and are updated by Mybizz releases; an update never changes a clause already copied into a client's policy.
+4. Mybizz's suggested clauses are read-only to the client, exist in the five languages, and are updated by Mybizz releases; an update never changes a clause already copied into a client's policy. When a value a suggestion fills changes after its policy is published, the Owner and Managers are alerted to review the policy.
 5. When a feature that sets cookies is switched on, the Clause Builder suggests the matching Cookie Policy clause; the client decides whether to add it.
 6. Publishing a policy raises its version by one, shows the published text on its public page at once, and keeps a copy of that exact text for the life of the client's data. Editing a published policy changes nothing public until it is published again.
 7. Every published policy has its own public page, linked from the footer of every public page; only published policies are linked anywhere.
@@ -59,4 +59,4 @@ Lets each client write and publish its own policies from Mybizz's suggested clau
 
 ## Depends on
 
-- f-003 onboarding; f-004 business profile; f-006 languages; f-008 the private bucket and the nightly history task; f-009 personal data; f-012 Mgmt; f-016 contacts; f-022 the `terms_explained` assist; f-025 portal sign-in; f-027 public pages and footer.
+- f-003 onboarding; f-004 business profile; f-005 alerts; f-006 languages; f-008 the private bucket and the nightly history task; f-009 personal data; f-012 Mgmt; f-016 contacts; f-022 the `terms_explained` assist; f-025 portal sign-in; f-027 public pages and footer.

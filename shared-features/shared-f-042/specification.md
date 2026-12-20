@@ -22,6 +22,7 @@ Rule numbers are those of `scope.md`. The Easyship facts this design relies on a
 3. By hand: the team member types the carrier and tracking number; the tracking address comes from the option's `tracking_url_template` when set.
 4. `mark_shipped(shipment)`, in one transaction: for each line f-039 `move_stock(variant, location, −quantity, "shipped", shipment)`, which releases the reservation; `order_items.shipped_quantity` rises; `shipped_at` set; f-040 updates `fulfilment_status` and calls `complete_if_done`; the shipping email (f-018 transactional, customer's language) is queued with the carrier, tracking number and link.
 5. `cancel_shipment` while `preparing` returns its lines to unfulfilled and voids a bought label through Easyship where Easyship allows it.
+6. `mark_lost(shipment, resolution)` (Owner, Manager), for a `shipped` or `delivered` shipment that the customer did not receive: sets `lost`, `lost_at` and `lost_resolution`; the goods stay out of stock. `resend` calls f-040 `place_replacement(order, the shipment's lines, location)`; `refund` calls f-040 `refund_order` for the shipment's lines' paid amounts and, when no other shipment of the order was delivered, the delivery charge, with reason `lost`. The customer is emailed (f-018 transactional).
 
 ### 1.3 Tracking (f-042.1)
 
@@ -46,6 +47,7 @@ Rule numbers are those of `scope.md`. The Easyship facts this design relies on a
 | `connect_easyship`, `disconnect_easyship` | Owner (fresh second factor) | Token, secret | Connection | `token_invalid` |
 | `save_shipping_option` | Owner, Manager | Option | Option | `invalid` |
 | `create_shipment`, `buy_label`, `enter_tracking`, `mark_shipped`, `mark_delivered`, `cancel_shipment` | Team members | Shipment | Shipment | `exceeds_quantity`, `not_connected`, `easyship_error`, `label_in_progress`, `label_bought` |
+| `mark_lost` | Owner, Manager | Shipment, `resend` / `refund` | Shipment | `invalid_transition` |
 | `delivery_choices` | Anyone | Draft, address | Options with prices | `rate_limited`, `no_options` |
 | `buy_return_label` | Owner, Manager, Admin | Address, location, parcel | Label file and cost | `not_connected`, `easyship_error` |
 

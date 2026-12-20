@@ -1,6 +1,6 @@
 ---
 title: "shared-f-026-schema"
-updated: "2026-12-19"
+updated: "2026-12-20"
 doc-id: "mb-47f5c1d4"
 ---
 # shared-f-026 — Schema
@@ -20,6 +20,7 @@ One row per policy of the client.
 | `version` | number | `0` until first published; raised by one at each publish |
 | `published_html` | string | The text of the published version, shown on the public page |
 | `published_at` | datetime | |
+| `values_hash` | string | SHA-256 of the placeholder values at the last publish (specification 1.2 step 5) |
 | `is_published` | bool | The page and its links show |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |

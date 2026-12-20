@@ -30,7 +30,7 @@ One parcel sent (f-042). An order may have several; collections are f-041's.
 |---|---|---|
 | `order_id` | link → sales_orders | |
 | `location_id` | link → stock_locations | Where the parcel left from |
-| `status` | string | `preparing` / `shipped` / `delivered` / `cancelled` |
+| `status` | string | `preparing` / `shipped` / `delivered` / `cancelled` / `lost` |
 | `courier_shipment_ref` | string | Easyship's shipment id; empty for a shipment entered by hand |
 | `courier_service` | string | Easyship's courier service for the label |
 | `label_status` | string | `none` / `pending` / `bought`; the once-only guard on Buy label |
@@ -47,6 +47,8 @@ One parcel sent (f-042). An order may have several; collections are f-041's.
 | `shipped_at` | datetime | |
 | `delivered_at` | datetime | |
 | `cancelled_at` | datetime | |
+| `lost_at` | datetime | |
+| `lost_resolution` | string | `resend` / `refund`; empty unless `lost` |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |

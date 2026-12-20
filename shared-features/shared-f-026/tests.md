@@ -1,6 +1,6 @@
 ---
 title: "shared-f-026-tests"
-updated: "2026-12-18"
+updated: "2026-12-20"
 doc-id: "mb-a0108ea2"
 ---
 # shared-f-026 — Acceptance tests
@@ -32,3 +32,5 @@ Shared by every product that uses f-026. Rule numbers are those of `scope.md`; g
 | f-026-AT-21 | Consent rows aged 31 days | The nightly task runs | The rows are in `consents/{policy_key}/{year}/{month}/`; cookie files older than 2 years and others older than 7 years are deleted | 12 | IN |
 | f-026-AT-22 | A help video | Play it and inspect the cookies | `media.mybizz.live` sets no cookie | 16 | SC |
 | f-026-AT-23 | A clause holding `<script>` | Publish and open the page | It shows as text | 6 | SC |
+| f-026-AT-24 | A product feature registered a standard policy | Open Settings → Legal pages | The policy is listed by its name in the user's language among those not made yet | 2 | LG |
+| f-026-AT-25 | A published policy filled from a registered value | Change the value; the alert run follows | One `policy_values_changed` alert; publishing again clears it | 4 | DM |

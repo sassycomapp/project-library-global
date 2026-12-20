@@ -1,6 +1,6 @@
 ---
 title: "shared-f-042-tests"
-updated: "2026-12-19"
+updated: "2026-12-20"
 doc-id: "mb-37359201"
 ---
 # shared-f-042 — Acceptance tests
@@ -30,3 +30,7 @@ Shared by every product that uses f-042. Rule numbers are those of `scope.md`; g
 | f-042-AT-19 | An approved Ecom return with a prepaid label | Buy the return label | Label emailed; cost on the return | 9 | IN |
 | f-042-AT-20 | A Staff member | Change delivery options | Refused; creating a shipment allowed | 10 | SC |
 | f-042-AT-21 | A sample order | Buy label | No Easyship call | 1 | DM |
+| f-042-AT-22 | A shipped parcel the customer did not receive | Mark lost, resend | Status `lost`; a `replacement` order of the same lines at no charge; customer emailed | 3 | LG |
+| f-042-AT-23 | The only shipment of a paid order, delivered | Mark lost, refund | The lines and the delivery charge refunded with a Credit Note | 3 | DM |
+| f-042-AT-24 | A shipment `preparing` | Mark lost | `invalid_transition` | 3 | BR |
+| f-042-AT-25 | A Staff member | Mark lost | Refused | 10 | SC |

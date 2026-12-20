@@ -1,7 +1,7 @@
 ---
 title: "shared-f-026-specification"
 doc-id: "mb-cb15091a"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 # shared-f-026 — Specification
 
@@ -11,8 +11,8 @@ Rule numbers are those of `scope.md`.
 
 ### 1.1 Policies and clauses (f-026.1)
 
-1. Settings → Legal pages lists the client's policies with their status (draft, published, version) and the standard policies the client has not made yet. `create_policy(policy_key, name)` adds a `policies` row: `policy_key` is `privacy`, `terms`, `cookies`, a product's own key (`returns`, `delivery` in mb-4-ecom) or `custom`; a custom policy's page address is made from its name.
-2. The policy editor (`PolicyEditorForm`) shows the policy's clauses by category, and beside them the suggested clauses of `clause_library` for that `policy_key`, in the business language. `add_suggested_clause(policy, library_key)` copies the suggestion into `policy_clauses`, filling its placeholders from the business profile and the services in use; `save_clause`, `set_clause_active`, `reorder_clauses` and `delete_clause` change the client's own clauses. Nothing here changes the public page.
+1. Settings → Legal pages lists the client's policies with their status (draft, published, version) and the standard policies the client has not made yet. `create_policy(policy_key, name)` adds a `policies` row: `policy_key` is `privacy`, `terms`, `cookies`, a product's own key (`returns`, `delivery` in mb-4-ecom) or `custom`; a custom policy's page address is made from its name. A product's own standard policy is registered at start-up by its feature with `register_standard_policy(policy_key, name_phrase, values_fn)`: the list shows it by its phrase in the five languages, and `values_fn()` returns the placeholder values its suggestions fill.
+2. The policy editor (`PolicyEditorForm`) shows the policy's clauses by category, and beside them the suggested clauses of `clause_library` for that `policy_key`, in the business language. `add_suggested_clause(policy, library_key)` copies the suggestion into `policy_clauses`, filling its placeholders from the business profile, the services in use and the policy's registered `values_fn`; `save_clause`, `set_clause_active`, `reorder_clauses` and `delete_clause` change the client's own clauses. Nothing here changes the public page.
 3. `clause_library` rows ship with each product's App 2 release, one row per suggestion, with its text in the five languages. The common suggestions are those of Appendices A and B; a product's own suggestions are named in its design documents (for example `mb-1-fda` `legal-policies.md` section 7; mb-4-ecom f-068 for returns and delivery). A release never changes a `policy_clauses` row.
 4. When a feature with a `feature_key` (`maps`, `video`, `payments`, `webchat`) is in use and the client's Cookie Policy has no clause with that key, the editor shows the matching suggestion at the top, marked as suggested for a feature in use; the client adds it or leaves it.
 5. The editor registers the `terms_explained` assist with f-022 `register_assist`: a team member selects a clause and reads a plain-language explanation of it in the user's language; the assist never changes a clause.
@@ -23,6 +23,7 @@ Rule numbers are those of `scope.md`.
 2. `PolicyPage` shows one published policy at `/legal/{slug}` from `published_html`, with its version date. `unpublish_policy` takes the page and every link to it down; its kept copies stay.
 3. The public footer (f-027) and every acceptance box and form link show only published policies, through `get_published_policies()`.
 4. Kept copies are never changed or deleted while the client's data exists, and are part of the client's data at exit.
+5. Publishing stores in `values_hash` a SHA-256 fingerprint of the policy's current placeholder values (the common ones and its `values_fn`). f-026 registers f-005 `register_alert("policy_values_changed", "f-026", check_fn)`: `check_fn` returns each published policy whose values' fingerprint now differs, for the Owner and Managers to review and publish again; publishing clears it.
 
 ### 1.3 Legal acknowledgement (f-026.2)
 
@@ -77,7 +78,7 @@ Rule numbers are those of `scope.md`.
 | `record_cookie_choice` | Anyone | `consent_id`, `choice`, `version` | — | `invalid`, `rate_limited` |
 | `get_pending_acceptance`, `accept_pending` | Customer | — | Versions to accept | — |
 
-Server-only: `record_acceptance`, `record_notice` (agreement points and forms), `pending_acceptance` (f-025).
+Server-only: `record_acceptance`, `record_notice` (agreement points and forms), `pending_acceptance` (f-025), `register_standard_policy` (a product feature, at start-up).
 
 ## 3. Data flow
 
