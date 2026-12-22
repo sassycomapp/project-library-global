@@ -1,14 +1,14 @@
 ---
 title: "spec-mastertemplate-notification-system"
 doc-id: "mb-387d1b6b"
-updated: "2026-12-17"
+updated: "2026-12-22"
 ---
 # `mastertemplate-notification-system` Spec — Notification Engine for Client Instances
 
 **Status:** Accepted
 **Lives in:** `master_template`, inherited by every `[client-name]-cs` instance via the standing dependency
 **Depends on:** [[[default:adr-global/adr-client-instance-architecture|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) ADR (Data Tables resolve per-instance; server modules and forms live only in `master_template`)
-**Companion document:** [[[mb-5-mgmt-project-library:specifications-local/spec-mybizz-management-app-notification-system|Platform-to-Client Notification Console]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/specifications-local/spec-mybizz-management-app-notification-system.md) (the platform-tier producer that calls into this engine — see §7)
+**Companion document:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-077/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-077/specification.md) (the platform-tier sender, see §7)
 
 ---
 
@@ -149,14 +149,16 @@ def send_notification(user_id, type, priority, title, body, data=None, channels=
     Checks idempotency and writes the notification in one transaction (§5.5),
     then launches dispatch_notification as a Background Task."""
 
-@anvil.server.http_endpoint("/management/push-notification", methods=["POST"])
-def receive_platform_notification():
-    """Inbound endpoint for mb-5-mgmt, POST /management/push-notification
-    (spec-api-specification §3). Validates the instance's Bearer token
-    (sec-management-service-authentication) before writing a notification with
-    source='platform'. Rejects an invalid or missing token with HTTP 403 and no
-    state change. The idempotency transaction (§5.5) applies identically to
-    client-origin sends."""
+def receive_platform_notification(data):
+    """Registered as the management action push_notification
+    (register_management_action, shared-f-012), which checks the instance's
+    bearer token. data holds id, texts (title and body per language),
+    audience ('owners', or one user's email), link and expires_at. One
+    notification with source='platform' is written for each recipient, in that
+    user's language: every Owner, or the named user (the Owners when no user
+    has that email). event_id is the message id, so the idempotency of §5.5
+    applies. A platform notification is written with priority
+    'transactional'; it is in-app only and user preferences do not hide it."""
 
 @anvil.server.callable
 def get_notifications(cursor=None, limit=20):
@@ -238,7 +240,7 @@ Anvil components map onto the source design's five frontend components closely e
 ## 9. Dependencies
 
 1. **Platform.** Every client instance runs on its own Anvil App Server, which runs background tasks with no runtime cap and Scheduled Tasks ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
-2. **Platform auth token.** `receive_platform_notification` validates every inbound call with a per-client token. The token is the client instance's management Bearer token, generated at provisioning ([[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md), Step 6), held as f-002 sets out ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1).
+2. **Platform auth token.** The management endpoint checks every call from `mb-5-mgmt` ([[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) section 1.1).
 3. **Email.** Email notifications are sent through Amazon SES ([[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md)).
 
 ---
@@ -247,7 +249,7 @@ Anvil components map onto the source design's five frontend components closely e
 
 | Document | Relationship |
 |---|---|
-| [[[mb-5-mgmt-project-library:specifications-local/spec-mybizz-management-app-notification-system\|Platform-to-Client Notification Console]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/specifications-local/spec-mybizz-management-app-notification-system.md) | The platform-tier producer that calls `receive_platform_notification` |
+| [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-077/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-077/specification.md) | The platform-tier sender of `push_notification` |
 | [[[default:adr-global/adr-client-instance-architecture\|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) | Basis for the app_tables-resolves-per-instance guarantee this design depends on |
 | [[[default:adr-global/adr-client-instance-readme-five-app-system\|Client Instance Readme Five App System]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md) | Governs where this code may and may not live |
 | `Notification-System-Design.md` | Source design this spec derives from; §5.4 documents deviations |

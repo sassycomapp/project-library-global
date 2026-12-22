@@ -378,7 +378,7 @@ The daily report of what a client used: memory, storage, email volume, heavy job
 _Avoid_: metrics, telemetry.
 
 **Management endpoint**:
-One of the seven Bearer-token endpoints the management app calls on a client instance: health, status, suspend, unsuspend, push-notification, push-update-alert and plan-summary. A wrong token is refused with nothing changed.
+The Bearer-token endpoint of a client instance that the management app calls, one address per action, such as health, suspend or push_notification. A wrong token is refused with nothing changed.
 _Avoid_: admin API, internal API.
 
 **Webhook**:

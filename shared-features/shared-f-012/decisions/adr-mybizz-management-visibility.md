@@ -14,7 +14,7 @@ updated: "2026-12-22"
 mb-5-mgmt requires three capabilities with respect to client instances:
 
 1. **Read** — health metrics, last active, error counts, billing status, background task health
-2. **Write and Control** — push notifications, suspend accounts, trigger configuration changes, push update alerts
+2. **Write and Control** — push notifications, suspend accounts, trigger configuration changes
 3. **Receive events** — payment failures, background task errors, Vault access alerts, error thresholds
 
 Every client instance is a separate Anvil App Server with its own database ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)). Anvil provides no native cross-app data access outside of the dependency model. mb-5-mgmt cannot depend on each client instance (inverse of the intended dependency direction), and client instances cannot depend on mb-5-mgmt (circular, and architecturally wrong).
@@ -40,8 +40,8 @@ POST /_/api/management/health             → returns health metrics, last activ
 POST /_/api/management/status             → returns the account state, the release and the feature switches
 POST /_/api/management/suspend            → sets the account state to suspended
 POST /_/api/management/unsuspend          → sets the account state to active
-POST /_/api/management/push_notification  → writes a notification row to the client's notifications table
-POST /_/api/management/push_update_alert  → writes an update-available notice
+POST /_/api/management/push_notification  → writes a platform notification for the Owners, or one user
+POST /_/api/management/set_platform_config → sets a setting that Mybizz sets for every instance
 POST /_/api/management/plan_summary       → writes the plan, the next renewal preview and the referrals to the client's plan_summary table
 ```
 

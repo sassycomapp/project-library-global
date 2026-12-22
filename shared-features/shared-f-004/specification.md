@@ -62,7 +62,7 @@ The order of the table is the order of the tabs. ✔: the product has the tab.
 
 1. `get_config(key)` and `set_config(key, value)` are server-only. `set_config` accepts only a registered key, from the feature that owns it, and writes `updated_at` and `updated_by`.
 2. Keys of category `sequence` are read and raised inside one transaction, so no number repeats or is skipped.
-3. A key marked "Mgmt only" is written only through the management endpoint (f-012).
+3. A key marked "Mgmt only" is written only through the management endpoint (f-012). f-004 registers the action `set_platform_config(key, value)`, which accepts only such a key, for the settings Mybizz sets for every instance (`mb-5-mgmt` f-077).
 
 ## 2. Server functions
 

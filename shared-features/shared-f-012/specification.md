@@ -24,7 +24,7 @@ Rule numbers are those of `scope.md`. Why the channels are built this way is in 
 | `import_pause` | Sets `config.import_pause` (f-004) to the bool `on` given, true or false, called by Mgmt under `adr-fair-use-limits` | — |
 | `exit_disconnect` | Runs every function registered with `register_exit_disconnect(fn)` (f-046, f-047), each in turn; one that fails does not stop the others | Each function's outcome |
 
-Registered by other features (each in its own specification): `create_owner_account` (f-001), `create_wizard_steps` (f-003), the Mgmt-only `config` keys (f-004), `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check` (f-008), `push_notification` and `push_update_alert` (the notification system, spec-mastertemplate-notification-system), `plan_summary` (f-013).
+Registered by other features (each in its own specification): `create_owner_account` (f-001), `create_wizard_steps` (f-003), `set_platform_config` (f-004), `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check` (f-008), `push_notification` (the notification system, spec-mastertemplate-notification-system), `plan_summary` (f-013).
 
 ### 1.2 The event push
 
