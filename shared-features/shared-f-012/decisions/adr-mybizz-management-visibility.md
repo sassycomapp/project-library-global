@@ -76,7 +76,7 @@ Master_template's server modules call this endpoint when key events occur. The c
 
 **Used for:** Proactive health monitoring across all client instances
 
-Each client instance runs a scheduled background task, every 15 minutes, that sends its health summary (the same content as `/management/health`) to mb-5-mgmt's event receiver, without blocking its own work. mb-5-mgmt never polls instances. It stores each heartbeat in its client registry table, and a client whose heartbeat is more than 30 minutes old triggers an alert to Mybizz. The heartbeat carries the client's database size and its AI and voice spend for the month.
+Each client instance runs a scheduled background task, every 15 minutes, that sends its health summary (the same content as `/management/health`) to mb-5-mgmt's event receiver, without blocking its own work. mb-5-mgmt never polls instances. It stores each heartbeat in its client registry table, and a client whose heartbeat is more than 30 minutes old triggers an alert to Mybizz. The heartbeat carries the client's database size.
 
 ---
 

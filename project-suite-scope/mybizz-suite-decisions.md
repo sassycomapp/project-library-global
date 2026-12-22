@@ -453,3 +453,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-007; `mb-5-mgmt` f-078.
 
 **Answer:** 2026-12-22. Every day, 09:00 to 17:00 UK time.
+
+## 44. Daily AI and voice limit of a demo app
+
+**Question:** each prospect is limited to 20 AI requests and 10 voice answers a day. What may one demo app spend in a day on AI and voice?
+
+**Recommended:** 50 pence, about 500 AI writing requests; at most about £15 a month for each demo app.
+
+**Settles:** f-014; f-022; `mb-5-mgmt` f-079.
+
+**Answer:** 2026-12-22. 50 pence a day.

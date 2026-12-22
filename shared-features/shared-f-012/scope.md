@@ -1,6 +1,6 @@
 ---
 title: "shared-f-012-scope"
-updated: "2026-12-17"
+updated: "2026-12-22"
 doc-id: "mb-0705f7a7"
 ---
 # shared-f-012 — Scope
@@ -15,15 +15,15 @@ f-012 has no parts.
 
 ## Rules
 
-1. Every instance carries four channels to Mgmt, built on [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md): the management endpoint (Mgmt calls the instance); the event push and the heartbeat (the instance tells Mgmt, without waiting); and instance requests (the instance calls Mgmt and waits for the answer, only for the actions Mgmt registers: f-003's domain records, f-007's Help, and f-013's plan change and Paddle portal link). There is no other channel between Mgmt and an instance.
+1. Every instance carries four channels to Mgmt, built on [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md): the management endpoint (Mgmt calls the instance); the event push and the heartbeat (the instance tells Mgmt, without waiting); and instance requests (the instance calls Mgmt and waits for the answer, only for the actions Mgmt registers: f-003's domain records, f-007's Help, f-013's plan change and Paddle portal link, and the AI and voice calls of Mybizz's gateway (`mb-5-mgmt` f-079)). There is no other channel between Mgmt and an instance.
 2. **Management endpoint.** Mgmt calls the instance only at `/_/api/management/{action}`, with the instance's own management bearer token. A call with no token or a wrong token is refused and recorded; the endpoint is rate limited (f-009). It carries no credential: platform credentials reach the instance only through its settings file (decision 25).
 3. Each feature that Mgmt must reach registers its own actions with the endpoint; the endpoint itself provides `health`, `status`, `suspend` and `unsuspend`. Every call and its result are written to the audit trail (f-001) with the action name only.
 4. **Suspension.** `suspend` sets the instance's account state to suspended, which f-013 shows as its specification 1.6 and 1.8 set out; `unsuspend` clears it. The container keeps running and no data is changed.
 5. **Event push.** Each feature pushes its events to Mgmt through one function. The push never makes the user or the task wait: every event is written to an outbox first and sent in the background, and an event that cannot be sent is sent again with the next heartbeat, in order, until Mgmt accepts it. Events older than 7 days are dropped and counted in the heartbeat.
 6. Every event, heartbeat and instance request is authenticated by the instance's own event push token, by which Mgmt knows the instance. Mgmt keeps only its SHA-256 hash, because Mgmt only checks it; Mgmt keeps the management bearer token itself, because Mgmt sends it (`mb-5-mgmt-f-002-a`).
-7. No call, event, heartbeat or request carries a credential, a Vault value, a password, or personal data of a customer. A team member's personal data reaches Mgmt only where a feature names it: the Owners' emails (f-001) and the sender of a Help message (f-007). Mgmt is the controller of its records of its clients' contacts.
+7. No call, event, heartbeat or request carries a credential, a Vault value, a password, or personal data of a customer, with one exception: the content of a gateway request, which Mgmt passes to Groq or Amazon Polly and never stores or logs (`mb-5-mgmt` f-079 rule 3). A team member's personal data reaches Mgmt only where a feature names it: the Owners' emails (f-001) and the sender of a Help message (f-007). Mgmt is the controller of its records of its clients' contacts.
 8. **Heartbeat.** Every 15 minutes the instance sends its health; once per local day the heartbeat also carries the usage figures that features register. Mgmt never polls an instance.
-9. **Instance requests.** A request waits at most 10 seconds. When Mgmt cannot be reached or does not answer in time, the request fails with `mgmt_unavailable` and the feature that made it decides what the user sees (f-003 offers to try again; f-007 keeps the message in its own outbox). A request is never queued in `mgmt_outbox`.
+9. **Instance requests.** A request waits at most 10 seconds, or 30 for a gateway request. When Mgmt cannot be reached or does not answer in time, the request fails with `mgmt_unavailable` and the feature that made it decides what the user sees (f-003 offers to try again; f-007 keeps the message in its own outbox). A request is never queued in `mgmt_outbox`.
 10. **Error threshold.** A background task failure, and an unhandled error repeated 5 times within 15 minutes at the same place, are each pushed as one event; the same error is pushed again at most once an hour.
 
 ## Limits

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-023-specification"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-b0e6e24e"
 ---
 # shared-f-023 — Specification
@@ -58,7 +58,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.9 Limits and demo
 
-1. When the gateway returns `capped`, voice input falls back to typing in the same view and spoken answers to the device's voice, with a one-line notice; every other answer works.
+1. When the gateway returns `capped`, voice input falls back to typing in the same view and spoken answers to the device's voice, with a one-line notice (in a demo, that today's demo AI limit is reached); every other answer works.
 2. In demo mode each spoken answer first passes `check_rate("voice_demo:" + user_id, 10, 1 day)` (f-009); at the limit the answer is shown as text with the notice that today's demo voice limit is reached (f-014).
 3. Sample rows: WhatsUp is a team tool and answers from sample data while it is present (f-015).
 
