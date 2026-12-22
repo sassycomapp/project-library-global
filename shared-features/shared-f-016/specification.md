@@ -39,6 +39,8 @@ Rule numbers are those of `scope.md`.
 1. `import_contacts(file, mapping, marketing_consent)` is refused while f-012 `imports_paused()`; otherwise it runs as a background task: each row goes through `find_or_create_contact`; with `marketing_consent` false, new contacts get no marketing consent; the result reports created, matched and refused rows with the reason.
 2. `export_contacts(contact_ids or segment_id)` needs a fresh second factor (f-001 rule 15), writes a CSV to `exports/`, offered for 24 hours (f-008), and records the export in the audit trail.
 
+3. `register_import_columns(feature, columns, fn)` adds a product feature's columns to the import's mapping; `fn(contact, values)` runs for each imported row that fills them.
+
 ### 1.6 Leads
 
 1. `create_lead(contact, source, service_id, summary, urgency)` creates a lead at `new_enquiry` with `converted_to_contact_id` set in the same call ([[[default:shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation]]](C:/dev/project-library-global/shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation.md)). `name`, `email` and `phone` keep what the enquiry gave.
@@ -47,6 +49,8 @@ Rule numbers are those of `scope.md`.
 ### 1.7 Segments
 
 `preview_segment(rules, match)` returns the count and the first 50 contacts; `segment_contact_ids(segment_id)` returns the members at the time of use. The four built-in segments are created at first start with `segment_type` `prebuilt` and cannot be edited or deleted.
+
+`register_segment_condition(key, feature, label, fn)` adds a product feature's condition; `fn(value)` returns the matching contacts.
 
 ### 1.8 Personal data
 
