@@ -423,3 +423,23 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** `mb-5-mgmt` f-075; `adr-fair-use-limits`; the client service agreement.
 
 **Answer:** 2026-12-22. Yes, after 14 days' written notice.
+
+## 41. A chargeback
+
+**Question:** a client asks its bank to take back a payment. What happens to the client's service?
+
+**Recommended:** treat the chargeback as a failed payment: suspended on day 7, exit on day 37, restored by payment or by the chargeback's reversal.
+
+**Settles:** f-013; `mb-5-mgmt` f-076; the client terms.
+
+**Answer:** 2026-12-22. Treat as unpaid.
+
+## 42. Referral credits on a move to Enterprise
+
+**Question:** an annual client with unused referral credits moves to the Enterprise plan, which takes no part in referrals. What happens to the credits?
+
+**Recommended:** lost, the same rule as a move to the monthly plan; the client is told before it confirms.
+
+**Settles:** f-013; `mb-5-mgmt` f-076; the tiers model; the client service agreement.
+
+**Answer:** 2026-12-22. Credits are lost.

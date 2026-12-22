@@ -1,6 +1,6 @@
 ---
 title: "shared-f-013-tests"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-d4b8bbdb"
 ---
 # shared-f-013 — Acceptance tests
@@ -27,4 +27,6 @@ Shared by every product that uses f-013. Rule numbers are those of `scope.md`; g
 | f-013-AT-16 | An annual client with credits | Cancel | The credits are lost; no cash is paid | 12 | BR |
 | f-013-AT-17 | An annual Owner | Share to LinkedIn; switch on the badge and pop-up | The post and the share window carry the link and the discount line; the badge shows in the footer; the pop-up shows on the home page once per page load, and the browser holds no cookie, session or local storage entry for it | 13 | LG |
 | f-013-AT-18 | A client suspended for abuse | Open a team page and the public website | The team page says the account is suspended and to contact support; the public website shows "temporarily unavailable" at once | 5 | SC |
+| f-013-AT-20 | A paid client; a chargeback in the sandbox | Advance to day 7, then pay from the payment-needed page | The team sees the page; the payment restores the client at once | 4 | BR |
+| f-013-AT-21 | An annual client with 2 credits | Choose the Enterprise plan | The tab says 2 credits will be lost before confirming; after it, no discount stands | 12 | BR |
 | f-013-AT-19 | The tab, the kit, the payment-needed and unavailable pages | Open each in the five languages | Every text is in that language | — | LG |

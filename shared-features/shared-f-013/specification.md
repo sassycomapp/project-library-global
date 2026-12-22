@@ -27,14 +27,14 @@ Rule numbers are those of `scope.md`. The prices and terms are in [[[default:adr
 
 ### 1.3 Paddle's notifications to Mgmt
 
-Mgmt receives every Paddle notification at `/_/api/paddle`, checks its `Paddle-Signature` header against Paddle's notification secret (held in Mgmt's Vault), rejects and logs one that fails, and stores every accepted one as received in Mybizz's own R2 bucket, in `paddle/YYYY-MM/`, before acting. Mybizz's bucket is in Mybizz's own Cloudflare account and is used only by Mgmt.
+Mgmt receives every Paddle notification at `/_/api/paddle`, checks its `Paddle-Signature` header against Paddle's notification secret (held in Mgmt's Vault), rejects and logs one that fails, and stores every accepted one as received in Mybizz's own R2 bucket, in `paddle/YYYY-MM/`, before answering and acting. Mybizz's bucket is in Mybizz's own Cloudflare account and is used only by Mgmt.
 
 | Paddle notification | What Mgmt does |
 |---|---|
 | `subscription.activated` | Records the client's Paddle customer and subscription in the client registry and sets it active; provisioning starts ([[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)) |
 | `subscription.updated` | Records the new plan. A move to an Enterprise price starts Move to Enterprise at the time the Owner chose; a move away from it starts Move to shared at the end of the paid period ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 12) |
 | `transaction.completed` | Records the payment and `paid_until`. A payment suspension is lifted (1.6). A referred client's first annual payment confirms its referral; a renewal carrying referral credits marks them used (1.5) |
-| `adjustment.created` (a refund) | A refund of a referred client's first annual payment returns its referral to pending (1.5) |
+| `adjustment.created`, `adjustment.updated` | An approved refund or chargeback of a referred client's first annual payment returns its referral to pending (1.5), and a chargeback's reversal confirms it again; an approved chargeback also counts as a failed payment, and its reversal clears it (1.6) |
 | `transaction.payment_failed` | Records `payment_failed_at`, the date of the first failed payment, if not already set |
 | `subscription.past_due` | Recorded only; 1.6 runs from `payment_failed_at` |
 | `subscription.canceled` | A cancellation by the client takes effect at the end of the paid period and starts the exit (`mb-5-mgmt` f-071); one after unpaid renewals leaves 1.6 to continue |
@@ -44,14 +44,14 @@ After every change, Mgmt writes the `plan_summary` row through the management en
 ### 1.4 Changing the plan
 
 1. The Owner picks the new plan on the tab; `change_plan` checks the fresh second factor and sends the instance request `change_plan` to Mgmt (f-012).
-2. Monthly to annual, and to Enterprise: Mgmt changes the Paddle subscription's price at once, Paddle crediting the unused part of the paid period (`proration_billing_mode` `prorated_immediately`); the Enterprise move follows at a time the Owner chooses on the tab.
-3. Annual to monthly, and away from Enterprise: Paddle has no scheduled price change (its `scheduled_change` covers only pause, cancel and resume), so Mgmt keeps the request and changes the subscription's price itself when the paid period ends, before Paddle bills the renewal.
+2. Monthly to annual, and to Enterprise (except Enterprise annual to Enterprise monthly): Mgmt changes the Paddle subscription's price at once, Paddle crediting the unused part of the paid period (`proration_billing_mode` `prorated_immediately`); the Enterprise move follows at a time the Owner chooses on the tab.
+3. Every other change, such as annual to monthly or away from Enterprise: Paddle has no scheduled price change (its `scheduled_change` covers only pause, cancel and resume), so Mgmt keeps the request and changes the subscription's price itself when the paid period ends, before Paddle bills the renewal.
 4. The tab shows the change as requested (`requested_change`) until Paddle's `subscription.updated` reaches Mgmt and Mgmt writes the new `plan_summary`.
 
 ### 1.5 Referral credits
 
-- **Codes and links.** Mgmt gives every annual client of a platform application a referral code and the link `https://mybizz.live/r/{code}`, which opens Mybizz's registration with the code filled in. The registration form tells a new client that the referring client will see its business name and whether it has subscribed.
-- **States**, one row per referral in Mgmt's `referrals` table: `pending` (registered with the code, no annual payment yet), `confirmed` (first annual payment completed: one credit), `used` (taken off a renewal), `void` (the referred client left while pending). A refund of the first annual payment returns a referral to `pending`; a referred client that moves from monthly to annual confirms it at its first annual payment.
+- **Codes and links.** Mgmt gives every annual client of a platform application a referral code and the link `https://mybizz.live/r/{code}`, which opens Mybizz's registration with the code filled in. A code is accepted only while its client is on the annual plan. The registration form tells a new client that the referring client will see its business name and whether it has subscribed.
+- **States**, one row per referral in Mgmt's `referrals` table: `pending` (registered with the code, no annual payment yet), `confirmed` (first annual payment completed: one credit), `used` (taken off a renewal), `void` (the referred client left while pending, or the referring client left or moved to the monthly or Enterprise plan before the credit was used). A refund or chargeback of the first annual payment returns a referral to `pending`, and a chargeback's reversal confirms it again; a referred client that moves from monthly to annual confirms it at its first annual payment.
 - **At renewal:** at most 5 credits; confirmed credits beyond 5 stand in reserve, replace a credit a refund returns to pending, and carry forward.
 - **The discount in Paddle.** After every change to a client's confirmed credits, Mgmt sets one flat discount on the referring client's Paddle subscription, in its currency, for the next billing period only: the credits to be used times the monthly price. When the renewal completes, Mgmt marks them `used`.
 
@@ -68,18 +68,20 @@ Mgmt counts the days from `payment_failed_at`; Paddle's payment recovery retries
 | 37 | Mgmt cancels the Paddle subscription if Paddle has not, and starts the client exit (`mb-5-mgmt` f-071) |
 
 - The nightly copy to the client's bucket (f-008) and the heartbeat (f-012) run throughout, so the client's data is never withheld.
+- A chargeback counts as a failed payment from the day Paddle reports it (decision 41): the same days run, and "Manage payment" opens a Paddle checkout for the amount.
 - Billing is in advance, so no unpaid balance is carried forward; the most Mybizz can lose on one client is the hosting of those 37 days, about £7.
 
 ### 1.7 The Plan and billing tab
 
 1. Shows the plan, the next renewal date and, on the annual plan, the mock-up of the next renewal from `plan_summary`: the lines and total exactly as stored (Paddle's display text, before tax); below the total, each pending referral by business name, the confirmed referrals in reserve, and the referral link.
-2. On the monthly plan of a platform application it shows the annual plan's offer and the button to change; on Mybizz-FDA it shows the monthly plan only.
-3. "Manage payment and invoices" asks Mgmt for a Paddle customer portal link (instance request `portal_link`) and opens it in a new tab.
-4. The referral kit (rule 13), on the annual plan only: the link with a copy button; a post for LinkedIn, Facebook, X and WhatsApp, copied and opened in the platform's own share window as the blog's Share panel does (f-030); and the three switches `referral_banner_in_emails` (f-018 adds the banner to campaign emails, sequences and broadcasts), `referral_badge_on` (f-027's footer badge) and `referral_popup_on` (shown on the home page only, once per page load, with nothing stored on the visitor's device, since remembering a marketing pop-up is not strictly necessary storage under PECR regulation 6), all in `business_profile` (f-004) and False by default. The posts, banner, badge and pop-up ship in the release in the five languages.
+2. Before a change that loses referral credits is confirmed, the tab says how many are lost.
+3. On the monthly plan of a platform application it shows the annual plan's offer and the button to change; on Mybizz-FDA it shows the monthly plan only.
+4. "Manage payment and invoices" asks Mgmt for a Paddle customer portal link (instance request `portal_link`) and opens it in a new tab.
+5. The referral kit (rule 13), on the annual plan only: the link with a copy button; a post for LinkedIn, Facebook, X and WhatsApp, copied and opened in the platform's own share window as the blog's Share panel does (f-030); and the three switches `referral_banner_in_emails` (f-018 adds the banner to campaign emails, sequences and broadcasts), `referral_badge_on` (f-027's footer badge) and `referral_popup_on` (shown on the home page only, once per page load, with nothing stored on the visitor's device, since remembering a marketing pop-up is not strictly necessary storage under PECR regulation 6), all in `business_profile` (f-004) and False by default. The posts, banner, badge and pop-up ship in the release in the five languages.
 
 ### 1.8 The suspended pages
 
-1. While `account_state` is suspended, every team page is replaced by one page. With reason `payment` it says "Payment is needed to continue", with the date the business will be closed to customers (day 31) and the exit date (day 37); an Owner sees "Manage payment" (1.7 step 3) and other team members are told to ask an Owner. With reason `exit` it says "This account is closing. Your data is copied into your business's own Cloudflare storage". With any other reason (the abuse and fair-use Suspend of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)) it says "This account is suspended; contact support@mybizz.live".
+1. While `account_state` is suspended, every team page is replaced by one page. With reason `payment` it says "Payment is needed to continue", with the date the business will be closed to customers (day 31) and the exit date (day 37); an Owner sees "Manage payment" (1.7 step 4) and other team members are told to ask an Owner. With reason `exit` it says "This account is closing. Your data is copied into your business's own Cloudflare storage". With any other reason (the abuse and fair-use Suspend of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)) it says "This account is suspended; contact support@mybizz.live".
 2. Settings, the Help button (f-007) and the data export (f-008) stay open to Owners.
 3. While `public` is `closed`, the public website and the customer portal show "temporarily unavailable", with no mention of the reason. A suspension for abuse or fair use is always `closed`, so a harmful site goes dark at once.
 
@@ -88,7 +90,7 @@ Mgmt counts the days from `payment_failed_at`; Paddle's payment recovery retries
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
 | `get_plan_summary` | Owner | — | The `plan_summary` row | `not_allowed` |
-| `change_plan` | Owner, fresh second factor | `plan`, `move_at` (Enterprise only) | — | `not_allowed`, `fresh_second_factor_needed`, `plan_not_offered`, `mgmt_unavailable`, `demo_read_only` |
+| `change_plan` | Owner, fresh second factor | `plan`, `move_at` (Enterprise only) | — | `not_allowed`, `fresh_second_factor_needed`, `plan_not_offered`, `not_active`, `payment_failed`, `mgmt_unavailable`, `demo_read_only` |
 | `get_portal_link` | Owner | — | A Paddle customer portal link | `not_allowed`, `mgmt_unavailable` |
 | `get_referral_kit` | Owner | `platform` | The post text and share link | `not_allowed`, `not_annual` |
 

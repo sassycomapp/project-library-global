@@ -1,6 +1,6 @@
 ---
 title: "GLOSSARY"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-eadd0899"
 ---
 # Mybizz — Common Glossary
@@ -288,7 +288,7 @@ Paddle, in its role for Mybizz: it bills each client, takes the payment, issues 
 _Avoid_: payment processor, gateway (the gateways take the clients' customers' card payments), billing provider.
 
 **Referral**:
-The fact that a new client registered through a referring annual client's link or code, recorded by the management app as one row in one of four states: pending — registered, no annual payment yet, or on the monthly plan; confirmed — the referred client's first annual payment has completed, which makes one credit; used — the credit has been taken off a renewal of the referring client; void — the referred client left Mybizz while pending. A refund of the first annual payment returns the referral to pending; a client that moves from the monthly plan to the annual plan confirms its referral at the first annual payment.
+The fact that a new client registered through a referring annual client's link or code, recorded by the management app as one row in one of four states: pending — registered, no annual payment yet, or on the monthly plan; confirmed — the referred client's first annual payment has completed, which makes one credit; used — the credit has been taken off a renewal of the referring client; void — the referred client left Mybizz while pending, or the referring client lost the credit by leaving or by moving to the monthly or Enterprise plan. A refund of the first annual payment returns the referral to pending; a client that moves from the monthly plan to the annual plan confirms its referral at the first annual payment.
 _Avoid_: affiliate, invite, code (alone, for the whole referral).
 
 **Referral credit**:

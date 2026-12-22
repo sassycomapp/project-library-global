@@ -1,7 +1,7 @@
 ---
 title: "adr-tiers-model"
 doc-id: "mb-beb7c182"
-updated: "2026-12-17"
+updated: "2026-12-22"
 ---
 # Tiers Model
 Status: Accepted
@@ -58,7 +58,7 @@ Mybizz prices are set in pounds sterling (GBP) only, before tax. The annual pric
 - An annual client that refers a new client earns one credit when the new client's first annual payment completes. Until then the referral is pending.
 - Each credit takes one month's price off the referring client's next annual renewal, at most 5 credits per renewal. The referring client then still pays more than its yearly cost to Mybizz: the container, usage and a share of the database, about £293 a year.
 - Credits beyond 5 stand in reserve, replace any credit lost to a refund, and carry forward to the next renewal.
-- A credit is never paid out in cash. A client that leaves, or moves to the monthly plan, loses its credits.
+- A credit is never paid out in cash. A client that leaves, or moves to the monthly or Enterprise plan, loses its credits.
 - A referred client gets the same offer: on the annual plan it has its own referral code and earns its own credits.
 - Mybizz gives each annual client a referral kit to share: its referral link, ready-made social posts, an email banner, and an optional badge and pop-up for its own website. Every kit item says that the client gains a discount when someone joins.
 - How credits are recorded, applied and shown is in [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 4.1.
