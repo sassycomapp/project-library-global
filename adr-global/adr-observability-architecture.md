@@ -1,7 +1,7 @@
 ---
 title: "adr-observability-architecture"
 doc-id: "mb-d5da852f"
-updated: "2026-12-16"
+updated: "2026-12-22"
 ---
 # `observability-architecture` ADR — Observability Architecture
 
@@ -61,7 +61,7 @@ Each client instance pushes a heartbeat to mb-5-mgmt on a schedule, without bloc
 
 ### Watching the Watcher
 
-mb-5-mgmt is itself the monitoring layer, so its own failure would go unnoticed. mb-5-mgmt publishes a status endpoint that reports a fault when mb-5-mgmt fails or when any active client's heartbeat is more than 30 minutes old; suspended and exited clients are excluded. One UptimeRobot check calls the endpoint every 5 minutes and emails the developer on a fault. Client instances keep running while mb-5-mgmt is down.
+mb-5-mgmt is itself the monitoring layer, so its own failure would go unnoticed. mb-5-mgmt publishes a status endpoint that reports a fault when mb-5-mgmt fails or when any active client's heartbeat is more than 30 minutes old; suspended and exited clients are excluded, as is a client whose heartbeat alert has been marked handled, until that alert closes and reopens. One UptimeRobot check calls the endpoint every 5 minutes and emails the developer on a fault. Client instances keep running while mb-5-mgmt is down.
 
 ---
 

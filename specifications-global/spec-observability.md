@@ -1,7 +1,7 @@
 ---
 title: "spec-observability"
 doc-id: "mb-3d23160a"
-updated: "2026-12-17"
+updated: "2026-12-22"
 ---
 # Observability Requirements
 
@@ -85,6 +85,6 @@ The management application (Mgmt) runs these checks for every client instance an
 | Client's Cloudflare storage | Cloudflare API, in the client's account | Daily | Notice at 8 GB | Client |
 | Domain and certificate | DNS and the client's website | Daily | Not resolving, certificate invalid, or registration expiring within 30 days | Client and developer |
 | Nightly copy | The client's R2 bucket | Daily | Missing, out of date or implausibly small | Developer |
-| Restore drill | The test client instance | Monthly | Row counts differ from the source | Developer |
+| Restore drill | A scratch instance on the client's own server | Monthly | Row counts differ from the copy's manifest | Developer |
 
-**The status endpoint.** The management application publishes a status endpoint that reports a fault when the application fails or when any heartbeat check fails. One UptimeRobot check calls it every 5 minutes and emails the developer on a fault.
+**The status endpoint.** The management application publishes a status endpoint that reports a fault when the application fails or when any heartbeat check fails whose alert has not been marked handled. One UptimeRobot check calls it every 5 minutes and emails the developer on a fault.

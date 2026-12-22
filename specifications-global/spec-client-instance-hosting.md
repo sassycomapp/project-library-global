@@ -150,7 +150,7 @@ Mgmt raises the service to each stage through Ubicloud's API in the next mainten
 ### The provisioning runner
 
 - A small Python service, the provisioning runner, runs on every application server and connects out to Mgmt through Anvil Uplink. No inbound port is opened for it.
-- The runner exposes only these functions to Mgmt: create instance, release instance, resize container, suspend instance, resume instance (the whole site, or the management endpoint only), remove instance, update settings (write the settings file and restart the container), approve domain, set database connection limit, refresh test copy, and report server health (each container's memory and data transfer, and the server's disk).
+- The runner exposes only these functions to Mgmt: create instance, release instance, resize container, suspend instance, resume instance (the whole site, or the management endpoint only), remove instance, update settings (write the settings file and restart the container), approve domain, set database connection limit, refresh test copy, run restore drill, and report server health (each container's memory and data transfer, and the server's disk).
 - Each function uses fixed commands with checked arguments; the runner never runs free-form commands.
 - Each server's Uplink key and the provisioning database role's password are held on the server, readable only by the system administrator account, and in Mgmt's Vault ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)).
 
@@ -198,7 +198,7 @@ A client leaves when its subscription ends: at the end of the paid period after 
 
 - Every client's data is copied to the client's own R2 bucket every night, outside Hetzner and Ubicloud. Each copy is locked for its whole retention period, so no key can delete or overwrite it ([[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md)).
 - **Backup check:** Mgmt checks every day that each client's nightly copy arrived, with the right date and a plausible size.
-- **Restore drill:** once a month, the test client instance restores one client's nightly copy into a scratch database, compares its row counts with the source, deletes the scratch database and reports the result to Mgmt.
+- **Restore drill:** once a month, a scratch instance on the client's own server restores that client's latest nightly copy into a scratch database in Mybizz's database service, its row counts are compared with the copy's manifest, and the scratch instance and database are removed (`mb-5-mgmt` f-073).
 - **Spare place:** every project keeps at least 2 free places on its servers, so a container can always be recreated at once.
 - **Uptime check:** UptimeRobot checks Mgmt's status endpoint every 5 minutes and emails the developer on a fault ([[[default:adr-global/adr-observability-architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md)).
 

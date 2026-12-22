@@ -66,7 +66,6 @@ Master_template's server modules call this endpoint when key events occur. The c
 **Authentication:** Each client instance includes its own event push token, held as f-002 sets out ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1). mb-5-mgmt keeps the token's SHA-256 hash, checks each call against it, and knows the instance by it.
 
 **Events pushed:**
-- Payment success / failure in the client's own payment gateway
 - Background task failure
 - Unhandled exception (error threshold, [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) section 1.4)
 - Vault access (every occurrence)
@@ -110,7 +109,7 @@ mb-5-mgmt reaches the platform through these keys, held in its Vault ([[[default
 | Client count | Daily | The database stages of [[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md): 16 GiB at client 60 and 32 GiB at client 130. At client 20 mb-5-mgmt messages the developer to engage part-time support, after buying employers' liability insurance. At client 25 mb-5-mgmt reminds the developer to raise the insurance covers ([[[default:adr-global/adr-business-insurance]]](C:/dev/project-library-global/adr-global/adr-business-insurance.md)) |
 | Fair-use limits | Continuous, and daily for sizes and monthly totals | Each limit of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) measured and enforced |
 | Backup check | Daily | Each client's nightly copy checked for arrival, date and size |
-| Restore drill | Monthly | Scheduled on the test client instance; the result is reported back |
+| Restore drill | Monthly | One client's nightly copy restored by a scratch instance on its own server into a scratch database and compared (`mb-5-mgmt` f-073) |
 | Domain and certificate check | Daily | Each client domain checked for resolution, certificate validity and registration expiry; the client is warned 30 days before expiry |
 | Image findings | On each scan report | The 14-day countdown on each high or critical finding, with messages on days 7 and 10 ([[[default:adr-global/adr-dependency-update-model\|Dependency Update Model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md)) |
 | Access key expiry | Daily | Rotation instructions sent 14 days before each Hetzner, Ubicloud or Uplink key expires |
@@ -127,7 +126,7 @@ mb-5-mgmt reaches the platform through these keys, held in its Vault ([[[default
 
 ### Status endpoint
 
-mb-5-mgmt publishes a status endpoint that reports a fault when mb-5-mgmt itself fails or when any heartbeat check fails. UptimeRobot checks it every 5 minutes and emails the developer, so a stopped mb-5-mgmt is noticed even though it is the system that does the noticing ([[[default:adr-global/adr-observability-architecture|Observability Architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md)).
+mb-5-mgmt publishes a status endpoint that reports a fault when mb-5-mgmt itself fails or when any heartbeat check fails whose alert has not been marked handled. UptimeRobot checks it every 5 minutes and emails the developer, so a stopped mb-5-mgmt is noticed even though it is the system that does the noticing ([[[default:adr-global/adr-observability-architecture|Observability Architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md)).
 
 ### Incident record
 

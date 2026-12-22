@@ -134,7 +134,7 @@ Test runs on the local Anvil App Server need no backup: they start from an empty
 ### Backup Checks
 
 - **Daily:** Mgmt checks that each client's nightly copy arrived, with the right date and a plausible size.
-- **Monthly:** the restore drill. The test client instance restores one client's nightly copy into a scratch database, compares its row counts with the source, deletes the scratch database and reports the result to Mgmt.
+- **Monthly:** the restore drill. A scratch instance on the client's own server restores that client's latest nightly copy into a scratch database in Mybizz's database service, its row counts are compared with the copy's manifest, and the scratch instance and database are removed (`mb-5-mgmt` f-073).
 - Each client's backup copies sit under `backups/` in its R2 bucket, and each copy is locked for its whole retention period: a daily copy (`backups/daily/`, the last 7 kept) for 7 days, and a weekly copy (`backups/weekly/`, the last 4 kept) for 28 days. No key, Mybizz's included, can delete or overwrite a copy while it is locked.
 
 ### Backup Method

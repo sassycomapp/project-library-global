@@ -28,7 +28,7 @@ Registered by other features (each in its own specification): `create_owner_acco
 ### 1.2 The event push
 
 1. `push_event(kind, data)` checks that `data` holds no value of the never-logged list (f-009 rule 4), writes a `mgmt_outbox` row and launches `send_outbox` as a background task; it returns at once.
-2. `send_outbox` sends the waiting rows oldest first to Mgmt's `POST /_/api/events/receive`, with `Authorization: Bearer` and the `event_push_token`, 10 s timeout. A row is deleted when Mgmt answers 200; on any other answer it stops, records the attempt, and leaves the rest for the next heartbeat.
+2. `send_outbox` sends the waiting rows oldest first to Mgmt's `POST /_/api/events/receive`, with `Authorization: Bearer` and the `event_push_token`, a JSON body of `kind`, `data` and `occurred_at`, 10 s timeout. A row is deleted when Mgmt answers 200; on any other answer it stops, records the attempt, and leaves the rest for the next heartbeat.
 3. The heartbeat calls `send_outbox` first. Rows older than 7 days are deleted and their number is carried in the next heartbeat as `events_dropped`.
 
 ### 1.3 Instance requests

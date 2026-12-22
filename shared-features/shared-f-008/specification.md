@@ -54,6 +54,9 @@ Registered moves:
 1. Mgmt calls `pre_release_backup` through the management endpoint (f-012) before a release reaches the instance; it writes a copy as 1.2 step 2 and returns its manifest.
 2. Mgmt calls `restore_from_backup(copy, tables)`; the instance checks the copy's manifest, empties each chosen table and loads it from the copy in one background task (for `files`, only the rows not of `kind` `image`, which stay as they are), compares row counts with the manifest, applies again every erasure made since the copy (f-009 `reapply_erasures`), writes `data_restored` to the audit trail, and notifies the Owner.
 
+3. `backup_status`, called by Mgmt daily, returns the latest daily copy's date, its manifest's table row counts and file sizes, and the business's local date.
+4. `restore_drill` runs only where the `restore_drill` platform setting is on, and otherwise refuses `not_drill`. It loads the latest daily copy into the empty scratch database, image rows of `files` included, and returns each table's manifest count and loaded count; it sends, records and erases nothing. While the setting is on, scheduled tasks do nothing and `r2_service` refuses every write and delete.
+
 ### 1.4 History view and export
 
 1. `list_history(kind, start, end, cursor)` lists the bucket's objects of one kind (`audit`, `financial_audit`, `webhooks`, `backups`) for the period and returns their rows, 50 at a time, read from the bucket.
@@ -68,7 +71,9 @@ Registered moves:
 | `start_export` | Owner, fresh second factor (f-001 rule 15) | — | The export's id | `not_allowed`, `fresh_second_factor_needed`, `export_running`, `demo_read_only` |
 | `get_export_link` | Owner | `export` | A signed address valid 24 hours | `not_allowed`, `not_ready`, `expired` |
 
-Called by Mgmt through the management endpoint (f-012): `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check`.
+Called by Mgmt through the management endpoint (f-012): `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check`, `backup_status`.
+
+Called by the server's runner, inside the server, on a restore drill's scratch instance: `restore_drill`.
 
 Server-only functions:
 

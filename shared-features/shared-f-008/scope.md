@@ -1,6 +1,6 @@
 ---
 title: "shared-f-008-scope"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-e89a0d33"
 ---
 # shared-f-008 — Scope
@@ -24,7 +24,7 @@ f-008 has no parts.
 
 3. Every night, at 01:00 by the business's time zone, the instance copies every data table, with its media files except the media library's images (f-029 rule 4, decision 33), to `backups/daily/`; the copy made on Sunday is also written to `backups/weekly/`. The last 7 daily and 4 weekly copies are kept, each locked for its retention period (7 and 28 days), so no key, Mybizz's included, can delete or overwrite it.
 4. A copy is also made before each release (`mb-5-mgmt` f-072), kept as a daily copy.
-5. Each copy carries a manifest of its tables and row counts. Mgmt checks every day that the night's copy arrived, with the right date and a plausible size, and the restore drill runs monthly on the test client instance (`mb-5-mgmt` f-073; [[[default:specifications-global/spec-observability]]](C:/dev/project-library-global/specifications-global/spec-observability.md) section 4).
+5. Each copy carries a manifest of its tables and row counts. Mgmt checks every day that the night's copy arrived, with the right date and a plausible size, and a monthly restore drill loads one client's copy into a scratch instance on its own server (`mb-5-mgmt` f-073; [[[default:specifications-global/spec-observability]]](C:/dev/project-library-global/specifications-global/spec-observability.md) section 4).
 6. A restore is done by Mybizz at the Owner's request through Help (f-007): Mybizz chooses the copy and the tables, the instance restores them, and the Owner is told when it is done. A restore is recorded in the audit trail.
 
 ### History outside the tables

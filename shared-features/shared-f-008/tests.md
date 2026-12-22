@@ -1,6 +1,6 @@
 ---
 title: "shared-f-008-tests"
-updated: "2026-12-17"
+updated: "2026-12-22"
 doc-id: "mb-7a68ba95"
 ---
 # shared-f-008 — Acceptance tests
@@ -28,3 +28,4 @@ Shared by every product that uses f-008. Rule numbers are those of `scope.md`; g
 | f-008-AT-17 | The test client instance | Mgmt calls `exit_export` | `exports/exit-{date}/` holds every table as CSV, the emails and attachments, the accounting export, `encryption_key` and the decrypted Vault | 11 | DM |
 | f-008-AT-18 | The Data tab | Open it in each of the five languages | Every label and message is in that language | — | LG |
 | f-008-AT-19 | Audit history in the bucket 2 years and 1 day old, and a Stripe payload 6 years old | The nightly run | The audit objects are deleted; the payload stays | 7, 8 | BR |
+| f-008-AT-20 | A scratch instance with `restore_drill` on, and a live instance | Call `restore_drill` on each; let an hour pass on the scratch instance | The scratch counts match the manifest and nothing is sent or written to the bucket; the live call is refused with `not_drill` | 5 | SC |
