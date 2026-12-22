@@ -28,4 +28,3 @@ Shared by every product that uses f-014. Rule numbers are those of `scope.md`; g
 | f-014-AT-17 | A demo app at its daily AI cap | A new demo user makes an AI request | Refused with the demo AI-limit message | 6 | BR |
 | f-014-AT-18 | The sign-in page | Read it | The notice says the address is used only for the demo, deleted from the demo nightly, kept with a Help message for 30 days after its last reply and never used for marketing, and links to `mybizz.live`'s privacy policy | 4 | LG |
 | f-014-AT-19 | The sign-in page, banner and role switcher | Open each in the five languages | Every text is in that language | — | LG |
-| f-014-AT-20 | Mybizz's own Mybizz-FDA instance | Send an enquiry from `mybizz.live` and read the privacy policy linked there | The enquiry is in Mybizz's instance and the policy names Mybizz as controller | 12 | SC |

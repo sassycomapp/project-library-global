@@ -35,7 +35,7 @@ One part: rules 1 to 14.
 
 ### Segments
 
-13. A segment is a saved set of rules over tags, status, lifecycle stage, source, total spent, number of bookings or orders, the last booking or order date and any condition a product feature registers (for example membership status), combined by "all of" or "any of". Four are built in: New leads (leads added in the last 30 days), Active customers, Inactive customers (`at_risk` or `lost`) and High value (the top tenth by total spent). A segment's members are worked out each time it is used; its count is refreshed nightly.
+13. A segment is a saved set of rules over tags, status, lifecycle stage, source, total spent, number of bookings or orders and the last booking or order date, combined by "all of" or "any of". Four are built in: New leads (leads added in the last 30 days), Active customers, Inactive customers (`at_risk` or `lost`) and High value (the top tenth by total spent). A segment's members are worked out each time it is used; its count is refreshed nightly.
 14. Segments are used by marketing email (f-019) and by any product feature that prices or targets by segment.
 
 ## Limits

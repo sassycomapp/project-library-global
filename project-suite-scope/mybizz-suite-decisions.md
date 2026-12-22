@@ -463,13 +463,3 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-014; f-022; `mb-5-mgmt` f-079.
 
 **Answer:** 2026-12-22. 50 pence a day.
-
-## 45. Feature descriptions outside the feature folders
-
-**Question:** the done test says no other document describes a feature. The product concept and architecture documents still describe shared features in full. Are those descriptions replaced by pointers, keeping only what is true of the one product?
-
-**Recommended:** yes, in every document, concepts included, so that one fact has one home.
-
-**Settles:** `docstd-feature-scoping` done test 5; the concept and architecture documents of the four products.
-
-**Answer:** 2026-12-22. Pointers everywhere.

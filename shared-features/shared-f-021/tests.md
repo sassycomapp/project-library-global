@@ -28,5 +28,3 @@ Shared by every product that uses f-021. Rule numbers are those of `scope.md`; g
 | f-021-AT-17 | Runs of a rule | Open the rule's runs as the Owner, and as Staff | The Owner sees each run with its result; Staff are refused | 15 | SC |
 | f-021-AT-18 | A contact with tasks and runs | Erase the person (f-009) | The contact's tasks and runs are gone | 16 | SC |
 | f-021-AT-19 | The task and rule screens | Open them in the five languages | Every text is in that language | 17 | LG |
-| f-021-AT-20 | A new task | Save it with contact, lead, assignee, due date and time and notes, then complete it | All are held; it is open until completed and the completion time is recorded | 6 | LG |
-| f-021-AT-21 | An automation rule and a feature that creates tasks | Create a task by hand, by the rule, by the feature and by voice (f-023) | Each task records its source | 7 | IN |
