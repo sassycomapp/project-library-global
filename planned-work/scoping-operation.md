@@ -135,7 +135,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-077 | Platform notifications and settings pushed to instances | `mb-5-mgmt-f-077` | scoped 2026-12-22 |
 | f-078 | Support tickets and feedback | `mb-5-mgmt-f-078` | scoped 2026-12-22 |
 | f-079 | AI and voice gateway | `mb-5-mgmt-f-079` | scoped 2026-12-22 |
-| f-080 | Audit record, incident record and messages to the developer | `mb-5-mgmt-f-080` | pending |
+| f-080 | Audit record, incident record and messages to the developer | `mb-5-mgmt-f-080` | scoped 2026-12-22 |
 | f-081 | Company operations | `mb-5-mgmt-f-081` | pending |
 
 ## 6. Open issues
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-061 (2026-12-19), f-062 to f-069 (2026-12-20), with decision 38 (gift cards never expire), f-070 (2026-12-22), f-071 (2026-12-22), with decision 39 (a leaving client is removed 14 days after its checked export); f-072 (2026-12-22); f-073 (2026-12-22); f-074 (2026-12-22); f-075 (2026-12-22); f-076 (2026-12-22); f-077 (2026-12-22); f-078 (2026-12-22); f-079 (2026-12-22); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-061 (2026-12-19), f-062 to f-069 (2026-12-20), with decision 38 (gift cards never expire), f-070 (2026-12-22), f-071 (2026-12-22), with decision 39 (a leaving client is removed 14 days after its checked export); f-072 (2026-12-22); f-073 (2026-12-22); f-074 (2026-12-22); f-075 (2026-12-22); f-076 (2026-12-22); f-077 (2026-12-22); f-078 (2026-12-22); f-079 (2026-12-22); f-080 (2026-12-22); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-080 Audit record, incident record and messages to the developer, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-081 Company operations, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

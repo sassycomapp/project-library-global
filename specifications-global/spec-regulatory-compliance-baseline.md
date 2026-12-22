@@ -57,6 +57,7 @@ SAQ A also requires that the payment page cannot be tampered with by scripts: ca
 | Transactions, invoices and credit notes | 10 years in every country, meeting the longest requirement among the suite's markets (France, Italy); decision 34 |
 | Financial audit log and exchange rates | Never deleted while the instance exists |
 | Audit logs | 2 years |
+| Security incident records in Mgmt, once closed | 6 years (`mb-5-mgmt` f-080) |
 | Cookie consent records | 2 years |
 | Acceptance records of the Terms and Conditions and the Privacy Policy | 7 years |
 | Email logs | 90 days |

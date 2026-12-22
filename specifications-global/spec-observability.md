@@ -80,7 +80,7 @@ The management application (Mgmt) runs these checks for every client instance an
 | Heartbeat age | Each instance's heartbeat | Continuous | More than 30 minutes old, for an active client | Status endpoint reports a fault |
 | Container memory | The provisioning runner's server report | On each alert | 80% of the container's memory | Container resize, or a message at 2 GiB; for an Enterprise client's fixed 8 GiB container, a message ([[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md)) |
 | Database size | Heartbeat | Every 15 minutes | Warning at 1 GiB; hard limit at 2 GiB | Client and developer ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)) |
-| AI and voice spend | Heartbeat | Every 15 minutes | Warning at £5.60; stop at £16.80 a month | Client and developer |
+| AI and voice spend | Mgmt's AI and voice gateway (`mb-5-mgmt` f-079) | Every 15 minutes | Warning at £5.60; stop at £16.80 a month | Client and developer |
 | Data transfer | The provisioning runner's server report | Every 15 minutes | Warning at 150 GB; limit 500 GB a month | Client and developer |
 | Email volume | Each instance's daily usage figures | Daily | The limits of `adr-fair-use-limits` | Client and developer |
 | Email reputation | Amazon SES | Every 15 minutes | A reputation finding; sending paused | Client and developer |
@@ -89,4 +89,4 @@ The management application (Mgmt) runs these checks for every client instance an
 | Nightly copy | The client's R2 bucket | Daily | Missing, out of date or implausibly small | Developer |
 | Restore drill | A scratch instance on the client's own server | Monthly | Row counts differ from the copy's manifest | Developer |
 
-**The status endpoint.** The management application publishes a status endpoint that reports a fault when the application fails or when any heartbeat check fails whose alert has not been marked handled. One UptimeRobot check calls it every 5 minutes and emails the developer on a fault.
+**The status endpoint.** The management application publishes a status endpoint that reports a fault when the application fails when any heartbeat check fails whose alert has not been marked handled, or when an immediate message to the developer has been unsent for 30 minutes. One UptimeRobot check calls it every 5 minutes and emails the developer on a fault.

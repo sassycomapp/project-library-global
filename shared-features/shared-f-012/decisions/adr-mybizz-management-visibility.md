@@ -128,14 +128,9 @@ mb-5-mgmt reaches the platform through these keys, held in its Vault ([[[default
 
 mb-5-mgmt publishes a status endpoint that reports a fault when mb-5-mgmt itself fails or when any heartbeat check fails whose alert has not been marked handled. UptimeRobot checks it every 5 minutes and emails the developer, so a stopped mb-5-mgmt is noticed even though it is the system that does the noticing ([[[default:adr-global/adr-observability-architecture|Observability Architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md)).
 
-### Incident record
+### Audit record, incidents and messages
 
-Each security incident is recorded in mb-5-mgmt with its timeline: detected, contained, insurer called, Information Commissioner's Office reported (within 72 hours of a personal data breach), clients notified. The incident response plan of each project sets the order of these steps.
-
-### Audit record and messages
-
-- Every automatic action, every warning and every limit reached is written to mb-5-mgmt's audit record, with the client, the trigger, the action and the time.
-- The developer receives one daily summary of routine actions, including Mybizz-Live Ltd's monthly income and costs read from FreeAgent, and an immediate message for anything that needs his decision.
+Mgmt writes its audit record, records each security incident with its timeline and tells the developer by a daily summary and immediate messages: [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-080/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-080/specification.md).
 
 ---
 
