@@ -138,9 +138,9 @@ Mgmt raises the service to each stage through Ubicloud's API in the next mainten
 4. The full test suite passes on the release image.
 5. The test client instance moves to the release image and passes its smoke test.
 6. Mgmt's **Release** action, through each server's provisioning runner, moves every client container to the release image. Each container restarts on it; its App Server adds the release's new tables and columns to the client's database as it starts.
-7. **Staged rollout:** every release goes to the test client instance, then to 10% of clients, then to all clients. Each stage passes its health check before the next starts. A failed health check rolls that stage back automatically ([[[default:adr-global/adr-dependency-update-model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md)).
+7. **Staged rollout:** every release goes to the test client instance, then to 10% of clients, then to all clients. Each stage passes its health check before the next starts. A failed health check rolls every moved instance back automatically ([[[default:adr-global/adr-dependency-update-model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md)).
 8. **Signed images:** each release image is signed when it is built. Each client container runs the image by its digest, never by a tag, and the runner starts only an image whose signature verifies.
-9. **Registry clean-up:** at every release, images older than the last three releases are deleted.
+9. **Registry clean-up:** at every release, images older than the last three releases that no instance uses are deleted.
 10. **Rollback:** Mgmt moves the containers back to the previous release image, with `auto-migrate` off and `ignore-invalid-schema` on. The previous release then runs on the newer schema, and the App Server never removes the newer tables and columns. The next release switches `auto-migrate` back on.
 
 ---

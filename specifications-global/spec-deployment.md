@@ -1,7 +1,7 @@
 ---
 title: "spec-deployment"
 doc-id: "mb-4a8a251d"
-updated: "2026-12-18"
+updated: "2026-12-22"
 ---
 # Mybizz — Deployment Specification
 
@@ -78,7 +78,7 @@ Every release is staged ([[[default:adr-global/adr-dependency-update-model|Depen
 2. Then 10% of client instances
 3. Then every client instance
 
-Each stage passes its health check before the next starts: every container in the stage runs the new image by its digest, sends a heartbeat within 30 minutes and shows no rise in errors. A failed health check rolls that stage back automatically (section 4), stops the release and messages the developer. At every release, the image build workflow deletes images older than the last three releases and cleans the registry's storage.
+Each stage passes its health check before the next starts: every container in the stage runs the new image by its digest, sends a heartbeat within 30 minutes and shows no rise in errors. A failed health check rolls every instance the release has moved back automatically (section 4), stops the release and messages the developer ([[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-072/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-072/specification.md)). At every release, the image build workflow deletes images older than the last three releases that no instance uses, and cleans the registry's storage.
 
 ---
 

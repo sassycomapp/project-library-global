@@ -1,6 +1,6 @@
 ---
 title: "shared-f-011-tests"
-updated: "2026-12-17"
+updated: "2026-12-22"
 doc-id: "mb-557da2c3"
 ---
 # shared-f-011 — Acceptance tests
@@ -10,7 +10,7 @@ Shared by every product that uses f-011. Rule numbers are those of `scope.md`; g
 | Test | Starting state | Action | Passes when | Rule | Group |
 |---|---|---|---|---|---|
 | f-011-AT-01 | Two client instances on one server | Connect with the first client's database user to the second client's database; read the second container's files from the first | Both are refused | 1 | SC |
-| f-011-AT-02 | A new release | Run the release | The test client instance, then 10%, then every client instance runs the new image by digest; a failed health check rolls its stage back | 2 | DM |
+| f-011-AT-02 | A new release | Run the release | The test client instance, then 10%, then every client instance runs the new image by digest; a failed health check rolls every moved instance back | 2 | DM |
 | f-011-AT-03 | The runner | Call a function outside Hosting section 7, and a function with an argument that fails its check | Both are refused; no command runs | 3 | SC |
 | f-011-AT-04 | A container at 81% of 1 GiB | The server report arrives | The container is raised to 2 GiB, the developer is messaged, the resize is in Mgmt's audit record | 4 | IN |
 | f-011-AT-05 | A 2 GiB container at 81% | The server report arrives | No raise; the developer is messaged | 4 | IN |

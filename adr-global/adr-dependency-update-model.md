@@ -1,7 +1,7 @@
 ---
 title: "adr-dependency-update-model"
 doc-id: "mb-bf8aa7d8"
-updated: "2026-12-16"
+updated: "2026-12-22"
 ---
 # `dependency-update-model` ADR — Dependency Update Model
 
@@ -65,7 +65,7 @@ Every release is staged:
 2. Then 10% of client instances; the rest stay on the previous image
 3. Then every client instance
 
-Each stage passes its health check before the next starts: every container in the stage runs the new image by its digest, sends a heartbeat within 30 minutes and shows no rise in errors. A failed health check rolls that stage back to the previous release image automatically, stops the release, and sends the developer an immediate message.
+Each stage passes its health check before the next starts: every container in the stage runs the new image by its digest, sends a heartbeat within 30 minutes and shows no rise in errors. A failed health check rolls every instance the release has moved back to its previous release image automatically, stops the release, and sends the developer an immediate message.
 
 ### Signed Images
 
@@ -82,7 +82,7 @@ Each stage passes its health check before the next starts: every container in th
 
 ### Registry Clean-Up
 
-At every release, the image build workflow deletes images older than the last three releases and runs the registry's storage clean-up, so the registry stays inside its plan.
+At every release, the image build workflow deletes images older than the last three releases that no instance uses, and runs the registry's storage clean-up, so the registry stays inside its plan.
 
 ### Rollback
 
