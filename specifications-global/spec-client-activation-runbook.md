@@ -32,7 +32,7 @@ Before beginning activation:
 - [ ] The client has registered, accepted the subscription terms (before tax, or the fixed price in the client's currency: Mybizz-CS, Mybizz-Subs or Mybizz-Ecom £119 a month or £1,190 a year; Mybizz Front Desk Assistant £45 a month, with no annual plan; the Enterprise hosting plan £299 a month or £2,990 a year) and paid the first month, or the first year where the plan has one, in Paddle's checkout ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md); [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 3)
 - [ ] mb-5-mgmt has created the client record and the client reference number
 - [ ] The client's primary contact email and phone number are recorded in mb-5-mgmt
-- [ ] The client owns its domain
+- [ ] The client owns its domain (not Mybizz-FDA)
 - [ ] The client has opened a free Cloudflare account in its own name, on its own email address, added a payment method, switched R2 on, added its domain to Cloudflare DNS, and invited Mybizz's Cloudflare user as a member with the roles R2 Admin and DNS
 - [ ] The business's servers have a free place for one more client (Mgmt's capacity view)
 
@@ -143,7 +143,7 @@ The Owner completes the onboarding wizard in the instance, helped by its help vi
 
 ### Step 10 — Domain
 
-- [ ] At New client, mb-5-mgmt wrote the website record through the Cloudflare API, approved the client's domain on the server's runner, so Caddy obtains its certificate, and set the App Server's `origin` to it
+- [ ] At New client, mb-5-mgmt wrote the website record and the sending email records through the Cloudflare API, approved the client's domain on the server's runner, so Caddy obtains its certificate, and set the App Server's `origin` to it
 - [ ] The wizard's domain step has mb-5-mgmt write the email records of the client's email mode through the Cloudflare API ([[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) section 1.5): the three DKIM CNAME records, MAIL FROM `mail.{domain}` with MX `feedback-smtp.eu-west-1.amazonses.com`, SPF `v=spf1 include:amazonses.com ~all` on `mail.{domain}` only, never on the root domain, and DMARC `v=DMARC1; p=quarantine; adkim=r; aspf=r` only where the domain has no DMARC record, and for domain mailboxes MX `inbound-smtp.eu-west-1.amazonaws.com`
 - [ ] The website record is proxied through Cloudflare, with Cloudflare's free web application firewall managed rules, DDoS protection and bot blocking switched on in the client's Cloudflare account; the email records stay unproxied
 - [ ] SES shows the domain identity as verified
@@ -219,10 +219,4 @@ Send the client, through the instance's email:
 
 ## Rollback
 
-If activation cannot be completed (client withdraws, payment fails, technical blocker):
-
-1. mb-5-mgmt's **Remove** action deletes the client's container, database and database user
-2. Delete the client's R2 bucket; Mybizz's Cloudflare user leaves the client's Cloudflare account
-3. Delete the client's SES tenant, identity, receipt rule, SNS topics and AWS keys, and empty the client's S3 prefix
-4. Revoke the management token
-5. Mark the client record as withdrawn in mb-5-mgmt, with the reason
+An activation that cannot be completed (the client withdraws, the payment fails or a technical blocker remains) is withdrawn in mb-5-mgmt while the client is `provisioning`, as [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/specification.md) section 1.5 sets out.

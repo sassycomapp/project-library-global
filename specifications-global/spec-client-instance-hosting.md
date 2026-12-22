@@ -1,7 +1,7 @@
 ---
 title: "spec-client-instance-hosting"
 doc-id: "mb-0a52a7a2"
-updated: "2026-12-18"
+updated: "2026-12-22"
 ---
 # Mybizz — Client Instance Hosting (Specification)
 
@@ -150,7 +150,7 @@ Mgmt raises the service to each stage through Ubicloud's API in the next mainten
 ### The provisioning runner
 
 - A small Python service, the provisioning runner, runs on every application server and connects out to Mgmt through Anvil Uplink. No inbound port is opened for it.
-- The runner exposes only these functions to Mgmt: create instance, release instance, resize container, suspend instance, resume instance, remove instance, approve domain, set database connection limit, refresh test copy, and report server health (each container's memory and data transfer, and the server's disk).
+- The runner exposes only these functions to Mgmt: create instance, release instance, resize container, suspend instance, resume instance (the whole site, or the management endpoint only), remove instance, update settings (write the settings file and restart the container), approve domain, set database connection limit, refresh test copy, and report server health (each container's memory and data transfer, and the server's disk).
 - Each function uses fixed commands with checked arguments; the runner never runs free-form commands.
 - Each server's Uplink key and the provisioning database role's password are held on the server, readable only by the system administrator account, and in Mgmt's Vault ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)).
 
@@ -182,9 +182,7 @@ Mgmt's **New client** action, after registration and the client's Cloudflare set
 
 ## 8. Client Exit
 
-1. The client gives notice, and the service runs to the end of the paid month; or the client has not paid 37 days after a failed renewal payment ([[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 1.6).
-2. Mgmt exports all the client's data into the client's own R2 bucket ([[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md)).
-3. Mgmt's **Remove** action, through the runner, deletes the client's container, settings file and domain approval, and the client's database and database user. Mgmt also deletes its encrypted copy of the client's settings file. The client's place on the server is free at once.
+A client leaves when its subscription ends: at the end of the paid period after a cancellation, or 37 days after a failed renewal payment ([[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 1.6). Mgmt closes the instance, writes all the client's data into the client's own R2 bucket, and removes the container, database and every service of the client, as [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/specification.md) sections 1.4 to 1.6 set out. The client's place on the server is free at once.
 
 ---
 

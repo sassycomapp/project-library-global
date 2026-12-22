@@ -1,6 +1,6 @@
 ---
 title: "shared-f-046-specification"
-updated: "2026-12-19"
+updated: "2026-12-22"
 doc-id: "mb-d7a1f695"
 ---
 # shared-f-046 — Specification
@@ -20,7 +20,7 @@ Rule numbers are those of `scope.md`.
    - records the phone number id and account id against the instance in its registry (f-070);
    - returns the business token, which the instance stores in the Vault (f-002) as `whatsapp_token`.
 4. The instance then submits Mybizz's templates (1.4) to the client's account, writes `channel_status` `whatsapp` `connected` with the number, account id and phone number id in `detail` (f-048), and sends a test message to the Owner's number on request.
-5. Disconnect (Owner) removes the app subscription with the business token, calls the instance request `whatsapp_disconnect` so Mgmt deletes its registry entry, deletes `whatsapp_token`, and sets `channel_status` `unconfigured`. Client exit (f-071) runs the same steps.
+5. Disconnect (Owner) removes the app subscription with the business token, calls the instance request `whatsapp_disconnect` so Mgmt deletes its registry entry, deletes `whatsapp_token`, and sets `channel_status` `unconfigured`. The same steps are registered with f-012 `register_exit_disconnect`, which client exit (`mb-5-mgmt` f-071) runs.
 
 ### 1.2 Receiving messages (f-046.2)
 

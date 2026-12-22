@@ -1,7 +1,7 @@
 ---
 title: "adr-fair-use-limits"
 doc-id: "mb-f903b927"
-updated: "2026-12-18"
+updated: "2026-12-22"
 ---
 # Fair-Use Limits
 
@@ -56,7 +56,7 @@ Mybizz is run by one person who does not watch supplier consoles. Every limit mu
 
 7. **The limits are contractual.** The client service agreement carries every limit of point 2 as fair-use terms, together with the acceptable-use terms.
 
-8. **Acceptable use and abuse reports.** A client's website or email used for spam, phishing or unlawful content breaches the acceptable-use terms. Every client website footer shows `abuse@mybizz.live`, which forwards to David. On a confirmed report, David uses Mgmt's **Suspend** action, which stops that client's container alone and records the reason.
+8. **Acceptable use and abuse reports.** A client's website or email used for spam, phishing or unlawful content breaches the acceptable-use terms. Every client website footer shows `abuse@mybizz.live`, which forwards to David. On a confirmed report, David uses Mgmt's **Suspend** action, which closes that client's instance alone to the public and records the reason ([[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/specification.md) section 1.3).
 
 ---
 

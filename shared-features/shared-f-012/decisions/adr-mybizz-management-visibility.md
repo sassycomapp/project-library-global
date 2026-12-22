@@ -122,7 +122,7 @@ mb-5-mgmt reaches the platform through these keys, held in its Vault ([[[default
 ### Actions
 
 - **New client**, **Release** and **Remove**, as [[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) sections 6 to 8 set out. **Release** stages every release: test client instance, 10% of clients, all clients, with a health check and automatic rollback at each stage, and releases only an image whose signature verifies.
-- **Suspend**: stops one client's container and records the reason, for an abuse report or a breach of the acceptable-use terms ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)). Distinct from the payment suspension through `/management/suspend`, which keeps the container running.
+- **Suspend**: closes one client's instance to the public and records the reason, stopping the container when the instance does not answer, for an abuse report or a breach of the acceptable-use terms ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)). The payment suspension uses the same `/management/suspend` channel.
 - **Rebuild server** replaces a failed application server and recreates its clients' containers; **Rebuild** restores every client into a new database service ([[[default:specifications-global/spec-deployment|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)).
 
 ### Status endpoint

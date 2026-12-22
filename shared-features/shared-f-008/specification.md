@@ -1,6 +1,6 @@
 ---
 title: "shared-f-008-specification"
-updated: "2026-12-20"
+updated: "2026-12-22"
 doc-id: "mb-8aa3b5ea"
 ---
 # shared-f-008 — Specification
@@ -58,7 +58,7 @@ Registered moves:
 
 1. `list_history(kind, start, end, cursor)` lists the bucket's objects of one kind (`audit`, `financial_audit`, `webhooks`, `backups`) for the period and returns their rows, 50 at a time, read from the bucket.
 2. `start_export` starts a background task that writes every data table as CSV into one zip file in `exports/`, records it in `data_exports`, and emails the Owner when it is ready. `get_export_link` returns a signed download address valid for 24 hours.
-3. `exit_export`, called by Mgmt (f-071), writes the exit contents of rule 11 into `exports/exit-{date}/` and returns its manifest.
+3. `exit_export`, called by Mgmt (f-071), writes the exit contents of rule 11 into `exports/exit-{date}/`, reads back the size of every file written, and returns the manifest; a file missing or of the wrong size makes the call fail.
 
 ## 2. Server functions
 

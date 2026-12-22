@@ -74,7 +74,7 @@ Each client writes its own Privacy Policy, Terms and Conditions and, where its p
 
 ## Standard Offboarding Data Handover Procedure
 
-On client offboarding, all the client's data is written to the client's own R2 bucket, and the client leaves in possession of that bucket. After the handover is confirmed, the platform retains nothing of the client's data except the records Mybizz is legally required to keep. [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md).
+On client offboarding, all the client's data is written to the client's own R2 bucket, and the client leaves in possession of that bucket. After the client confirms the handover, or 14 days after the checked export (decision 39), the platform retains nothing of the client's data except the records Mybizz is legally required to keep. [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md).
 
 **Handover package, written to the client's R2 bucket:**
 1. Full export of all Data Tables belonging to that client instance

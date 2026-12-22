@@ -1,7 +1,7 @@
 ---
 title: "sec-client-provisioning-security"
 doc-id: "mb-70793251"
-updated: "2026-12-17"
+updated: "2026-12-22"
 ---
 # Client Instance Provisioning Security
 
@@ -17,7 +17,7 @@ Each client instance's management token is uniquely generated at provisioning an
 
 Token generation and storage exactly as specified — unique per instance, encrypted at rest in both locations, never reused from a prior provisioning.
 
-**The provisioning runner.** A small Python service on each application server connects out to Mgmt through Anvil Uplink, so no inbound port is opened for it. It exposes only fixed functions (create, release, resize, suspend, resume and remove an instance, approve a domain, report server health), each running fixed commands with checked arguments, and never a free-form command. Each server's Uplink key is held in Mgmt's Vault and on that server, readable only by the system administrator account.
+**The provisioning runner.** A small Python service on each application server connects out to Mgmt through Anvil Uplink, so no inbound port is opened for it. It exposes only fixed functions (create, release, resize, suspend, resume and remove an instance, update its settings, approve a domain, report server health), each running fixed commands with checked arguments, and never a free-form command. Each server's Uplink key is held in Mgmt's Vault and on that server, readable only by the system administrator account.
 
 **Platform keys,** in Mgmt's Vault:
 

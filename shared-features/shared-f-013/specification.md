@@ -1,6 +1,6 @@
 ---
 title: "shared-f-013-specification"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-bc4cc414"
 ---
 # shared-f-013 — Specification
@@ -33,11 +33,11 @@ Mgmt receives every Paddle notification at `/_/api/paddle`, checks its `Paddle-S
 |---|---|
 | `subscription.activated` | Records the client's Paddle customer and subscription in the client registry and sets it active; provisioning starts ([[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)) |
 | `subscription.updated` | Records the new plan. A move to an Enterprise price starts Move to Enterprise at the time the Owner chose; a move away from it starts Move to shared at the end of the paid period ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 12) |
-| `transaction.completed` | Records the payment and `paid_until`. If the client is suspended, unsuspends it (1.6). A referred client's first annual payment confirms its referral; a renewal carrying referral credits marks them used (1.5) |
+| `transaction.completed` | Records the payment and `paid_until`. A payment suspension is lifted (1.6). A referred client's first annual payment confirms its referral; a renewal carrying referral credits marks them used (1.5) |
 | `adjustment.created` (a refund) | A refund of a referred client's first annual payment returns its referral to pending (1.5) |
 | `transaction.payment_failed` | Records `payment_failed_at`, the date of the first failed payment, if not already set |
 | `subscription.past_due` | Recorded only; 1.6 runs from `payment_failed_at` |
-| `subscription.canceled` | A cancellation by the client runs the exit at the end of the paid period; one after unpaid renewals leaves 1.6 to continue |
+| `subscription.canceled` | A cancellation by the client takes effect at the end of the paid period and starts the exit (`mb-5-mgmt` f-071); one after unpaid renewals leaves 1.6 to continue |
 
 After every change, Mgmt writes the `plan_summary` row through the management endpoint (f-012 `plan_summary`), and does so daily as well.
 
@@ -65,7 +65,7 @@ Mgmt counts the days from `payment_failed_at`; Paddle's payment recovery retries
 | 7 | Mgmt calls `suspend` (f-012) with reason `payment` and `public` `open`: the team sees only the payment-needed page; the public website, customer portal and their emails to customers keep working |
 | 31 | Mgmt calls `suspend` with reason `payment` and `public` `closed`: the public website and customer portal show "temporarily unavailable", with no mention of payment; no automatic email, reminder or campaign goes to the client's customers; incoming payment webhooks are still recorded |
 | Any day up to 37 | A completed payment clears `payment_failed_at`; Mgmt calls `unsuspend` and the client is back at once |
-| 37 | Mgmt cancels the Paddle subscription if Paddle has not, and runs the client exit (spec-client-instance-hosting section 8) |
+| 37 | Mgmt cancels the Paddle subscription if Paddle has not, and starts the client exit (`mb-5-mgmt` f-071) |
 
 - The nightly copy to the client's bucket (f-008) and the heartbeat (f-012) run throughout, so the client's data is never withheld.
 - Billing is in advance, so no unpaid balance is carried forward; the most Mybizz can lose on one client is the hosting of those 37 days, about £7.
@@ -79,7 +79,7 @@ Mgmt counts the days from `payment_failed_at`; Paddle's payment recovery retries
 
 ### 1.8 The suspended pages
 
-1. While `account_state` is suspended, every team page is replaced by one page. With reason `payment` it says "Payment is needed to continue", with the date the business will be closed to customers (day 31) and the exit date (day 37); an Owner sees "Manage payment" (1.7 step 3) and other team members are told to ask an Owner. With any other reason (the abuse and fair-use Suspend of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)) it says "This account is suspended; contact support@mybizz.live".
+1. While `account_state` is suspended, every team page is replaced by one page. With reason `payment` it says "Payment is needed to continue", with the date the business will be closed to customers (day 31) and the exit date (day 37); an Owner sees "Manage payment" (1.7 step 3) and other team members are told to ask an Owner. With reason `exit` it says "This account is closing. Your data is copied into your business's own Cloudflare storage". With any other reason (the abuse and fair-use Suspend of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)) it says "This account is suspended; contact support@mybizz.live".
 2. Settings, the Help button (f-007) and the data export (f-008) stay open to Owners.
 3. While `public` is `closed`, the public website and the customer portal show "temporarily unavailable", with no mention of the reason. A suspension for abuse or fair use is always `closed`, so a harmful site goes dark at once.
 

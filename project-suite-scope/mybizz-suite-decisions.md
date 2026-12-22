@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-decisions"
-updated: "2026-12-20"
+updated: "2026-12-22"
 doc-id: "mb-e350d0b2"
 ---
 # Mybizz Project Suite — Decisions of Intent
@@ -403,3 +403,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** mb-4-ecom f-067 gift cards.
 
 **Answer:** 2026-12-20. Gift cards never expire; a client cannot set an expiry.
+
+## 39. A leaving client that does not confirm its export
+
+**Question:** nothing of a leaving client is removed until an Owner confirms the export is in the bucket. What happens when no Owner answers?
+
+**Recommended:** Mybizz checks the export is complete, reminds the Owners, and removes the instance 14 days after the export. The export stays in the client's own bucket, so no data is lost.
+
+**Settles:** `mb-5-mgmt` f-071 client exit.
+
+**Answer:** 2026-12-22. Remove after 14 days.

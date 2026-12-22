@@ -1,6 +1,6 @@
 ---
 title: "shared-f-012-specification"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-eba28179"
 ---
 # shared-f-012 — Specification
@@ -19,8 +19,9 @@ Rule numbers are those of `scope.md`. Why the channels are built this way is in 
 |---|---|---|
 | `health` | Reads the health of 1.5 | The health |
 | `status` | Reads `account_state`, the release tag and the product's feature switches (f-004) | The status |
-| `suspend` | Sets `account_state` to `{"state": "suspended", "reason": reason, "since": now, "public": public}`, where `reason` is `payment`, `abuse` or `fair_use` and `public` (`open` or `closed`) is required; abuse and fair use are always `closed` (f-013 specification 1.6 and 1.8) | — |
+| `suspend` | Sets `account_state` to `{"state": "suspended", "reason": reason, "since": now, "public": public}`, where `reason` is `payment`, `abuse`, `fair_use` or `exit` and `public` (`open` or `closed`) is required; abuse, fair use and exit are always `closed` (f-013 specification 1.6 and 1.8) | — |
 | `unsuspend` | Sets `account_state` to `{"state": "active"}` | — |
+| `exit_disconnect` | Runs every function registered with `register_exit_disconnect(fn)` (f-046, f-047), each in turn; one that fails does not stop the others | Each function's outcome |
 
 Registered by other features (each in its own specification): `create_owner_account` (f-001), `create_wizard_steps` (f-003), the Mgmt-only `config` keys (f-004), `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check` (f-008), `push_notification` and `push_update_alert` (the notification system, spec-mastertemplate-notification-system), `plan_summary` (f-013).
 
@@ -68,6 +69,7 @@ No server function is callable from the browser. Server-only:
 | Function | Used by | Does |
 |---|---|---|
 | `register_management_action(name, fn)` | Every feature Mgmt calls | 1.1 step 3 |
+| `register_exit_disconnect(fn)` | f-046, f-047 | `exit_disconnect` (1.1) |
 | `push_event(kind, data)` | f-001, f-002, f-003, f-009 and every feature that tells Mgmt something | 1.2 |
 | `register_usage(name, fn)` | Every feature with a usage figure | 1.5 step 2 |
 | `request_mgmt(action, data)` | f-003, f-007 | 1.3 |

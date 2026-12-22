@@ -1,6 +1,6 @@
 ---
 title: "shared-f-047-specification"
-updated: "2026-12-19"
+updated: "2026-12-22"
 doc-id: "mb-5a7c50f3"
 ---
 # shared-f-047 — Specification
@@ -18,7 +18,7 @@ Rule numbers are those of `scope.md`.
    - `POST /webhooks` registers `https://{instance address}/_/api/sms` for `sms:received`, `sms:sent`, `sms:delivered`, `sms:failed` and `system:ping`, replacing any earlier registration of the instance;
    - a test text to the Owner's mobile number confirms sending, encrypted with the passphrase.
    On success `channel_status` `sms` is `connected`.
-4. Disconnect (Owner) deletes the webhooks through the API, deletes the four Vault entries and sets `channel_status` `unconfigured`. Client exit (f-071) runs the same steps.
+4. Disconnect (Owner) deletes the webhooks through the API, deletes the four Vault entries and sets `channel_status` `unconfigured`. The same steps are registered with f-012 `register_exit_disconnect`, which client exit (`mb-5-mgmt` f-071) runs.
 
 ### 1.2 Receiving and sending (f-047.2)
 
