@@ -12,7 +12,7 @@ Rule numbers are those of `scope.md`.
 ### 1.1 Connecting the number (f-046.1)
 
 1. While `whatsapp_available` (f-004, Mgmt only) is false, the WhatsApp wizard step (f-003) and the WhatsApp screens are hidden.
-2. Connect WhatsApp (Owner) opens Meta's Embedded Signup, at the generally available version Mybizz's Meta app is configured for, with Mybizz's app id and configuration id. Meta offers the coexistence path itself when the number is already used in the WhatsApp Business app.
+2. Connect WhatsApp (Owner) opens Meta's Embedded Signup, at the generally available version Mybizz's Meta app is configured for, with Mybizz's app id and configuration id (the platform values `meta_app_id` and `meta_config_id`, f-002). Meta offers the coexistence path itself when the number is already used in the WhatsApp Business app.
 3. On completion the page receives the authorisation code, the WhatsApp Business account id and the phone number id, and calls the instance request `whatsapp_connect` to Mgmt (f-012). Mgmt (`mb-5-mgmt` f-074):
    - exchanges the code for the business token with Mybizz's app secret;
    - subscribes Mybizz's app to the client's WhatsApp Business account;
@@ -24,7 +24,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.2 Receiving messages (f-046.2)
 
-1. Meta sends every webhook of Mybizz's app to Mgmt's relay `https://connect.mybizz.live/whatsapp/webhook`. Mgmt checks `X-Hub-Signature-256` with the app secret, reads the phone number id, and posts the unchanged body to that instance's management endpoint action `whatsapp_event` (f-012, `mgmt_bearer_token`). It answers Meta with 200 only after the instance accepts, so Meta retries on failure, and it stores no message content.
+1. Meta sends every webhook of Mybizz's app to Mgmt's relay `https://connect.mybizz.live/_/api/whatsapp/webhook`. Mgmt checks `X-Hub-Signature-256` with the app secret and posts to each instance's management endpoint action `whatsapp_event` only the entries of its own number (f-012, `mgmt_bearer_token`). It answers Meta with 200 only after the instance accepts, so Meta retries on failure, and it stores no message content.
 2. `whatsapp_event` checks that the phone number id and account id are the instance's own, then handles each item:
    - **Message:** f-048 stores it with `external_id` the WhatsApp message id (a repeat is ignored), `channel` `whatsapp`, the sender's number in E.164 form, and `metadata.window_ends_at` 24 hours after it; the burst, opt-out, contact match and draft follow as f-048.
    - **Voice note:** the instance downloads it with the business token, sends it to Groq Whisper through Mgmt's gateway (f-079, `ai_usage` purpose `whatsapp_transcribe`) and keeps only the text, marked as a voice note.

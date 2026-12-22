@@ -96,7 +96,7 @@ mb-5-mgmt reaches the platform through these keys, held in its Vault ([[[default
 
 | Key | Scope | Used by |
 |---|---|---|
-| Uplink key of each application server's provisioning runner | The runner's fixed functions on that server only | **New client**, **Release**, both resize actions, **Suspend**, **Remove**, scheduled checks |
+| Token of each application server's provisioning runner (Mgmt holds its hash) | That server's own jobs and report | **New client**, **Release**, both resize actions, **Suspend**, **Remove**, scheduled checks |
 | Hetzner API key, one per project | Read and write in that project's own Hetzner project only | **Add server**, **Rebuild server** |
 | Ubicloud API key | The database service | The database stages, **Rebuild** |
 
@@ -112,7 +112,7 @@ mb-5-mgmt reaches the platform through these keys, held in its Vault ([[[default
 | Restore drill | Monthly | One client's nightly copy restored by a scratch instance on its own server into a scratch database and compared (`mb-5-mgmt` f-073) |
 | Domain and certificate check | Daily | Each client domain checked for resolution, certificate validity and registration expiry; the client is warned 30 days before expiry |
 | Image findings | On each scan report | The 14-day countdown on each high or critical finding, with messages on days 7 and 10 ([[[default:adr-global/adr-dependency-update-model\|Dependency Update Model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md)) |
-| Access key expiry | Daily | Rotation instructions sent 14 days before each Hetzner, Ubicloud or Uplink key expires |
+| Access key expiry | Daily | Rotation instructions sent 14 days before each Hetzner or Ubicloud key is due for replacement |
 | Company deadlines | Daily | Every tax and accounts deadline read from FreeAgent's tax timeline ([[[mb-5-mgmt-project-library:adr-local/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/adr-local/adr-freeagent-integration.md)), plus the confirmation statement date held in mb-5-mgmt; a reminder 30 days before each one ([[[default:adr-global/adr-company-compliance]]](C:/dev/project-library-global/adr-global/adr-company-compliance.md)) |
 | Wise bank feed | Daily | A message when no Wise transaction has reached FreeAgent for 7 days; a reminder 7 days before each 90-day consent ends |
 | Cyber Essentials certificate | Daily | A reminder 60 days before expiry ([[[default:security-global/compliance/sec-cyber-essentials-compliance]]](C:/dev/project-library-global/security-global/compliance/sec-cyber-essentials-compliance.md)) |
@@ -163,7 +163,7 @@ mb-5-mgmt also keeps a `referrals` table, one row per referral: `referrer_id` an
 | Alternative | Reason rejected |
 |---|---|
 | Shared hub app | Single point of failure across all clients; all clients depend on hub availability |
-| Anvil Uplink | Designed for external Python processes connecting to Anvil; not Anvil-to-Anvil |
+| Anvil Uplink, between apps or from a server | It does not join one Anvil app to another, and a Server Uplink key, needed for Mgmt to call a server, gives its holder the whole of Mgmt |
 | Dependency model (reverse) | mb-5-mgmt depending on client instances is architecturally inverted |
 | IDE log monitoring | Per-app only; not scalable; no alerting; each app must be signed into separately |
 

@@ -1,7 +1,7 @@
 ---
 title: "sec-secret-rotation-policy"
 doc-id: "mb-a7d05c2d"
-updated: "2026-12-17"
+updated: "2026-12-22"
 ---
 # Secret Rotation Policy
 
@@ -27,7 +27,7 @@ Treating "no known compromise" as equivalent to "no need to rotate" — the two 
 
 Client keys in the Vault reach their maximum age after one year, and platform credentials are replaced by Mgmt once a year (f-002 rules 14 and 18, [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md)).
 
-**Platform keys.** Mgmt's Hetzner and Ubicloud API keys and each runner's Uplink key ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)) are replaced every year. Mgmt sends the developer the rotation instructions 14 days before each key is due. The developer creates the replacement key with the same scope, enters it in Mgmt's Vault, confirms Mgmt's next check succeeds, and deletes the old key. The task takes about 10 minutes.
+**Platform keys.** Each runner's server token is replaced every year by Mgmt itself. Mgmt's Hetzner and Ubicloud API keys ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)) are replaced every year. Mgmt sends the developer the rotation instructions 14 days before each key is due. The developer creates the replacement key with the same scope, enters it in Mgmt's Vault, confirms Mgmt's next check succeeds, and deletes the old key. The task takes about 10 minutes.
 
 ## Verification Requirements
 

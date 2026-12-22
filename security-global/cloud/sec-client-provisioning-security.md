@@ -17,14 +17,14 @@ Each client instance's management token is uniquely generated at provisioning an
 
 Token generation and storage exactly as specified — unique per instance, encrypted at rest in both locations, never reused from a prior provisioning.
 
-**The provisioning runner.** A small Python service on each application server connects out to Mgmt through Anvil Uplink, so no inbound port is opened for it. It exposes only fixed functions (create, release, resize, suspend, resume and remove an instance, update its settings, approve a domain, run a restore drill, report server health), each running fixed commands with checked arguments, and never a free-form command. Each server's Uplink key is held in Mgmt's Vault and on that server, readable only by the system administrator account.
+**The provisioning runner.** A small Python service on each application server calls Mgmt over HTTPS with its own server's token, so no inbound port is opened for it. It exposes only fixed functions (create, release, resize, suspend, resume and remove an instance, update its settings, approve a domain, run a restore drill), each running fixed commands with checked arguments, and never a free-form command. Each server's token is held on that server, readable only by the system administrator account; Mgmt keeps only its hash. It reaches only that server's own jobs and report. No server holds an Anvil Uplink key: a Server Uplink key gives its holder the whole of Mgmt.
 
 **Platform keys,** in Mgmt's Vault:
 
 | Key | Scope | Used by |
 |---|---|---|
 | Hetzner API key, one per project | Read and write in that business's Hetzner project only | **Add server**, **Rebuild server** |
-| Ubicloud API key | Mybizz's database service | The database stages, **Rebuild** |
+| Ubicloud API key | Mybizz's database service: size, storage figure and firewall | The database stages, **Rebuild** |
 
 A leak of one project's Hetzner key cannot reach another project's servers or any database. Every key expires after a year, or is rotated yearly where the supplier sets no expiry, per [[[default:security-global/secrets/sec-secret-rotation-policy]]](C:/dev/project-library-global/security-global/secrets/sec-secret-rotation-policy.md).
 

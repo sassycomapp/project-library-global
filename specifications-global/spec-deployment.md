@@ -206,8 +206,8 @@ Mgmt's **Rebuild** action restores every client into a new managed PostgreSQL se
 1. The developer starts **Rebuild** in Mgmt.
 2. The developer creates a new Ubicloud service at the current stage of [[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md), with its standby and its firewall, and enters its address and provisioning role in Mgmt's Vault.
 3. Through each server's runner, Mgmt creates each client's database and database user with its three limits.
-4. Each client's data is restored from the client's latest nightly copy in its R2 bucket. At most 24 hours of data is lost.
-5. Mgmt points each client's container to its new database and restarts it.
+4. Mgmt points each client's container to its new database and restarts it, which builds the empty tables.
+5. Each client's data is restored from the client's latest nightly copy in its R2 bucket. At most 24 hours of data is lost.
 6. Each client is checked by its heartbeat; Mgmt reports every client restored and any that failed.
 7. Mgmt messages every client about the interruption.
 

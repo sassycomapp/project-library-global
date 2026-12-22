@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-specification"
-updated: "2026-12-19"
+updated: "2026-12-22"
 doc-id: "mb-a4d19245"
 ---
 # shared-f-031 — Specification
@@ -63,9 +63,9 @@ The task `send_booking_reminders` runs every 15 minutes and sends, once each, th
 
 ### 1.8 Google Calendar (f-031.2)
 
-1. Settings → My calendar connects the signed-in team member's Google Calendar through one Mybizz-owned Google Cloud OAuth client, verified by Google for the scopes `calendar.freebusy` and `calendar.events`, whose consent screen links the Mybizz privacy notice (`mybizz.live/privacy.html`). The client id and secret are delivered to each instance's Vault by Mgmt (`mb-5-mgmt` f-074).
-   - The instance sends the team member to Google with a signed `state`: the instance address, the user, a nonce and a 10-minute expiry, signed with HMAC by a key Mgmt and that instance share.
-   - Google returns to the one fixed redirect `https://connect.mybizz.live/google/callback`, a stateless relay served by Mgmt. It checks the signature and expiry and forwards the code and `state` to that instance's `connect_calendar` by POST; it stores nothing and never sees a token. A `state` that fails is refused.
+1. Settings → My calendar connects the signed-in team member's Google Calendar through one Mybizz-owned Google Cloud OAuth client, verified by Google for the scopes `calendar.freebusy` and `calendar.events`, whose consent screen links the Mybizz privacy notice (`mybizz.live/privacy.html`). The client id and secret are platform credentials of the instance (f-002), written by Mgmt (`mb-5-mgmt` f-074), never in the Vault and so never in an export.
+   - The instance sends the team member to Google with a signed `state`: the instance address, the user, a nonce and a 10-minute expiry, as `base64url(JSON {instance, user, nonce, expires})`, a full stop, and `base64url(HMAC-SHA256)` of the first part with `oauth_state_key`.
+   - Google returns to the one fixed redirect `https://connect.mybizz.live/_/api/google/callback`, a stateless relay served by Mgmt. It checks the signature and expiry, forwards the code and `state` to that instance's management action `connect_calendar_code` (registered by f-031) and returns the browser to the instance; it stores nothing and never sees a token. A `state` that fails is refused.
    - The instance checks the `state` again (signature, expiry, user, unused nonce), exchanges the code for the tokens with the relay's address as `redirect_uri`, and stores the refresh token in the Vault (f-002).
    - The watch endpoint of step 4 stays on the instance's own domain.
 2. Free times subtract the free/busy answer for the period asked, cached for 5 minutes.
@@ -110,10 +110,10 @@ The task `send_booking_reminders` runs every 15 minutes and sends, once each, th
 | `get_calendar_items` | Team members | Period, filters | Items | — |
 | `save_service`, `save_availability`, `save_exception`, `save_resource`, `save_group_session` | Owner, Manager; practitioners for their own hours | Fields | Row | `invalid` |
 | `create_recurring_series`, `cancel_recurring_series` | Customer for their own; team members | Booking, pattern, end | Series, clashes | `invalid` |
-| `connect_calendar`, `disconnect_calendar` | The team member | OAuth code | Connection | `oauth_failed` |
+| `connect_calendar`, `disconnect_calendar` | The team member | — | Google's sign-in address; — | `oauth_failed` |
 | `open_group_sessions` | Anyone | Service | Sessions with places left | — |
 
-Server-only: `on_booking_paid` (f-032), `register_booking_price_rule`, `register_service_check`, the tasks `release_expired_holds` (every 5 minutes), `send_booking_reminders` (every 15 minutes), `renew_calendar_watches` (daily), and the Google watch endpoint.
+Server-only: `on_booking_paid` (f-032), `register_booking_price_rule`, `register_service_check`, the tasks `release_expired_holds` (every 5 minutes), `send_booking_reminders` (every 15 minutes), `renew_calendar_watches` (daily), the Google watch endpoint, and the management action `connect_calendar_code`.
 
 ## 3. Data flow
 

@@ -149,15 +149,15 @@ Mgmt raises the service to each stage through Ubicloud's API in the next mainten
 
 ### The provisioning runner
 
-- A small Python service, the provisioning runner, runs on every application server and connects out to Mgmt through Anvil Uplink. No inbound port is opened for it.
-- The runner exposes only these functions to Mgmt: create instance, release instance, resize container, suspend instance, resume instance (the whole site, or the management endpoint only), remove instance, update settings (write the settings file and restart the container), approve domain, set database connection limit, refresh test copy, run restore drill, and report server health (each container's memory and data transfer, and the server's disk).
+- A small Python service, the provisioning runner, runs on every application server and calls Mgmt over HTTPS with that server's own token to take its work (`mb-5-mgmt` f-074). No inbound port is opened for it, and no server holds an Anvil Uplink key.
+- The runner carries out only these functions for Mgmt: create instance, release instance, resize container, suspend instance, resume instance (the whole site, or the management endpoint only), remove instance, update settings (write the settings file and restart the container), export settings (encrypted to another server's key), approve domain, set database connection limit, create database, refresh test copy, run restore drill and replace token. Every 5 minutes it sends Mgmt its server report (each container's memory and data transfer, and the server's disk).
 - Each function uses fixed commands with checked arguments; the runner never runs free-form commands.
-- Each server's Uplink key and the provisioning database role's password are held on the server, readable only by the system administrator account, and in Mgmt's Vault ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)).
+- Each server's token and the provisioning database role's password are held on the server, readable only by the system administrator account. Mgmt keeps the token's hash, and the role's password in its Vault ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)).
 
 ### Once for Mybizz
 
 1. The Ubicloud managed PostgreSQL service in Germany, `standard-2` with one standby, its firewall and the provisioning database role (section 4).
-2. A Ubicloud API key in Mgmt's Vault, used only to change the service's size.
+2. A Ubicloud API key in Mgmt's Vault, used only for the service's size, storage figure and firewall.
 
 ### Once per project
 
@@ -256,11 +256,11 @@ Mgmt's **Move to Enterprise** action, when the Enterprise plan starts (f-013), a
 
 1. Orders the `CCX33` through the Hetzner API; its start-up script installs Docker, Caddy and the runner, and joins the server to Mgmt. The server's address is added to the Ubicloud firewall.
 2. Raises the client database user's connection limit to the Enterprise limit.
-3. Creates the client's container on the new server from the current release image, with the client's settings file, and approves the client's domain on the new runner.
-4. Changes the client's DNS record to the new server through the Cloudflare API; once the new container answers its health check, removes the container from the shared server. The place on the shared server is free at once.
+3. Stops the container on the shared server, so that two containers never run on one database, then creates the client's container on the new server from the current release image, with the client's settings file, and approves the client's domain on the new runner.
+4. Changes the client's DNS record to the new server through the Cloudflare API; once the new container answers its health check, removes the stopped container from the shared server. The place on the shared server is free at once. On any failure the new container is removed and the old one started again.
 5. Creates the test copy.
 
-The client's database and domain do not change and no data is copied; the client's instance is unavailable only while the DNS change takes effect.
+The client's database and domain do not change and no data is copied; the client's instance is unavailable only from the stop until the DNS change takes effect.
 
 ### The test copy
 
@@ -276,7 +276,7 @@ The client's database and domain do not change and no data is copied; the client
 
 ### Leaving the Enterprise plan
 
-When the Enterprise plan ends and the subscription continues, Mgmt's **Move to shared** action creates the client's container on a shared server with a free place, at 2 GiB, lowers the database user's connection limit to the standard limit, moves the DNS record and the domain approval, then deletes the test copy's container and database and the dedicated server. When the subscription ends, the exit of section 8 applies, and the dedicated server and test copy are removed with it.
+When the Enterprise plan ends and the subscription continues, Mgmt's **Move to shared** action stops the client's container and creates it on a shared server with a free place, at 2 GiB, lowers the database user's connection limit to the standard limit, moves the DNS record and the domain approval, then, once the new container passes its health check, deletes the test copy's container and database and the dedicated server; on any failure the new container is removed and the old one started again. When the subscription ends, the exit of section 8 applies, and the dedicated server and test copy are removed with it.
 
 ---
 
