@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-schema"
-updated: "2026-12-19"
+updated: "2026-12-22"
 doc-id: "mb-00dd8f89"
 ---
 # shared-f-004 — Schema
@@ -108,6 +108,7 @@ Settings kept as keys (scope rules 11 to 13).
 | `r2_bucket` | integration | Bucket name and endpoint; the keys are platform credentials (f-002) | f-008 |
 | `ses` | integration | SES region, tenant name, configuration set and the S3 prefix for received email; the keys are platform credentials (f-002) | f-018 |
 | `email_pause` | integration | `none` / `marketing` / `all`; set by Mgmt under the fair-use limits | f-018 |
+| `import_pause` | integration | bool; set by Mgmt under the fair-use limits | f-012 |
 | `mgmt_endpoint` | platform | Mgmt's base address; Mgmt only | f-004, f-012 |
 | `whatsapp_available` | platform | bool; Mgmt only | f-046, `mb-5-mgmt` f-077 |
 | `front_desk_assignee` | channels | The user notified of urgent enquiries without a lead assignee | f-048 |

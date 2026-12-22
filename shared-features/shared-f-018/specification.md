@@ -1,6 +1,6 @@
 ---
 title: "shared-f-018-specification"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-c6927ad6"
 ---
 # shared-f-018 — Specification
@@ -71,7 +71,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.7 Personal data and usage
 
-f-018 registers with f-009: `email_messages` with its bodies and attachments in the bucket (`delete`, with `bucket_fn`), `email_log` (`delete`), `email_suppressions` (`anonymise`: the address is emptied and only `email_hash`, the HMAC-SHA-256 of the trimmed, lowercase address with `encryption_key`, the reason and the date stay, so the address is never emailed again). It registers `email_volume`, the emails sent yesterday by kind, counting `email_log` rows with `sent` and team inbox emails sent from `email_messages`, with f-012's `register_usage`.
+f-018 registers with f-009: `email_messages` with its bodies and attachments in the bucket (`delete`, with `bucket_fn`), `email_log` (`delete`), `email_suppressions` (`anonymise`: the address is emptied and only `email_hash`, the HMAC-SHA-256 of the trimmed, lowercase address with `encryption_key`, the reason and the date stay, so the address is never emailed again). It registers `email_volume` with f-012's `register_usage`: the month (`YYYY-MM`, UK time) and the emails sent in it, `marketing` and `all`, counting `email_log` rows that SES accepted and team inbox emails sent from `email_messages`.
 
 ## 2. Server functions
 

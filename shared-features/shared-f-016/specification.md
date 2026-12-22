@@ -1,6 +1,6 @@
 ---
 title: "shared-f-016-specification"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-a1f8cfbf"
 ---
 # shared-f-016 — Specification
@@ -36,7 +36,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.5 Import and export
 
-1. `import_contacts(file, mapping, marketing_consent)` runs as a background task: each row goes through `find_or_create_contact`; with `marketing_consent` false, new contacts get no marketing consent; the result reports created, matched and refused rows with the reason.
+1. `import_contacts(file, mapping, marketing_consent)` is refused while f-012 `imports_paused()`; otherwise it runs as a background task: each row goes through `find_or_create_contact`; with `marketing_consent` false, new contacts get no marketing consent; the result reports created, matched and refused rows with the reason.
 2. `export_contacts(contact_ids or segment_id)` needs a fresh second factor (f-001 rule 15), writes a CSV to `exports/`, offered for 24 hours (f-008), and records the export in the audit trail.
 
 ### 1.6 Leads
@@ -64,7 +64,7 @@ f-016 registers with f-009: `contacts` (anonymise: names, email, telephone, addr
 | `add_note` | As `get_contact` | `contact_id`, `body` | — | `not_allowed`, `empty` |
 | `merge_contacts` | Owner, Manager | `keep_id`, `remove_id` | Task id | `not_allowed`, `same_contact`, `two_accounts` |
 | `delete_contact` | Owner | `contact_id` | — | `not_allowed`, `has_records` |
-| `import_contacts` | Owner, Manager, Admin | File, mapping, `marketing_consent` | Task id | `not_allowed`, `file_invalid` |
+| `import_contacts` | Owner, Manager, Admin | File, mapping, `marketing_consent` | Task id | `not_allowed`, `file_invalid`, `imports_paused` |
 | `export_contacts` | Owner, Manager, fresh second factor | Contact ids or segment | Download link | `not_allowed`, `fresh_second_factor_needed` |
 | `list_leads` | Owner, Manager, Admin; Staff their own | Stage, assignee | Leads | `not_allowed` |
 | `move_lead_stage`, `assign_lead`, `set_next_action`, `archive_lead` | Owner, Manager, Admin; Staff their own | `lead_id` and the value | — | `not_allowed`, `stage_invalid` |

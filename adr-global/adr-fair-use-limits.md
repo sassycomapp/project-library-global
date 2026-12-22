@@ -28,15 +28,15 @@ Mybizz is run by one person who does not watch supplier consoles. Every limit mu
 | Database connections | Up to 3; 10 for an Enterprise client | None | 3; 10 for Enterprise | Further requests wait for a free connection. |
 | Database query time | Under 1 second | None | 60 seconds per query | The query is cancelled and logged. |
 | Idle open transaction | None | None | 120 seconds | The database session is ended. |
-| Database size | 100 MB a year | 1 GiB | 2 GiB | Bulk imports are switched off for that client, and David is notified. |
+| Database size | 100 MB a year | 1 GiB | 2 GiB; the Mgmt Owner may set a client a larger allowance, with the warning at half of it | Bulk imports are switched off for that client, and David is notified. |
 | Website images | About 200; about 600 for a shop | 80% of the limit | 500 images; 1,000 on Mybizz-Ecom; 3,000 on Enterprise | Uploads are refused until images are deleted or the client takes Enterprise; nothing stored is removed (f-029). |
-| Container memory | 1 GiB; 8 GiB, fixed, for an Enterprise client ([[[default:adr-global/adr-tiers-model\|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md), Enterprise) | At 80% use | 2 GiB container; 8 GiB for Enterprise | No further raise; David is notified. |
+| Container memory | 1 GiB; 8 GiB, fixed, for an Enterprise client ([[[default:adr-global/adr-tiers-model\|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md), Enterprise) | None; Mgmt raises the container at 80% use (`mb-5-mgmt` f-074) | 2 GiB container; 8 GiB for Enterprise | No further raise; David is notified. |
 | Marketing email | About 10,000 a month | 20,000 | 25,000 a month | Marketing sends pause until the next month. Booking, invoice and sign-in emails continue. |
 | All email | About 12,000 a month | 40,000 | 50,000 a month | All sending except sign-in email pauses until the next month; David is notified. |
 | Email reputation | Bounces under 2%, complaints under 0.05% | SES warns at its reputation policy's warning level | SES reputation policy pause level | SES pauses that client's sending alone. Mgmt notifies the client and David. |
 | AI and natural voice spend | £5.60 a month | £5.60 | £16.80 a month | AI and the Amazon Polly voice pause until the next month. Spoken answers continue in the device's own voice, in the client's language. |
 | AI request rate | A few a minute | None | 20 a minute | Further requests wait. |
-| Data transfer | Within 150 GB | 150 GB | 500 GB a month | The client and David are notified, and the fair-use terms apply. |
+| Data transfer | Within 150 GB | 150 GB | 500 GB a month | The client and David are notified and a way forward is agreed; without one, the client may be suspended 14 days after written notice (`mb-5-mgmt` f-075). |
 | Client's own Cloudflare storage | Under 10 GB | 8 GB | None | Cloudflare bills the client directly above 10 GB. |
 
 3. **The database limits are set on each client's database user** when the user is created: a connection limit of 3, a statement timeout of 60 seconds and an idle-in-transaction timeout of 120 seconds. PostgreSQL enforces them itself, so they hold even when Mgmt is down.
@@ -45,10 +45,10 @@ Mybizz is run by one person who does not watch supplier consoles. Every limit mu
    - Database size arrives with each client container's heartbeat.
    - Website images are counted by the instance itself at each upload (f-029).
    - Container memory comes from the provisioning runner's server report.
-   - Email volumes come from each client's SES tenant; email reputation is enforced by the SES tenant reputation policy itself.
+   - Email volumes come from each instance's daily usage figures (f-018); email reputation is enforced by the SES tenant reputation policy itself and read by Mgmt from SES.
    - AI and voice spend is counted per request by Mgmt's AI and voice gateway (`mb-5-mgmt` f-079), which also holds the request rate.
    - Data transfer comes from the provisioning runner's server report for the client's container.
-   - Sizes and monthly totals are checked once a day; the rest continuously.
+   - Mgmt checks the figures every 15 minutes (`mb-5-mgmt` f-075).
 
 5. **The Groq organisation carries its own spend limit of £1,700 a month,** with alerts at 50%, 75% and 90%. It covers every client at its AI and voice cap at 100 clients, so no single client can exhaust the shared limit while every client stays within its own.
 

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-038-specification"
-updated: "2026-12-20"
+updated: "2026-12-22"
 doc-id: "mb-5c6c7d5c"
 ---
 # shared-f-038 — Specification
@@ -36,7 +36,7 @@ Rule numbers are those of `scope.md`.
 ### 1.4 Import and export
 
 1. `export_products` writes one CSV row per variant with the product's columns repeated, in the business's language headings, and offers it for download for 24 hours (f-008 `exports/`).
-2. `import_products(file)` reads a CSV of the same layout (up to 5,000 rows, 10 MB), matches rows to products by handle and to variants by SKU, runs the checks of 1.1 step 5 on every row, and saves nothing unless every row passes; the result lists each error by row and column. Images are not imported; they are added from the media library.
+2. `import_products(file)` reads a CSV of the same layout (up to 5,000 rows, 10 MB), matches rows to products by handle and to variants by SKU, runs the checks of 1.1 step 5 on every row, and saves nothing unless every row passes; it is refused while f-012 `imports_paused()`; the result lists each error by row and column. Images are not imported; they are added from the media library.
 3. Every exported cell beginning with `=`, `+`, `-`, `@`, a tab or a carriage return is prefixed with `'`, so a spreadsheet never runs it as a formula.
 
 ## 2. Server functions
@@ -46,7 +46,7 @@ Rule numbers are those of `scope.md`.
 | `list_products`, `get_product` | Team members | Filters, id | Products | `not_found` |
 | `save_product`, `generate_variants`, `set_product_status`, `delete_product` | Owner, Manager | Product | Product | `invalid`, `too_many_options`, `too_many_variants`, `on_orders` |
 | `save_category`, `save_collection`, `delete_category`, `delete_collection` | Owner, Manager | Row | Row | `in_use` |
-| `export_products`, `import_products` | Owner, Manager | Filters; file | File; result | `invalid`, `too_large`, `rate_limited` |
+| `export_products`, `import_products` | Owner, Manager | Filters; file | File; result | `invalid`, `too_large`, `rate_limited`, `imports_paused` |
 | `shop_page`, `product_page` | Anyone | Route | Page data | `not_found` |
 
 `import_products` counts against f-009 `check_rate("import:"+user, 10, 1 hour)`. Public reads return published products and active variants only.

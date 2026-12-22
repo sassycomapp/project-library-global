@@ -413,3 +413,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** `mb-5-mgmt` f-071 client exit.
 
 **Answer:** 2026-12-22. Remove after 14 days.
+
+## 40. Suspension for data transfer above the limit
+
+**Question:** a client passes 500 GB of data transfer in a month and agrees no way forward. May Mybizz suspend that client?
+
+**Recommended:** yes, only by the Mgmt Owner's hand, 14 days or more after written notice; no limit suspends a client automatically.
+
+**Settles:** `mb-5-mgmt` f-075; `adr-fair-use-limits`; the client service agreement.
+
+**Answer:** 2026-12-22. Yes, after 14 days' written notice.

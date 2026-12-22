@@ -1,6 +1,6 @@
 ---
 title: "shared-f-039-specification"
-updated: "2026-12-19"
+updated: "2026-12-22"
 doc-id: "mb-151117f7"
 ---
 # shared-f-039 — Specification
@@ -30,7 +30,7 @@ Rule numbers are those of `scope.md`.
 2. Goods leaving: a handover at the counter or a collection (f-041) writes `handed_over` with the order line; a shipment (f-042) writes `shipped` with the shipment; each releases the line's reservation in the same transaction.
 3. Products → Stock → Receive records goods in (`received`), optionally lowering `incoming`; Write off records `written_off` with a required note; Transfer writes `transfer_out` and `transfer_in` in one transaction; a return accepted back to stock writes `returned` with the return.
 4. Stock count: choose a location and variants, enter the counted figures, review the differences, confirm; each difference is a `count_correction`. A count started while reservations change uses the figures at confirmation.
-5. CSV import of received stock or counts uses the f-038 import checks (SKU match, all-or-nothing, 5,000 rows).
+5. CSV import of received stock or counts uses the f-038 import checks (SKU match, all-or-nothing, 5,000 rows) and is refused while f-012 `imports_paused()`.
 
 ### 1.4 Low-stock alerts
 

@@ -79,9 +79,11 @@ The management application (Mgmt) runs these checks for every client instance an
 |---|---|---|---|---|
 | Heartbeat age | Each instance's heartbeat | Continuous | More than 30 minutes old, for an active client | Status endpoint reports a fault |
 | Container memory | The provisioning runner's server report | On each alert | 80% of the container's memory | Container resize, or a message at 2 GiB; for an Enterprise client's fixed 8 GiB container, a message ([[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md)) |
-| Database size | Heartbeat | Daily | Warning at 1 GiB; hard limit at 2 GiB | Client and developer ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)) |
-| AI and voice spend | Heartbeat | Daily | Warning at £5.60; stop at £16.80 a month | Client and developer |
-| Data transfer | The provisioning runner's server report | Daily | Notice at 500 GB a month | Client and developer |
+| Database size | Heartbeat | Every 15 minutes | Warning at 1 GiB; hard limit at 2 GiB | Client and developer ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)) |
+| AI and voice spend | Heartbeat | Every 15 minutes | Warning at £5.60; stop at £16.80 a month | Client and developer |
+| Data transfer | The provisioning runner's server report | Every 15 minutes | Warning at 150 GB; limit 500 GB a month | Client and developer |
+| Email volume | Each instance's daily usage figures | Daily | The limits of `adr-fair-use-limits` | Client and developer |
+| Email reputation | Amazon SES | Every 15 minutes | A reputation finding; sending paused | Client and developer |
 | Client's Cloudflare storage | Cloudflare API, in the client's account | Daily | Notice at 8 GB | Client |
 | Domain and certificate | DNS and the client's website | Daily | Not resolving, certificate invalid, or registration expiring within 30 days | Client and developer |
 | Nightly copy | The client's R2 bucket | Daily | Missing, out of date or implausibly small | Developer |

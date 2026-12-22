@@ -21,6 +21,7 @@ Rule numbers are those of `scope.md`. Why the channels are built this way is in 
 | `status` | Reads `account_state`, the release tag and the product's feature switches (f-004) | The status |
 | `suspend` | Sets `account_state` to `{"state": "suspended", "reason": reason, "since": now, "public": public}`, where `reason` is `payment`, `abuse`, `fair_use` or `exit` and `public` (`open` or `closed`) is required; abuse, fair use and exit are always `closed` (f-013 specification 1.6 and 1.8) | — |
 | `unsuspend` | Sets `account_state` to `{"state": "active"}` | — |
+| `import_pause` | Sets `config.import_pause` (f-004) to the bool `on` given, true or false, called by Mgmt under `adr-fair-use-limits` | — |
 | `exit_disconnect` | Runs every function registered with `register_exit_disconnect(fn)` (f-046, f-047), each in turn; one that fails does not stop the others | Each function's outcome |
 
 Registered by other features (each in its own specification): `create_owner_account` (f-001), `create_wizard_steps` (f-003), the Mgmt-only `config` keys (f-004), `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check` (f-008), `push_notification` and `push_update_alert` (the notification system, spec-mastertemplate-notification-system), `plan_summary` (f-013).
@@ -72,6 +73,7 @@ No server function is callable from the browser. Server-only:
 | `register_exit_disconnect(fn)` | f-046, f-047 | `exit_disconnect` (1.1) |
 | `push_event(kind, data)` | f-001, f-002, f-003, f-009 and every feature that tells Mgmt something | 1.2 |
 | `register_usage(name, fn)` | Every feature with a usage figure | 1.5 step 2 |
+| `imports_paused()` | Every bulk import | True while `config.import_pause` is true; the import is then refused with `imports_paused` |
 | `request_mgmt(action, data)` | f-003, f-007 | 1.3 |
 | `send_outbox`, `send_heartbeat` | Background task; scheduled task every 15 minutes | 1.2, 1.5 |
 | `is_suspended()` | f-013's suspended state, every layout | Reads `account_state` |
