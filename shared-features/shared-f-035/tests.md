@@ -1,6 +1,6 @@
 ---
 title: "shared-f-035-tests"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-21efe78c"
 ---
 # shared-f-035 — Acceptance tests
@@ -30,3 +30,4 @@ Shared by every product that uses f-035. Rule numbers are those of `scope.md`; g
 | f-035-AT-19 | A Staff user; an Admin | Open Accounts; record an expense | Staff refused; the Admin records the expense but cannot open Accounts | 11 | SC |
 | f-035-AT-20 | A Mybizz-Subs membership charge registered as a sales document | Export | Exported as an invoice under Stripe's invoice number | 1 | IN |
 | f-035-AT-21 | A refund made 40 days ago, its audit row moved by the nightly run | The Owner opens Audit trail for that date | The row is shown, read from `financial-audit/` in the bucket | 10 | DM |
+| f-035-AT-22 | A financial record 9 years old | Run every purge task | The record is still there | 12 | DM |

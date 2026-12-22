@@ -1,6 +1,6 @@
 ---
 title: "shared-f-022-tests"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-95fddbc7"
 ---
 # shared-f-022 — Acceptance tests
@@ -28,3 +28,4 @@ Shared by every product that uses f-022. Rule numbers are those of `scope.md`; g
 | f-022-AT-17 | Sample data present | Ask the webchat about services, and run the team's FAQ assist | The webchat answer holds no sample row; the FAQ assist may use them | 16 | DM |
 | f-022-AT-18 | The provider returns an error | Run an assist | A plain message; the form's text is untouched; `error_log` and the day's `ai_outcomes` record it | 17 | IN |
 | f-022-AT-19 | `ai_usage` rows 91 days old | Run the nightly run | They are gone | 18 | DM |
+| f-022-AT-20 | An AI request with a marked phrase | Search the instance's and Mgmt's tables and logs | The phrase is nowhere | 6 | SC |

@@ -1,6 +1,6 @@
 ---
 title: "docstd-feature-scoping"
-updated: "2026-12-16"
+updated: "2026-12-22"
 doc-id: "mb-cee2b60a"
 ---
 # Feature Scoping — Standard
@@ -87,7 +87,7 @@ A project feature is scoped by the same steps in its project library's `features
 
 A feature is scoped when:
 
-1. `scope.md`, `specification.md`, `schema.md`, `tests.md` and `readme.md` exist and hold every section of section 4;
+1. `scope.md`, `specification.md`, `tests.md` and `readme.md` exist and hold every section of section 4, and `schema.md` exists where the feature owns a table; an adaptation holds only what it adds ([[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md) section 7): its `scope.md`, `tests.md` and `readme.md`, and any other file it has content for;
 2. every rule in `scope.md` has at least one acceptance test;
 3. every table the feature reads or writes is owned by this feature or named by its owner's number;
 4. every product that uses the feature is served by the shared folder, or by the shared folder and its adaptation;

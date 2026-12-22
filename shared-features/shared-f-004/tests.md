@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-tests"
-updated: "2026-12-17"
+updated: "2026-12-22"
 doc-id: "mb-de374753"
 ---
 # shared-f-004 — Acceptance tests
@@ -26,3 +26,4 @@ Shared by every product that uses f-004. Rule numbers are those of `scope.md`; g
 | f-004-AT-15 | A new instance | Read `mgmt_endpoint` | It holds Mgmt's base address | 13 | IN |
 | f-004-AT-16 | A demo instance | Save the business profile | Refused with `demo_read_only` | Limits | DM |
 | f-004-AT-17 | Settings | Open every tab in each of the five languages | Every tab name, label, tooltip and message is in that language | — | LG |
+| f-004-AT-18 | Settings, business profile | Save each field of rule 8 and reload | Every value is held and shown | 8 | LG |
