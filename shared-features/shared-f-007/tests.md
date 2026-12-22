@@ -1,6 +1,6 @@
 ---
 title: "shared-f-007-tests"
-updated: "2026-12-17"
+updated: "2026-12-22"
 doc-id: "mb-68ed26f6"
 ---
 # shared-f-007 — Acceptance tests
@@ -24,3 +24,6 @@ Shared by every product that uses f-007. Rule numbers are those of `scope.md`; g
 | f-007-AT-13 | A demo app | Send a Help message | Mgmt receives it marked as a demo, with the prospect's email address | 10 | DM |
 | f-007-AT-14 | The Help form and view | Open them in each of the five languages | Every label and message is in that language | — | LG |
 | f-007-AT-15 | Two instances, each with tickets | Instance A asks Mgmt for a ticket of instance B by its reference | Mgmt answers `not_found`; nothing of B's is returned | 6 | SC |
+| f-007-AT-16 | The Help form | Send a problem with "This stops my business" ticked | The ticket in Mgmt is marked business-stopping | 2, 8 | IN |
+| f-007-AT-17 | Mgmt unreachable | Reply to a ticket, then bring Mgmt back | The reply shows as waiting, then joins the thread once | 4 | IN |
+| f-007-AT-18 | A demo, two prospects with tickets, both as Owner | One opens the Help view | Only their own tickets show | 6, 10 | DM |

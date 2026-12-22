@@ -38,7 +38,7 @@ Registered by other features (each in its own specification): `create_owner_acco
 2. Mgmt answers 200 with `{"ok": true, "result": ...}`, or 409 with `{"ok": false, "error": code}`; a 401, any other status, a timeout or no connection raises `MgmtUnavailable`, which the calling function returns as `mgmt_unavailable`.
 3. The actions are Mgmt's (`mb-5-mgmt` f-071, f-078): `domain_records` (f-003 `request_domain_records`), `help_message`, `list_tickets`, `get_ticket`, `ticket_reply` (f-007); `change_plan`, `portal_link` (f-013, answered by `mb-5-mgmt` f-076). `data` follows rule 7: a Help message carries its sender's name, email address and role, as f-007 rule 2 names.
 4. A request is not queued: the calling feature decides what happens when Mgmt cannot be reached (scope rule 9).
-5. Mgmt knows the calling instance by the token's hash (rule 6) and answers `list_tickets`, `get_ticket` and `ticket_reply` only for that instance's tickets; the instance filters by user (f-007 rule 6).
+5. Mgmt knows the calling instance by the token's hash (rule 6) and answers `list_tickets`, `get_ticket` and `ticket_reply` only for that instance's tickets, filtered by the user the instance names (f-007 rule 6). A demo app's token is accepted for the four Help actions only.
 
 ### 1.4 The error threshold
 

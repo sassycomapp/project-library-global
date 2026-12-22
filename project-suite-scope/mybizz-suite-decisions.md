@@ -443,3 +443,13 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-013; `mb-5-mgmt` f-076; the tiers model; the client service agreement.
 
 **Answer:** 2026-12-22. Credits are lost.
+
+## 43. Business hours for support
+
+**Question:** the Help form promises an answer within 24 hours and, for a problem that stops the client's business, an acknowledgement within 4 business hours. Which hours count?
+
+**Recommended:** Monday to Friday, 09:00 to 17:00 UK time, without England's bank holidays, so that one person can keep the promise.
+
+**Settles:** f-007; `mb-5-mgmt` f-078.
+
+**Answer:** 2026-12-22. Every day, 09:00 to 17:00 UK time.

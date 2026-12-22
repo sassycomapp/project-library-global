@@ -1,6 +1,6 @@
 ---
 title: "shared-f-007-schema"
-updated: "2026-12-17"
+updated: "2026-12-22"
 doc-id: "mb-338d1fc9"
 ---
 # shared-f-007 — Schema
@@ -19,6 +19,8 @@ Help messages waiting for Mgmt; a row is deleted once Mgmt accepts it (scope rul
 | `message` | string | |
 | `screenshot` | media | PNG or JPEG, at most 5 MB |
 | `details` | simpleObject | The details of scope rule 2 |
+| `request_id` | string | Made once per message, so Mgmt stores it once |
+| `stops_business` | bool | |
 | `attempts` | number | |
 | `last_attempt_at` | datetime | |
 | `created_at` | datetime | |

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-014-scope"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-bf32bb9d"
 ---
 # shared-f-014 — Scope
@@ -24,7 +24,7 @@ A prospect sees the real product working before paying, with no free trial and n
 
 2. Each platform application has one demo app, at `demo-{product}.mybizz.live` (`demo-cs`, `demo-subs`, `demo-ecom`), on Mybizz's Anvil Business account, running the product's current release with `config.demo_mode` on. There is no empty "try" app (decision 28).
 3. The demo app holds the product's sample business, from f-015, and nothing else; no client data is ever in it.
-4. A prospect signs in with an email address, proved by a code sent to it, after a notice that the address is used only for this demo and its emails, is deleted at the nightly reset and is never used for marketing; the prospect then picks any role (Owner, Manager, Admin, Staff or Customer), switching role at any time. A demo sign-in has no password and no second factor, because the demo holds no real data and grants nothing outside the demo.
+4. A prospect signs in with an email address, proved by a code sent to it, after a notice that the address is used only for this demo and its emails, is deleted from the demo at the nightly reset, is kept by Mybizz only with a Help message the prospect sends, for 30 days after its last reply, and is never used for marketing; the prospect then picks any role (Owner, Manager, Admin, Staff or Customer), switching role at any time. A demo sign-in has no password and no second factor, because the demo holds no real data and grants nothing outside the demo.
 5. The demo is shared by every prospect at once. A banner on every page says so and asks the prospect not to enter real personal data. No demo user ever sees another demo user's email address: the users list, the audit views and every other list of users show only the sample business's team and the signed-in demo user.
 6. In demo mode, an email goes only to the prospect whose action caused it, at the proved address; an email with no prospect behind it (a reminder, a sequence step) is not sent. Payments run in the providers' test mode, with the test card shown on screen. AI and voice run within a daily allowance per prospect and a daily cap per demo app.
 7. In demo mode the Vault, users and permissions, the domain, plan and billing, and the business profile are read-only. The setup wizard shows every step filled in with the sample business's answers, read-only, so a prospect sees the whole setup without typing (decision 28).

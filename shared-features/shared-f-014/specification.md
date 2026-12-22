@@ -1,6 +1,6 @@
 ---
 title: "shared-f-014-specification"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-6564a131"
 ---
 # shared-f-014 — Specification
@@ -11,7 +11,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.1 Signing in to a demo
 
-1. The demo's sign-in page asks for an email address and says that the address is used only for this demo and its emails, is deleted at the nightly reset and is never used for marketing, with a link to the privacy policy of `mybizz.live`, where Mybizz is the controller. It sends a 6-digit code to the address, valid 10 minutes (`request_demo_code`). Codes are rate limited at 3 an hour per address and 10 an hour per network address (f-009 `check_rate`).
+1. The demo's sign-in page asks for an email address and says that the address is used only for this demo and its emails, is deleted from the demo at the nightly reset, is kept by Mybizz only with a Help message the prospect sends, for 30 days after its last reply, and is never used for marketing, with a link to the privacy policy of `mybizz.live`, where Mybizz is the controller. It sends a 6-digit code to the address, valid 10 minutes (`request_demo_code`). Codes are rate limited at 3 an hour per address and 10 an hour per network address (f-009 `check_rate`).
 2. `demo_sign_in` checks the code, creates or reuses a user with `is_demo_visitor` True and that email address, and signs it in with the role Owner.
 3. A role switcher in the top bar, shown only in demo mode, changes the signed-in demo user's role at once (`switch_demo_role`); the Customer role opens the customer portal as the sample customer.
 
@@ -26,7 +26,7 @@ Rule numbers are those of `scope.md`.
 | f-022 AI and voice | Each demo user has 20 AI requests and 10 voice answers a day, and each demo app a daily cap in Mgmt's gateway (`mb-5-mgmt` f-079); at the cap the demo says that today's demo AI limit is reached |
 | f-002 Vault; f-001 users and permissions; f-004 business profile, domain and plan and billing tabs | Read-only, refused with `demo_read_only` |
 | f-003 setup wizard | Shows every step with the sample business's answers, read-only |
-| f-007 Help | Marks the message as from a demo, with the prospect's email address |
+| f-007 Help | Marks the message as from a demo, with the prospect's email address; a prospect sees only their own tickets |
 | f-001 users list and audit views, and every list of users | Show only the sample business's team and the signed-in demo user; other demo users are left out |
 | Every layout | The shared-demo banner of rule 5 |
 
