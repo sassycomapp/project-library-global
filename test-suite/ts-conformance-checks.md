@@ -1,6 +1,6 @@
 ---
 title: "ts-conformance-checks"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-dd7a358e"
 ---
 # Test Suite — Conformance Checks
@@ -82,6 +82,6 @@ Every binding rule in Mybizz's global ADRs, specifications, policies and securit
 | Operations | Scoped Hetzner and Ubicloud keys, rotated yearly; the runner's fixed functions only; client users created by the runner with the provisioning database role | [[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md) | RL-10 |
 | Operations | Backup copies locked for their whole retention period; daily backup check; monthly restore drill; rebuild proven in another region | [[[default:security-global/infrastructure/sec-backup-recovery-integrity]]](C:/dev/project-library-global/security-global/infrastructure/sec-backup-recovery-integrity.md) | RL-02, RL-18 |
 | Business | Insurance, Cyber Essentials, access-key and statutory reminders sent at their lead times; the Wise bank feed watched | [[[default:adr-global/adr-company-compliance]]](C:/dev/project-library-global/adr-global/adr-company-compliance.md) | RL-20 |
-| Business | Mgmt only reads from FreeAgent | [[[mb-5-mgmt-project-library:adr-local/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/adr-local/adr-freeagent-integration.md) | RL-21 |
+| Business | Mgmt only reads from FreeAgent | [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration.md) | RL-21 |
 | Business | Every incident recorded in Mgmt; insurer called first; ICO within 72 hours; clients notified without undue delay | [[[default:adr-global/adr-business-insurance]]](C:/dev/project-library-global/adr-global/adr-business-insurance.md) | RL-22 |
 | Testing | Attacks attempted with real output; independent review; every fixed security finding keeps its test | [[[default:security-global/testing/sec-testing-adversarial-verification]]](C:/dev/project-library-global/security-global/testing/sec-testing-adversarial-verification.md); [[[default:security-global/testing/sec-testing-independent-review]]](C:/dev/project-library-global/security-global/testing/sec-testing-independent-review.md); [[[default:security-global/testing/sec-testing-regression-prevention]]](C:/dev/project-library-global/security-global/testing/sec-testing-regression-prevention.md); [[[default:security-global/testing/sec-testing-live-verification-standard]]](C:/dev/project-library-global/security-global/testing/sec-testing-live-verification-standard.md) | SC-15, SC-18, LG-07 |

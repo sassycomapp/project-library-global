@@ -136,7 +136,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-078 | Support tickets and feedback | `mb-5-mgmt-f-078` | scoped 2026-12-22 |
 | f-079 | AI and voice gateway | `mb-5-mgmt-f-079` | scoped 2026-12-22 |
 | f-080 | Audit record, incident record and messages to the developer | `mb-5-mgmt-f-080` | scoped 2026-12-22 |
-| f-081 | Company operations | `mb-5-mgmt-f-081` | pending |
+| f-081 | Company operations | `mb-5-mgmt-f-081` | scoped 2026-12-22 |
 
 ## 6. Open issues
 
@@ -149,13 +149,13 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | 7 | Each product's client-facing feature list in `data-mybizz-mgt\business\` (for example `mb-3-cs-feature-list.md`) repeats feature numbers held by the register, a second copy that can drift | Stage 5 consistency check | 5 |
 | 8 | `mb-3-cs-app1` still holds the first run's schema; the new run replaces it | `mb-3-cs`'s new PDLF run (decision 15) | outside the stages |
 | 9 | Mybizz-Subs has no market position document in `data-mybizz-mgt\business\mybizz-subs\`, as Mybizz-Ecom has (learning L11: business work, not a concept section) | David's decision to have it written | outside the stages |
-| 10 | Global documents still describe Mgmt's own side: the client registry, checks and actions in `shared-f-012\decisions\adr-mybizz-management-visibility.md`, sections 4 and 5 of `shared-f-013\specification.md`, `shared-f-011\decisions\adr-automatic-resizing.md`, section 2 of `shared-f-003\specification.md` and section 4 of `spec-observability.md`; in the `mb-5-mgmt` library, `adr-local\adr-freeagent-integration.md` (f-081) belongs in a feature folder | Stage 4, as each of f-070 to f-081 is scoped (scoping standard step 7) | 4 |
+| 10 | Global documents still describe Mgmt's own side: the client registry, checks and actions in `shared-f-012\decisions\adr-mybizz-management-visibility.md`, sections 4 and 5 of `shared-f-013\specification.md`, `shared-f-011\decisions\adr-automatic-resizing.md`, section 2 of `shared-f-003\specification.md` and section 4 of `spec-observability.md` | Stage 4, as each of f-070 to f-081 is scoped (scoping standard step 7) | 4 |
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-061 (2026-12-19), f-062 to f-069 (2026-12-20), with decision 38 (gift cards never expire), f-070 (2026-12-22), f-071 (2026-12-22), with decision 39 (a leaving client is removed 14 days after its checked export); f-072 (2026-12-22); f-073 (2026-12-22); f-074 (2026-12-22); f-075 (2026-12-22); f-076 (2026-12-22); f-077 (2026-12-22); f-078 (2026-12-22); f-079 (2026-12-22); f-080 (2026-12-22); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Every register feature, f-001 to f-081, is scoped; stages 3 and 4 wait on their done-test checks. Under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-061 (2026-12-19), f-062 to f-069 (2026-12-20), with decision 38 (gift cards never expire), f-070 (2026-12-22), f-071 (2026-12-22), with decision 39 (a leaving client is removed 14 days after its checked export); f-072 (2026-12-22); f-073 (2026-12-22); f-074 (2026-12-22); f-075 (2026-12-22); f-076 (2026-12-22); f-077 (2026-12-22); f-078 (2026-12-22); f-079 (2026-12-22); f-080 (2026-12-22); f-081 (2026-12-22); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-081 Company operations, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** every register feature is scoped; check the done tests of stages 3 and 4 (section 3), clear open issues 1 and 10, then stage 5.
 
 ## 8. Deviations
 

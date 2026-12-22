@@ -1,7 +1,7 @@
 ---
 title: "spec-integration"
 doc-id: "mb-a1d9a710"
-updated: "2026-12-18"
+updated: "2026-12-22"
 ---
 # Mybizz — Integration Specification
 
@@ -201,7 +201,7 @@ These serve Mybizz-Live Ltd, not client instances, and are used by Mgmt only:
 | Service | Use | Decision |
 |---|---|---|
 | Paddle | Client subscriptions and billing | [[[default:shared-features/shared-f-013/specification\|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) |
-| FreeAgent | Read-only: tax and accounts deadlines, Corporation Tax returns, the Wise bank feed check, monthly income and costs | [[[mb-5-mgmt-project-library:adr-local/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/adr-local/adr-freeagent-integration.md) |
+| FreeAgent | Read-only: tax and accounts deadlines, Corporation Tax returns, the Wise bank feed check, monthly income and costs | [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration.md) |
 | Hetzner Cloud | Application servers: provisioning, releases, resizing and checks, through the provisioning runner | [[[default:specifications-global/spec-client-instance-hosting\ |
 | Ubicloud | Managed PostgreSQL: client databases and the size stage | [[[default:specifications-global/spec-client-instance-hosting\ |
 | Groq | AI writing and speech-to-text for every client, with an organisation spend limit of £1,700 a month and alerts at 50%, 75% and 90% | [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) |

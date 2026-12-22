@@ -1,7 +1,7 @@
 ---
 title: "adr-company-compliance"
 doc-id: "mb-9475f979"
-updated: "2026-12-16"
+updated: "2026-12-22"
 ---
 # Company Compliance
 
@@ -30,7 +30,7 @@ Mybizz-Live Ltd is a private company limited by shares, registered in England an
 | ICO data protection fee | Yearly | Tier 1, by direct debit |
 | Registered office | Continuous | A UK address package: registered office and director's service address from one provider |
 
-2. **Reminders.** Mgmt reads every tax and accounts deadline from FreeAgent's tax timeline each day ([[[mb-5-mgmt-project-library:adr-local/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/adr-local/adr-freeagent-integration.md)) and holds the confirmation statement date itself, because that filing is made at Companies House. Mgmt sends David a reminder 30 days before each deadline.
+2. **Reminders.** Mgmt reads every tax and accounts deadline from FreeAgent's tax timeline each day ([[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration.md)) and holds the confirmation statement date itself, because that filing is made at Companies House. Mgmt sends David a reminder 30 days before each deadline.
 
 3. **The year end** is the last day of the month in which the company was registered.
 
@@ -56,6 +56,6 @@ Mybizz-Live Ltd is a private company limited by shares, registered in England an
 
 ## Related Documents
 
-- [[[mb-5-mgmt-project-library:adr-local/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/adr-local/adr-freeagent-integration.md)
+- [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration.md)
 - [[[default:adr-global/adr-business-insurance]]](C:/dev/project-library-global/adr-global/adr-business-insurance.md)
 - [[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md)

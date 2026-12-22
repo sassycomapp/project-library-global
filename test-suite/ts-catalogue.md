@@ -1,6 +1,6 @@
 ---
 title: "ts-catalogue"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-2b95aede"
 ---
 # Test Suite — Catalogue
@@ -178,7 +178,7 @@ Hosted App 1, with GStack `browse` and `/qa-only`.
 | RL-18 | Locked backups cannot be deleted | Deleting or overwriting an object under the test client's `backups/` prefix fails with every key Mybizz holds | [[[default:security-global/infrastructure/sec-backup-recovery-integrity]]](C:/dev/project-library-global/security-global/infrastructure/sec-backup-recovery-integrity.md) |
 | RL-19 | Only signed images run | Mgmt's Release action refuses an unsigned or altered image; every container references its image by digest | [[[default:adr-global/adr-dependency-update-model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md) |
 | RL-20 | Reminders reach the developer | With a simulated clock: each insurance, Cyber Essentials, access-key and statutory deadline reminder is sent at its lead time; 7 days without a Wise transaction in FreeAgent sends a message | [[[default:adr-global/adr-company-compliance]]](C:/dev/project-library-global/adr-global/adr-company-compliance.md) |
-| RL-21 | The FreeAgent connection only reads | Against a FreeAgent sandbox company: the tax timeline, Corporation Tax returns, bank transactions and monthly figures are read correctly; Mgmt's request log shows no request that creates, changes or deletes | [[[mb-5-mgmt-project-library:adr-local/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/adr-local/adr-freeagent-integration.md) |
+| RL-21 | The FreeAgent connection only reads | Against a FreeAgent sandbox company: the tax timeline, Corporation Tax returns, bank transactions and monthly figures are read correctly; Mgmt's request log shows no request that creates, changes or deletes | [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration.md) |
 | RL-22 | The incident drill runs | On the test client instance, a simulated incident is taken through the incident response plan; each step (detected, contained, insurer called, ICO report drafted, clients notified) is recorded in Mgmt's incident record with its time | [[[default:adr-global/adr-business-insurance]]](C:/dev/project-library-global/adr-global/adr-business-insurance.md) |
 | RL-23 | Referral credits are right | Against Paddle's test environment: a registration through a referral link records a pending referral; the referred client's first annual payment confirms it and a refund returns it to pending; a referred client on the monthly plan stays pending until its first annual payment; the referring client's next renewal carries one flat discount of one month's price per confirmed credit, never more than 5; confirmed credits beyond 5 stay in reserve, replace a refunded credit and carry forward; the credits taken are marked used once the renewal is paid; the plan summary sent to the instance matches Paddle's next-transaction preview | [[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) |
 
