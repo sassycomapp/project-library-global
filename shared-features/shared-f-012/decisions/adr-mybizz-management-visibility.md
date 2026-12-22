@@ -1,7 +1,7 @@
 ---
 title: "adr-mybizz-management-visibility"
 doc-id: "mb-1962f48d"
-updated: "2026-12-18"
+updated: "2026-12-22"
 ---
 # `mybizz-management-visibility` ADR — mb-5-mgmt Visibility and Control
 
@@ -153,28 +153,7 @@ Per-client tokens ensure that compromise of one client instance does not affect 
 
 ## Client Registry
 
-mb-5-mgmt maintains a client registry table containing:
-
-| Field | Purpose |
-|---|---|
-| `client_id` | Unique identifier |
-| `app_name` | Anvil app name |
-| `base_url` | Client instance HTTP endpoint base URL |
-| `management_token` | Encrypted Bearer token for management calls |
-| `subscription_status` | Active / suspended / churned |
-| `plan` | Monthly (£119 a month) or annual (£1,190 a year), or the fixed price in the client's currency ([[[default:adr-global/adr-tiers-model\|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md)) |
-| `assisted_setup` | Whether the client bought assisted setup |
-| `referral_code` | The client's own referral code, issued when the client starts the annual plan; its link is `https://mybizz.live/r/{code}` |
-| `referred_by` | The `client_id` of the annual client whose code the client entered at registration |
-| `paddle_customer_id`, `paddle_subscription_id` | The client's customer and subscription in Paddle |
-| `paid_until` | The end of the period the client has paid for |
-| `payment_failed_at` | The date of the first failed renewal payment; empty when the client is paid up |
-| `onboarded_date` | Activation date |
-| `last_health_check` | Timestamp of the last heartbeat received |
-| `last_active` | The latest team member sign-in, from the heartbeat (f-001) |
-| `container_size` | 1 GiB or 2 GiB; 8 GiB for an Enterprise client, on its own dedicated server ([[[default:adr-global/adr-tiers-model\|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md), Enterprise) |
-| `database_size` | The client database's size, from the last heartbeat |
-| `ai_spend_month` | The client's AI and voice spend this month, counted by the AI and voice gateway (f-079) |
+The client registry, its fields and its amendment log are [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/schema]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/schema.md). The registry holds no credential: the management bearer token is in Mgmt's Vault (`mb-5-mgmt-f-002-a`), the event push token only as its SHA-256 hash.
 
 mb-5-mgmt also keeps a `referrals` table, one row per referral: `referrer_id` and `referred_id` (each a `client_id`), `state` (`pending`, `confirmed`, `used` or `void`), `registered_at`, `confirmed_at` and `used_at`. The states and the rules for credits are in [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 4.1.
 
@@ -215,7 +194,7 @@ mb-5-mgmt also keeps a `referrals` table, one row per referral: `referrer_id` an
 The following steps are added to the provisioning process:
 
 - Generate unique management Bearer token for the new client instance
-- Store token in mb-5-mgmt client registry (encrypted)
+- Store token in Mgmt's Vault (`mb-5-mgmt-f-002-a`)
 - Store token in the client's settings file (f-002)
 - Record client instance base URL in mb-5-mgmt client registry
 - Verify management endpoint responds correctly before completing activation

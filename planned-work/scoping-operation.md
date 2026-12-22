@@ -1,6 +1,6 @@
 ---
 title: "scoping-operation"
-updated: "2026-12-20"
+updated: "2026-12-22"
 doc-id: "mb-46d1a85b"
 ---
 # Scoping operation
@@ -125,7 +125,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-067 | Gift cards | `mb-4-ecom-f-067` | scoped 2026-12-20 |
 | f-068 | Returns Policy and Delivery Policy clauses | `mb-4-ecom-f-068` | scoped 2026-12-20 |
 | f-069 | Website layouts for shops | `mb-4-ecom-f-069` | scoped 2026-12-20 |
-| f-070 | Client registry and Mybizz's records | `mb-5-mgmt-f-070` | pending; the registry record holds the emails of every active Owner, used by Mgmt's plan and instance emails (decision 24); keep the SHA-256 hash of each client's event push token in the registry (f-012 rule 6); take in the client registry section of adr-mybizz-management-visibility; f-046: the registry holds each instance's WhatsApp phone number id and account id |
+| f-070 | Client registry and Mybizz's records | `mb-5-mgmt-f-070` | scoped 2026-12-22 |
 | f-071 | Client lifecycle: new client, suspension, removal and exit | `mb-5-mgmt-f-071` | pending; mb-3-cs `client-exit-handover.md` holds the exit steps: take them in as f-071's, calling f-008's `exit_export`; answer the instance request `domain_records` at `/_/api/instance/{action}` (f-012 specification 1.3); f-046: exit runs the WhatsApp disconnect (f-046 specification 1.1 step 5); f-047: exit runs the SMS disconnect (f-047 specification 1.1 step 4) |
 | f-072 | Releases | `mb-5-mgmt-f-072` | pending |
 | f-073 | Health monitoring and the status endpoint | `mb-5-mgmt-f-073` | pending; receive events and heartbeats at `/_/api/events/receive` (f-012 specification 1.2, 1.5); take in the scheduled checks and actions of adr-mybizz-management-visibility, and the at-risk thresholds held now only in mb-3-cs observability-requirements line 118 and PRD FR-34 |
@@ -153,9 +153,9 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 
 ## 7. Current position and next action
 
-**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-061 (2026-12-19), f-062 to f-069 (2026-12-20), with decision 38 (gift cards never expire); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+**Position:** stages 0 (2026-12-16), 1 (2026-12-17) and 2 (2026-12-17) are done. Stage 3 is running under decision 23: f-001 is scoped (2026-12-17), with decision 24 (several Owners) and the adaptation `mb-5-mgmt-f-001-a`; f-002 is scoped (2026-12-17), with decision 25 (the Vault holds only the client's keys); f-003, f-004 and f-005 are scoped (2026-12-17); f-006 is scoped (2026-12-17), with decision 26 (each user's own language); f-007 to f-013 are scoped (2026-12-17), f-014 to f-035 (2026-12-18), f-036 to f-061 (2026-12-19), f-062 to f-069 (2026-12-20), with decision 38 (gift cards never expire), f-070 (2026-12-22); `mb-doc-check` reports no broken links. The order of the operation is decision 14 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
 
-**Next action:** stage 3, f-070 Client registry and Mybizz's records, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
+**Next action:** stage 3, f-071 Client lifecycle: new client, suspension, removal and exit, scoped with `plan-feature` to the done test of `docstd-feature-scoping`; send one change list to the checking session (decision 23).
 
 ## 8. Deviations
 

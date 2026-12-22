@@ -1,7 +1,7 @@
 ---
 title: "shared-f-026-specification"
 doc-id: "mb-cb15091a"
-updated: "2026-12-20"
+updated: "2026-12-22"
 ---
 # shared-f-026 — Specification
 
@@ -27,7 +27,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.3 Legal acknowledgement (f-026.2)
 
-1. The onboarding step `legal` (f-003) shows the acknowledgement text and one switch. `acknowledge_legal()` (Owner) sets `business_profile.legal_ack_accepted` and `legal_ack_accepted_at` (f-004) once, writes the audit row (f-001) and sends the time to Mgmt in the event push (f-012). A second call is refused with `already_acknowledged`.
+1. The onboarding step `legal` (f-003) shows the acknowledgement text and one switch. `acknowledge_legal()` (Owner) sets `business_profile.legal_ack_accepted` and `legal_ack_accepted_at` (f-004) once, writes the audit row (f-001) and pushes `legal_acknowledged` with the time to Mgmt (f-012). A second call is refused with `already_acknowledged`.
 2. Settings → Legal acknowledgement shows the record, read-only (f-004 tab `legal_ack`).
 
 ### 1.4 Acceptance and notices (f-026.3)

@@ -1,7 +1,7 @@
 ---
 title: "spec-client-activation-runbook"
 doc-id: "mb-b575e9fd"
-updated: "2026-12-18"
+updated: "2026-12-22"
 ---
 # Client Instance Activation Runbook
 
@@ -104,17 +104,7 @@ See [[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM
 
 ### Step 7 — Register in Client Registry
 
-In mb-5-mgmt, complete the client registry entry:
-
-| Field | Value |
-|---|---|
-| `client_id` | Unique identifier (e.g. UUID) |
-| `app_name` | Container name (e.g. `acme-cs`) |
-| `base_url` | Client instance URL |
-| `management_token` | Token generated in Step 6 (encrypted) |
-| `subscription_status` | `active` |
-| `plan` | The monthly price and currency; whether assisted setup was bought |
-| `onboarded_date` | Today's date |
+New client (`mb-5-mgmt` f-071) completes the client's registry record ([[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/schema]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/schema.md)): the instance address, the SHA-256 hash of the event push token, the container size, the activation date and the state `active`.
 
 ### Step 8 — Verify Management Endpoints
 
@@ -122,7 +112,7 @@ Call the client instance's health endpoint to confirm it responds correctly:
 
 ```
 GET [base_url]/management/health
-Authorization: Bearer [management_token]
+Authorization: Bearer [the management bearer token, from Mgmt's Vault]
 ```
 
 Expected: HTTP 200 with health payload.
@@ -214,7 +204,7 @@ Send the client, through the instance's email:
 ### Step 17 — Internal Records
 
 - [ ] Client activation date recorded in the client registry
-- [ ] The client's Paddle customer and subscription IDs recorded in the client registry, with `subscription_status` active
+- [ ] The client's Paddle customer and subscription IDs recorded in the client registry, with `state` `active`
 - [ ] Activation checklist filed in mb-5-mgmt
 
 ---

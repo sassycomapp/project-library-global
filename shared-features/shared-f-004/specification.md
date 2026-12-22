@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-specification"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-ccb8c043"
 ---
 # shared-f-004 — Specification
@@ -48,7 +48,7 @@ The order of the table is the order of the tabs. ✔: the product has the tab.
 ### 1.3 Business profile tab
 
 1. The tab shows the fields of rule 8, with the required fields of rule 9 marked.
-2. `update_business_profile` checks each field (rules 9 and 10), saves only the fields this tab owns, writes the audit row, and returns each refused field with its message.
+2. `update_business_profile` checks each field (rules 9 and 10), saves only the fields this tab owns, writes the audit row, and returns each refused field with its message. A changed `business_name` is pushed to Mgmt as `business_name_changed` with the new name (f-012).
 3. A logo is stored in Anvil Media in `business_profile`; the public website uses `business_logo`, the admin area and documents use `logo`.
 4. The check `business_profile_complete` is registered for the setup wizard's `business_profile` step (f-003).
 

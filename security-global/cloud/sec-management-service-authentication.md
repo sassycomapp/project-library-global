@@ -1,7 +1,7 @@
 ---
 title: "sec-management-service-authentication"
 doc-id: "mb-620f1f5e"
-updated: "2026-12-14"
+updated: "2026-12-22"
 ---
 # Management Service Authentication
 
@@ -11,7 +11,7 @@ updated: "2026-12-14"
 
 ## Security Requirement
 
-Per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §2: a unique bearer token per client instance, stored encrypted in the `mb-5-mgmt` registry, validated server-side on every management endpoint call, with invalid tokens rejected at HTTP 403.
+Per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §2: a unique bearer token per client instance, stored in Mgmt's Vault (`mb-5-mgmt-f-002-a`), validated server-side on every management endpoint call, with invalid tokens rejected at HTTP 403.
 
 ## Approved Pattern
 

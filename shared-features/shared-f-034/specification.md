@@ -1,6 +1,6 @@
 ---
 title: "shared-f-034-specification"
-updated: "2026-12-19"
+updated: "2026-12-22"
 doc-id: "mb-1a724738"
 ---
 # shared-f-034 — Specification
@@ -11,7 +11,7 @@ Rule numbers are those of `scope.md`. The rate sources and timings per country a
 
 ### 1.1 System currency and rate source
 
-1. Onboarding (f-003) asks for `tax_country` from the establishment zones; `set_tax_country` fills `system_currency`, `rate_source` and `rate_timing` from the currency table (1.5) and [[[default:shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation]]](C:/dev/project-library-global/shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md), shows them for confirmation, and on the Owner's confirmation fixes all four ([[[default:adr-global/adr-onboarding-vs-settings-boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md)).
+1. Onboarding (f-003) asks for `tax_country` from the establishment zones; `set_tax_country` fills `system_currency`, `rate_source` and `rate_timing` from the currency table (1.5) and [[[default:shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation]]](C:/dev/project-library-global/shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md), shows them for confirmation, and on the Owner's confirmation fixes all four and pushes `currency_fixed` with `tax_country` and `system_currency` to Mgmt (f-012) ([[[default:adr-global/adr-onboarding-vs-settings-boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md)).
 2. Settings shows the system currency read-only (f-004 `system_currency`).
 
 ### 1.2 Official rates
