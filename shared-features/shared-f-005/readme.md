@@ -1,11 +1,11 @@
 ---
 title: "shared-f-005-readme"
-updated: "2026-12-17"
+updated: "2026-12-23"
 doc-id: "mb-ae272ef2"
 ---
 # shared-f-005 — Readme
 
-The feature's name, number and the products that use it are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md).
+The feature's name, number and the products that use it are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md).
 
 ## Platform documents this feature relies on
 

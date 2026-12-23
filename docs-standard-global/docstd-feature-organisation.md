@@ -26,7 +26,7 @@ All information about one feature lives in that feature's folder, once. No fact 
 1. Every feature has one base number, `f-nnn`: three digits, assigned in order, never reused and never changed.
 2. The base number carries no meaning. The prefix of the folder name shows where the feature lives: `shared-` for a shared feature, `{slug}-` for a project feature, and the suffix `-a` for an adaptation.
 3. A new feature takes the next free number in the register.
-4. The register, [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md), is the single home of every base number, every feature name, each feature's home and which project uses or adapts it.
+4. The register, [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md), is the single home of every base number, every feature name, each feature's home and which project uses or adapts it.
 
 ## 4. Parts
 

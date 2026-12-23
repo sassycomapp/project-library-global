@@ -1,11 +1,11 @@
 ---
 title: "shared-f-002-readme"
-updated: "2026-12-17"
+updated: "2026-12-23"
 doc-id: "mb-4a6d1e2a"
 ---
 # shared-f-002 — Readme
 
-The feature's name, number and the products that use it are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md). Decision 25 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md) settles which credentials the Vault holds.
+The feature's name, number and the products that use it are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md). Decision 25 of [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) settles which credentials the Vault holds.
 
 ## Platform documents this feature relies on
 

@@ -1,6 +1,6 @@
 ---
 title: "adr-common-architecture-across-mybizz-applications"
-updated: "2026-12-13"
+updated: "2026-12-23"
 doc-id: "mb-035ff93b"
 ---
 # `common-architecture-across-mybizz-applications` ADR — Mybizz Applications Share Everything They Can
@@ -21,7 +21,7 @@ Built separately, the same need would be solved differently in each application.
 ## Decision
 
 1. **Whatever can be common between Mybizz applications is kept common.** Each common aspect is defined once, in `project-library-global`, and implemented the same way in every application.
-2. **The common features are numbered in the suite feature register** (`project-suite-scope/mybizz-feature-register.md`), with one design each and one authoritative schema from which each application selects its tables and columns. **The common aspects are listed in** [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications|Common Aspects for Mybizz Anvil Applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md).
+2. **The common features are numbered in the suite feature register** (`docs-platform/project-suite-scope/mybizz-feature-register.md`), with one design each and one authoritative schema from which each application selects its tables and columns. **The common aspects are listed in** [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications|Common Aspects for Mybizz Anvil Applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md).
 3. **An application deviates from a common aspect only where its business domain requires it.** The deviation and its reason are recorded as an ADR in that application's project library.
 4. **The rule works in both directions.** An improvement to a common aspect made while building one application is written back to `project-library-global` and applied to every other application in its next release. No application is the master of another.
 5. **A project library holds only what is particular to its application.** Anything it holds that is common moves to `project-library-global`.

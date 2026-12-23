@@ -1,6 +1,6 @@
 ---
 title: "docstd-feature-scoping"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-cee2b60a"
 ---
 # Feature Scoping — Standard
@@ -30,13 +30,13 @@ Build tickets are written by PDLF Step 19, never by scoping.
 
 1. **Open.** Mark the feature `in progress` in the operation record, `planned-work\scoping-operation.md` in `project-library-global`.
 2. **Gather.** Search GBrain across every source for the feature number, its parts and its name. Then read, at their source:
-   1. the feature's row and parts in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md), and which products use or adapt it;
+   1. the feature's row and parts in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md), and which products use or adapt it;
    2. every file already in the feature folder and in any adaptation folder, and every document their `readme.md` files link to;
    3. the concept and architecture reference of every product that uses the feature, for what each says about it;
-   4. the fixed rules in [[[default:project-suite-scope/mybizz-suite-redesign-brief]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-redesign-brief.md) and the answers already given in [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md);
+   4. the fixed rules in [[[default:docs-platform/project-suite-scope/mybizz-suite-redesign-brief]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-redesign-brief.md) and the answers already given in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md);
    5. the features this one depends on, by their register numbers.
 3. **List conflicts and gaps.** Every disagreement between documents, every fact that has a second copy outside the feature folder, and every point the documents leave open.
-4. **Research, then ask.** Before any conflict or question goes to David, it is researched: GBrain `query` and `search` across all sources, then the canonical files they point to, the suite decisions and the suite corrections. Every technical point, and every point the documents already settle, is decided by Claude and stated in the change list. A question that reaches David states what was searched, what was found, and why the documents do not settle it; a question without that evidence breaks this rule. Put every point still open after that research to David in one numbered batch, each with Claude's recommended answer and its reason. Record each answer in [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md). A technical point is decided by Claude and stated in the change list.
+4. **Research, then ask.** Before any conflict or question goes to David, it is researched: GBrain `query` and `search` across all sources, then the canonical files they point to, the suite decisions and the suite corrections. Every technical point, and every point the documents already settle, is decided by Claude and stated in the change list. A question that reaches David states what was searched, what was found, and why the documents do not settle it; a question without that evidence breaks this rule. Put every point still open after that research to David in one numbered batch, each with Claude's recommended answer and its reason. Record each answer in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md). A technical point is decided by Claude and stated in the change list.
 5. **Draft** the files of section 2 in `C:\temp\scoping-drafts\f-nnn\`, in the order of section 4, so David can read them before anything is written.
 6. **Adaptations.** For each product that needs more than the shared feature gives, draft its `{slug}-f-nnn-a\` folder with only the difference ([[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md) section 7).
 7. **Clear second copies.** In every other document that describes the feature, replace the description with a pointer to the feature number. A fact that serves several features stays in its platform home and is linked from `readme.md`.
@@ -92,5 +92,5 @@ A feature is scoped when:
 3. every table the feature reads or writes is owned by this feature or named by its owner's number;
 4. every product that uses the feature is served by the shared folder, or by the shared folder and its adaptation;
 5. no other document describes the feature: every other mention is the feature number or a link;
-6. no question of intent is open, and every answer is in [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md);
+6. no question of intent is open, and every answer is in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md);
 7. `mb-doc-check.py check` reports no broken link in any changed repository.

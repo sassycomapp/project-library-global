@@ -1,14 +1,14 @@
 ---
 title: "shared-f-018-readme"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-aa9cb389"
 ---
 # shared-f-018 — Readme
 
-The feature's name, number, parts and the products that use each part are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md).
+The feature's name, number, parts and the products that use each part are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md).
 
 ## Decisions of this feature
 
 - [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md): Amazon SES for every email; the CRM built in.
 - [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md): the email volume limits behind the fair-use pause.
-- Decision 16 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md): forwarding or domain mailboxes, as the client chooses.
+- Decision 16 of [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md): forwarding or domain mailboxes, as the client chooses.

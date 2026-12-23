@@ -1,6 +1,6 @@
 ---
 title: "mybizz-schema-impact"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-d4a62dbc"
 ---
 # Mybizz Project Suite — Schema Impact

@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-redesign-brief"
-updated: "2026-12-16"
+updated: "2026-12-23"
 doc-id: "mb-73dd9fce"
 ---
 # Mybizz Project Suite Redesign — Brief
@@ -55,7 +55,7 @@ Every product is fully scoped before the Mybizz-CS build continues, so that the 
 
 ## 5. Deliverables
 
-Working documents, in `project-library-global/project-suite-scope/`:
+Working documents, in `project-library-global/docs-platform/project-suite-scope/`:
 
 1. `mybizz-features-matrix.md` — every feature against every product, every cell decided.
 2. `mybizz-feature-register.md` — one suite-wide feature numbering: one number, one name, one home per feature.

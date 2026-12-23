@@ -1,15 +1,15 @@
 ---
 title: "shared-f-037-readme"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-c1274763"
 ---
 # shared-f-037 — Readme
 
-The feature's name, number and the products that use it are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md).
+The feature's name, number and the products that use it are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md).
 
 ## Decisions of this feature
 
-- Decision 35 (rule sets per zone, checked at official sources), decision 34 (10-year retention) and decision 26 (languages) in [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+- Decision 35 (rule sets per zone, checked at official sources), decision 34 (10-year retention) and decision 26 (languages) in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md).
 - [[[default:policy-global/pol-stripe-payments-and-tax]]](C:/dev/project-library-global/policy-global/pol-stripe-payments-and-tax.md) R-13: the client is liable for its own sales.
 
 ## Official sources

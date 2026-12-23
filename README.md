@@ -2,7 +2,7 @@
 
 title: "README"
 doc-id: "mb-a89ef3b2"
-updated: "2026-12-16"
+updated: "2026-12-23"
 
 ---
 
@@ -21,7 +21,7 @@ It is a reference library that every project reads from. It depends on nothing e
 | `docs-standard-global/`  | Document standards                                |
 | `planned-work/`          | Planned global work, one file per task            |
 | `policy-global/`         | Policies                                          |
-| `project-suite-scope/`   | Suite design, feature register and suite decisions |
+| `docs-platform/project-suite-scope/`   | Suite design, feature register and suite decisions |
 | `rules-cupcake-global/`  | Source rules for Cupcake                          |
 | `security-global/`       | Security documents                                |
 | `shared-features/`       | Shared features, one folder each                  |

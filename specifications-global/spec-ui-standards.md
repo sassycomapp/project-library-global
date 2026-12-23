@@ -1,7 +1,7 @@
 ---
 title: "spec-ui-standards"
 doc-id: "mb-8d841a9d"
-updated: "2026-12-17"
+updated: "2026-12-23"
 ---
 # Mybizz — UI Standards
 
@@ -186,7 +186,7 @@ Each form has two documents, both named after the form.
 ### 14.1 Screen Requirement
 
 - **Location:** one section, headed by the form's name, in the `screens.md` of the feature that owns the form, modelled on `docstd-screens-model` in `project-library-global`.
-- **Read by:** OpenCode and Claude.
+- **Read by:** Claude Code.
 - **Front matter:** the `screens.md` says `status: draft` until David approves every form in it, then `status: approved`. Only an approved screen requirement is built.
 - **Contents:**
   1. the form's module path, purpose, layout and route;

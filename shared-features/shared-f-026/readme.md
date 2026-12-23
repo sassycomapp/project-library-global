@@ -1,11 +1,11 @@
 ---
 title: "shared-f-026-readme"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-c29013ae"
 ---
 # shared-f-026 — Readme
 
-The feature's name, parts, number and the products that use them are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md).
+The feature's name, parts, number and the products that use them are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md).
 
 ## Decisions of this feature
 

@@ -1,7 +1,7 @@
 ---
 title: "mo-ui-production"
 doc-id: "mb-a19c4d89"
-updated: "2026-12-02"
+updated: "2026-12-23"
 ---
 # Mybizz — Method of Operation: UI Production
 
@@ -19,7 +19,7 @@ updated: "2026-12-02"
 |---|---|---|
 | David | Approves screen requirements and forms; makes Data Tables changes in the Data Tables view; commits; relays prompts | — |
 | Claude | Writes and checks screen requirements; reviews server code, forms, spec sheets and the Anvil agent's changes against [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md), `project-library-global` and the project library; writes prompts | Writes to GitHub |
-| OpenCode | Builds the scaffold, the data table schema, the server code and all application code; runs `mb-form-builder` | Wires forms |
+| Claude Code | Builds the scaffold, the data table schema, the server code and all application code; runs `mb-form-builder` | Wires forms |
 | Anvil agent | Fills the empty event handlers so they call the server functions the spec sheets name; checks its wiring against Anvil's standards with `/review-commit` | Builds, changes or judges the UI; renames, adds or removes forms, components or server functions |
 
 Why the Anvil agent does not judge the UI: Anvil's own agent references cover only Anvil's base M3 theme, not `m3-custom-theme`.
@@ -37,10 +37,10 @@ Why the Anvil agent does not judge the UI: Anvil's own agent references cover on
 Each feature is built, checked and signed off by David before the next feature starts. Before the first feature, the application's tables exist and every screen requirement of the run is approved.
 
 1. **Claude:** Check that the feature's ticket, its approved screen requirements, the authoritative schema and the SRS still agree, and correct them where they disagree. A change to an approved screen requirement needs David's approval.
-2. **OpenCode, build mode:** Write the feature's server module and server functions, named exactly as the screen requirements name them, and add each server function to `access-matrix.yaml`.
+2. **Claude Code:** Write the feature's server module and server functions, named exactly as the screen requirements name them, and add each server function to `access-matrix.yaml`.
 3. **Claude:** Review the server code against the screen requirements and the SRS.
 4. **David, WSL terminal:** Commit the documentation repositories with `commit-all`, then the app with `git pull` followed by `gcp`.
-5. **OpenCode, build mode:** Run `mb-form-builder` for the feature (section 5).
+5. **Claude Code:** Run `mb-form-builder` for the feature (section 5).
 6. **Claude:** Review every form and spec sheet against its screen requirement and [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md).
 7. **David, WSL terminal:** Commit the documentation repositories with `commit-all`, then the app with `git pull` followed by `gcp`. The forms reach GitHub, and the Anvil editor shows them.
 8. **David, Anvil editor:** Open each form. Success means every component shows, nothing is reported missing, and the form looks as its screen requirement describes.
@@ -55,7 +55,7 @@ A feature added to an application that already exists first passes through PDLF 
 
 ## 5. mb-form-builder
 
-`mb-form-builder` is the OpenCode skill that writes a feature's forms.
+`mb-form-builder` is the Claude Code skill that writes a feature's forms.
 
 ### 5.1 Inputs
 
@@ -112,6 +112,6 @@ In the same run, for each old form of the feature:
 ## 7. Rules
 
 1. Only David commits. Documentation repositories are committed with `commit-all`, which also updates GBrain. App repositories are committed with `git pull` followed by `gcp`.
-2. OpenCode runs in plan mode before build mode, and touches only the files its task names.
+2. Claude Code plans before it builds, and touches only the files its task names.
 3. The Anvil agent works on the `master` branch and commits automatically. Its work is reviewed after David pulls it, before the next feature starts.
 4. A feature's old forms leave the application in the same run that adds its new forms, so the application never holds two versions of a feature.

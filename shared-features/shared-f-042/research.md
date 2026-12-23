@@ -1,11 +1,11 @@
 ---
 title: "shared-f-042-research"
-updated: "2026-12-16"
+updated: "2026-12-23"
 doc-id: "mb-4c839a35"
 ---
 # Mybizz Easyship Research
 
-What Easyship's public documentation states about the points that [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md), decision 10, requires settled before any build, and what remains to be confirmed in an Easyship test account. Research date: 2026-12-14.
+What Easyship's public documentation states about the points that [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md), decision 10, requires settled before any build, and what remains to be confirmed in an Easyship test account. Research date: 2026-12-14.
 
 ## 1. Points and findings
 
