@@ -1,6 +1,6 @@
 ---
 title: "shared-f-023-specification"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-b0e6e24e"
 ---
 # shared-f-023 — Specification
@@ -29,7 +29,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.4 Questions and screens
 
-1. `register_voice_question(key, feature, roles, parameters, answer_fn)` is called by each feature at start-up; `answer_fn` returns the figures and records for the question, within the user's role. Each feature registers its own questions; the index: today's and tomorrow's schedule (f-031), payments, revenue and outstanding invoices (f-032), tasks due and overdue (f-021), a customer's last booking and contact number (f-016), membership renewals and overdue members (mb-2-subs), orders to ship (mb-4-ecom).
+1. `register_voice_question(key, feature, roles, parameters, answer_fn)` is called by each feature at start-up; `answer_fn` returns the figures and records for the question, within the user's role. Each feature registers its own questions; the index: today's and tomorrow's schedule (f-031), payments, revenue and outstanding invoices (f-032), tasks due and overdue (f-021), a customer's last booking (f-031), the number of customers and a customer's contact number (f-016), membership renewals and overdue members (mb-2-subs), orders to ship (mb-4-ecom).
 2. `register_voice_screen(key, feature, roles, open_fn)` registers the screens WhatsUp may open; `open` opens the screen with its filter.
 3. The answer is written by the AI layer from the figures, with every person's name replaced by a label (`person_1`, `person_2`), and the instance puts the names back before showing and speaking it. A person who is restricted (f-009) is answered from the instance's own figures with no AI call.
 4. `unknown`, or a question the data cannot answer, returns a message naming the kinds of questions WhatsUp answers.
@@ -41,9 +41,9 @@ Rule numbers are those of `scope.md`.
 
 ### 1.6 Figures and advice
 
-1. `register_insight(key, feature, parameters, compute_fn)` registers an analysis: revenue by period, by service and month-to-date progress (f-032), top customers by spend, lapsed customers and retention (f-016), lead sources (f-017), campaign results (f-019), busiest days and popular time slots (f-031), as the product has them.
+1. `register_insight(key, feature, roles, parameters, compute_fn)` registers an analysis: revenue by period, by service and month-to-date progress (f-032), top customers by spend, lapsed customers and retention (f-016), lead sources (f-017), campaign results (f-019), busiest days, popular time slots, availability advice, cancellations by service and average booking value (f-031), lead count (f-016) and blog post count (f-030), as the product has them. An insight runs only for the roles that may see its figures on screen.
 2. For `insight`, the AI layer chooses the analysis and its parameters; `compute_fn` runs in the instance against its own tables and f-005's summary tables and returns figures; the answer is written as in 1.4 step 3.
-3. An analysis needing history (busiest days, popular slots, trends) says what is missing on less than three months of the client's own data; on sample data it answers from the sample (f-015).
+3. An analysis needing history (busiest days, popular slots, availability advice, trends) says what is missing on less than three months of the client's own data; on sample data it answers from the sample (f-015).
 
 ### 1.7 The morning briefing
 
@@ -61,6 +61,49 @@ Rule numbers are those of `scope.md`.
 1. When the gateway returns `capped`, voice input falls back to typing in the same view and spoken answers to the device's voice, with a one-line notice (in a demo, that today's demo AI limit is reached); every other answer works.
 2. In demo mode each spoken answer first passes `check_rate("voice_demo:" + user_id, 10, 1 day)` (f-009); at the limit the answer is shown as text with the notice that today's demo voice limit is reached (f-014).
 3. Sample rows: WhatsUp is a team tool and answers from sample data while it is present (f-015).
+
+### 1.10 The parts and who registers them
+
+Each product registers only the parts the register gives it. The user speaks a period (today, this week, last month); when none is spoken, it is this month.
+
+| Part | Registered with | Key | Feature |
+|---|---|---|---|
+| f-023.7 Booking questions | `register_voice_question` | `bookings` | f-031 |
+| f-023.8 Payment questions | `register_voice_question` | `payments` | f-032 |
+| f-023.9 Revenue questions | `register_voice_question` | `revenue` | f-032 |
+| f-023.10 Invoice questions | `register_voice_question` | `invoices` | f-032 |
+| f-023.11 Task questions | `register_voice_question` | `tasks` | f-021 |
+| f-023.12 Customer questions | `register_voice_question` | `customers` | f-016 |
+| f-023.13 Open by voice | `register_voice_screen` | One key for each screen | Each feature, for its own screens |
+| f-023.14 Voice booking form | `register_voice_form` | `booking` | f-031 |
+| f-023.15 Voice contact form | `register_voice_form` | `contact` | f-016 |
+| f-023.16 Voice invoice form | `register_voice_form` | `invoice` | f-032 |
+| f-023.17 Voice task form | `register_voice_form` | `task` | f-021 |
+| f-023.18 Voice quote form | `register_voice_form` | `quote` | f-017 |
+| f-023.19 Revenue by service | `register_insight` | `revenue_by_service` | f-032 |
+| f-023.20 Revenue comparison | `register_insight` | `revenue_comparison` | f-032 |
+| f-023.21 Cancellations by service | `register_insight` | `cancellations_by_service` | f-031 |
+| f-023.22 Average booking value | `register_insight` | `average_booking_value` | f-031 |
+| f-023.23 Top customers | `register_insight` | `top_customers` | f-016 |
+| f-023.24 Lapsed customers | `register_insight` | `lapsed_customers` | f-016 |
+| f-023.25 Customer retention | `register_insight` | `customer_retention` | f-016 |
+| f-023.26 Lead sources | `register_insight` | `lead_sources` | f-017 |
+| f-023.27 Lead count | `register_insight` | `lead_count` | f-016 |
+| f-023.28 Campaign results | `register_insight` | `campaign_results` | f-019 |
+| f-023.29 Blog post count | `register_insight` | `blog_post_count` | f-030 |
+| f-023.30 Revenue progress | `register_insight` | `revenue_progress` | f-032 |
+| f-023.31 Busiest days | `register_insight` | `busiest_days` | f-031 |
+| f-023.32 Popular time slots | `register_insight` | `popular_slots` | f-031 |
+| f-023.33 Availability advice | `register_insight` | `availability_advice` | f-031 |
+| f-023.35 Briefing bookings | `register_briefing_line` | `bookings` | f-031 |
+| f-023.36 Briefing invoices | `register_briefing_line` | `invoices` | f-032 |
+| f-023.37 Briefing tasks | `register_briefing_line` | `tasks` | f-021 |
+| f-023.38 Briefing leads | `register_briefing_line` | `leads` | f-016 |
+| f-023.39 Briefing flagged items | `register_briefing_line` | `flagged` | f-049 |
+
+### 1.11 Reading a result in the AI helper
+
+The helper's read-aloud button calls `speak(text)` in parts of at most 3,000 characters, played one after the other, and shows Stop while it plays.
 
 ## 2. Server functions
 

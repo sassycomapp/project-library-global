@@ -1,6 +1,6 @@
 ---
 title: "shared-f-006-tests"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-762e1889"
 ---
 # shared-f-006 — Acceptance tests
@@ -28,3 +28,5 @@ Shared by every product that uses f-006. Rule numbers are those of `scope.md`; g
 | f-006-AT-16 | Every admin screen | Show it in German at the narrowest supported width | No text is cut off | 13 | LG |
 | f-006-AT-17 | Every page | Open the dashboard from the page, then press Return | The dashboard opens and Return goes back to the page | 12 | LG |
 | f-006-AT-18 | Signed in as Admin | Call `set_app_language` | Refused with `not_allowed` | — | SC |
+| f-006-AT-20 | A component whose process has a help video, and one whose process has none | Open each tooltip; choose Watch; close the pop-up | Both say in plain words what the component does; only the first offers Watch; the video plays over the page, and the page is unchanged after closing | 14 | LG |
+| f-006-AT-21 | A Customer in the portal and a team member, both with tooltips on | The Customer switches tooltips off | The Customer sees none; the team member still sees them | 15 | LG |

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-038-scope"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-e2fa928f"
 ---
 # shared-f-038 — Scope
@@ -38,4 +38,4 @@ Holds what the client sells besides services and packages: physical goods and di
 
 ## Depends on
 
-- f-008 backups; f-009 rate limits; f-015 sample data; f-019 roles; f-027 public pages and sitemap; f-029 media library; f-033 tax codes; f-034 prices; f-037 consumer rights.
+- f-008 backups; f-009 rate limits; f-015 sample data; f-019 roles; f-022 the `product_description` assist; f-027 public pages and sitemap; f-029 media library; f-033 tax codes; f-034 prices; f-037 consumer rights.

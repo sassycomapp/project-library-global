@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-tests"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-bdac7e50"
 ---
 # shared-f-031 — Acceptance tests
@@ -41,4 +41,4 @@ Shared by every product that uses f-031. Rule numbers are those of `scope.md`; g
 | f-031-AT-30 | A booking from a LinkedIn landing page link | Book | `source_detail` holds the `utm_*` values; the contact exists | 16 | IN |
 | f-031-AT-31 | Terms published | Book as a visitor | The acceptance box is shown and recorded | 16 | LG |
 | f-031-AT-32 | A booking marked completed | Complete it | `booking_completed` is fired once with service name and team member; the on-the-day amount is invoiced | 5 | IN |
-| f-031-AT-33 | Sample bookings, outside demo mode | Run reminders and figures | No reminder sent; no sample figure counted | 5 | BR |
+| f-031-AT-33 | Sample bookings, outside demo mode | Run reminders and the usage figure; open the calendar and the dashboard | No reminder sent; no sample booking in the usage figure; the calendar and dashboard show the sample bookings | 5 | BR |

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-035-specification"
-updated: "2026-12-20"
+updated: "2026-12-23"
 doc-id: "mb-47a6848f"
 ---
 # shared-f-035 — Specification
@@ -17,7 +17,7 @@ Rule numbers are those of `scope.md`. The valuation rules are in [[[default:shar
 
 ### 1.2 Reports
 
-Finance & Reports → Accounts holds these, each for a chosen period and computed by the server from the source records, sample rows left out (f-015 `is_sample`):
+Finance & Reports → Accounts holds these, each for a chosen period and computed by the server from the source records. While sample data exists the screens show it (f-015 rule 11); every export, downloaded file and emailed statement leaves sample rows out (f-015 `is_sample`):
 
 1. **Profit and loss by month:** income is succeeded payments less refunds and chargebacks, plus chargeback reversals (f-036), each at its `system_amount` less its tax share in the system currency, less the part that paid for prepaid vouchers (invoice lines of `item_type` `gift_card`), which is held for the customer, not earned, until a `voucher` payment spends it, which counts as income when made; costs are expenses less their tax, by category, and Stripe fees; then realised exchange gains and losses; then the result.
 2. **Outstanding invoices:** each `sent`, `partially_paid` or `overdue` invoice with its amount due and its age band (rule 5), with totals per band.

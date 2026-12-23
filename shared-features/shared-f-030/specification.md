@@ -1,6 +1,6 @@
 ---
 title: "shared-f-030-specification"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-aaab2e4a"
 ---
 # shared-f-030 — Specification
@@ -16,7 +16,7 @@ Rule numbers are those of `scope.md`.
 3. `publish_post` sets `published`, `published_at` and, the first time, `first_published_at`; from then on the slug cannot change. `schedule_post(post, at)` sets `scheduled`; the task `publish_scheduled_posts` runs every 15 minutes and publishes each post whose `scheduled_at` has passed. `archive_post` sets `archived`.
 4. On first publishing, the `social_captions` assist writes the captions (1.4); the Share button then shows on the post in the editor and the list.
 5. A published post is corrected on its own page in edit mode (f-027 specification 1.3), with `blog_posts.content` as the record. Each layout template hosts EditModeComponent.
-6. f-030 registers the `blog_draft` and `social_captions` assists (f-022 `register_assist`), its routes with f-027 `register_public_page` (`/blog`, `/blog/:slug`, `/blog/category/:slug`, `/blog/tag/:tag`, `/blog/feed.xml`), and its image places (`blog_posts.featured_image`, `blog_posts.content`) with f-029 `register_image_place`.
+6. f-030 registers the `blog_draft` and `social_captions` assists (f-022 `register_assist`), the `blog_post_count` insight (f-023 `register_insight`), its routes with f-027 `register_public_page` (`/blog`, `/blog/:slug`, `/blog/category/:slug`, `/blog/tag/:tag`, `/blog/feed.xml`), and its image places (`blog_posts.featured_image`, `blog_posts.content`) with f-029 `register_image_place`.
 
 ### 1.2 The public blog
 

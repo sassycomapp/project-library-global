@@ -1,6 +1,6 @@
 ---
 title: "shared-f-032-specification"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-c1d8442d"
 ---
 # shared-f-032 — Specification
@@ -62,8 +62,8 @@ Rule numbers are those of `scope.md`. Stripe's settings, events, keys and status
 ### 1.7 Figures and registrations
 
 1. `payments_for_contacts(contacts, day)` returns the succeeded payments recorded on a day for the given contacts, each with the contact's lead creation date, for f-028's summary (f-028 specification 1.4 step 2).
-2. f-032 registers: its revenue figures with f-005 `register_summary`; with f-023 the payments, revenue and outstanding-invoice voice questions, the invoice voice form, the revenue insights (by period, by service, month to date) and outstanding invoices in the briefing; with f-022 the `invoice_message` assist; with f-016 `register_contact_link` for `invoice` and `payments`; with f-009 `register_personal_data` for `invoice`, `credit_notes` and `payments` with erase mode `keep` for 10 years (the Baseline's Transactions row); with f-021 the event `invoice_overdue`; with f-012 `register_usage("card_payments", fn)`: the previous day's card payments that succeeded and that failed, as counts only.
-3. Every list, figure and reminder leaves out sample rows outside demo mode (f-015 `is_sample`).
+2. f-032 registers: its revenue figures with f-005 `register_summary`; with f-023 the payments, revenue and outstanding-invoice voice questions, the invoice voice form, the insights `revenue_comparison`, `revenue_by_service` and `revenue_progress`, as the product has them, and outstanding invoices in the briefing; with f-022 the `invoice_message` assist; with f-016 `register_contact_link` for `invoice` and `payments`; with f-009 `register_personal_data` for `invoice`, `credit_notes` and `payments` with erase mode `keep` for 10 years (the Baseline's Transactions row); with f-021 the event `invoice_overdue`; with f-012 `register_usage("card_payments", fn)`: the previous day's card payments that succeeded and that failed, as counts only.
+3. Outside demo mode, the portal, the reminders, every charge and the usage figures leave out sample rows (f-015 `is_sample`). The team's lists and figures show them while sample data exists (f-015 rule 11).
 
 ## 2. Server functions
 

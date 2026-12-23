@@ -1,6 +1,6 @@
 ---
 title: "shared-f-001-specification"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-11c348b8"
 ---
 # shared-f-001 — Specification
@@ -95,7 +95,7 @@ The sign-in, set-password and second-factor screens are the application's own, s
 | `end_user_sessions` | Owner | `user_id` | — | `not_allowed` |
 | `set_password` | The user signed in through the set-password link, or any signed-in user changing a password | `new_password`; `old_password` when changing | — | `password_too_short`, `password_breached`, `password_has_context_word`, `wrong_password` |
 | `get_my_account` | Any signed-in user | — | Own name, phone, language, tooltips, preferences | — |
-| `update_my_account` | Any signed-in user | `full_name`, `phone`, `language`, `tooltips_on`, `preferences` | — | `invalid_value` |
+| `update_my_account` | Any signed-in user | `full_name`, `phone`, `language`, `tooltips_on` | — | `invalid_value` |
 | `request_email_change` | Any signed-in user, own account, fresh second factor | `new_email` | — | `fresh_second_factor_needed`, `email_taken`, `invalid_value` |
 | `confirm_email_change` | Anyone with the link | `token` | — | `not_found`, `expired`, `used`, `email_taken` |
 | `list_audit` | Owner | filters: dates, user, action, object | Audit rows still in the instance | `not_allowed` |

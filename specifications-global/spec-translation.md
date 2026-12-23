@@ -1,7 +1,7 @@
 ---
 title: "spec-translation"
 doc-id: "mb-9bdef25d"
-updated: "2026-12-17"
+updated: "2026-12-23"
 ---
 # Translation
 
@@ -84,11 +84,11 @@ updated: "2026-12-17"
 
 ## 8. Payment screens
 
-Stripe Checkout is given the app language as `locale` (section 1).
+Stripe Checkout is given the language of the screen that opens it as `locale` (section 1).
 
 ## 9. Help videos
 
-Each help video is held per language. The help pop-up plays the version in the app language, and the English version with subtitles when that language's version does not yet exist.
+Each help video is held per language. The help pop-up plays the version in the user's language, and the English version with subtitles when that language's version does not yet exist.
 
 ## 10. Producing translations
 

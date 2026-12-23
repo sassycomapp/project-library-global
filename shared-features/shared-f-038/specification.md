@@ -1,6 +1,6 @@
 ---
 title: "shared-f-038-specification"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-5c6c7d5c"
 ---
 # shared-f-038 — Specification
@@ -32,6 +32,7 @@ Rule numbers are those of `scope.md`.
 4. The catalogue page lists published products by category, collection and tag, sorted by `sort_order`, newest or price, with a text search over title, SKU and tags. Each product shows as a card from `product_cards(products, visitor)`: the thumbnail, the title, the lowest price of its active variants in the visitor's currency (f-034 `price_in`), prefixed "From" when its variants' prices differ, with that variant's struck-through earlier price only when f-037 `reference_price(variant)` returns one, and the link to `/shop/{handle}`. A product's layouts feature uses the same cards in its website sections; sample products are left out outside demo mode.
 5. f-038 registers its image places with f-029 `register_image_place("f-038", "product_images", "file_id")`, and the category and collection image columns likewise.
 6. `register_storefront(filters_fn, reviews_fn)` lets a product's storefront feature (Mybizz-Ecom) extend the public pages: when one is registered, the catalogue page takes its products and filter counts from `filters_fn(listing, query)`, and the product page shows the reviews `reviews_fn(product)` returns, adding `aggregateRating` and `review` to the `Product` structured data when there is at least one.
+7. f-038 registers the `product_description` assist with f-022 `register_assist` on the product editor (f-022.30).
 
 ### 1.4 Import and export
 

@@ -483,3 +483,33 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-023.1, f-023.2, f-023.3 and the WhatsUp screen.
 
 **Answer:** Agreed, 2026-12-22.
+
+## 47. Which AI features Mybizz-FDA has
+
+**Question:** Mybizz-FDA must be attractive enough to sell with no marketing budget, and must leave a reason to move to a platform application. Which AI features does it have?
+
+**Recommended:** Mybizz-FDA has the AI that wins the customer; the platform applications have the AI that runs the business. Beside its drafted replies, spoken webchat and drafted follow-ups, Mybizz-FDA has the AI helper with its assist menu, assist preselection, copy result and insert result, and four assists: bio/profile writer, service description generator, FAQ generator, and terms and conditions plain language explainer. It does not have email response suggestions (its front desk already drafts replies), customer sentiment summary, booking insights or availability insights.
+
+**Settles:** the register's f-022.3 to f-022.18 rows.
+
+**Answer:** Agreed, 2026-12-23.
+
+## 48. Who approves the scoping of the AI features
+
+**Question:** 78 features in f-006, f-015, f-022 and f-023 are to be scoped. Decision 23 lets a checking session approve a change list; does David approve these?
+
+**Recommended:** yes. The scoping is four change lists, one per group, each approved by David.
+
+**Settles:** the approval step for f-006, f-015, f-022 and f-023.
+
+**Answer:** Agreed, 2026-12-23. The scoping otherwise runs as autonomously as possible. Nothing is deleted without first asking David in a very clear and simple way.
+
+## 49. AI product descriptions
+
+**Question:** an assist describes services, but none describes products, and Mybizz-Ecom has no services. Does the AI also write product descriptions?
+
+**Recommended:** yes, as one feature, the product description generator, for Mybizz-Subs, Mybizz-CS and Mybizz-Ecom, which all have the product catalogue (f-038).
+
+**Settles:** f-022.30; f-038.
+
+**Answer:** Agreed, 2026-12-23.

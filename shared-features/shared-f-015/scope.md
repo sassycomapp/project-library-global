@@ -1,6 +1,6 @@
 ---
 title: "shared-f-015-scope"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-b240cf84"
 ---
 # shared-f-015 — Scope
@@ -11,7 +11,13 @@ A new client's instance shows every dashboard figure, report, AI assist and voic
 
 ## Parts
 
-One part: rules 1 to 10.
+| Part | Name | Rules |
+|---|---|---|
+| f-015.1 | Sample data | 1 to 8, 11, 12 |
+| f-015.2 | Sample data banner | 9 |
+| f-015.3 | Clear sample data | 9, 10 |
+
+Which products use each part is in the register.
 
 ## Rules
 
@@ -25,6 +31,9 @@ One part: rules 1 to 10.
 8. No sample row is counted in a usage figure (f-012) or included in the data export, the exit export (f-008) or the accounting export (f-035).
 9. While sample data exists, every team screen shows a banner saying so, which cannot be dismissed. The banner and the Settings Data tab (f-008) offer the Owner **Clear sample data**.
 10. Clearing deletes every recorded sample row, empties every link from a real row to a sample row, and recomputes the summaries (f-005); every row the client created stays. Before clearing, the Owner is told how many of the client's own records link to sample records and will lose that link. Clearing cannot be undone, and sample data never returns to the instance.
+
+11. While sample data exists, every screen of the team shows it: lists, the calendar, the dashboard, reports, campaign results, the accounts screens, the AI assists and WhatsUp. The figures on those screens count the sample records together with the client's own. What leaves the application, or is seen by anyone outside the team, never holds a sample record (rules 6 to 8).
+12. Each sample business holds at least one case of everything the assists, the voice questions and the morning briefing report on, as the product has it: a customer with stored messages, happy and unhappy; customers who came back and customers whose last booking or order is more than 90 days old; cancelled and missed bookings; busy and quiet days; paid, outstanding and overdue invoices; two campaigns with different click rates; leads from several sources, one of them from the day before loading; tasks due and overdue, assigned to the Owner; quotes, blog posts and reviews.
 
 ## Limits
 

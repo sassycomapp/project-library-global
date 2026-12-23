@@ -1,6 +1,6 @@
 ---
 title: "shared-f-006-scope"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-f169bccd"
 ---
 # shared-f-006 — Scope
@@ -11,7 +11,14 @@ Every user can work without training: each page explains itself with tooltips an
 
 ## Parts
 
-f-006 has no parts.
+| Part | Name | Rules |
+|---|---|---|
+| f-006.1 | Tooltips | 7, 14 |
+| f-006.2 | Tooltip switch | 6, 7, 15 |
+| f-006.3 | Help videos | 6, 8 to 11, 14 |
+| f-006.4 | App language | 1 to 5, 13 |
+
+Which products use each part is in the register. Rule 12 applies to every part.
 
 ## Rules
 
@@ -31,6 +38,8 @@ f-006 has no parts.
 9. A help video plays in a pop-up, f-006's own plain HTML5 video player with a subtitle track, in the user's language. Where that language's version does not yet exist, the English version plays with subtitles in the user's language.
 10. Help videos are Mybizz's own, held once per language in Mybizz's media bucket at `media.mybizz.live` and played as direct video files; they set no cookies. Every instance plays the same files, so a new or corrected video reaches every client at once.
 11. Each page's processes and the help video of each are named in the page's screen requirements, and every listed video exists in English before the page is released.
+14. A tooltip says in one or two plain sentences what the component does. Where its process has a help video, the tooltip also offers Watch, which plays that video in the pop-up over the page, so the user learns exactly where the question arises.
+15. Team members and Customers each have their own tooltips switch. It changes nothing for any other user.
 
 ### Ease of use
 

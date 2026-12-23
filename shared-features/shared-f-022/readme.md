@@ -9,5 +9,6 @@ The feature's name, number, parts and the products that use each part are in [[[
 
 ## Decisions of this feature
 
+- Decisions 1, 26, 47, 48 and 49 in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md): who pays for AI, languages, the AI features of Mybizz-FDA, who approves the scoping, and product descriptions.
 - [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md): the AI and voice spend limits and request rate.
 - Suite design section 5.2 in [[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md): one AI layer; Mybizz's keys for platform applications, the client's own key for AI solutions.

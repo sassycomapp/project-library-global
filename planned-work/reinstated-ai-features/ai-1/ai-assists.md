@@ -11,6 +11,8 @@ Each feature carries its number and the applications that use it, for example: A
 
 Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
 
+**Language (decision 26):** the client chooses the business language, and each user has a language of their own. Screens, help videos and spoken answers follow the user's language; the website, documents and sample data follow the business language. Where this file says "app language" or "the application's language", this rule decides which of the two is meant.
+
 ## 1. Purpose
 
 The AI and voice layer of the Mybizz applications, and its sample data, are built as part of each application. The goal is to introduce AI and voice in a way that increases value to team members, minimises duplicate build effort, and preserves the existing workflow structure of the app.
@@ -97,12 +99,14 @@ The scoping counts ten assists; the tenth holds two features. All of them can be
 | 3 | FAQ generator (f-022.10 - fda, subs, cs, ecom) | Naturally derived from service descriptions with little extra client effort |
 | 4 | Quote generator (f-022.11 - subs, cs, ecom) | Strong direct revenue value, obvious premium-feeling feature |
 | 5 | Blog post drafts (f-022.12 - subs, cs, ecom) | Strong fit with content publishing and social/blog workflows already present in the app |
-| 6 | Email response suggestions (f-022.13 - fda, subs, cs, ecom) | Everyday utility feature that keeps team members inside the application |
+| 6 | Email response suggestions (f-022.13 - subs, cs, ecom) | Everyday utility feature that keeps team members inside the application |
 | 7 | Invoice message generator (f-022.14 - subs, cs, ecom) | Small but polished feature that improves professionalism |
 | 8 | Terms and conditions plain language explainer (f-022.15 - fda, subs, cs, ecom) | Good strategic fit with Clause Builder functionality |
-| 9 | Customer sentiment summary (f-022.16 - fda, subs, cs, ecom) | Shows its worth from the client's first day on sample data |
-| 10 | Booking insights (f-022.17 - fda, subs, cs) | Shows its worth from the client's first day on sample data |
-| 10 | Availability insights (f-022.18 - fda, subs, cs) | Shows its worth from the client's first day on sample data |
+| 9 | Customer sentiment summary (f-022.16 - subs, cs, ecom) | Shows its worth from the client's first day on sample data |
+| 10 | Booking insights (f-022.17 - subs, cs) | Shows its worth from the client's first day on sample data |
+| 10 | Availability insights (f-022.18 - subs, cs) | Shows its worth from the client's first day on sample data |
+
+**Added on 2026-12-23 (decision 49):** Product description generator (f-022.30 - subs, cs, ecom) writes the description of a product from its title, options and the team member's notes.
 
 ### Assists that need a history of data
 

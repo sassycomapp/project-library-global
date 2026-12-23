@@ -1,6 +1,6 @@
 ---
 title: "shared-f-035-tests"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-21efe78c"
 ---
 # shared-f-035 — Acceptance tests
@@ -24,7 +24,7 @@ Shared by every product that uses f-035. Rule numbers are those of `scope.md`; g
 | f-035-AT-13 | A EUR payment in a GBP business | Export | The bank statement line is the GBP `system_amount` | 9 | DM |
 | f-035-AT-14 | A US client | Export | Dates `MM/DD/YYYY`; elsewhere `DD/MM/YYYY` | 9 | BR |
 | f-035-AT-15 | A month | Download ledger CSV | Every journal balances; invoice rows carry `exchange_rate`, payment rows `actual_rate` | 9 | DM |
-| f-035-AT-16 | Sample rows, a draft, a cancelled invoice and a void expense | Export and run reports | None of them appears | 9 | DM |
+| f-035-AT-16 | Sample rows, a draft, a cancelled invoice and a void expense | Export; then open the reports on screen | None of them is in the export; the screen shows the sample rows and none of the other three | 9 | DM |
 | f-035-AT-17 | A refund and a currency setting change | Do both | Each writes one `financial_audit_log` row with user, role, before and after | 10 | SC |
 | f-035-AT-18 | An audit row | Try to change or delete it | Impossible | 10 | SC |
 | f-035-AT-19 | A Staff user; an Admin | Open Accounts; record an expense | Staff refused; the Admin records the expense but cannot open Accounts | 11 | SC |

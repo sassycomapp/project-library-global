@@ -9,6 +9,8 @@ Everything a team member does by speaking: opening WhatsUp, tasks, questions, fo
 
 Each feature carries its number and the applications that use it, for example: Voice tasks (f-023.6 - subs, cs, ecom).
 
+**Language (decision 26):** the client chooses the business language, and each user has a language of their own. Screens, help videos and spoken answers follow the user's language; the website, documents and sample data follow the business language. Where this file says "app language" or "the application's language", this rule decides which of the two is meant.
+
 ## 1. Purpose
 
 ### WhatsUp (f-023.1 - subs, cs, ecom)

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-022-specification"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-f4483a3a"
 ---
 # shared-f-022 — Specification
@@ -17,13 +17,13 @@ Rule numbers are those of `scope.md`.
 4. It writes one `ai_usage` row with the purpose, provider, model, tokens, outcome and, for OpenRouter, the cost; no prompt or answer is stored.
 5. Outcomes: `ok`; `invalid_output` (the answer failed the purpose's format check); `provider_error`; `capped` (the gateway's hard limit or the client's ceiling); `rate_limited` (the gateway asks the instance to wait); `restricted`. Every outcome but `ok` returns a plain message to the caller, and `provider_error` and `invalid_output` are written to `error_log`.
 
-### 1.2 The AI helper and assists (f-022.1)
+### 1.2 The AI helper and assists
 
-1. `register_assist(key, feature, label, host_pages, inputs, prompt_template, output_check, save_target)` is called by each feature at start-up. The assists and their features are: `bio` (f-004), `service_description` (f-031), `faq` (f-043), `quote_text` (f-017), `blog_draft` and `social_captions` (f-030), `email_reply` (f-018 team inbox, f-048), `invoice_message` (f-032), `terms_explained` (f-026), `contact_summary` (f-016), `booking_insights` (f-031), `website_text` (f-027, f-028).
-2. The helper button sits on each page in an assist's `host_pages`; the panel opens over the page with that page's assist chosen, and lists the page's other assists.
-3. `run_assist(key, inputs, context_ids)` composes the prompt from the template, the page's context and the inputs, calls `ai_request` with `audience` `team`, checks the output, and returns it; the user then edits it and chooses insert, replace, copy or discard. `save_target` names the field an insert fills; nothing is saved until the host page saves.
-4. `contact_summary` and `booking_insights` first count the data they need (three months of activity or bookings). On less, outside sample data, they return what is missing without calling the AI. `booking_insights` sends figures and labels only.
-5. Customer-facing outputs (`bio`, `service_description`, `faq`, `quote_text`, `blog_draft`, `social_captions`, `email_reply`, `invoice_message`, `website_text`) are written in the business language; `terms_explained`, `contact_summary` and `booking_insights` are written in the user's language (f-006).
+1. `register_assist(key, feature, label, host_pages, inputs, prompt_template, output_check, save_target)` is called by each feature at start-up. The assists and their features are: `bio` (f-004), `service_description` (f-031), `faq` (f-043), `quote_text` (f-017), `blog_draft` and `social_captions` (f-030), `email_reply` (f-018 team inbox, f-048), `invoice_message` (f-032), `terms_explained` (f-026), `customer_sentiment` (f-016), `booking_insights` and `availability_insights` (f-031), `website_text` (f-027, f-028).
+2. The helper button sits on each page in an assist's `host_pages`; the panel opens over the page with that page's assist chosen, and lists the other assists as in 1.5 step 3.
+3. `run_assist(key, inputs, context_ids)` composes the prompt from the template, the page's context and the inputs, calls `ai_request` with `audience` `team`, checks the output, and returns it; the user then edits it and chooses insert, replace, append, copy or cancel. `save_target` names the field an insert fills; nothing is saved until the host page saves.
+4. `customer_sentiment`, `booking_insights` and `availability_insights` first count the data they need (three months of activity or bookings). On less, outside sample data, they return what is missing without calling the AI. `booking_insights` and `availability_insights` send figures and labels only.
+5. Customer-facing outputs (`bio`, `service_description`, `product_description`, `faq`, `quote_text`, `blog_draft`, `social_captions`, `email_reply`, `invoice_message`, `website_text`) are written in the business language; `terms_explained`, `customer_sentiment`, `booking_insights` and `availability_insights` are written in the user's language (f-006).
 6. When the gateway returns `capped`, the helper shows that AI is paused until the first day of next month, or in a demo that today's demo AI limit is reached; the page works as before.
 7. In demo mode each call first passes `check_rate("ai_demo:" + user_id, 20, 1 day)` (f-009); at the limit the helper shows that today's demo AI limit is reached (f-014).
 
@@ -41,12 +41,37 @@ Rule numbers are those of `scope.md`.
 
 f-022 registers with f-005 the daily `ai_outcomes` (successes and failures per reason) from `ai_usage`. Spend on Mybizz's keys is counted only by Mgmt's gateway; the instance holds no figure of it. `ai_usage` rows are deleted after 90 days.
 
+### 1.5 The assists of f-022.8 to f-022.18 and f-022.30
+
+1. Each part and its key: f-022.8 `bio`; f-022.9 `service_description`; f-022.10 `faq`; f-022.11 `quote_text`; f-022.12 `blog_draft`; f-022.13 `email_reply`; f-022.14 `invoice_message`; f-022.15 `terms_explained`; f-022.16 `customer_sentiment`; f-022.17 `booking_insights`; f-022.18 `availability_insights`; f-022.30 `product_description` (f-038). A product registers only the assists the register gives it, so Mybizz-FDA registers `bio`, `service_description`, `faq` and `terms_explained`.
+2. In Mybizz-FDA `run_assist` calls OpenRouter as in 1.1 step 3. When `config.ai_fallback` is not `none`, the helper says why AI is paused and the page works as before.
+3. `list_assists(page)` returns every assist the product has and the user's role allows, the page's own assists first and the first of them chosen. An assist without its record returns `needs_record`, and the helper asks for the record. Away from its host page an assist offers copy only, because the page has no field for it.
+4. `customer_sentiment` reads the contact's timeline (f-016 `get_timeline`), newest first, up to 50,000 characters, and the contact's counts of bookings, orders, invoices and late payments, as the product has them. The person's name, email address and telephone number are replaced by the label `customer_1` wherever they appear, and the instance puts the name back before showing the result. The answer is checked for its four fields: `standing` (`good` / `mixed` / `at_risk` / `unclear`), `reasons`, `recent_change`, `take_care`. Nothing of it is stored.
+5. `booking_insights` receives from f-031 the bookings per weekday and hour, and per service with cancellations and no-shows, for the last 12 months. `availability_insights` receives the open hours and booked hours per weekday and hour for the same period. Neither receives a name.
+6. `quote_text`, `invoice_message` and `email_reply` return text only; prices, amounts and dates come from the record and are checked against it, and a figure that differs returns `invalid_output`.
+
+### 1.6 Website text and captions
+
+1. `website_text` takes `action`: `write`, `shorter`, `warmer`, `professional` or `translate`, with the selected text and the page's context. Only the Owner and Managers may run it (f-027).
+2. `first_website_text()` runs once, during onboarding, when the business profile is complete. It writes the registered text elements of the home, about, services and contact pages as unpublished text; an element that already holds the client's own text is left as it is.
+3. `social_captions` runs on a post's first publishing and on Regenerate (f-030 specification 1.4).
+
+### 1.7 Reading a result aloud
+
+The helper's read-aloud button calls f-023 `speak(text)`, which returns Amazon Polly's audio, or lets the device's own voice speak when Polly does not answer or the limit is reached. It is present in the products that have f-023.
+
+### 1.8 Usage
+
+1. The warning and the hard limit are measured by `mb-5-mgmt` f-075 and f-079; the instance shows what the gateway returns and holds no figure of spend.
+2. On `rate_limited` the helper keeps the request, shows that it is waiting, and sends it again after 5 seconds, up to 12 times.
+
 ## 2. Server functions
 
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
 | `list_assists` | Team member | Page | The page's assists | — |
-| `run_assist` | Team member, by the assist's feature roles | Key, inputs, context ids | Text | `not_allowed`, `capped`, `rate_limited`, `restricted`, `ai_failed` |
+| `first_website_text` | Owner | — | Unpublished page texts | `not_allowed`, `needs_profile`, `capped`, `ai_failed` |
+| `run_assist` | Team member, by the assist's feature roles | Key, inputs, context ids | Text | `not_allowed`, `needs_record`, `not_enough_data`, `capped`, `rate_limited`, `restricted`, `ai_failed` |
 | `get_ai_settings`, `save_ai_settings`, `test_ai_key` | Owner (f-022.2) | Preset, ceiling | Settings, test result | `not_allowed`, `key_invalid` |
 | `get_ai_usage` | Owner | Month | Calls and spend | `not_allowed` |
 
@@ -73,7 +98,7 @@ Server-only: `ai_request` (every feature that uses AI); `register_assist` (featu
 - No Mybizz AI key in a client instance; the client's key only in the Vault.
 - On the client's own key, every call asks OpenRouter for providers with no data collection and zero data retention.
 - No prompt or answer is stored by the instance, the gateway or the providers.
-- Restricted people's records never reach the AI; analysis assists send figures, not names.
+- Restricted people's records never reach the AI; booking and availability insights send figures, not names; the customer sentiment summary sends messages with the person's name, email address and telephone number replaced by a label, and its result is never stored.
 - Public AI answers never show sample rows outside demo mode.
 
 ## 6. Text and languages

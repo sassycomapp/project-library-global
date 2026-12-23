@@ -1,6 +1,6 @@
 ---
 title: "shared-f-001-schema"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-23373611"
 ---
 # shared-f-001 — Schema
@@ -59,7 +59,6 @@ Every user: team members and Customers with a portal account. Extends the Anvil 
 | `briefing_on` | bool | Morning briefing offered, default true (f-023) |
 | `last_briefing_at` | datetime | (f-023) |
 | `tooltips_on` | bool | Tooltips switch (f-006) |
-| `preferences` | simpleObject | `{"morning_briefing": bool}` (f-023) |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |

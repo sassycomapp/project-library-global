@@ -1,6 +1,6 @@
 ---
 title: "shared-f-015-tests"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-e4a5f7d6"
 ---
 # shared-f-015 — Acceptance tests
@@ -24,3 +24,6 @@ Shared by every product that uses f-015. Rule numbers are those of `scope.md`; g
 | f-015-AT-13 | Two real bookings for sample services | Open the Clear sample data dialog | It states that 2 of the client's own records will lose their link | 10 | DM |
 | f-015-AT-14 | A load that fails | Watch Mgmt | A `task_failed` event arrives; the instance works without sample data | 4 | IN |
 | f-015-AT-15 | The banner, dialog and finish message | Open each in the five languages | Every text is in that language | — | LG |
+| f-015-AT-16 | Sample data present, no record of the client's own | Open the dashboard, the calendar, the invoice list, a campaign's results and the profit and loss report | Each shows the sample business; none is empty | 11 | DM |
+| f-015-AT-17 | Sample data present and one real invoice | Open the invoice list, then run the accounting export | The list shows the real and the sample invoices; the export holds only the real one | 8, 11 | DM |
+| f-015-AT-18 | A freshly loaded sample business of each trade group | Run every assist, voice question and figure of the product, and the briefing | Each gives a result; none says that data is missing | 12 | DM |

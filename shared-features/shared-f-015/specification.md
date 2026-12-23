@@ -1,6 +1,6 @@
 ---
 title: "shared-f-015-specification"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-de115b16"
 ---
 # shared-f-015 — Specification
@@ -13,12 +13,12 @@ Rule numbers are those of `scope.md`.
 
 1. Each trade group has one file in the product's App 2, `sample_data/{trade}.json`, holding the tables in load order. Each row has a local reference, its fields, and its links given as the local references of the rows it links to.
 2. A date or time is held as a number of days before or after the load day, with a time of day. A text is held in the five languages. An amount is held in GBP, EUR, USD and CAD; any other system currency takes the EUR amount times the fixed factor in the release's currency table, rounded to whole units.
-3. The release's test suite checks every file: every text in the five languages, every amount in the four currencies, every link resolving, every email address at `example.com`, and every telephone number in Ofcom's drama ranges (+44).
+3. The release's test suite checks every file: every text in the five languages, every amount in the four currencies, every link resolving, every email address at `example.com`, every telephone number in Ofcom's drama ranges (+44), and one case at least of each item of rule 12 that the product has.
 
 ### 1.2 Loading
 
 1. When the onboarding wizard finishes (f-003), `finish_onboarding` starts the background task `load_sample_set(trade)` with `business_profile.trade`; the finish screen shows "Preparing the sample business" until the task ends, then opens the Dashboard.
-2. The task refuses when `config.sample_set` is set. Otherwise it inserts the rows table by table in the business language and the system currency, with every date counted from the current day, records each row in `sample_rows`, sets `config.sample_set` to `{"trade": ..., "loaded_at": ...}`, and runs f-005's `recompute_days` for the 90 days the sample covers.
+2. The task refuses when `config.sample_set` is set. Otherwise it inserts the rows table by table in the business language and the system currency, with every date counted from the current day, records each row in `sample_rows`, sets `config.sample_set` to `{"trade": ..., "loaded_at": ...}`, and runs f-005's `recompute_days` for every day the sample covers.
 3. In a demo app, `demo_reset` (f-014) empties `sample_rows` with the other tables and calls the same loader with the product's demo trade group, without the `sample_set` check.
 4. A failed load writes `error_log` and pushes `task_failed` (f-012); the instance works without sample data.
 
@@ -36,6 +36,8 @@ Rule numbers are those of `scope.md`.
 | f-012 usage figures | Not counted |
 
 In demo mode, the public pages show sample rows and outgoing actions follow f-014.
+
+The functions behind the team's own screens never call `is_sample` to leave a row out (rule 11). A feature that serves both the team and the public leaves sample rows out only in its public functions, exports, reminders and usage figures.
 
 ### 1.4 The banner and clearing
 

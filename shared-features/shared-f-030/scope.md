@@ -1,6 +1,6 @@
 ---
 title: "shared-f-030-scope"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-c3daf7a2"
 ---
 # shared-f-030 — Scope
@@ -28,4 +28,4 @@ Gives the client a blog on its own website that search engines find and people s
 
 ## Depends on
 
-- f-004 switches and settings; f-005 cards; f-009 personal data and rate limits; f-013 closed state; f-015 sample rows; f-016 contacts; f-020 sources; f-022 assists; f-026 consent and form notices; f-027 public pages, edit mode, page views; f-029 media.
+- f-004 switches and settings; f-005 cards; f-009 personal data and rate limits; f-013 closed state; f-015 sample rows; f-016 contacts; f-020 sources; f-022 assists; f-023 voice; f-026 consent and form notices; f-027 public pages, edit mode, page views; f-029 media.

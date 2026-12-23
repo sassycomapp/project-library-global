@@ -1,7 +1,7 @@
 ---
 title: "shared-f-026-specification"
 doc-id: "mb-cb15091a"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 # shared-f-026 — Specification
 
@@ -167,7 +167,7 @@ The topics of the common suggested clauses of `clause_library`; each product's d
 | Privacy | What we collect | Email confirmation | That signing up for news sends one email to confirm the address, and nothing more is sent until it is confirmed (f-016, f-020) |
 | Privacy | How we use it | Emails we send | Service emails about bookings, orders and invoices; marketing email only with consent, with an unsubscribe link in every one (f-018, f-019) |
 | Privacy | How we use it | Link clicks in our emails | That marketing emails record which link was clicked and when, to see what interests readers; no email opens are tracked (f-019, decision 31) |
-| Privacy | How we use it | AI assistance | That replies and texts may be drafted with the help of artificial intelligence, checked by the business, and that speech in the website chat is turned into text and replies read aloud by AI services; no message or recording is used to train AI and no AI service keeps a copy (f-022, f-045) |
+| Privacy | How we use it | AI assistance | That replies and texts may be drafted with the help of artificial intelligence, checked by the business, that past messages with the business may be summarised by artificial intelligence for its team, and that speech in the website chat is turned into text and replies read aloud by AI services; no message or recording is used to train AI and no AI service keeps a copy (f-022, f-045) |
 | Privacy | Who we share it with | Service providers | The kinds of provider that process data for the business: hosting, email, payment, AI, messaging (WhatsApp, SMS), delivery and calendar services, each only where the business uses it |
 | Privacy | Your rights | Your rights | Access, correction, erasure, objection and complaint to the regulator, and how to ask, including from the customer portal (f-009, f-025) |
 | Privacy | Keeping data | How long we keep it | Records needed for tax and contracts kept as the law requires; the rest kept only while needed |

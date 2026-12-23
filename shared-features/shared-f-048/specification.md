@@ -1,6 +1,6 @@
 ---
 title: "shared-f-048-specification"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-bdd07902"
 ---
 # shared-f-048 — Specification
@@ -41,7 +41,7 @@ Rule numbers are those of `scope.md`.
 4. `unanswered_question` raises a `new_question` item, so the approval offers Save to FAQs (f-043).
 5. The reply language (rule 6) is the detected language when it is `en`, `fr`, `de`, `es` or `it`, otherwise `en`; f-021 follow-ups use the same rule.
 6. f-021 `run_followups` calls `draft_followup(lead)`, which drafts on the lead's last channel in the same way, with `purpose` `followup`; on WhatsApp outside the 24-hour window f-046 sends its template instead.
-7. f-048 adds the front desk inbox and the approval screen to the host pages of the `email_reply` assist (f-022 `register_assist`), so a team member can ask for a fresh draft.
+7. f-048 adds the front desk inbox and the approval screen to the host pages of the `email_reply` assist (f-022 `register_assist`), so a team member can ask for a fresh draft. In Mybizz-FDA, which does not have that assist (decision 47), asking for a fresh draft runs `draft_enquiry` again.
 
 ### 1.4 Routing and sending (f-048.4)
 

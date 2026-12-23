@@ -1,6 +1,6 @@
 ---
 title: "shared-f-019-specification"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-29b26302"
 ---
 # shared-f-019 — Specification
@@ -47,7 +47,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.6 Personal data and sample rows
 
-f-019 registers with f-009: `contact_campaigns` and `campaign_clicks` (`delete`). Figures in `campaign_metrics` hold no person. Sample contacts are never enrolled outside demo mode, and sample campaigns from f-015 count in no figure.
+f-019 registers with f-009: `contact_campaigns` and `campaign_clicks` (`delete`). Figures in `campaign_metrics` hold no person. Sample contacts are never enrolled outside demo mode, and sample campaigns from f-015 show with their results on the team's screens and count in no usage figure (f-015 rule 11).
 
 ## 2. Server functions
 

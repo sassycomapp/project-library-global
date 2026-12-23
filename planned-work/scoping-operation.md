@@ -56,7 +56,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-003 | Registration, onboarding and setup wizard | `shared-f-003` | scoped 2026-12-17 |
 | f-004 | Settings hub and business profile | `shared-f-004` | scoped 2026-12-17 |
 | f-005 | Dashboard and analytics | `shared-f-005` | scoped 2026-12-17 |
-| f-006 | Ease of use, tooltips, help videos and language | `shared-f-006` | scoped 2026-12-17 |
+| f-006 | Ease of use, tooltips, help videos and language | `shared-f-006` | scoped 2026-12-17; f-006.1 to f-006.4 scoped 2026-12-23 |
 | f-007 | Help button, support tickets and feedback | `shared-f-007` | scoped 2026-12-17 |
 | f-008 | Data, backups and history | `shared-f-008` | scoped 2026-12-17 |
 | f-009 | Security and compliance | `shared-f-009` | scoped 2026-12-17 |
@@ -65,15 +65,15 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-012 | Mybizz management app (`mb-5-mgmt`) looks after the instance | `shared-f-012` | scoped 2026-12-17 |
 | f-013 | Plan, billing and referrals | `shared-f-013` | scoped 2026-12-17 |
 | f-014 | Demo and trial | `shared-f-014` | scoped 2026-12-18 |
-| f-015 | Sample data | `shared-f-015` | scoped 2026-12-18; sample sets hold no campaign figures, or mark them sample, so they count in no figure (f-019 rule 12); sample contacts fire no business event outside demo mode (f-021 specification 1.5) |
+| f-015 | Sample data | `shared-f-015` | scoped 2026-12-18; f-015.1 to f-015.3 scoped 2026-12-23; sample campaigns show with their results on the team's screens and count in no usage figure (f-015 rule 11); sample contacts fire no business event outside demo mode (f-021 specification 1.5) |
 | f-016 | CRM | `shared-f-016` | scoped 2026-12-18 |
 | f-017 | Sales pipeline, companies and quotes | `shared-f-017` | scoped 2026-12-18 |
 | f-018 | Email on Amazon SES | `shared-f-018` | scoped 2026-12-18 |
 | f-019 | Marketing email | `shared-f-019` | scoped 2026-12-18 |
 | f-020 | Lead capture forms | `shared-f-020` | scoped 2026-12-18 |
 | f-021 | Tasks, follow-up and automation | `shared-f-021` | scoped 2026-12-18 |
-| f-022 | AI layer and assists | `shared-f-022` | scoped 2026-12-18 |
-| f-023 | WhatsUp voice | `shared-f-023` | scoped 2026-12-18 |
+| f-022 | AI layer and assists | `shared-f-022` | scoped 2026-12-18; f-022.3 to f-022.30 scoped 2026-12-23 (decisions 47 to 49) |
+| f-023 | WhatsUp voice | `shared-f-023` | scoped 2026-12-18; f-023.1 to f-023.44 scoped 2026-12-23 |
 | f-024 | Reviews and testimonials | `shared-f-024` | scoped 2026-12-18 |
 | f-025 | Customer portal | `shared-f-025` | scoped 2026-12-18 |
 | f-026 | Clause Builder, legal acknowledgement and consent records | `shared-f-026` | scoped 2026-12-18 |

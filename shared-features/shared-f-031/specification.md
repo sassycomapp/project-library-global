@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-specification"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-a4d19245"
 ---
 # shared-f-031 — Specification
@@ -94,10 +94,10 @@ The task `send_booking_reminders` runs every 15 minutes and sends, once each, th
 
 1. `register_summary("f-031", summarise_bookings, …)` writes `service_performance` and `practitioner_performance` per day (f-005); revenue is filled only where the product takes payments.
 2. `register_usage("last_booking_date", …)` (f-012).
-3. f-031 registers with f-023 the voice questions (today's and tomorrow's schedule), the booking voice form, the insights `busiest_days` and `popular_slots`, and today's bookings in the briefing; with f-022 the assists `service_description` and `booking_insights`; with f-025 My Bookings (`register_portal_section("my_bookings", …)`, upcoming bookings as its summary); with f-021 the events `booking_confirmed`, `booking_completed`, `booking_no_show` and `booking_cancelled`; with f-029 its image places (`services.images`); with f-009 `bookings` (found through the contact; erase mode removes `special_requests`, `customer_address` and intake answers and keeps the booking for the accounts).
+3. f-031 registers with f-023 the voice questions (the schedule of a day or week, the next appointment, the first customer of the day and a customer's last booking), the booking voice form, the insights `busiest_days`, `popular_slots`, `availability_advice`, `cancellations_by_service` and `average_booking_value`, as the product has them, and today's bookings in the briefing; with f-022 the assists `service_description`, `booking_insights` and `availability_insights`, as the product has them; with f-025 My Bookings (`register_portal_section("my_bookings", …)`, upcoming bookings as its summary); with f-021 the events `booking_confirmed`, `booking_completed`, `booking_no_show` and `booking_cancelled`; with f-029 its image places (`services.images`); with f-009 `bookings` (found through the contact; erase mode removes `special_requests`, `customer_address` and intake answers and keeps the booking for the accounts).
 4. `register_dispute_evidence("booking", fn, on_closed)` (f-036 specification 1.2 step 1): `fn` gives the service, date and time, attendance status, the f-026 acceptance of the cancellation terms and the history of the manage link; `on_closed` marks the booking's payment status `disputed` when the dispute is lost.
 5. In a product with f-037, at booking and cancellation f-031 calls f-037 `consumer_terms(contact, "service", service)`; the early-start acceptance, the refund within the period and the `leisure_dated` exception follow f-037 specification 1.4 step 1.
-6. Every read leaves out sample rows outside demo mode (f-015 `is_sample`), and the reminders and figures skip them.
+6. Outside demo mode, every public and portal read, the reminders, the calendar sync and the usage figures leave out sample rows (f-015 `is_sample`). The team's calendar, lists and figures show them while sample data exists (f-015 rule 11).
 
 ## 2. Server functions
 

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-022-schema"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-513030ae"
 ---
 # shared-f-022 — Schema
@@ -12,7 +12,7 @@ Every AI call (rule 1); no prompt or answer is stored; rows deleted after 90 day
 
 | Column | Type | Values / notes |
 |---|---|---|
-| `purpose` | string | A registered assist or server task, e.g. `front_desk_draft` / `followup` / `blog_draft` |
+| `purpose` | string | A registered assist or server task, e.g. `front_desk_draft` / `followup` / `blog_draft` / `customer_sentiment` |
 | `provider` | string | `mybizz` (Mgmt's gateway) / `openrouter` (the client's own key) |
 | `model` | string | |
 | `input_tokens` | number | |

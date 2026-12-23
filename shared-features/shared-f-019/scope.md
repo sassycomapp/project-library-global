@@ -1,6 +1,6 @@
 ---
 title: "shared-f-019-scope"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-e7d3f8f7"
 ---
 # shared-f-019 — Scope
@@ -22,7 +22,7 @@ The client keeps in touch with its customers from inside Mybizz, with no separat
 9. Campaign figures are sent, delivered, clicks, unsubscribes, bounces, complaints, conversions and revenue, per campaign and per day. Clicks are tracked; opens are not (decision 31).
 10. A conversion is a payment by a contact within 7 days of the contact's last click in the campaign; its revenue is that payment.
 11. A campaign whose unsubscribe rate over 7 days passes 2% raises an alert on the dashboard (f-005).
-12. Campaigns, enrolments and clicks are personal data, registered for access and erasure (f-009); sample rows count in no figure (f-015).
+12. Campaigns, enrolments and clicks are personal data, registered for access and erasure (f-009); sample campaigns show on the team's screens with their results while sample data exists, and count in no usage figure (f-015).
 
 ## Limits
 
