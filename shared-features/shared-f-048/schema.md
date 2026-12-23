@@ -1,6 +1,6 @@
 ---
 title: "shared-f-048-schema"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-21d32bf8"
 ---
 # shared-f-048 — Schema
@@ -28,9 +28,9 @@ The tables this feature owns. Every table follows the rules and column types of 
 | `subject` | string | Email only |
 | `body` | string | |
 | `language` | string | |
-| `external_id` | string | Practitioner message id; duplicates ignored |
+| `external_id` | string | The channel provider's message id; duplicates ignored |
 | `thread_ref` | string | Email thread, or the `webchat_sessions` id |
-| `email_message_id` | link → email_messages | Email channel: the email as received or sent (f-018, forwarding mode) |
+| `email_message_id` | link → email_messages | Email channel: the email as received (f-018) |
 | `status` | string | Inbound: `received` / `processed` / `spam`. Outbound: `draft` / `superseded` / `approved` / `rejected` / `sent` / `delivered` / `failed` |
 | `classification` | string | `new_lead` / `existing_customer` / `supplier` / `spam` / `unsupported`; inbound |
 | `urgency` | string | `normal` / `urgent`; inbound |
@@ -46,7 +46,7 @@ The tables this feature owns. Every table follows the rules and column types of 
 | `approved_at` | datetime | |
 | `rejection_reason` | string | |
 | `created_at`, `updated_at` | datetime | `updated_at` changes only with a status change |
-| `metadata` | simpleObject | Channel details: `window_ends_at`, `voice_note`, `media`, `sent_from_phone`, `whatsapp_followup_notice` (f-046); `voice` (f-045) |
+| `metadata` | simpleObject | Channel details: `window_ends_at`, `voice_note`, `media`, `sent_from_phone`, `whatsapp_followup_notice` (f-046); `voice` (f-045); `reply_kind`: `acknowledgement` / `answer` / `booking_confirmation` / `booking_reminder` (f-048, f-031) |
 
 ## `pending_bursts`
 

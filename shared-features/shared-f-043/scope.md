@@ -1,6 +1,6 @@
 ---
 title: "shared-f-043-scope"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-01bb7b0a"
 ---
 # shared-f-043 — Scope
@@ -24,7 +24,7 @@ Holds what the client has approved for the AI and the team to say: the business 
 5. When a customer's question is not answered by the pack, the drafted answer is approved or edited by a team member as usual; the approval offers "Save to FAQs", which saves the question and the approved answer as an approved FAQ in one click.
 6. The `faq` assist (f-022) drafts FAQs from the profile and services; its results are saved as drafts for approval.
 7. FAQs and saved replies are written in the business language; the AI answers the customer in the customer's language from them (f-048).
-8. The Owner and Managers approve, edit and archive; Admin and Staff propose drafts and use approved items.
+8. The Owner and Managers approve, edit and archive, except that any team member who approved a reply saves it as an approved FAQ (rule 5); Admin and Staff propose drafts and use approved items.
 
 ## Limits
 
@@ -32,4 +32,4 @@ Holds what the client has approved for the AI and the team to say: the business 
 
 ## Depends on
 
-- f-004 business profile; f-015 sample data; f-019 roles; f-022 AI and assists; f-031 services and free times; f-048 enquiry handling; f-049 approval.
+- f-004 business profile; f-001 roles; f-015 sample data; f-022 AI and assists; f-031 services and free times; f-048 enquiry handling; f-049 approval.

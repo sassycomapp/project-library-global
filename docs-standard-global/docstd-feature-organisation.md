@@ -9,7 +9,7 @@ Where every piece of feature information in the Mybizz project suite lives, how 
 
 ## 1. Rule
 
-All information about one feature lives in that feature's folder, once. No fact about a feature exists in a second place. Every other document points to the feature's folder by the feature number.
+The build standard of each feature lives in that feature's folder, once. A description of the feature in another document stays: it agrees with the folder and names the feature number. No description is deleted, shortened or replaced by a pointer unless David approves it, asked separately in plain words.
 
 ## 2. Kinds of feature and their homes
 
@@ -32,6 +32,8 @@ All information about one feature lives in that feature's folder, once. No fact 
 
 A feature that projects use in part is split into parts that each project uses whole. A part keeps its parent's number with a dotted suffix (`f-003.1`, `f-003.2`). Parts are rows in the register; their content is in the parent feature's folder, under a heading per part number. An adaptation covers any part of its base feature.
 
+A feature that every project uses whole may still number the sections of its own scope (`.1`, `.2`). Those are sections, not parts: they have no row in the register, and every project that uses the feature builds all of them.
+
 ## 5. Files in a feature folder
 
 | File | What it holds |
@@ -45,7 +47,7 @@ A feature that projects use in part is split into parts that each project uses w
 | `research.md` | Research on an outside provider that the feature's design relies on. |
 | `decisions\` | Decisions that concern this feature only, one file each, `adr-{name}.md`. |
 
-A file exists only when it has content, and always under the name above. Lowercase kebab-case names throughout.
+A file exists only when it has content, and always under the name above. A feature that owns no table has no `schema.md`, and its `readme.md` says so. Lowercase kebab-case names throughout.
 
 **Tables.** Every table has one owning feature and is defined only in that feature's `schema.md`, under the heading of the part that uses it when the feature has parts. A project applies every table of each feature and part it uses, whole, with all of its columns. The rules every table follows, the column types and the tables no feature owns are in `docs-platform/authoritative-schema.md`.
 

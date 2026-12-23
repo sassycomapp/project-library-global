@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-schema"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-00dd8f89"
 ---
 # shared-f-004 — Schema
@@ -101,7 +101,10 @@ Settings kept as keys (scope rules 11 to 13).
 | `usage_last_sent` | platform | The local date the heartbeat last carried the usage figures | f-012 |
 | `invoice_sequence` | sequence | Last invoice number used this year: `{"year": 2026, "last": 41}` | f-032 |
 | `quote_sequence` | sequence | As above, for `QT-` numbers | f-017 |
-| `quote_valid_days` | invoicing | number; default 30; a new quote's validity | f-017 |
+| `overdue_last_run` | platform | The local date `mark_overdue_invoices` last ran | f-032 |
+| `tax_display_last_run` | platform | The local date the tax display figures were last refreshed | f-033 |
+| `storefront_prices_last_run` | platform | The local date `refresh_storefront_prices` last ran | f-034 |
+| `quote_valid_days` | features | number; default 30; a new quote's validity | f-017 |
 | `review_requests_on` | features | bool; default true; review requests after the product's events | f-024 |
 | `booking_sequence` | sequence | As above, for `BK-` numbers | f-031 |
 | `order_sequence` | sequence | As above, for `ORD-` numbers | f-040 |

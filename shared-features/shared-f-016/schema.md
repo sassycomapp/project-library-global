@@ -1,6 +1,6 @@
 ---
 title: "shared-f-016-schema"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-19da9e40"
 ---
 # shared-f-016 — Schema
@@ -98,7 +98,7 @@ One enquiry of one contact (rule 11).
 | `captured_at` | datetime | |
 | `stage` | string | `new_enquiry` / `responded` / `meeting_booked` / `proposal_quote` / `won` / `lost_not_fit` / `stalled` |
 | `service_id` | link → services | Service of interest |
-| `urgency` | string | `normal` / `high` |
+| `urgency` | string | `normal` / `urgent` |
 | `summary` | string | One sentence |
 | `assigned_to_id` | link → users | |
 | `next_action` | string | |

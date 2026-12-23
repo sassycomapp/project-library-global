@@ -1,6 +1,6 @@
 ---
 title: "shared-f-018-specification"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-c6927ad6"
 ---
 # shared-f-018 — Specification
@@ -40,11 +40,11 @@ Rule numbers are those of `scope.md`.
 | 3 | `is_sample` of the contact or related row (f-015), outside demo mode | `sample` |
 | 4 | `account_state.public` is `closed` and the recipient is not a team member (f-013) | `suspended` |
 | 5 | `is_test_copy` and the recipient is not an active team member (f-011); also writes `email_held` to the audit trail | `test_copy` |
-| 6 | Demo mode and the email has no demo user behind it, or goes to another address (f-014) | `demo` |
+| 6 | Demo mode and the email has no demo user behind it, or goes to another address, except the sign-in code of `request_demo_code` (f-014) | `demo` |
 | 7 | `kind` is `marketing` and the contact has no `consent.marketing` or has `email_opt_out` (f-016); `consent_pending` instead while `consent.pending_since` is less than 30 days ago | `no_consent` / `consent_pending` |
 | 8 | `config.email_pause` holds `marketing` for a marketing email, or `all` for any kind but `system` | `paused` |
 
-3. Otherwise it builds the message from the sender's address on the client's domain (for `team`, the chosen address; otherwise `email_config.default_from`), adds the address's signature for `team`, adds the referral banner to `transactional` email to customers when `referral_banner_in_emails` is on (f-013), adds for `marketing` the unsubscribe link and the headers `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`, sends it through the SES API in the client's tenant and configuration set, and writes `email_log` (`sent`, `ses_message_id`) or, for `team`, an `email_messages` row in Sent.
+3. Otherwise it builds the message from the sender's address on the client's domain (for `team`, the chosen address; otherwise `email_config.default_from`), adds the address's signature for `team`, adds the referral banner to `marketing` email when `referral_banner_in_emails` is on (f-013), adds for `marketing` the unsubscribe link and the headers `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`, sends it through the SES API in the client's tenant and configuration set, and writes `email_log` (`sent`, `ses_message_id`) or, for `team`, an `email_messages` row in Sent.
 4. Marketing email is sent in batches within the SES sending rate (f-019 calls `send_email` per recipient).
 5. A failure of the SES call writes `email_log` `failed` with the error, and the calling feature shows its own fallback (for example f-001's "Email not sent").
 6. Anvil's Users service emails (sign-in, confirmation, password reset) go through Anvil's Email service with Use Custom Mail Server: `email-smtp.eu-west-1.amazonaws.com`, port 587, STARTTLS, with the platform credentials of 1.1 step 2.
@@ -52,7 +52,7 @@ Rule numbers are those of `scope.md`.
 ### 1.4 Sending events and unsubscribe
 
 1. SES publishes delivery, bounce, complaint and click events to the client's events topic, which calls `/_/api/email/events`, checked as in 1.2 step 2.
-2. Delivery sets `email_log.status` `delivered`. A hard bounce or a complaint adds the address to `email_suppressions` with its reason, sets `email_log.status` `bounced` or `complained`, adds a timeline event to the contact (f-016) and, in Mybizz-FDA, an action-queue item (f-048). Each event of a marketing email, and each click, also goes to f-019's `record_campaign_event`.
+2. Delivery sets `email_log.status` `delivered`. A hard bounce or a complaint adds the address to `email_suppressions` with its reason, sets `email_log.status` `bounced` or `complained`, adds a timeline event to the contact (f-016) and, for a front desk reply, a `send_failed` action-queue item (f-048). Each event of a marketing email, and each click, also goes to f-019's `record_campaign_event`.
 3. `/_/api/email/unsubscribe` carries a signed token of the contact and the campaign. A GET only shows a page with a Confirm button, so a mail scanner that opens the link unsubscribes no one; the Confirm button sends a POST. A POST, from that button or a mail app's one-click request (RFC 8058, `List-Unsubscribe=One-Click`), sets the contact's `email_opt_out` (f-016), records the change on the timeline and passes the unsubscribe to f-019's `record_campaign_event`. An invalid token changes nothing.
 4. The management action `email_pause` (f-012 `register_management_action`), called by Mgmt under `adr-fair-use-limits`, sets `config.email_pause` to `none`, `marketing` or `all`.
 

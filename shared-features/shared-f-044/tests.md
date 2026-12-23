@@ -1,6 +1,6 @@
 ---
 title: "shared-f-044-tests"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-9e2bfdb2"
 ---
 # shared-f-044 — Acceptance tests
@@ -17,7 +17,7 @@ Shared by every product that uses f-044. Rule numbers are those of `scope.md`; g
 | f-044-AT-06 | A page of the client's site with the bubble; the chat opened, nothing sent | Inspect the browser's cookies and storage for the instance's address | Nothing stored at all; after the first message, only the conversation key | 4 | SC |
 | f-044-AT-07 | A conversation 10 days old | Return to the site | The conversation and any approved reply show | 4 | LG |
 | f-044-AT-08 | Approval mode `approve_before_send` | Ask a question | "A team member will reply shortly"; the approved reply shows in the chat and goes by email | 5 | LG |
-| f-044-AT-09 | Approval mode `autonomous_low_risk`; a booking-confirmation question | Ask | The reply shows within seconds | 5 | LG |
+| f-044-AT-09 | Approval mode `autonomous_low_risk`; an approved acknowledgement reply for webchat | Ask a first question | The acknowledgement shows within seconds; the AI's answer waits for approval | 5 | LG |
 | f-044-AT-10 | A visitor leaves an email address | Submit the details | One contact and lead, source `webchat`; no marketing consent recorded | 6 | BR |
 | f-044-AT-11 | The visitor's email belongs to an existing contact | Submit the details | The session links to that contact; no duplicate | 6 | DM |
 | f-044-AT-12 | A team member replied in the session; mode `autonomous_low_risk` | The visitor asks again | The AI draft waits for approval | 7 | BR |

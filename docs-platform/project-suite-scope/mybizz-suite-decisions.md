@@ -282,7 +282,7 @@ The table-change check therefore stays: additive changes only, never breaking on
 
 **Answer:** 2026-12-17. Each user reads the application in their own language, starting from the business's language (a Customer who registers starts from the browser's language when it is offered). The business's language sets the public website, documents, sample data and emails to people without an account.
 
-**Applied to spoken answers** (checking session, 2026-12-17; told to David): WhatsUp (f-023) answers a team member in that user's language; webchat voice (f-045) answers a visitor in the business language. The client's chosen voice speaks the business language; every other language uses one default Amazon Polly neural voice of that language, named in f-023's specification.
+**Applied to spoken answers** (checking session, 2026-12-17; told to David): WhatsUp (f-023) answers a team member in that user's language; webchat voice (f-045) answers a visitor in the language the reply is written in (decision 50). The client's chosen voice speaks the business language; every other language uses one default Amazon Polly neural voice of that language, named in f-023's specification.
 
 ## 27. What a suspended client's customers see
 
@@ -511,5 +511,15 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Recommended:** yes, as one feature, the product description generator, for Mybizz-Subs, Mybizz-CS and Mybizz-Ecom, which all have the product catalogue (f-038).
 
 **Settles:** f-022.30; f-038.
+
+**Answer:** Agreed, 2026-12-23.
+
+## 50. The language of a spoken reply in the website chat
+
+**Question:** a customer may speak to the website chat in a language other than the client's business language. In which language is the reply read aloud?
+
+**Recommended:** a spoken reply in the website chat is in the language the reply is written in, which is the customer's language when it is one of the five, and English otherwise.
+
+**Settles:** f-045 rule 4; f-006 rule 3; suite design section 5.2.
 
 **Answer:** Agreed, 2026-12-23.

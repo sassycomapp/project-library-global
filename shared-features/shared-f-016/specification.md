@@ -41,7 +41,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.6 Leads
 
-1. `create_lead(contact, source, service_id, summary, urgency)` creates a lead at `new_enquiry` with `converted_to_contact_id` set in the same call ([[[default:shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation]]](C:/dev/project-library-global/shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation.md)). `name`, `email` and `phone` keep what the enquiry gave.
+1. `create_lead(contact, source, service_id, summary, urgency, capture_id, landing_page_id, source_detail)`, the last three empty unless a form gives them (f-020), creates a lead at `new_enquiry` with `converted_to_contact_id` set in the same call ([[[default:shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation]]](C:/dev/project-library-global/shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation.md)). `name`, `email` and `phone` keep what the enquiry gave.
 2. `move_lead_stage(lead_id, stage)` checks the stage is one of rule 11, writes a `stage_move` event and counts it for f-005.
 
 ### 1.7 Segments

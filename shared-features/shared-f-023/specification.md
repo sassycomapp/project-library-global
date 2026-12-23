@@ -20,7 +20,7 @@ Rule numbers are those of `scope.md`.
 2. `handle_utterance(text, session)` asks the AI layer to choose one intent: `assist`, `task`, `question`, `open`, `form`, `insight` or `unknown`, with its values. Only the registered intents and their parameter names are sent with the text.
 3. The instance carries out the intent (1.3 to 1.7), with the user's role checks of the screen concerned, and writes the answer text in the user's language.
 4. When the answer is to be spoken, `speak(text)` passes it through the gateway to Amazon Polly with the voice of 1.8 and returns the audio, which the browser plays; `ai_usage` records purpose `speech`. On `capped`, a Polly error or no answer within 5 seconds, the browser's speech synthesis speaks the same text in the user's language.
-5. A session keeps its last 5 exchanges in the page's state, sent with each new utterance; it ends on close, after 2 minutes without speech, or on leaving the page. Nothing of a session is stored on the server.
+5. A session keeps its last 5 exchanges in the page's state, sent with each new utterance with every answer in its labelled form (1.4 step 3), leaving out any answer about a restricted person; it ends on close, after 2 minutes without speech, or on leaving the page. Nothing of a session is stored on the server.
 
 ### 1.3 Assists and tasks
 

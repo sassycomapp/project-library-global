@@ -1,6 +1,6 @@
 ---
 title: "shared-f-014-specification"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-6564a131"
 ---
 # shared-f-014 — Specification
@@ -21,7 +21,7 @@ Rule numbers are those of `scope.md`.
 
 | Feature | In demo mode |
 |---|---|
-| f-018 email | Sends an email only when a demo user's action caused it, to that user's proved address, with "Demo" in the subject; any other email is recorded and not sent |
+| f-018 email | Sends an email only when a demo user's action caused it, to that user's proved address, with "Demo" in the subject; the sign-in code of 1.1 step 1 is also sent; any other email is recorded and not sent |
 | f-032 payments | Uses each provider's test keys, held in the demo's Vault by Mybizz; the checkout shows the provider's test card |
 | f-022 AI and voice | Each demo user has 20 AI requests and 10 voice answers a day, and each demo app a daily cap in Mgmt's gateway (`mb-5-mgmt` f-079); at the cap the demo says that today's demo AI limit is reached |
 | f-002 Vault; f-001 users and permissions; f-004 business profile, domain and plan and billing tabs | Read-only, refused with `demo_read_only` |

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-043-specification"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-65414367"
 ---
 # shared-f-043 — Specification
@@ -23,11 +23,11 @@ Rule numbers are those of `scope.md`.
    - it matches the text against the release's default list of guarantee and certainty words in each language (`claims_defaults.json`: for example guarantee, promise, definitely, 100%, garanti, garantie, garantiert, garantizado, garantito, sicuramente, seguro) together with the client's own `prohibited_claims` (f-004); a match marks `needs_review`. The client can add to the list but not remove the defaults;
    - the AI's own flags (custom pricing, commitment) can only add `needs_review`, never clear it, and a missing or malformed AI answer gives `needs_review`.
    A draft marked `needs_review` is never sent without a team member's approval (f-049).
-3. Settings → Knowledge shows the pack as the AI sees it for a sample question, so the client can check what the AI knows.
+3. Knowledge → Preview (Owner, Manager) shows the pack as the AI sees it for a sample question, so the client can check what the AI knows.
 
 ### 1.2 FAQs
 
-1. Knowledge → FAQs lists FAQs by status and category, with search. `save_faq(question, answer, category)` creates a `draft` (Admin, Staff) or an `approved` FAQ (Owner, Manager, with `approved_by` and `approved_at`). Editing an approved FAQ by Admin or Staff saves a new draft that replaces it on approval.
+1. Knowledge → FAQs lists FAQs by status and category, with search. `save_faq(question, answer, category)` creates a `draft` (Admin, Staff) or an `approved` FAQ (Owner, Manager, with `approved_by_id` and `approved_at`). Editing an approved FAQ by Admin or Staff saves a new draft that replaces it on approval.
 2. `approve_faq` and `archive_faq` are the Owner's and Managers'. More than 500 non-archived FAQs is refused (`limit_reached`); an answer over 2,000 characters `too_long`.
 3. f-043 registers the `faq` assist with f-022 `register_assist("faq", "f-043", …, save_target="faqs")`: it drafts FAQs from the profile and services; each result saves as a `draft` with `source` `ai_assist`.
 4. Save to FAQs: when a team member approves (or edits and approves) a drafted reply to a question the pack did not answer (f-049), the approval screen offers "Save to FAQs" with the question (the customer's question, rewritten as a general question by the AI in the business language) and the approved answer prefilled; one click saves an approved FAQ with `source` `enquiry` and `source_message_id`.

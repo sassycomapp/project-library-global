@@ -18,7 +18,7 @@ One feature is scoped at a time, in one session, from the documents and from Dav
 | `readme.md` | Yes | Links to every platform document the feature relies on |
 | `scope.md` | Yes | Section 4.1 |
 | `specification.md` | Yes | Section 4.2 |
-| `schema.md` | Yes | Section 4.3; the schema is complete before any product is built |
+| `schema.md` | When the feature owns a table or registers a setting | Section 4.3; the schema is complete before any product is built. A feature without one says in its `readme.md` that it owns no table |
 | `tests.md` | Yes | Section 4.4; the shared acceptance tests |
 | `research.md` | When the feature relies on an outside provider | Section 4.5 |
 | `decisions\` | When a decision concerns this feature only | Section 4.6 |
@@ -39,7 +39,7 @@ Build tickets are written by PDLF Step 19, never by scoping.
 4. **Research, then ask.** Before any conflict or question goes to David, it is researched: GBrain `query` and `search` across all sources, then the canonical files they point to, the suite decisions and the suite corrections. Every technical point, and every point the documents already settle, is decided by Claude and stated in the change list. A question that reaches David states what was searched, what was found, and why the documents do not settle it; a question without that evidence breaks this rule. Put every point still open after that research to David in one numbered batch, each with Claude's recommended answer and its reason. Record each answer in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md). A technical point is decided by Claude and stated in the change list.
 5. **Draft** the files of section 2 in `C:\temp\scoping-drafts\f-nnn\`, in the order of section 4, so David can read them before anything is written.
 6. **Adaptations.** For each product that needs more than the shared feature gives, draft its `{slug}-f-nnn-a\` folder with only the difference ([[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md) section 7).
-7. **Clear second copies.** In every other document that describes the feature, replace the description with a pointer to the feature number. A fact that serves several features stays in its platform home and is linked from `readme.md`.
+7. **Check second copies.** Check every description of the feature in other documents against the feature folder, and correct only what is wrong. Where the difference is about intent, ask David which is right. No description is deleted, shortened or replaced by a pointer without David's separate approval, asked in plain words. A fact that serves several features stays in its platform home and is linked from `readme.md`.
 8. **Approve.** Present one change list to David: every file and the exact change in each. Write nothing until it is approved.
 9. **Write** the approved changes, then run `mb-doc-check.py check` in every repository changed. Fix every broken link.
 10. **Close.** Check the done test (section 6). Mark the feature `scoped` in the operation record and rewrite its "Current position and next action".
@@ -87,10 +87,10 @@ A project feature is scoped by the same steps in its project library's `features
 
 A feature is scoped when:
 
-1. `scope.md`, `specification.md`, `schema.md`, `tests.md` and `readme.md` exist and hold every section of section 4;
+1. `scope.md`, `specification.md`, `tests.md` and `readme.md` exist and hold every section of section 4, and `schema.md` exists when the feature owns a table; an adaptation folder has `scope.md`, `tests.md` and `readme.md`, and the other files when the adaptation adds to them;
 2. every rule in `scope.md` has at least one acceptance test;
 3. every table the feature reads or writes is owned by this feature or named by its owner's number;
 4. every product that uses the feature is served by the shared folder, or by the shared folder and its adaptation;
-5. no other document describes the feature: every other mention is the feature number or a link;
+5. every description of the feature in another document agrees with the feature folder and names the feature number;
 6. no question of intent is open, and every answer is in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md);
 7. `mb-doc-check.py check` reports no broken link in any changed repository.

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-049-specification"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-e1b2a8b4"
 ---
 # shared-f-049 — Specification
@@ -35,7 +35,7 @@ Rule numbers are those of `scope.md`.
 ### 1.3 The action queue (f-049.2)
 
 1. `raise_item(item_type, priority, title, contact, lead, message, assigned_to, dedupe_key)` is the only way a feature adds an item. An open item with the same `item_type` and `dedupe_key` is updated instead of duplicated. A sample contact's item is not raised outside demo mode.
-2. `close_items(item_type, dedupe_key)` closes the open items when the cause ends (for example a phone back online), with `closed_by` empty and the time.
+2. `close_items(item_type, dedupe_key)` closes the open items when the cause ends (for example a phone back online), with `closed_by_id` empty and the time.
 3. The item types, their priority and their raising feature:
 
 | `item_type` | Priority | Raised by |

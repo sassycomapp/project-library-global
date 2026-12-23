@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-specification"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-ccb8c043"
 ---
 # shared-f-004 — Specification
@@ -33,8 +33,9 @@ The order of the table is the order of the tabs. ✔: the product has the tab.
 | `users` | Users and permissions | f-001 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
 | `email` | Email | f-018 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
 | `domain` | Domain | f-018 | Owner | | ✔ | ✔ | ✔ |
-| `channels` | Channels and embeds | f-020.1, f-044, f-046, f-047 | Owner | ✔ | ✔ | ✔ | ✔ |
-| `approval` | Approval and follow-up | f-049, f-021.1 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
+| `channels` | Channels and embeds | f-020.1, f-046, f-047 | Owner | ✔ | ✔ | ✔ | ✔ |
+| `webchat` | Webchat | f-044 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
+| `approval` | Approval and follow-up | f-049, f-021.1, f-048 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
 | `voice` | Voice | f-045 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
 | `ai` | AI key and spending | f-022.2 | Owner | ✔ | | | |
 | `theme` | Theme | f-027 | Owner, Manager | | ✔ | ✔ | ✔ |

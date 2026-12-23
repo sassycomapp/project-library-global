@@ -1,6 +1,6 @@
 ---
 title: "shared-f-014-tests"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-a6ac9e1c"
 ---
 # shared-f-014 — Acceptance tests
@@ -28,3 +28,4 @@ Shared by every product that uses f-014. Rule numbers are those of `scope.md`; g
 | f-014-AT-17 | A demo app at its daily AI cap | A new demo user makes an AI request | Refused with the demo AI-limit message | 6 | BR |
 | f-014-AT-18 | The sign-in page | Read it | The notice says the address is used only for the demo, deleted from the demo nightly, kept with a Help message for 30 days after its last reply and never used for marketing, and links to `mybizz.live`'s privacy policy | 4 | LG |
 | f-014-AT-19 | The sign-in page, banner and role switcher | Open each in the five languages | Every text is in that language | — | LG |
+| f-014-AT-20 | `mybizz.live`, its Privacy Policy published | Send an enquiry through the web form and the webchat; open the privacy link beside each | Both enquiries are stored in `mybizz.fda.mybizz.live` and in no other instance; each link opens the Privacy Policy of `mybizz.live`, which names Mybizz as controller | 12 | IN |

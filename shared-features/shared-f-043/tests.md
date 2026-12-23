@@ -1,6 +1,6 @@
 ---
 title: "shared-f-043-tests"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-db0fb122"
 ---
 # shared-f-043 — Acceptance tests
@@ -26,5 +26,5 @@ Shared by every product that uses f-043. Rule numbers are those of `scope.md`; g
 | f-043-AT-15 | An unanswered question; the drafted reply approved | Save to FAQs | One approved FAQ with source `enquiry` and the message link | 5 | LG |
 | f-043-AT-16 | The `faq` assist | Run it | Drafts only, source `ai_assist` | 6 | BR |
 | f-043-AT-17 | An English business; a French enquiry | Draft a reply | The French reply built from the English FAQ | 7 | IN |
-| f-043-AT-18 | 500 FAQs | Save one more | `limit_reached` | 8 | BR |
+| f-043-AT-18 | 500 FAQs | Save one more | `limit_reached` | Limits | BR |
 | f-043-AT-19 | An Admin | Approve an FAQ | Refused | 8 | SC |

@@ -9,4 +9,4 @@ The feature's name, number and the products that use it are in [[[default:docs-p
 
 ## Decisions of this feature
 
-- Decision 17 (the front desk features in every product) and decision 26 (languages) in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md).
+- Decision 17 (the front desk features in every product), decision 26 (languages) and decision 47 (the AI features of Mybizz-FDA) in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md).

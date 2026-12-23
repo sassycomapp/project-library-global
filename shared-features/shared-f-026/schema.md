@@ -1,6 +1,6 @@
 ---
 title: "shared-f-026-schema"
-updated: "2026-12-20"
+updated: "2026-12-23"
 doc-id: "mb-47f5c1d4"
 ---
 # shared-f-026 — Schema
@@ -55,6 +55,8 @@ Mybizz's suggested clauses; shipped with each release, read-only to every role.
 | `text` | simpleObject | One text per language, with placeholders such as `{business_name}` |
 | `feature_key` | string | As in `policy_clauses` |
 | `sort_order` | number | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## f-026.3
 

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-003-schema"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-b3dbbf53"
 ---
 # shared-f-003 — Schema
@@ -28,6 +28,7 @@ A registration until its first payment (f-003.1).
 | `email_token_hash` | string | SHA-256 of the confirmation token |
 | `email_token_expires_at` | datetime | 24 hours after sending |
 | `created_at` | datetime | The row is deleted 7 days after this |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `onboarding_steps`
 
@@ -39,5 +40,7 @@ One row per wizard step of the instance's product (f-003.2).
 | `state` | string | `open` / `done` / `skipped` |
 | `completed_at` | datetime | |
 | `completed_by` | link → users | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 `business_profile.onboarding_status` and `onboarding_completed_at` (f-004) are written by f-003.

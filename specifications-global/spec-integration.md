@@ -205,5 +205,5 @@ These serve Mybizz-Live Ltd, not client instances, and are used by Mgmt only:
 | Hetzner Cloud | Application servers: provisioning, releases, resizing and checks, through the provisioning runner | [[[default:specifications-global/spec-client-instance-hosting\ |
 | Ubicloud | Managed PostgreSQL: client databases and the size stage | [[[default:specifications-global/spec-client-instance-hosting\ |
 | Groq | AI writing and speech-to-text for every client, with an organisation spend limit of £1,700 a month and alerts at 50%, 75% and 90% | [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) |
-| Amazon Polly | Every spoken answer, in the language of the client's application (decision 21) | [[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md) |
+| Amazon Polly | Every spoken answer, in the listener's language (decisions 21, 26 and 50) | [[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md) |
 

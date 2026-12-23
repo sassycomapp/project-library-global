@@ -24,7 +24,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.2 Customer and lead (f-048.2)
 
-1. `find_or_create_contact` (f-016) with the email address or the E.164 phone number, the name the message gives and `source` the channel; the message is linked to the contact.
+1. `find_or_create_contact` (f-016) with the email address or the E.164 phone number, the name the message gives and `source` the channel (`enquiry` for `webform`); the message is linked to the contact.
 2. `is_restricted(email)` (f-009): a restricted contact's enquiry raises an `approve_reply` item with no draft and no AI call.
 3. A contact with no open lead whose enquiry is classified `new_lead` gets a lead through `create_lead(contact, source, service_id, summary, urgency)` (f-016); otherwise the message is linked to the open lead.
 4. Every inbound message calls f-021 `reset_followup(lead_id)` for the contact's open lead, and the first message of each enquiry fires `enquiry_received` with the message's id as the occurrence (f-021 `fire_event`).
@@ -35,6 +35,7 @@ Rule numbers are those of `scope.md`.
 1. Unless rule 7 applies, `draft_enquiry(message)` calls `ai_request("front_desk_draft", messages, contact_ids, "public")` (f-022) with:
    - the enquiry (the burst's messages together) and the last 10 messages of the thread;
    - the knowledge pack `knowledge_for(text, "public")` (f-043);
+   - the client's lead rules (`business_profile.lead_rules`, f-004), where the client has set them: which enquiries are qualified, which are urgent and which are politely declined;
    - the instruction to answer only from the pack, about the business only, in the language of rule 6.
 2. The AI returns strict JSON: `classification` (`new_lead` / `existing_customer` / `supplier` / `spam` / `unsupported`), `language`, `extracted` (name, email, phone, service, preferred times, budget), `urgency` (`normal` / `urgent`), `custom_pricing` and `commitment` (bool), `unanswered_question` (bool, with the question), `reply_kind` (`acknowledgement` when the enquiry is new and an acknowledgement is fitting, else `answer`, stored in `messages.metadata.reply_kind`; under f-049 it only chooses whether the client's approved acknowledgement saved reply is sent, and the AI's own draft is never sent automatically), `summary` (one sentence) and `draft`. The server checks every field's type and allowed values, the language against the five, and the extracted email and phone formats.
 3. A valid draft is stored as an `outbound` `draft` message (`ai_generated`, `actor` `ai`, `language`), then `check_claims(draft, pack)` (f-043) runs; `custom_pricing`, `commitment`, a failed claim check or a failed validation set `needs_review` with its reasons. A failed validation also raises an `ai_error` item; the enquiry then waits for a team member.
@@ -47,7 +48,7 @@ Rule numbers are those of `scope.md`.
 
 1. Every draft goes to f-049, which approves, sends or holds it under the approval mode; `needs_review` drafts are never sent without approval.
 2. `urgency` `urgent`, or an extracted budget at or above `front_desk_high_value` (f-004, in the business currency; empty means never), raises an `urgent_enquiry` high-priority item and notifies, by in-app notification and email, the lead's assignee, else `front_desk_assignee` (f-004), and every Owner.
-3. `send_reply(message)` sends on the enquiry's channel: email by f-018 in the enquiry's thread (forwarding mode replies from the client's address); `webform` by email to the address given, or SMS when only a phone was given; `webchat` by f-044; `whatsapp` by f-046; `sms` by f-047. Before sending it checks `do_not_contact`, `is_restricted`, `account_state.public` not `closed` (f-013; nothing is sent automatically while closed), the test copy hold (f-011), and `check_rate("send:" + channel, 40, 1 hour)` (f-009); a refused send stays `approved` with the reason.
+3. `send_reply(message)` sends on the enquiry's channel: email by f-018 `send_email` with `kind` `transactional` and `related_id` the message, in the enquiry's thread (forwarding mode replies from the client's address); `webform` by email to the address given, or SMS when only a phone was given; `webchat` by f-044; `whatsapp` by f-046; `sms` by f-047. Before sending it checks `do_not_contact` (an approved webchat reply is still shown in the chat, f-044 specification 1.2 step 4), `is_restricted`, `account_state.public` not `closed` (f-013; nothing is sent automatically while closed), the test copy hold (f-011), and `check_rate("send:" + channel, 40, 1 hour)` (f-009); a refused send stays `approved` with the reason. After a send that is not a follow-up it calls f-021 `start_followup(lead_id)` for the contact's open lead and, in Mybizz-FDA, moves a lead at `new_enquiry` to `responded` with `move_lead_stage` (`mb-1-fda-f-016-a` rule 2).
 4. A reply sent with no person's approval (f-049 `autonomous_low_risk`) ends with one line in its language: "Written by {business name}'s AI assistant."
 5. A hard bounce or complaint of a front desk email (f-018 1.4 step 2) marks the reply `failed` and raises a `send_failed` item.
 
@@ -60,13 +61,13 @@ Rule numbers are those of `scope.md`.
 
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
-| `list_inbox` | Team members | Filters (channel, status, classification) | Threads | — |
-| `get_thread` | Team members | Contact or thread | Messages | — |
+| `list_inbox` | Owner, Manager, Admin; Staff for the contacts of f-016 rule 7 and for enquiries assigned to them or to no one | Filters (channel, status, classification) | Threads | — |
+| `get_thread` | As `list_inbox` | Contact or thread | Messages | `not_allowed` |
 | `release_spam` | Team members | Message or email | Message | — |
 | `redraft` | Team members | Message | New draft | `capped`, `restricted` |
 | `save_front_desk_settings` | Owner, Manager | `front_desk_assignee`, `front_desk_high_value` | Settings | — |
 
-Server-only: `receive_inbound`, `draft_enquiry`, `draft_followup`, `send_reply`.
+Server-only: `receive_inbound`, `draft_enquiry`, `draft_followup`, `send_reply`. f-048 registers the check of the setup step `lead_rules` (f-003 `register_step`): the rules are saved.
 
 ## 3. Data flow
 

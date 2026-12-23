@@ -1,7 +1,7 @@
 ---
 title: "authoritative-schema"
 doc-id: "mb-8b83e940"
-updated: "2026-12-19"
+updated: "2026-12-23"
 ---
 # Mybizz — Authoritative Database Schema
 
@@ -79,7 +79,7 @@ Email templates: the ready-made emails of the client's business, one per languag
 | `body_html` | string | |
 | `body_text` | string | |
 | `template_type` | string | `welcome` / `confirmation` / `reminder` / `invoice` / `receipt` / `order_update` / `review_request` / `auto_reply` / `quote` |
-| `language` | string | `en` / `fr` / `pt` / `es` / `de` / `it`; one template per type and language |
+| `language` | string | `en` / `fr` / `de` / `es` / `it`; one template per type and language |
 | `is_active` | bool | |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |

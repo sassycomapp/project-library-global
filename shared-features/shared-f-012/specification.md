@@ -1,6 +1,6 @@
 ---
 title: "shared-f-012-specification"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-eba28179"
 ---
 # shared-f-012 — Specification
@@ -24,7 +24,7 @@ Rule numbers are those of `scope.md`. Why the channels are built this way is in 
 | `import_pause` | Sets `config.import_pause` (f-004) to the bool `on` given, true or false, called by Mgmt under `adr-fair-use-limits` | — |
 | `exit_disconnect` | Runs every function registered with `register_exit_disconnect(fn)` (f-046, f-047), each in turn; one that fails does not stop the others | Each function's outcome |
 
-Registered by other features (each in its own specification): `create_owner_account` (f-001), `create_wizard_steps` (f-003), `set_platform_config` (f-004), `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check` (f-008), `push_notification` (the notification system, spec-mastertemplate-notification-system), `plan_summary` (f-013).
+Registered by other features (each in its own specification): `create_owner_account` (f-001), `create_wizard_steps` (f-003), `set_platform_config` (f-004), `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check` (f-008), `push_notification` (the notification system, spec-mastertemplate-notification-system), `plan_summary` (f-013), `whatsapp_event` (f-046).
 
 ### 1.2 The event push
 
@@ -36,7 +36,7 @@ Registered by other features (each in its own specification): `create_owner_acco
 
 1. `request_mgmt(action, data)` sends `POST` to Mgmt's `/_/api/instance/{action}` with `Authorization: Bearer` and the `event_push_token`, a JSON body and a 10-second timeout (30 seconds for the gateway's actions), and returns Mgmt's JSON answer.
 2. Mgmt answers 200 with `{"ok": true, "result": ...}`, or 409 with `{"ok": false, "error": code}`; a 401, any other status, a timeout or no connection raises `MgmtUnavailable`, which the calling function returns as `mgmt_unavailable`.
-3. The actions are Mgmt's (`mb-5-mgmt` f-071, f-078): `domain_records` (f-003 `request_domain_records`), `help_message`, `list_tickets`, `get_ticket`, `ticket_reply` (f-007); `change_plan`, `portal_link` (f-013, answered by `mb-5-mgmt` f-076); `ai_text`, `ai_transcribe`, `ai_speak` (f-022, f-023, f-045, f-046, answered by `mb-5-mgmt` f-079). `data` follows rule 7: a Help message carries its sender's name, email address and role, as f-007 rule 2 names.
+3. The actions are Mgmt's (`mb-5-mgmt` f-071, f-078): `domain_records` (f-003 `request_domain_records`), `help_message`, `list_tickets`, `get_ticket`, `ticket_reply` (f-007); `change_plan`, `portal_link` (f-013, answered by `mb-5-mgmt` f-076); `ai_text`, `ai_transcribe`, `ai_speak` (f-022, f-023, f-045, f-046, answered by `mb-5-mgmt` f-079); `whatsapp_connect`, `whatsapp_disconnect` (f-046, answered by `mb-5-mgmt` f-074). `data` follows rule 7: a Help message carries its sender's name, email address and role, as f-007 rule 2 names.
 4. A request is not queued: the calling feature decides what happens when Mgmt cannot be reached (scope rule 9).
 5. Mgmt knows the calling instance by the token's hash (rule 6) and answers `list_tickets`, `get_ticket` and `ticket_reply` only for that instance's tickets, filtered by the user the instance names (f-007 rule 6). A demo app's token is accepted for the four Help actions and the three gateway actions only.
 

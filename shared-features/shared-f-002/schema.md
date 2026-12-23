@@ -1,6 +1,6 @@
 ---
 title: "shared-f-002-schema"
-updated: "2026-12-17"
+updated: "2026-12-23"
 doc-id: "mb-181c640c"
 ---
 # shared-f-002 — Schema
@@ -30,6 +30,15 @@ The client's keys, one row per entry, each value encrypted by `vault_service` (f
 | `stripe_secret_key_test` | Test restricted key | `owner` | f-032 |
 | `stripe_webhook_secret_live` | Live webhook signing secret | `instance` | f-032 |
 | `stripe_webhook_secret_test` | Test webhook signing secret | `instance` | f-032 |
+| `openrouter_api_key` | The client's own OpenRouter key | `owner` | f-022.2 |
+| `google_calendar_refresh_token_{user id}` | A team member's Google Calendar refresh token, one entry per connected team member | `instance` | f-031.2 |
+| `easyship_api_token` | The client's Easyship API token | `owner` | f-042 |
+| `easyship_webhook_secret` | The client's Easyship webhook secret | `owner` | f-042 |
+| `whatsapp_token` | The client's WhatsApp business token | `instance` | f-046 |
+| `smsgate_username` | SMSGate username | `owner` | f-047 |
+| `smsgate_password` | SMSGate password | `owner` | f-047 |
+| `smsgate_signing_key` | SMSGate webhook signing key | `owner` | f-047 |
+| `smsgate_passphrase` | SMSGate encryption passphrase | `owner` | f-047 |
 
 ## `vault_codes`
 
@@ -43,5 +52,7 @@ One row per Owner who has enrolled a Vault authenticator (f-002).
 | `last_step` | number | Time step of the last accepted code; a code of that step or earlier is refused |
 | `reset_token_hash` | string | SHA-256 of the pending reset link's token; empty when none |
 | `reset_expires_at` | datetime | 10 minutes after the reset email |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 An enrolment in progress keeps its unconfirmed secret in `anvil.server.session` until the first code confirms it.

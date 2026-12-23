@@ -1,6 +1,6 @@
 ---
 title: "shared-f-028-schema"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-90a2e590"
 ---
 # shared-f-028 — Schema
@@ -40,3 +40,5 @@ One row per landing page and day, written by f-005's summary task (specification
 | `leads` | number | |
 | `customers_won` | number | |
 | `revenue` | number | Revenue within 90 days of the lead, system currency (specification 1.4 step 2) |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |

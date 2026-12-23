@@ -1,6 +1,6 @@
 ---
 title: "shared-f-027-schema"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-ae21ae20"
 ---
 # shared-f-027 — Schema
@@ -44,5 +44,7 @@ Page views per route per day, counted on the server (specification 1.6 step 3).
 | `route` | string | The page's route, for example `/`, `/about`, `/p/our-team` |
 | `date` | date | The local date |
 | `views` | number | Views that day, crawlers left out |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 One row per route and date.

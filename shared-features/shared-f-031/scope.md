@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-scope"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-330f8e5b"
 ---
 # shared-f-031 — Scope
@@ -41,7 +41,7 @@ The one Mybizz booking engine, on the instance's own tables: customers book appo
 
 ## Limits
 
-- No waiting lists, no booking for several services in one visit, no SMS reminders, no two-way sync of event details with Google, no other calendar providers.
+- No waiting lists, no booking for several services in one visit, no SMS reminders except for a booking from a front desk conversation by SMS (specification 1.7), no two-way sync of event details with Google, no other calendar providers.
 
 ## Depends on
 

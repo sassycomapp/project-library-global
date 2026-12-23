@@ -1,0 +1,29 @@
+---
+title: "remediation-log"
+updated: "2026-12-23"
+doc-id: "mb-0a1bdebb"
+---
+# Readiness audit — remediation log
+
+Every correction made so far. The exact old and new text of the later groups is in `tools/b1.py` and `tools/b2.py`. Nothing is committed.
+
+| No. | Issue and cause | Correction | Files | Check |
+|---|---|---|---|---|
+| 1 | Seven adaptation folders had no tests or readme | Added both: 34 written tests | The seven `-a` folders | `fcheck.py`: no rule without a test |
+| 2 | The two feature standards disagreed on `schema.md` | It exists only when a feature owns a table or registers a setting; otherwise the readme says so | Both standards; readmes of f-053, f-054, f-058, f-061, f-062, f-069 | `fcheck.py` |
+| 3 | A rename turned "provider" into "practitioner" in two places | Restored "provider" | f-048 schema; Mybizz-CS business requirements | Search of all uses |
+| 4 | Portuguese still allowed for email templates | Five languages | `authoritative-schema.md` | Read against `adr-supported-languages` |
+| 5 | Setting keys missing or in a wrong category; `product_description` assist not listed | Added or corrected | f-004 schema; f-022 specification | `fcheck.py` |
+| 6 | 23 tables without `created_at`; edited tables without `updated_at` | Columns added, none removed | 8 shared schemas, 11 Mgmt schemas | `fcheck.py` rerun |
+| 7 | Mgmt used a `config` table no document defined; two links named no table | Table defined in f-070; links point to `servers` | Mgmt f-070, f-071, f-073 | `fcheck.py` rerun |
+| 8 | Two alerts missing from the alert list | Added | f-005 specification | Read against f-026 and f-033 |
+| 9 | The Vault refused the keys of f-022, f-031, f-042, f-046 and f-047: names not registered | Names registered. The names for f-022, f-031 and f-042 are Claude's choice: those features named none | f-002 schema | Not rechecked |
+| 10 | The website chat broke the general rate limit | An endpoint may set its own limit; the chat has one | f-009, f-044, `spec-security` | Not rechecked |
+| 11 | Front desk contradictions (43 edits, items 9 and 10 included) | See `tools/b1.py` | f-002, f-004, f-009, f-012, f-016, f-018, f-031, f-043 to f-049, `spec-security`, Mybizz-FDA documents and feature list | Not rechecked |
+| 12 | Demo sign-in code blocked; WhatsUp written for WhatsApp; referral banner on the wrong emails; quote acceptance not recorded; lead source lost; names sent to the AI; follow-ups never started (13 edits) | See `tools/b2.py` | f-014 to f-018, f-021, f-023, f-048 | Not rechecked |
+
+## Technical decisions
+
+- Staff see only their own enquiries in the inbox, as f-016 rule 7 and f-049 rule 8 already say.
+- Webchat has its own Settings tab for Owner and Manager, as f-044 says.
+- Missing `research.md` files do not block the done test (section 6 of `docstd-feature-scoping`); outside research needs David's agreement.

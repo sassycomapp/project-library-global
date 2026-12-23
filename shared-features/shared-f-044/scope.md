@@ -1,6 +1,6 @@
 ---
 title: "shared-f-044-scope"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-1e1253d5"
 ---
 # shared-f-044 — Scope
@@ -24,7 +24,7 @@ A chat bubble on the client's own website, answered by the front desk AI from th
 5. Every message the visitor sends is an inbound message of f-048, answered from the knowledge pack of f-043, under the approval mode of f-049. A reply the approval mode allows is shown at once; otherwise the chat shows "A team member will reply shortly", and the approved reply is shown in the chat and also sent by email or SMS to the details the visitor left.
 6. The chat asks for a name and an email address or phone number once the first answer is given, and again before a reply waits for approval. The details create or match the contact and the lead (f-016, source `webchat`). They are used to answer the enquiry only; leaving them never gives marketing consent.
 7. A team member can reply in the chat from the inbox. Once a team member has replied, nothing in that conversation is sent without a team member's approval.
-8. Spam and abuse: the same checks as the enquiry form (f-020), limits per hashed network address and per conversation, and the same quiet answer for refused messages as for accepted ones.
+8. Spam and abuse: limits per hashed network address and per conversation, and the same quiet answer for refused messages as for accepted ones.
 9. A conversation in which the visitor never left contact details is deleted with its messages after the number of days the client sets (default 90, from 30 to 365).
 10. Sample rows never reach a visitor's answer outside demo mode (f-015, f-043).
 11. The chat window meets WCAG 2.2 AA: full keyboard use, new messages announced to screen readers, and the palette of f-010.

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-030-schema"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-532cc87d"
 ---
 # shared-f-030 — Schema
@@ -69,3 +69,5 @@ One row per post, platform and day (specification 1.5).
 | `platform` | string | `facebook` / `linkedin` / `whatsapp` / `instagram` / `other` |
 | `date` | date | The local date |
 | `visits` | number | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |

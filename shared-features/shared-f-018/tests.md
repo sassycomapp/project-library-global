@@ -1,6 +1,6 @@
 ---
 title: "shared-f-018-tests"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-70f3fe4a"
 ---
 # shared-f-018 — Acceptance tests
@@ -31,3 +31,5 @@ Shared by every product that uses f-018. Rule numbers are those of `scope.md`; g
 | f-018-AT-20 | A marketing email received | Open the unsubscribe link with a GET only | The page shows a Confirm button; `email_opt_out` is unchanged | 11 | BR |
 | f-018-AT-21 | Forwarding mode | Receive a forwarded email failing DMARC under `p=none`, and one under `p=reject` | The first reaches the front desk; the second is in f-048's Spam list and is released to the front desk by a team member | 6 | IN |
 | f-018-AT-22 | The settings and unsubscribe page | Open them in the five languages | Every text is in that language | — | LG |
+| f-018-AT-23 | Two client instances with verified domains | Each sends a booking confirmation, a marketing email and a password reset | Every email leaves through Amazon SES in `eu-west-1`, the password reset by the SES SMTP endpoint; each client's confirmation and marketing email are sent in its own SES tenant; Anvil's own email service sends none | 1 | IN |
+| f-018-AT-24 | A platform application in the setup wizard; a Mybizz-FDA instance | Choose forwarding in the wizard; in Settings → Email change to domain mailboxes, then back; look for the choice in Mybizz-FDA | Each choice is saved and its domain records are requested; the change back first asks the Owner to point the mail record to the client's own mail provider; Mybizz-FDA offers forwarding only | 3 | LG |

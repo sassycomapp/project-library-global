@@ -1,6 +1,6 @@
 ---
 title: "shared-f-021-specification"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-86a8f492"
 ---
 # shared-f-021 — Specification
@@ -14,7 +14,7 @@ Rule numbers are those of `scope.md`.
 1. `run_followups` runs every hour (UTC). It selects open leads whose `next_action_at` (f-016) has passed, whose contact has sent no message since the business's last outbound message (f-048 `messages`), whose `followup_count` is below `followup_max_attempts`, and whose contact is not `do_not_contact`, not restricted (`is_restricted`, f-009) and not a sample row outside demo mode (f-015).
 2. For each, it asks f-048 to draft a follow-up on the lead's last channel, in the customer's language (f-048's reply-language rule), and hands it to the approval mode (f-049); on WhatsApp outside the 24-hour window f-048 uses an approved template (f-046). It adds one to `followup_count` and sets `next_action_at` to now plus `followup_delay_hours`.
 3. When `followup_count` reaches `followup_max_attempts` and the delay passes with no reply, the lead moves to `stalled` (`move_lead_stage`, f-016) and `next_action_at` is cleared.
-4. Any inbound message of the contact clears `next_action_at` and `followup_count` for that lead (f-048 calls `reset_followup(lead_id)`), and a reply from the business sets `next_action_at` again.
+4. Any inbound message of the contact clears `next_action_at` and `followup_count` for that lead (f-048 calls `reset_followup(lead_id)`), and a reply from the business sets `next_action_at` to now plus `followup_delay_hours` (f-048 `send_reply` calls `start_followup(lead_id)`).
 5. When `account_state.public` is `closed` (f-013), the task drafts nothing; in a test copy f-048's sending holds anything for a non-team member (f-011).
 6. On `booking_completed` for a booking with a lead (f-031), a follow-up draft for the assigned team member is added to the approval queue (f-049).
 
@@ -59,7 +59,7 @@ Server-only:
 |---|---|---|
 | `create_task` | f-023, f-051, product features, automation | 1.2 step 2 |
 | `register_event`, `fire_event` | Every feature with an event | 1.3 |
-| `reset_followup` | f-048 | 1.1 step 4 |
+| `reset_followup`, `start_followup` | f-048 | 1.1 step 4 |
 | `register_voice_question`, `register_voice_form("task", …)`, `register_briefing_line` (f-023) | At start-up | Registers the tasks-due and overdue-tasks questions, the task voice form and the user's overdue tasks in the briefing ([[[default:shared-features/shared-f-023/specification]]](C:/dev/project-library-global/shared-features/shared-f-023/specification.md) 1.4, 1.5, 1.7) |
 | `run_followups`, hourly; `send_task_reminders`, `run_automations`, every 15 minutes | Scheduled tasks | 1.1, 1.2, 1.4 |
 
@@ -70,7 +70,7 @@ Server-only:
 | `tasks` | Task screens, f-005 card | Task functions, `create_task` |
 | `automation_rules` | `fire_event`, `run_automations` | Rule functions |
 | `automation_runs` | `list_runs` | `fire_event`, `run_automations` |
-| `leads` (f-016): `next_action_at`, `followup_count`, `stage` | `run_followups` | `run_followups`, `reset_followup` |
+| `leads` (f-016): `next_action_at`, `followup_count`, `stage` | `run_followups` | `run_followups`, `reset_followup`, `start_followup` |
 | `config` (f-004): `followup_delay_hours`, `followup_max_attempts` | `run_followups` | — |
 
 ## 4. Integrations

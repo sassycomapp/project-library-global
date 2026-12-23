@@ -1,6 +1,6 @@
 ---
 title: "shared-f-047-scope"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-02fede03"
 ---
 # shared-f-047 — Scope
@@ -32,4 +32,4 @@ Lets the client's customers text the business's own mobile number and receive re
 
 ## Depends on
 
-- f-002 the Vault; f-003 setup wizard; f-004 settings; f-009 rate limits; f-016 contacts; f-021 tasks; f-048 enquiry handling; f-049 approval and the action queue; f-071 client exit.
+- f-002 the Vault; f-003 setup wizard; f-004 settings; f-009 rate limits; f-016 contacts; f-021 follow-ups; f-048 enquiry handling; f-049 approval and the action queue; f-071 client exit.

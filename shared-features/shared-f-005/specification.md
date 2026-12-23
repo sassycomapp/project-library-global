@@ -1,6 +1,6 @@
 ---
 title: "shared-f-005-specification"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-80220979"
 ---
 # shared-f-005 — Specification
@@ -54,6 +54,8 @@ The order of the table is the order on the dashboard. ✔: the product has the c
 | `overdue_invoices` | Invoices past due | f-032 | Open the overdue invoices | mb-2-subs, mb-3-cs, mb-4-ecom |
 | `high_unsubscribe` | A campaign whose unsubscribe rate in 7 days passed 2% | f-019 | Open the campaign | mb-2-subs, mb-3-cs, mb-4-ecom |
 | `failed_member_payments` | Membership payments failed and not recovered | f-051 | Open the members concerned | mb-2-subs |
+| `tax_country_mismatch` | Paid sales whose billing or shipping country differs from the confirmed one | f-033 | Open the sales concerned | mb-2-subs, mb-3-cs, mb-4-ecom |
+| `policy_values_changed` | Published policies whose filled-in values have changed | f-026 | Open the policies to review and publish again | All |
 
 1. A feature registers an alert with `register_alert(key, feature, check_fn)`. `refresh_alerts` runs at 02:00 by the business's time zone, from `hourly_run` (1.1 step 2); each check returns the records concerned, and the task writes or updates one open row per key in `dashboard_alerts`.
 2. An alert closes by itself when its check returns nothing; `dismiss_alert` closes it until its records change.

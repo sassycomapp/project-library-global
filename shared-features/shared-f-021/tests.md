@@ -1,6 +1,6 @@
 ---
 title: "shared-f-021-tests"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-0ea52a91"
 ---
 # shared-f-021 — Acceptance tests
@@ -28,3 +28,5 @@ Shared by every product that uses f-021. Rule numbers are those of `scope.md`; g
 | f-021-AT-17 | Runs of a rule | Open the rule's runs as the Owner, and as Staff | The Owner sees each run with its result; Staff are refused | 15 | SC |
 | f-021-AT-18 | A contact with tasks and runs | Erase the person (f-009) | The contact's tasks and runs are gone | 16 | SC |
 | f-021-AT-19 | The task and rule screens | Open them in the five languages | Every text is in that language | 17 | LG |
+| f-021-AT-20 | Signed in as Manager | Save a task with a title, assignee, due time and notes, and no contact or lead; complete it; reopen it | It saves and is listed as open; completing sets `completed_at` and lists it as completed; reopening clears `completed_at` | 6 | LG |
+| f-021-AT-21 | A product with every source of tasks | Create a task by hand, by an automation rule, by a feature's `create_task` and by voice | Four tasks, with `source` `manual`, `automation`, `system` and `voice` | 7 | IN |

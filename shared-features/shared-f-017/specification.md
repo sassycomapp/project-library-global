@@ -1,6 +1,6 @@
 ---
 title: "shared-f-017-specification"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-07340b6f"
 ---
 # shared-f-017 — Specification
@@ -26,7 +26,7 @@ Rule numbers are those of `scope.md`.
 2. `send_quote(quote_id)` gives a draft its number with f-004's `next_sequence("quote_sequence")`, sets `issue_date` (the business's local date) and `valid_until` (`issue_date` plus `quote_valid_days` unless set; refused with `validity_too_long` when more than 90 days after `issue_date`, the life of a Stripe Tax calculation), creates `accept_token` (32 random bytes, URL-safe), writes the PDF to the private bucket (`pdf_r2_key`), emails it with the link `/quote/{token}` (f-018), sets `sent`, moves a linked lead to `proposal_quote` when its stage is `new_enquiry`, `responded` or `meeting_booked`, and calls f-016's `add_contact_event` with type `quote`.
 3. `revise_quote(quote_id)` copies a sent quote into a new draft linked by `replaces_quote_id`; when the new quote is sent, the old one becomes `superseded`.
 4. The page `/quote/{token}` shows the quote laid out like its PDF, with the links to whichever of the client's Terms and Conditions and Privacy Policy is published (f-026 rule 7). It answers a superseded quote with "A newer quote has been sent", and an expired or unknown one without detail. Calls to it count against `ip:{address}` (f-009).
-5. `accept_quote(token)` runs in one transaction: when the quote is `sent` and not past `valid_until` by the business's local date, it sets `accepted` and `accepted_at`, creates the invoice from the quote's lines, tax and currency (f-032 `create_invoice_from_quote`), sets `invoice_id`, moves a linked lead to `won`, records the acceptance with the network address in the audit trail, and adds a timeline event; it then emails the invoice with its payment link and notifies the lead's assignee, or the Owner. When the quote is already `accepted`, it returns the same invoice and changes nothing.
+5. `accept_quote(token, acceptances)` runs in one transaction: it calls f-026 `record_acceptance`, and refuses with `acceptance_needed` when a policy is published and its box is not ticked; when the quote is `sent` and not past `valid_until` by the business's local date, it sets `accepted` and `accepted_at`, creates the invoice from the quote's lines, tax and currency (f-032 `create_invoice_from_quote`), sets `invoice_id`, moves a linked lead to `won`, records the acceptance with the network address in the audit trail, and adds a timeline event; it then emails the invoice with its payment link and notifies the lead's assignee, or the Owner. When the quote is already `accepted`, it returns the same invoice and changes nothing.
 6. `decline_quote(token, reason)` sets `declined`, notifies as above, and leaves the lead's stage unchanged.
 7. The portal's My Quotes lists the signed-in Customer's sent, accepted and declined quotes and calls the same functions; f-017 registers it at start-up with f-025 `register_portal_section`, with open quotes as its dashboard summary ([[[default:shared-features/shared-f-025/specification]]](C:/dev/project-library-global/shared-features/shared-f-025/specification.md) 1.2).
 8. The hourly task `expire_quotes`, run in UTC, sets `expired` on every `sent` quote whose `valid_until` is before the business's local date.
@@ -45,7 +45,7 @@ f-017 registers with f-009: `quotes` and `quote_items` (`keep` for 10 years when
 | `get_company` | Owner, Manager, Admin | `company_id` | Company and links | `not_allowed`, `not_found` |
 | `delete_company` | Owner, Manager | `company_id` | — | `not_allowed`, `has_links` |
 | `save_quote`, `send_quote`, `revise_quote` | Owner, Manager, Admin; Staff for own leads | Quote and lines | The quote | `not_allowed`, `not_draft`, `no_lines`, `tax_failed`, `validity_too_long` |
-| `accept_quote`, `decline_quote` | Anyone with the token; Customer in the portal | `token` | Invoice payment link, or — | `not_found`, `expired`, `superseded`, `rate_limited` |
+| `accept_quote`, `decline_quote` | Anyone with the token; Customer in the portal | `token`; for `accept_quote`, the acceptances | Invoice payment link, or — | `acceptance_needed`, `not_found`, `expired`, `superseded`, `rate_limited` |
 
 Server-only: `expire_quotes` (scheduled, hourly in UTC). At start-up f-017 registers the `quote_text` assist with f-022 `register_assist` on the quote editor ([[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md) 1.2), and the quote voice form and the lead-sources insight with f-023 `register_voice_form` and `register_insight` ([[[default:shared-features/shared-f-023/specification]]](C:/dev/project-library-global/shared-features/shared-f-023/specification.md) 1.5, 1.6).
 

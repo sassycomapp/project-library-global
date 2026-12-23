@@ -1,6 +1,6 @@
 ---
 title: "shared-f-009-specification"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-41c2bb6b"
 ---
 # shared-f-009 — Specification
@@ -12,7 +12,7 @@ Rule numbers are those of `scope.md`.
 ### 1.1 Rate limiting
 
 1. `check_rate(identifier, limit, window)` counts the attempt in `rate_limits` inside one transaction and raises `RateLimited` past the limit; the caller's message is "Too many attempts, try again in {minutes} minutes".
-2. Every server function's role decorator calls it with `user:{id}` (100 a minute); every unauthenticated function and HTTP endpoint with `ip:{address}` (10 a minute) (spec-security section 3).
+2. Every server function's role decorator calls it with `user:{id}` (100 a minute); every unauthenticated function and HTTP endpoint with `ip:{address}` (10 a minute) (spec-security section 3), except an endpoint whose feature sets a limit of its own, and an endpoint that has already checked its caller's token or signature.
 3. `clean_rate_limits` runs every hour and deletes rows whose `reset_time` has passed.
 
 ### 1.2 Events to Mgmt

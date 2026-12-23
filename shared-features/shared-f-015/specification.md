@@ -31,7 +31,7 @@ Rule numbers are those of `scope.md`.
 | f-018 email, f-043 to f-049 channels, reminders and campaigns | Not sent; recorded as skipped |
 | f-032 payments, f-042 shipping, calendar sync, social posting, outgoing webhooks | Not started |
 | Public website, shop, customer portal, feeds, sitemap | Left out |
-| f-022 AI answers to visitors and customers (webchat, voice, WhatsUp) | Left out of the context; the team's own AI assists use sample rows |
+| f-022 AI answers to visitors and customers (webchat, voice, WhatsApp) | Left out of the context; the team's own AI assists use sample rows |
 | f-008 data and exit exports, f-035 accounting export | Left out |
 | f-012 usage figures | Not counted |
 

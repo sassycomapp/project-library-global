@@ -1,6 +1,6 @@
 ---
 title: "shared-f-019-schema"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-fffe220f"
 ---
 # shared-f-019 — Schema
@@ -70,6 +70,7 @@ Each click on a link in a marketing email (rules 9 and 10).
 | `contact_id` | link → contacts | |
 | `url` | string | |
 | `clicked_at` | datetime | |
+| `created_at` | datetime | When the row was created |
 
 ## `campaign_metrics`
 Figures per campaign per day (rule 9).

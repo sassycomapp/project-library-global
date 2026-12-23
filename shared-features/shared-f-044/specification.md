@@ -1,6 +1,6 @@
 ---
 title: "shared-f-044-specification"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-7c74a872"
 ---
 # shared-f-044 — Specification
@@ -31,7 +31,7 @@ Rule numbers are those of `scope.md`.
 4. f-049 decides the reply:
    - allowed to send: the reply is stored `sent` and shown in the chat;
    - waiting for approval: the chat shows "A team member will reply shortly" in the window language; once approved, the reply is shown in the chat and, when the session has a contact with an email address or phone number, also sent by email (f-018) or SMS (f-047), unless the contact is `do_not_contact`.
-5. `GET /_/api/webchat/poll` (key, after) returns the new outbound messages. The page asks every 3 seconds while the window is open and the visitor active, every 15 seconds after 2 minutes without activity, and stops while the window is closed.
+5. `GET /_/api/webchat/poll` (key, after) returns the new outbound messages. The page asks every 3 seconds while the window is open and the visitor active, every 15 seconds after 2 minutes without activity, and stops while the window is closed. Its own limit is `check_rate("chat-poll:" + session id, 30, 1 minute)` (f-009).
 6. A session key unused for 30 days is refused; the next message starts a new conversation.
 
 ### 1.3 Contact details and follow-up (f-044.3)

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-012-schema"
-updated: "2026-12-17"
+updated: "2026-12-23"
 doc-id: "mb-440629ec"
 ---
 # shared-f-012 — Schema
@@ -18,6 +18,7 @@ Events waiting to reach Mgmt (scope rule 5).
 | `attempts` | number | |
 | `last_attempt_at` | datetime | |
 | `created_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
 
 A row is deleted when Mgmt accepts the event, or after 7 days.
 
