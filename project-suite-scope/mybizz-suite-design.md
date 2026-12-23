@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-design"
-updated: "2026-12-17"
+updated: "2026-12-23"
 doc-id: "mb-d1fbfa7e"
 ---
 # Mybizz Project Suite — Design
@@ -38,7 +38,7 @@ doc-id: "mb-d1fbfa7e"
    4. The four products are built, each from the global designs.
    5. A standards audit in the Projects-Global workspace checks each product against the global designs and the shared acceptance tests, and checks the four products against each other.
    6. `mb-5-mgmt`'s scope is adjusted from the audit findings, then `mb-5-mgmt` is built.
-4. **Every application builds from the global designs.** Each application builds every global feature it uses from that feature's one design in `project-library-global`, in its own App 1, in the form its concept states. No design or code passes from one application to another, or into the project template.
+4. **Every application builds from the global designs.** Each application builds every global feature it uses from that feature's one design in `project-library-global`, in its own App 1, in the form its concept states. No design or code passes from one application to another.
 5. **One home for every global change.** A build that finds a global design must change writes the change to `project-library-global` first (feature register, suite design, schema), as one change at a time, then applies it to its own application. Every other application takes the change at its next release. Once any client instance is live, schema changes are additive only (section 4).
 6. **Commits.** Each session leaves its repositories at a clean stopping point; David runs `commit-all.sh` only while no session is writing.
 

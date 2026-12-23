@@ -1,7 +1,7 @@
 ---
 title: "spec-nomenclature"
 doc-id: "mb-a3648afc"
-updated: "2026-12-18"
+updated: "2026-12-23"
 ---
 # Nomenclature and Naming Conventions
 
@@ -251,7 +251,6 @@ A form's screen requirement is one section of the `screens.md` of the feature th
 |---|---|
 | PDLF | `C:\pdlf\` |
 | Global library | `C:\dev\project-library-global\` |
-| Project template | `C:\dev\project-template\dev-(SLUG)\` |
 
 ### 2.3 Steps and modules
 

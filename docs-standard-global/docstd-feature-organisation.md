@@ -1,11 +1,11 @@
 ---
 title: "docstd-feature-organisation"
-updated: "2026-12-16"
+updated: "2026-12-23"
 doc-id: "mb-775965eb"
 ---
 # Feature Organisation — Standard
 
-Where every piece of feature information in the Mybizz project suite lives, how features are numbered, and how an agent finds the complete requirements of a feature. It applies to every project (`mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`, `mb-5-mgmt`), to `project-library-global` and to the project template.
+Where every piece of feature information in the Mybizz project suite lives, how features are numbered, and how an agent finds the complete requirements of a feature. It applies to every project (`mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`, `mb-5-mgmt`) and to `project-library-global`.
 
 ## 1. Rule
 

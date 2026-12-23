@@ -166,7 +166,7 @@ The table-change check therefore stays: additive changes only, never breaking on
 
 **Question:** `mb-3-cs`'s first PDLF run (Steps 3 and 11 to 22) was made before the feature organisation standard. Is it re-run from Step 12, or started again as a new run?
 
-**Recommended:** started again as a new run, when the build stage begins. A re-run never repeats Step 11, which must line the library up with the changed project template, and every step from 12 onwards would be rewritten in any case. The first run's material is retired to Git history in stage 1 of the scoping operation.
+**Recommended:** started again as a new run, when the build stage begins. A re-run never repeats Step 11, which must line the library up with the standard folder list, and every step from 12 onwards would be rewritten in any case. The first run's material is retired to Git history in stage 1 of the scoping operation.
 
 **Settles:** `mb-3-cs` in stage 1 of `planned-work/scoping-operation.md`; open issue 5 there.
 
