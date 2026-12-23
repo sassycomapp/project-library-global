@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-decisions"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-e350d0b2"
 ---
 # Mybizz Project Suite — Decisions of Intent
@@ -463,3 +463,23 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-014; f-022; `mb-5-mgmt` f-079.
 
 **Answer:** 2026-12-22. 50 pence a day.
+
+## 45. How the morning briefing starts
+
+**Question:** the specifications of 17 and 18 December offer the morning briefing in a pop-up, while the specification of 16 December and the WhatsUp screen play it as soon as WhatsUp opens. How does the briefing start?
+
+**Recommended:** a pop-up with Play briefing, Read briefing and Not now, so that the briefing never speaks aloud unexpectedly.
+
+**Settles:** f-023.34 and the WhatsUp screen.
+
+**Answer:** Agreed, 2026-12-22.
+
+## 46. Where WhatsUp runs
+
+**Question:** the specifications of 17 and 18 December run WhatsUp on a PC and a phone, while the specification of 16 December, the architecture reference and the WhatsUp screen describe a phone view only. Where does WhatsUp run?
+
+**Recommended:** on both a PC and a phone, because team members also work at a desk.
+
+**Settles:** f-023.1, f-023.2, f-023.3 and the WhatsUp screen.
+
+**Answer:** Agreed, 2026-12-22.

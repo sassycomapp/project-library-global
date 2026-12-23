@@ -1,0 +1,29 @@
+---
+title: "Workflow"
+doc-id: "mb-292e2ecf"
+updated: "2026-12-23"
+---
+# Workflow
+
+## Control Table
+
+|           |                                                                    |          |                                                                                                      |            |
+| --------- | ------------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------- | ---------- |
+| **Stage** |                                                                    | **Step** |                                                                                                      | **Status** |
+| 1         | Scope the four products.                                           |          |                                                                                                      | Done       |
+| 2         | Scope Mgmt (`mb-5-mgmt`).                                          |          |                                                                                                      | Done       |
+| 3         | Design every shared feature<br> once, and complete the one schema. |          |                                                                                                      | WIP        |
+|           |                                                                    | 1        | Scope the 49 shared features<br> (f-001 to f-049): marked done                                       | Done       |
+|           |                                                                    | 2        | Check every shared feature<br> against the done test: to do                                          | Done       |
+|           |                                                                    | 3        | Replace descriptions of shared<br> features in project documents with pointers (open issue 1): to do |            |
+|           |                                                                    | 4        | Confirm the one schema is<br> complete: to do                                                        |            |
+|           |                                                                    | 5        | Check the 32 project features<br> (f-050 to f-081) against the done test.                            |            |
+|           |                                                                    | 6        | Clear Mgmt descriptions from<br> global documents (open issue 10).                                   |            |
+|           |                                                                    | 7        | Check consistency across the<br> four products.                                                      |            |
+| 4         | Build the four products.                                           |          |                                                                                                      |            |
+| 5         | Audit the four products against<br> the shared designs.            |          |                                                                                                      |            |
+| 6         | Adjust Mgmt's scope, then build<br> Mgmt.                          |          |                                                                                                      |            |
+
+## Unresolved issues:
+
+1. The AI features have largely been left out

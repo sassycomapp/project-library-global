@@ -1,6 +1,6 @@
 ---
 title: "mybizz-feature-register"
-updated: "2026-12-19"
+updated: "2026-12-23"
 doc-id: "mb-f48ee3f7"
 
 ---
@@ -14,6 +14,7 @@ The single home of every feature's base number, name and folder, and of which pr
 - Empty: the project does not use it.
 - A feature split into parts shows its use on its parts' rows. The parts' content is in the parent's folder.
 - A project has a column here once it uses a feature.
+- ◆ after a number: the feature still has to be scoped. The symbol is removed when the feature is scoped.
 
 ## 1. Shared features
 
@@ -21,63 +22,141 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 
 ### Foundation
 
-| No.     | Feature                                                                                                  | Folder         | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
-| ------- | -------------------------------------------------------------------------------------------------------- | -------------- | -------- | --------- | ------- | --------- | --------- |
-| f-001   | Accounts, roles and sign-in: five roles, two-factor authentication for every account holder, audit trail | `shared-f-001` | ✔        | ✔         | ✔       | ✔         | A         |
-| f-002   | The Vault: encrypted store for the client's keys                                                         | `shared-f-002` | ✔        | ✔         | ✔       | ✔         | A         |
-| f-003   | Registration, onboarding and setup wizard                                                                | `shared-f-003` |          |           |         |           |           |
-| f-003.1 | Self-registration with the client reference number                                                       | `shared-f-003` | ✔        | ✔         | ✔       | ✔         |           |
-| f-003.2 | Guided setup wizard, resumable, with a help video on every step                                          | `shared-f-003` | ✔        | ✔         | ✔       | ✔         |           |
-| f-003.3 | Setup wizard steps for brand palette, domain and payment gateway                                         | `shared-f-003` |          | ✔         | ✔       | ✔         |           |
-| f-004   | Settings hub and business profile                                                                        | `shared-f-004` | ✔        | ✔         | ✔       | ✔         |           |
-| f-005   | Dashboard and analytics                                                                                  | `shared-f-005` | ✔        | ✔         | ✔       | A         |           |
-| f-006   | Ease of use, tooltips, help videos and language                                                          | `shared-f-006` | ✔        | ✔         | ✔       | ✔         | A         |
-| f-007   | Help button, support tickets and feedback                                                                | `shared-f-007` | ✔        | ✔         | ✔       | ✔         |           |
-| f-008   | Data, backups and history: 7 daily and 4 weekly backups in the client's R2 bucket; export and exit       | `shared-f-008` | ✔        | ✔         | ✔       | ✔         |           |
-| f-009   | Security and compliance                                                                                  | `shared-f-009` | ✔        | ✔         | ✔       | ✔         | ✔         |
-| f-010   | Design system: palettes, light and dark mode                                                             | `shared-f-010` | ✔        | ✔         | ✔       | ✔         | A         |
-| f-011   | Hosting, with the Enterprise plan for platform applications                                              | `shared-f-011` |          |           |         |           |           |
-| f-011.1 | Hosting on a shared Mybizz application server                                                            | `shared-f-011` | ✔        | ✔         | ✔       | ✔         |           |
-| f-011.2 | Enterprise hosting plan: a dedicated server                                                              | `shared-f-011` |          | ✔         | ✔       | ✔         |           |
-| f-012   | Mybizz management app (`mb-5-mgmt`) looks after the instance                                             | `shared-f-012` | ✔        | ✔         | ✔       | ✔         |           |
-| f-013   | Plan, billing and referrals                                                                              | `shared-f-013` |          |           |         |           |           |
-| f-013.1 | Monthly plan, with the Plan and billing tab                                                              | `shared-f-013` | ✔        | ✔         | ✔       | ✔         |           |
-| f-013.2 | Annual plan                                                                                              | `shared-f-013` |          | ✔         | ✔       | ✔         |           |
-| f-013.3 | Referrals and the referral kit                                                                           | `shared-f-013` |          | ✔         | ✔       | ✔         |           |
-| f-014   | Demo and trial                                                                                           | `shared-f-014` |          |           |         |           |           |
-| f-014.1 | Demo app with sample data (`demo-{product}.mybizz.live`)                                                 | `shared-f-014` |          | ✔         | ✔       | ✔         |           |
-| f-014.2 | Trial on Mybizz's own front desk at `mybizz.live`                                                        | `shared-f-014` | ✔        |           |         |           |           |
-| f-015   | Sample data                                                                                              | `shared-f-015` |          | ✔         | ✔       | ✔         |           |
+| No.       | Feature                                                                                                  | Folder         | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
+| --------- | -------------------------------------------------------------------------------------------------------- | -------------- | -------- | --------- | ------- | --------- | --------- |
+| f-001     | Accounts, roles and sign-in: five roles, two-factor authentication for every account holder, audit trail | `shared-f-001` | ✔        | ✔         | ✔       | ✔         | A         |
+| f-002     | The Vault: encrypted store for the client's keys                                                         | `shared-f-002` | ✔        | ✔         | ✔       | ✔         | A         |
+| f-003     | Registration, onboarding and setup wizard                                                                | `shared-f-003` |          |           |         |           |           |
+| f-003.1   | Self-registration with the client reference number                                                       | `shared-f-003` | ✔        | ✔         | ✔       | ✔         |           |
+| f-003.2   | Guided setup wizard, resumable, with a help video on every step                                          | `shared-f-003` | ✔        | ✔         | ✔       | ✔         |           |
+| f-003.3   | Setup wizard steps for brand palette, domain and payment gateway                                         | `shared-f-003` |          | ✔         | ✔       | ✔         |           |
+| f-004     | Settings hub and business profile                                                                        | `shared-f-004` | ✔        | ✔         | ✔       | ✔         |           |
+| f-005     | Dashboard and analytics                                                                                  | `shared-f-005` | ✔        | ✔         | ✔       | A         |           |
+| f-006     | Ease of use, tooltips, help videos and language                                                          | `shared-f-006` |          |           |         |           |           |
+| f-006.1 ◆ | Tooltips                                                                                                 | `shared-f-006` | ✔        | ✔         | ✔       | ✔         | A         |
+| f-006.2 ◆ | Tooltip switch                                                                                           | `shared-f-006` | ✔        | ✔         | ✔       | ✔         | A         |
+| f-006.3 ◆ | Help videos                                                                                              | `shared-f-006` | ✔        | ✔         | ✔       | ✔         | A         |
+| f-006.4 ◆ | App language                                                                                             | `shared-f-006` | ✔        | ✔         | ✔       | ✔         |           |
+| f-007     | Help button, support tickets and feedback                                                                | `shared-f-007` | ✔        | ✔         | ✔       | ✔         |           |
+| f-008     | Data, backups and history: 7 daily and 4 weekly backups in the client's R2 bucket; export and exit       | `shared-f-008` | ✔        | ✔         | ✔       | ✔         |           |
+| f-009     | Security and compliance                                                                                  | `shared-f-009` | ✔        | ✔         | ✔       | ✔         | ✔         |
+| f-010     | Design system: palettes, light and dark mode                                                             | `shared-f-010` | ✔        | ✔         | ✔       | ✔         | A         |
+| f-011     | Hosting, with the Enterprise plan for platform applications                                              | `shared-f-011` |          |           |         |           |           |
+| f-011.1   | Hosting on a shared Mybizz application server                                                            | `shared-f-011` | ✔        | ✔         | ✔       | ✔         |           |
+| f-011.2   | Enterprise hosting plan: a dedicated server                                                              | `shared-f-011` |          | ✔         | ✔       | ✔         |           |
+| f-012     | Mybizz management app (`mb-5-mgmt`) looks after the instance                                             | `shared-f-012` | ✔        | ✔         | ✔       | ✔         |           |
+| f-013     | Plan, billing and referrals                                                                              | `shared-f-013` |          |           |         |           |           |
+| f-013.1   | Monthly plan, with the Plan and billing tab                                                              | `shared-f-013` | ✔        | ✔         | ✔       | ✔         |           |
+| f-013.2   | Annual plan                                                                                              | `shared-f-013` |          | ✔         | ✔       | ✔         |           |
+| f-013.3   | Referrals and the referral kit                                                                           | `shared-f-013` |          | ✔         | ✔       | ✔         |           |
+| f-014     | Demo and trial                                                                                           | `shared-f-014` |          |           |         |           |           |
+| f-014.1   | Demo app with sample data (`demo-{product}.mybizz.live`)                                                 | `shared-f-014` |          | ✔         | ✔       | ✔         |           |
+| f-014.2   | Trial on Mybizz's own front desk at `mybizz.live`                                                        | `shared-f-014` | ✔        |           |         |           |           |
+| f-015     | Sample data                                                                                              | `shared-f-015` |          |           |         |           |           |
+| f-015.1 ◆ | Sample data                                                                                              | `shared-f-015` |          | ✔         | ✔       | ✔         |           |
+| f-015.2 ◆ | Sample data banner                                                                                       | `shared-f-015` |          | ✔         | ✔       | ✔         |           |
+| f-015.3 ◆ | Clear sample data                                                                                        | `shared-f-015` |          | ✔         | ✔       | ✔         |           |
 
 ### Customers and communication
 
-| No.     | Feature                                                                                                                | Folder         | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
-| ------- | ---------------------------------------------------------------------------------------------------------------------- | -------------- | -------- | --------- | ------- | --------- | --------- |
-| f-016   | CRM: contacts, leads and lead stages                                                                                   | `shared-f-016` | A        | ✔         | ✔       | ✔         |           |
-| f-017   | Sales pipeline, companies and quotes                                                                                   | `shared-f-017` |          | ✔         | ✔       | ✔         |           |
-| f-018   | Email on Amazon SES: forwarding mode and domain mailboxes with a team inbox                                            | `shared-f-018` |          |           |         |           |           |
-| f-018.1 | Email forwarding mode: enquiries forwarded to a unique inbound address                                                 | `shared-f-018` | ✔        | ✔         | ✔       | ✔         |           |
-| f-018.2 | Email sent from the client's verified domain through Amazon SES                                                        | `shared-f-018` | ✔        | ✔         | ✔       | ✔         | ✔         |
-| f-018.3 | Domain mailboxes with a team inbox                                                                                     | `shared-f-018` |          | ✔         | ✔       | ✔         |           |
-| f-019   | Marketing email: sequences and broadcasts                                                                              | `shared-f-019` |          | ✔         | ✔       | ✔         |           |
-| f-020   | Lead capture forms                                                                                                     | `shared-f-020` |          |           |         |           |           |
-| f-020.1 | Lead capture form, including one placed on the client's own website by one line of code                                | `shared-f-020` | ✔        | ✔         | ✔       | ✔         |           |
-| f-020.2 | Lead capture on the client's Mybizz website and landing pages                                                          | `shared-f-020` |          | ✔         | ✔       | ✔         |           |
-| f-021   | Tasks, follow-up and automation                                                                                        | `shared-f-021` |          |           |         |           |           |
-| f-021.1 | Automatic follow-up of a quiet conversation, stopping on reply, opt-out or the set number of attempts                  | `shared-f-021` | ✔        | ✔         | ✔       | ✔         |           |
-| f-021.2 | Tasks                                                                                                                  | `shared-f-021` |          | ✔         | ✔       | ✔         |           |
-| f-021.3 | Automation rules                                                                                                       | `shared-f-021` |          | ✔         | ✔       | ✔         |           |
-| f-022   | AI layer and assists: Mybizz's keys for platform applications, the client's own key for AI solutions                   | `shared-f-022` |          |           |         |           |           |
-| f-022.1 | AI layer and assists on Mybizz's keys                                                                                  | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
-| f-022.2 | AI on the client's own OpenRouter key, with a monthly spending ceiling                                                 | `shared-f-022` | ✔        |           |         |           |           |
-| f-023   | WhatsUp voice                                                                                                          | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
-| f-024   | Reviews and testimonials                                                                                               | `shared-f-024` |          | ✔         | ✔       | A         |           |
-| f-025   | Customer portal                                                                                                        | `shared-f-025` |          | ✔         | ✔       | ✔         |           |
-| f-026   | Clause Builder, legal acknowledgement and consent records                                                              | `shared-f-026` |          |           |         |           |           |
-| f-026.1 | Clause Builder: the client's own policies and clauses, with Mybizz's suggested clauses, on the instance's public pages | `shared-f-026` | ✔        | ✔         | ✔       | ✔         |           |
-| f-026.2 | Legal acknowledgement at onboarding                                                                                    | `shared-f-026` | ✔        | ✔         | ✔       | ✔         |           |
-| f-026.3 | Consent records                                                                                                        | `shared-f-026` | ✔        | ✔         | ✔       | ✔         |           |
-| f-026.4 | Cookie Policy and cookie banner                                                                                        | `shared-f-026` |          | ✔         | ✔       | ✔         |           |
+| No.        | Feature                                                                                                                | Folder         | mb-1-fda | mb-2-subs | mb-3-cs | mb-4-ecom | mb-5-mgmt |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------- | -------------- | -------- | --------- | ------- | --------- | --------- |
+| f-016      | CRM: contacts, leads and lead stages                                                                                   | `shared-f-016` | A        | ✔         | ✔       | ✔         |           |
+| f-017      | Sales pipeline, companies and quotes                                                                                   | `shared-f-017` |          | ✔         | ✔       | ✔         |           |
+| f-018      | Email on Amazon SES: forwarding mode and domain mailboxes with a team inbox                                            | `shared-f-018` |          |           |         |           |           |
+| f-018.1    | Email forwarding mode: enquiries forwarded to a unique inbound address                                                 | `shared-f-018` | ✔        | ✔         | ✔       | ✔         |           |
+| f-018.2    | Email sent from the client's verified domain through Amazon SES                                                        | `shared-f-018` | ✔        | ✔         | ✔       | ✔         | ✔         |
+| f-018.3    | Domain mailboxes with a team inbox                                                                                     | `shared-f-018` |          | ✔         | ✔       | ✔         |           |
+| f-019      | Marketing email: sequences and broadcasts                                                                              | `shared-f-019` |          | ✔         | ✔       | ✔         |           |
+| f-020      | Lead capture forms                                                                                                     | `shared-f-020` |          |           |         |           |           |
+| f-020.1    | Lead capture form, including one placed on the client's own website by one line of code                                | `shared-f-020` | ✔        | ✔         | ✔       | ✔         |           |
+| f-020.2    | Lead capture on the client's Mybizz website and landing pages                                                          | `shared-f-020` |          | ✔         | ✔       | ✔         |           |
+| f-021      | Tasks, follow-up and automation                                                                                        | `shared-f-021` |          |           |         |           |           |
+| f-021.1    | Automatic follow-up of a quiet conversation, stopping on reply, opt-out or the set number of attempts                  | `shared-f-021` | ✔        | ✔         | ✔       | ✔         |           |
+| f-021.2    | Tasks                                                                                                                  | `shared-f-021` |          | ✔         | ✔       | ✔         |           |
+| f-021.3    | Automation rules                                                                                                       | `shared-f-021` |          | ✔         | ✔       | ✔         |           |
+| f-022      | AI layer and assists: Mybizz's keys for platform applications, the client's own key for AI solutions                   | `shared-f-022` |          |           |         |           |           |
+| f-022.1    | AI on Mybizz's keys                                                                                                    | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.2    | AI on the client's own OpenRouter key, with a monthly spending ceiling                                                 | `shared-f-022` | ✔        |           |         |           |           |
+| f-022.3 ◆  | AI helper                                                                                                              | `shared-f-022` | ✔        | ✔         | ✔       | ✔         |           |
+| f-022.4 ◆  | Assist menu                                                                                                            | `shared-f-022` | ✔        | ✔         | ✔       | ✔         |           |
+| f-022.5 ◆  | Assist preselection                                                                                                    | `shared-f-022` | ✔        | ✔         | ✔       | ✔         |           |
+| f-022.6 ◆  | Copy result                                                                                                            | `shared-f-022` | ✔        | ✔         | ✔       | ✔         |           |
+| f-022.7 ◆  | Insert result                                                                                                          | `shared-f-022` | ✔        | ✔         | ✔       | ✔         |           |
+| f-022.8 ◆  | Bio/profile writer                                                                                                     | `shared-f-022` | ✔        | ✔         | ✔       | ✔         |           |
+| f-022.9 ◆  | Service description generator                                                                                          | `shared-f-022` | ✔        | ✔         | ✔       |           |           |
+| f-022.10 ◆ | FAQ generator                                                                                                          | `shared-f-022` | ✔        | ✔         | ✔       | ✔         |           |
+| f-022.11 ◆ | Quote generator                                                                                                        | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.12 ◆ | Blog post drafts                                                                                                       | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.13 ◆ | Email response suggestions                                                                                             | `shared-f-022` | ✔        | ✔         | ✔       | ✔         |           |
+| f-022.14 ◆ | Invoice message generator                                                                                              | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.15 ◆ | Terms and conditions plain language explainer                                                                          | `shared-f-022` | ✔        | ✔         | ✔       | ✔         |           |
+| f-022.16 ◆ | Customer sentiment summary                                                                                             | `shared-f-022` | ✔        | ✔         | ✔       | ✔         |           |
+| f-022.17 ◆ | Booking insights                                                                                                       | `shared-f-022` | ✔        | ✔         | ✔       |           |           |
+| f-022.18 ◆ | Availability insights                                                                                                  | `shared-f-022` | ✔        | ✔         | ✔       |           |           |
+| f-022.19 ◆ | Website text                                                                                                           | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.20 ◆ | Shorter text                                                                                                           | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.21 ◆ | Warmer text                                                                                                            | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.22 ◆ | Professional text                                                                                                      | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.23 ◆ | Text translation                                                                                                       | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.24 ◆ | First website text                                                                                                     | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.25 ◆ | Social captions                                                                                                        | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.26 ◆ | AI usage records                                                                                                       | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.27 ◆ | AI usage warning                                                                                                       | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.28 ◆ | AI usage limit                                                                                                         | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-022.29 ◆ | AI rate limit                                                                                                          | `shared-f-022` |          | ✔         | ✔       | ✔         |           |
+| f-023      | WhatsUp voice                                                                                                          | `shared-f-023` |          |           |         |           |           |
+| f-023.1 ◆  | WhatsUp                                                                                                                | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.2 ◆  | WhatsUp shortcut                                                                                                       | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.3 ◆  | WhatsUp sidebar button                                                                                                 | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.4 ◆  | Voice input                                                                                                            | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.5 ◆  | Spoken result                                                                                                          | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.6 ◆  | Voice tasks                                                                                                            | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.7 ◆  | Booking questions                                                                                                      | `shared-f-023` |          | ✔         | ✔       |           |           |
+| f-023.8 ◆  | Payment questions                                                                                                      | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.9 ◆  | Revenue questions                                                                                                      | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.10 ◆ | Invoice questions                                                                                                      | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.11 ◆ | Task questions                                                                                                         | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.12 ◆ | Customer questions                                                                                                     | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.13 ◆ | Open by voice                                                                                                          | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.14 ◆ | Voice booking form                                                                                                     | `shared-f-023` |          | ✔         | ✔       |           |           |
+| f-023.15 ◆ | Voice contact form                                                                                                     | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.16 ◆ | Voice invoice form                                                                                                     | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.17 ◆ | Voice task form                                                                                                        | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.18 ◆ | Voice quote form                                                                                                       | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.19 ◆ | Revenue by service                                                                                                     | `shared-f-023` |          | ✔         | ✔       |           |           |
+| f-023.20 ◆ | Revenue comparison                                                                                                     | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.21 ◆ | Cancellations by service                                                                                               | `shared-f-023` |          | ✔         | ✔       |           |           |
+| f-023.22 ◆ | Average booking value                                                                                                  | `shared-f-023` |          |           | ✔       |           |           |
+| f-023.23 ◆ | Top customers                                                                                                          | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.24 ◆ | Lapsed customers                                                                                                       | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.25 ◆ | Customer retention                                                                                                     | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.26 ◆ | Lead sources                                                                                                           | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.27 ◆ | Lead count                                                                                                             | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.28 ◆ | Campaign results                                                                                                       | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.29 ◆ | Blog post count                                                                                                        | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.30 ◆ | Revenue progress                                                                                                       | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.31 ◆ | Busiest days                                                                                                           | `shared-f-023` |          | ✔         | ✔       |           |           |
+| f-023.32 ◆ | Popular time slots                                                                                                     | `shared-f-023` |          | ✔         | ✔       |           |           |
+| f-023.33 ◆ | Availability advice                                                                                                    | `shared-f-023` |          | ✔         | ✔       |           |           |
+| f-023.34 ◆ | Morning briefing                                                                                                       | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.35 ◆ | Briefing bookings                                                                                                      | `shared-f-023` |          | ✔         | ✔       |           |           |
+| f-023.36 ◆ | Briefing invoices                                                                                                      | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.37 ◆ | Briefing tasks                                                                                                         | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.38 ◆ | Briefing leads                                                                                                         | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.39 ◆ | Briefing flagged items                                                                                                 | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.40 ◆ | Briefing switch                                                                                                        | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.41 ◆ | Follow-up questions                                                                                                    | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.42 ◆ | Natural-sounding voice                                                                                                 | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.43 ◆ | Backup voice                                                                                                           | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-023.44 ◆ | Answer switch                                                                                                          | `shared-f-023` |          | ✔         | ✔       | ✔         |           |
+| f-024      | Reviews and testimonials                                                                                               | `shared-f-024` |          | ✔         | ✔       | A         |           |
+| f-025      | Customer portal                                                                                                        | `shared-f-025` |          | ✔         | ✔       | ✔         |           |
+| f-026      | Clause Builder, legal acknowledgement and consent records                                                              | `shared-f-026` |          |           |         |           |           |
+| f-026.1    | Clause Builder: the client's own policies and clauses, with Mybizz's suggested clauses, on the instance's public pages | `shared-f-026` | ✔        | ✔         | ✔       | ✔         |           |
+| f-026.2    | Legal acknowledgement at onboarding                                                                                    | `shared-f-026` | ✔        | ✔         | ✔       | ✔         |           |
+| f-026.3    | Consent records                                                                                                        | `shared-f-026` | ✔        | ✔         | ✔       | ✔         |           |
+| f-026.4    | Cookie Policy and cookie banner                                                                                        | `shared-f-026` |          | ✔         | ✔       | ✔         |           |
 
 ### Public presence
 
