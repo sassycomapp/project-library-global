@@ -98,6 +98,7 @@ Server-only and endpoints:
 | `/_/api/email/unsubscribe` | Recipients | 1.4 step 3 |
 | `email_pause` | Mgmt | 1.4 step 4 |
 | `purge_trash_and_spam`, nightly | Scheduled task | 1.5 step 4 |
+| `retry_ses_events`, every 5 minutes | Scheduled task | Processes unprocessed SES rows of `webhook_log` |
 
 ## 3. Data flow
 

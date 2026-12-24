@@ -1,7 +1,7 @@
 ---
 title: "spec-accounting-implementation"
 doc-id: "mb-2f8dfea3"
-updated: "2026-12-19"
+updated: "2026-12-24"
 ---
 # Accounting Implementation (Specification)
 
@@ -115,8 +115,8 @@ Rows are immutable. A repeated ingestion of the same `(source, rate_date, curren
 
 | Column | Rule |
 |---|---|
-| `kind` | `payment`, `refund` or `chargeback` |
-| `method` | `stripe`, `direct_debit`, `bank_transfer` or `cash` |
+| `kind` | `payment`, `refund`, `chargeback` or `chargeback_reversal` |
+| `method` | `stripe`, `direct_debit`, `bank_transfer`, `cash` or `voucher` |
 | `status` | `pending`, `succeeded`, `awaiting_conversion` or `failed` |
 | `currency` | ISO 4217 customer currency |
 | `amount` | Minor-unit integer |
@@ -125,7 +125,8 @@ Rows are immutable. A repeated ingestion of the same `(source, rate_date, curren
 | `fee` | Minor-unit integer in `system_currency` |
 | `realised_fx_gain_loss` | Minor-unit integer in `system_currency` |
 | `invoice_id` | Reference to `invoice` |
-| `original_payment_id` | Set for a refund or chargeback |
+| `original_payment_id` | Set for a refund, chargeback or chargeback reversal |
+| `test_mode` | True when written while Stripe is in test mode (also on `invoice` and `credit_notes`) |
 | `gateway_reference` | Stripe identifier |
 | `balance_transaction_id` | Stripe balance transaction identifier |
 | `payout_id` | Stripe payout identifier |
@@ -212,7 +213,7 @@ All service modules are server-side. No form performs money arithmetic.
 
 1. Expand `latest_charge.balance_transaction` on `payment_intent.succeeded`, then record `system_amount`, `fee`, `actual_rate` and `balance_transaction_id`.
 2. Set `status = 'awaiting_conversion'` when the balance transaction currency differs from `system_currency`, until the actual conversion is entered.
-3. For an offline settlement, the Owner or Manager opens the issued invoice, records the method (`bank_transfer` or `cash`), settlement date, reference and actual `system_currency` amount, then the payment service writes the row, and updates the invoice status. The sale was recorded in Stripe Tax when the invoice was issued.
+3. For an offline settlement, the Owner, Manager or Admin opens the issued invoice, records the method (`bank_transfer` or `cash`), settlement date, reference and, where known, the actual `system_currency` amount (else `awaiting_conversion`), then the payment service writes the row, and updates the invoice status. The sale was recorded in Stripe Tax when the invoice was issued.
 4. Compute realised exchange gain or loss only at final settlement:
    - Payment: `settled_system_amount − (invoice_system_amount × payment_amount ÷ invoice_total_amount)`.
    - Refund or chargeback: `(original_payment_system_amount × refund_amount ÷ original_payment_amount) − refund_system_amount`.
@@ -225,14 +226,15 @@ All service modules are server-side. No form performs money arithmetic.
 1. Verify the Stripe signature header before reading the payload. Reject an invalid signature with HTTP 400 and write no ledger row.
 2. Deduplicate by `event.id` in `webhook_log` before processing.
 3. Log the payload to private R2 and return HTTP 200 immediately; process in a background task.
-4. Handle these events:
+4. Handle every event of [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) section 4.1. Those that write the books:
 
 | Event | Action |
 |---|---|
-| `checkout.session.completed`, `checkout.session.async_payment_succeeded` | Finalise the order or booking, issue the Paid Invoice |
+| `checkout.session.completed`, `checkout.session.async_payment_succeeded` | Finalise the order, booking or package, issue the Paid Invoice |
+| `invoice.paid` (Mybizz-Subs) | Record the period's charge and its payment |
 | `payment_intent.succeeded` | Expand the balance transaction; populate payment settlement fields |
 | `charge.refunded` | Record the refund row, issue the Credit Note; reverse the tax by API only for an application-recorded sale |
-| `charge.dispute.created` | Record the chargeback row and dispute fee |
+| `charge.dispute.created`, `charge.dispute.updated` | Keep the dispute row (f-036); record the chargeback row and dispute fee only when Stripe takes the funds |
 | `charge.dispute.closed` | Reinstate funds when won; finalise the chargeback and credit note when lost |
 | `payout.paid`, `payout.failed` | Stamp `payout_id` on settled payments for reconciliation |
 
@@ -249,7 +251,7 @@ All service modules are server-side. No form performs money arithmetic.
 ## 10. Onboarding and Settings
 
 1. Lock `tax_country`, `system_currency`, `rate_source` and `rate_timing` permanently when the Owner confirms onboarding.
-2. Require a connected Stripe account whose `settlement_currency` equals `system_currency` and whose Stripe Tax status is active before onboarding can exit. Ask whether the business is tax-registered in `tax_country`: when yes, require an active Stripe Tax registration for `tax_country`; when no, record the Owner's acknowledgement that no tax is charged until a registration is added ([[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md), section 7.4).
+2. Require a connected Stripe account whose `default_currency` equals `system_currency` and whose Stripe Tax status is active before onboarding can exit. Ask whether the business is tax-registered in `tax_country`: when yes, require an active Stripe Tax registration for `tax_country`; when no, record the Owner's acknowledgement that no tax is charged until a registration is added ([[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md), section 7.4).
 3. Display the ECB reference-rate notice to EU Clients where national notification is required.
 4. Keep the storefront display mode, commercial rounding and margin, business profile and per-service cancellation policy mutable under role control.
 
@@ -258,7 +260,7 @@ All service modules are server-side. No form performs money arithmetic.
 ## 11. Reports and Exports
 
 1. Provide in-app reports in `system_currency`: monthly Profit and Loss with a Realised Exchange Gains and Losses line, aged receivables, tax collected versus tax paid, and Customer statements.
-2. Provide one-click period exports for Xero, QuickBooks Online, Wave and canonical CSV. Carry the invoice `exchange_rate` and the payment `actual_rate`. Honour Wave's native invoice conversion convention in the Wave export.
+2. Provide one-click period exports for Xero, QuickBooks Online, Wave and canonical CSV. Each package file holds the columns of [[[default:shared-features/shared-f-035/specification]]](C:/dev/project-library-global/shared-features/shared-f-035/specification.md) section 1.4; the ledger CSV carries the invoice `exchange_rate` and the payment `actual_rate`. Honour Wave's native invoice conversion convention in the Wave export.
 3. Provide the canonical CSV as a full double-entry ledger extract.
 
 ---
@@ -277,7 +279,7 @@ Peppol Access Point transmission is deferred. Mybizz-Live's own subscription rev
 
 The accounting layer is built in App 1 and released through App 2 in four phases. Each phase starts when the one before it passes its checks.
 
-1. **Schema.** The common financial tables of section 2.2 are defined with no link from a common table to a trade table. Trade tables (`bookings`, `sales_orders`, `customer_packages`) link up to `invoice`, `payments` and `credit_notes`. `services` carries the cancellation policy columns. One schema migration is generated and verified for App 3 and App 4.
+1. **Schema.** The common financial tables of section 2.2 are defined with no link from a common table to a trade table. Trade tables (`bookings`, `sales_orders`) link up to `invoice`, `payments` and `credit_notes`. `services` carries the cancellation policy columns. One schema migration is generated and verified for App 3 and App 4.
 2. **Services.** The exchange-rate service (section 4, including the `PL` previous-working-day rule, cross-rate triangulation and the daily storefront price recalculation), the tax service (section 5), the invoice, Credit Note, document and refund services (section 6), and the payment service and webhook handlers (sections 7 and 8).
 3. **Screens and exports.** The onboarding and Settings controls (section 10), the offline-payment and `awaiting_conversion` settlement forms, cancellation dialogs, invoice and Credit Note viewers, and the exports and reports (section 11).
 4. **Verification and release.** The conformance tests of section 12, covering every rate-source date boundary (`GB`, `CA`, `EU`, `PL`, `US`), cross-rate precision, zero-decimal currency scaling, tax-inclusive checkout parity, balance-transaction settlement parity, partial refunds and Credit Notes. Then an independent security and schema-isolation review (role checks, object-access checks, no link from common to trade tables, no gateway other than Stripe, no custom tax tables). Then the App 2 release, the App 3 update and deployment to App 4 instances.

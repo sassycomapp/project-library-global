@@ -1,7 +1,7 @@
 ---
 title: "spec-nomenclature"
 doc-id: "mb-a3648afc"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Nomenclature and Naming Conventions
 
@@ -76,7 +76,7 @@ The parties, roles and every other term common to the Mybizz applications (clien
 | mybizz.live | Mybizz's web domain. |
 | `mybizz` | The generic name of every folder and repository that serves no single project, such as `data-mybizz-mgt`, `C:\mybizz`, `mybizz-os-docs` and `mybizz-scripts`. |
 | Markets | The United States, Canada, the United Kingdom and the European Union. |
-| Project | One of the four Mybizz projects, named by its slug: `mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`. Each project builds one Mybizz application that clients subscribe to. "Project" is the one term used for these four in every design, build and architecture document and discussion; "product" is not used for them. |
+| Project | One of the four Mybizz projects, named by its slug: `mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`. Each project builds one Mybizz application that clients subscribe to. "Project" is the term used for these four in design, build and architecture work; the feature register, the feature folders and the business documents call the applications products. |
 | Master template | `master_template`, the published dependency holding all server logic and forms for every client instance. |
 | The Vault | The encrypted store for a client's API keys and secrets. |
 | Client instance | One client's own Anvil App Server, in its own container on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service, running the release image. |

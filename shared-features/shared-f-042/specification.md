@@ -1,6 +1,6 @@
 ---
 title: "shared-f-042-specification"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-ee7b24cb"
 ---
 # shared-f-042 — Specification
@@ -51,7 +51,7 @@ Rule numbers are those of `scope.md`. The Easyship facts this design relies on a
 | `delivery_choices` | Anyone | Draft, address | Options with prices | `rate_limited`, `no_options` |
 | `buy_return_label` | Owner, Manager, Admin | Address, location, parcel | Label file and cost | `not_connected`, `easyship_error` |
 
-Server-only: `register_option_filter` (a product feature, at start-up), the webhook endpoint `/_/api/webhooks/easyship`, the task `check_tracking` (daily, 05:30 UTC).
+Server-only: `register_option_filter` (a product feature, at start-up), the webhook endpoint `/_/api/webhooks/easyship`, the tasks `check_tracking` (daily, 05:30 UTC) and `retry_easyship_events` (every 5 minutes: processes unprocessed Easyship rows of `webhook_log`).
 
 `delivery_choices` counts against f-009 `check_rate("rates:"+IP hash, 60, 1 hour)`.
 

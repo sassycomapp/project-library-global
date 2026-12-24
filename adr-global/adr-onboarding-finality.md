@@ -15,7 +15,7 @@ Ratified
 
 ## Decision
 1. **Onboarding Exit Gate:**
-   - A `Client` exits onboarding when the `Owner` has completed every step that shared-f-003 marks required for the application. In Mybizz-Subs, Mybizz-CS and Mybizz-Ecom these include `tax_country`, `system_currency`, `rate_source`, `rate_timing`, a connected Stripe account with `settlement_currency == system_currency` and active Stripe Tax. Mybizz-FDA takes no payments and has none of these.
+   - A `Client` exits onboarding when the `Owner` has completed every step that shared-f-003 marks required for the application. In Mybizz-Subs, Mybizz-CS and Mybizz-Ecom these include `tax_country`, `system_currency`, `rate_source`, `rate_timing`, a connected Stripe account with `default_currency == system_currency` and active Stripe Tax. Mybizz-FDA takes no payments and has none of these.
 2. **Permanently Immutable Onboarding Fields:**
    - Upon `Owner` confirmation during onboarding, the following fields lock permanently and cannot be altered in Settings or by `Mybizz-Live` support:
      - `tax_country` (`ISO 3166-1 alpha-2`: `GB`, `CA`, `US`, or an EU member state).
@@ -25,7 +25,7 @@ Ratified
    - Online payment gateway provider (`Stripe`) and tax engine (`Stripe Tax`) are mandatory and non-substitutable across all `App4` instances of Mybizz-Subs, Mybizz-CS and Mybizz-Ecom.
 3. **Mutable Settings Fields:**
    - All non-locked operational configuration remains editable in `App4` Settings after onboarding by authorized roles (`Owner` with fresh MFA for payment/tax credentials):
-     - Connected Stripe account API credentials / webhook secrets (restricted to accounts whose `settlement_currency` equals `system_currency`).
+     - Connected Stripe account API credentials / webhook secrets (restricted to accounts whose `default_currency` equals `system_currency`).
      - Storefront currency display mode (`system_currency` only, single nominated currency, or `Customer`-region currency) and commercial rounding/margin parameters.
      - Business profile details, branding, catalog pricing (`system_price`), and per-service cancellation policies.
 4. **Owner Data Rights & Retention Boundary:**

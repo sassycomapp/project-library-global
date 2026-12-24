@@ -6,7 +6,7 @@ doc-id: "mb-8c705cc6"
 
 # Stripe Config
 
-The single home of every Stripe setting, value and control in Mybizz-CS and Mybizz-Ecom. Every other document refers here for a value and never restates it. Mybizz Front Desk Assistant takes no payments and has no Stripe configuration.
+The single home of every Stripe setting, value and control in Mybizz-Subs, Mybizz-CS and Mybizz-Ecom. Every other document refers here for a value and never restates it. Mybizz Front Desk Assistant takes no payments and has no Stripe configuration.
 
 ## 1. Fixed platform settings
 
@@ -87,14 +87,14 @@ The `Owner` creates the key in the Stripe Dashboard with exactly these permissio
 
 | Event | Action |
 |---|---|
-| `checkout.session.completed`, `checkout.session.async_payment_succeeded` | Finalise the booking, order or package; issue the Paid Invoice; mark a paid invoice paid |
-| `checkout.session.async_payment_failed`, `checkout.session.expired` | Release held stock; mark the payment failed or the session expired |
+| `checkout.session.completed`, `checkout.session.async_payment_succeeded` | Finalise the booking, order or package; issue the Paid Invoice; mark a paid invoice paid; Mybizz-Subs: set the membership's status (f-051 specification 1.1) |
+| `checkout.session.async_payment_failed`, `checkout.session.expired` | Release held stock; mark the payment failed or the session expired; Mybizz-Subs: a failed Direct Debit first payment makes the membership `past_due` |
 | `payment_intent.succeeded` | Expand `latest_charge.balance_transaction`; record `system_amount`, `fee`, `actual_rate`; status `awaiting_conversion` when the balance is not in the system currency |
 | `payment_intent.payment_failed` | Record the failure |
 | `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted` | Mybizz-Subs: update the membership's status and period; write a `membership_events` row |
 | `invoice.paid`, `invoice.payment_failed`, `invoice.payment_action_required` | Mybizz-Subs: record the period's charge in `membership_charges` and the payment in the books; on failure, mark the membership `past_due` and send the card-update link; on action required, send the link to complete the payment |
-| `charge.refunded` | Record the refund, issue a Credit Note, reverse the tax where the sale was recorded by the Stripe Tax API |
-| `charge.dispute.created` | Record the chargeback and dispute fee; alert the `Owner` with the evidence deadline |
+| `charge.refunded` | Record the refund, issue a Credit Note only for a refund made outside Mybizz, reverse the tax where the sale was recorded by the Stripe Tax API |
+| `charge.dispute.created` | Create the dispute row and alert the `Owner` and `Manager`s with the evidence deadline (f-036); record the chargeback and dispute fee only when Stripe takes the funds |
 | `charge.dispute.updated` | Refresh the dispute's status and deadline (f-036) |
 | `charge.dispute.closed` | Won: record the reinstated funds. Lost: finalise the chargeback, issue a Credit Note, reverse the tax |
 | `radar.early_fraud_warning.created` | Record the warning (f-036); email the `Owner` and `Manager`s and raise the alert; no money moves |
@@ -131,7 +131,7 @@ Online and counter card payment is available only while every condition holds. A
 
 | Item type | Default code | Stripe name |
 |---|---|---|
-| `service` | `txcd_20030000` | General - Services |
+| `service`, `package` | `txcd_20030000` | General - Services |
 | `physical` | `txcd_99999999` | General - Tangible Goods |
 | `digital` | `txcd_10000000` | General - Electronically Supplied Services |
 | `shipping` | `txcd_92010001` | Shipping (f-042) |
@@ -143,7 +143,7 @@ The `Client` may set a more specific Stripe code per item ([[[default:shared-fea
 | Line | Tax location |
 |---|---|
 | `physical`, handed over at the counter or collected | Performance location: the `Client` address where the goods are taken |
-| `physical`, shipped (Mybizz-Ecom) | `Customer` ship-to address |
+| `physical`, shipped (Mybizz-Ecom, Mybizz-Subs) | `Customer` ship-to address |
 | `service`, meeting type `at_business` | Performance location: the `Client`'s business address |
 | `service`, other meeting types or no appointment | `Customer` billing address |
 | `digital` | `Customer` billing address |
@@ -158,6 +158,7 @@ A performance location is passed only where the line's tax code permits one.
 | Mybizz-Subs membership charge by Stripe Billing | Stripe Billing itself, with automatic tax |
 | Invoice issued before payment (cash, bank transfer, later card) | `App4`: Tax Calculation and Tax Transaction at invoice issue; a later Checkout payment of that invoice has automatic tax off |
 | Credit Note against an `App4`-recorded sale | `App4`: Tax Transaction reversal |
+| Sale part-paid by a gift card | `App4`: Tax Calculation and Tax Transaction; Checkout automatic tax off |
 
 ### 7.4 Onboarding tax question
 
@@ -183,7 +184,7 @@ Role: `Owner` only. Every action marked with a second factor asks for a fresh au
 |---|---|---|---|---|---|
 | Connection status | Read-only status | Section 6 | Not connected | Always shown | Shows Ready, Action needed or Not connected, with the failed condition's notice |
 | Account details | Read-only list | Section 5 | Empty | Key entered | Shows account ID, country, default currency, charges and payouts enabled, outstanding requirements |
-| Enter or replace key | Action button | `Owner` input in the Vault | None | Always | Opens the Vault at the Stripe entry of the current mode (authenticator code on every Vault open); on return, checks prefix and mode, creates the webhook endpoint and refreshes status |
+| Enter or replace key | Action button | `Owner` input in the Vault | None | Always | Opens the Vault at the Stripe entry of the current mode, or at a mode switch of the mode switched to (authenticator code on every Vault open); on return, checks prefix and mode, creates the webhook endpoint and refreshes status |
 | Publishable key | Text field | `Owner` input | Empty | Always | Saved to `payment_config` |
 | Re-check now | Action button | Stripe API | None | Key entered | Refreshes section 5 |
 | Open Stripe Dashboard | Link | Fixed `https://dashboard.stripe.com` | None | Always | Opens Stripe in a new tab |

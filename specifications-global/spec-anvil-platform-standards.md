@@ -20,7 +20,7 @@ values, keys, or data.
 ## 2. Server Function Pattern
 
 Every server function should:
-- Return the data itself (a row, a list of dicts, a value) and raise an exception on failure, as Anvil's `data-models` and `server-code` skills do. The global client-side error handler (section 15) shows a raised error plainly. HTTP endpoints return HTTP status codes.
+- Return the data itself (a row, a list of dicts, a value) and raise an exception on failure, as Anvil's `data-models` and `server-code` skills do. The global client-side error handler (section 15) logs a raised error and shows a plain translated message. A refusal for a missing sign-in, role or permission raises `not_allowed` (f-001 specification 1.5). HTTP endpoints return HTTP status codes.
 - Have a docstring with Args, Returns, Raises.
 - Have type hints on all public functions.
 - Log via `logging.getLogger(__name__)` — never `print` in server code.
@@ -166,7 +166,7 @@ Register one global handler rather than relying solely on per-call `try/except`:
 ```python
 def global_error_handler(err):
     anvil.server.call('log_error_to_server', repr(err))
-    alert("An unexpected error occurred. Please try again.", title="System Error")
+    alert(t("error.unexpected"), title=t("error.title"))
 
 anvil.set_default_error_handling(global_error_handler)
 ```
@@ -175,7 +175,8 @@ anvil.set_default_error_handling(global_error_handler)
 
 | Element | Convention | Example |
 |---|---|---|
-| Folders | PascalCase | `ServerAuth`, `ContactListForm` |
+| Form folders | PascalCase | `ContactListForm` |
+| Package folders | lowercase; server packages `server_` | `bookings`, `server_bookings` |
 | Files | lowercase_with_underscores | `contact_service.py` |
 | Server modules | `{purpose}_service.py` | `booking_service.py` |
 | Integration modules | `{purpose}_integration.py` | `stripe_integration.py` |
@@ -194,13 +195,13 @@ the known constraints as a structured catalog with ADR back-references:
 
 | Constraint | Description | ADR |
 |---|---|---|
-| Skulpt client runtime | Client-side Python is Skulpt, not CPython — no native Python libraries | design-rules |
+| Skulpt client runtime | Client-side Python is Skulpt, not CPython — no native Python libraries | anvil-platform-constraints |
 | No native URL routing | Public website pages use the Anvil Routing dependency (`3PIDO5P3H4VPEMPL`); signed-in navigation uses lambda/Link/`open_form` | navigation-lambda-link-open-form |
 | Lazy-loaded Data Tables | Tables load progressively; no eager bulk queries | data-access-patterns |
 | Server call latency | Every `anvil.server.call()` is a network round-trip of 100–500 ms; user-facing flows keep calls few and batch where possible | form-architecture-and-state |
 | No WebSocket push | Real-time is polling, not push | real-time-and-background-tasks |
 | No complex aggregations | Data Tables have no GROUP BY / aggregate query support | data-access-patterns |
-| Designer-first forms | Anvil Designer work precedes code work for any given form | design-rules |
+| Designer-first forms | Anvil Designer work precedes code work for any given form | ui-customization-approach |
 
 Before any design decision, run this checklist. If a decision conflicts with a constraint,
 it must be justified and documented as an ADR.
@@ -213,7 +214,7 @@ functions only.
 
 **Why server-side only:** Anvil's Skulpt client runtime cannot reliably handle timezone logic.
 Server modules use `pytz` and standard Python `datetime` to convert, format, and return
-localized display strings. Client code receives pre-formatted strings, never raw datetimes
+localized display strings. Client code receives pre-formatted strings, never UTC datetimes
 to convert.
 
 ## 19. Globals Contract Pattern
@@ -281,7 +282,7 @@ not all Python 3 standard library modules behave identically.
 | `re` module | Subtle bugs and gaps vs. CPython regex | Use server-side for complex regex |
 | `json` module | Minor differences in edge cases | Use server-side for critical JSON processing |
 | `datetime` | Arithmetic and timezone handling quirks | All date logic lives in server modules |
-| Currency formatting | Client-side formatting unreliable | All money display goes through server functions |
+| Currency formatting | Client-side formatting unreliable | All money is formatted through `formats.py` (spec-translation section 4) |
 | Number formatting | Locale-specific formatting gaps | Server-side formatting for all financial display |
 
 **Rule of thumb:** anything touching money or dates lives in server modules only.
@@ -301,8 +302,9 @@ Anvil IDE.
 `BlobMedia` stored directly in Data Tables has row size limits that aren't always
 obvious — large file uploads may silently fail or degrade performance.
 
-**Rule:** store file references (URLs) in Data Tables, not file contents. Use external
-storage for large media.
+**Rule:** website images, order briefs and deliveries, and return photos are held in `files.file`;
+digital products sold are held in the client's storage and referenced by `files.path`
+(authoritative-schema, `files`).
 
 ## 25. Persistent Server Requirement
 

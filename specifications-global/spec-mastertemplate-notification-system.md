@@ -1,12 +1,12 @@
 ---
 title: "spec-mastertemplate-notification-system"
 doc-id: "mb-387d1b6b"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # `mastertemplate-notification-system` Spec — Notification Engine for Client Instances
 
 **Status:** Accepted
-**Lives in:** `master_template`, inherited by every `[client-name]-cs` instance via the standing dependency
+**Lives in:** `master_template`, inherited by every client instance via the standing dependency
 **Depends on:** [[[default:adr-global/adr-client-instance-architecture|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) ADR (Data Tables resolve per-instance; server modules and forms live only in `master_template`)
 **Companion document:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-077/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-077/specification.md) (the platform-tier sender, see §7)
 
@@ -65,7 +65,7 @@ Client's own server logic (master_template)          mb-5-mgmt (Mgmt, future)
 │   dispatch_notification()  [Background Task]                     │
 │      ├─ checks user_preferences (channel/type/quiet hours/cap)    │
 │      ├─ in-app: nothing further needed, row already visible       │
-│      └─ email: calls anvil.email or external provider             │
+│      └─ email: calls send_email (f-018)                      │
 │              │                                                    │
 │              ▼                                                    │
 │   delivery_logs table (audit trail, per instance)                │
@@ -98,6 +98,7 @@ All tables are Anvil Data Tables, defined in `blank_client_template` (App 3), so
 | `created_at` | Date/Time | Default now |
 | `expires_at` | Date/Time | Nullable |
 | `idempotency_key` | Text, indexed | See §5.5 |
+| `updated_at` | Date/Time | When the row was last changed |
 
 ### 5.2 `user_preferences`
 
@@ -110,6 +111,8 @@ All tables are Anvil Data Tables, defined in `blank_client_template` (App 3), so
 | `quiet_from` | Text (HH:MM) | Nullable |
 | `quiet_to` | Text (HH:MM) | Nullable |
 | `freq_cap` | Number | Max sends/day for this channel+type; `None` = unlimited |
+| `created_at` | Date/Time | Default now |
+| `updated_at` | Date/Time | When the row was last changed |
 
 Composite uniqueness on (`user_id`, `channel`, `type`) enforced in application code — Anvil Data Tables do not enforce composite unique constraints natively.
 
@@ -117,12 +120,13 @@ Composite uniqueness on (`user_id`, `channel`, `type`) enforced in application c
 
 | Column | Type | Notes |
 |---|---|---|
-| `notification` | Link to `notifications` row | |
+| `notification_id` | Link to `notifications` row | |
 | `channel` | Text | `inapp` \| `email` |
 | `status` | Text | `pending` \| `sent` \| `delivered` \| `failed` |
 | `attempts` | Number | Default 0 |
 | `error` | Text | Nullable |
 | `created_at` | Date/Time | Default now |
+| `updated_at` | Date/Time | When the row was last changed |
 
 ### 5.4 What was dropped from the source design, and why
 
@@ -136,54 +140,61 @@ Composite uniqueness on (`user_id`, `channel`, `type`) enforced in application c
 
 ### 5.5 Idempotency
 
-Before writing a notification, compute `idempotency_key = sha256(user_id + type + data.get('event_id', ''))`. The check for an existing `notifications` row with that key and the insert run together inside one `@tables.in_transaction` function, so two identical sends at the same moment leave exactly one row; Anvil retries a conflicting transaction. This replaces the source design's Redis-backed 24h-TTL key store with a direct Data Table check — correct behavior, no external dependency, acceptable at this platform's write volume.
+Before writing a notification, compute `idempotency_key = sha256(user_id + type + data['event_id'])` when `data` holds an `event_id`; a notification without one has an empty key and is never treated as a duplicate. The check for an existing `notifications` row with that key and the insert run together inside one `@tables.in_transaction` function, so two identical sends at the same moment leave exactly one row; Anvil retries a conflicting transaction. This replaces the source design's Redis-backed 24h-TTL key store with a direct Data Table check — correct behavior, no external dependency, acceptable at this platform's write volume.
 
 ---
 
 ## 6. Server API (`master_template` server modules)
 
+Every callable carries `@require_role` for the five roles and acts only on the signed-in user's own rows.
+
 ```python
-@anvil.server.callable
+# server-only: never callable from the browser
 def send_notification(user_id, type, priority, title, body, data=None, channels=('inapp',)):
     """Called by a client's own server-side logic (source='client').
     Checks idempotency and writes the notification in one transaction (§5.5),
     then launches dispatch_notification as a Background Task."""
 
-def receive_platform_notification(data):
+def receive_platform_notification(id, texts, audience, link, expires_at):
     """Registered as the management action push_notification
     (register_management_action, shared-f-012), which checks the instance's
-    bearer token. data holds id, texts (title and body per language),
+    bearer token. The arguments are id, texts (title and body per language),
     audience ('owners', or one user's email), link and expires_at. One
     notification with source='platform' is written for each recipient, in that
     user's language: every Owner, or the named user (the Owners when no user
-    has that email). event_id is the message id, so the idempotency of §5.5
+    has that email). event_id is `id`, so the idempotency of §5.5
     applies. A platform notification is written with priority
     'transactional'; it is in-app only and user preferences do not hide it."""
 
 @anvil.server.callable
+@require_role('owner', 'manager', 'admin', 'staff', 'customer')
 def get_notifications(cursor=None, limit=20):
     """Cursor-based pagination — WHERE created_at < cursor ORDER BY created_at
     DESC LIMIT :limit. Matches the source design's pagination fix (no offset
     pagination) exactly; the bug it prevents is not scale-dependent."""
 
 @anvil.server.callable
-def get_unread_count(user_id):
+@require_role('owner', 'manager', 'admin', 'staff', 'customer')
+def get_unread_count():
     """Backs the bell badge. A direct count query — at this platform's per-user
     notification volume, this does not need the source design's Redis
     INCR/DEL pattern."""
 
 @anvil.server.callable
+@require_role('owner', 'manager', 'admin', 'staff', 'customer')
 def mark_read(notification_id): ...
 
 @anvil.server.callable
-def mark_all_read(user_id): ...
+@require_role('owner', 'manager', 'admin', 'staff', 'customer')
+def mark_all_read(): ...
 
 @anvil.server.callable
-def update_preferences(user_id, channel, type, enabled, quiet_from=None, quiet_to=None, freq_cap=None):
+@require_role('owner', 'manager', 'admin', 'staff', 'customer')
+def update_preferences(channel, type, enabled, quiet_from=None, quiet_to=None, freq_cap=None):
     """Upserts a user_preferences row."""
 ```
 
-### Background / Scheduled Tasks
+### Background Tasks
 
 ```python
 @anvil.server.background_task
@@ -194,12 +205,6 @@ def dispatch_notification(notification_id):
     being trusted client-side. Writes one delivery_logs row per channel
     attempted. Client instances run on the Anvil App Server, where
     background tasks have no runtime cap (§9.1)."""
-
-@anvil.server.background_task  # run by a Scheduled Task
-def process_scheduled_notifications():
-    """For future-dated sends: polls for notifications whose send_at has
-    arrived and dispatches them. Run by Anvil's Scheduled Tasks, defined
-    in App 3 (§9.1)."""
 ```
 
 ---
@@ -215,7 +220,7 @@ This engine does not call out to `mb-5-mgmt` — it only exposes `receive_platfo
 Anvil components map onto the source design's five frontend components closely enough to reuse the same names.
 
 ### 8.1 Bell Icon + Badge
-- A `Link` or `Button` component styled as an icon, with a `Label` overlay bound to `get_unread_count()`.
+- An `IconButton` with a `Badge` showing `get_unread_count()`.
 - Refreshed on a `Timer` component (see §8.5), and on `form_show` of any form containing the bell.
 - Click opens the notification feed panel/form.
 
@@ -224,12 +229,12 @@ Anvil components map onto the source design's five frontend components closely e
 - "Load more" button at the bottom calls `get_notifications` again with the last-seen `created_at` as cursor — no infinite-scroll library needed at this data volume; a manual "Load more" is sufficient and simpler to build correctly.
 
 ### 8.3 Toast / Alert
-- Anvil already provides a native equivalent: `anvil.Notification(title, message, style=...).show()`. No custom component needed — this is a direct, better-than-source-design fit, since Anvil's built-in `Notification` already handles stacking and auto-dismiss.
+- Anvil already provides a native equivalent: the theme's Snackbar, `m3.Snackbar(message).show()`. No custom component is needed.
 - Suppress toasts for `priority == 'marketing'`, matching the source design's rule — only `transactional` and `social` priority notifications toast; everything else appears in the feed only.
 
 ### 8.4 Preferences Center
-- A settings `Form` listing each (`channel`, `type`) pair as a `CheckBox`, plus `TextBox` fields for quiet hours.
-- Optimistic update: flip the UI state immediately on toggle, call `update_preferences` in the background, revert the toggle and show an error `Notification` on failure — same pattern as the source design's rollback logic.
+- A settings `Form` listing each (`channel`, `type`) pair as a `Checkbox`, plus `TextBox` fields for quiet hours.
+- Optimistic update: flip the UI state immediately on toggle, call `update_preferences` in the background, revert the toggle and show an error Snackbar on failure — same pattern as the source design's rollback logic.
 
 ### 8.5 "Real-time" via Polling
 - A `Timer` component (interval: 30–60s, tunable) on any form with a bell icon calls `get_unread_count()` and refreshes the badge.

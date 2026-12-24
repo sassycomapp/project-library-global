@@ -82,7 +82,7 @@ Each invoice, credit note and payment written while Stripe is connected in test 
 | `save_bank_details` | Owner (fresh second factor) | Bank details | — | `invalid`, `fresh_second_factor_needed` |
 | `connect_stripe`, `refresh_stripe_status`, `switch_mode`, `disconnect_stripe` | Owner (fresh second factor, except `refresh_stripe_status`) | Key, mode | Status | Notices N-02 to N-09 |
 
-Server-only: `start_checkout`, `register_checkout_handler`, `record_voucher_payment`, `register_voucher`, `create_invoice_from_quote`, `issue_paid_invoice`, `issue_balance_invoice`, `payments_for_contacts`, the webhook endpoint `/_/api/webhooks/stripe`, the tasks `mark_overdue_invoices` (hourly, once per local date) and `refresh_stripe_status` (daily).
+Server-only: `start_checkout`, `register_checkout_handler`, `record_voucher_payment`, `register_voucher`, `create_invoice_from_quote`, `issue_paid_invoice`, `issue_balance_invoice`, `payments_for_contacts`, the webhook endpoint `/_/api/webhooks/stripe`, the tasks `mark_overdue_invoices` (hourly, once per local date), `refresh_stripe_status` (daily) and `retry_stripe_events` (every 5 minutes: processes unprocessed Stripe rows of `webhook_log`).
 
 ## 3. Data flow
 

@@ -39,7 +39,7 @@ How, where and when the Stripe implementation works in Mybizz-CS, Mybizz-Subs an
 
 ### 2.2 Schema additions required
 
-These columns join the authoritative schema ([[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md)). Each is derived from Stripe unless marked.
+These columns are defined in the `schema.md` of f-032 ([[[default:shared-features/shared-f-032/schema]]](C:/dev/project-library-global/shared-features/shared-f-032/schema.md)) and f-004 ([[[default:shared-features/shared-f-004/schema]]](C:/dev/project-library-global/shared-features/shared-f-004/schema.md)). Each is derived from Stripe unless marked.
 
 | Table | Column | Type | Notes |
 |---|---|---|---|
@@ -94,7 +94,7 @@ These columns join the authoritative schema ([[[default:docs-platform/authoritat
 
 1. Plan on sale: server creates the plan's Product and Price in Stripe (`POST /v1/products`, `POST /v1/prices` with the plan's interval, `tax_behavior` and tax code); a price change creates a new Price.
 2. Joining: server creates a Checkout Session in subscription mode with automatic tax on, card and, where the plan allows it, the Direct Debit method of the `Client`'s country (Bacs, SEPA, ACH or pre-authorised debit); a free first period is `trial_end`, and a reduced first period is a Subscription Schedule created after Checkout.
-3. `customer.subscription.created` and `invoice.paid`: the membership becomes `active`; the charge is written to `membership_charges` with Stripe's invoice number, and the payment to `payments`. Stripe Billing has recorded the tax.
+3. `checkout.session.completed` sets the membership's status ([[[mb-2-subs-project-library:features/mb-2-subs-f-051/specification]]](C:/dev/dev-mb-2-subs/mb-2-subs-project-library/features/mb-2-subs-f-051/specification.md) section 1.1 step 4). On `invoice.paid` the charge is written to `membership_charges` with Stripe's invoice number, and the payment to `payments`. Stripe Billing has recorded the tax.
 4. `invoice.payment_failed`: the membership becomes `past_due` and the member receives the card-update link; Stripe retries the payment.
 5. Card updates and Direct Debit changes: the member uses the Stripe customer portal, opened from the Mybizz customer portal (`POST /v1/billing_portal/sessions`), configured for payment methods and invoice history only. Cancellation and plan changes are made in the Mybizz customer portal, which sets the subscription's `cancel_at` from the plan's notice and minimum term.
 6. `customer.subscription.updated` and `customer.subscription.deleted`: the membership's plan, period or status follows, with a `membership_events` row.
@@ -115,8 +115,9 @@ These columns join the authoritative schema ([[[default:docs-platform/authoritat
 ### 3.8 Mode switch
 
 1. `Owner` switches Test → Live with a fresh second factor.
-2. Live key present and A-1 to A-7 pass in live mode; otherwise the switch is refused with the notice.
-3. Live webhook endpoint created if absent. Test records stay marked test and never enter live accounting.
+2. `Owner` enters the live restricted key and the live publishable key; the key is checked as 3.1 steps 2 and 3, and the live webhook endpoint is created if absent.
+3. A-1 to A-7 pass in live mode; otherwise the switch is refused with the notice. Test records stay marked test and never enter live accounting.
+4. A switch from Live to Test follows the same steps with the test keys.
 
 ### 3.9 Key rotation and disconnect
 
@@ -176,9 +177,9 @@ Each application that takes payments builds this in its own App 1, from this des
 | Tax settings must be active | [[[default:adr-global/adr-stripe-direct-client-account-without-connect]]](C:/dev/project-library-global/adr-global/adr-stripe-direct-client-account-without-connect.md) | FR-04 | 6 A-5 | R-05 | N-07 | T-06 |
 | Webhooks per instance | [[[default:adr-global/adr-stripe-official-python-library-not-anvil-stripe-service]]](C:/dev/project-library-global/adr-global/adr-stripe-official-python-library-not-anvil-stripe-service.md) | FR-06 | 4 | R-07 | N-08 | T-11 to T-14 |
 | Services are not digital | [[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md) | FR-07 | 7.1 | R-08 | N-12 | T-15, T-16 |
-| Tax location of goods taken in person | [[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md) | FR-08 | 7.2 | R-08 | — | T-20, T-22 |
+| Tax location of goods taken in person | [[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md) | FR-08 | 7.2 | R-08 | — | T-17, T-20 |
 | Offline sales in Stripe Tax | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) | FR-09 | 7.3 | R-09 | — | T-18, T-19 |
 | Tap to Pay needs a native app | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) | FR-10 | 8 | R-10 | — | T-20 to T-24 |
-| Stripe bank transfers differ by zone | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) | FR-11 | 1 | R-10 | — | T-19 |
+| Stripe bank transfers differ by zone | [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) | FR-11 | 1 | R-10 | — | T-18 |
 | Tax Basic does not register or file | [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) | FR-12 | 9.3 | R-11 | N-13 | T-10 |
 | Payment coverage is not tax coverage | [[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md) | FR-13 | 9.3, 9.4 | R-12 | N-12 | T-10 |

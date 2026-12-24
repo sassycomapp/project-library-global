@@ -35,7 +35,7 @@ Each client's own law governs the data the client controls:
 
 The data-subject-rights implementation required by the UK GDPR (export and anonymisation functions) satisfies every law in the table: no separate implementation is needed per law. Each client's legal pages are written for the client's own law in the Clause Builder.
 
-Client data is hosted in London. The United Kingdom holds an adequacy decision from the European Union, so data from clients in the European Union may be held there without further transfer safeguards.
+The application servers and the database service that hold client data are in Germany, inside the European Union. Data of clients in the United Kingdom may be held there under the United Kingdom's adequacy regulations for the European Economic Area.
 
 ## Personal Data Breaches
 
@@ -88,7 +88,7 @@ On client offboarding, all the client's data is written to the client's own R2 b
 **Post-handover:**
 - All client data is removed from the platform
 - No backup copies are retained beyond standard backup rotation window
-- Offboarding is logged with timestamp, the identity of the Mybizz user who did it, and confirmation of data removal
+- Offboarding is logged with timestamp, its cause or the Mybizz user who did it, and confirmation of data removal
 
 **Legal basis:** Article 20 of the UK GDPR and of the EU GDPR (right to data portability). The procedure ensures clients can take their data to another
 provider without platform lock-in.

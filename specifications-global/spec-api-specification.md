@@ -1,11 +1,11 @@
 ---
 title: "spec-api-specification"
 doc-id: "mb-639a7203"
-updated: "2026-12-18"
+updated: "2026-12-24"
 ---
 # Mybizz — API Specification (HTTP Endpoints)
 
-**Scope:** Mybizz-wide. Covers all HTTP endpoints exposed by client instances — webhook handlers and management endpoints.
+**Scope:** Mybizz-wide. The rules for the HTTP endpoints exposed by client instances — webhook handlers and management endpoints. Each endpoint is designed in its own feature's specification.
 
 ---
 
@@ -15,7 +15,7 @@ Client instances expose two categories of HTTP endpoints:
 
 | Category | Purpose | Authentication | Built In |
 |---|---|---|---|
-| Webhook handlers | Receive events from external services (Stripe, Amazon SES through SNS) | The sender's signature verification | Phase 2 |
+| Webhook handlers | Receive events from external services (Stripe f-032, Amazon SES through SNS f-018, Easyship f-042, SMSGate f-047) | The sender's signature verification | Phase 2 |
 | Management endpoints | mb-5-mgmt communication with client instances | Bearer token | Phase 1 |
 
 Both ship with master_template — all client instances have them from provisioning.
@@ -63,12 +63,12 @@ None is permitted. Stripe is the only payment webhook source.
 | Requirement | Rule |
 |---|---|
 | Response time | Must return HTTP 200 within 5 seconds |
-| Signature validation | Reject invalid signatures with HTTP 400 |
+| Signature validation | Reject invalid signatures with HTTP 400 (Easyship and SMSGate: 401, f-042, f-047) |
 | Idempotency | Check `webhook_log` before processing to prevent duplicates |
 | Logging | Every webhook with a valid signature is logged to the `webhook_log` table. A webhook with an invalid signature gets HTTP 400, no `webhook_log` row and an `error_log` entry |
 | Processing | Deferred to background task — never process in HTTP handler |
 | Error handling | Log failures to `webhook_log.error_message` |
-| Reconciliation | A background task every 5 minutes retries orphaned (unprocessed) webhook rows |
+| Reconciliation | Every 5 minutes, unprocessed `webhook_log` rows are retried by their feature's task: `retry_stripe_events` (f-032), `retry_ses_events` (f-018), `retry_easyship_events` (f-042) |
 
 ---
 
@@ -100,6 +100,8 @@ All HTTP endpoints return standard error responses:
 |---|---|
 | 200 | Success |
 | 400 | Invalid request (bad signature, malformed payload) |
-| 403 | Authentication failed (invalid Bearer token) |
+| 401 | Authentication failed (missing or wrong Bearer token) |
+| 404 | Unknown management action |
+| 409 | Management action refused |
 | 500 | Server error (logged to `error_log`) |
 

@@ -77,6 +77,10 @@ Every correction made so far. The exact old and new text is in `tools/b1.py`, `t
 | 65 | The form record ordered a second screen design (a swapped content panel) against the navigation record and UI standards | Removed, approved by David on 2026-12-24 (removal R10; `tools/b28.py`) | `adr-form-architecture-and-state` | `mb-doc-check.py` on global |
 | 66 | The launch guide said Mybizz-FDA is sold globally; registration accepts only Mybizz's markets (f-013) | Markets named | `mybizz-live-launch-and-banking-guide` | `mb-doc-check.py` on `data-mybizz-mgt` |
 | 67 | The company plan named Mybizz-FDA and Mybizz-CS only, though Mybizz-FDA's sales also pay for marketing Mybizz-Subs and Mybizz-Ecom (David, 2026-12-24) | All four products named, their plans linked, the funding sentence extended, the budget's coverage stated | `mybizz-live-business-plan` | `mb-doc-check.py` on `data-mybizz-mgt` |
+| 68 | Reader p, money and integration documents: short event lists; MX record ordered for every client; a Direct Debit member active at the wrong moment; a switch to Live that could never pass; no task retried unprocessed webhooks; columns, functions, statuses and status codes that disagreed with the features | Corrected against the features; webhook retry tasks named in f-018, f-032 and f-042 (`tools/b29.py`) | f-018, f-032, f-042, five Stripe documents, the Stripe research status, the accounting, integration, API and Stripe specifications, three decision records | `mb-doc-check.py` at the end of this step |
+| 69 | Reader q, hosting and security specifications: client data said to be in London (it is in Germany); scheduled tasks missing from App 3's lists; the activation runbook against the New client job; a wrong health path and status code; completed tasks never deleted | Corrected against the Mgmt and shared features; task rows added to section 6 and to the Subs, CS and Ecom architecture references; f-021 rule 18 and test AT-22, run by f-008 (`tools/b30.py`) | Eight specifications, `ts-catalogue`, f-008, f-021, three architecture references | `fcheck.py` and `mb-doc-check.py` at the end of this step |
+| 70 | Reader r, interface and platform specifications: navigation and code examples that would fail; notification callables with no role check, email outside f-018, a push signature that could not be called; f-001 alone returned a refusal as data; glossary terms against the features | Corrected (`tools/b31.py`); f-001 refusals now raise, as every other function does | Six specifications, `GLOSSARY.md`, f-001 | `fcheck.py` and `mb-doc-check.py` |
+| 71 | A scheduled task for future-dated notifications relied on a send time that nothing holds | Task removed, approved by David on 2026-12-24 (removal R12) | `spec-mastertemplate-notification-system` | `mb-doc-check.py` |
 
 On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no new defect. That does not recheck the wording of rows 9 to 12 against other documents, and `mb-doc-check.py` has not been rerun by the audit.
 
@@ -112,4 +116,9 @@ On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no n
 - A Mgmt database is "empty" for a restore when it holds no client and no registration.
 - Mgmt's Vault names are those in `mb-5-mgmt-f-002-a/schema.md`.
 - Where a global record and an audited feature folder disagreed on a technical point, the feature folder was followed.
+- Unprocessed webhook rows are retried by their owner: `retry_stripe_events` (f-032), `retry_ses_events` (f-018), `retry_easyship_events` (f-042), every 5 minutes.
+- A switch of Stripe mode asks for that mode's restricted key and publishable key.
+- A refused call raises its error code; no function returns `success` False.
+- "Project" and "product" both name the four applications (nomenclature).
+- A completed task is deleted by the nightly storage run 90 days after completion (Baseline).
 - A wrong example inside a record is rewritten; a whole section or statement is removed only with David's yes.

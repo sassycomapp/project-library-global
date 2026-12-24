@@ -94,7 +94,7 @@ One of the spend categories an expense belongs to, seeded with common ones and e
 _Avoid_: cost centre, chart of accounts.
 
 **Tax**:
-The client's business tax settings — a rate, a label such as VAT, GST or Sales Tax, and an optional registration number — fixed onto each invoice and quote at issue.
+The client's business tax settings — the tax country, whether the business is registered, a label such as VAT, GST or Sales Tax, and an optional registration number. Stripe Tax gives each rate, fixed onto the invoice or quote at issue.
 _Avoid_: VAT, GST as system terms (they are labels).
 
 ### Relationships and outreach
@@ -108,7 +108,7 @@ A contact's history: its contact events in order.
 _Avoid_: activity log (the instance's own audit trail), feed.
 
 **Enquiry**:
-A message sent through the client's contact form — name, email, phone and a message of at most 1,000 characters; new, responded or archived; an automatic reply sent once. An enquiry is not a lead: it is the message; a lead is captured from a capture form.
+A message a visitor sends through the client's enquiry form — name, email, phone and a message of at most 1,000 characters. Each enquiry becomes a contact, a lead and a front-desk message (f-020.1), which the front desk answers (f-048).
 _Avoid_: contact request, message thread.
 
 **Segment**:
@@ -128,11 +128,11 @@ One execution of an automation rule for one triggering event — one run per rul
 _Avoid_: job, execution.
 
 **Campaign**:
-An email campaign of one of two kinds: a sequence (a series of emails sent over days to each contact in it) or a broadcast (one email to many); draft, scheduled, active, paused or completed; sent to a segment, or to every contact that has not opted out; clicks, unsubscribes, conversions and revenue tracked; opens are not.
+An email campaign of one of two kinds: a sequence (a series of emails sent over days to each contact in it) or a broadcast (one email to many); draft, scheduled, sending, active, paused or completed; sent to a segment, or to every contact that has not opted out; clicks, unsubscribes, conversions and revenue tracked; opens are not.
 _Avoid_: newsletter (a broadcast is the term), drip.
 
 **Enrolment**:
-A contact's place in a sequence: enrolled, completed or paused, with the day it reached.
+A contact's place in a sequence: enrolled, completed or exited, with the day it reached.
 _Avoid_: subscription, membership, signup.
 
 **Email address**:
@@ -198,7 +198,7 @@ How the Owner and Manager edit the public website's pages from inside the applic
 _Avoid_: editor, draft mode.
 
 **Homepage template**:
-One of the four ready-made shapes of the public home page: classic, services, booking or minimalist.
+One of the ready-made shapes of the public home page, set by the product's layouts feature.
 _Avoid_: theme, layout.
 
 **Homepage section**:
@@ -254,13 +254,13 @@ The notice that asks every first visitor before any embedded map or video loads 
 _Avoid_: cookie popup, GDPR banner.
 
 **Consent cookie**:
-The first-party necessary cookie that remembers a visitor's choice so the banner does not ask again until a new version is published.
+The first-party necessary cookie that remembers a visitor's choice so the banner does not ask again until 12 months pass or a new version is published.
 _Avoid_: tracking cookie (it is a necessary first-party cookie).
 
 ### Mybizz's billing
 
 **Plan**:
-Which way a client pays Mybizz for its client instance: the monthly plan or the annual plan; chosen at registration and changed through Paddle's customer portal.
+Which way a client pays Mybizz for its client instance: the monthly or annual plan (Mybizz Front Desk Assistant: monthly only), or on a platform application the monthly or annual Enterprise plan; chosen at registration and changed through Paddle's customer portal.
 _Avoid_: tier, package.
 
 **Subscription**:
@@ -350,7 +350,7 @@ The Owner's action that removes every recorded sample row, empties the links fro
 _Avoid_: reset (the demo apps reset; this clears), delete.
 
 **Demo app**:
-One of the two public applications where a prospect tries the whole product without paying — there is no free trial.
+One of the three public applications, one per platform application, where a prospect tries the whole product without paying — there is no free trial.
 _Avoid_: trial (there is none), sandbox.
 
 **Demo mode**:
@@ -370,7 +370,7 @@ The per-identifier counter that refuses too-frequent requests — ten a minute f
 _Avoid_: throttle, quota.
 
 **Heartbeat**:
-The report every client instance sends the management app every 15 minutes — status, release, schema fingerprint, task status, error count, queued retries — carrying no personal data, and degrading to every 30 minutes rather than skipping.
+The report every client instance sends the management app every 15 minutes — release, schema fingerprint, error and task-failure counts, running tasks, database size, last team sign-in, waiting and dropped events, account state — carrying no personal data; one that cannot be sent is not queued.
 _Avoid_: ping, health check (the health endpoint answers one).
 
 **Usage report**:

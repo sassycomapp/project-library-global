@@ -1,7 +1,7 @@
 ---
 title: "mybizz-stripe-research"
 doc-id: "mb-8389f251"
-updated: "2026-12-10"
+updated: "2026-12-24"
 ---
 # mybizz-stripe-research.md
 
@@ -12,7 +12,7 @@ updated: "2026-12-10"
 | Document title | Mybizz Stripe Operations Research |
 | Document ID | MYBIZZ-RESEARCH-STRIPE-001 |
 | Version | 1.0 |
-| Status | Research foundation — authoritative for subsequent ADRs, specifications and policies |
+| Status | Dated research foundation; where it differs from stripe-config, the decision records or the feature folders, those govern |
 | Research date | 10 December 2026 |
 | Research cut-off | Official sources accessed on 10 December 2026 |
 | Prepared for | Mybizz Project Development Lifecycle Framework (PDLF) |

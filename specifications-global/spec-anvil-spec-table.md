@@ -38,19 +38,19 @@ updated: "2026-12-24"
 | Layout type | Native M3 Layouts (`NavigationRailLayout` for admin, `NavigationDrawerLayout` for customer portal) |
 | Sidebar nav component | The layout's own `NavigationLink` components |
 | Sidebar nav creation | Built programmatically in `build_navigation()` |
-| Navigation action | `open_form(string)` via lambda click handler |
-| Variable capture | **MANDATORY**: `lambda fn=form_name, a=attr_name, **event_args: self._nav_click(fn, a)` |
+| Navigation action | `open_form(FormClass())`, the class imported, via lambda click handler |
+| Variable capture | **MANDATORY**: `lambda fn=form_class, a=attr_name, **event_args: self._nav_click(fn, a)` |
 | NEVER use | `navigate_to`, `HTMLTemplate` (banned per [[[default:adr-global/adr-htmltemplate-use\|HTMLTemplate Use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) ADR) |
 | Reason | `navigate_to` requires instantiated Forms; `HTMLTemplate` banned — native M3 Layouts and components only |
 
 ```python
 class AdminLayout(AdminLayoutTemplate):
     def build_navigation(self):
-        for attr_name, label, icon, form_name in _NAV_STRUCTURE:
+        for attr_name, label, icon, form_class in _NAV_STRUCTURE:
             nav_link = NavigationLink(text=label, icon=icon)
             nav_link.set_event_handler(
                 'click',
-                lambda fn=form_name, a=attr_name, **event_args: self._nav_click(fn, a),
+                lambda fn=form_class, a=attr_name, **event_args: self._nav_click(fn, a),
             )
             setattr(self, attr_name, nav_link)
             self.sidebar_panel.add_component(nav_link)
@@ -88,13 +88,13 @@ class ServiceDetail(ServiceDetailTemplate):
 
 | Use Case | Standard |
 |---|---|
-| Detail form from row click | `open_form('ContactDetailForm', contact_id=self.item['id'])` |
+| Detail form from row click | `open_form(ContactViewerForm(contact_id=self.item.get_id()))` |
 | Authenticated internal views | `open_form()` |
 | Public URL paths | Routing dependency |
 
 ```python
 # From content forms (row clicks, detail views)
-open_form('ContactDetailForm', contact_id=self.item['id'])
+open_form(ContactViewerForm(contact_id=self.item.get_id()))
 ```
 
 ### 1.4 Layout Selection
@@ -103,8 +103,8 @@ open_form('ContactDetailForm', contact_id=self.item['id'])
 |---|---|---|
 | Admin interface | `NavigationRailLayout` | Sidebar via `build_navigation()` + lambda |
 | Customer portal | `NavigationDrawerLayout` | Same as admin pattern |
-| Auth pages | Custom Form | No layout shell required |
-| Error pages | Custom Form | Minimal chrome |
+| Auth pages | Blank layout from `layouts` | |
+| Error pages | Error layout from `layouts` | |
 | Guided step workflow | `NavigationRailLayout` with sidesheet | Separate from sidebar navigation |
 
 ### 1.5 Sidesheet Specification
@@ -135,8 +135,8 @@ def btn_next_click(self, **event_args):
 |---|---|---|---|
 | Typography | Heading | `hdg_` | Use for page and section headers |
 | Buttons | Button | `btn_` | Filled, outlined, text hierarchy |
-| Buttons | IconButton | `btn_` | Icon-only actions |
-| Buttons | ToggleIconButton | `btn_` or `toggle_` | Toggle state actions |
+| Buttons | IconButton | `ibtn_` | Icon-only actions |
+| Buttons | ToggleIconButton | `tib_` | Toggle state actions |
 | Input | TextBox | `txt_` | Use outlined appearance for forms |
 | Input | TextArea | `txt_` | Same naming as TextBox |
 | Input | DropdownMenu | `dd_` | Leave items empty in Designer; set in code |
@@ -149,10 +149,10 @@ def btn_next_click(self, **event_args):
 | Containers | RepeatingPanel | `rp_` | Lists |
 | Containers | Data Grid | `dg_` | Tabular display |
 | Display | Card | `card_` | Elevated, filled, outlined |
-| Display | CardContentContainer | `col_` | Auto-created inside Card |
-| Display | SidesheetContent | `col_` | Container for sidesheets |
-| Menus | ButtonMenu / IconButtonMenu / AvatarMenu | `menu_` | Action menus |
-| Feedback | LinearProgressIndicator / CircularProgressIndicator | semantic name | Usually single-use |
+| Display | CardContentContainer | `cc_` | Auto-created inside Card |
+| Display | SidesheetContent | `side_` | Container for sidesheets |
+| Menus | ButtonMenu / IconButtonMenu / AvatarMenu | `bmenu_` / `ibm_` / `avm_` | Action menus |
+| Feedback | LinearProgressIndicator / CircularProgressIndicator | `lpi_` / `cpi_` | Usually single-use |
 | Integrations | Plot | `plot_` | Use if multiple charts |
 
 ### 2.2 Components vs Widgets
@@ -160,7 +160,7 @@ def btn_next_click(self, **event_args):
 | Type | When to Use | Description |
 |---|---|---|
 | Custom Component (90%) | Default choice | Reusable Anvil Form written entirely in Python; supports data bindings, events, properties, Designer configuration |
-| Widget (10%) | Third-party JS needed | Wrapper around HTML/CSS/JavaScript using the HTML panel; only for third-party JS libraries, browser APIs, or custom DOM rendering |
+| Widget (10%) | Third-party JS needed | A custom component (ui-standards section 3 rule 7); only for third-party JS libraries, browser APIs, or custom DOM rendering |
 
 **Best Practice Pattern:** Custom Component handles layout, data, events, API → Widget (internally, if needed) hidden behind the component interface. Keeps the rest of the app pure Anvil.
 
@@ -180,7 +180,7 @@ def btn_next_click(self, **event_args):
 | Section title | Heading | `headline-small` |
 | Card title | Heading | title/medium equivalent |
 | Body copy | Text | `body-medium` |
-| Field label | Text | label/medium equivalent |
+| Field label | The input's own `label` | |
 | Caption | Text | body/small equivalent |
 | NEVER use | Legacy `Label` | M3 apps use Text/Heading instead |
 
@@ -193,14 +193,14 @@ def btn_next_click(self, **event_args):
 | DatePicker | Outlined appearance |
 | Error state | Use component error state and supporting/error text pattern |
 | Password field | Set `hide_text = True` in Designer |
-| Validation failure | Use `role='outlined-error'` with error in placeholder |
+| Validation failure | Set `error = True`, with the message in `supporting_text` |
 
 ### 2.6 Containers and Layout Rules
 
 | Component | Standard |
 |---|---|
 | ColumnPanel | Default structural container |
-| FlowPanel | Frequently used; orientation set in code |
+| FlowPanel | Frequently used for horizontal rows |
 | FlowPanel | Preferred for responsive wrapping |
 | XYPanel | Avoid for primary layout work |
 | Card | Place content inside CardContentContainer |
@@ -232,8 +232,8 @@ def btn_next_click(self, **event_args):
 | Existing record | `self.item = contact` |
 | New record | `self.item = {}` |
 | Save action | Pass `self.item` to server call |
-| Writeback | Must be enabled in Designer using W toggle |
-| Code control | Writeback cannot be enabled in code |
+| Writeback | Set with the Designer's W toggle, or as `writeback:<property>` in the form template (spec-component-properties section 2) |
+| Python code | No Python code enables writeback |
 
 ```python
 class ContactEditorForm(ContactEditorFormTemplate):
@@ -245,12 +245,11 @@ class ContactEditorForm(ContactEditorFormTemplate):
         self.init_components(**properties)
 
     def btn_save_click(self, **event_args):
-        result = anvil.server.call('save_contact', self.item)
-        if result['success']:
-            open_form('ContactListForm')
+        anvil.server.call('save_contact', self.item)  # raises on failure
+        open_form(ContactListForm())
 ```
 
-Write Back must be enabled in the Designer Data Bindings panel (W toggle). Cannot be set in code.
+Write Back is set in the form template (`writeback:<property>`), which the Designer's W toggle writes. No Python code sets it.
 
 ### 3.2 Binding Restrictions
 
@@ -291,7 +290,7 @@ Store Row objects directly in link columns — not integer IDs:
 
 ```python
 contact = app_tables.contacts.add_row(email='jane@example.com')
-booking = app_tables.bookings.add_row(contact=contact)
+booking = app_tables.bookings.add_row(contact_id=contact)
 ```
 
 ### 4.4 Data Access (Dependency-Based Architecture)
@@ -300,6 +299,7 @@ Each client instance is a separate Anvil app with its own isolated database. No 
 
 ```python
 @anvil.server.callable
+@require_role('owner', 'manager', 'admin')
 def get_all_contacts():
     user = anvil.users.get_user()
     if not user:
@@ -418,7 +418,7 @@ server_code/
 
 | Topic | Specification |
 |---|---|
-| Startup mechanism | Anvil starts with a Startup Form, not a Startup Module |
+| Startup mechanism | A client instance starts with App 3's startup module, which opens App 2's startup form (spec-client-app-and-deploy section 2.3) |
 | Startup location | Defined in app settings |
 | Client modules | Do not self-execute; run only when imported/called |
 | Startup logic | Place in Startup Form and design to run once |
@@ -427,8 +427,8 @@ server_code/
 
 | Rule | Standard |
 |---|---|
-| Authenticated staff roles | `open_form('dashboard.DashboardForm')` then `return` |
-| Authenticated customer roles | `open_form('customers.ClientPortalForm')` then `return` |
+| Authenticated staff roles | `open_form(DashboardForm())` then `return` |
+| Authenticated customer roles | `open_form(ClientPortalForm())` then `return` |
 | Anonymous user | Continue normal startup Form display |
 | Critical | Any `open_form()` in `__init__` must be followed by `return` |
 
@@ -438,10 +438,10 @@ class HomePage(HomePageTemplate):
         user = anvil.users.get_user()
         if user:
             if user['role'] in ['owner', 'manager', 'admin', 'staff']:
-                open_form('dashboard.DashboardForm')
+                open_form(DashboardForm())
                 return
             else:
-                open_form('customers.ClientPortalForm')
+                open_form(ClientPortalForm())
                 return
         # If not logged in, continue with HomePage display
         self.init_components(**properties)
@@ -523,15 +523,15 @@ class HomePage(HomePageTemplate):
 
 | Property / Pattern | Rule |
 |---|---|
-| `FlowPanel.orientation` | Cannot be set in Designer; must be set in code with explanatory comment |
+| `FlowPanel` direction | `FlowPanel` has no `orientation` property; it lays its components out in a row |
 
 ### 8.2 Must Be Set in Designer
 
 | Property / Pattern | Rule |
 |---|---|
 | TextBox outlined style | Set via `appearance` in Designer (not `role`) |
-| TextBox password masking | Set `hide_text = True` in Designer. There is no `type` property. |
-| Write Back | Enable W toggle in Designer Data Bindings panel |
+| TextBox password masking | Set `hide_text = True` in Designer |
+| Write Back | The Designer's W toggle, or `writeback:<property>` in `form_template.html` |
 
 ### 8.3 Correct but Surprising Behaviour
 
@@ -546,7 +546,7 @@ class HomePage(HomePageTemplate):
 | Data bindings on settings forms | Do not use `self.item` write-back on forms with explicit load/save server logic |
 | Stray event handlers | Check `__init__.py` for auto-generated empty handlers and remove them |
 | DropdownMenu items in Designer | Leave empty in Designer; populate in code |
-| YAML verification | `form_template.yaml` is source of truth; verify component-by-component |
+| YAML verification | `form_template.html` is source of truth; verify component-by-component |
 
 ---
 
@@ -576,11 +576,11 @@ Business logic with zero Anvil dependencies:
 
 ```python
 # order_logic.py — NO Anvil imports
-def calculate_order_total(price: float, tax_rate: float, max_total: float) -> dict:
+def calculate_order_total(price: int, tax_rate: float, max_total: int) -> dict:
     if price < 0:
         raise OrderLogicError("Price must be non-negative")
     subtotal = price
-    tax = subtotal * tax_rate
+    tax = round(subtotal * tax_rate)
     total = subtotal + tax
     if total > max_total:
         raise OrderLogicError("Order total exceeds maximum")
@@ -591,13 +591,13 @@ def calculate_order_total(price: float, tax_rate: float, max_total: float) -> di
 
 ```python
 @anvil.server.callable
-def create_order(customer_email: str, price: float):
+def create_order(customer_email: str, price: int):
     user = anvil.users.get_user()
     if not user:
         raise Exception("Authentication required")
     order_calc = calculate_order_total(price, DEFAULT_TAX_RATE, MAX_ORDER_TOTAL)
-    order = app_tables.orders.add_row(
-        total=order_calc["total"], status="pending"
+    order = app_tables.sales_orders.add_row(
+        total=order_calc["total"], status="draft"
     )
     return order
 ```
@@ -674,7 +674,7 @@ finally:
 
 | Rule | Specification |
 |---|---|
-| Uplink type | Always use Server Uplink (not Client Uplink) for server-side work |
+| Uplink type | Server Uplink to set up and inspect data; Client Uplink signed in as a `TEST_` user to test access rules (platform standards section 6) |
 | Keys | Never hardcode Uplink keys |
 | Disconnect | Always disconnect after operations |
 | Smoke tests | Use smoke tests before running full integration tasks |
@@ -753,8 +753,8 @@ def process_email_campaigns():
 
 | Topic | Specification |
 |---|---|
-| Platform focus | Consulting & Services only |
-| Removed | E-commerce, Hospitality, Membership |
+| Platform focus | The four Mybizz applications of the feature register |
+| Removed | Hospitality |
 
 ### 13.2 Architectural Boundaries
 
@@ -796,7 +796,7 @@ def process_email_campaigns():
 | Tracebacks | Preserve with `raise` / `raise ... from e` |
 | Testing | Pure logic first, integration second, backup before Uplink |
 | M3 layouts | NavigationRailLayout/NavigationDrawerLayout for admin/customer shell |
-| Designer | `FlowPanel.orientation` in code; TextBox appearance/hide_text in Designer |
+| Designer | TextBox appearance/hide_text in Designer |
 | DropdownMenu | Items in code, not Designer |
 | Cards | Use CardContentContainer |
 | Sidesheet | Correct term is Sidesheet; use `NavigationRailLayout` + `show_sidesheet` |
@@ -808,9 +808,13 @@ def process_email_campaigns():
 
 | Prefix | Component Types |
 |---|---|
-| `col_` | ColumnPanel, CardContentContainer, SidesheetContent |
+| `col_` | ColumnPanel |
+| `cc_` | CardContentContainer |
+| `side_` | SidesheetContent |
 | `flow_` | FlowPanel |
-| `btn_` | Button, IconButton, Outlined Button |
+| `btn_` | Button, Outlined Button |
+| `ibtn_` | IconButton |
+| `tib_` | ToggleIconButton |
 | `hdg_` | Heading |
 | `txt_` | TextBox, TextArea |
 | `dd_` | DropdownMenu |
@@ -820,10 +824,12 @@ def process_email_campaigns():
 | `fu_` | FileLoader |
 | `dg_` | Data Grid |
 | `rp_` | RepeatingPanel |
-| `card_` | Card, InteractiveCard |
-| `link_` | Link |
-| `nav_` | Sidebar Link components |
-| `menu_` | ButtonMenu, IconButtonMenu, AvatarMenu |
+| `card_` | Card |
+| `icard_` | InteractiveCard |
+| `lnk_` | Link |
+| `nav_` | NavigationLink |
+| `bmenu_` / `ibm_` / `avm_` | ButtonMenu, IconButtonMenu, AvatarMenu |
+| `lpi_` / `cpi_` | LinearProgressIndicator, CircularProgressIndicator |
 | `sw_` | Switch |
 | `plot_` | Plot |
 
@@ -832,7 +838,7 @@ def process_email_campaigns():
 | Question | Answer |
 |---|---|
 | Default app shell? | NavigationRailLayout (admin) / NavigationDrawerLayout (customer) |
-| Sidebar component? | Plain `Link` |
+| Sidebar component? | `NavigationLink` |
 | Nav handler? | Lambda with variable capture |
 | Internal navigation? | `open_form()` |
 | Public URLs? | Routing dependency |

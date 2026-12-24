@@ -1,6 +1,6 @@
 ---
 title: "spec-client-app-and-deploy"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-a09cbf4e"
 ---
 # Mybizz — Client App and Deployment Repository (Specification)
@@ -116,6 +116,15 @@ These tasks serve global features that every project applies, so every App 3 hol
 
 | Task | Schedule (UTC) | Feature |
 |---|---|---|
-| Heartbeat to Mgmt: database size, AI and voice spend, health | Every 15 minutes | f-012 |
+| Heartbeat to Mgmt: database size, usage figures, health | Every 15 minutes | f-012 |
 | Nightly storage run: the backup to the client's R2 bucket, then the history moves, acting at 01:00 by the business's time zone, once per local date (f-008 specification 1.2) | Hourly | f-008 |
 | Dashboard: one hourly run refreshes today's and yesterday's figures by the business's time zone, refreshes the alerts when the local hour is 02 and sends the scheduled reports when it is 06, each once per local date | Hourly | f-005 |
+| Vault summary: `vault_monthly_summary` emails the previous month's Vault events | 1st of the month at 06:00 | f-002 |
+| Vault key age: `vault_age_check` | Daily at 06:00 | f-002 |
+| Help messages: `send_help_outbox` | Every 15 minutes | f-007 |
+| Rate limits: `clean_rate_limits` | Hourly | f-009 |
+| Lifecycle stages: `update_lifecycle_stages`, once per local date | Hourly | f-016 |
+| Email clear-out: `purge_trash_and_spam` | Nightly | f-018 |
+| Email events: `retry_ses_events` | Every 5 minutes | f-018 |
+| Website chat: `purge_anonymous_chats` | Daily | f-044 |
+| Front desk: `escalate_items` | Hourly | f-049 |

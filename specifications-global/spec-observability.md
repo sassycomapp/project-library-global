@@ -64,9 +64,8 @@ background tasks and stored in summary Data Tables.
 3. Results are written to a summary table (f-005 scope rule 3)
 4. Dashboards and reports read from the summary table — never compute on-demand
 
-**Example:** Daily revenue is not queried from `appointments` joined with `payments` on
-every dashboard load. A daily task computes `daily_revenue` and writes one row to
-`daily_metrics`. The dashboard reads a single pre-computed row.
+**Example:** Daily revenue is not queried from `payments` on every dashboard load. The hourly
+dashboard run writes the day's `total_revenue` to `daily_summary`, and the dashboard reads that row.
 
 
 ---

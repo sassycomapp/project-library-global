@@ -62,7 +62,7 @@ All run in Stripe test mode with a Mybizz test account.
 | T-12 | Send the same valid event twice | Processed once |
 | T-13 | Trigger `account.updated` with `charges_enabled` false | Card payment Unavailable; `Owner` notified |
 | T-14 | Trigger `tax.settings.updated` | Tax status refreshed |
-| T-15 | Pay online for a booking plus a `physical` and a `digital` product | One Checkout Session, three tax codes, tax per line |
+| T-15 | Counter order with a `service`, a `physical` and a `digital` line, paid by QR code | One Checkout Session, three tax codes, tax per line |
 | T-16 | Check the Stripe Tax transaction of T-15 | One transaction; codes `txcd_20030000`, `txcd_99999999`, `txcd_10000000` or the item's own |
 | T-17 | Pay for an `at_business` service | Performance location is the business address |
 | T-18 | Issue an invoice paid later in cash | Tax transaction created at issue; payment recorded by hand |
@@ -71,7 +71,7 @@ All run in Stripe test mode with a Mybizz test account.
 | T-21 | Let a QR session expire | Stock released; order unpaid |
 | T-22 | Mybizz-Subs: join a plan on Stripe Checkout in subscription mode | Membership `active`; tax recorded once by Stripe Billing; the charge in `membership_charges` and the books |
 | T-23 | Mybizz-Subs: a renewal payment fails | Membership `past_due`; card-update link sent; access paused after the grace period |
-| T-24 | Mybizz-Subs: join with Bacs Direct Debit in test mode | Membership `pending` until the mandate is confirmed, then `active` |
+| T-24 | Mybizz-Subs: join with Bacs Direct Debit in test mode | `config.membership_dd_access` `at_once`: membership `active` at once with `first_payment_clearing`; `on_clearing`: `pending` until the first payment clears, then `active` |
 | T-25 | Refund a Checkout sale | Credit Note issued; Stripe records the tax refund |
 | T-26 | Refund an invoice sale | Credit Note; Tax Transaction reversal created |
 | T-27 | Create a test dispute | Chargeback recorded; `Owner` alerted with the deadline |

@@ -1,11 +1,11 @@
 ---
 title: "spec-client-activation-runbook"
 doc-id: "mb-b575e9fd"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Client Instance Activation Runbook
 
-**Applies to:** Every new client onboarding. No exceptions. Complete all steps in order.
+**Applies to:** Every new client onboarding. No exceptions. mb-5-mgmt's **New client** action runs the automatic work of Phases 1 to 3 and Step 10 as one job, in the order of [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/specification.md) section 1.2; the steps below group that work by subject. Complete the other steps in order.
 
 ---
 
@@ -31,9 +31,9 @@ Before beginning activation:
 
 - [ ] The client has registered, accepted the subscription terms (before tax, or the fixed price in the client's currency: Mybizz-CS, Mybizz-Subs or Mybizz-Ecom £119 a month or £1,190 a year; Mybizz Front Desk Assistant £45 a month, with no annual plan; the Enterprise hosting plan £299 a month or £2,990 a year) and paid the first month, or the first year where the plan has one, in Paddle's checkout ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md); [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 3)
 - [ ] mb-5-mgmt has created the client record and the client reference number
-- [ ] The client's primary contact email and phone number are recorded in mb-5-mgmt
+- [ ] The client's primary contact email is recorded in mb-5-mgmt
 - [ ] The client owns its domain (not Mybizz-FDA)
-- [ ] The client has opened a free Cloudflare account in its own name, on its own email address, added a payment method, switched R2 on, added its domain to Cloudflare DNS, and invited Mybizz's Cloudflare user as a member with the roles R2 Admin and DNS
+- [ ] The client has opened a free Cloudflare account in its own name, on its own email address, added a payment method, switched R2 on, added its domain to Cloudflare DNS (not Mybizz-FDA), and invited Mybizz's Cloudflare user as a member with the roles R2 Admin and DNS
 - [ ] The business's servers have a free place for one more client (Mgmt's capacity view)
 
 ---
@@ -98,20 +98,21 @@ See [[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM
 
 ### Step 6 — Generate Management Token
 
-1. Generate a unique Bearer token for this client instance (use a cryptographically secure method)
+1. New client generates a unique Bearer token and an event push token for this client instance (cryptographically secure)
 2. Store the token in Mgmt's Vault (`mb-5-mgmt-f-002-a`)
 3. Store the token in the client's settings file (`mgmt_bearer_token`, [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1)
+4. Store the event push token in the client's settings file (`event_push_token`); Mgmt keeps its SHA-256 hash
 
 ### Step 7 — Register in Client Registry
 
-New client (`mb-5-mgmt` f-071) completes the client's registry record ([[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/schema]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/schema.md)): the instance address, the SHA-256 hash of the event push token, the container size, the activation date and the state `active`.
+New client (`mb-5-mgmt` f-071) completes the client's registry record ([[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/schema]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/schema.md)): the instance address, the SHA-256 hash of the event push token, the container size, the activation date and the state `active`, at the job's `finish` step, after the Owner account (Step 9). Before that, New client writes `mgmt_endpoint`, `r2_bucket` and `ses` with `set_platform_config`, creates the wizard steps (`create_wizard_steps`) and sends the platform settings.
 
 ### Step 8 — Verify Management Endpoints
 
 Call the client instance's health endpoint to confirm it responds correctly:
 
 ```
-GET [base_url]/management/health
+POST [base_url]/_/api/management/health
 Authorization: Bearer [the management bearer token, from Mgmt's Vault]
 ```
 
@@ -125,7 +126,7 @@ Expected: HTTP 200 with health payload.
 
 ### Step 9 — Create Owner User
 
-In the client instance:
+New client calls `create_owner_account` (f-001) in the client instance, which emails the set-password link:
 
 1. Create the Owner user account with the client's confirmed email address
 2. Assign the `Owner` role
@@ -141,14 +142,14 @@ In the client instance:
 
 The Owner completes the onboarding wizard in the instance, helped by its help videos. A client that bought assisted setup (one month's subscription) does the wizard with Mybizz on a call.
 
-### Step 10 — Domain
+### Step 10 — Domain (not Mybizz-FDA, which New client gives `{instance_name}.fda.mybizz.live`)
 
 - [ ] At New client, mb-5-mgmt wrote the website record and the sending email records through the Cloudflare API, approved the client's domain on the server's runner, so Caddy obtains its certificate, and set the App Server's `origin` to it
 - [ ] The wizard's domain step has mb-5-mgmt write the email records of the client's email mode through the Cloudflare API ([[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) section 1.5): the three DKIM CNAME records, MAIL FROM `mail.{domain}` with MX `feedback-smtp.eu-west-1.amazonses.com`, SPF `v=spf1 include:amazonses.com ~all` on `mail.{domain}` only, never on the root domain, and DMARC `v=DMARC1; p=quarantine; adkim=r; aspf=r` only where the domain has no DMARC record, and for domain mailboxes MX `inbound-smtp.eu-west-1.amazonaws.com`
 - [ ] The website record is proxied through Cloudflare, with Cloudflare's free web application firewall managed rules, DDoS protection and bot blocking switched on in the client's Cloudflare account; the email records stay unproxied
 - [ ] SES shows the domain identity as verified
 
-### Step 11 — Payment Gateway
+### Step 11 — Payment Gateway (not Mybizz-FDA)
 
 The Owner connects the client's own Stripe account; Mybizz never handles the keys ([[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md), section 3.1):
 
@@ -186,7 +187,7 @@ The Owner is responsible for the content of every legal document ([[[default:sha
 ### Step 15 — Email Test
 
 - [ ] A test email sent from the instance arrives
-- [ ] A test email sent to an address on the client's domain arrives in the instance's inbox
+- [ ] Domain mailboxes: an email sent to an address on the client's domain arrives in the instance's inbox. Forwarding: an email forwarded to the instance's inbound address arrives
 
 ---
 
@@ -199,13 +200,13 @@ Send the client, through the instance's email:
 - [ ] Welcome email
 - [ ] Platform URL
 - [ ] Link to the help videos
-- [ ] The subscription terms: the monthly price in the client's currency, before tax, billed by Paddle, month to month, cancel at any time, effective at the end of the paid month
+- [ ] The subscription terms: the plan's price, monthly or annual, in the client's currency, before tax, billed by Paddle, cancel at any time, effective at the end of the paid month or year
 
 ### Step 17 — Internal Records
 
 - [ ] Client activation date recorded in the client registry
 - [ ] The client's Paddle customer and subscription IDs recorded in the client registry, with `state` `active`
-- [ ] Activation checklist filed in mb-5-mgmt
+- [ ] The New client job is `done` in mb-5-mgmt, with its steps (f-071 `get_jobs`)
 
 ---
 

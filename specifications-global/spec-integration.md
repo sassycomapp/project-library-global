@@ -1,7 +1,7 @@
 ---
 title: "spec-integration"
 doc-id: "mb-a1d9a710"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Mybizz — Integration Specification
 
@@ -15,7 +15,7 @@ All external service integrations follow the same pattern:
 
 1. **Credentials held as f-002 sets out** — never in config tables ([[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md))
 2. **Server-side only** — integration code lives in server modules, never client code
-3. **Response envelope** — all integration calls return `{'success': bool, 'data': ...}` or `{'success': bool, 'error': ...}`
+3. **Errors** — integration functions return the data and raise an exception on failure ([[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) section 2)
 4. **Error logging** — all integration failures logged to `error_log` table
 5. **Retry logic** — exponential backoff for transient failures
 
@@ -36,8 +36,8 @@ The AWS keys, scoped to this client for the SES API and the client's received-em
 - Port: `587` (STARTTLS)
 
 **Client-specific configuration (in `email_config` table):**
-- `from_email` — an address on the client's domain
-- `from_name` — sender display name
+- `default_from` — the sending address on the client's domain
+- `email_addresses.display_name` — sender display name
 
 **Emails sent through the SES API:**
 - Booking confirmations
@@ -54,7 +54,7 @@ The AWS keys, scoped to this client for the SES API and the client's received-em
 
 ### 2.3 Receiving
 
-MX record on the client's domain → SES → the client's S3 prefix → SNS → `[base_url]/_/api/email/inbound` → a background task reads the email from S3, stores it in the instance and deletes it from S3. An S3 lifecycle rule deletes any received email file 7 days after it arrives, so no file stays in S3 if its processing fails.
+Domain mailboxes: MX record on the client's domain → SES. Forwarding: the client's own mailbox forwards to the inbound address. Then SES → the client's S3 prefix → SNS → `[base_url]/_/api/email/inbound` → a background task reads the email from S3, stores it in the instance and deletes it from S3. An S3 lifecycle rule deletes any received email file 7 days after it arrives, so no file stays in S3 if its processing fails.
 
 ### 2.4 Events and Unsubscribe
 
@@ -80,7 +80,7 @@ Each client's sending is limited so that one client cannot harm the shared SES a
 
 ### 2.7 DNS Records
 
-Written on the client's domain at onboarding: MX `inbound-smtp.eu-west-1.amazonaws.com`; the three DKIM CNAME records; MAIL FROM `mail.{domain}` with MX `feedback-smtp.eu-west-1.amazonses.com`; SPF `v=spf1 include:amazonses.com ~all`; DMARC `v=DMARC1; p=quarantine; adkim=r; aspf=r`.
+Written on the client's domain at onboarding, by email mode ([[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) section 1.5). Both modes: the three DKIM CNAME records; MAIL FROM `mail.{domain}` with MX `feedback-smtp.eu-west-1.amazonses.com`; SPF `v=spf1 include:amazonses.com ~all` on `mail.{domain}` only, never on the root domain; DMARC `v=DMARC1; p=quarantine; adkim=r; aspf=r`, only where the domain has none. Domain mailboxes only, after the Owner's confirmation: MX `inbound-smtp.eu-west-1.amazonaws.com`.
 
 ---
 
@@ -116,9 +116,9 @@ Events and their actions are defined in [[[default:docs-platform/stripe-config]]
 | Error | Action |
 |---|---|
 | Card declined | Show error to customer, allow retry |
-| API timeout | Retry once, then fail booking gracefully |
+| API timeout | Retry with exponential backoff, at most 3 tries, then fail gracefully |
 | Invalid API key | Log to `error_log`, alert owner via notification |
-| Webhook signature failure | Return HTTP 400, log to `webhook_log` |
+| Webhook signature failure | Return HTTP 400, write `error_log`, no `webhook_log` row |
 
 ---
 
@@ -134,14 +134,15 @@ Every online payment goes through one service interface to Stripe.
 
 **Service interface:**
 ```python
-def create_payment(amount, currency, description, metadata) -> dict
-def verify_payment(payment_id) -> dict
-def refund_payment(payment_id, amount=None) -> dict
+def start_checkout(record_type, record, lines, currency, expires_at)
+def refund_payment(payment, amount, reason)
 ```
+
+Both are f-032's ([[[default:shared-features/shared-f-032/specification]]](C:/dev/project-library-global/shared-features/shared-f-032/specification.md) sections 1.3 and 1.5); a payment is confirmed by the webhook.
 
 **Currency:** the customer pays in the displayed currency, set by the storefront display mode: system currency, one nominated currency, or the currency of the customer's region. Stripe converts to the system currency at capture. Stripe Adaptive Pricing is not used. Refunds are paid in the currency of the payment ([[[default:shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)).
 
-**Offline payments:** the Owner or a Manager records a `bank_transfer` or `cash` payment with its date, reference and the system-currency amount received. Every sale is recorded in Stripe Tax exactly once: Stripe Checkout with automatic tax records an online sale and its Stripe refunds by itself; an invoice issued before payment is recorded by the application at issue (`POST /v1/tax/transactions/create_from_calculation`), and any Checkout session that pays it has automatic tax off; a credit note against an application-recorded sale is reversed with `POST /v1/tax/transactions/create_reversal`.
+**Offline payments:** the Owner, a Manager or an Admin records a `bank_transfer` or `cash` payment with its date, reference and the system-currency amount received. Every sale is recorded in Stripe Tax exactly once: Stripe Checkout with automatic tax records an online sale and its Stripe refunds by itself; an invoice issued before payment is recorded by the application at issue (`POST /v1/tax/transactions/create_from_calculation`), and any Checkout session that pays it has automatic tax off; a credit note against an application-recorded sale is reversed with `POST /v1/tax/transactions/create_reversal`.
 
 **Accounting:** every payment, refund and chargeback is one row in the payments table. Each row holds `kind`, `method`, `status`, `amount` and `currency`, `system_amount` (the actual amount from Stripe's balance transaction or the bank), `actual_rate`, `fee` and `realised_fx_gain_loss`. The fee is shown as an expense, and realised exchange gains and losses on their own profit and loss line ([[[default:shared-features/shared-f-035/decisions/adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss]]](C:/dev/project-library-global/shared-features/shared-f-035/decisions/adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md)).
 
@@ -151,7 +152,7 @@ def refund_payment(payment_id, amount=None) -> dict
 
 ## 6. Secret Management
 
-Where every integration credential is held, and the guard on settings saves, are in [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) sections 1.1 and 1.8. `payment_config` holds only publishable keys; `email_config` holds only sender names and addresses.
+Where every integration credential is held, and the guard on settings saves, are in [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) sections 1.1 and 1.8. Neither `payment_config` (publishable key, Stripe status, bank details) nor `email_config` (mail settings) holds a secret.
 
 ---
 
@@ -202,8 +203,8 @@ These serve Mybizz-Live Ltd, not client instances, and are used by Mgmt only:
 |---|---|---|
 | Paddle | Client subscriptions and billing | [[[default:shared-features/shared-f-013/specification\|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) |
 | FreeAgent | Read-only: tax and accounts deadlines, Corporation Tax returns, the Wise bank feed check, monthly income and costs | [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration.md) |
-| Hetzner Cloud | Application servers: provisioning, releases, resizing and checks, through the provisioning runner | [[[default:specifications-global/spec-client-instance-hosting\ |
-| Ubicloud | Managed PostgreSQL: client databases and the size stage | [[[default:specifications-global/spec-client-instance-hosting\ |
+| Hetzner Cloud | Application servers: provisioning, releases, resizing and checks, through the provisioning runner | [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) |
+| Ubicloud | Managed PostgreSQL: client databases and the size stage | [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) |
 | Groq | AI writing and speech-to-text for every client, with an organisation spend limit of £1,700 a month and alerts at 50%, 75% and 90% | [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) |
 | Amazon Polly | Every spoken answer, in the listener's language (decisions 21, 26 and 50) | [[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md) |
 

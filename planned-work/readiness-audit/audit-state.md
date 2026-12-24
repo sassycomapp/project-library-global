@@ -13,17 +13,16 @@ Read this file first when the audit resumes, then `remediation-log.md` and `feat
 ## Position (saved 2026-12-24)
 
 - Phase 1, baseline: done 2026-12-23.
-- Phase 2, shared library: all shared feature folders, the global decision records and the policies are read and their findings applied. Global specifications and Stripe documents are unread. Phase 3: Mybizz-FDA documents, Mgmt features and documents, Mybizz-Subs and Mybizz-CS features corrected. Phases 4 and 5: not started.
+- Phase 2, shared library: all shared feature folders, the global decision records and the policies are read and their findings applied. Global specifications and Stripe documents are read and corrected. Phase 3: Mybizz-FDA documents, Mgmt features and documents, Mybizz-Subs and Mybizz-CS features corrected. Phases 4 and 5: not started.
 - Step 3, groups 1 to 3 (shared f-001 to f-009 and f-027 to f-034; Mybizz-Ecom; Mgmt): done and committed (`findings/h` to `m`; `tools/b15.py` to `b26.py`).
 - Step 3, fourth group (`adr-global`, `policy-global`): done 2026-12-24 (`findings/n`, `o`; `tools/b27.py`). Committed 2026-12-24. R10 and R11 are done, R9 is declined.
+- Step 3, fifth group (global specifications, `GLOSSARY.md`, Stripe documents): done 2026-12-24 (`findings/p`, `q`, `r`; `tools/b29.py` to `b31.py`). Waiting for David's `commit-all.sh`.
 - No reader is running.
-- `feature-ledger.md` is current. `tools/ledger.py` rewrites it. The fourth group changed no feature folder.
+- `feature-ledger.md` is current. `tools/ledger.py` rewrites it.
 
 ## Exact next step
 
-Step 3, next group: global specifications and Stripe documents. Then, one group per session: Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides.
-
-The fourth group already corrected single lines in `spec-ui-standards`, `spec-anvil-spec-table`, `spec-anvil-platform-standards` and `spec-stripe-payments-and-tax`; those files are still to be read in full.
+Step 3, next group: Mybizz-CS `docs-local`. Then, one group per session: Mybizz-CS standard documents and guides; `security-global` and `test-suite` (added by David 2026-12-24).
 
 `tools/brief.md` names a temporary `schema.json`. Regenerate it with `OUT=<temp file path> python3 fcheck.py`, run from a temporary copy of `tools/`. Tell each reader not to use Bash. A reader reads `tables.txt` (one table per line) more easily than the JSON.
 
@@ -45,8 +44,8 @@ David's instruction of 2026-12-24: anything found is fixed in the step that find
 
 1. Done 2026-12-24: `findings/b-f010-018.md` and `findings/c-f019-026.md` (`tools/b1.py` to `b4.py`).
 2. Done 2026-12-24: `findings/e-f035-042.md` and `findings/g-subs-cs.md` (`tools/b6.py`, `b7.py`). Findings that are questions are saved below.
-3. Read these areas, which no finished reader covered (f-001 to f-009 and f-027 to f-034 are done): Mybizz-Ecom features and documents; Mgmt features and descriptions; global decision records and policies; global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides. (Mybizz-Ecom features and documents are done.)
-4. Complete the scheduled-task lists. `tools/tasks.py` lists every task in the features. Section 6 of `spec-client-app-and-deploy` and the architecture references of Mybizz-Subs, Mybizz-CS and Mybizz-Ecom leave many out, so those tasks would never run. In Mybizz-FDA the calendar watch is added; the tasks of f-007, f-009, f-044 and f-049 are still missing. f-041 now has the hourly task `release_downloads`.
+3. Read these areas, which no finished reader covered (f-001 to f-009 and f-027 to f-034 are done): Mybizz-Ecom features and documents; Mgmt features and descriptions; global decision records and policies; global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides; `security-global` and `test-suite`. (Mybizz-Ecom features and documents are done.)
+4. Done 2026-12-24 (`tools/b30.py`): the scheduled-task lists. What it was: complete the scheduled-task lists. `tools/tasks.py` lists every task in the features. Section 6 of `spec-client-app-and-deploy` and the architecture references of Mybizz-Subs, Mybizz-CS and Mybizz-Ecom leave many out, so those tasks would never run. In Mybizz-FDA the calendar watch is added; the tasks of f-007, f-009, f-044 and f-049 are still missing. f-041 now has the hourly task `release_downloads`.
 5. Done 2026-12-24: the Mgmt documents (`findings/m`).
 6. Rerun `tools/fcheck.py`, `tools/parts.py` and `mb-doc-check.py` on all six libraries.
 7. Write `feature-ledger.md` (193 rows), the project reports, `report-testing.md` and `final-report.md`; update `scoping-operation.md` and `Workflow.md`.
@@ -79,7 +78,7 @@ David's instruction of 2026-12-24: anything found is fixed in the step that find
 
 Questions 16 to 19 answered by David 2026-12-24 and applied (`tools/b22.py`, `b23.py`): 16 the lowest price wins, a public sale is not taken off a price-list price; 17 the collection email states how long the order is kept; 18 and 19 a member discount, included session or package credit needs sign-in. No saved question was open after 19.
 
-No saved question is open.
+Question 24 answered yes by David 2026-12-24: the status colours and page widths are added to the theme later, as David's change (`planned-work/theme-status-colours-and-page-widths.md`). No saved question is open.
 
 Question 20 answered by David 2026-12-24 and applied: no assisted setup is sold for Mybizz-FDA (tiers model, glossary, shared f-003 and f-013, Mgmt Paddle task).
 
@@ -90,7 +89,7 @@ After that change, not yet settled:
 - David, 2026-12-24: the budget is kept exactly as he had it, restored under its own name `mybizz-live-budget.xlsx`. Whether the plans' figures tie up with it is immaterial. This audit is for readiness to build in PDLF: do not balance or change the budget. All other corrections stay.
 - `mybizz-brand-profile` has no profile for Mybizz-Subs and says Mybizz-Ecom's concept is not written; it is.
 - `mybizz-live-business-setup` names only Mybizz-FDA and Mybizz-CS (Paddle set-up, money flow).
-- David's draft `marketing/Unified 4-Product Blueprint (`mybizz.live`).md` is not reconciled with the marketing plan.
+- David, 2026-12-24: the four-product blueprint draft was structurally incorrect and David removed it. Do not use it, or any saved copy of it.
 
 Question 21 answered by David 2026-12-24 and applied: the company plan names all four products.
 
@@ -110,7 +109,7 @@ Answered by David 2026-12-24 and applied (`tools/b8.py`, `b9.py`): 1 one confirm
 
 ## Observations to judge (not yet findings or corrections)
 
-- `security-global` and the `test-suite` documents are in no reading group of step 3.
+- `security-global` and the `test-suite` documents are now the last reading group of step 3.
 
 - A few shared-feature tests sampled use BR or DM for matters that look like business rules (for example f-032). Mgmt's were corrected (log row 55). Check the group letters of the shared and product tests in step 7.
 - `mb-1-fda-f-016-a` says f-016 rules 13 and 14 do not apply, but the standard says an adaptation only adds; suite design 2.4 says Mybizz-FDA builds a reduced form.
@@ -119,9 +118,14 @@ Answered by David 2026-12-24 and applied (`tools/b8.py`, `b9.py`): 1 one confirm
 - Mybizz-Ecom tasks missing from the task lists (step 4) include `advance_discounts`, `send_gift_cards` and `remove_return_photos`.
 - The other project root `README.md` files (`C:\dev\dev-{slug}\`) are not checked.
 
+- Step 7: `parts.py` shows five parts worded differently in register and scope (f-018.2, f-020.1, f-020.2, f-026.4, f-042.1), and scopes that list parts the register does not number (the register appears to number parts only where products differ; confirm).
+- Step 7: these belong to no reading group: `docs-platform/mo-ui-production.md`, `statutory-justification-register.md` (not read in full), `rules-cupcake-global`.
+
 ## Removal requests
 
 None open.
+
+- R12: David approved 2026-12-24; the `process_scheduled_notifications` task removed from `spec-mastertemplate-notification-system`.
 
 
 - R11: David approved 2026-12-24; the task priority table and fallback removed from `adr-real-time-and-background-tasks`, the staggering note kept.

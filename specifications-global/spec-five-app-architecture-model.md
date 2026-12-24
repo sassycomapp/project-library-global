@@ -1,7 +1,7 @@
 ---
 title: "spec-five-app-architecture-model"
 doc-id: "mb-1b7a1fda"
-updated: "2026-12-16"
+updated: "2026-12-24"
 ---
 # Mybizz — Five-App Architecture Model (Specification)
 
@@ -46,4 +46,4 @@ Test client instance
 Every client instance
 ```
 
-No manual per-client update action exists. Releasing to client instances is a production action — release discipline (the whole test suite passing on the release image before release) is the quality gate. For high-risk releases, a staged rollout moves a subset of clients first, with the remainder following once stability is confirmed ([[[default:specifications-global/spec-deployment|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)).
+No manual per-client update action exists. Releasing to client instances is a production action — release discipline (the whole test suite passing on the release image before release) is the quality gate. Every release is staged: the test client instance, then 10% of client instances, then all the others ([[[default:specifications-global/spec-deployment|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)).

@@ -52,7 +52,7 @@ The sign-in, set-password and second-factor screens are the application's own, s
 
 ### 1.5 Every server call
 
-1. The decorator reads `anvil.users.get_user()`. No user, or a role not allowed, or a missing permission flag: the call returns `{'success': False, 'error': 'not_allowed'}` and writes nothing (rule 5).
+1. The decorator reads `anvil.users.get_user()`. No user, or a role not allowed, or a missing permission flag: the call raises `not_allowed` and writes nothing (rule 5).
 2. The session is refused, and the user signed out, when this session's sign-in time, kept in `anvil.server.session` at sign-in, is earlier than `sessions_valid_after` (rules 17 and 18), or when the last activity time the decorator keeps in `anvil.server.session` is more than 30 minutes old (rule 14); otherwise the decorator sets that time to now. This works the same on Anvil's hosted service and the App Server. After signing in again the user returns to the same form.
 3. A function marked as needing a fresh second factor is refused unless this session's sign-in time is within the last 5 minutes; the screen asks the user to sign in again with password and second factor, then repeats the action (rule 15).
 

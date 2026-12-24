@@ -1,7 +1,7 @@
 ---
 title: "spec-deployment"
 doc-id: "mb-4a8a251d"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Mybizz — Deployment Specification
 
@@ -45,7 +45,7 @@ Every client instance
 1. **Feature complete** in App 1, and signed off (`build-verified`)
 2. **Release ready** — every test passes and no High or Critical finding is open (Step 41)
 3. **Tag** the release in App 1
-4. **Back up** every client instance to its own R2 bucket
+4. **Back up**: Mgmt calls each client instance's `pre_release_backup` as it moves it (step 10)
 5. **Push** the tag into App 2's repository, which only the developer performs; the agent writes the release's table changes into App 3's table definitions, and the developer does the Resolve step in Anvil (Step 42)
 6. **Build** the release image and store it under the release tag
 7. **Check** the table definitions: the table-change check passes
@@ -126,7 +126,7 @@ A column that is no longer used stays in place, unused. It is never removed from
 | Every night | Every client instance copies its data to its own R2 bucket |
 | Before a test run on hosted App 1 | Back up App 1 |
 | After a passing test run on hosted App 1 | Back up App 1 (known good state) |
-| Before a release (Step 42) | Every client instance copies its data to its own R2 bucket |
+| Before an instance is moved to a release (Step 44) | Mgmt calls the instance's `pre_release_backup` |
 | Never | Back up a failing state |
 
 Test runs on the local Anvil App Server need no backup: they start from an empty database each time.
@@ -175,7 +175,7 @@ Mybizz's Anvil account holds Apps 1, 2, 3 and 5. Each Mybizz project's own Hetzn
 | One client container fails | That client's heartbeats stop | Docker restarts the container; if it does not recover, Mgmt recreates the container from the current release image | Container size checked against the client's use in Mgmt |
 | One application server fails | The heartbeats of every client on that server stop; the runner stops reporting | Mgmt's **Rebuild server** action orders a new server and recreates each client's container from the release image; no data is lost | Two free places kept on every project's servers; Hetzner server backups |
 | Database primary fails | Database errors in heartbeats | Ubicloud promotes the standby automatically; clients are back within minutes | Standby from the first client |
-| Hetzner location outage | Every client's heartbeats stop; UptimeRobot reports Mgmt's status endpoint fault | **Rebuild server** for each server in Falkenstein (`fsn1`) | Release images in GitHub's registry; settings and keys in Mgmt's Vault |
+| Hetzner location outage | Every client's heartbeats stop; UptimeRobot reports Mgmt's status endpoint fault | **Rebuild server** for each server in Falkenstein (`fsn1`) | Release images in GitHub's registry; encrypted settings copies in Mgmt's database, their private key in the developer's password manager |
 | Ubicloud service lost or account suspended | Database errors in every heartbeat | Mgmt's **Rebuild** action (section 10); the website's images are not in the copies, so the Owner uploads them again from the originals (f-029 rule 4) | Locked R2 backup copies; the rebuild tested before the first paying client |
 | Account compromise | Unauthorized changes, unknown collaborators | Contact the provider's support; rotate all credentials; audit all instances; follow the project's incident response plan | Hardware security keys on every supplier account; scoped Hetzner and Ubicloud keys; the database firewall; locked nightly copies |
 
@@ -203,8 +203,8 @@ Rollback mechanism: Mgmt moves the client instances back to the previous release
 
 Mgmt's **Rebuild** action restores every client into a new managed PostgreSQL service when Mybizz's Ubicloud service is lost. **Rebuild server** replaces one application server ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 9).
 
-1. The developer starts **Rebuild** in Mgmt.
-2. The developer creates a new Ubicloud service at the current stage of [[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md), with its standby and its firewall, and enters its address and provisioning role in Mgmt's Vault.
+1. The developer creates a new Ubicloud service at the current stage of [[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md), with its standby and its firewall, and enters its address and provisioning role in Mgmt's Vault.
+2. The developer enters the new service's address and provisioning role in Mgmt's Vault, then starts **Rebuild** in Mgmt.
 3. Through each server's runner, Mgmt creates each client's database and database user with its three limits.
 4. Mgmt points each client's container to its new database and restarts it, which builds the empty tables.
 5. Each client's data is restored from the client's latest nightly copy in its R2 bucket. At most 24 hours of data is lost.

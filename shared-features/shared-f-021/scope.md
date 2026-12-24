@@ -1,6 +1,6 @@
 ---
 title: "shared-f-021-scope"
-updated: "2026-12-18"
+updated: "2026-12-24"
 doc-id: "mb-85a02956"
 ---
 # shared-f-021 — Scope
@@ -49,6 +49,7 @@ Rules 16 and 17 apply to every part.
 
 16. Tasks and runs that name a person are personal data, registered for access and erasure (f-009).
 17. Screens are in the user's language and messages in the business language or the customer's (f-006); the fixed texts exist in all five languages.
+18. A completed task is deleted 90 days after it was completed (regulatory compliance baseline); an open task is kept.
 
 ## Limits
 

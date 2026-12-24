@@ -71,7 +71,7 @@ Each container starts the App Server with these settings, held in the client's s
 | `disable-tls` | On (Caddy ends TLS) |
 | `encryption-key`, `secret` | `encryption_key`, its copy `encryption_key_value` and the platform credentials, named in [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1 |
 | `smtp-host`, `smtp-port`, `smtp-encryption`, `smtp-username`, `smtp-password` | `email-smtp.eu-west-1.amazonaws.com`, port `587`, STARTTLS, and the client's scoped SES SMTP credentials |
-| `google-*`, `microsoft-*`, `facebook-*` | Mybizz's own sign-in keys, for each sign-in method the application uses |
+| `google-*`, `microsoft-*`, `facebook-*` | Left unset: no sign-in method that needs them is switched on (f-001 specification 1.1) |
 
 ### Container keys
 
@@ -171,7 +171,7 @@ Mgmt raises the service to each stage through Ubicloud's API in the next mainten
 
 Mgmt's **New client** action, after registration and the client's Cloudflare set-up ([[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)):
 
-1. Chooses the server with a free place; when the project's last server has 2 places left, Mgmt runs **Add server** first.
+1. Chooses the server with a free place; when the project's last server has 2 places left, Mgmt starts **Add server**, and waits for it only when no server has room.
 2. Creates the client's database and database user through the runner, with the user's three limits (section 4).
 3. Creates the client's `encryption_key`, platform credentials ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1) and two container keys.
 4. Creates the client's container from the current release image, with every setting in section 3.
@@ -232,7 +232,7 @@ For one project, with the test client instance taking one place:
 
 | Clients | Servers | Application servers | Database (stage) | Total |
 |---|---|---|---|---|
-| 10 | 1 | £69.96 | £116.22 | £186.18 |
+| 10 | 2 | £139.92 | £116.22 | £256.14 |
 | 50 | 5 | £349.80 | £116.22 | £466.02 |
 | 100 | 9 | £629.64 | £232.44 | £862.08 |
 

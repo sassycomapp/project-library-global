@@ -1,7 +1,7 @@
 ---
 title: "spec-translation"
 doc-id: "mb-9bdef25d"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Translation
 
@@ -101,7 +101,7 @@ Each help video is held per language. The help pop-up plays the version in the u
 
 | Check | How |
 |---|---|
-| Every visible Designer text is a phrase key | Scanner over every form's YAML |
+| Every visible Designer text is a phrase key | Scanner over every `form_template.html` |
 | Every key used in code and forms exists in `en.py` | Scanner |
 | Every key in `en.py` exists in each offered language | Scanner |
 | Every language keeps the same `{name}` placeholders and plural forms | Scanner |

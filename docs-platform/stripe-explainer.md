@@ -1,6 +1,6 @@
 ---
 title: "stripe-explainer"
-updated: "2026-12-13"
+updated: "2026-12-24"
 doc-id: "mb-1bea241b"
 ---
 
@@ -42,8 +42,8 @@ Card readers are not used. Tap to Pay on a phone is not offered, because it need
 
 ## 6. What is sold
 
-- Mybizz-CS and Mybizz-Ecom share one selling module: a catalogue, stock, orders, counter sales, collection and downloads. A studio can sell products from its shelf next to its classes; a consultant can sell learning materials; a content creator can sell downloads next to service packages.
-- Posting goods to `Customers` is a Mybizz-Ecom feature.
+- Mybizz-Subs, Mybizz-CS and Mybizz-Ecom share one selling module: a catalogue, stock, orders, counter sales, collection and downloads. A studio can sell products from its shelf next to its classes; a consultant can sell learning materials; a content creator can sell downloads next to service packages.
+- Posting goods to `Customers` belongs to Mybizz-Ecom and Mybizz-Subs (subscription boxes).
 - Recurring subscriptions belong to Mybizz-Subs, which charges them by Stripe Billing on the `Client`'s own account. In Mybizz-CS and Mybizz-Ecom a service contract is sold as a package, a fixed-price order or a quote.
 
 ## 7. How tax works

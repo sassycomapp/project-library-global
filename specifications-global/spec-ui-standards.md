@@ -48,7 +48,7 @@ Why: one theme and one source of component facts stop two component sets, or two
 7. Code opens a form through its imported class or its route, never through a bare name string.
 8. Package folders are permanent. Removing a form removes only that form's own folder.
 9. Form files are written to the rules of Anvil's own `client-forms` skill, and every change is validated with `anvil --json validate`.
-10. Every form sits in one of the client packages below, named exactly so. An application creates only the packages it uses.
+10. Every form sits in one of the client packages below, named exactly so; a feature no row covers has a package of its own, named for the feature in lowercase. An application creates only the packages it uses; the feature register, not the "Used by" column, sets which application has which feature.
 
 | Package | What it holds | Used by |
 |---|---|---|

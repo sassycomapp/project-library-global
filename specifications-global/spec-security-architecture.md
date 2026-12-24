@@ -1,7 +1,7 @@
 ---
 title: "spec-security-architecture"
 doc-id: "mb-9112b5a3"
-updated: "2026-12-17"
+updated: "2026-12-24"
 ---
 # Mybizz — Security & Secrets Architecture
 
@@ -36,17 +36,17 @@ service-to-service auth" idea, which isn't specific enough to be worth extractin
 
 - **Per-client isolation:** a unique management Bearer token per client instance — compromise of
   one instance does not affect others.
-- **Encrypted storage:** management tokens stored encrypted in mb-5-mgmt's client
-  registry.
+- **Encrypted storage:** management tokens stored encrypted in Mgmt's Vault; the
+  client registry holds none.
 - **Server-side validation:** all management endpoints validate the Bearer token before
-  processing; invalid tokens receive HTTP 403.
+  processing; invalid tokens receive HTTP 401.
 - **Non-blocking event push:** client-to-Mybizz event push calls are non-blocking — failure to
   reach mb-5-mgmt does not block client instance processing.
 
 ### Token Lifecycle
 
 - **Generation:** unique token generated at provisioning (see [[[default:specifications-global/spec-client-activation-runbook|Client Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md) in
-  `specifications/`).
+  `specifications-global/`).
 - **Storage and rotation:** f-002 rules 2 and 18 ([[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md)).
 - **Revocation:** delete from Mgmt's Vault and the client's settings file.
 
@@ -55,10 +55,10 @@ service-to-service auth" idea, which isn't specific enough to be worth extractin
 The regulatory baseline (UK GDPR, the client's own privacy law, PCI DSS, standard retention periods) is Mybizz-wide — see
 [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md). The standard applicability:
 
-- **PCI DSS applies** — Mybizz processes payments via Stripe, placing
-  it in SAQ A scope per the Mybizz-wide standard.
-- **GDPR applies conditionally** — if an app serves EU customers (determined by actual client
-  base, not fixed at build time).
+- **PCI DSS applies** to an app that takes card payments through the client's own Stripe
+  account, in SAQ A scope; Mybizz-FDA takes none.
+- **UK GDPR applies to every app**; the client's own privacy law, the EU GDPR included, applies
+  as the Baseline sets out.
 - No data categories beyond the Mybizz-wide retention defaults are tracked.
 
 ### Mybizz-Live Ltd's own security and cover
@@ -78,6 +78,6 @@ Every kind of data an application holds is given one protection level. The level
 | Public | Data meant for anyone: the catalogue, public prices, published pages | Anyone, signed in or not | No restriction beyond server authority over every change |
 | Internal | The client's business data that is not about a person: stock, services, schedules, settings | Signed-in roles the access matrix names | Served only by server functions; tables give client code no access |
 | Personal | Personal data under the UK GDPR: names, contact details, addresses, order and booking history of customers and staff | The person it is about, and the roles the access matrix names, limited to their own rows where the role is row-scoped | As Internal, plus: exported and deleted on the person's request; every export is recorded in the audit log; never written to logs in clear |
-| Restricted | Special category data under the UK GDPR, credentials and keys, payment tokens, management tokens, and anything whose leak causes direct financial loss | The Owner, or the server alone | As Personal, plus: credentials and keys only in the Vault; payment card details never held (only the gateway's token); every read recorded in the audit log; a fresh second factor for any person who reads it |
+| Restricted | Special category data under the UK GDPR, credentials and keys, payment tokens, management tokens, and anything whose leak causes direct financial loss | The Owner, or the server alone | As Personal, plus: the client's credentials and keys only in the Vault, platform credentials only in the instance's settings file (f-002 rule 2); payment card details never held (only the gateway's token); every read recorded in the audit log; a fresh second factor for any person who reads it |
 
 A kind of data that fits two levels takes the higher. Retention follows the defaults of [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md); a kind of data it does not list gets its own retention, with the reason, in the application's data inventory.
