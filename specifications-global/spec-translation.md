@@ -1,7 +1,7 @@
 ---
 title: "spec-translation"
 doc-id: "mb-9bdef25d"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Translation
 
@@ -19,7 +19,7 @@ updated: "2026-12-24"
 | `de` | German | Germany | `de` / `de_DE` |
 | `it` | Italian | Italy | `it` / `it_IT` |
 
-- The business language (`business_profile.app_language`) sets the public website, documents, sample data and emails to people without an account; each user's screens, emails and help videos follow that user's own language (`users.language`). Which language each text uses is in [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) and its specification section 1.1 (decision 26).
+- The business language (`business_profile.app_language`) sets the public website, documents, sample data and emails to people without an account; each user's screens, emails and help videos follow that user's own language (`users.language`). The chat window's own texts follow the visitor's browser language where it is offered (f-044 rule 3). Which language each text uses is in [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) and its specification section 1.1 (decision 26).
 - English is the source language. A language is offered only when every phrase key exists in it.
 - No right-to-left language is offered.
 - Gateway locale: Stripe takes the first form.

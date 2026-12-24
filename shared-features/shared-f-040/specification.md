@@ -1,6 +1,6 @@
 ---
 title: "shared-f-040-specification"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-ad16660f"
 ---
 # shared-f-040 — Specification
@@ -31,7 +31,7 @@ Rule numbers are those of `scope.md`.
 
 1. Sales → New order opens the counter screen: find or add the customer (optional for an anonymous counter sale, which is placed against the contact "Counter customer"), add lines by search or barcode scan (the device camera or a keyboard-wedge scanner typing the barcode), choose the location the goods are taken from, and see totals with tax from f-033 `calculate_tax`.
 2. Payment choices on placing:
-   - **Card by QR** (stripe-reference 3.4): the stock is held with f-039 `reserve` and the physical lines are flagged `handover_at_counter`; `start_checkout` runs with `expires_at` 30 minutes; the screen shows the session URL as a QR code and polls the order until it is paid. Nothing leaves stock until payment: `on_order_paid` places the order and writes `handed_over` through f-039 `move_stock`, setting `handed_over_quantity`, in the same transaction; `on_order_expired` releases the hold and cancels the draft.
+   - **Card by QR** (stripe-reference 3.4): the stock is held with f-039 `reserve` and the physical lines are flagged `handover_at_counter`; `start_checkout` runs with `expires_at` 31 minutes; the screen shows the session URL as a QR code and polls the order until it is paid. Nothing leaves stock until payment: `on_order_paid` places the order and writes `handed_over` through f-039 `move_stock`, setting `handed_over_quantity`, in the same transaction; `on_order_expired` releases the hold and cancels the draft.
    - **Payment link**: the order is placed, stock reserved and committed, and the f-032 pay link `/pay/{token}` is emailed or texted.
    - **Cash or bank transfer**: the order is placed and f-032 `record_manual_payment` records the payment against the order's invoice.
    - **Pay on invoice**: for a contact with `pay_on_invoice_allowed`, the invoice is issued at placing with the contact's `payment_terms_days`; f-032 sends overdue reminders.

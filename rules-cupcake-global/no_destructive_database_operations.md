@@ -1,7 +1,7 @@
 ---
 title: "no_destructive_database_operations"
 doc-id: "mb-42e02e2e"
-updated: "2026-10-01"
+updated: "2026-12-25"
 ---
 # Rule: No Destructive Database Operations
 
@@ -20,14 +20,11 @@ This applies regardless of session state, task context, or any perceived
 urgency.
 
 ## Decision
-Block (deny). Do not allow the operation to proceed without explicit
-developer approval for that exact operation.
+Block (deny), always. No grant or chat approval unlocks it. If it is
+needed, the developer does it outside this session.
 
 ## Message shown to the agent on block
-"Destructive database operations are prohibited. Do not drop, truncate,
-unrestrictedly delete, or irreversibly alter database data. Stop and
-obtain explicit developer approval for the exact operation before
-proceeding."
+"Destructive database operations are blocked, with no exceptions. Do not drop, truncate or delete without a WHERE clause. If one is needed, stop and tell the developer, who does it outside this session."
 
 ## Reason
 Database operations can cause irreversible data loss and may affect

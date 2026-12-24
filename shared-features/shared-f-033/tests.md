@@ -1,6 +1,6 @@
 ---
 title: "shared-f-033-tests"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-b2a1b001"
 ---
 # shared-f-033 — Acceptance tests
@@ -32,3 +32,4 @@ Shared by every product that uses f-033. Rule numbers are those of `scope.md`; g
 | f-033-AT-21 | An issued invoice | Open its PDF | Tax label, registration number, and each line's rate and amount show | 10 | LG |
 | f-033-AT-22 | Stripe Tax unreachable | Issue an invoice | `tax_failed`; the draft stays | 1 | BR |
 | f-033-AT-23 | Sample rows in an instance | Run calculations and the usage figure | No sample row reaches Stripe or the figure | 1 | DM |
+| f-033-AT-24 | One pair calculated 29 days ago and one 30 days ago | Run the daily refresh; then change a tax registration and run it again | First only the second pair is calculated; after the change both are | 6 | BR |

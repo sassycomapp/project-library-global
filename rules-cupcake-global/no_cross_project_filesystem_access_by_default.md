@@ -1,7 +1,7 @@
 ---
 title: "no_cross_project_filesystem_access_by_default"
 doc-id: "mb-9a9b54d6"
-updated: "2026-12-14"
+updated: "2026-12-25"
 ---
 # Rule: No Cross-Project Filesystem Access by Default
 
@@ -16,12 +16,15 @@ that specific folder.
 
 The current project is the current working directory's folder, with one
 case of its own:
-- An agent opened in a repository of a business — `{slug}-app{n}`
-  or `{slug}-project-library`, opened through its
+- An agent opened in a repository of a business — `{slug}-app{n}`,
+  `{slug}-project-library` or the management app `mb-5-mgmt`, opened through its
   link `/home/dev-p/projects/{repo}` — is in that business's project. Its
   project is the whole business folder, `/mnt/c/dev/dev-{slug}/`, reached by
   its real path or by any of the business's links under
   `/home/dev-p/projects/`.
+
+Installing an OpenCode skill — any write into `~/.config/opencode/skills/`
+— needs a slip from every session, including one whose folder contains it.
 
 Reads are never blocked by this rule: Read and Grep remain free
 everywhere, in every folder.
@@ -44,10 +47,7 @@ access to the same or a different external project.
 Block (deny) writes only, per the above. Never block a read.
 
 ## Message shown to the agent on block
-"This path is outside the current project and not exempt. Writing to
-another project folder requires a separate, explicit developer permission
-slip for this occasion. Do not proceed based on a previous access or an
-assumed standing permission."
+"This path is outside the current project. Only the current project and /tmp are free; any other write needs a separate developer permission slip for this occasion. Do not proceed on a previous access or an assumed standing permission."
 
 ## Reason
 Project boundaries limit accidental damage, information exposure, and

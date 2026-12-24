@@ -1,20 +1,20 @@
 ---
 title: "feature-ledger"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-fd1d5a8f"
 ---
+
 # Readiness audit — feature ledger
 
 One line per register row. A part takes the status of its feature folder.
 
-Status: **verified** (read, no finding), **corrected** (findings applied), **failed** (a known defect is still open), **blocked** (waits on an outside condition), **not checked** (folder not yet audited; not a pass).
+Status: **verified** (read, no finding), **corrected** (findings applied), **failed** (a known defect is still open), **blocked** (waits on an answer or an outside condition).
 
-Automated checks on 2026-12-24, all rows: the part is in its scope; folders have the required files; every rule has a written test (954 rules, 1,637 tests, none run). Five parts are worded differently in register and scope (f-018.2, f-020.1, f-020.2, f-026.4, f-042.1).
+Every row, 2026-12-24: the folder is read; the folder has the files the standards require; every rule of its scope has a written test. Tests are written and not run: the applications are not built. Five parts are worded differently in register and scope (f-018.2, f-020.1, f-020.2, f-026.4, f-042.1), with the same meaning.
 
 | Status | Rows |
 |---|---|
-| corrected | 179 |
-| failed | 2 |
+| corrected | 181 |
 | verified | 12 |
 | total | 193 |
 
@@ -28,18 +28,18 @@ Automated checks on 2026-12-24, all rows: the part is in its scope; folders have
 | f-003.3 | `shared-f-003` | corrected | findings/h applied |
 | f-004 | `shared-f-004` | corrected | findings/h applied |
 | f-005 | `shared-f-005` | corrected | findings/h applied |
-| f-006 | `shared-f-006` | verified | Folder read in full by a reader; no finding |
-| f-006.1 | `shared-f-006` | verified | Folder read in full by a reader; no finding |
-| f-006.2 | `shared-f-006` | verified | Folder read in full by a reader; no finding |
-| f-006.3 | `shared-f-006` | verified | Folder read in full by a reader; no finding |
-| f-006.4 | `shared-f-006` | verified | Folder read in full by a reader; no finding |
-| f-007 | `shared-f-007` | verified | Folder read in full by a reader; no finding |
-| f-008 | `shared-f-008` | corrected | Findings applied; question 14 answered and applied |
-| f-009 | `shared-f-009` | verified | Folder read in full by a reader; no finding |
+| f-006 | `shared-f-006` | verified | Read in full; no finding in the folder |
+| f-006.1 | `shared-f-006` | verified | Read in full; no finding in the folder |
+| f-006.2 | `shared-f-006` | verified | Read in full; no finding in the folder |
+| f-006.3 | `shared-f-006` | verified | Read in full; no finding in the folder |
+| f-006.4 | `shared-f-006` | verified | Read in full; no finding in the folder |
+| f-007 | `shared-f-007` | verified | Read in full; no finding in the folder |
+| f-008 | `shared-f-008` | corrected | findings/h applied |
+| f-009 | `shared-f-009` | verified | Read in full; no finding in the folder |
 | f-010 | `shared-f-010` | corrected | findings/b applied |
-| f-011 | `shared-f-011` | verified | Folder read in full by a reader; no finding |
-| f-011.1 | `shared-f-011` | verified | Folder read in full by a reader; no finding |
-| f-011.2 | `shared-f-011` | verified | Folder read in full by a reader; no finding |
+| f-011 | `shared-f-011` | verified | Read in full; no finding in the folder |
+| f-011.1 | `shared-f-011` | verified | Read in full; no finding in the folder |
+| f-011.2 | `shared-f-011` | verified | Read in full; no finding in the folder |
 | f-012 | `shared-f-012` | corrected | findings/b applied |
 | f-013 | `shared-f-013` | corrected | findings/b applied |
 | f-013.1 | `shared-f-013` | corrected | findings/b applied |
@@ -151,19 +151,19 @@ Automated checks on 2026-12-24, all rows: the part is in its scope; folders have
 | f-026.4 | `shared-f-026` | corrected | findings/c applied |
 | f-027 | `shared-f-027` | corrected | findings/i applied |
 | f-028 | `shared-f-028` | corrected | findings/i applied |
-| f-029 | `shared-f-029` | corrected | findings/i applied; removal R4 applied |
+| f-029 | `shared-f-029` | corrected | findings/i applied |
 | f-030 | `shared-f-030` | corrected | findings/i applied |
-| f-031 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
-| f-031.1 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
-| f-031.2 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
-| f-031.3 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
-| f-031.4 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
-| f-031.5 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
-| f-031.6 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
+| f-031 | `shared-f-031` | corrected | findings/i applied |
+| f-031.1 | `shared-f-031` | corrected | findings/i applied |
+| f-031.2 | `shared-f-031` | corrected | findings/i applied |
+| f-031.3 | `shared-f-031` | corrected | findings/i applied |
+| f-031.4 | `shared-f-031` | corrected | findings/i applied |
+| f-031.5 | `shared-f-031` | corrected | findings/i applied |
+| f-031.6 | `shared-f-031` | corrected | findings/i applied |
 | f-032 | `shared-f-032` | corrected | findings/i applied |
 | f-033 | `shared-f-033` | corrected | findings/i applied |
 | f-034 | `shared-f-034` | corrected | findings/i applied |
-| f-035 | `shared-f-035` | corrected | Findings applied; question 14 answered and applied |
+| f-035 | `shared-f-035` | corrected | findings/e applied |
 | f-036 | `shared-f-036` | corrected | findings/e applied |
 | f-037 | `shared-f-037` | corrected | findings/e applied |
 | f-038 | `shared-f-038` | corrected | findings/e applied |
@@ -174,20 +174,20 @@ Automated checks on 2026-12-24, all rows: the part is in its scope; folders have
 | f-042.1 | `shared-f-042` | corrected | findings/e applied |
 | f-042.2 | `shared-f-042` | corrected | findings/e applied |
 | f-042.3 | `shared-f-042` | corrected | findings/e applied |
-| f-043 | `shared-f-043` | corrected | findings/f applied; recheck pending |
-| f-044 | `shared-f-044` | failed | findings/f: applied, except readme links to platform documents (and research.md for f-045); not rechecked |
-| f-045 | `shared-f-045` | failed | findings/f: applied, except readme links to platform documents (and research.md for f-045); not rechecked |
-| f-046 | `shared-f-046` | corrected | findings/f applied; recheck pending; research.md missing |
-| f-047 | `shared-f-047` | corrected | findings/f applied; recheck pending; research.md missing |
-| f-048 | `shared-f-048` | corrected | findings/f applied; recheck pending |
-| f-049 | `shared-f-049` | corrected | findings/f applied; recheck pending |
-| f-050 | `mb-2-subs-f-050` | corrected | Earlier findings applied; question 19 answered and applied |
+| f-043 | `shared-f-043` | corrected | findings/f applied |
+| f-044 | `shared-f-044` | corrected | findings/f applied |
+| f-045 | `shared-f-045` | corrected | findings/f applied; research.md written |
+| f-046 | `shared-f-046` | corrected | findings/f applied; research.md written |
+| f-047 | `shared-f-047` | corrected | findings/f applied; research.md written |
+| f-048 | `shared-f-048` | corrected | findings/f applied |
+| f-049 | `shared-f-049` | corrected | findings/f applied |
+| f-050 | `mb-2-subs-f-050` | corrected | findings/g applied |
 | f-051 | `mb-2-subs-f-051` | corrected | findings/g applied |
 | f-052 | `mb-2-subs-f-052` | corrected | findings/g applied |
 | f-053 | `mb-2-subs-f-053` | corrected | findings/g applied |
 | f-054 | `mb-3-cs-f-054` | corrected | findings/g applied |
 | f-055 | `mb-3-cs-f-055` | corrected | findings/g applied |
-| f-056 | `mb-3-cs-f-056` | corrected | Earlier findings applied; question 19 answered and applied |
+| f-056 | `mb-3-cs-f-056` | corrected | findings/g applied |
 | f-057 | `mb-3-cs-f-057` | corrected | findings/g applied |
 | f-058 | `mb-3-cs-f-058` | corrected | findings/g applied |
 | f-059 | `mb-4-ecom-f-059` | corrected | findings/j applied |
@@ -195,21 +195,21 @@ Automated checks on 2026-12-24, all rows: the part is in its scope; folders have
 | f-061 | `mb-4-ecom-f-061` | corrected | findings/j applied |
 | f-062 | `mb-4-ecom-f-062` | corrected | findings/j applied |
 | f-063 | `mb-4-ecom-f-063` | corrected | findings/j applied |
-| f-064 | `mb-4-ecom-f-064` | corrected | findings/j applied; question 16 answered and applied |
-| f-065 | `mb-4-ecom-f-065` | verified | Folder read in full by a reader; no finding |
-| f-066 | `mb-4-ecom-f-066` | verified | Folder read in full by a reader; no finding |
+| f-064 | `mb-4-ecom-f-064` | corrected | findings/j applied |
+| f-065 | `mb-4-ecom-f-065` | verified | Read in full; no finding in the folder |
+| f-066 | `mb-4-ecom-f-066` | verified | Read in full; no finding in the folder |
 | f-067 | `mb-4-ecom-f-067` | corrected | findings/j applied |
-| f-068 | `mb-4-ecom-f-068` | corrected | findings/j applied; question 17 answered and applied |
+| f-068 | `mb-4-ecom-f-068` | corrected | findings/j applied |
 | f-069 | `mb-4-ecom-f-069` | corrected | findings/j applied |
-| f-070 | `mb-5-mgmt-f-070` | corrected | findings/l and m applied |
-| f-071 | `mb-5-mgmt-f-071` | corrected | findings/l and m applied |
-| f-072 | `mb-5-mgmt-f-072` | corrected | findings/l and m applied |
-| f-073 | `mb-5-mgmt-f-073` | corrected | findings/l and m applied |
-| f-074 | `mb-5-mgmt-f-074` | corrected | findings/l and m applied |
-| f-075 | `mb-5-mgmt-f-075` | corrected | findings/l and m applied |
-| f-076 | `mb-5-mgmt-f-076` | corrected | findings/l and m applied |
-| f-077 | `mb-5-mgmt-f-077` | corrected | findings/l and m applied |
-| f-078 | `mb-5-mgmt-f-078` | corrected | findings/l and m applied |
-| f-079 | `mb-5-mgmt-f-079` | corrected | findings/l and m applied |
-| f-080 | `mb-5-mgmt-f-080` | corrected | findings/l and m applied |
-| f-081 | `mb-5-mgmt-f-081` | corrected | findings/l and m applied |
+| f-070 | `mb-5-mgmt-f-070` | corrected | findings/l, m applied |
+| f-071 | `mb-5-mgmt-f-071` | corrected | findings/l, m applied |
+| f-072 | `mb-5-mgmt-f-072` | corrected | findings/l, m applied |
+| f-073 | `mb-5-mgmt-f-073` | corrected | findings/l, m applied |
+| f-074 | `mb-5-mgmt-f-074` | corrected | findings/l, m applied |
+| f-075 | `mb-5-mgmt-f-075` | corrected | findings/l, m applied |
+| f-076 | `mb-5-mgmt-f-076` | corrected | findings/l, m applied |
+| f-077 | `mb-5-mgmt-f-077` | corrected | findings/l, m applied |
+| f-078 | `mb-5-mgmt-f-078` | corrected | findings/l, m applied |
+| f-079 | `mb-5-mgmt-f-079` | corrected | findings/l, m applied |
+| f-080 | `mb-5-mgmt-f-080` | corrected | findings/l, m applied |
+| f-081 | `mb-5-mgmt-f-081` | corrected | findings/l, m applied |

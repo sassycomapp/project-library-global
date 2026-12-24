@@ -1,6 +1,6 @@
 ---
 title: "shared-f-033-specification"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-2c48a796"
 ---
 # shared-f-033 — Specification
@@ -20,7 +20,7 @@ Rule numbers are those of `scope.md`. Stripe's tax codes, tax locations, recordi
 1. `calculate_tax(lines, customer, currency)` creates a Stripe Tax Calculation (`POST /v1/tax/calculations`) with the customer's address and verified tax number, and returns per line the rate, amount and `taxability_reason`, the totals, the calculation id and its `expires_at`.
 2. f-017 calls it when a quote is sent; f-032 calls it when an invoice is issued, and `record_tax(calculation, reference)` then creates the Tax Transaction (`POST /v1/tax/transactions/create_from_calculation`, `reference` the invoice number). An accepted quote's invoice reuses the quote's calculation while it has not expired.
 3. A Checkout payment with automatic tax is recorded by Stripe itself; f-032 takes its tax from the session (f-032 specification 1.2 step 4). A Mybizz-Subs membership charge is recorded by Stripe Billing.
-4. `reverse_tax(transaction, lines or full, reference)` creates a reversal (`POST /v1/tax/transactions/create_reversal`) for a credit note against a sale the instance recorded; a Stripe refund of a Checkout sale is reversed by Stripe.
+4. `reverse_tax(transaction, lines or full, reference)` creates a reversal (`POST /v1/tax/transactions/create_reversal`) for a credit note against a sale the instance recorded, and for a lost or accepted dispute on any sale, a Checkout sale included, since Stripe Tax does not reverse tax for a dispute by itself (f-036 specification 1.3 step 3); a Stripe refund of a Checkout sale is reversed by Stripe.
 5. A calculation that fails returns `tax_failed` with Stripe's message; the caller keeps its draft and nothing is recorded.
 
 ### 1.3 Business tax numbers and reverse charge
@@ -32,7 +32,7 @@ Rule numbers are those of `scope.md`. Stripe's tax codes, tax locations, recordi
 ### 1.4 Price display and the checkout country
 
 1. The customer's country is taken from the signed-in Customer's address, else from the country the visitor picks in the price display (defaulting from the browser's locale), and is kept for the visit.
-2. `display_price(item, country)`: for a UK or EU country it returns the price with tax included and `tax_behavior` `inclusive`; elsewhere the price without tax and `exclusive`. The included figure uses `tax_display_cache`, filled by the task `refresh_tax_display` once per local day (hourly in UTC, `config.tax_display_last_run`, f-004) with one nominal calculation per customer country seen in the last 30 days and tax code on sale; a missing pair is calculated on first use. When the storefront currency is not the system currency, the tax-included figure comes from f-034 `price_in(item, currency, country)`, rounded after tax, and Checkout charges that amount with `tax_behavior` `inclusive` (f-034 specification 1.3 steps 3 and 4).
+2. `display_price(item, country)`: for a UK or EU country it returns the price with tax included and `tax_behavior` `inclusive`; elsewhere the price without tax and `exclusive`. The included figure uses `tax_display_cache`, filled with one nominal calculation per customer country and tax code. The task `refresh_tax_display` runs once per local day (hourly in UTC, `config.tax_display_last_run`, f-004) and, of the countries seen in the last 30 days and the tax codes on sale, calculates again only the pairs calculated 30 or more days ago, or every pair when the status refresh (f-032) finds the client's tax registrations changed; a missing pair is calculated on first use. When the storefront currency is not the system currency, the tax-included figure comes from f-034 `price_in(item, currency, country)`, rounded after tax, and Checkout charges that amount with `tax_behavior` `inclusive` (f-034 specification 1.3 steps 3 and 4).
 3. A business with a verified tax number from another country sees prices without tax.
 4. Before Checkout the customer confirms the country; f-032 passes it locked (`shipping_address_collection.allowed_countries` set to that country for physical goods; billing address required for every sale). After payment, a billing or shipping country different from the confirmed one sets the record's `tax_country_mismatch` and alerts the Owner (f-005 `register_alert("tax_country_mismatch")`) before fulfilment.
 

@@ -1,11 +1,13 @@
 ---
 title: "shared-f-018-schema"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-a6c556e9"
 ---
 # shared-f-018 — Schema
 
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
+
+This feature also reads and writes `email_templates`, declared in the authoritative schema.
 
 ## `email_config`
 One row: the client's email mode and domain (rules 3 and 8).
@@ -14,7 +16,7 @@ One row: the client's email mode and domain (rules 3 and 8).
 |---|---|---|
 | `mode` | string | `forwarding` / `mailboxes` |
 | `domain` | string | The client's own domain, e.g. `abc.com`; empty for a Mybizz-FDA client without one |
-| `inbound_address` | string | `{instance-name}@in.{product}.mybizz.live` (rule 5) |
+| `inbound_address` | string | `{instance-name}@in.{product}.mybizz.live`, or `in{n}.` for a later AWS account (rule 5) |
 | `default_from` | string | Sender of confirmations, reminders, invoices and receipts: an address on the domain, or the reply address of rule 8 |
 | `reply_to` | string | The client's own address, when sending without a domain |
 | `dns_verified` | bool | Every record of the domain step is live |

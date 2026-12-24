@@ -1,6 +1,6 @@
 ---
 title: "shared-f-036-specification"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-8491b6e7"
 ---
 # shared-f-036 — Specification
@@ -18,15 +18,16 @@ Rule numbers are those of `scope.md`. Stripe's events, key permissions and webho
 ### 1.2 Evidence pack and response
 
 1. `register_dispute_evidence(record_type, fn, on_closed)` is called at start-up by each feature that sells, which states its evidence in its own specification: f-031 (`booking`, specification 1.12), f-040 (`order`: items, shipping address, carrier, tracking and delivery confirmation, or collection), membership features (`membership`: plan, start, the charges and the cancellation terms). `fn(record)` returns texts and files for Stripe's evidence fields.
-2. `build_evidence_pack(dispute)` gathers: the record's evidence; the invoice PDF (f-032); the acceptance records of the Terms and the Privacy Policy with versions and times (f-026); the customer's name, email and billing address; and the email messages with the customer about the sale (f-018). Finance & Reports → Disputes shows the pack beside the dispute, mapped to Stripe's evidence fields, with an editable explanation and room for added files (PDF, PNG or JPEG, together at most 4.5 MB, Stripe's limit).
-3. `submit_dispute_evidence(dispute, fields, files)` (Owner, Manager) uploads each file to Stripe (`POST /v1/files`, purpose `dispute_evidence`) and submits the evidence (`POST /v1/disputes/{id}` with `submit=true`); a draft is saved without `submit` until then. The status follows Stripe to `under_review`.
+2. `build_evidence_pack(dispute)` gathers: the record's evidence; the invoice PDF (f-032); the acceptance records of the Terms and the Privacy Policy with versions and times (f-026); the customer's name, email and billing address; and the email messages with the customer about the sale (f-018). Finance & Reports → Disputes shows the pack beside the dispute, mapped to Stripe's evidence fields, with an editable explanation and room for added files (PDF, PNG or JPEG, together at most 4.5 MB and under 50 pages, Stripe's limits).
+   A Direct Debit claim other than an ACH authorisation inquiry shows no pack and cannot be submitted (`not_open`).
+3. `submit_dispute_evidence(dispute, fields, files)` (Owner, Manager) runs after a confirmation that states Stripe's further fee for a response (£20 on a UK account), returned if the dispute is won. It uploads each file to Stripe (`POST /v1/files`, purpose `dispute_evidence`) and submits the evidence (`POST /v1/disputes/{id}` with `submit=true`); a draft is saved without `submit` until then. The status follows Stripe to `under_review`.
 4. `accept_dispute(dispute)` (Owner, Manager, after a confirmation) closes it at Stripe (`POST /v1/disputes/{id}/close`); Stripe marks it `lost`.
 5. The submitted pack is kept in the client's private bucket (f-008 `disputes/{dispute_id}/`), deleted after 10 years with the payment records (decision 34). f-036 registers with f-009 `register_personal_data("disputes", …)` with erase mode `keep` for 10 years, its bucket function naming the pack's folder.
 
 ### 1.3 Outcomes in the books
 
 1. When Stripe takes the funds, f-036 calls f-032 to record a `payments` row of `kind` `chargeback` linked to the original payment, with `amount` the disputed amount in the payment's currency and `system_amount` and `fee` from the dispute's balance transaction; f-035's realised gain or loss is computed as for a refund ([[[default:shared-features/shared-f-035/decisions/adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss]]](C:/dev/project-library-global/shared-features/shared-f-035/decisions/adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss.md)).
-2. A won dispute records a `chargeback_reversal` from its reinstating balance transaction, with any fee Stripe returns.
+2. A won dispute records a `chargeback_reversal` from its reinstating balance transaction, with any fee Stripe returns. The response fee is recorded from its balance transaction with the chargeback, and its return on a win with the reversal.
 3. A lost or accepted dispute issues f-032 `issue_credit_note` for the disputed amount against the invoice and calls f-033 `reverse_tax` for the sale's tax transaction, unless that transaction already carries a reversal for the dispute ([[[default:adr-global/adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes]]](C:/dev/project-library-global/adr-global/adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md)).
 4. A dispute created already `lost` (rule 7) runs steps 1 and 3 at once.
 5. Each step calls f-035 `log_financial_action` in its own transaction, and the registered handler's `on_closed(record, outcome)` lets the selling feature update its record (for example a membership paused or an order marked disputed).
@@ -36,7 +37,7 @@ Rule numbers are those of `scope.md`. Stripe's events, key permissions and webho
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
 | `list_disputes`, `get_dispute` | Owner, Manager | Filters, dispute | Disputes with pack | `not_allowed` |
-| `save_dispute_draft`, `submit_dispute_evidence` | Owner, Manager | Dispute, fields, files | Dispute | `invalid`, `file_too_large`, `past_deadline`, `stripe_failed` |
+| `save_dispute_draft`, `submit_dispute_evidence` | Owner, Manager | Dispute, fields, files | Dispute | `invalid`, `file_too_large`, `too_many_pages`, `not_open`, `past_deadline`, `stripe_failed` |
 | `accept_dispute` | Owner, Manager | Dispute | Dispute | `not_open`, `stripe_failed` |
 
 Server-only: `apply_dispute_event`, `register_dispute_evidence` (with `on_closed`), `build_evidence_pack`, the task `remind_disputes` (hourly).

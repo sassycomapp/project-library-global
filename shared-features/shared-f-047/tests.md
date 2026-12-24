@@ -1,6 +1,6 @@
 ---
 title: "shared-f-047-tests"
-updated: "2026-12-19"
+updated: "2026-12-25"
 doc-id: "mb-d62fb181"
 ---
 # shared-f-047 — Acceptance tests
@@ -23,6 +23,6 @@ Shared by every product that uses f-047. Rule numbers are those of `scope.md`; g
 | f-047-AT-12 | Phone off; two replies approved | Switch the phone on | Both sent in order; the item closed | 6 | LG |
 | f-047-AT-13 | A reply approved 26 hours before the phone returns | The phone returns | Not sent; waits for a team member | 6 | BR |
 | f-047-AT-14 | A send fails at the carrier | `sms:failed` arrives | Message `failed`; an item | 6 | BR |
-| f-047-AT-15 | Opening the SMS step | Read it | The carrier notice shows and must be accepted before connecting | 7 | LG |
+| f-047-AT-15 | Opening the SMS step | Read it | The notice shows the carrier terms and the install from outside Google Play, and must be accepted before connecting | 7 | LG |
 | f-047-AT-16 | Connected | Disconnect | Webhooks deleted; Vault entries gone; a later approval sends nothing | 8 | SC |
 | f-047-AT-17 | A business in German | A customer texts in Italian | The reply drafted in Italian | 3 | IN |

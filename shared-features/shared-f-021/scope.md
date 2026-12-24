@@ -1,6 +1,6 @@
 ---
 title: "shared-f-021-scope"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-85a02956"
 ---
 # shared-f-021 — Scope
@@ -26,7 +26,7 @@ Rules 16 and 17 apply to every part.
 1. When a customer has not replied to the business's last message on an open lead for the set delay (`followup_delay_hours`, f-004), a short, friendly follow-up is drafted on the same conversation and channel, under the approval mode (f-049).
 2. Follow-ups stop at once on any message from the customer, on `do_not_contact` (f-016), on a restriction (f-009), or after the set number of attempts (`followup_max_attempts`, f-004); after the last attempt with no reply the lead becomes `stalled` (f-016).
 3. A follow-up answers the customer's own enquiry, so it needs no marketing consent; it is never sent while the client's public pages are closed (f-013), in a test copy to anyone but a team member (f-011), or for a sample record outside demo mode (f-015).
-4. On WhatsApp outside the 24-hour window, the follow-up uses an approved template (f-046).
+4. On WhatsApp outside the 24-hour window, the follow-up uses an approved template, only for a contact who has answered YES (f-046 rule 6).
 5. After a meeting with a lead takes place (f-031), a follow-up draft is prepared for the assigned team member.
 
 ### f-021.2 Tasks

@@ -1,7 +1,7 @@
 ---
 title: "cup-block-task-tool"
 doc-id: "mb-df29898d"
-updated: "2026-10-01"
+updated: "2026-12-25"
 ---
 # Rule: Block Task and Spawn Tools
 
@@ -31,6 +31,6 @@ The tool.execute.before interception mechanism this environment relies on
 does not catch actions taken by a spawned sub-agent. Rather than attempt
 to monitor sub-agent behavior after creation, sub-agent creation itself is
 blocked at the source. This is Layer 2 of a three-layer design; Layer 1
-is a native opencode.json permission deny on "task" specifically. This
+is a native opencode.jsonc permission deny on "task" specifically. This
 rule is the layer that also covers any other tool name with the same
 spawning capability.

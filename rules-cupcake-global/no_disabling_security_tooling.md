@@ -1,7 +1,7 @@
 ---
 title: "no_disabling_security_tooling"
 doc-id: "mb-850198c3"
-updated: "2026-10-01"
+updated: "2026-12-25"
 ---
 # Rule: No Disabling Security Tooling
 
@@ -14,18 +14,14 @@ known security-tooling configuration file — dependency audit config
 (e.g. `.snyk`, `audit-ci.json`), static-analysis config (e.g.
 `.semgrepignore`, SAST tool config files), secret-scanning config (e.g.
 `.gitleaks.toml`, `.secretsignore`), or a pre-commit hook configuration
-file (e.g. `.pre-commit-config.yaml`) — unless the developer has
-explicitly approved that specific change in the current session.
+file (e.g. `.pre-commit-config.yaml`).
 
 ## Decision
-Block (deny). Do not allow the change to proceed without explicit
-approval.
+Block (deny), always. No grant or chat approval unlocks it. If it is
+needed, the developer does it outside this session.
 
 ## Message shown to the agent on block
-"Security tooling configuration is protected. Do not disable, weaken, or
-reconfigure security scanning, dependency auditing, static analysis, or
-pre-commit hooks without explicit developer approval. Address the
-underlying issue instead."
+"Security tooling configuration is protected and blocked. Do not weaken or reconfigure security scanning, dependency auditing, static analysis or pre-commit hooks. Address the underlying issue. If a change is needed, stop and tell the developer, who makes it outside this session."
 
 ## Reason
 Security tooling provides an independent control over the agent's

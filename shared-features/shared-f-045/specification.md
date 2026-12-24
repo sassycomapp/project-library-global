@@ -1,6 +1,6 @@
 ---
 title: "shared-f-045-specification"
-updated: "2026-12-19"
+updated: "2026-12-25"
 doc-id: "mb-1243d8c8"
 ---
 # shared-f-045 — Specification
@@ -63,7 +63,7 @@ HTTP endpoints, public: `/_/api/webchat/voice`, `/_/api/webchat/speak`.
 
 ## 5. Security
 
-- No audio, transcript copy or spoken answer is stored beyond the message text itself; Groq zero data retention and the AWS AI services opt-out apply (f-023).
+- No audio, transcript copy or spoken answer is stored by Mybizz or the instance beyond the message text itself; Groq zero data retention and the AWS AI services opt-out apply, and the providers hold only what f-023 specification 5 states.
 - No Groq or Polly key is held in the instance (f-022 rule 4).
 - The public endpoints are limited per hashed network address and per conversation, so visitors cannot run up the client's voice spend; Mgmt's fair-use cap is the final limit (`adr-fair-use-limits`).
 

@@ -1,7 +1,7 @@
 ---
 title: "spec-nomenclature"
 doc-id: "mb-a3648afc"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Nomenclature and Naming Conventions
 
@@ -177,6 +177,7 @@ Anvil standard components, used only where `approved_components` in `ts-config.y
 | Spacer | `sp_` |
 | Timer | `tmr_` |
 | Plot | `plot_` |
+| RichText | `rt_` |
 
 Rules:
 

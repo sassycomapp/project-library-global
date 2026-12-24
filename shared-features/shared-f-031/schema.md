@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-schema"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-9b513ecc"
 ---
 # shared-f-031 — Schema
@@ -121,7 +121,7 @@ Appointments and group places (f-031).
 | `payment_option` | string | `none` (no charge: Mybizz-FDA meetings and free consultations) / `full` / `deposit` / `on_the_day` / `invoice` / `package` / `membership` (Mybizz-Subs booking allowance) |
 | `deposit_amount` | number | For `deposit`, in `currency` |
 | `payment_status` | string | `none` / `unpaid` / `deposit_paid` / `paid` / `pay_on_day` / `invoiced` / `package` / `membership` / `refunded` / `disputed` (a lost dispute, f-036) |
-| `hold_expires_at` | datetime | For `pending`: 30 minutes after creation |
+| `hold_expires_at` | datetime | For `pending`: 31 minutes after creation |
 | `special_requests` | string | |
 | `metadata` | simpleObject | Intake form answers |
 | `source` | string | Where the customer came from (blog, landing page, social, direct) |
@@ -131,7 +131,7 @@ Appointments and group places (f-031).
 | `reminder_24h_sent_at` | datetime | Set when sent, so it is sent once |
 | `reminder_1h_sent_at` | datetime | Set when sent |
 | `cancelled_at` | datetime | |
-| `google_event_id` | string | The event written to the practitioner's Google Calendar, when connected |
+| `google_event_id` | string | The event written to the practitioner's "Mybizz bookings" Google calendar, when connected |
 | `invoice_ids` | links → invoice | Invoices issued for this record |
 | `payment_ids` | links → payments | Payments, refunds and chargebacks |
 | `credit_note_ids` | links → credit_notes | Credit Notes |
@@ -168,12 +168,12 @@ Figures per practitioner per day, written through f-005's summary task.
 ## f-031.2
 
 ### `calendar_connections`
-A team member's Google Calendar (f-031). Busy times block the team member's availability; bookings are written to the calendar. Tokens are in the Vault.
+A team member's Google Calendar (f-031). Busy times block the team member's availability; bookings are written to a "Mybizz bookings" calendar in the member's Google account. Tokens are in the Vault.
 
 | Column | Type | Notes |
 |---|---|---|
 | `user_id` | link → users | |
-| `google_calendar_id` | string | |
+| `google_calendar_id` | string | The "Mybizz bookings" calendar Mybizz made |
 | `connected` | bool | |
 | `sync_token` | string | Google's incremental sync token |
 | `watch_channel_id` | string | Google push-notification channel |

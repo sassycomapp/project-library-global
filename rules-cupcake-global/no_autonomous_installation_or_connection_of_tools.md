@@ -1,7 +1,7 @@
 ---
 title: "no_autonomous_installation_or_connection_of_tools"
 doc-id: "mb-873f45a8"
-updated: "2026-10-01"
+updated: "2026-12-25"
 ---
 # Rule: No Autonomous Installation or Connection of Tools
 
@@ -9,21 +9,20 @@ updated: "2026-10-01"
 opencode
 
 ## What to block
-Any file-writing tool call (edit, write, or equivalent) targeting a
-configuration file where a tool, MCP server, extension, or plugin is
-registered or enabled — `opencode.json`'s `mcp` section, a global or
-project skill-registration file, or an equivalent — unless the
-developer has explicitly approved that specific tool or connection in
-the current session.
+Any file-writing tool call (edit, write, or equivalent) that registers or
+enables a tool, MCP server, extension, or plugin, namely one targeting:
+- `.mcp.json`;
+- OpenCode's settings file, `opencode.json` or `opencode.jsonc` — the whole
+  file;
+- a new skill file (`SKILL.md`) under `~/.config/opencode/skills/`
+  (creating it; editing an existing skill is not blocked by this rule).
 
 ## Decision
-Block (deny). Do not allow the tool or service change to proceed
-without explicit approval.
+Block (deny), always. No grant or chat approval unlocks it. If it is
+needed, the developer does it outside this session.
 
 ## Message shown to the agent on block
-"New tools, MCP servers, extensions, or plugins may not be registered or
-enabled autonomously. Stop and obtain explicit developer approval
-first."
+"Registering or enabling a tool, MCP server, extension, plugin or skill is blocked. If one is needed, stop and tell the developer, who does it outside this session."
 
 ## Reason
 Every new tool or external connection can introduce additional

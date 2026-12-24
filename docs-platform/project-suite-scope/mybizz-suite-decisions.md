@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-decisions"
-updated: "2026-12-23"
+updated: "2026-12-25"
 doc-id: "mb-e350d0b2"
 ---
 # Mybizz Project Suite — Decisions of Intent
@@ -523,3 +523,219 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** f-045 rule 4; f-006 rule 3; suite design section 5.2.
 
 **Answer:** Agreed, 2026-12-23.
+
+## 51. One confirmation after STOP
+
+**Question:** After a customer sends STOP, is any message still sent?
+
+**Settles:** Mybizz-FDA concept and architecture explainer.
+
+**Answer:** One confirmation, then nothing further. Agreed, 2026-12-24.
+
+## 52. Languages of the Mybizz-FDA screens
+
+**Question:** Are the Mybizz-FDA screens in English only at first?
+
+**Settles:** Mybizz-FDA feature list.
+
+**Answer:** English, French, German, Spanish and Italian. Agreed, 2026-12-24.
+
+## 53. The two acknowledgements at set-up
+
+**Question:** Does the Owner acknowledge the data Mybizz holds, as well as responsibility for the policies?
+
+**Settles:** f-026.2.
+
+**Answer:** Yes, on the same screen. Agreed, 2026-12-24.
+
+## 54. The exchange rate of the AI gateway
+
+**Question:** Is the dollar rate typed by hand or fetched?
+
+**Settles:** `mb-5-mgmt` f-079.
+
+**Answer:** Fetched automatically. Agreed, 2026-12-24.
+
+## 55. Payment at booking in Mybizz-Subs
+
+**Question:** Does Mybizz-Subs take payment when a class or session is booked?
+
+**Settles:** f-031.5; Mybizz-Subs column of the register.
+
+**Answer:** Yes, in full only: no deposit, pay on the day or invoice. Agreed, 2026-12-24.
+
+## 56. Who sees the Memberships settings
+
+**Question:** Is the Memberships tab for the Owner only?
+
+**Settles:** f-004.
+
+**Answer:** Owner and Manager. Agreed, 2026-12-24.
+
+## 57. Uploading existing members
+
+**Question:** Can a Mybizz-Subs client bring in members who already pay?
+
+**Settles:** `mb-2-subs` f-051.
+
+**Answer:** Yes, by upload, each with a "paid up to" date. Agreed, 2026-12-24.
+
+## 58. Member segments
+
+**Question:** Are there ready-made segments by membership status?
+
+**Settles:** f-016; `mb-2-subs` f-051.
+
+**Answer:** Yes: active, paused, overdue and former members. Agreed, 2026-12-24.
+
+## 59. Early fraud warnings
+
+**Question:** Is the client told of an early fraud warning from Stripe?
+
+**Settles:** f-036; `stripe-config`.
+
+**Answer:** Yes. No money moves. Agreed, 2026-12-24.
+
+## 60. A second acknowledgement switch
+
+**Question:** A setting for legal compliance had no described purpose. Is it kept?
+
+**Settles:** f-004 schema.
+
+**Answer:** No. Agreed, 2026-12-24.
+
+## 61. Agreement of uploaded members
+
+**Question:** What shows that uploaded members agreed to the terms and renewal?
+
+**Settles:** `mb-2-subs` f-051.
+
+**Answer:** The team confirms it before an upload, and the confirmation is logged. Agreed, 2026-12-24.
+
+## 62. Boxes for time paid ahead
+
+**Question:** What happens to boxes for time an uploaded member has already paid for?
+
+**Settles:** `mb-2-subs` f-051.
+
+**Answer:** Boxes are made for each prepaid period still to start, and the upload screen says how they are dated. Agreed, 2026-12-24.
+
+## 63. The financial audit log
+
+**Question:** Is the financial audit log ever deleted?
+
+**Settles:** f-008; f-035.
+
+**Answer:** Never. It is held in the client's bucket after 30 days. Agreed, 2026-12-24.
+
+## 64. Paying for repeated bookings
+
+**Question:** Are repeated bookings paid up front, and do they run until cancelled?
+
+**Settles:** f-031.
+
+**Answer:** A repeat is never paid up front, and repeats end within 12 months. Agreed, 2026-12-24.
+
+## 65. A public sale on a member price list
+
+**Question:** Does a public sale apply on top of a price-list price?
+
+**Settles:** `mb-4-ecom` f-064.
+
+**Answer:** No. The lower of the two prices applies. Agreed, 2026-12-24.
+
+## 66. How long an order is kept for collection
+
+**Question:** Does the collection email state it?
+
+**Settles:** f-041.
+
+**Answer:** Yes. Agreed, 2026-12-24.
+
+## 67. Member prices and credits need sign-in
+
+**Question:** Can a typed email address use a member discount, an included session or a package credit?
+
+**Settles:** f-031; f-040; `mb-2-subs` f-050.
+
+**Answer:** No. The customer signs in, or the team makes the order or booking. Agreed, 2026-12-24.
+
+## 68. Assisted setup for Mybizz-FDA
+
+**Question:** Is assisted setup sold for Mybizz-FDA?
+
+**Settles:** Tiers model; f-003; f-013.
+
+**Answer:** No. Agreed, 2026-12-24.
+
+## 69. The company plan
+
+**Question:** Does the company plan name all four products?
+
+**Settles:** `mybizz-live-business-plan`.
+
+**Answer:** Yes. Agreed, 2026-12-24.
+
+## 70. Order of build and launch
+
+**Question:** In what order are the products built and marketed?
+
+**Settles:** Business plans.
+
+**Answer:** All five applications are built one at a time in number order, set up and tested before marketing. Mybizz-FDA is marketed first; Mybizz-Subs, Mybizz-CS and Mybizz-Ecom then launch together. Agreed, 2026-12-24.
+
+## 71. Status colours and page widths
+
+**Question:** Are status colours and page widths added to the theme?
+
+**Settles:** `planned-work\theme-status-colours-and-page-widths.md`.
+
+**Answer:** Yes, later, as David's change to the theme. Agreed, 2026-12-24.
+
+## 72. What the client feature lists promise
+
+**Question:** The Mybizz-CS feature list says more than the designs give in places. Is the wording corrected?
+
+**Settles:** `mb-3-cs-feature-list`.
+
+**Answer:** Yes. The list states what the designs give, and no feature leaves it. Agreed, 2026-12-24.
+
+## 73. Customer names and the writing assists
+
+**Question:** Do the email reply, invoice message and quote text assists send customer names to the AI?
+
+**Settles:** f-022.
+
+**Answer:** No. Labels are sent in place of names and contact details. Spoken requests and front desk drafting include names as said or written. Agreed, 2026-12-24.
+
+## 74. Editing email templates
+
+**Question:** Can a client change the wording of its automatic emails?
+
+**Settles:** f-018.
+
+**Answer:** Yes, the Owner or a Manager, in Settings. Agreed, 2026-12-24.
+
+## 75. The one-to-one pledge in the platform applications
+
+**Question:** Do Mybizz-Subs, Mybizz-CS and Mybizz-Ecom ask for the pledge at set-up?
+
+**Settles:** f-003; f-049.
+
+**Answer:** Yes, as Mybizz-FDA does. Agreed, 2026-12-24.
+
+## 76. Research outside the PC on providers
+
+**Question:** May Claude check provider facts at the providers' websites and write the research notes?
+
+**Settles:** the `research.md` of each shared feature that relies on an outside provider.
+
+**Answer:** Yes, as a separate job before building. Agreed, 2026-12-24.
+
+## 77. The other client feature lists
+
+**Question:** do the Mybizz-Subs and Mybizz-FDA feature lists state only what the designs give, as the Mybizz-CS list does?
+
+**Settles:** `mb-2-subs-feature-list`; `mb-1-fda-feature-list`.
+
+**Answer:** Yes, and no feature leaves either list. Agreed, 2026-12-24.

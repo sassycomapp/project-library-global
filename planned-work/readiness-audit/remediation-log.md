@@ -1,6 +1,6 @@
 ---
 title: "remediation-log"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-0a1bdebb"
 ---
 # Readiness audit — remediation log
@@ -17,10 +17,10 @@ Every correction made so far. The exact old and new text is in `tools/b1.py`, `t
 | 6 | 23 tables without `created_at`; edited tables without `updated_at` | Columns added, none removed | 8 shared schemas, 11 Mgmt schemas | `fcheck.py` rerun |
 | 7 | Mgmt used a `config` table no document defined; two links named no table | Table defined in f-070; links point to `servers` | Mgmt f-070, f-071, f-073 | `fcheck.py` rerun |
 | 8 | Two alerts missing from the alert list | Added | f-005 specification | Read against f-026 and f-033 |
-| 9 | The Vault refused the keys of f-022, f-031, f-042, f-046 and f-047: names not registered | Names registered. The names for f-022, f-031 and f-042 are Claude's choice: those features named none | f-002 schema | Not rechecked |
-| 10 | The website chat broke the general rate limit | An endpoint may set its own limit; the chat has one | f-009, f-044, `spec-security` | Not rechecked |
-| 11 | Front desk contradictions (43 edits, items 9 and 10 included) | See `tools/b1.py` | f-002, f-004, f-009, f-012, f-016, f-018, f-031, f-043 to f-049, `spec-security`, Mybizz-FDA documents and feature list | Not rechecked |
-| 12 | Demo sign-in code blocked; WhatsUp written for WhatsApp; referral banner on the wrong emails; quote acceptance not recorded; lead source lost; names sent to the AI; follow-ups never started (13 edits) | See `tools/b2.py` | f-014 to f-018, f-021, f-023, f-048 | Not rechecked |
+| 9 | The Vault refused the keys of f-022, f-031, f-042, f-046 and f-047: names not registered | Names registered. The names for f-022, f-031 and f-042 are Claude's choice: those features named none | f-002 schema | Rechecked 2026-12-24 (rows 90 and 91) |
+| 10 | The website chat broke the general rate limit | An endpoint may set its own limit; the chat has one | f-009, f-044, `spec-security` | Rechecked 2026-12-24 (rows 90 and 91) |
+| 11 | Front desk contradictions (43 edits, items 9 and 10 included) | See `tools/b1.py` | f-002, f-004, f-009, f-012, f-016, f-018, f-031, f-043 to f-049, `spec-security`, Mybizz-FDA documents and feature list | Rechecked 2026-12-24 (rows 90 and 91) |
+| 12 | Demo sign-in code blocked; WhatsUp written for WhatsApp; referral banner on the wrong emails; quote acceptance not recorded; lead source lost; names sent to the AI; follow-ups never started (13 edits) | See `tools/b2.py` | f-014 to f-018, f-021, f-023, f-048 | Rechecked 2026-12-24 (rows 90 and 91) |
 | 13 | Reader b, shared f-010 to f-018 and f-032: missing event types, contact sources, roles, errors, columns, functions and references | See `tools/b3.py` and `b4.py` | f-003, f-010, f-012 to f-019, f-032, `adr-tiers-model`, `spec-client-instance-hosting` | `fcheck.py`, `parts.py`; `mb-doc-check.py` clear on global |
 | 14 | Reader c, shared f-019 to f-026: onboarding jobs with no caller, voice screens and questions never registered, names and numbers reaching the AI, bucket folders, roles, a referrer with no field | See `tools/b3.py` | f-003 to f-005, f-008, f-016, f-019, f-021 to f-025, f-030 to f-032, f-040, f-049, Mybizz-Subs f-051 | As row 13; `mb-doc-check.py` clear on Mybizz-Subs |
 | 15 | A daily summary would overwrite the live campaign and lead form counts; a fallback for products without f-048, which do not exist | Removed, approved by David on 2026-12-24 (`tools/b5.py`) | f-019, f-020, f-025 specifications | Search: no other mention; `mb-doc-check.py` clear on global |
@@ -97,6 +97,23 @@ Every correction made so far. The exact old and new text is in `tools/b1.py`, `t
 | 85 | Reader x, test-suite: the scanner ran no ST-15; allowed remember-me and open sign-up; failed correct code (Stripe's verification call, `require_permission`, Mgmt's client links); missed theme text, a swallowed guard, unpinned packages and a missing App 2 dependency | Scanner corrected (`tools/b45.py`) | `test-suite/tools/ts_scan.py`, `ts_report.py` | Planted faults on a throwaway app all reported; 13 app folders rescanned |
 | 86 | The local runtime gave the app no keys, fetched one dependency flag wrongly and wrote to a fixed `/tmp`; emails sent through the SES API never reached the mail catcher; test users did not match f-001 | Runtime and templates corrected, SES stand-in added (`tools/b42.py`, `b43.py`, `b44.py`, `b46.py`) | `ts_local.sh`, `ses_standin.py` (new), `conftest.py`, `pytest.ini`, `ts-config.yaml` | 9 of 9 tests pass on a throwaway app, with the unchanged script and its built-in database, run outside the sandbox |
 | 87 | Catalogue counts and wording against f-001, the API standard, fair-use limits and dark mode; the Baseline refused the embedded Checkout form that Mybizz-Ecom uses | Corrected (`tools/b47.py`) | `ts-catalogue.md`, `ts-method.md`, regulatory baseline, f-004 schema | `mb-doc-check.py`, `fcheck.py`: no new line |
+| 88 | A security document let a low-risk change skip the independent review that test SC-15 requires for every security-relevant change | Sentence replaced by "None identified.", approved by David on 2026-12-24 (removal R21) | `sec-testing-independent-review.md` | `mb-doc-check.py` |
+| 89 | `RichText` is allowed by the UI standards and had no name prefix | Prefix `rt_` added | `spec-nomenclature.md` 1.6 | As row 88 |
+| 90 | Step 6, recheck of rows 9 to 12: the test catalogue and checklist gave the signed-out rate limit without an endpoint's own limit (row 10) | Exception added (`tools/b50.py`) | `ts-catalogue.md` IN-16, `ts-conformance-checks.md` | `mb-doc-check.py` |
+| 91 | Step 6, recheck of rows 9 to 12: the Mybizz-Subs and Mybizz-CS reminder task rows left out the front desk channel of f-031 specification 1.7 (row 11) | Rows corrected (`tools/b50.py`) | Subs and CS architecture references | As row 90 |
+| 92 | A spoken assist offered Insert anywhere, against f-022 specification 1.4; the browser promise of the AI scoping had no test | Wording corrected; test f-023-AT-58 (`tools/b51.py`) | f-023 | `fcheck.py` |
+| 93 | The register left "by invoice" out of f-031.5; the organisation standard forbade what `mb-1-fda-f-016-a` does; the translation specification left out the chat window's language | Corrected (`tools/b51.py`) | Register, `docstd-feature-organisation`, `spec-translation` | `mb-doc-check.py` |
+| 94 | The business set-up created Paddle subscriptions for two products of four | Mybizz-Subs and Mybizz-Ecom added | `mybizz-live-business-setup` | As row 93 |
+| 95 | The readmes of f-044 and f-045 did not link platform documents their specifications rely on | Links added (`tools/b52.py`) | f-044, f-045 readmes | As row 93 |
+| 96 | The global Cupcake rules contradict each other and the files they protect | Not edited: they are the controls on AI agents. Saved as a task | `planned-work/cupcake-rules-corrections.md` (new) | A and B checked against the live files |
+| 97 | Step 7: whether the four client feature lists, the adaptation folders and the register agree | They agree; no correction | — | Compared by script |
+| 98 | Answer 25: the Mybizz-CS client feature list said more than the designs give (21 points) | Wording corrected; no feature left out (`tools/b54.py`) | `mb-3-cs-feature-list` | `mb-doc-check.py` |
+| 99 | Answer 26: three writing assists sent customer names to the AI | Labels replace names, contact details and company; test f-022-AT-46 | f-022 | `fcheck.py` |
+| 100 | Answer 27: email templates could not be edited | Rule 20, section 1.8, two functions and tests AT-25, AT-26; added to the four client lists | f-018 | `fcheck.py` |
+| 101 | Answer 28: the one-to-one pledge was asked by one set-up wizard of four | `approval` step required for all four products; client lists and two Mybizz-CS documents follow | f-003; `mb-3-cs` PRD and DESIGN | `mb-doc-check.py` |
+| 102 | Answer 29: provider research notes missing | Task file and a proposed session | `planned-work/provider-research.md` (new; task done, note removed) | — |
+| 103 | The answers of 2026-12-24 were not in the suite decisions, which the done test requires | Decisions 51 to 76 (`tools/b55.py`) | `mybizz-suite-decisions` | `mb-doc-check.py` |
+| 104 | Answer 30: the Mybizz-Subs list said more than the designs give, and the Mybizz-FDA list did not say WhatsApp waits for Meta | Wording corrected; follow-up and data requests added to the Subs list; decision 77 (`tools/b57.py`) | Two client feature lists | `mb-doc-check.py` |
 
 On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no new defect. That does not recheck the wording of rows 9 to 12 against other documents, and `mb-doc-check.py` has not been rerun by the audit.
 
@@ -147,3 +164,8 @@ On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no n
 - The Stripe embedded Checkout form counts as Stripe Checkout.
 - The SES tenant name is stored as `ses_tenant`, so the tenant scan stays strict.
 - A webhook or management endpoint needs no rate-limit marker: it has checked its caller's signature or token (f-009).
+
+Step 6, 2026-12-24: rows 9 to 12 are rechecked against the other documents and `mb-doc-check.py` has run on all six libraries. This replaces the open points in the note above.
+- An adaptation may name shared rules that a reduced form does not build (suite design), rather than splitting f-016 into parts.
+- `/services` is f-054's route, so the website text written at set-up needs no `services` page key in f-027.
+- Step 7 verdicts follow the done test: an open question of intent makes a feature, and each project using it, not ready.

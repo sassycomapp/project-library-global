@@ -1,6 +1,6 @@
 ---
 title: "shared-f-036-tests"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-e44f6d28"
 ---
 # shared-f-036 — Acceptance tests
@@ -26,3 +26,5 @@ Shared by every product that uses f-036. Rule numbers are those of `scope.md`; g
 | f-036-AT-15 | A Staff user | Open Disputes | `not_allowed` | 4, 8 | SC |
 | f-036-AT-16 | Submit, accept and an outcome | Do each | Each writes one `financial_audit_log` row | 9 | SC |
 | f-036-AT-17 | A lost dispute on a membership | Close it | The membership feature's `on_closed` runs | 5 | IN |
+| f-036-AT-18 | A dispute with a pack | Press Submit | The response fee and its return on a win are shown; nothing is sent until confirmed | 5 | LG |
+| f-036-AT-19 | Evidence files of 50 pages together | Add them | `too_many_pages` | 4 | BR |

@@ -1,7 +1,7 @@
 ---
 title: "spec-accounting-implementation"
 doc-id: "mb-2f8dfea3"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Accounting Implementation (Specification)
 
@@ -211,7 +211,7 @@ All service modules are server-side. No form performs money arithmetic.
 
 ## 7. Payment Service and Offline Settlement
 
-1. Expand `latest_charge.balance_transaction` on `payment_intent.succeeded`, then record `system_amount`, `fee`, `actual_rate` and `balance_transaction_id`.
+1. Expand `latest_charge.balance_transaction` on `payment_intent.succeeded`, then record `system_amount`, `fee`, `actual_rate` and `balance_transaction_id`; where the charge has no balance transaction yet, record them on `charge.updated`.
 2. Set `status = 'awaiting_conversion'` when the balance transaction currency differs from `system_currency`, until the actual conversion is entered.
 3. For an offline settlement, the Owner, Manager or Admin opens the issued invoice, records the method (`bank_transfer` or `cash`), settlement date, reference and, where known, the actual `system_currency` amount (else `awaiting_conversion`), then the payment service writes the row, and updates the invoice status. The sale was recorded in Stripe Tax when the invoice was issued.
 4. Compute realised exchange gain or loss only at final settlement:
@@ -233,8 +233,9 @@ All service modules are server-side. No form performs money arithmetic.
 | `checkout.session.completed`, `checkout.session.async_payment_succeeded` | Finalise the order, booking or package, issue the Paid Invoice |
 | `invoice.paid` (Mybizz-Subs) | Record the period's charge and its payment |
 | `payment_intent.succeeded` | Expand the balance transaction; populate payment settlement fields |
+| `charge.updated` | Populate the settlement fields still empty, from the balance transaction |
 | `charge.refunded` | Record the refund row, issue the Credit Note; reverse the tax by API only for an application-recorded sale |
-| `charge.dispute.created`, `charge.dispute.updated` | Keep the dispute row (f-036); record the chargeback row and dispute fee only when Stripe takes the funds |
+| `charge.dispute.created`, `charge.dispute.updated` | Keep the dispute row (f-036); record the chargeback row, dispute fee and any response fee only when Stripe takes them |
 | `charge.dispute.closed` | Reinstate funds when won; finalise the chargeback and credit note when lost |
 | `payout.paid`, `payout.failed` | Stamp `payout_id` on settled payments for reconciliation |
 

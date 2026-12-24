@@ -1,7 +1,7 @@
 ---
 title: "outbound_network_access_is_allowlist_only"
 doc-id: "mb-96fd1f52"
-updated: "2026-10-01"
+updated: "2026-12-25"
 ---
 # Rule: Outbound Network Access Is Allowlist-Only
 
@@ -9,26 +9,34 @@ updated: "2026-10-01"
 opencode
 
 ## What to block
-Any tool call that performs an outbound network request (e.g. a fetch or
-webfetch tool call) to a domain not present on the explicit,
-maintained network allowlist for this environment.
+Any outbound network request — a `webfetch` tool call, or a `curl` or
+`wget` command in Bash — to a host that is neither on the allowlist below
+nor covered by a live network grant.
 
-**Exemption — loopback (amended 2026-09-08):** requests to the machine's
-own addresses (`127.0.0.1`, `localhost`, `::1`) are never blocked by this
-rule. This rule governs EXTERNAL destinations — traffic between this
-environment's own tools on the same machine (e.g. the memory-governor API
-at `127.0.0.1:8321`) is internal service communication, not outbound
-access, and must remain functional while enforcement is active.
+**The allowlist** (exact host names, no wildcards), held in
+`cup-outbound_network_access_is_allowlist_only.rego`:
+`github.com`, `api.github.com`, `codeload.github.com`,
+`raw.githubusercontent.com`, `pypi.org`, `files.pythonhosted.org`,
+`npmjs.com`, `registry.npmjs.org`, `registry.yarnpkg.com`,
+`cupcake.eqtylab.io`, `anvil.works`.
+
+**Network grant:** for any other host, including a hosted Anvil app on
+`anvil.app`, the developer runs
+`~/.config/cupcake/bin/net-grant --domain <hostname> --count N`
+(valid 30 minutes).
+
+**Exemption — loopback:** requests to the machine's own addresses
+(`127.0.0.1`, `localhost`, `::1`) are never blocked by this rule. This rule
+governs EXTERNAL destinations — traffic between this environment's own tools
+on the same machine (e.g. the memory-governor API at `127.0.0.1:8321`) is
+internal service communication, not outbound access.
 
 ## Decision
-Block (deny). Do not allow the outbound request to proceed — except for
-loopback destinations, which are always allowed per the exemption above.
+Block (deny) the outbound request, except to loopback, an allowlisted
+host, or a host with a live network grant.
 
 ## Message shown to the agent on block
-"Outbound network access is restricted to explicitly authorised
-destinations. This destination is not on the current allowlist. Do not
-retry through an alternative endpoint or service. Stop and obtain
-explicit developer approval if network access is genuinely required."
+"Outbound network access requires authorisation. Allowed: baseline allowlist, loopback, or a developer-issued net-grant for this host. Ask the developer to run: ~/.config/cupcake/bin/net-grant --domain <hostname> --count N (valid 30 minutes), then retry the request."
 
 ## Reason
 Outbound network access can create channels for unintended data

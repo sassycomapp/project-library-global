@@ -1,6 +1,6 @@
 ---
 title: "shared-f-018-scope"
-updated: "2026-12-18"
+updated: "2026-12-25"
 doc-id: "mb-62fbcb00"
 ---
 # shared-f-018 — Scope
@@ -28,7 +28,7 @@ Rules 1 to 4 and 19 apply to every part.
 
 ### f-018.1 Forwarding
 
-5. Each instance has one inbound address, `{instance-name}@in.{product}.mybizz.live`, where `{product}` is `fda`, `subs`, `cs` or `ecom`. The client keeps its own mailbox and forwards enquiries to that address.
+5. Each instance has one inbound address, `{instance-name}@in.{product}.mybizz.live`, where `{product}` is `fda`, `subs`, `cs` or `ecom`; a client in a later AWS account has `in{n}.` in place of `in.` (specification 1.1 step 1). The client keeps its own mailbox and forwards enquiries to that address.
 6. SES scans each received email for viruses and spam and checks SPF, DKIM and DMARC. An email that fails the virus check is deleted unread. An email that fails the spam check, or fails DMARC where the sender's domain asks receivers to quarantine or reject, is kept as spam: it does not reach the front desk until a team member releases it, and nothing is lost silently.
 7. Every other forwarded email becomes an enquiry at the front desk (f-048) and is stored as an email.
 
@@ -52,6 +52,7 @@ Rules 1 to 4 and 19 apply to every part.
 ### Every part
 
 19. Email is personal data: its rows, bodies and attachments are registered for access and erasure (f-009). A suppressed address stays suppressed after erasure as a minimal record: only a keyed hash of the address, the reason and the date, so the person is never emailed again.
+20. In a client instance the Owner or a Manager changes the wording of the automatic emails in Settings → Email, per email type and language: the subject and the message. The links, amounts, attachments and legal lines are added by the sending feature and cannot be changed or removed. An email not edited uses the default from the phrase files, and an edit can be reset to it. Sign-in emails, campaigns, sequences and saved replies are not edited here.
 
 ## Limits
 

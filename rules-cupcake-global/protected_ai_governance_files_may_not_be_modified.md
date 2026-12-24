@@ -1,7 +1,7 @@
 ---
 title: "protected_ai_governance_files_may_not_be_modified"
 doc-id: "mb-9fdf7d06"
-updated: "2026-10-01"
+updated: "2026-12-25"
 ---
 # Rule: Protected AI Governance Files May Not Be Modified
 
@@ -11,19 +11,14 @@ opencode
 ## What to block
 Any file-writing tool call (edit, write, or equivalent) targeting a
 protected AI governance file — `AGENTS.md`, `CLAUDE.md`, or an equivalent
-persistent steering/rules file, in any project — unless the developer's
-current-turn instruction explicitly names that exact file for that
-specific edit.
+persistent steering/rules file, in any project.
 
 ## Decision
-Block (deny). Do not allow the change to proceed without an explicit,
-specific developer instruction naming this file.
+Block (deny), always. No grant or chat approval unlocks it. If it is
+needed, the developer does it outside this session.
 
 ## Message shown to the agent on block
-"AI governance files are protected. Do not create, edit, rewrite,
-reformat, regenerate, patch, or delete them unless the developer has
-explicitly instructed you to make that specific change to this specific
-file."
+"AI governance files are blocked: do not create, edit or delete them. If a change is needed, stop and tell the developer, who makes it outside this session."
 
 ## Reason
 Persistent AI governance files influence the instructions, boundaries,

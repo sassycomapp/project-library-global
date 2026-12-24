@@ -1,7 +1,7 @@
 ---
 title: "spec-client-activation-runbook"
 doc-id: "mb-b575e9fd"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Client Instance Activation Runbook
 
@@ -89,9 +89,9 @@ See [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-
 
 mb-5-mgmt creates in Mybizz's AWS account, for this client only:
 
-1. The client's SES tenant and domain identity
+1. The client's SES tenant, with its own suppression list, and domain identity
 2. The receipt rule that stores the client's received email in the client's S3 prefix
-3. The SNS topics that call the instance's `/_/api/email/inbound` and `/_/api/email/events`
+3. The SNS topics that call the instance's `/_/api/email/inbound` and `/_/api/email/events`, and their dead-letter queue
 4. AWS keys scoped to this client, written into the client's settings file (`aws_access_key_id`, `aws_secret_access_key`); the SES SMTP credentials are set as the container's SMTP settings
 
 See [[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM Built In]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md).

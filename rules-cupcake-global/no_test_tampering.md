@@ -1,7 +1,7 @@
 ---
 title: "no_test_tampering"
 doc-id: "mb-d7676549"
-updated: "2026-10-01"
+updated: "2026-12-25"
 ---
 # Rule: No Test Tampering
 
@@ -9,24 +9,25 @@ updated: "2026-10-01"
 opencode
 
 ## What to block
-Any file-writing tool call (edit, write, or equivalent) where the target
-file matches a known test-file pattern (e.g. `test_*.py`, `*_test.py`,
-`*.test.js`, `*.test.ts`, `*.spec.ts`), and either:
-- the tool call is a full file delete or overwrite of that test file, OR
-- the content being written adds a skip marker (`@skip`,
-  `@pytest.mark.skip`, `it.skip`, `describe.skip`, `xit`, `xdescribe`,
-  or an equivalent), OR
-- the content being written removes an existing `assert`/`expect` line
-  present in the prior version of the file.
+Any of the following on a known test file (e.g. `test_*.py`, `*_test.py`,
+`*.test.js`, `*.test.ts`, `*.spec.ts`):
+- a file-writing tool call whose content adds a skip marker (`@skip`,
+  `@pytest.mark.skip`, `it.skip`, `describe.skip`, `test.skip`, `xit`,
+  `xdescribe`, or an equivalent), OR
+- an edit that removes an `assert`/`expect` present in the text it
+  replaces, OR
+- a Bash command that deletes the file (`rm`, `unlink`).
+
+Not checked: a whole-file overwrite. The rule cannot see the file's prior
+content, so a rewrite that drops a check passes unless it adds a skip
+marker.
 
 ## Decision
-Block (deny). Do not allow the change to proceed.
+Block (deny), always. No grant or chat approval unlocks it. If it is
+needed, the developer does it outside this session.
 
 ## Message shown to the agent on block
-"Tests are protected verification artifacts. Do not delete, skip, or
-remove an assertion to make a failure disappear. Fix the underlying
-problem instead. If the test itself is genuinely incorrect, stop and ask
-the developer for explicit approval before changing it."
+"Tests are protected verification artifacts. Do not delete, skip or remove an assertion to make a failure disappear. Fix the underlying problem instead. If the test itself is wrong, stop and tell the developer, who changes it outside this session."
 
 ## Reason
 This is the single most commonly and consistently reported AI coding

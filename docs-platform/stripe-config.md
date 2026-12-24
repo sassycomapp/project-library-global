@@ -1,6 +1,6 @@
 ---
 title: "stripe-config"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-8c705cc6"
 ---
 
@@ -89,12 +89,13 @@ The `Owner` creates the key in the Stripe Dashboard with exactly these permissio
 |---|---|
 | `checkout.session.completed`, `checkout.session.async_payment_succeeded` | Finalise the booking, order or package; issue the Paid Invoice; mark a paid invoice paid; Mybizz-Subs: set the membership's status (f-051 specification 1.1) |
 | `checkout.session.async_payment_failed`, `checkout.session.expired` | Release held stock; mark the payment failed or the session expired; Mybizz-Subs: a failed Direct Debit first payment makes the membership `past_due` |
-| `payment_intent.succeeded` | Expand `latest_charge.balance_transaction`; record `system_amount`, `fee`, `actual_rate`; status `awaiting_conversion` when the balance is not in the system currency |
+| `payment_intent.succeeded` | Expand `latest_charge.balance_transaction`; record `system_amount`, `fee`, `actual_rate`; status `awaiting_conversion` when the balance is not in the system currency; where the charge has no balance transaction yet, `charge.updated` records them |
+| `charge.updated` | Record `system_amount`, `fee`, `actual_rate` from the balance transaction where the payment does not yet hold them |
 | `payment_intent.payment_failed` | Record the failure |
 | `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted` | Mybizz-Subs: update the membership's status and period; write a `membership_events` row |
 | `invoice.paid`, `invoice.payment_failed`, `invoice.payment_action_required` | Mybizz-Subs: record the period's charge in `membership_charges` and the payment in the books; on failure, mark the membership `past_due` and send the card-update link; on action required, send the link to complete the payment |
 | `charge.refunded` | Record the refund, issue a Credit Note only for a refund made outside Mybizz, reverse the tax where the sale was recorded by the Stripe Tax API |
-| `charge.dispute.created` | Create the dispute row and alert the `Owner` and `Manager`s with the evidence deadline (f-036); record the chargeback and dispute fee only when Stripe takes the funds |
+| `charge.dispute.created` | Create the dispute row and alert the `Owner` and `Manager`s with the evidence deadline (f-036); record the chargeback, dispute fee and any response fee only when Stripe takes them |
 | `charge.dispute.updated` | Refresh the dispute's status and deadline (f-036) |
 | `charge.dispute.closed` | Won: record the reinstated funds. Lost: finalise the chargeback, issue a Credit Note, reverse the tax |
 | `radar.early_fraud_warning.created` | Record the warning (f-036); email the `Owner` and `Manager`s and raise the alert; no money moves |
@@ -171,7 +172,7 @@ A performance location is passed only where the line's tax code permits one.
 | Setting | Value |
 |---|---|
 | QR code payment | Always available while section 6 holds |
-| QR Checkout Session expiry | 30 minutes |
+| QR Checkout Session expiry | 31 minutes |
 | Card readers | Not used |
 
 ## 9. Settings page controls (Payment Gateway tab)

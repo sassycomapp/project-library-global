@@ -1,6 +1,6 @@
 ---
 title: "shared-f-013-scope"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-dc6c6855"
 ---
 # shared-f-013 — Scope
@@ -43,7 +43,7 @@ Every client pays one fixed price, in advance, through Paddle, which carries the
 
 ## Limits
 
-- Mybizz's own books, VAT and company filings are in [[[default:adr-global/adr-company-compliance]]](C:/dev/project-library-global/adr-global/adr-company-compliance.md); the cash flow and cost per client are in each product's business plan.
+- Mybizz's own books, VAT and company filings are in [[[data-mybizz-mgt:business/mybizz-live/adr-company-compliance]]](C:/data-mybizz-mgt/business/mybizz-live/adr-company-compliance.md); the cash flow and cost per client are in each product's business plan.
 - The payment gateway a client uses for its own customers is f-032.
 - Mgmt's billing records, its Paddle handling and its `referrals` table are `mb-5-mgmt` f-076's.
 

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-048-schema"
-updated: "2026-12-23"
+updated: "2026-12-25"
 doc-id: "mb-21d32bf8"
 ---
 # shared-f-048 — Schema
@@ -46,7 +46,7 @@ The tables this feature owns. Every table follows the rules and column types of 
 | `approved_at` | datetime | |
 | `rejection_reason` | string | |
 | `created_at`, `updated_at` | datetime | `updated_at` changes only with a status change |
-| `metadata` | simpleObject | Channel details: `window_ends_at`, `voice_note`, `media`, `sent_from_phone`, `whatsapp_followup_notice` (f-046); `voice` (f-045); `reply_kind`: `acknowledgement` / `answer` / `booking_confirmation` / `booking_reminder` (f-048, f-031) |
+| `metadata` | simpleObject | Channel details: `window_ends_at`, `voice_note`, `media`, `sent_from_phone`, `whatsapp_followup_notice`, `whatsapp_followup_consent` (f-046); `voice` (f-045); `reply_kind`: `acknowledgement` / `answer` / `booking_confirmation` / `booking_reminder` (f-048, f-031) |
 
 ## `pending_bursts`
 

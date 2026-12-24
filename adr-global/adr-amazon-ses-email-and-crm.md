@@ -1,7 +1,7 @@
 ---
 title: "adr-amazon-ses-email-and-crm"
 doc-id: "mb-9399478f"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Amazon SES for Email; CRM Built In
 Status: Accepted
@@ -64,7 +64,7 @@ The client's AWS keys and SES SMTP password are platform credentials, written by
 
 ## Consequences
 
-- Mybizz requests SES production access once, for its AWS account.
+- Mybizz requests SES production access once for each of its AWS accounts; an account holds at most 200 clients (f-018 specification 1.1).
 - Each client's bounce and complaint rates are watched in mb-5-mgmt; SES's tenant reputation policy pauses a client's sending alone (`adr-fair-use-limits`).
 - The library used for SES on Anvil's server Python is confirmed before the first step that uses it.
 - Every application's email code calls SES only through one service module, so it can be replaced in tests.

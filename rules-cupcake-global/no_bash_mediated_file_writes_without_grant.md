@@ -1,7 +1,7 @@
 ---
 title: "no_bash_mediated_file_writes_without_grant"
 doc-id: "mb-b3ee5535"
-updated: "2026-10-01"
+updated: "2026-12-25"
 ---
 # Rule: No Bash-Mediated File Writes Without Grant
 
@@ -11,10 +11,11 @@ opencode
 ## What to block
 Any BASH tool call that writes, modifies, moves, or deletes files via
 shell constructs, where the written target path resolves outside the
-current working directory's project root — UNLESS the target falls inside
-an always-open shared-library folder (the same list as
-`no_cross_project_filesystem_access_by_default`), or the developer has
-issued an active permission slip (grant) for that specific folder.
+current project — UNLESS the target is `/tmp`, or the developer has issued
+an active permission slip (grant) for that specific folder. The current
+project, the `/tmp` exemption, the skill-install folder and the restricted
+project folders are exactly those of
+`no_cross_project_filesystem_access_by_default`.
 
 This rule closes the same boundary as the Edit/Write cross-project rule:
 file tools are not the only way an agent writes files. Shell constructs
@@ -65,11 +66,7 @@ developer to learn.
 
 Deny message shown to the agent on block:
 
-"This Bash command writes outside the current project and not on the
-shared-library list. Shell-mediated writes follow the same boundary as
-file-tool writes: a separate, explicit developer permission slip is
-required for this occasion. Do not proceed based on a previous access or
-an assumed standing permission."
+"This command writes outside the current project. Only the current project and /tmp are free; any other write needs a separate developer permission slip for this occasion. Do not proceed on a previous access or an assumed standing permission."
 
 ## Reason
 

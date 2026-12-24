@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-design"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-d1fbfa7e"
 ---
 # Mybizz Project Suite — Design
@@ -74,7 +74,7 @@ One email feature on Amazon SES, paid by Mybizz, with two inbound modes:
 
 ### 5.4 Booking
 
-One booking engine on Mybizz's own tables: services or meeting types, availability rules and exceptions, bookings, and reminders. Each team member may connect a Google Calendar, whose busy times block availability and to which bookings are written. Mybizz-FDA uses the reduced form: meetings only.
+One booking engine on Mybizz's own tables: services or meeting types, availability rules and exceptions, bookings, and reminders. Each team member may connect a Google Calendar, whose busy times block availability; bookings are written to a "Mybizz bookings" calendar made in that Google account. Mybizz-FDA uses the reduced form: meetings only.
 
 ### 5.5 Website
 

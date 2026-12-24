@@ -1,6 +1,6 @@
 ---
 title: "shared-f-046-scope"
-updated: "2026-12-19"
+updated: "2026-12-25"
 doc-id: "mb-7e438c97"
 ---
 # shared-f-046 — Scope
@@ -22,7 +22,7 @@ Lets the client's customers write to the business on WhatsApp and receive replie
 3. Mybizz's Meta app secret never enters an instance. Mgmt exchanges the sign-up code for the client's business token, which is held in the instance's Vault, and Mgmt receives Meta's webhooks, checks their signature and passes each one at once to the instance that owns the number, keeping nothing.
 4. Every inbound message is handled by f-048 like any other channel. Voice notes are turned into text; images (JPEG, PNG, WebP) and PDF documents up to 5 MB whose content matches their declared type are kept in the client's own storage for as long as their message, opened by the team only through short-lived links, and deleted when the customer's data is erased (f-009); other kinds are noted and the customer is asked to write.
 5. A free-form reply is sent only within 24 hours of the customer's last message. Outside that window only Mybizz's approved utility templates are sent: a reply waiting to be read, an enquiry follow-up (f-021), a booking confirmation and a booking reminder (f-031).
-6. Business-initiated templates go only to a contact who first wrote to the business on WhatsApp, was told in the first reply that the business may reply and follow up there, and has not opted out. STOP and its equivalents end all WhatsApp messages to that contact at once (f-048).
+6. A follow-up, booking confirmation or booking reminder template goes only to a contact who first wrote to the business on WhatsApp, was asked in the first reply to answer YES to receive them, answered YES and has not opted out. The reply-waiting template, which answers the customer's own question, goes only to a contact who wrote to the business on WhatsApp and has not opted out. STOP and its equivalents end all WhatsApp messages to that contact at once (f-048).
 7. The front desk answers questions about the client's own business only, from the client's knowledge (f-043), as Meta's terms for business AI require; it is never offered as a general-purpose assistant.
 8. A disconnected number, a template rejected or paused by Meta, or a fall in the number's quality rating raises a high-priority action-queue item (f-049).
 9. The Owner can disconnect the number; the token is deleted, Mgmt stops passing its webhooks, and no message is sent afterwards.

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-022-scope"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-f083cc65"
 ---
 # shared-f-022 — Scope
@@ -49,14 +49,14 @@ Which products use each part is in the register. Rules 1 to 3 and 16 to 18 apply
 ## Rules
 
 1. Every AI call in every product goes through one AI layer in the application code, which records each call's purpose, model and outcome.
-2. AI processes a person's records only when the person is not restricted (f-009), and receives only the fields the task needs; an assist that analyses figures receives figures and labels, never a person's name.
+2. AI processes a person's records only when the person is not restricted (f-009), and receives only the fields the task needs; an assist that analyses figures receives figures and labels, never a person's name. The email reply, invoice message and quote text assists send labels in place of the customer's name and contact details.
 3. Nothing the AI writes is saved, sent or published without a user's action, except replies the approval mode allows (f-049).
 
 ### f-022.1 On Mybizz's keys
 
 4. Every AI call on Mybizz's keys, and every speech-to-text and Polly voice call in every product (f-023, f-045), goes through Mgmt's AI and voice gateway (`mb-5-mgmt` f-079); no Mybizz AI or voice key is held in a client instance.
 5. Mgmt counts each client's AI and voice spend at the gateway, holds the request rate to 20 a minute, and stops the calls at the fair-use hard limit (`adr-fair-use-limits`, `mb-5-mgmt` f-075, f-079); the instance then shows that AI is paused until the next month, and every screen keeps working without it.
-6. The gateway passes each request to the provider and returns the result without storing or logging its content; Mybizz's providers keep no copy (zero data retention).
+6. The gateway passes each request to the provider and returns the result without storing or logging its content; Groq keeps no copy (zero data retention), and Amazon Polly holds a text it reads aloud only as f-023 rule 12 states.
 7. The AI helper is one button on every page where an assist applies. It opens a floating panel over the page, with the assist that fits the page already chosen; the result can be edited, copied, inserted or discarded.
 8. Each feature registers its own assists. The assists are those of f-022.8 to f-022.25 and f-022.30; each product offers those the register gives it.
 9. An assist that needs history (customer sentiment summary, booking insights, availability insights) works on the sample data from the first day and on the client's own data once it has three months of it; on thinner data it says what is missing instead of guessing.

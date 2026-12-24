@@ -1,7 +1,7 @@
 ---
 title: "adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock"
 doc-id: "mb-229da5ad"
-updated: "2026-11-30"
+updated: "2026-12-25"
 ---
 
 # Statutory Tax-Inclusive vs. Tax-Exclusive Storefront Pricing and Checkout Country Lock
@@ -15,7 +15,7 @@ Ratified
 
 ## Decision
 1. **Storefront Tax Display Rules:**
-   - **UK and EU Consumers (`B2C`):** Catalog prices display **VAT-inclusive**, calculated from a daily cached Stripe Tax nominal calculation per `(customer_country, tax_code)`, and pass `tax_behavior: 'inclusive'` to Stripe Checkout.
+   - **UK and EU Consumers (`B2C`):** Catalog prices display **VAT-inclusive**, calculated from a cached Stripe Tax nominal calculation per `(customer_country, tax_code)`, made again after 30 days and when tax registrations change, and pass `tax_behavior: 'inclusive'` to Stripe Checkout.
    - **US, Canada, Rest of World & Validated Cross-Border `B2B`:** Catalog prices display **tax-exclusive** and pass `tax_behavior: 'exclusive'` to Stripe Checkout.
 2. **Checkout Country Confirmation & Lock:**
    - `Customer` country is confirmed prior to Stripe Checkout session creation (`shipping_address_collection.allowed_countries = [country]` for physical goods; mandatory billing address for all sales).

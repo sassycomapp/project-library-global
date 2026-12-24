@@ -1,6 +1,6 @@
 ---
 title: "shared-f-003-schema"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-b3dbbf53"
 ---
 # shared-f-003 — Schema
@@ -25,6 +25,7 @@ A registration until its first payment (f-003.1).
 | `referral_code` | string | Empty when none |
 | `terms_accepted_at` | datetime | Mybizz's Terms of Service and Privacy Policy |
 | `state` | string | `email_sent` / `email_confirmed` / `cloudflare_ready` |
+| `cloudflare_account_id` | string | Set when the invitation is accepted; empty before |
 | `email_token_hash` | string | SHA-256 of the confirmation token |
 | `email_token_expires_at` | datetime | 24 hours after sending |
 | `created_at` | datetime | The row is deleted 7 days after this |

@@ -1,7 +1,7 @@
 ---
 title: "shared-f-003-specification"
 doc-id: "mb-edfcb7ed"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # shared-f-003 — Specification
 
@@ -14,10 +14,10 @@ Rule numbers are those of `scope.md`.
 1. The visitor opens the registration page of one product, served by Mgmt at `mybizz.live/register/{product}`; a referral link (f-013) opens it with the referral code filled in.
 2. The visitor enters the fields of rule 1 and accepts Mybizz's Terms of Service and Privacy Policy. `register_start` checks rule 2, writes a `registrations` row with `state` `email_sent`, and emails the confirmation link.
 3. The link calls `register_confirm_email`; the row moves to `email_confirmed` and the page shows the Cloudflare guide (rule 4).
-4. The client chooses "I have sent the invitation". `register_check_cloudflare` asks Cloudflare's API for a pending invitation to Mybizz's Cloudflare user from the account of the Owner's email, holding the client's domain where one is needed. When found, the row moves to `cloudflare_ready`; otherwise the page says what is missing.
+4. The client chooses "I have sent the invitation". `register_check_cloudflare` asks Cloudflare's API for the pending invitation to Mybizz's Cloudflare user whose sender (`invited_by`) is the Owner's email, accepts it, keeps the account's id on the row, and looks in that account for the client's domain where one is needed. When all is found, the row moves to `cloudflare_ready`; otherwise the page says what is missing, and a later check looks again in the accepted account.
 5. The page opens Paddle's checkout with the plan, assisted setup (where the product sells it) and referral code, and the registration id in Paddle's `custom_data` (f-013).
 6. On Paddle's `subscription.activated` for that registration id, Mgmt creates the registry record and the client reference number from the row (`mb-5-mgmt` f-070), runs New client (`mb-5-mgmt` f-071), and deletes the row.
-7. `registration_cleanup`, daily, deletes every row older than 7 days.
+7. `registration_cleanup`, daily, deletes every row older than 7 days, first leaving the Cloudflare account that its check joined, unless a client in the registry uses that account.
 
 ### 1.2 The wizard (f-003.2)
 
@@ -49,7 +49,7 @@ The order of the table is the order of the wizard. R: required. S: skippable. Em
 | `team` | Team members and their calendars | f-031 | S | | | |
 | `channels` | Channel connections | f-018.1, f-044, f-046, f-047 | R | | | |
 | `storage` | Storage check | f-008 | R | | | |
-| `approval` | Approval policy and the one-to-one pledge | f-049 | R | | | |
+| `approval` | Approval policy and the one-to-one pledge | f-049 | R | R | R | R |
 | `follow_up` | Follow-up rules | f-021.1 | R | | | |
 | `palette` | Brand palette | f-003.3, f-010 | | S | S | S |
 | `tax_country` | Tax country and system currency | f-034 | | R | R | R |
@@ -107,7 +107,7 @@ Server-only functions:
 
 | Provider | Sent and received | On failure |
 |---|---|---|
-| Cloudflare API (Mgmt) | The pending invitation to Mybizz's Cloudflare user and the account's zones | The page says Mybizz cannot check yet and offers to try again; the failure is in Mgmt's `error_log` |
+| Cloudflare API (Mgmt) | The pending invitation to Mybizz's Cloudflare user and its acceptance, the account's zones, and leaving the account of an unpaid registration | The page says Mybizz cannot check yet and offers to try again; the failure is in Mgmt's `error_log` |
 | Paddle checkout (f-013) | Plan, assisted setup, referral code, registration id | The client stays on the page and may pay again; nothing is provisioned without `subscription.activated` |
 | Email through Amazon SES (f-018.2) | The confirmation link | `register_start` shows "Email not sent" and offers to resend |
 | Mgmt (f-012) | Domain record requests, completion and fixed confirmations | The step shows "Mybizz could not be reached" and offers to try again; events are retried with the next heartbeat |

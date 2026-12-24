@@ -1,6 +1,6 @@
 ---
 title: "shared-f-023-scope"
-updated: "2026-12-23"
+updated: "2026-12-25"
 doc-id: "mb-b394f335"
 ---
 # shared-f-023 — Scope
@@ -75,7 +75,7 @@ Which products use each part is in the register. Rules 1, 2, 7, 12 and 13 apply 
 9. A user can ask for figures, comparisons and advice. The instance works out the figures itself; the AI only puts them into words, and receives labels in place of every person's name.
 10. Within one session a follow-up question is answered in the context of the last; the session ends on close, after 2 minutes without speech, or on leaving the page.
 11. A short morning briefing (20 to 30 seconds) of the user's own day is offered at the first sign-in of the day by a pop-up with Play briefing, Read briefing and Not now; it never plays without that click, and a per-user switch turns it off.
-12. No audio, transcript or answer is stored by the instance or the gateway, and neither provider keeps a copy: Mybizz's AWS organisation applies the AI services opt-out policy to Amazon Polly, and Groq's zero data retention is set for Mybizz's account (`mb-5-mgmt` f-079). Only the call's purpose and outcome are recorded (f-022).
+12. No audio, transcript or answer is stored by the instance or the gateway. Groq keeps no copy: zero data retention is set for Mybizz's account. Amazon never uses the text sent to Polly to improve its services, and holds it only to provide the speech: Mybizz's AWS organisation applies the AI services opt-out policy (`mb-5-mgmt` f-079). Only the call's purpose and outcome are recorded (f-022).
 13. A question the data cannot answer, or a failure, receives a clear spoken and written message, never silence or an error code.
 14. In demo mode each demo user has 10 voice answers a day (f-014).
 

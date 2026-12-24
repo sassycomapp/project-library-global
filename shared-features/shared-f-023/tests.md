@@ -1,6 +1,6 @@
 ---
 title: "shared-f-023-tests"
-updated: "2026-12-23"
+updated: "2026-12-25"
 doc-id: "mb-f3f39291"
 ---
 # shared-f-023 — Acceptance tests
@@ -66,3 +66,4 @@ Shared by every product that uses f-023. Rule numbers are those of `scope.md`; g
 | f-023-AT-55 | One lead before the last briefing, one after | Read the briefing | Only the later one | 50 | BR |
 | f-023-AT-56 | One high-priority item | Read the briefing | It is named | 51 | LG |
 | f-023-AT-57 | After an answer about unpaid invoices | Say "Send Naledi a reminder" | A task is created; no message is sent | 52 | BR |
+| f-023-AT-58 | A phone or PC with Chrome, Edge, Safari or Firefox | In each, speak a question and play the answer | The speech is turned into text and the answer plays | 1 | BR |

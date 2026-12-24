@@ -1,6 +1,6 @@
 ---
 title: "shared-f-021-tests"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-0ea52a91"
 ---
 # shared-f-021 — Acceptance tests
@@ -13,7 +13,7 @@ Shared by every product that uses f-021. Rule numbers are those of `scope.md`; g
 | f-021-AT-02 | The lead of AT-01 | The customer replies; run the task after 49 hours more | No further follow-up; `followup_count` is 0 | 2 | BR |
 | f-021-AT-03 | A lead at 2 attempts with no reply | Run the task after the delay | No third follow-up; the lead is `stalled` | 2 | BR |
 | f-021-AT-04 | Quiet leads: one `do_not_contact`, one restricted, one sample, and the account closed for a fourth business | Run the task | Nothing is drafted for any | 2, 3 | BR |
-| f-021-AT-05 | A WhatsApp lead quiet for 30 hours | Run the task | The follow-up uses an approved template | 4 | IN |
+| f-021-AT-05 | A WhatsApp lead quiet for 30 hours who answered YES | Run the task | The follow-up uses an approved template | 4 | IN |
 | f-021-AT-06 | A booking with a lead, assigned to Ben | Complete the booking | A follow-up draft for Ben is in the approval queue | 5 | IN |
 | f-021-AT-07 | A Staff user and another's task | List tasks, and open the other's task | Only the user's own tasks are listed; the other is refused | 8 | SC |
 | f-021-AT-08 | A task due at 10:00 | Run the reminder task at 10:15 twice | One email to the assignee; `reminded_at` set | 9 | LG |

@@ -1,6 +1,6 @@
 ---
 title: "docstd-feature-organisation"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-775965eb"
 ---
 # Feature Organisation — Standard
@@ -65,7 +65,7 @@ The test: does the fact describe one feature only? Yes: the feature's folder. No
 ## 7. Adaptations
 
 1. An adaptation folder holds only what the project adds to the shared feature: extra fields, extra screens, extra rules, its own tables. It never repeats the shared feature's content.
-2. An adaptation extends the shared feature; it never changes or overrides it. A table is identical in every project that uses it: an adaptation may add tables of its own, never alter a shared table.
+2. An adaptation extends the shared feature; it never changes or overrides it. It may name rules of the shared feature that the project does not build, where the suite design gives that project a reduced form. A table is identical in every project that uses it: an adaptation may add tables of its own, never alter a shared table.
 3. A project that needs a different version of a feature, not an extension of it, has a project feature with its own base number.
 4. An adaptation becomes part of the shared feature only when two or more projects need it.
 

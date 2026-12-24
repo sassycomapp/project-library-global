@@ -1,6 +1,6 @@
 ---
 title: "shared-f-047-specification"
-updated: "2026-12-22"
+updated: "2026-12-25"
 doc-id: "mb-5a7c50f3"
 ---
 # shared-f-047 — Specification
@@ -11,20 +11,20 @@ Rule numbers are those of `scope.md`.
 
 ### 1.1 Connecting the phone (f-047.1)
 
-1. The wizard step and Settings → Channels → SMS (Owner) show the steps to install SMSGate on the client's Android phone, switch on cloud server mode and copy its details, then the notice of rule 7 with "I understand".
+1. The wizard step and Settings → Channels → SMS (Owner) show the steps to download SMSGate from its maker's GitHub page and install it on the client's Android phone, switch on cloud server mode, set a ping interval of 10 minutes (Settings → Ping; the app sends no ping until one is set) and copy its details, then the notice of rule 7 with "I understand".
 2. The Owner enters the username, password, signing key, encryption passphrase and the phone's number (E.164). They are saved as `owner` Vault entries `smsgate_username`, `smsgate_password`, `smsgate_signing_key` and `smsgate_passphrase` (f-002 1.5); the number goes to `channel_status.detail`.
 3. `connect_sms` calls SMSGate's cloud API (`https://api.sms-gate.app/3rdparty/v1`) with the username and password:
    - `GET /devices` must return the device; its id and `lastSeen` go to `channel_status.detail`;
-   - `POST /webhooks` registers `https://{instance address}/_/api/sms` for `sms:received`, `sms:sent`, `sms:delivered`, `sms:failed` and `system:ping`, replacing any earlier registration of the instance;
-   - a test text to the Owner's mobile number confirms sending, encrypted with the passphrase.
+   - `POST /webhooks` registers `https://{instance address}/_/api/sms` once for each of the events `sms:received`, `sms:sent`, `sms:delivered`, `sms:failed` and `system:ping` (one registration holds one event), replacing any earlier registration of the instance;
+   - a test text to the Owner's mobile number confirms sending, its text and number encrypted with the passphrase.
    On success `channel_status` `sms` is `connected`.
 4. Disconnect (Owner) deletes the webhooks through the API, deletes the four Vault entries and sets `channel_status` `unconfigured`. The same steps are registered with f-012 `register_exit_disconnect`, which client exit (`mb-5-mgmt` f-071) runs.
 
 ### 1.2 Receiving and sending (f-047.2)
 
 1. `/_/api/sms` reads the raw body and checks `X-Signature` as the HMAC-SHA-256 of the body and `X-Timestamp` with `smsgate_signing_key`, in constant time, and that the timestamp is within 5 minutes; a failure returns 401, stores nothing and counts toward rule 6 (one item per hour at most).
-2. `sms:received`: the text is decrypted with the passphrase; a payload that fails to decrypt is refused as in step 1. f-048 stores it with `external_id` the SMSGate message id (a repeat is ignored), `channel` `sms` and the sender in E.164 form; the burst, opt-out, contact match and draft follow as f-048.
-3. `send_sms(message)` checks, in order: `channel_status` is `connected`; the contact is not `do_not_contact`; the text is at most 640 characters (else `too_long`, returned for editing); the f-048 outbound limit. It then posts one message to `POST /messages` with one phone number, the encrypted text and the device id, and stores the SMSGate id on the outbound message.
+2. `sms:received`: the text arrives in plain form over HTTPS, straight from the phone; SMSGate's end-to-end encryption does not cover incoming webhooks, and its cloud server does not carry them. f-048 stores it with `external_id` the SMSGate message id (a repeat is ignored), `channel` `sms` and the sender (`sender`) in E.164 form; the burst, opt-out, contact match and draft follow as f-048.
+3. `send_sms(message)` checks, in order: `channel_status` is `connected`; the contact is not `do_not_contact`; the text is at most 640 characters (else `too_long`, returned for editing); the f-048 outbound limit. It then posts one message to `POST /messages` with one phone number and the text, both encrypted with the passphrase (`isEncrypted` true), and the device id, and stores the SMSGate id on the outbound message.
 4. `sms:sent`, `sms:delivered` and `sms:failed` update the outbound message's status; `sms:failed` raises an item.
 5. The inbox and the approval screen show the segment count of a draft (f-043 1.3 step 3).
 
@@ -61,7 +61,7 @@ Server-only: `send_sms`; the HTTP endpoint `/_/api/sms`; the task `check_sms_dev
 
 ## 5. Security
 
-- End-to-end encryption keeps message text unreadable to SMSGate's cloud server; the passphrase is held only in the Vault and on the phone.
+- End-to-end encryption keeps message text unreadable to SMSGate's cloud server; the passphrase is held only in the Vault and on the phone. Incoming texts go from the phone to the instance over HTTPS and do not pass through that server.
 - Every webhook is signed and time-checked; the signing key is in the Vault.
 - The credentials reach only the client's own SMSGate account; Mybizz holds no SMSGate account or key.
 

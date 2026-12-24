@@ -1,6 +1,6 @@
 ---
 title: "shared-f-018-specification"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-c6927ad6"
 ---
 # shared-f-018 — Specification
@@ -11,8 +11,8 @@ Rule numbers are those of `scope.md`.
 
 ### 1.1 Set-up
 
-1. Mgmt holds the AWS account with SES production access, one receipt rule set and one S3 bucket for received email in `eu-west-1`, and Mybizz's Cloudflare user (`mb-5-mgmt` f-071). The bucket has a lifecycle rule that deletes any received email after 7 days.
-2. At New client, Mgmt creates the client's SES tenant and configuration set (click tracking on, open tracking off, decision 31), the receipt rule for the client's inbound address and, for domain mailboxes, the client's domain; the S3 prefix `{instance-name}/`; two SNS topics (received email, sending events) subscribed to the instance's endpoints; and the AWS keys, whose policy allows `ses:SendEmail` and `ses:SendRawEmail` only for the client's identities and `s3:GetObject` and `s3:DeleteObject` only under the client's prefix. The keys and the SES SMTP password derived from them are platform credentials (`aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password`, f-002); the region, tenant, configuration set and prefix are the `config` key `ses` (f-004).
+1. Mgmt holds the AWS account with SES production access, on à la carte pricing, one receipt rule set and one S3 bucket for received email in `eu-west-1`, and Mybizz's Cloudflare user (`mb-5-mgmt` f-071). The bucket has a lifecycle rule that deletes any received email after 7 days. An account holds at most 200 clients, one receipt rule each. When an account reaches 180 clients the developer opens another, set up the same way with its own inbound domain `in{n}.{product}.mybizz.live` (`n` = 2, 3 and on), and New client places each later client there (`mb-5-mgmt` f-071).
+2. At New client, Mgmt creates the client's SES tenant, with its own suppression list for bounces and complaints, and configuration set (click tracking on, open tracking off, decision 31), the receipt rule for the client's inbound address and, for domain mailboxes, the client's domain; the S3 prefix `{instance-name}/`; two SNS topics (received email, sending events) subscribed to the instance's endpoints, each subscription retrying for the longest time SNS allows (one hour) and passing what it cannot deliver to the client's dead-letter queue (Amazon SQS, messages kept 7 days); and the AWS keys, whose policy allows `ses:SendEmail` and `ses:SendRawEmail` only for the client's identities `s3:GetObject` and `s3:DeleteObject` only under the client's prefix, and `sqs:ReceiveMessage` and `sqs:DeleteMessage` only on the client's queue. The keys and the SES SMTP password derived from them are platform credentials (`aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password`, f-002); the region, tenant, configuration set, prefix and queue address are the `config` key `ses` (f-004).
 3. The records of each mode, and when DMARC is written, are set by the domain step: [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md), 1.5 step 2. The MX record of domain mailboxes (`inbound-smtp.eu-west-1.amazonaws.com`, priority 10) is written only after the Owner's confirmation (rule 14). `email_config` records each check.
 4. `set_email_mode(mode)` in Settings → Email repeats the domain step's records for the new mode; switching from domain mailboxes to forwarding asks the Owner to point the mail record back to the client's own mail provider first.
 
@@ -25,10 +25,11 @@ f-018 registers with f-003 `register_step` the check of the setup step `channels
 3. `process_inbound` reads the raw email, parses it with Python's `email` library, and:
    - deletes it unread when the virus verdict fails;
    - otherwise writes one `email_messages` row with the address it was sent to, the sender, the recipients, the subject, the bodies, the `Message-ID`, `In-Reply-To` and `References` headers and the verdicts, puts attachments in the bucket under `email/attachments/`, and links `contact_id` when the sender's address matches a contact (f-016);
-   - sets the folder `spam` when the spam verdict fails, or when `dmarcVerdict` is `FAIL` and `dmarcPolicy` is `QUARANTINE` or `REJECT`; a DMARC fail under a `none` policy, common for forwarded email, is not spam;
+   - sets the folder `spam` when the spam verdict fails, or when `dmarcVerdict` is `FAIL` and `dmarcPolicy` is `quarantine` or `reject`; a DMARC fail under a `none` policy, common for forwarded email, is not spam;
    - in forwarding mode, or when the address feeds the front desk, passes every email not in `spam` to f-048, and lists spam in f-048's Spam list, from which a team member releases it to the front desk; which writes its `messages` row with `email_message_id`;
    - deletes the raw email from S3.
 4. A forwarded email's original sender is read from the forwarded message's headers or `Reply-To`, so the enquiry belongs to the customer, not to the client's forwarding mailbox.
+5. A notification that SNS could not deliver waits in the client's dead-letter queue. `retry_ses_events` reads the queue once an hour, handles each notification as step 2 (received email) or 1.4 step 1 (sending events), and deletes it from the queue.
 
 ### 1.3 Sending
 
@@ -75,6 +76,13 @@ f-018 registers with f-003 `register_step` the check of the setup step `channels
 
 f-018 registers with f-009: `email_messages` with its bodies and attachments in the bucket (`delete`, with `bucket_fn`), `email_log` (`delete`), `email_suppressions` (`anonymise`: the address is emptied and only `email_hash`, the HMAC-SHA-256 of the trimmed, lowercase address with `encryption_key`, the reason and the date stay, so the address is never emailed again). It registers `email_volume` with f-012's `register_usage`: the month (`YYYY-MM`, UK time) and the emails sent in it, `marketing` and `all`, counting `email_log` rows that SES accepted and team inbox emails sent from `email_messages`.
 
+### 1.8 Email templates
+
+1. Settings → Email lists the types of `email_templates.template_type`, except `auto_reply`, which is the front desk's acknowledgement and is edited as a saved reply (f-043). For each type and language it shows the subject and message in use.
+2. `save_template(template_type, language, subject, message)` stores the row, with `body_text` the message and `body_html` built from it on the server, every character escaped. The message is plain text and may hold the placeholders `{first_name}` and `{business_name}`; any other placeholder is refused.
+3. `reset_template(template_type, language)` sets the row's `is_active` false.
+4. `get_template(template_type, language)` returns the active row, otherwise the default from the phrase files (f-006). Every feature that sends an email of one of these types takes its subject and message from it and adds its own links, amounts, attachments and legal lines.
+
 ## 2. Server functions
 
 | Function | Roles | Inputs | Result | Errors |
@@ -82,6 +90,8 @@ f-018 registers with f-009: `email_messages` with its bodies and attachments in 
 | `get_email_settings` | Owner, Manager | — | Settings and record checks | `not_allowed` |
 | `set_email_mode` | Owner | Mode | Settings and record checks | `not_allowed`, `confirm_mx_needed`, `demo_read_only` |
 | `save_address`, `delete_address` | Owner, Manager | Address fields | The address | `not_allowed`, `address_taken`, `address_invalid` |
+| `get_templates` | Owner, Manager | Language | Each type with the subject and message in use, and whether edited | `not_allowed` |
+| `save_template`, `reset_template` | Owner, Manager | Type, language, subject, message | The template | `not_allowed`, `unknown_placeholder` |
 | `list_messages`, `get_conversation` | Team member of the address; Owner; Owner and Manager for Unassigned | As 1.5 | Messages | `not_allowed` |
 | `send_message`, `save_draft` | Member of the sending address | Message | — | `not_allowed`, `stopped` with the reason |
 | `mark`, `star`, `move`, `delete`, `restore` | Member of the address | Message ids | — | `not_allowed` |
@@ -92,13 +102,14 @@ Server-only and endpoints:
 | Item | Used by | Does |
 |---|---|---|
 | `send_email` | Every feature that emails | 1.3 |
+| `get_template` | Every feature that sends an email of a template type | 1.8 step 4 |
 | `register_assist("email_reply", …)` (f-022) | At start-up | Registers the AI-drafted reply in the team inbox's reply composer only; the front desk registers its own use (f-048) ([[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md) 1.2) |
 | `/_/api/email/inbound`, `process_inbound` | SNS | 1.2 |
 | `/_/api/email/events` | SNS | 1.4 steps 1 and 2 |
 | `/_/api/email/unsubscribe` | Recipients | 1.4 step 3 |
 | `email_pause` | Mgmt | 1.4 step 4 |
 | `purge_trash_and_spam`, nightly | Scheduled task | 1.5 step 4 |
-| `retry_ses_events`, every 5 minutes | Scheduled task | Processes unprocessed SES rows of `webhook_log` |
+| `retry_ses_events`, every 5 minutes | Scheduled task | Processes unprocessed SES rows of `webhook_log`; once an hour, reads the dead-letter queue (1.2 step 5) |
 
 ## 3. Data flow
 
@@ -109,6 +120,7 @@ Server-only and endpoints:
 | `email_messages` | Team inbox, f-016 timeline | `process_inbound`, `send_email` (`team`), team inbox actions |
 | `email_log` | f-012 usage | `send_email`, events |
 | `email_suppressions` | `send_email` | Events |
+| `email_templates` | `get_template`, `get_templates` | `save_template`, `reset_template` |
 | `contacts` (f-016): `email_opt_out`, `do_not_contact`, `consent` | `send_email` | Unsubscribe |
 | `config` (f-004): `ses`, `email_pause` | `send_email` | Mgmt |
 | `webhook_log` | — | Both SES endpoints |
@@ -118,7 +130,7 @@ Server-only and endpoints:
 | Service | Use | On failure |
 |---|---|---|
 | Amazon SES API and SMTP | Sending | `email_log` `failed`; the caller's fallback |
-| Amazon SES receiving, S3, SNS | Receiving and events | SES retries the notification; raw email stays in S3 up to 7 days |
+| Amazon SES receiving, S3, SNS, SQS | Receiving and events | SNS retries for up to one hour, then holds the notification in the client's dead-letter queue; raw email stays in S3 up to 7 days |
 | Cloudflare API, through Mgmt | Domain records | The domain step shows the record still missing |
 
 ## 5. Security

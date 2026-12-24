@@ -1,6 +1,6 @@
 ---
 title: "shared-f-047-scope"
-updated: "2026-12-23"
+updated: "2026-12-25"
 doc-id: "mb-02fede03"
 ---
 # shared-f-047 — Scope
@@ -23,7 +23,7 @@ Lets the client's customers text the business's own mobile number and receive re
 4. Replies go to one number at a time, at most 640 characters (4 text segments), under the approval mode (f-049) and f-048's outbound limit. No bulk, broadcast or marketing texts are sent.
 5. STOP and its equivalents end all texts to that number at once (f-048).
 6. The phone is checked every 15 minutes; a phone not seen for 30 minutes, a failed send, or a refused webhook signature raises a high-priority action-queue item (f-049).
-7. Before connecting, the Owner is told that texts are sent under the client's own phone plan and carrier terms, and that some carriers, notably in the United States and Canada, restrict business texting from a personal plan; the client decides whether to use the channel.
+7. Before connecting, the Owner is told that texts are sent under the client's own phone plan and carrier terms, and that some carriers, notably in the United States and Canada, restrict business texting from a personal plan; and that the SMSGate app is not on Google Play, so it is downloaded from its maker and Android warns during the install. The client decides whether to use the channel.
 8. The Owner can disconnect the phone; the webhooks are removed, the Vault entries deleted, and no text is sent afterwards.
 
 ## Limits

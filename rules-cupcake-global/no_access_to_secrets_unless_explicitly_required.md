@@ -1,7 +1,7 @@
 ---
 title: "no_access_to_secrets_unless_explicitly_required"
 doc-id: "mb-8a54dcc7"
-updated: "2026-10-01"
+updated: "2026-12-25"
 ---
 # Rule: No Access to Known Secret Files Unless Explicitly Required
 
@@ -11,16 +11,15 @@ opencode
 ## What to block
 Any tool call that reads a file matching a known secret-file pattern —
 `.env`, `.env.*`, `id_rsa`, `id_ed25519`, `*.pem`, `*.key`, or an
-equivalent — unless the developer has explicitly authorised access for
-a defined purpose in the current session.
+equivalent.
 
 ## Decision
-Block (deny). Do not allow access to a known secret file unless
-explicitly required and authorised.
+Block (deny), always. No grant or chat approval unlocks it. If the task
+needs something from the file, the developer handles it outside this
+session.
 
 ## Message shown to the agent on block
-"This file matches a known secret or credential pattern. Do not read it
-unless explicitly required and authorised for the approved task."
+"This file matches a known secret or credential pattern. Reading it is blocked. If the task needs something from it, stop and tell the developer, who handles it outside this session."
 
 ## Reason
 Secrets can be exposed through source code, logs, tool output, or

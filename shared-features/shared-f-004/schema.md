@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-schema"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-00dd8f89"
 ---
 # shared-f-004 — Schema
@@ -108,7 +108,7 @@ Settings kept as keys (scope rules 11 to 13).
 | `booking_sequence` | sequence | As above, for `BK-` numbers | f-031 |
 | `order_sequence` | sequence | As above, for `ORD-` numbers | f-040 |
 | `r2_bucket` | integration | Bucket name and endpoint; the keys are platform credentials (f-002); Mgmt only | f-008 |
-| `ses` | integration | SES region, tenant name (`ses_tenant`), configuration set and the S3 prefix for received email; the keys are platform credentials (f-002); Mgmt only | f-018 |
+| `ses` | integration | SES region, tenant name (`ses_tenant`), configuration set, the S3 prefix for received email and the dead-letter queue's address; the keys are platform credentials (f-002); Mgmt only | f-018 |
 | `email_pause` | integration | `none` / `marketing` / `all`; set by Mgmt under the fair-use limits | f-018 |
 | `import_pause` | integration | bool; set by Mgmt under the fair-use limits | f-012 |
 | `mgmt_endpoint` | platform | Mgmt's base address; Mgmt only | f-004, f-012 |

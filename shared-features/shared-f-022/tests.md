@@ -1,6 +1,6 @@
 ---
 title: "shared-f-022-tests"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-95fddbc7"
 ---
 # shared-f-022 — Acceptance tests
@@ -54,3 +54,4 @@ Shared by every product that uses f-022. Rule numbers are those of `scope.md`; g
 | f-022-AT-43 | 21 requests in one minute | Watch the last | It shows that it is waiting, then answers | 44 | IN |
 | f-022-AT-44 | A platform instance | Run an assist, then search the gateway's tables and logs for its words | Counts and cost only; no word of the request or the answer | 6 | SC |
 | f-022-AT-45 | A product with a title, two sizes and a note | Run the product description generator | A description that names only what the record and the note hold; the price is unchanged | 45 | LG |
+| f-022-AT-46 | A contact "Zoe Quillfeather" of the company "Quillfeather Ltd", with an email address and a telephone number | Run the email reply, invoice message and quote text assists and record what the AI layer sends | No request holds the name, email address, telephone number or company; each text shown holds the name | 2 | SC |

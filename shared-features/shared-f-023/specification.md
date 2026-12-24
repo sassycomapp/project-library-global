@@ -1,6 +1,6 @@
 ---
 title: "shared-f-023-specification"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-b0e6e24e"
 ---
 # shared-f-023 — Specification
@@ -24,7 +24,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.3 Assists and tasks
 
-1. `assist`: the spoken request fills the chosen assist's input and runs it (f-022 `run_assist`); the result shows in the AI helper for the user to insert, edit or discard.
+1. `assist`: the spoken request fills the chosen assist's input and runs it (f-022 `run_assist`); the result shows in the AI helper for the user to edit, copy or discard, and to insert when the user is on the assist's own page (f-022 specification 1.4).
 2. `task`: the title, due date and time, contact and assignee (the user unless another is named) go to f-021 `create_task` with `source` `voice`; the answer confirms the task aloud. A named contact is matched as in 1.5 step 2.
 
 ### 1.4 Questions and screens
@@ -136,7 +136,7 @@ Server-only: `register_voice_question`, `register_voice_screen`, `register_voice
 ## 5. Security
 
 - Every answer passes the same role checks as the screen it reads; Staff hear only what Staff see.
-- No audio, transcript or answer is stored by the instance or the gateway. Amazon Polly keeps no copy under the AWS AI services opt-out policy of Mybizz's AWS organisation, and Groq none under zero data retention for Mybizz's account; both are set by `mb-5-mgmt` f-079.
+- No audio, transcript or answer is stored by the instance or the gateway. Amazon never uses the text sent to Polly to improve its services, and holds it only to provide the speech, under the AWS AI services opt-out policy of Mybizz's AWS organisation; Groq keeps no copy under zero data retention for Mybizz's account; both are set by `mb-5-mgmt` f-079.
 - Names never reach the AI in figures and briefings; restricted people's records never reach it.
 
 ## 6. Text and languages

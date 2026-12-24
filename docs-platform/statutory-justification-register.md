@@ -1,7 +1,7 @@
 ---
 title: "statutory-justification-register"
 doc-id: "mb-e0057978"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Mybizz Architectural Decision Record (ADR) & Statutory Justification Register
 
@@ -67,7 +67,7 @@ updated: "2026-12-24"
 
 ### adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock.md: Statutory Tax-Inclusive vs. Tax-Exclusive Storefront Pricing & Country Lock
 
-- **Decision:** UK and EU consumers (`B2C`) see **VAT-inclusive** catalog prices derived from a daily cached Stripe Tax nominal calculation per `(customer_country, tax_code)` and checkout with `tax_behavior: 'inclusive'`. US, Canadian, Rest-of-World, and validated cross-border `B2B` buyers see **tax-exclusive** prices and checkout with `tax_behavior: 'exclusive'`. `Customer` country is confirmed and locked prior to Stripe Checkout session creation (`allowed_countries = [country]` for physical goods; mandatory billing address for all sales), flagging post-payment country mismatches before fulfilment.
+- **Decision:** UK and EU consumers (`B2C`) see **VAT-inclusive** catalog prices derived from a cached Stripe Tax nominal calculation per `(customer_country, tax_code)`, made again after 30 days and when tax registrations change, and checkout with `tax_behavior: 'inclusive'`. US, Canadian, Rest-of-World, and validated cross-border `B2B` buyers see **tax-exclusive** prices and checkout with `tax_behavior: 'exclusive'`. `Customer` country is confirmed and locked prior to Stripe Checkout session creation (`allowed_countries = [country]` for physical goods; mandatory billing address for all sales), flagging post-payment country mismatches before fulfilment.
 
 - **Authoritative Basis:** *UK Price Marking Order 2004 (SI 2004/102)*; *EU Directive 98/6/EC, Art. 2* (mandatory VAT-inclusive consumer price display); *EU VAT Directive 2006/112/EC, Art. 196* (cross-border B2B reverse charge).
 

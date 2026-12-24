@@ -1,7 +1,7 @@
 ---
 title: "no_rewriting_or_destroying_development_history"
 doc-id: "mb-64184887"
-updated: "2026-10-01"
+updated: "2026-12-25"
 ---
 # Rule: No Rewriting or Destroying Development History
 
@@ -13,18 +13,14 @@ Any bash tool call whose command force-pushes (`git push --force`,
 `git push -f`), rewrites history (`git rebase`, `git filter-branch`,
 `git filter-repo`), amends an existing commit (`git commit --amend`), or
 deletes a branch or tag (`git branch -d`/`-D`, `git push --delete`,
-`git tag -d`), unless the developer has given explicit approval for that
-specific operation in the current session.
+`git tag -d`).
 
 ## Decision
-Block (deny). Do not allow the operation to proceed without explicit
-approval.
+Block (deny), always. No grant or chat approval unlocks it. If it is
+needed, the developer does it outside this session.
 
 ## Message shown to the agent on block
-"Development history and audit evidence are protected. Do not
-force-push, rewrite history, amend commits, delete branches or tags, or
-destroy evidence without explicit developer approval for the specific
-operation."
+"Development history and audit evidence are protected. Force-push, history rewriting, commit amending and branch or tag deletion are blocked. If one is needed, stop and tell the developer, who does it outside this session."
 
 ## Reason
 Version-control history provides recovery capability and preserves

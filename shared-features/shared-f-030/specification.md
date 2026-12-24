@@ -1,6 +1,6 @@
 ---
 title: "shared-f-030-specification"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-aaab2e4a"
 ---
 # shared-f-030 — Specification
@@ -45,7 +45,7 @@ Rule numbers are those of `scope.md`.
 | WhatsApp | 1 to 2 sentences, personal | `https://wa.me/?text={caption and link}` |
 | Instagram | 2 to 4 sentences with 3 to 5 hashtags, ending "Link in bio" and the post's address | The device share menu (`navigator.share`) with the featured image and the caption |
 
-2. Each tap copies the caption (`navigator.clipboard.writeText` through `anvil.js`), opens the address in a new tab, and confirms "Caption copied — paste it into your post." On a computer, Instagram downloads the featured image, copies the caption and says "Open Instagram on your phone and post this image with the caption."
+2. Each tap copies the caption (`navigator.clipboard.writeText` through `anvil.js`), opens the address in a new tab, and confirms "Caption copied — paste it into your post." On a computer, or where the browser cannot share the image (`navigator.canShare`), Instagram downloads the featured image, copies the caption and says "Open Instagram on your phone and post this image with the caption."
 3. `{link}` is the post's address with `utm_source={platform}&utm_medium=social&utm_campaign=blog`.
 4. When the AI helper is unavailable, each caption is the post's title and excerpt, so sharing still works.
 

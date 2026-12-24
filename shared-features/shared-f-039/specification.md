@@ -1,6 +1,6 @@
 ---
 title: "shared-f-039-specification"
-updated: "2026-12-22"
+updated: "2026-12-25"
 doc-id: "mb-151117f7"
 ---
 # shared-f-039 — Specification
@@ -18,7 +18,7 @@ Rule numbers are those of `scope.md`.
 ### 1.2 Reservations
 
 1. `reserve(lines, location_hint, hold_until, for_record)` runs in one `anvil.tables` transaction: for each line of a variant with `manage_stock`, it reads the `stock_levels` rows, chooses the location (rule 5), checks available ≥ quantity unless `allow_backorder`, adds a `stock_reservations` row `held` with `expires_at` = `hold_until`, and raises `reserved`. A short line fails the whole call with `out_of_stock` and the lines concerned. A transaction conflict is retried up to 3 times.
-2. The checkout passes `hold_until` equal to its own session expiry: f-032 `start_checkout` `expires_at`, from `selling_settings.cart_hold_minutes` (default 30, the shortest Stripe allows).
+2. The checkout passes `hold_until` equal to its own session expiry: f-032 `start_checkout` `expires_at`, from `selling_settings.cart_hold_minutes` (default 31, just over the shortest Stripe allows).
 3. `commit_reservations(for_record, order)`: `held` → `committed`, linking each to its order line, in the transaction that places the order. A payment that arrives after expiry re-reserves inside that transaction; if the stock is gone, the selling feature refunds in full (f-032 `refund_payment`).
 4. `release_reservations(for_record)`: `held` or `committed` → `released`, lowering `reserved`: on a failed or expired payment, on a cancelled order line, and on the line leaving (1.3 step 2).
 5. A team member's order placed at the counter or by phone (f-040) reserves and commits at once.

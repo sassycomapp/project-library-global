@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-tests"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-bdac7e50"
 ---
 # shared-f-031 — Acceptance tests
@@ -18,7 +18,7 @@ Shared by every product that uses f-031. Rule numbers are those of `scope.md`; g
 | f-031-AT-07 | Two customers choose the same slot | Both confirm at once | One booking succeeds; the other gets `slot_taken` with the nearest free times | 4 | BR |
 | f-031-AT-08 | A `confirmed` booking | Delete it through any function | No function deletes; only cancel exists | 5 | BR |
 | f-031-AT-09 | A free consultation | Book | `confirmed` at once; confirmation with `.ics` and manage link | 6, 7 | LG |
-| f-031-AT-10 | A `full` service | Book and leave Checkout unpaid for 31 minutes | `pending`, payment link emailed; the Checkout Session expires with the hold; the booking is `cancelled` and the slot is free | 6 | BR |
+| f-031-AT-10 | A `full` service | Book and leave Checkout unpaid for 32 minutes | `pending`, payment link emailed; the Checkout Session expires with the hold; the booking is `cancelled` and the slot is free | 6 | BR |
 | f-031-AT-11 | A payment completed in the last second of the hold, processed after release, the slot still free | f-032 reports the payment | The booking is `confirmed` and `paid` | 6 | BR |
 | f-031-AT-12 | A hold expired, the slot rebooked | The payment then succeeds | Refunded in full; customer and Owner told | 6 | BR |
 | f-031-AT-13 | A booking tomorrow at 10:00 | Run the reminder task at 10:00 today and at 09:00 tomorrow, twice each | One 24-hour and one 1-hour reminder, each once | 7 | LG |
@@ -46,3 +46,4 @@ Shared by every product that uses f-031. Rule numbers are those of `scope.md`; g
 | f-031-AT-35 | A confirmed appointment of a service paid in full at booking | Repeat it weekly; complete the first repeat | Nothing is charged when the series is made; the repeat is invoiced when completed | 14 | BR |
 | f-031-AT-36 | A confirmed appointment | Repeat it with an end date 13 months ahead | Refused `invalid` | 14 | BR |
 | f-031-AT-37 | A visitor not signed in, typing the email of a customer with a package or membership | Book a covered service | No package or membership option; a booking asking for one is refused | 15 | SC |
+| f-031-AT-38 | A connected team member with a private event in the main calendar | Inspect the granted scopes and the requests to Google | Only `calendar.freebusy` and `calendar.app.created`; no details of the private event are read | 11 | SC |

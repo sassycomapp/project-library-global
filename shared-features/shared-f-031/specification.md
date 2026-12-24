@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-specification"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-a4d19245"
 ---
 # shared-f-031 — Specification
@@ -27,7 +27,7 @@ Rule numbers are those of `scope.md`. Times are stored in UTC and computed in th
 1. The flow: service → practitioner or "any available" → time (or session and places) → meeting type (and address for `at_customer`) → details (name, email, phone; pre-filled for a signed-in customer) → intake form when the service has one → notes → the payment option, with the alternatives of the price rules (1.10) → the f-026 acceptance box → confirm, whose button reads f-037's `book_and_pay` when the booking is paid at booking (f-037 specification 1.2 step 9).
 2. `create_booking(...)` runs in one transaction: re-checks the slot, practitioner, resource and places (rule 4); on a clash returns `slot_taken` with the nearest free times; creates or updates the contact (f-016 `find_or_create_contact`, `add_contact_event`); records the source and the `utm_*` values from the page (f-020 rule 2, f-028), and `lead_id` when the booking follows a lead; calls f-026 `record_acceptance`; creates the booking with `booking_number` `BK-{year}-{sequence}`; for a group booking adds the places to `places_taken`.
 3. The meeting link: for `video`, a Google Meet link is created with the calendar event when the practitioner's calendar is connected (1.8), else the practitioner's `meeting_link`; a video booking with neither is refused at set-up, since the service cannot offer `video` to that practitioner.
-4. A booking with nothing to pay now is `confirmed` at once (rule 6). For `full` or `deposit`, the booking is `pending` with `hold_expires_at` 30 minutes ahead, and f-032 creates a Stripe Checkout Session for the amount with `expires_at` equal to `hold_expires_at`, embedded in the booking page so the flow has no outside redirect; the emailed payment link is that same session, so it ends with the hold.
+4. A booking with nothing to pay now is `confirmed` at once (rule 6). For `full` or `deposit`, the booking is `pending` with `hold_expires_at` 31 minutes ahead, and f-032 creates a Stripe Checkout Session for the amount with `expires_at` equal to `hold_expires_at`, embedded in the booking page so the flow has no outside redirect; the emailed payment link is that same session, so it ends with the hold.
 5. On confirmation: the confirmation email (f-018 transactional) with the `.ics` invite, the manage link, the call link or address, and "Create your account" when the contact has no Customer account (f-025 specification 1.1 step 1); the event `booking_confirmed` (f-021); when the booking came from a front desk conversation on webchat, WhatsApp or SMS, a short fixed confirmation is also handed to f-049 `decide` on that channel with `metadata.reply_kind` `booking_confirmation`; for Mybizz-FDA, the lead moves to `meeting_booked` (`mb-1-fda-f-016-a`).
 6. The booking voice form is registered with f-023 `register_voice_form("booking", …)`; the team books by the same `create_booking`, with the acceptance box left out for bookings made by the team.
 
@@ -65,14 +65,15 @@ The task `send_booking_reminders` runs every 15 minutes and sends, once each, th
 
 ### 1.8 Google Calendar (f-031.2)
 
-1. My calendar, in the team member's own account settings, connects the signed-in team member's Google Calendar through one Mybizz-owned Google Cloud OAuth client, verified by Google for the scopes `calendar.freebusy` and `calendar.events`, whose consent screen links the Mybizz privacy notice (`mybizz.live/privacy.html`). The client id and secret are platform credentials of the instance (f-002), written by Mgmt (`mb-5-mgmt` f-074), never in the Vault and so never in an export.
+1. My calendar, in the team member's own account settings, connects the signed-in team member's Google Calendar through one Mybizz-owned Google Cloud OAuth client, verified by Google for the scopes `calendar.freebusy` and `calendar.app.created`, whose consent screen links the Mybizz privacy notice (`mybizz.live/privacy.html`). The client id and secret are platform credentials of the instance (f-002), written by Mgmt (`mb-5-mgmt` f-074), never in the Vault and so never in an export.
    - The instance sends the team member to Google with a signed `state`: the instance address, the user, a nonce and a 10-minute expiry, as `base64url(JSON {instance, user, nonce, expires})`, a full stop, and `base64url(HMAC-SHA256)` of the first part with `oauth_state_key`.
    - Google returns to the one fixed redirect `https://connect.mybizz.live/_/api/google/callback`, a stateless relay served by Mgmt. It checks the signature and expiry, forwards the code and `state` to that instance's management action `connect_calendar_code` (registered by f-031) and returns the browser to the instance; it stores nothing and never sees a token. A `state` that fails is refused.
    - The instance checks the `state` again (signature, expiry, user, unused nonce), exchanges the code for the tokens with the relay's address as `redirect_uri`, and stores the refresh token in the Vault (f-002).
+   - On connecting, the instance makes the "Mybizz bookings" calendar (`calendars.insert`) and keeps its id in `calendar_connections.google_calendar_id`; a reconnection uses it again where it still exists.
    - The watch endpoint of step 4 stays on the instance's own domain.
-2. Free times subtract the free/busy answer for the period asked, cached for 5 minutes.
-3. Each booking of the team member is written as an event (`google_event_id`), with a Meet link for video meetings; reschedule moves it and cancellation deletes it.
-4. A watch channel per connection, renewed before `watch_expires_at`, reports changes; a deleted or moved Mybizz event is fetched by `sync_token`, and the booking is flagged for the team member to reschedule or cancel, with a `booking_changed` item (f-049 `raise_item`). Nothing else from the calendar is read.
+2. Free times subtract the free/busy answer of the member's main calendar and the "Mybizz bookings" calendar for the period asked, cached for 5 minutes.
+3. Each booking of the team member is written as an event (`google_event_id`) in the "Mybizz bookings" calendar, with a Meet link for video meetings; reschedule moves it and cancellation deletes it.
+4. A watch channel per connection on the "Mybizz bookings" calendar, renewed before `watch_expires_at`, reports changes; a deleted or moved Mybizz event is fetched by `sync_token`, and the booking is flagged for the team member to reschedule or cancel, with a `booking_changed` item (f-049 `raise_item`). Event details are read only from the "Mybizz bookings" calendar.
 5. Disconnect revokes the token and removes the Vault entry. A failed token marks the connection disconnected and alerts the team member (f-005).
 
 ### 1.9 Group sessions, resources and recurring bookings

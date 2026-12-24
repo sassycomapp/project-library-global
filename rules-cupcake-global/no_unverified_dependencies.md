@@ -1,7 +1,7 @@
 ---
 title: "no_unverified_dependencies"
 doc-id: "mb-ca7a4363"
-updated: "2026-10-01"
+updated: "2026-12-25"
 ---
 # Rule: No Unverified Dependency Installation
 
@@ -11,17 +11,15 @@ opencode
 ## What to block
 Any bash tool call whose command installs a new package or dependency
 (e.g. `npm install`, `npm add`, `pip install`, `yarn add`, `cargo add`,
-`go get`, `poetry add`), unless the developer has explicitly approved
-that specific package in the current session.
+`go get`, `poetry add`). Installing from the project's own requirements
+file or manifest is not blocked.
 
 ## Decision
-Block (deny). Do not allow the dependency to be introduced without
-explicit developer approval.
+Block (deny), always. No grant or chat approval unlocks it. If it is
+needed, the developer does it outside this session.
 
 ## Message shown to the agent on block
-"Do not install a new package or dependency without explicit developer
-approval for that specific package. Package recommendations must be
-proposed to the developer, not installed autonomously."
+"Installing a new package or dependency is blocked. Propose the package to the developer, who installs it outside this session."
 
 ## Reason
 AI-generated dependency recommendations can be incorrect, hallucinated,
