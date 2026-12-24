@@ -15,7 +15,7 @@ Rule numbers are those of `scope.md`.
 2. The visitor enters the fields of rule 1 and accepts Mybizz's Terms of Service and Privacy Policy. `register_start` checks rule 2, writes a `registrations` row with `state` `email_sent`, and emails the confirmation link.
 3. The link calls `register_confirm_email`; the row moves to `email_confirmed` and the page shows the Cloudflare guide (rule 4).
 4. The client chooses "I have sent the invitation". `register_check_cloudflare` asks Cloudflare's API for a pending invitation to Mybizz's Cloudflare user from the account of the Owner's email, holding the client's domain where one is needed. When found, the row moves to `cloudflare_ready`; otherwise the page says what is missing.
-5. The page opens Paddle's checkout with the plan, assisted setup and referral code, and the registration id in Paddle's `custom_data` (f-013).
+5. The page opens Paddle's checkout with the plan, assisted setup (where the product sells it) and referral code, and the registration id in Paddle's `custom_data` (f-013).
 6. On Paddle's `subscription.activated` for that registration id, Mgmt creates the registry record and the client reference number from the row (`mb-5-mgmt` f-070), runs New client (`mb-5-mgmt` f-071), and deletes the row.
 7. `registration_cleanup`, daily, deletes every row older than 7 days.
 

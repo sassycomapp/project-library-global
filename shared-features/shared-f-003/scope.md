@@ -23,7 +23,7 @@ f-003 takes a business from its first visit to a working instance without help: 
 2. Registration accepts only a country in Mybizz's markets (f-013) and an instance name of 3 to 30 lowercase letters, digits and hyphens not already in use.
 3. The Owner's email is confirmed by a link valid for 24 hours before the registration goes on.
 4. The page then guides the client, with a short video, through opening the client's own free Cloudflare account, switching R2 on, adding the client's domain to Cloudflare DNS (not for `mb-1-fda`), and inviting Mybizz's Cloudflare user. The registration goes on only when Mgmt sees the invitation.
-5. The client then chooses its plan and assisted setup, and pays in Paddle's checkout (f-013). Mgmt issues the client reference number (`mb-5-mgmt` f-070) and runs New client (`mb-5-mgmt` f-071) only after the first payment.
+5. The client then chooses its plan, and assisted setup where the product sells it, and pays in Paddle's checkout (f-013). Mgmt issues the client reference number (`mb-5-mgmt` f-070) and runs New client (`mb-5-mgmt` f-071) only after the first payment.
 6. A registration not paid within 7 days is deleted with everything it holds.
 
 ### The wizard (f-003.2)
@@ -36,7 +36,7 @@ f-003 takes a business from its first visit to a working instance without help: 
 12. Values that are fixed once confirmed (f-034's tax country and currency, f-026's acknowledgement) are confirmed in their step and never changed afterwards.
 13. The wizard is complete when every required step of the product is done. Then the instance goes live: its public pages, channels, bookings and orders open to the public. Before that, the public sees a holding page and only the Owner's own tests reach a channel.
 14. Completion and every fixed confirmation are pushed to Mgmt as events (f-012), and Mgmt records them in its amendment log (`mb-5-mgmt` f-070).
-15. Assisted setup is Mybizz taking the Owner through the wizard on a call. The Owner operates the instance throughout; Mybizz never signs in to it (f-001).
+15. Assisted setup is Mybizz taking the Owner through the wizard on a call. The Owner operates the instance throughout; Mybizz never signs in to it (f-001). Mybizz-FDA sells no assisted setup.
 
 ### Palette, domain and payment gateway (f-003.3)
 

@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-design"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-d1fbfa7e"
 ---
 # Mybizz Project Suite — Design
@@ -30,14 +30,15 @@ doc-id: "mb-d1fbfa7e"
 ## 3. Build method
 
 1. **One PDLF instance per application.** Each application is built by its own PDLF run in its own Claude session. A session writes only to its own application's repositories.
-2. **At most two builds at once.** Two keeps every build reviewable by David and within the token budget.
-3. **Order of scoping and building.** Work runs in six stages, each complete before the next starts:
+2. **One build at a time, in number order.** The applications are built one after another: `mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`, then `mb-5-mgmt`. One at a time keeps every build reviewable by David and within the token budget.
+3. **Order of scoping and building.** Work runs in seven stages, each complete before the next starts:
    1. The four products (`mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`) are scoped and designed, each in its own project library.
    2. `mb-5-mgmt` is scoped as fully as possible, including how it works with each of the four products, because many global features serve Mgmt.
    3. Every global feature is designed once in `project-library-global`, in the Projects-Global workspace, with its shared acceptance tests, and the one schema (section 4) is completed.
-   4. The four products are built, each from the global designs.
+   4. The four products are built, one at a time in number order, each from the global designs.
    5. A standards audit in the Projects-Global workspace checks each product against the global designs and the shared acceptance tests, and checks the four products against each other.
    6. `mb-5-mgmt`'s scope is adjusted from the audit findings, then `mb-5-mgmt` is built.
+   7. All five applications are set up and tested together. Marketing starts only when all five work.
 4. **Every application builds from the global designs.** Each application builds every global feature it uses from that feature's one design in `project-library-global`, in its own App 1, in the form its concept states. No design or code passes from one application to another.
 5. **One home for every global change.** A build that finds a global design must change writes the change to `project-library-global` first (feature register, suite design, schema), as one change at a time, then applies it to its own application. Every other application takes the change at its next release. Once any client instance is live, schema changes are additive only (section 4).
 6. **Commits.** Each session leaves its repositories at a clean stopping point; David runs `commit-all.sh` only while no session is writing.

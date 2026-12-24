@@ -1,6 +1,6 @@
 ---
 title: "GLOSSARY"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-eadd0899"
 ---
 # Mybizz — Common Glossary
@@ -280,7 +280,7 @@ The start of the client's next paid month or year, when the plan is billed again
 _Avoid_: anniversary, rebill, expiry.
 
 **Assisted setup**:
-The paid, one-off service where Mybizz sets a client's business up for it, at one month's subscription price, paid once.
+The paid, one-off service where Mybizz sets a client's business up for it, at one month's subscription price, paid once. Mybizz-FDA sells no assisted setup.
 _Avoid_: setup fee, onboarding service, professional services.
 
 **Merchant of Record**:

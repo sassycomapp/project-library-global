@@ -11,7 +11,7 @@ Rule numbers are those of `scope.md`. The prices and terms are in [[[default:adr
 
 ### 1.1 Prices in Paddle
 
-- Each plan of each product is one Paddle price: monthly, annual, Enterprise monthly and Enterprise annual, as the tiers model offers them. Assisted setup is a separate one-off Paddle price of one month's price.
+- Each plan of each product is one Paddle price: monthly, annual, Enterprise monthly and Enterprise annual, as the tiers model offers them. Assisted setup is a separate one-off Paddle price of one month's price, for every product except Mybizz-FDA, which sells none.
 - Mybizz's reference currency is the pound sterling (GBP); Mybizz's prices, revenue, margins and books are stated in GBP. Supplier costs billed in US dollars or euros are converted at Mybizz's planning rates of **$1 = £0.745** and **€1 = £0.834**, the only exchange rates used in Mybizz's documents. Paddle pays Mybizz out in GBP.
 - A client pays a fixed price in its market's currency: GBP in the United Kingdom, USD in the United States, CAD in Canada, EUR in the European Union. Each Paddle price is set in GBP, with one price override per other market currency: the price's `unit_price_overrides`, each a list of `country_codes` and a `unit_price` (`amount`, `currency_code`). Paddle shows a customer the override for its country before any automatic conversion ([Paddle: localized pricing](https://developer.paddle.com/build/products/offer-localized-pricing)).
 - Mybizz's public pricing page shows each visitor the price for its country with Paddle.js `Paddle.PricePreview()`, which runs in the browser and needs no server ([Paddle: PricePreview](https://developer.paddle.com/paddlejs/methods/paddle-pricepreview)).
@@ -20,7 +20,7 @@ Rule numbers are those of `scope.md`. The prices and terms are in [[[default:adr
 ### 1.2 How a client pays
 
 1. Registration accepts only businesses based in Mybizz's markets (the United States, Canada, the United Kingdom and the European Union), and Paddle's checkout is limited to the same countries.
-2. At registration (f-003) the client chooses its plan, and assisted setup if wanted, and pays the first month or year in Paddle's checkout. A referred client registers through the referring client's link or enters its code (1.5). The checkout collects the billing country and postal code, and optionally the business name and a VAT or tax number, which Paddle validates.
+2. At registration (f-003) the client chooses its plan, and assisted setup if the product sells it and the client wants it, and pays the first month or year in Paddle's checkout. A referred client registers through the referring client's link or enters its code (1.5). The checkout collects the billing country and postal code, and optionally the business name and a VAT or tax number, which Paddle validates.
 3. Paddle adds the tax due in the client's country; a client with a valid business tax number pays no VAT where the reverse charge applies.
 4. Paddle renews the subscription in advance on the same day each month or year and emails the client its tax invoice for each payment.
 5. Paddle pays Mybizz once a month, in GBP: the subscriptions collected, less Paddle's fee (5% + about £0.37 per payment) and the tax, with Paddle's statement of every payment.

@@ -48,7 +48,7 @@ Mybizz prices are stated in pounds sterling (GBP), before tax; each other market
 ### Setup services
 
 - **Self-setup** with the onboarding wizard and help videos: included.
-- **Assisted setup:** one month's subscription of the application, once. Mybizz sets up the instance with the client.
+- **Assisted setup:** one month's subscription of the application, once. Mybizz sets up the instance with the client. Mybizz-FDA sells no assisted setup.
 - Setup services are separate from the subscription and never change its price or features.
 
 ### Referral credit

@@ -16,7 +16,7 @@ The platform requires two forms of asynchronous behavior:
 1. **Real-time updates** — Users expect to see new bookings, payment confirmations, and notifications without manual page refresh
 2. **Background processing** — Campaign enrollment, appointment reminders, health monitoring, and webhook processing must happen without blocking the user
 
-Anvil has no native WebSocket push from server to client. Background tasks have plan-dependent limits. With 100 client instances each running multiple background tasks, the architecture must be designed for Anvil's actual capabilities.
+Anvil has no native WebSocket push from server to client. With 100 client instances each running multiple background tasks, the architecture must be designed for Anvil's actual capabilities.
 
 ---
 
@@ -107,27 +107,9 @@ Each background task must define its failure behavior. The following table speci
 - Critical task failures (webhook processing) trigger an alert to mb-5-mgmt
 - Non-critical failures (campaign enrollment) are logged but do not trigger alerts
 
-### Task Priority for Graceful Degradation
+### Staggering
 
-If Anvil enforces per-account background task limits, the platform must degrade gracefully rather than fail silently. Tasks are assigned priority levels:
-
-| Priority | Tasks | Degradation Strategy |
-|----------|-------|---------------------|
-| **P1 — Must run** | Health heartbeat, webhook processing | Never skip. If capacity is constrained, reduce heartbeat frequency from every 15 min to every 30 min. |
-| **P2 — Should run** | Appointment reminders (24h, 1h), campaign enrollment | Stagger across clients (not all at the same minute). If still constrained, consolidate into a single task that runs sequentially. |
-| **P3 — Nice to have** | Lifecycle stage updates, automated task generation | Consolidate into a single daily task that runs all three sequentially. Skip if capacity is full — run on next available window. |
-
-**Consolidation fallback:** If per-account limits are confirmed, Priority 3 tasks merge into one `daily_maintenance` background task:
-
-```python
-@anvil.server.background_task
-def daily_maintenance():
-    update_lifecycle_stages()
-    generate_automated_tasks()
-    # Future: summary table computation
-```
-
-**Staggering:** Health heartbeat and campaign enrollment tasks should be scheduled at different minute offsets per client to avoid thundering herd. Example: client A heartbeat at :00, client B at :01, client C at :02, etc.
+Health heartbeat and campaign enrollment tasks should be scheduled at different minute offsets per client to avoid thundering herd. Example: client A heartbeat at :00, client B at :01, client C at :02, etc.
 
 ### Webhook Processing Pattern
 

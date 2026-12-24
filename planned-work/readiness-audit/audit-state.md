@@ -15,7 +15,7 @@ Read this file first when the audit resumes, then `remediation-log.md` and `feat
 - Phase 1, baseline: done 2026-12-23.
 - Phase 2, shared library: all shared feature folders, the global decision records and the policies are read and their findings applied. Global specifications and Stripe documents are unread. Phase 3: Mybizz-FDA documents, Mgmt features and documents, Mybizz-Subs and Mybizz-CS features corrected. Phases 4 and 5: not started.
 - Step 3, groups 1 to 3 (shared f-001 to f-009 and f-027 to f-034; Mybizz-Ecom; Mgmt): done and committed (`findings/h` to `m`; `tools/b15.py` to `b26.py`).
-- Step 3, fourth group (`adr-global`, `policy-global`): done 2026-12-24 (`findings/n`, `o`; `tools/b27.py`). Not yet committed. R10 is done, R9 is declined; removal request R11 waits for David.
+- Step 3, fourth group (`adr-global`, `policy-global`): done 2026-12-24 (`findings/n`, `o`; `tools/b27.py`). Committed 2026-12-24. R10 and R11 are done, R9 is declined.
 - No reader is running.
 - `feature-ledger.md` is current. `tools/ledger.py` rewrites it. The fourth group changed no feature folder.
 
@@ -79,11 +79,18 @@ David's instruction of 2026-12-24: anything found is fixed in the step that find
 
 Questions 16 to 19 answered by David 2026-12-24 and applied (`tools/b22.py`, `b23.py`): 16 the lowest price wins, a public sale is not taken off a price-list price; 17 the collection email states how long the order is kept; 18 and 19 a member discount, included session or package credit needs sign-in. No saved question was open after 19.
 
-Open, to ask one at a time:
+No saved question is open.
 
-- 20: `adr-tiers-model` sells assisted setup for every application (one month's price); the Mybizz-FDA concept section 7 says no setup fee and no add-ons. Is assisted setup sold for Mybizz-FDA?
-- 22: `mybizz-live-marketing-plan` section 1 markets two products (Mybizz-FDA, Mybizz-CS). Add Mybizz-Subs and Mybizz-Ecom?
-- 23: `mybizz-live-budget.xlsx` holds no figures for Mybizz-Subs or Mybizz-Ecom. Adding them needs David's expected sales.
+Question 20 answered by David 2026-12-24 and applied: no assisted setup is sold for Mybizz-FDA (tiers model, glossary, shared f-003 and f-013, Mgmt Paddle task).
+
+22 and 23 answered by David 2026-12-24 with a change of plan, applied: all five apps are built (one at a time, in number order), set up and tested before marketing; Mybizz-FDA is marketed first; Mybizz-Subs, Mybizz-CS and Mybizz-Ecom then launch together, Subs and Ecom carrying the Mybizz-CS figures. The launch month is two months after Mybizz-FDA's cash covers registration and three months of running costs. The Roll sheet of `marketing-plan.xlsx` is left as it is, on David's instruction. Months are numbered, with no dates: Month −4 builds finished, tested and certified; Month −3 Mybizz-FDA marketing starts; Month 1 first expected income.
+
+After that change, not yet settled:
+
+- David, 2026-12-24: the budget is kept exactly as he had it, restored under its own name `mybizz-live-budget.xlsx`. Whether the plans' figures tie up with it is immaterial. This audit is for readiness to build in PDLF: do not balance or change the budget. All other corrections stay.
+- `mybizz-brand-profile` has no profile for Mybizz-Subs and says Mybizz-Ecom's concept is not written; it is.
+- `mybizz-live-business-setup` names only Mybizz-FDA and Mybizz-CS (Paddle set-up, money flow).
+- David's draft `marketing/Unified 4-Product Blueprint (`mybizz.live`).md` is not reconciled with the marketing plan.
 
 Question 21 answered by David 2026-12-24 and applied: the company plan names all four products.
 
@@ -114,10 +121,10 @@ Answered by David 2026-12-24 and applied (`tools/b8.py`, `b9.py`): 1 one confirm
 
 ## Removal requests
 
-Open:
+None open.
 
-- R11: remove from `adr-real-time-and-background-tasks` the section "Task Priority for Graceful Degradation" and the sentence "Background tasks have plan-dependent limits." Each client instance runs its own server, so the limit does not exist. Recommendation: yes.
 
+- R11: David approved 2026-12-24; the task priority table and fallback removed from `adr-real-time-and-background-tasks`, the staggering note kept.
 - R10: David approved 2026-12-24; the content panel design removed from `adr-form-architecture-and-state` (`tools/b28.py`).
 - R9: David decided on 2026-12-24 to keep both sentences.
 - R8: David approved 2026-12-24; the sentence on columns listed in each scope removed from section 2 of `mybizz-schema-impact.md` (`tools/b26.py`).
