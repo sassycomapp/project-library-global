@@ -1,6 +1,6 @@
 ---
 title: "ts-conformance-checks"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-dd7a358e"
 ---
 # Test Suite — Conformance Checks
@@ -35,7 +35,7 @@ Every binding rule in Mybizz's global ADRs, specifications, policies and securit
 | Input | User input stays text; no query, command or path built from it | [[[default:security-global/threat-models/sec-injection-unsafe-input]]](C:/dev/project-library-global/security-global/threat-models/sec-injection-unsafe-input.md) | ST-04, SC-06 |
 | Input | Limited resources are taken in one atomic step | [[[default:security-global/threat-models/sec-business-logic-race-conditions]]](C:/dev/project-library-global/security-global/threat-models/sec-business-logic-race-conditions.md) | IN-05, SC-11 |
 | Input | Expensive functions are bounded | [[[default:security-global/threat-models/sec-denial-of-service-resource-exhaustion]]](C:/dev/project-library-global/security-global/threat-models/sec-denial-of-service-resource-exhaustion.md) | DC-07, IN-16 |
-| Secrets | Anvil Secrets holds only `encryption_key`, read in one module; every other secret is in the Vault | [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) 1; [[[default:security-global/secrets/sec-master-encryption-key-protection]]](C:/dev/project-library-global/security-global/secrets/sec-master-encryption-key-protection.md) | ST-03, IN-13 |
+| Secrets | Anvil Secrets holds only the encryption key and the platform credentials, read in one module; the client's keys are in the Vault | [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) 1; [[[default:security-global/secrets/sec-master-encryption-key-protection]]](C:/dev/project-library-global/security-global/secrets/sec-master-encryption-key-protection.md) | ST-03, IN-13 |
 | Secrets | Only the Owner opens the Vault, with a fresh second factor and the Vault's own authenticator code, notified and audited; secrets masked and never sent back | [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md); [[[default:adr-global/adr-payment-security-boundary-vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) | IN-13, SC-03 |
 | Secrets | No secret logged, printed or returned; an exposed secret is rotated; `.env` never committed | [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md); [[[default:security-global/infrastructure/sec-development-environment-credential-hygiene]]](C:/dev/project-library-global/security-global/infrastructure/sec-development-environment-credential-hygiene.md) | ST-03, ST-05, IN-15, PR-06 |
 | Secrets | Every secret has a maximum age; Vault access reviewed as a pattern | [[[default:security-global/secrets/sec-secret-rotation-policy]]](C:/dev/project-library-global/security-global/secrets/sec-secret-rotation-policy.md); [[[default:security-global/secrets/sec-secret-access-audit]]](C:/dev/project-library-global/security-global/secrets/sec-secret-access-audit.md) | DC-07, RL-11 |

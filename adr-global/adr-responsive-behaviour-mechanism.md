@@ -1,7 +1,7 @@
 ---
 title: "adr-responsive-behaviour-mechanism"
 doc-id: "mb-c7aafcbe"
-updated: "2026-11-06"
+updated: "2026-12-24"
 ---
 # `responsive-behaviour-mechanism` ADR: Responsive Behaviour Mechanism
 
@@ -17,7 +17,7 @@ Design documents commonly describe responsive behaviour as pixel breakpoints (a 
 
 - Anvil staff (`stucork`), answering this exact question on the forum: responsive behaviour is controlled by a per-container property called **`wrap_on`**, not CSS breakpoints.
 - Confirmed in Anvil's official Changelog: *"DataGrids are now responsive: Make your tables wrap easily on mobile devices with the new wrap_on property."*
-- `wrap_on` is available on ColumnPanel, FlowPanel, and DataGrid. `m3-custom-theme` uses these same containers, so `wrap_on` applies identically inside every Mybizz application.
+- `wrap_on` is available on ColumnPanel and DataGrid; FlowPanel wraps by itself and has no `wrap_on`. `m3-custom-theme` uses these same containers, so `wrap_on` applies identically inside every Mybizz application.
 - Separately and additionally confirmed: NavigationRailLayout and NavigationDrawerLayout auto-collapse to a modal drawer or app bar on small screens. This is genuinely native and automatic, and is a different mechanism from `wrap_on`.
 
 ## Decision
@@ -37,7 +37,7 @@ No breakpoint-pixel table is used. Navigation collapse remains separately automa
 ## Alternatives Considered
 
 - **CSS breakpoint tables (binary or three-tier).** Rejected. Anvil does not expose CSS media query control to the developer in its component model. A breakpoint table has no corresponding Anvil mechanism and cannot be implemented as specified.
-- **No responsive instruction (rely entirely on native auto-collapse).** Rejected. NavigationRailLayout and NavigationDrawerLayout auto-collapse natively, but content containers (ColumnPanel, FlowPanel, DataGrid) do not rearrange without explicit `wrap_on` instruction. Both mechanisms are needed.
+- **No responsive instruction (rely entirely on native auto-collapse).** Rejected. NavigationRailLayout and NavigationDrawerLayout auto-collapse natively, but content containers (ColumnPanel, DataGrid) do not rearrange without explicit `wrap_on` instruction. Both mechanisms are needed.
 
 ## Related Documents
 

@@ -1,6 +1,6 @@
 ---
 title: "adr-common-and-trade-modules"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-c2b32ea0"
 ---
 
@@ -11,7 +11,7 @@ Ratified
 
 ## Context
 - Every Mybizz application serves one kind of client: consultants and service businesses (Mybizz-CS), shops (Mybizz-Ecom), subscription businesses (Mybizz-Subs), front-desk answering (Mybizz Front Desk Assistant).
-- Much of each application is the same in all of them: sign-in and roles, settings, the dashboard, customers, invoicing, accounts reports, the customer portal, email, help and the management connection. The rest belongs to one kind of client only.
+- Much of each application is the same in all of them: sign-in and roles, settings, the dashboard, customers, email, help and the management connection. Invoicing, accounts reports and the customer portal are the same in the platform applications (Mybizz-Subs, Mybizz-CS, Mybizz-Ecom). The front desk features (f-043 to f-049) are in every application. The rest belongs to one kind of client only.
 - Every shared feature is designed once in `project-library-global`, and each application builds its own instance of it. No application takes design or code from another.
 - A global design that mixes the two parts cannot serve every application.
 

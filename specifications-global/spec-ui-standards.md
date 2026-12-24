@@ -1,7 +1,7 @@
 ---
 title: "spec-ui-standards"
 doc-id: "mb-8d841a9d"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Mybizz — UI Standards
 
@@ -136,7 +136,7 @@ Why: HTML templates are the format Anvil's own agent rules prefer, they are read
 ## 9. Navigation
 
 1. The sidebar of a layout uses the layout's own `NavigationLink` components.
-2. A click handler made in a loop captures its loop values as default arguments, for example `lambda e, f=form_class: self._nav_click(f)`, because a lambda without them takes the loop's last value.
+2. A click handler made in a loop captures its loop values as default arguments, for example `lambda f=form_class, **event_args: self._nav_click(f)`, because a lambda without them takes the loop's last value.
 3. A form opened with parameters is opened through its imported class, for example `open_form(BookingViewerForm(booking_id=row['booking_id']))`.
 4. A public, shareable page is a route of Anvil's Routing dependency (`@router.route(...)`). A routed form's constructor is `def __init__(self, routing_context, **properties)`, and the form reads its parameters from `routing_context.params`.
 5. `navigate_to` is never used.

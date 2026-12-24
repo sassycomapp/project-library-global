@@ -13,18 +13,21 @@ Read this file first when the audit resumes, then `remediation-log.md` and `feat
 ## Position (saved 2026-12-24)
 
 - Phase 1, baseline: done 2026-12-23.
-- Phase 2, shared library: all shared feature folders are read and their findings applied (no question or removal request open). Global decision records, policies, specifications and Stripe documents are unread. Phase 3: Mybizz-FDA documents, Mgmt features and documents, Mybizz-Subs and Mybizz-CS features corrected. Phases 4 and 5: not started.
-- Step 3, first group (shared f-001 to f-009 and f-027 to f-034): done and committed 2026-12-24 (`findings/h`, `findings/i`; `tools/b15.py` to `b19.py`).
-- Step 3, second group (Mybizz-Ecom features and documents): done 2026-12-24 (`findings/j`, `findings/k`; `tools/b20.py` to `b23.py`). Committed.
-- Step 3, third group (Mgmt features f-070 to f-081, adaptations and descriptions of Mgmt): done 2026-12-24 (`findings/l`, `findings/m`; `tools/b24.py`, `b25.py`). Not yet committed. The descriptions of `scoping-operation.md` open issue 10 are checked and corrected.
+- Phase 2, shared library: all shared feature folders, the global decision records and the policies are read and their findings applied. Global specifications and Stripe documents are unread. Phase 3: Mybizz-FDA documents, Mgmt features and documents, Mybizz-Subs and Mybizz-CS features corrected. Phases 4 and 5: not started.
+- Step 3, groups 1 to 3 (shared f-001 to f-009 and f-027 to f-034; Mybizz-Ecom; Mgmt): done and committed (`findings/h` to `m`; `tools/b15.py` to `b26.py`).
+- Step 3, fourth group (`adr-global`, `policy-global`): done 2026-12-24 (`findings/n`, `o`; `tools/b27.py`). Not yet committed. R10 is done, R9 is declined; removal request R11 waits for David.
 - No reader is running.
-- `feature-ledger.md` is current. `tools/ledger.py` rewrites it.
+- `feature-ledger.md` is current. `tools/ledger.py` rewrites it. The fourth group changed no feature folder.
 
 ## Exact next step
 
-Step 3, next group: global decision records and policies. Then, one group per session: global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides.
+Step 3, next group: global specifications and Stripe documents. Then, one group per session: Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides.
+
+The fourth group already corrected single lines in `spec-ui-standards`, `spec-anvil-spec-table`, `spec-anvil-platform-standards` and `spec-stripe-payments-and-tax`; those files are still to be read in full.
 
 `tools/brief.md` names a temporary `schema.json`. Regenerate it with `OUT=<temp file path> python3 fcheck.py`, run from a temporary copy of `tools/`. Tell each reader not to use Bash. A reader reads `tables.txt` (one table per line) more easily than the JSON.
+
+David's instruction of 2026-12-24: anything found is fixed in the step that finds it.
 
 ## Baseline results
 
@@ -74,7 +77,17 @@ Step 3, next group: global decision records and policies. Then, one group per se
 
 ## Saved questions
 
-Questions 16 to 19 answered by David 2026-12-24 and applied (`tools/b22.py`, `b23.py`): 16 the lowest price wins, a public sale is not taken off a price-list price; 17 the collection email states how long the order is kept; 18 and 19 a member discount, included session or package credit needs sign-in. No saved question is open.
+Questions 16 to 19 answered by David 2026-12-24 and applied (`tools/b22.py`, `b23.py`): 16 the lowest price wins, a public sale is not taken off a price-list price; 17 the collection email states how long the order is kept; 18 and 19 a member discount, included session or package credit needs sign-in. No saved question was open after 19.
+
+Open, to ask one at a time:
+
+- 20: `adr-tiers-model` sells assisted setup for every application (one month's price); the Mybizz-FDA concept section 7 says no setup fee and no add-ons. Is assisted setup sold for Mybizz-FDA?
+- 22: `mybizz-live-marketing-plan` section 1 markets two products (Mybizz-FDA, Mybizz-CS). Add Mybizz-Subs and Mybizz-Ecom?
+- 23: `mybizz-live-budget.xlsx` holds no figures for Mybizz-Subs or Mybizz-Ecom. Adding them needs David's expected sales.
+
+Question 21 answered by David 2026-12-24 and applied: the company plan names all four products.
+
+`fda-business-plan` section 4 points to local prices that its section 7 does not hold; settle with the other-currency prices (Mgmt Paddle task).
 
 Question 13 answered yes 2026-12-24 and applied (`tools/b13.py`). Questions 14 and 15 answered by David 2026-12-24 and applied (`tools/b18.py`): 14 the financial audit log is never deleted, held in the client's bucket after 30 days; 15 a repeated booking is never paid up front and repeats stop at 12 months.
 
@@ -90,6 +103,8 @@ Answered by David 2026-12-24 and applied (`tools/b8.py`, `b9.py`): 1 one confirm
 
 ## Observations to judge (not yet findings or corrections)
 
+- `security-global` and the `test-suite` documents are in no reading group of step 3.
+
 - A few shared-feature tests sampled use BR or DM for matters that look like business rules (for example f-032). Mgmt's were corrected (log row 55). Check the group letters of the shared and product tests in step 7.
 - `mb-1-fda-f-016-a` says f-016 rules 13 and 14 do not apply, but the standard says an adaptation only adds; suite design 2.4 says Mybizz-FDA builds a reduced form.
 - AI scoping (known point 4): reader c checked 81 parts and found every feature number present; seven promises are not fully covered, listed at the end of `findings/c-f019-026.md`. `Workflow.md`'s "largely left out" looks out of date. Parts outside f-006, f-015, f-022, f-023 are not compared.
@@ -99,11 +114,15 @@ Answered by David 2026-12-24 and applied (`tools/b8.py`, `b9.py`): 1 one confirm
 
 ## Removal requests
 
-No removal request is open.
+Open:
 
+- R11: remove from `adr-real-time-and-background-tasks` the section "Task Priority for Graceful Degradation" and the sentence "Background tasks have plan-dependent limits." Each client instance runs its own server, so the limit does not exist. Recommendation: yes.
+
+- R10: David approved 2026-12-24; the content panel design removed from `adr-form-architecture-and-state` (`tools/b28.py`).
+- R9: David decided on 2026-12-24 to keep both sentences.
 - R8: David approved 2026-12-24; the sentence on columns listed in each scope removed from section 2 of `mybizz-schema-impact.md` (`tools/b26.py`).
 
-R6 and R7: David approved 2026-12-24; done (`tools/b22.py`). No removal request is open.
+R6 and R7: David approved 2026-12-24; done (`tools/b22.py`).
 
 - R5: David approved 2026-12-24; "or until cancelled" removed from f-031 rule 14 (`tools/b18.py`).
 - R4: David approved 2026-12-24; f-029-AT-20 now has a Staff member refused both upload and delete (`tools/b19.py`).

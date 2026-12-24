@@ -1,7 +1,7 @@
 ---
 title: "adr-strict-one-way-schema-dependency"
 doc-id: "mb-107fe993"
-updated: "2026-12-19"
+updated: "2026-12-24"
 ---
 
 # Strict One-Way Schema Dependency (Common-to-Trade Isolation)
@@ -18,8 +18,8 @@ Ratified
    - Core financial tables (`exchange_rates`, `invoice`, `invoice_items`, `credit_notes`, `credit_note_items`, `payments`, `webhook_log`, `financial_audit_log`) reside in the common ledger layer of `App2` and hold zero foreign keys pointing into vertical trade tables (`bookings`, `sales_orders`, `work_orders`, `customer_packages`, `carts`, `gift_cards`).
    - Vertical trade tables hold upward link arrays (`invoice_ids`, `payment_ids`, `credit_note_ids`) referencing the common financial tables.
 2. **Vertical Table Disambiguation & Line-Level Normalization:**
-   - Every product sells on one order table, `sales_orders` (f-040); tables that track what an order line gives (`work_orders`, `customer_packages`, memberships) link to its order and line.
-   - `invoice_items` and `credit_note_items` store line-level `line_type` (`service`, `goods`, `delivery`, `package`), `tax_code`, `tax_rate`, `tax_amount`, and `discount_amount`.
+   - Every product sells on one order table, `sales_orders` (f-040); tables that track what an order line gives (`work_orders`, `customer_packages`) link to its order and line; `membership_charges` link to their order.
+   - `invoice_items` and `credit_note_items` store line-level `line_type` (`service`, `goods`, `delivery`, `package`), `tax_code`, `tax_rate` and `tax_amount`; `invoice_items` also stores `discount_amount`.
 
 ## Authoritative Citations
 - *IFRS Conceptual Framework* & *US GAAP General Ledger / Subledger Isolation Principles* (Domain-agnostic general ledger architecture).

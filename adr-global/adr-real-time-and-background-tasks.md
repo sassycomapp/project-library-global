@@ -1,7 +1,7 @@
 ---
 title: "adr-real-time-and-background-tasks"
 doc-id: "mb-1684942d"
-updated: "2026-12-18"
+updated: "2026-12-24"
 ---
 # `real-time-and-background-tasks` ADR — Real-Time Updates and Background Task Architecture
 
@@ -29,29 +29,21 @@ The platform uses client-side timer polling for near-real-time updates. A timer 
 **Pattern:**
 
 ```python
-# In DashboardForm
+# In DashboardForm: `poll_timer` is a Timer component on the form
 import anvil.server
-import time
 
-class DashboardForm:
-    def __init__(self):
-        self.poll_timer = None
+class DashboardForm(DashboardFormTemplate):
+    def __init__(self, **properties):
+        self.init_components(**properties)
         self.last_check = None
-    
-    def form_show(self):
-        self.start_polling()
-    
-    def form_hide(self):
-        self.stop_polling()
-    
-    def start_polling(self):
-        self.poll_timer = anvil.Timer(interval=30, callback=self.check_for_updates)
-    
-    def stop_polling(self):
-        if self.poll_timer:
-            self.poll_timer.stop()
-    
-    def check_for_updates(self):
+
+    def form_show(self, **event_args):
+        self.poll_timer.interval = 30
+
+    def form_hide(self, **event_args):
+        self.poll_timer.interval = 0  # stops the Timer
+
+    def poll_timer_tick(self, **event_args):
         result = anvil.server.call('get_dashboard_updates', self.last_check)
         if result['has_updates']:
             self.update_display(result['data'])
@@ -63,7 +55,7 @@ class DashboardForm:
 | Context | Interval | Rationale |
 |---------|----------|-----------|
 | Dashboard | 30 seconds | Balance between freshness and server load |
-| Booking list (active) | 15 seconds | Higher frequency during active use |
+| Booking calendar (open) | 60 seconds | f-031 specification 1.11 |
 | Background forms | 60 seconds | Lower priority; reduce server load |
 
 **Why polling over alternatives:**
@@ -83,10 +75,10 @@ All asynchronous operations use Anvil's `@anvil.server.background_task` decorato
 | Task | Schedule | Purpose | Estimated Load |
 |------|----------|---------|----------------|
 | Health heartbeat | Every 15 minutes | Write health metrics to `health_log` table | Low |
-| Campaign enrollment | Hourly | Process active campaign enrollments, send next email | Medium |
-| Appointment reminders (24h) | Hourly check | Send reminders for appointments in next 24 hours | Medium |
-| Appointment reminders (1h) | Hourly check | Send reminders for appointments in next 1 hour | Medium |
-| Lifecycle stage updates | Daily 02:00 | Recalculate contact lifecycle stages | Low |
+| Campaign enrollment | Every 15 minutes | Process active campaign enrollments, send next email | Medium |
+| Appointment reminders (24h) | Every 15 minutes | Send reminders for appointments in next 24 hours | Medium |
+| Appointment reminders (1h) | Every 15 minutes | Send reminders for appointments in next 1 hour | Medium |
+| Lifecycle stage updates | Hourly; acts once per local date, at local 02:00 or later | Recalculate contact lifecycle stages | Low |
 | Follow-up, task reminders and automation rules | Hourly and every 15 minutes | f-021 specification sections 1.1, 1.2 and 1.4 | Low |
 | Webhook processing | On event | Defer webhook payload processing from HTTP handler | Burst |
 
@@ -102,11 +94,11 @@ Each background task must define its failure behavior. The following table speci
 |------|-----------|-------------|----------------|----------------|
 | Health heartbeat | Log failure, continue | 1 | Next scheduled run (15 min) | Mark instance `"degraded"` in `health_log` after 3 consecutive failures |
 | Campaign enrollment | Skip failed contact, continue | 3 | 5 minutes (exponential backoff) | Log to `error_log`, skip contact, continue with next |
-| Appointment reminders (24h) | Retry, then skip | 3 | 10 minutes | Log to `error_log`, send on next hourly run if missed |
+| Appointment reminders (24h) | Retry, then skip | 3 | 10 minutes | Log to `error_log`, send on the next run if missed |
 | Appointment reminders (1h) | Retry, then skip | 2 | 5 minutes | Log to `error_log` — shorter window means fewer retries |
-| Lifecycle stage updates | Retry full batch | 2 | 30 minutes | Log to `error_log`, run on next daily cycle |
-| Automated task generation | Retry full batch | 2 | 30 minutes | Log to `error_log`, run on next daily cycle |
-| Webhook processing | Not retried automatically | — | — | Error kept on the `webhook_log` row and pushed to mb-5-mgmt; a failed dispatch is picked up by the hourly reconciliation task (Webhook Architecture) |
+| Lifecycle stage updates | Retry full batch | 2 | 30 minutes | Log to `error_log`, run at the next hourly run |
+| Automated task generation | Retry full batch | 2 | 30 minutes | Log to `error_log`, run on the next run (f-021) |
+| Webhook processing | Not retried automatically | — | — | Error kept on the `webhook_log` row and pushed to mb-5-mgmt; a failed dispatch is picked up by the 5-minute reconciliation task ([[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) section 2.4) |
 
 **General rules:**
 - All retries use exponential backoff unless specified otherwise

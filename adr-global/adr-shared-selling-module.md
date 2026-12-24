@@ -1,6 +1,6 @@
 ---
 title: "adr-shared-selling-module"
-updated: "2026-12-16"
+updated: "2026-12-24"
 doc-id: "mb-a01ffdfd"
 ---
 
@@ -23,11 +23,11 @@ Ratified
    - Mybizz-CS applies the selling tables whole and leaves their shipping columns unused. The tables, their names and the feature numbers f-038 to f-041 stay as the features' `schema.md` and the suite feature register define them.
 2. **Ecom-only features:** Carts and the storefront, returns of shipped goods, discounts, price lists, product feeds and gift cards belong to Mybizz-Ecom alone. Shipping (f-042, through Easyship) belongs to Mybizz-Ecom and Mybizz-Subs (subscription boxes). A `Client` of Mybizz-CS that posts goods to `Customers` uses Mybizz-Ecom.
 3. **Every sale starts as a Mybizz record:** A booking, order, package or invoice is created in Mybizz before any payment. One sale may mix services, packages, physical goods and digital items, each line with its own item type and tax code ([[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md)).
-4. **Three ways to pay, the same in Mybizz-CS and Mybizz-Ecom:**
-   - **Online:** Stripe Checkout, hosted by Stripe.
+4. **Three ways to pay, the same in Mybizz-Subs, Mybizz-CS and Mybizz-Ecom:**
+   - **Online:** Stripe Checkout, embedded in the instance's own page ([[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) section 3.3).
    - **At the counter by card:** a QR code that opens Stripe Checkout on the `Customer`'s own phone, available to every `Client` with no hardware. Card readers are not used, and Tap to Pay is not offered, because it needs a native phone application.
    - **Cash and bank transfer:** recorded by a team member. Bank transfers go to the `Client`'s own bank account, shown on the invoice; Stripe's bank-transfer service is not used.
-5. **Tax recorded once:** Every sale is recorded in Stripe Tax exactly once, by Stripe Checkout for an online or QR payment, and by the Stripe Tax API for a sale paid by cash or bank transfer ([[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md)).
+5. **Tax recorded once:** Every sale is recorded in Stripe Tax exactly once: by Stripe Checkout with automatic tax when it is paid online or by QR code with no invoice issued first, and by the Stripe Tax API when the invoice is issued before payment, however it is paid ([[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md)).
 6. **No recurring billing:** Recurring retainers and subscriptions are outside Mybizz-CS and Mybizz-Ecom and belong to a separate Mybizz business. A service contract is sold as a package, a fixed-price order or an accepted quote.
 
 ## Authoritative Citations

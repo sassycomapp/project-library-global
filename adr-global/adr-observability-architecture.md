@@ -1,7 +1,7 @@
 ---
 title: "adr-observability-architecture"
 doc-id: "mb-d5da852f"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # `observability-architecture` ADR — Observability Architecture
 
@@ -52,9 +52,9 @@ Each client instance pushes a heartbeat to mb-5-mgmt on a schedule, without bloc
 - Last active timestamp per client
 - Background task health (last run, success/failure)
 - Error count and last error per client
-- Subscription and billing status
+- Subscription and billing status, from Paddle
 - Container memory use, from the provisioning runner's server report, with the 80% alert that triggers the container resize ([[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md))
-- Database size, and AI and voice spend for the month, from each heartbeat
+- Database size from each heartbeat; AI and voice spend for the month, counted by Mybizz's AI and voice gateway
 - Data transfer per container, from the provisioning runner's server report: a notice to the client and the developer at 150 GB and at 500 GB a month
 - Each client's own Cloudflare storage: a notice to the client at 8 GB, before Cloudflare starts billing the client above 10 GB
 - Each client domain's resolution, certificate validity and registration expiry, checked daily; the client is warned 30 days before expiry

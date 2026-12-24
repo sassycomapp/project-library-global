@@ -43,7 +43,7 @@ Prices are charged in the client's own currency at the fixed price for that curr
 
 ### Price
 
-Mybizz prices are set in pounds sterling (GBP) only, before tax. The annual price is 10 times the monthly price: pay for 10 months, get 2 months free.
+Mybizz prices are stated in pounds sterling (GBP), before tax; each other market currency has its own fixed price in Paddle (Client Billing section 1.1). The annual price is 10 times the monthly price: pay for 10 months, get 2 months free.
 
 ### Setup services
 

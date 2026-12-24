@@ -1,7 +1,7 @@
 ---
 title: "spec-anvil-spec-table"
 doc-id: "mb-867fb5cd"
-updated: "2026-12-18"
+updated: "2026-12-24"
 ---
 # Anvil Specification Table
 
@@ -39,7 +39,7 @@ updated: "2026-12-18"
 | Sidebar nav component | The layout's own `NavigationLink` components |
 | Sidebar nav creation | Built programmatically in `build_navigation()` |
 | Navigation action | `open_form(string)` via lambda click handler |
-| Variable capture | **MANDATORY**: `lambda e, fn=form_name, a=attr_name: self._nav_click(fn, a)` |
+| Variable capture | **MANDATORY**: `lambda fn=form_name, a=attr_name, **event_args: self._nav_click(fn, a)` |
 | NEVER use | `navigate_to`, `HTMLTemplate` (banned per [[[default:adr-global/adr-htmltemplate-use\|HTMLTemplate Use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) ADR) |
 | Reason | `navigate_to` requires instantiated Forms; `HTMLTemplate` banned — native M3 Layouts and components only |
 
@@ -50,7 +50,7 @@ class AdminLayout(AdminLayoutTemplate):
             nav_link = NavigationLink(text=label, icon=icon)
             nav_link.set_event_handler(
                 'click',
-                lambda e, fn=form_name, a=attr_name: self._nav_click(fn, a),
+                lambda fn=form_name, a=attr_name, **event_args: self._nav_click(fn, a),
             )
             setattr(self, attr_name, nav_link)
             self.sidebar_panel.add_component(nav_link)
@@ -783,7 +783,7 @@ def process_email_campaigns():
 
 | Topic | Rule |
 |---|---|
-| Sidebar nav | Plain `Link` + lambda capture |
+| Sidebar nav | `NavigationLink` + lambda capture |
 | Internal nav | `open_form()` |
 | Public nav | Routing dependency |
 | Startup redirect | `open_form()` followed by `return` |

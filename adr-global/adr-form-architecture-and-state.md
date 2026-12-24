@@ -1,7 +1,7 @@
 ---
 title: "adr-form-architecture-and-state"
 doc-id: "mb-4549f271"
-updated: "2026-12-14"
+updated: "2026-12-24"
 ---
 # `form-architecture-and-state` ADR — Form Architecture and State Management
 
@@ -17,31 +17,17 @@ Three problems must be solved:
 
 1. **Form architecture** — How are forms composed and navigated?
 2. **State management** — How does data flow between forms?
-3. **Booking flow latency** — The multi-step booking flow (service → provider → date/time → meeting type → intake → payment → confirmation) has multiple server round-trips. How is sluggish UX avoided?
+3. **Booking flow latency** — The multi-step booking flow (service → practitioner → date/time → meeting type → intake → payment → confirmation) has multiple server round-trips. How is sluggish UX avoided?
 
 ---
 
 ## Decision
 
-### Form Architecture: Content Panel Pattern
+### Form Architecture: Theme Layouts
 
-Forms are composed using a content panel pattern. The `AdminLayout` (or `CustomerLayout`) contains a fixed sidebar and a `content_panel` `ColumnPanel`. Navigation swaps the content of this panel rather than replacing the entire form.
+Each page form sits on a layout form built on a theme layout, and navigation follows the navigation record named above.
 
-**Pattern:**
-
-```
-AdminLayout (permanent form)
-├── Sidebar (Link components with lambda click handlers)
-└── content_panel (ColumnPanel)
-    └── Active content form (swapped on navigation)
-```
-
-**Why content_panel over open_form():**
-- `open_form()` replaces the entire form — sidebar re-renders, layout state is lost
-- Content panel keeps the layout stable while swapping content
-- Back-button behavior is the navigation library's responsibility, not the form's
-
-**Back-button behavior:** Handled by the Anvil Routing dependency for public pages. Admin/customer portal back-button behavior is a known limitation — browser back may not map cleanly to content panel state. This is acceptable for V1.
+**Back-button behavior:** Handled by the Anvil Routing dependency for public pages. In the admin and customer portal the browser's back button is limited; this is acceptable for V1.
 
 ### State Management: globals.py Module
 
@@ -60,7 +46,7 @@ booking_flow_state = {}
 # In a form's navigation handler:
 import globals
 globals.current_contact = selected_contact
-open_form('content_panel', 'contact_detail')
+open_form(ContactDetailForm())  # the imported form class
 
 # In contact_detail form's __init__:
 import globals
@@ -70,7 +56,6 @@ self.contact = globals.current_contact
 **Trade-offs acknowledged:**
 - `globals.py` is a flat module, not a structured store — it can become messy at scale
 - State is global to the client session — no scoping or cleanup mechanism
-- Alternative: passing data via `self.item` on content panel forms (more structured but verbose)
 
 `globals.py` is sufficient while the shared state items stay few (for example the current contact, a flow's state, the current notification). When they grow beyond that, a structured state service replaces it, by ADR.
 
@@ -78,8 +63,8 @@ self.contact = globals.current_contact
 
 The booking flow has 6+ steps, each potentially requiring a server call. To avoid sluggish UX:
 
-1. **Pre-load data where possible** — Load provider availability, service details, and intake form templates in fewer, larger server calls
-2. **Batch related operations** — Combine "get available times" + "get provider details" into a single server call
+1. **Pre-load data where possible** — Load practitioner availability, service details, and intake form templates in fewer, larger server calls
+2. **Batch related operations** — Combine "get available times" + "get practitioner details" into a single server call
 3. **Use client-side caching** — Cache server responses in `globals.py` or form-level state for the duration of the booking flow
 4. **Defer non-critical operations** — Payment processing happens at the end; confirmation email is sent after the flow completes
 5. **Background task for post-booking work** — Calendar event creation, reminder scheduling, and campaign enrollment happen asynchronously after confirmation
@@ -95,14 +80,11 @@ The booking flow has 6+ steps, each potentially requiring a server call. To avoi
 | Alternative | Reason rejected |
 |---|---|
 | Single form with toggle visibility | Form becomes bloated; hard to maintain |
-| Multiple open_form() calls | Layout re-renders on every navigation; state loss |
-| NavigationDrawerLayoutTemplate | M3 native component; not compatible with custom layout approach ([[[default:adr-global/adr-navigation-lambda-link-open-form\|Navigation Lambda/Link/open_form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) ADR) |
 
 ### State Management Alternatives
 
 | Alternative | Reason rejected |
 |---|---|
-| Passing data via open_form() arguments | Not available with content panel pattern |
 | URL parameters | Exposes state in URL; not suitable for sensitive data |
 | Anvil Storage | Persistent across sessions; not suitable for transient flow state |
 | Server-side session state | Requires server call to read; adds latency |
@@ -111,12 +93,10 @@ The booking flow has 6+ steps, each potentially requiring a server call. To avoi
 
 ## Consequences
 
-- ✅ Stable layout across navigation — sidebar and header persist
 - ✅ Simple state sharing between forms via globals.py
 - ✅ Booking flow designed for minimum latency from the start
 - ⚠️ Back-button behavior in the admin portal is limited
 - ⚠️ globals.py can become messy if shared state items grow
-- ⚠️ Content panel forms must be designed to work without guaranteed state (defensive loading)
 
 ---
 
@@ -128,5 +108,5 @@ The booking flow has 6+ steps, each potentially requiring a server call. To avoi
 | [[[default:adr-global/adr-client-instance-architecture\|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) | Forms live in client instances; server calls resolve to master_template |
 | [[[default:adr-global/adr-anvil-platform-constraints\|Anvil Platform Constraints and Design Boundaries]]](C:/dev/project-library-global/adr-global/adr-anvil-platform-constraints.md) | Server call latency constraint driving batch design |
 | [[[default:adr-global/adr-data-access-patterns\|Data Access Patterns and Query Limitations]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) | Data access patterns used in form data loading |
-| [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) | Section 5: Three-Tier Module Pattern; Section 6: Navigation Architecture |
+| [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) | Section 3: Three-Tier Module Pattern |
 

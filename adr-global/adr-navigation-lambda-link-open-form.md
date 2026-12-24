@@ -1,7 +1,7 @@
 ---
 title: "adr-navigation-lambda-link-open-form"
 doc-id: "mb-88483403"
-updated: "2026-11-06"
+updated: "2026-12-24"
 ---
 # Navigation Standard: Lambda/Link/open_form
 
@@ -24,7 +24,7 @@ Mybizz applications use layout shells for signed-in navigation. Layout shells ar
 - Lambda click handlers with **mandatory loop variable capture**:
 
 ```python
-lambda e, f=form_class, a=attr_name: self._nav_click(f, a)
+lambda f=form_class, a=attr_name, **event_args: self._nav_click(f, a)
 ```
 
 The `f=` and `a=` keyword arguments in the lambda are not optional. Omitting them

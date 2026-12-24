@@ -1,7 +1,7 @@
 ---
 title: "adr-payment-security-boundary-vault"
 doc-id: "mb-dbb54a8c"
-updated: "2026-12-17"
+updated: "2026-12-24"
 ---
 # Payment Security Boundary: Secret Keys Deferred to the Vault
 Status: Accepted
@@ -56,7 +56,7 @@ except Exception as e:
 ### Secret masking rule
 
 `get_payment_config()` must return `'***'` for any secret key that is set — never
-plaintext. The same rule applies to `get_email_config()` for SMTP credentials.
+plaintext. `email_config` holds no credential; the SMTP password is a platform credential ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1).
 The client must not transmit secret fields in outbound dicts even when masked —
 defence in depth. `_save_payments()` on the client must exclude secret key fields
 from the outbound dict entirely.

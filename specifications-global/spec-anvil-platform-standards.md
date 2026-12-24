@@ -1,7 +1,7 @@
 ---
 title: "spec-anvil-platform-standards"
 doc-id: "mb-57f2e70b"
-updated: "2026-12-17"
+updated: "2026-12-24"
 ---
 # Anvil Platform Mechanics
 
@@ -157,7 +157,7 @@ override and the reason — never silently diverge.
 ## 14. Constants
 
 No hardcoded URLs, API keys, or magic strings in code. Use a dedicated `constants.py` module.
-Sensitive values go in the Vault (see [[[default:shared-features/shared-f-002/specification|Vault System Specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md)), never in `constants.py`. Anvil Secrets holds exactly one item, `encryption_key`.
+Sensitive values go in the Vault (see [[[default:shared-features/shared-f-002/specification|Vault System Specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md)), never in `constants.py`. The Vault holds the client's keys; the encryption key and the platform credentials are held in the instance's settings file (that specification, section 1.1) and read only by the vault service.
 
 ## 15. Global Client-Side Error Handler
 

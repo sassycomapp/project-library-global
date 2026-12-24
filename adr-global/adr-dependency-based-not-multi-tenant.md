@@ -1,7 +1,7 @@
 ---
 title: "adr-dependency-based-not-multi-tenant"
 doc-id: "mb-e66b2305"
-updated: "2026-12-16"
+updated: "2026-12-24"
 ---
 # `dependency-based-not-multi-tenant` ADR — Dependency-Based, Not Multi-Tenant
 
@@ -14,7 +14,7 @@ updated: "2026-12-16"
 
 This ADR exists because AI coding assistants (including OpenCode) repeatedly default to multi-tenancy patterns when working on Mybizz applications. This is **architecturally wrong** and must not happen.
 
-**No Mybizz application is multi-tenant. Every one is a dependency-based SaaS platform.**
+**No Mybizz application is multi-tenant. Every one is a dependency-based SaaS platform.** This record governs the client applications. `mb-5-mgmt` keeps Mybizz's client registry, so its tables link to `clients`.
 
 Every pattern, every query, every data access function, and every server module must be written to reflect this. If you find yourself writing `client_id`, `tenant_id`, `organisation_id`, or any variant thereof as a filter on a data query, **stop**. You are implementing the wrong architecture.
 
@@ -63,7 +63,7 @@ A Mybizz application is a **dependency-based SaaS platform**. It has the followi
 
 ### How Code Reaches Clients
 
-`master_template` is published as an Anvil dependency. Every client instance depends on it. When a client instance calls `anvil.server.call('get_invoices')`, Anvil executes that function in `master_template`. Inside that function, `app_tables.invoices` refers to **that specific client instance's own `invoices` table** — not a shared table, not filtered by client_id — just that client's table, containing only that client's data.
+`master_template` is published as an Anvil dependency. Every client instance depends on it. When a client instance calls `anvil.server.call('get_invoices')`, Anvil executes that function in `master_template`. Inside that function, `app_tables.invoice` refers to **that specific client instance's own `invoice` table** — not a shared table, not filtered by client_id — just that client's table, containing only that client's data.
 
 This is structural Anvil behaviour, proven by test (Section 6).
 
@@ -105,7 +105,7 @@ Data Tables in a Mybizz application must never include a column whose purpose is
 ```python
 # FORBIDDEN — never filter by client identity
 def get_invoices(client_id):
-    return app_tables.invoices.search(client_id=client_id)
+    return app_tables.invoice.search(client_id=client_id)
 
 def get_bookings(tenant_id):
     return app_tables.bookings.search(tenant_id=tenant_id)
@@ -151,15 +151,15 @@ The following patterns are correct and must be used consistently.
 ```python
 # CORRECT — app_tables always resolves to the current client's tables
 def get_invoices():
-    return app_tables.invoices.search()
+    return app_tables.invoice.search()
 
 def get_bookings():
     return app_tables.bookings.search(
-        tables.order_by('start_time', ascending=True)
+        tables.order_by('start_datetime', ascending=True)
     )
 
-def get_active_contacts():
-    return app_tables.contacts.search(is_active=True)
+def get_active_services():
+    return app_tables.services.search(is_active=True)
 ```
 
 No `client_id` filter. No tenant context. The function retrieves this client's data — because there is no other client's data in this database.
@@ -169,7 +169,7 @@ No `client_id` filter. No tenant context. The function retrieves this client's d
 ```python
 # CORRECT
 def create_invoice(data):
-    return app_tables.invoices.add_row(**data)
+    return app_tables.invoice.add_row(**data)
 
 def update_booking(booking_row, updates):
     booking_row.update(**updates)
@@ -184,12 +184,12 @@ The only legitimate identity-based filtering in this codebase is **role-based ac
 
 ```python
 # CORRECT — filtering by user role, not by tenant
-def get_invoices_for_current_user():
+def get_bookings_for_current_user():
     user = anvil.users.get_user()
     if user['role'] == 'Owner':
-        return app_tables.invoices.search()
+        return app_tables.bookings.search()
     elif user['role'] == 'Staff':
-        return app_tables.invoices.search(assigned_to=user)
+        return app_tables.bookings.search(practitioner_id=user)
 ```
 
 ---

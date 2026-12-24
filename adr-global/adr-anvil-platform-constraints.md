@@ -1,7 +1,7 @@
 ---
 title: "adr-anvil-platform-constraints"
 doc-id: "mb-d1719e5a"
-updated: "2026-12-16"
+updated: "2026-12-24"
 ---
 # `anvil-platform-constraints` ADR — Anvil Platform Constraints and Design Boundaries
 
@@ -19,7 +19,7 @@ Every Mybizz application is built on Anvil.works, a hosted full-stack Python pla
 
 **Every Mybizz application is designed within Anvil's parameters, never around them.** No feature assumes a capability Anvil does not provide. Velocity is chosen over a migration path: no abstraction layer is built for a hypothetical move off Anvil.
 
-The constraints, and the rule each one imposes, are catalogued once, in [[[default:specifications-global/spec-anvil-platform-standards|Anvil Platform Mechanics]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md): section 17 (the checklist every design decision runs against) and sections 22 to 26 (the Skulpt runtime, Git integration, media and files, no persistent server, and `app_tables` resolution failure). The Owner's second-factor recovery for the Vault is set in [[[default:shared-features/shared-f-002/specification|Spec: Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 4.
+The constraints, and the rule each one imposes, are catalogued once, in [[[default:specifications-global/spec-anvil-platform-standards|Anvil Platform Mechanics]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md): section 17 (the checklist every design decision runs against) and sections 22 to 26 (the Skulpt runtime, Git integration, media and files, no persistent server, and `app_tables` resolution failure). The Owner's second-factor recovery for the Vault is set in [[[default:shared-features/shared-f-002/specification|Spec: Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.4.
 
 ---
 
@@ -39,7 +39,7 @@ The constraints, and the rule each one imposes, are catalogued once, in [[[defau
 | Document | Relationship |
 |---|---|
 | [[[default:adr-global/adr-navigation-lambda-link-open-form\|Navigation Lambda/Link/open_form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) | Navigation pattern that works within Anvil's constraints |
-| [[[default:adr-global/adr-payment-security-boundary-vault\|Payment Security Boundary Vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) | The Vault holds every secret except `encryption_key` |
+| [[[default:adr-global/adr-payment-security-boundary-vault\|Payment Security Boundary Vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) | The Vault holds the client's keys; platform credentials are held in the instance's settings file |
 | [[[default:adr-global/adr-client-instance-architecture\|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) | Dependency model — the core architectural pattern |
 | [[[default:adr-global/adr-form-architecture-and-state\|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) | How forms work within Anvil's form model |
 | [[[default:adr-global/adr-real-time-and-background-tasks]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) | Background task patterns within Anvil's limits |

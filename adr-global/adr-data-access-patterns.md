@@ -1,7 +1,7 @@
 ---
 title: "adr-data-access-patterns"
 doc-id: "mb-c468c49c"
-updated: "2026-12-17"
+updated: "2026-12-24"
 ---
 # `data-access-patterns` ADR — Data Access Patterns and Query Limitations
 
@@ -18,7 +18,7 @@ Anvil Data Tables are backed by PostgreSQL but expose a simplified query API. Th
 - Subqueries
 - Raw SQL execution
 
-All data access goes through Anvil's `app_tables` API, which provides `.search()`, `.get()`, `.get_by_id()`, and `.limit_to()` methods. These are adequate for simple lookups but insufficient for complex reporting and analytics.
+All data access goes through Anvil's `app_tables` API, which provides `.search()`, `.get()` and `.get_by_id()` methods, with `tables.order_by()` for sorting and slicing for a bounded result. These are adequate for simple lookups but insufficient for complex reporting and analytics.
 
 ---
 
@@ -28,9 +28,9 @@ All data access goes through Anvil's `app_tables` API, which provides `.search()
 
 1. **All data access is server-side.** Client code never reads Data Tables directly. All queries go through server functions ([[[default:adr-global/adr-client-instance-architecture|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) ADR).
 
-2. **Use `.search()` with filters, not iteration.** Never iterate over all rows. Always use `.search()` with keyword arguments to filter, or `.limit_to()` to bound the result set.
+2. **Use `.search()` with filters, not iteration.** Never iterate over all rows. Always use `.search()` with keyword arguments to filter, or a slice to bound the result set.
 
-3. **Denormalize where needed.** Since JOINs are not available, frequently accessed related data is denormalized into the primary table. For example, `bookings` stores `contact_name` alongside `contact_id` to avoid a second lookup.
+3. **Denormalize where needed.** Since JOINs are not available, a server function follows the row links (for example `booking['contact_id']`). Related data is copied into another table only where the owning feature's `schema.md` defines the column.
 
 4. **Pre-compute aggregations.** Complex aggregations (revenue by service, booking completion rates) are computed by background tasks and stored in summary tables, not computed on-the-fly.
 
@@ -48,26 +48,26 @@ def get_contact(contact_id):
 **Pattern 2: Filtered search**
 ```python
 # Server module
-def get_bookings_for_date(date_str):
+def get_bookings_for_date(day_start, day_end):
     return app_tables.bookings.search(
-        booking_date=date_str,
-        order_by='-created_at'
+        tables.order_by('start_datetime'),
+        start_datetime=q.between(day_start, day_end, max_inclusive=False)
     )
 ```
 
-**Pattern 3: Denormalized read**
+**Pattern 3: Read through row links**
 ```python
-# Server module — bookings table has contact_name stored directly
+# Server module
 def get_booking_list():
-    bookings = app_tables.bookings.search(order_by='-booking_date')
+    bookings = app_tables.bookings.search(tables.order_by('start_datetime', ascending=False))
     return [
         {
             'id': b.get_id(),
-            'contact_name': b.contact_name,  # Denormalized — no second lookup
-            'service': b.service_name,        # Denormalized
-            'date': b.booking_date,
-            'amount': b.total_amount,
-            'status': b.status
+            'contact_name': f"{b['contact_id']['first_name']} {b['contact_id']['last_name']}",
+            'service': b['service_id']['name'],
+            'date': b['start_datetime'],
+            'amount': b['total_price'],
+            'status': b['status']
         }
         for b in bookings
     ]
@@ -78,51 +78,36 @@ def get_booking_list():
 A summary write is keyed by its period and runs inside `@tables.in_transaction`: if the period's row exists it is updated with the recalculated figures, otherwise it is added. A retried or repeated task therefore never leaves two rows for one period.
 
 ```python
-# Background task — runs daily
-@anvil.server.background_task
-def compute_daily_revenue():
-    write_daily_summary(date.today())
+# f-031's summary function, registered with f-005:
+# register_summary("f-031", summarise_booking_day, "daily_summary").
+# f-005's one hourly task calls it for today and yesterday by the business's time zone.
+def summarise_booking_day(day):
+    start, end = day_bounds(day)  # the day in the business's time zone
+    made = app_tables.bookings.search(created_at=q.between(start, end, max_inclusive=False))
+    on_day = app_tables.bookings.search(start_datetime=q.between(start, end, max_inclusive=False))
+    return {
+        'booking_count': len(made),
+        'meetings_attended': sum(1 for b in on_day if b['status'] == 'completed'),
+        'meetings_no_show': sum(1 for b in on_day if b['status'] == 'no_show')
+    }
 
+# f-005 writes the returned columns
 @tables.in_transaction
-def write_daily_summary(day):
-    start = datetime.combine(day, time.min, tzinfo=timezone.utc)
-    end = start + timedelta(days=1)
-    confirmed = app_tables.bookings.search(
-        status='confirmed',
-        start_datetime=q.between(start, end, max_inclusive=False)
-    )
-
-    total, count, by_service = 0, 0, {}
-    for b in confirmed:
-        total += b['total_price']
-        count += 1
-        svc = b['service_id']['name']
-        by_service[svc] = by_service.get(svc, 0) + b['total_price']
-
-    figures = dict(total_revenue=total, revenue_by_service=by_service, booking_count=count)
+def write_daily_summary(day, figures):
+    now = datetime.now(timezone.utc)
     row = app_tables.daily_summary.get(date=day)
     if row:
-        row.update(updated_at=datetime.now(timezone.utc), **figures)
+        row.update(updated_at=now, **figures)
     else:
-        now = datetime.now(timezone.utc)
         app_tables.daily_summary.add_row(date=day, created_at=now, updated_at=now, **figures)
 ```
 
 **Pattern 5: Bounded pagination**
 ```python
 # Server module
-def get_contacts_page(cursor=None, page_size=50):
-    if cursor:
-        return app_tables.contacts.search(
-            order_by='last_name',
-            limit_to_page_size=page_size,
-            starting_after=cursor
-        )
-    else:
-        return app_tables.contacts.search(
-            order_by='last_name',
-            limit_to_page_size=page_size
-        )
+def get_contacts_page(start=0, page_size=50):
+    rows = app_tables.contacts.search(tables.order_by('last_name'))
+    return rows[start:start + page_size]
 ```
 
 ### Summary Tables

@@ -1,7 +1,7 @@
 ---
 title: "adr-single-contacts-table"
 doc-id: "mb-c307af98"
-updated: "2026-12-18"
+updated: "2026-12-24"
 ---
 # Single Contacts Table
 **Consolidated Contact Model for CRM**
@@ -22,7 +22,7 @@ Leads and contacts are created together at capture time ([[[default:shared-featu
 
 **A single `contacts` table is the person record for the entire application.** All customers are contacts; not all contacts are customers. There is no `customers` table.
 
-Every table that refers to a person does so with `contact_id`, a link to `contacts` (for example `bookings.contact_id`, `invoice.contact_id`, `time_entries.contact_id`, `client_notes.contact_id`).
+Every table that refers to a person does so with `contact_id`, a link to `contacts` (for example `bookings.contact_id`, `invoice.contact_id`, `time_entries.contact_id`, `contact_events.contact_id`).
 
 The table's columns are in [[[default:shared-features/shared-f-016/schema]]](C:/dev/project-library-global/shared-features/shared-f-016/schema.md); how contacts are found, created, merged and erased is in [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md).
 

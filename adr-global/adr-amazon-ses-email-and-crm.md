@@ -1,7 +1,7 @@
 ---
 title: "adr-amazon-ses-email-and-crm"
 doc-id: "mb-9399478f"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Amazon SES for Email; CRM Built In
 Status: Accepted
@@ -29,10 +29,10 @@ An outside email-and-CRM product per client means a second account the client mu
 
 | Concern | Means |
 |---|---|
-| Received email | MX record on the client's domain → SES → the client's S3 prefix → SNS → the instance's `/_/api/email/inbound` |
+| Received email | Domain mailboxes: the MX record on the client's domain points to SES. Forwarding: the client's own mailbox forwards to the instance's inbound address (f-018). Then SES → the client's S3 prefix → SNS → the instance's `/_/api/email/inbound` |
 | Transactional and marketing email | SES API from the instance's email service module |
 | System email (sign-in, password reset) | Anvil's Users service, Custom Mail Server: `email-smtp.eu-west-1.amazonaws.com`, port `587` (STARTTLS) |
-| Deliveries, bounces, complaints, clicks | SES → SNS → the instance's `/_/api/email/events` (Webhook Architecture) |
+| Deliveries, bounces, complaints, clicks | SES → SNS → the instance's `/_/api/email/events` ([[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) section 2.3) |
 | Unsubscribe | The instance's `/_/api/email/unsubscribe` |
 
 ### DNS records on the client's domain
@@ -41,11 +41,11 @@ Written by mb-5-mgmt through the client's Cloudflare DNS, or copied by the Owner
 
 | Record | Value |
 |---|---|
-| MX | `inbound-smtp.eu-west-1.amazonaws.com` |
+| MX (domain mailboxes only, after the Owner confirms; never in forwarding mode) | `inbound-smtp.eu-west-1.amazonaws.com` |
 | DKIM | The three CNAME records SES gives for the identity |
 | MAIL FROM | `mail.{domain}`, MX `feedback-smtp.eu-west-1.amazonses.com` |
-| SPF | `v=spf1 include:amazonses.com ~all` |
-| DMARC | `v=DMARC1; p=quarantine; adkim=r; aspf=r` |
+| SPF (on `mail.{domain}` only, never the root domain) | `v=spf1 include:amazonses.com ~all` |
+| DMARC (only where the domain has no DMARC record) | `v=DMARC1; p=quarantine; adkim=r; aspf=r` |
 
 ### Credentials
 

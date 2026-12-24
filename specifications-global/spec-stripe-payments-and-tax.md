@@ -1,12 +1,12 @@
 ---
 title: "spec-stripe-payments-and-tax"
-updated: "2026-12-13"
+updated: "2026-12-24"
 doc-id: "mb-6169d3d2"
 ---
 
 # Mybizz — Stripe Payments and Tax Specification
 
-**Scope:** Mybizz-CS and Mybizz-Ecom. Mybizz Front Desk Assistant takes no payments.
+**Scope:** Mybizz-Subs, Mybizz-CS and Mybizz-Ecom. Mybizz Front Desk Assistant takes no payments.
 
 **Authority:** values in [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md); sequences in [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md); rules in [[[default:policy-global/pol-stripe-payments-and-tax]]](C:/dev/project-library-global/policy-global/pol-stripe-payments-and-tax.md).
 

@@ -1,7 +1,7 @@
 ---
 title: "adr-onboarding-vs-settings-boundary"
 doc-id: "mb-43ac2971"
-updated: "2026-12-16"
+updated: "2026-12-24"
 ---
 
 # Onboarding vs. Settings Boundary
@@ -10,7 +10,7 @@ updated: "2026-12-16"
 Ratified
 
 ## Context
-- `App2` separates one-time foundational jurisdictional setup (Onboarding) from ongoing commercial and operational configuration (Settings) inside every `App4` Client Instance.
+- `App2` separates one-time foundational jurisdictional setup (Onboarding) from ongoing commercial and operational configuration (Settings) inside every `App4` Client Instance of Mybizz-Subs, Mybizz-CS and Mybizz-Ecom.
 - Clear boundaries prevent `Owners` from altering foundational tax or currency parameters after trade records exist while preserving day-to-day operational flexibility.
 
 ## Decision
