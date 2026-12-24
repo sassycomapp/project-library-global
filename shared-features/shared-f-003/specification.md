@@ -116,7 +116,7 @@ Server-only functions:
 ## 5. Security
 
 - **Role scope:** the wizard functions are Owner only; the registration functions are public, in Mgmt, and rate limited per address (f-009).
-- **Fresh second factor:** none of its own; a step that needs one asks through its feature (for example f-032's key entry in the Vault).
+- **Fresh second factor:** none of its own; a step that needs one asks through its feature (for example f-032's entry of the restricted key).
 - **Audited:** every `complete_step` and `skip_step`, and every domain record request, in `activity_log` (f-001); in Mgmt, every registration state change.
 - **Level 3 controls:** the payment gateway step follows f-032 and f-002.
 - **Personal data:** a registration holds the Owner's name and email only until provisioning or 7 days; the confirmation token is stored as a SHA-256 hash.

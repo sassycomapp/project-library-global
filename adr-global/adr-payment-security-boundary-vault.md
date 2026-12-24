@@ -20,9 +20,9 @@ Table alongside public keys would expose secrets in a standard table with no enc
 ## Decision
 
 **The SettingsForm does not persist secret keys to the `payment_config` table.**
-Secret keys are entered only in the Vault.
+Secret keys are kept only in the Vault. The Stripe restricted key is typed on Settings → Payment Gateway with a fresh second factor and saved straight to the Vault (`stripe-reference` 3.1).
 
-For each gateway, the SettingsForm shows a note that its secret key is entered in the Vault.
+For each gateway, the SettingsForm shows a note that its secret key is kept in the Vault.
 This is a documented architectural boundary — not an oversight or incomplete work.
 
 The Vault holds the client's keys, encrypted, and is opened only by an Owner with an

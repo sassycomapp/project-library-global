@@ -280,7 +280,7 @@ The start of the client's next paid month or year, when the plan is billed again
 _Avoid_: anniversary, rebill, expiry.
 
 **Assisted setup**:
-The paid, one-off service where Mybizz sets a client's business up for it, at one month's subscription price, paid once. Mybizz-FDA sells no assisted setup.
+The paid, one-off service where Mybizz takes the Owner through the setup wizard on a call, at one month's subscription price, paid once. Mybizz-FDA sells no assisted setup.
 _Avoid_: setup fee, onboarding service, professional services.
 
 **Merchant of Record**:

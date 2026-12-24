@@ -34,7 +34,7 @@ Rule numbers are those of `scope.md`.
 ### 1.4 Header and footer
 
 1. The header shows the logo (f-004), the menu of published pages in their order, and the product's call to action (for example Book, Join or Shop), in the style of `theme_config.header_style`.
-2. The footer shows the business's address, phone, email and social links (f-004), the links of f-026 `get_published_policies()`, the Cookie settings link (f-026), the map when `business_profile.google_maps_embed_url` is set, and the referral badge when `referral_badge_on` is true (f-013). On the Home page the referral pop-up shows once per page load when `referral_popup_on` is true, with nothing stored on the visitor's device (f-013 specification 1.7).
+2. The footer shows the business's address, phone, email and social links (f-004), the links of f-026 `get_published_policies()`, the Cookie settings link (f-026), the map when `business_profile.google_maps_embed_url` is set, and the referral badge when `referral_badge_on` is true (f-013), and the line "Report abuse: abuse@mybizz.live", which the client cannot remove (`adr-fair-use-limits`). On the Home page the referral pop-up shows once per page load when `referral_popup_on` is true, with nothing stored on the visitor's device (f-013 specification 1.7).
 3. Settings → Theme (Owner, Manager) sets `header_style`: `standard`, `centered` or `minimal`, with a live preview; colours and type come only from f-010.
 
 ### 1.5 Search engines and sharing
