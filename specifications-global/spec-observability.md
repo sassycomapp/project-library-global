@@ -1,7 +1,7 @@
 ---
 title: "spec-observability"
 doc-id: "mb-3d23160a"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Observability Requirements
 
@@ -84,9 +84,9 @@ The management application (Mgmt) runs these checks for every client instance an
 | Data transfer | The provisioning runner's server report | Every 15 minutes | Warning at 150 GB; limit 500 GB a month | Client and developer |
 | Email volume | Each instance's daily usage figures | Daily | The limits of `adr-fair-use-limits` | Client and developer |
 | Email reputation | Amazon SES | Every 15 minutes | A reputation finding; sending paused | Client and developer |
-| Client's Cloudflare storage | Cloudflare API, in the client's account | Daily | Notice at 8 GB | Client |
+| Client's Cloudflare storage | Cloudflare API, in the client's account | Daily | Notice at 8 GB | Client and developer |
 | Domain and certificate | DNS and the client's website | Daily | Not resolving, certificate invalid, or registration expiring within 30 days | Client and developer |
 | Nightly copy | The client's R2 bucket | Daily | Missing, out of date or implausibly small | Developer |
 | Restore drill | A scratch instance on the client's own server | Monthly | Row counts differ from the copy's manifest | Developer |
 
-**The status endpoint.** The management application publishes a status endpoint that reports a fault when the application fails when any heartbeat check fails whose alert has not been marked handled, or when an immediate message to the developer has been unsent for 30 minutes. One UptimeRobot check calls it every 5 minutes and emails the developer on a fault.
+**The status endpoint.** The management application publishes a status endpoint that reports a fault when the application itself fails, when any heartbeat check fails whose alert has not been marked handled, or when an immediate message to the developer has been unsent for 30 minutes. One UptimeRobot check calls it every 5 minutes and emails the developer on a fault.

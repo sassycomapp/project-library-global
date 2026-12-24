@@ -1,6 +1,6 @@
 ---
 title: "shared-f-013-specification"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-bc4cc414"
 ---
 # shared-f-013 — Specification
@@ -31,7 +31,7 @@ Mgmt receives every Paddle notification at `/_/api/paddle`, checks its `Paddle-S
 
 | Paddle notification | What Mgmt does |
 |---|---|
-| `subscription.activated` | Records the client's Paddle customer and subscription in the client registry and sets it active; provisioning starts ([[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)) |
+| `subscription.activated` | Records the client's Paddle customer and subscription in the client registry in state `provisioning` (`mb-5-mgmt` f-070) and starts provisioning (f-071) ([[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md)) |
 | `subscription.updated` | Records the new plan. A move to an Enterprise price starts Move to Enterprise at the time the Owner chose; a move away from it starts Move to shared at the end of the paid period ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 12) |
 | `transaction.completed` | Records the payment and `paid_until`. A payment suspension is lifted (1.6). A referred client's first annual payment confirms its referral; a renewal carrying referral credits marks them used (1.5) |
 | `adjustment.created`, `adjustment.updated` | An approved refund or chargeback of a referred client's first annual payment returns its referral to pending (1.5), and a chargeback's reversal confirms it again; an approved chargeback also counts as a failed payment, and its reversal clears it (1.6) |

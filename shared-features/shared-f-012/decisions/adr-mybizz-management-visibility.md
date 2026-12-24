@@ -76,7 +76,7 @@ Master_template's server modules call this endpoint when key events occur. The c
 
 **Used for:** Proactive health monitoring across all client instances
 
-Each client instance runs a scheduled background task, every 15 minutes, that sends its health summary (the same content as `/management/health`) to mb-5-mgmt's event receiver, without blocking its own work. mb-5-mgmt never polls instances. It stores each heartbeat in its client registry table, and a client whose heartbeat is more than 30 minutes old triggers an alert to Mybizz. The heartbeat carries the client's database size.
+Each client instance runs a scheduled background task, every 15 minutes, that sends its health summary (the same content as `/management/health`) to mb-5-mgmt's event receiver, without blocking its own work. mb-5-mgmt never polls instances. It keeps only the latest heartbeat's figures, in the client's registry record and health record (`mb-5-mgmt` f-073), and a client whose heartbeat is more than 30 minutes old triggers an alert to Mybizz. The heartbeat carries the client's database size.
 
 ---
 
@@ -107,12 +107,12 @@ mb-5-mgmt reaches the platform through these keys, held in its Vault ([[[default
 | Heartbeat age | Continuous | An active client whose heartbeat is more than 30 minutes old makes the status endpoint report a fault. Suspended and exited clients are excluded |
 | Container memory | On each runner memory report above 80% | The container resize of [[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md) |
 | Client count | Daily | The database stages of [[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md): 16 GiB at client 60 and 32 GiB at client 130. The staffing and insurance steps at clients 20 and 25 are [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/specification.md)'s |
-| Fair-use limits | Continuous, and daily for sizes and monthly totals | Each limit of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) measured and enforced |
+| Fair-use limits | Every 15 minutes; email counts arrive once a day | Each limit of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) measured and enforced |
 | Backup check | Daily | Each client's nightly copy checked for arrival, date and size |
 | Restore drill | Monthly | One client's nightly copy restored by a scratch instance on its own server into a scratch database and compared (`mb-5-mgmt` f-073) |
 | Domain and certificate check | Daily | Each client domain checked for resolution, certificate validity and registration expiry; the client is warned 30 days before expiry |
 | Image findings | On each scan report | The 14-day countdown on each high or critical finding, with messages on days 7 and 10 ([[[default:adr-global/adr-dependency-update-model\|Dependency Update Model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md)) |
-| Access key expiry | Daily | Rotation instructions sent 14 days before each Hetzner or Ubicloud key is due for replacement |
+| Access key expiry | Daily | Rotation instructions sent 14 days before each Hetzner, Ubicloud, Paddle or Groq API key, or the Polly keys, is due for replacement |
 | Company operations | Daily | Company deadlines, the bank feed, certificate and insurance dates: [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/specification.md) |
 
 ### Actions
@@ -146,7 +146,7 @@ Per-client tokens ensure that compromise of one client instance does not affect 
 
 The client registry, its fields and its amendment log are [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/schema]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/schema.md). The registry holds no credential: the management bearer token is in Mgmt's Vault (`mb-5-mgmt-f-002-a`), the event push token only as its SHA-256 hash.
 
-mb-5-mgmt also keeps a `referrals` table, one row per referral: `referrer_id` and `referred_id` (each a `client_id`), `state` (`pending`, `confirmed`, `used` or `void`), `registered_at`, `confirmed_at` and `used_at`. The states and the rules for credits are in [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 1.5.
+mb-5-mgmt also keeps a `referrals` table, one row per referral: `referrer_id` and `client_id` (the referring and the referred client), `state` (`pending`, `confirmed`, `used` or `void`), `first_transaction_id`, `used_transaction_id`, `created_at` and `updated_at`. The states and the rules for credits are in [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 1.5.
 
 ---
 

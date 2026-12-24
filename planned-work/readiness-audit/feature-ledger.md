@@ -9,13 +9,12 @@ One line per register row. A part takes the status of its feature folder.
 
 Status: **verified** (read, no finding), **corrected** (findings applied), **failed** (a known defect is still open), **blocked** (waits on an outside condition), **not checked** (folder not yet audited; not a pass).
 
-Automated checks on 2026-12-24, all rows: the part is in its scope; folders have the required files; every rule has a written test (953 rules, 1,635 tests, none run). One wording difference: f-018.2 is named differently in register and scope.
+Automated checks on 2026-12-24, all rows: the part is in its scope; folders have the required files; every rule has a written test (953 rules, 1,636 tests, none run). One wording difference: f-018.2 is named differently in register and scope.
 
 | Status | Rows |
 |---|---|
-| corrected | 167 |
+| corrected | 179 |
 | failed | 2 |
-| not checked | 12 |
 | verified | 12 |
 | total | 193 |
 
@@ -202,15 +201,15 @@ Automated checks on 2026-12-24, all rows: the part is in its scope; folders have
 | f-067 | `mb-4-ecom-f-067` | corrected | findings/j applied |
 | f-068 | `mb-4-ecom-f-068` | corrected | findings/j applied; question 17 answered and applied |
 | f-069 | `mb-4-ecom-f-069` | corrected | findings/j applied |
-| f-070 | `mb-5-mgmt-f-070` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
-| f-071 | `mb-5-mgmt-f-071` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
-| f-072 | `mb-5-mgmt-f-072` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
-| f-073 | `mb-5-mgmt-f-073` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
-| f-074 | `mb-5-mgmt-f-074` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
-| f-075 | `mb-5-mgmt-f-075` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
-| f-076 | `mb-5-mgmt-f-076` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
-| f-077 | `mb-5-mgmt-f-077` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
-| f-078 | `mb-5-mgmt-f-078` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
-| f-079 | `mb-5-mgmt-f-079` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
-| f-080 | `mb-5-mgmt-f-080` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
-| f-081 | `mb-5-mgmt-f-081` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
+| f-070 | `mb-5-mgmt-f-070` | corrected | findings/l and m applied |
+| f-071 | `mb-5-mgmt-f-071` | corrected | findings/l and m applied |
+| f-072 | `mb-5-mgmt-f-072` | corrected | findings/l and m applied |
+| f-073 | `mb-5-mgmt-f-073` | corrected | findings/l and m applied |
+| f-074 | `mb-5-mgmt-f-074` | corrected | findings/l and m applied |
+| f-075 | `mb-5-mgmt-f-075` | corrected | findings/l and m applied |
+| f-076 | `mb-5-mgmt-f-076` | corrected | findings/l and m applied |
+| f-077 | `mb-5-mgmt-f-077` | corrected | findings/l and m applied |
+| f-078 | `mb-5-mgmt-f-078` | corrected | findings/l and m applied |
+| f-079 | `mb-5-mgmt-f-079` | corrected | findings/l and m applied |
+| f-080 | `mb-5-mgmt-f-080` | corrected | findings/l and m applied |
+| f-081 | `mb-5-mgmt-f-081` | corrected | findings/l and m applied |

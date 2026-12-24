@@ -55,6 +55,18 @@ Every correction made so far. The exact old and new text is in `tools/b1.py`, `t
 | 44 | Answer to question 16: a public sale on a price-list price, lowest or both | The lower of the two; one test | Mybizz-Ecom f-064 | `fcheck.py`; `mb-doc-check.py` |
 | 45 | Answer to question 19: a typed email could use a member's included sessions or a customer's package credits | Price rules run only for a signed-in customer or a team booking; one test | f-031 (covers Mybizz-Subs f-050 and Mybizz-CS f-056) | As row 44 |
 
+| 46 | Readers l and m, Mgmt: New client never wrote the `ses` setting and its write of `r2_bucket` was refused | Both keys "Mgmt only"; New client writes them (`tools/b24.py`, as rows 47 to 55) | f-004, Mgmt f-071 | `fcheck.py`: no new line; `mb-doc-check.py` clear on global |
+| 47 | Restore of Mgmt's records could never succeed, and relied on a Vault copy that does not exist | Restores while Mgmt holds no client and no registration; keys entered again and client credentials replaced | Mgmt f-070 | As row 46 |
+| 48 | Exit left move and limit rows for ever; the billing row had no stated fate | Move and limit rows deleted at removal; billing row kept 10 years with the registry record | Mgmt f-070, f-071; `spec-regulatory-compliance-baseline` | As row 46 |
+| 49 | Missing column and sources: previous image digest, assisted setup, credential date, purge of Paddle events | Added | Mgmt f-070, f-071, f-072, f-076 | As row 46 |
+| 50 | An Enterprise test copy could not be given the backup every move needs | The rule covers client instances; the test copy is skipped | Mgmt f-072 | As row 46 |
+| 51 | Mgmt's Vault had no registered names, so would refuse its keys; an instance also holds the Meta ids | Names registered in a new `schema.md` (Claude's choice of names); rule and test corrected | Mgmt f-002-a | As row 46 |
+| 52 | The incident notice to instances had no way to be sent | Server function `notify_owners` | Mgmt f-077, f-080 | As row 46 |
+| 53 | Descriptions of Mgmt that disagreed with its features (open issue 10): activation state, a refusal, heartbeats, fair-use frequency, key reminders, referral columns, status endpoint, storage notice, what waits if Mgmt stops, a retired document | Corrected | f-003, f-012 decision, f-013, `spec-observability`, `mybizz-schema-impact`, Mgmt concept | As row 46 |
+| 54 | The Paddle task created one product at 119 pounds only | One product per Mybizz product with every price it sells; section reference; bucket task names both folders | Mgmt `planned-work` | `mb-doc-check.py` clear on global |
+| 55 | Mgmt tests used BR for business rules and DM for data; `ts-catalogue` gives BR to browser tests and DM to business domains | 86 rows retagged to LG and IN; wrong legend replaced in five files; one test added for f-080 rule 9; two rule numbers corrected | Mgmt test files | `fcheck.py`: 1,636 tests, no rule without a test |
+| 56 | `mybizz-schema-impact` spoke of columns listed in scope documents that are retired | Sentence removed, approved by David on 2026-12-24 (removal R8; `tools/b26.py`) | `mybizz-schema-impact` | `mb-doc-check.py` on global |
+
 On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no new defect. That does not recheck the wording of rows 9 to 12 against other documents, and `mb-doc-check.py` has not been rerun by the audit.
 
 ## Technical decisions
@@ -85,3 +97,6 @@ On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no n
 - A gift card's code is made when its email is sent; only the hash is stored.
 - `shipping_option_ids` was added to discounts rather than removing "and options" from the specification.
 - Not checked: whether Xero, QuickBooks and Wave invoice imports accept negative lines (credit notes in f-035).
+- A leaving client's billing row is kept 10 years with its registry record: a chargeback is still recorded in it after exit, and decision 34 gives one period for transaction records.
+- A Mgmt database is "empty" for a restore when it holds no client and no registration.
+- Mgmt's Vault names are those in `mb-5-mgmt-f-002-a/schema.md`.

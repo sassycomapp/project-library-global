@@ -13,15 +13,16 @@ Read this file first when the audit resumes, then `remediation-log.md` and `feat
 ## Position (saved 2026-12-24)
 
 - Phase 1, baseline: done 2026-12-23.
-- Phase 2, shared library: all shared feature folders are read and their findings applied (no question or removal request open). Global decision records, policies, specifications and Stripe documents are unread. Phase 3: Mybizz-FDA documents, Mgmt schemas, Mybizz-Subs and Mybizz-CS features corrected. Phases 4 and 5: not started.
+- Phase 2, shared library: all shared feature folders are read and their findings applied (no question or removal request open). Global decision records, policies, specifications and Stripe documents are unread. Phase 3: Mybizz-FDA documents, Mgmt features and documents, Mybizz-Subs and Mybizz-CS features corrected. Phases 4 and 5: not started.
 - Step 3, first group (shared f-001 to f-009 and f-027 to f-034): done and committed 2026-12-24 (`findings/h`, `findings/i`; `tools/b15.py` to `b19.py`).
-- Step 3, second group (Mybizz-Ecom features and documents): done 2026-12-24 (`findings/j`, `findings/k`; `tools/b20.py` to `b23.py`). Not yet committed.
+- Step 3, second group (Mybizz-Ecom features and documents): done 2026-12-24 (`findings/j`, `findings/k`; `tools/b20.py` to `b23.py`). Committed.
+- Step 3, third group (Mgmt features f-070 to f-081, adaptations and descriptions of Mgmt): done 2026-12-24 (`findings/l`, `findings/m`; `tools/b24.py`, `b25.py`). Not yet committed. The descriptions of `scoping-operation.md` open issue 10 are checked and corrected.
 - No reader is running.
 - `feature-ledger.md` is current. `tools/ledger.py` rewrites it.
 
 ## Exact next step
 
-Step 3, next group: Mgmt features and descriptions. Then, one group per session: global decision records and policies; global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides.
+Step 3, next group: global decision records and policies. Then, one group per session: global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides.
 
 `tools/brief.md` names a temporary `schema.json`. Regenerate it with `OUT=<temp file path> python3 fcheck.py`, run from a temporary copy of `tools/`. Tell each reader not to use Bash. A reader reads `tables.txt` (one table per line) more easily than the JSON.
 
@@ -43,7 +44,7 @@ Step 3, next group: Mgmt features and descriptions. Then, one group per session:
 2. Done 2026-12-24: `findings/e-f035-042.md` and `findings/g-subs-cs.md` (`tools/b6.py`, `b7.py`). Findings that are questions are saved below.
 3. Read these areas, which no finished reader covered (f-001 to f-009 and f-027 to f-034 are done): Mybizz-Ecom features and documents; Mgmt features and descriptions; global decision records and policies; global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides. (Mybizz-Ecom features and documents are done.)
 4. Complete the scheduled-task lists. `tools/tasks.py` lists every task in the features. Section 6 of `spec-client-app-and-deploy` and the architecture references of Mybizz-Subs, Mybizz-CS and Mybizz-Ecom leave many out, so those tasks would never run. In Mybizz-FDA the calendar watch is added; the tasks of f-007, f-009, f-044 and f-049 are still missing. f-041 now has the hourly task `release_downloads`.
-5. Check `planned-work/paddle-account-and-product.md` (Mgmt), which names only the 119 pound product, and `mybizz-schema-impact.md`, which names a retired document.
+5. Done 2026-12-24: the Mgmt documents (`findings/m`).
 6. Rerun `tools/fcheck.py`, `tools/parts.py` and `mb-doc-check.py` on all six libraries.
 7. Write `feature-ledger.md` (193 rows), the project reports, `report-testing.md` and `final-report.md`; update `scoping-operation.md` and `Workflow.md`.
 
@@ -66,6 +67,7 @@ Step 3, next group: Mgmt features and descriptions. Then, one group per session:
 
 ## Checks on the current files (2026-12-24)
 
+- After the Mgmt group: `fcheck.py` 1,636 tests, no new line; `mb-doc-check.py` clear on global; on Mgmt the one new file, `mb-5-mgmt-f-002-a/schema.md`, gets its code at commit.
 - `parts.py`: 193 rows, 81 main, 112 parts, 49 shared, 32 project; no part missing from a scope; no adaptation mismatch.
 - `fcheck.py`: 187 tables, 953 rules, 1,630 tests; no rule without a test. Remaining lines are expected: folders owning no table, adaptations without specification or schema, number order in a few test lists, Stripe event names, the Vault name table, rows listing two columns, and `config` defined in both f-004 (products) and f-070 (Mgmt).
 - `mb-doc-check.py`: all six libraries clear after the step 3 corrections.
@@ -88,6 +90,7 @@ Answered by David 2026-12-24 and applied (`tools/b8.py`, `b9.py`): 1 one confirm
 
 ## Observations to judge (not yet findings or corrections)
 
+- A few shared-feature tests sampled use BR or DM for matters that look like business rules (for example f-032). Mgmt's were corrected (log row 55). Check the group letters of the shared and product tests in step 7.
 - `mb-1-fda-f-016-a` says f-016 rules 13 and 14 do not apply, but the standard says an adaptation only adds; suite design 2.4 says Mybizz-FDA builds a reduced form.
 - AI scoping (known point 4): reader c checked 81 parts and found every feature number present; seven promises are not fully covered, listed at the end of `findings/c-f019-026.md`. `Workflow.md`'s "largely left out" looks out of date. Parts outside f-006, f-015, f-022, f-023 are not compared.
 - f-044 rule 3 shows the chat window's texts in the visitor's browser language; decision 26 puts the public website in the business language. Judge in step 7.
@@ -95,6 +98,10 @@ Answered by David 2026-12-24 and applied (`tools/b8.py`, `b9.py`): 1 one confirm
 - The other project root `README.md` files (`C:\dev\dev-{slug}\`) are not checked.
 
 ## Removal requests
+
+No removal request is open.
+
+- R8: David approved 2026-12-24; the sentence on columns listed in each scope removed from section 2 of `mybizz-schema-impact.md` (`tools/b26.py`).
 
 R6 and R7: David approved 2026-12-24; done (`tools/b22.py`). No removal request is open.
 

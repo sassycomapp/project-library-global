@@ -1,6 +1,6 @@
 ---
 title: "mybizz-schema-impact"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-d4a62dbc"
 ---
 # Mybizz Project Suite — Schema Impact
@@ -36,10 +36,10 @@ The changes the suite design made to `authoritative-schema.md`, and each product
 | Mybizz-CS | 96 | none: tables applied whole (suite design section 4.2) |
 | Mybizz-Ecom | 99 | none: tables applied whole (suite design section 4.2); retired, last held at `a81318d` |
 
-Every one of the 132 tables is applied by at least one application. Each scope lists the columns it applies where it applies fewer than all.
+Every one of the 132 tables is applied by at least one application.
 
 ## 3. App 1 state
 
 - `mb-3-cs-app1` holds tables built to the earlier schema. Its `schema-migration-log.md` records the change (row of 2026-12-11), applied with the financial realignment when the Mybizz-CS build resumes. App 1 holds development data only.
-- `mb-1-fda-app1` holds only the `files` and `users` tables; PDLF builds its schema from `mb-1-fda-schema-scope.md`.
+- `mb-1-fda-app1` holds only the `files` and `users` tables; PDLF builds its schema from the `schema.md` of each feature the register gives `mb-1-fda`.
 - No application is live, so no client data is affected.

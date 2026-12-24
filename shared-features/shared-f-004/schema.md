@@ -107,8 +107,8 @@ Settings kept as keys (scope rules 11 to 13).
 | `review_requests_on` | features | bool; default true; review requests after the product's events | f-024 |
 | `booking_sequence` | sequence | As above, for `BK-` numbers | f-031 |
 | `order_sequence` | sequence | As above, for `ORD-` numbers | f-040 |
-| `r2_bucket` | integration | Bucket name and endpoint; the keys are platform credentials (f-002) | f-008 |
-| `ses` | integration | SES region, tenant name, configuration set and the S3 prefix for received email; the keys are platform credentials (f-002) | f-018 |
+| `r2_bucket` | integration | Bucket name and endpoint; the keys are platform credentials (f-002); Mgmt only | f-008 |
+| `ses` | integration | SES region, tenant name, configuration set and the S3 prefix for received email; the keys are platform credentials (f-002); Mgmt only | f-018 |
 | `email_pause` | integration | `none` / `marketing` / `all`; set by Mgmt under the fair-use limits | f-018 |
 | `import_pause` | integration | bool; set by Mgmt under the fair-use limits | f-012 |
 | `mgmt_endpoint` | platform | Mgmt's base address; Mgmt only | f-004, f-012 |

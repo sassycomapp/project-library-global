@@ -82,7 +82,7 @@ Finish screen: `mb-1-fda` runs a test enquiry through the web form channel end t
 | `get_wizard` | Owner | — | Steps of the product with states, the current step | `not_allowed` |
 | `complete_step` | Owner | `key`, the step's values where shown in the wizard | New state | `not_allowed`, `unknown_step`, `check_failed` with the feature's message, `step_fixed` |
 | `skip_step` | Owner | `key` | — | `not_allowed`, `not_skippable` |
-| `request_domain_records` | Owner | `mode` (`forwarding` / `mailboxes`); confirmation when `mailboxes` and MX points elsewhere | — | `not_allowed`, `invalid_mode`, `confirmation_needed`, `mgmt_unavailable` |
+| `request_domain_records` | Owner | `mode` (`forwarding` / `mailboxes`); confirmation when `mailboxes` and MX points elsewhere | — | `not_allowed`, `invalid_mode`, `confirmation_needed`, `mgmt_unavailable`, `zone_unavailable` |
 | `check_domain_records` | Owner | — | Each record's state; SES state | `not_allowed` |
 
 Server-only functions:
