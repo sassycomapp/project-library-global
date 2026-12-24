@@ -34,7 +34,7 @@ The order of the table is the order on the dashboard. ✔: the product has the c
 | `approvals` | Drafts approved without major edit | f-049 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
 | `ai_outcomes` | AI successes and failure reasons | f-022.1, f-022.2 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
 | `errors` | Channel and backup errors | f-008, f-044 to f-047 | Owner | ✔ | ✔ | ✔ | ✔ |
-| `members` | Active, new, paused and ended members | f-050 | Owner, Manager | | ✔ | | |
+| `members` | Active, new, paused and ended members | f-051 | Owner, Manager | | ✔ | | |
 | `recurring_revenue` | Monthly recurring revenue | f-051 | Owner | | ✔ | | |
 | `member_payments` | Overdue members, failed and recovered payments | f-051 | Owner, Manager | | ✔ | | |
 | `product_sales` | Units sold, top products and returns | `mb-4-ecom-f-005-a` | Owner, Manager | | | | ✔ |

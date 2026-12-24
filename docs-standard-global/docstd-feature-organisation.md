@@ -1,6 +1,6 @@
 ---
 title: "docstd-feature-organisation"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-775965eb"
 ---
 # Feature Organisation — Standard
@@ -49,7 +49,7 @@ A feature that every project uses whole may still number the sections of its own
 
 A file exists only when it has content, and always under the name above. A feature that owns no table has no `schema.md`, and its `readme.md` says so. Lowercase kebab-case names throughout.
 
-**Tables.** Every table has one owning feature and is defined only in that feature's `schema.md`, under the heading of the part that uses it when the feature has parts. A project applies every table of each feature and part it uses, whole, with all of its columns. The rules every table follows, the column types and the tables no feature owns are in `docs-platform/authoritative-schema.md`.
+**Tables.** Every table has one owning feature and is defined only in that feature's `schema.md`, under the heading of the part that uses it when the feature has parts. A project applies every table of each feature and part it uses, whole, with all of its columns, except a link column whose target table the project does not apply (`authoritative-schema`, Rules). The rules every table follows, the column types and the tables no feature owns are in `docs-platform/authoritative-schema.md`.
 
 ## 6. Facts that span several features
 

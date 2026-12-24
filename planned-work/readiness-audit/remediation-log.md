@@ -24,6 +24,8 @@ Every correction made so far. The exact old and new text is in `tools/b1.py`, `t
 | 13 | Reader b, shared f-010 to f-018 and f-032: missing event types, contact sources, roles, errors, columns, functions and references | See `tools/b3.py` and `b4.py` | f-003, f-010, f-012 to f-019, f-032, `adr-tiers-model`, `spec-client-instance-hosting` | `fcheck.py`, `parts.py`; `mb-doc-check.py` clear on global |
 | 14 | Reader c, shared f-019 to f-026: onboarding jobs with no caller, voice screens and questions never registered, names and numbers reaching the AI, bucket folders, roles, a referrer with no field | See `tools/b3.py` | f-003 to f-005, f-008, f-016, f-019, f-021 to f-025, f-030 to f-032, f-040, f-049, Mybizz-Subs f-051 | As row 13; `mb-doc-check.py` clear on Mybizz-Subs |
 | 15 | A daily summary would overwrite the live campaign and lead form counts; a fallback for products without f-048, which do not exist | Removed, approved by David on 2026-12-24 (`tools/b5.py`) | f-019, f-020, f-025 specifications | Search: no other mention; `mb-doc-check.py` clear on global |
+| 16 | Reader e, shared f-035 to f-042: exports without credit notes and chargebacks, booking withdrawal with no handler, payment-link orders with no invoice, downloads, courier service, acceptance retention, link targets, roles | See `tools/b6.py`; f-036 test AT-15 now cites rules 4 and 8 | f-001, f-008, f-026, f-031, f-032, f-035 to f-042, `authoritative-schema`, `docstd-feature-organisation`, `statutory-justification-register` | `fcheck.py`: no rule without a test; `mb-doc-check.py` clear on global |
+| 17 | Reader g, Mybizz-Subs and Mybizz-CS: price rule without the booking time, work order missing before payment, unregistered contact links, events, cards and triggers, visitor language against decision 26 | See `tools/b7.py` | f-001, f-005, f-024, f-031; Mybizz-Subs f-050 to f-053 and documents; Mybizz-CS f-054 to f-058; Mybizz-Subs feature list in `data-mybizz-mgt` | `fcheck.py`; `mb-doc-check.py` clear on global, Subs, CS |
 
 On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no new defect. That does not recheck the wording of rows 9 to 12 against other documents, and `mb-doc-check.py` has not been rerun by the audit.
 
@@ -41,3 +43,8 @@ On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no n
 - Voice screen keys: `bookings` (f-031), `invoices` (f-032), `campaigns` (f-019), `blog_editor` (f-030).
 - `contacts.source` gains `membership` and `cart`, not `webform`.
 - Payment failures stay named in the Mgmt visibility decision, marked as coming from Paddle.
+- A link column whose target table a product does not apply is left out of that product's table (`authoritative-schema`, Rules).
+- `sells_to` starts as `both` outside Mybizz-Ecom, so consumer protections apply unless a company is checked.
+- Acceptances of f-037's three boxes are kept 10 years.
+- A Mybizz-CS work order is cancelled by cancelling its order: f-040 has no single-line cancellation.
+- Not checked: whether Xero, QuickBooks and Wave invoice imports accept negative lines (credit notes in f-035).

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-001-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-11c348b8"
 ---
 # shared-f-001 — Specification
@@ -37,7 +37,7 @@ The sign-in, set-password and second-factor screens are the application's own, s
 
 ### 1.3 Creating an account
 
-1. The caller (Mgmt's New client action, an invitation, or f-025 or `mb-2-subs` f-050 through `create_customer_account`) creates the `users` row with `role`, `account_status` `invited`, and `enabled` false.
+1. The caller (Mgmt's New client action, an invitation, or f-025 or `mb-2-subs` f-051 through `create_customer_account`) creates the `users` row with `role`, `account_status` `invited`, and `enabled` false.
 2. The server sends the single-use, time-limited set-password link by email (rule 7).
 3. The user opens the link, sets a password through `set_password`, which checks rule 9 before saving, confirms the email and enrols a second factor (FIDO2 for the Owner).
 4. The account becomes `active`; an audit row is written.
@@ -106,7 +106,7 @@ Server-only functions, not callable from the browser:
 |---|---|---|
 | `require_role(*roles)`, `require_permission(flag)` | Every feature | The decorators of 1.5 |
 | `require_fresh_second_factor` | Every feature with an action of rule 15 | The check of 1.5, step 3 |
-| `create_customer_account(contact_id)` | f-025, `mb-2-subs` f-050 | Creates a Customer account as in 1.3 |
+| `create_customer_account(contact_id)` | f-025, `mb-2-subs` f-051 | Creates a Customer account as in 1.3 |
 | `create_owner_account(email, full_name)` | Mgmt's New client action, through the management endpoint (f-012) | Creates the first Owner account as in 1.3 |
 | `write_audit(...)` | Every feature | Writes one `activity_log` row |
 | `latest_team_sign_in()` | The heartbeat (f-012) | The latest `last_login` of any team member |

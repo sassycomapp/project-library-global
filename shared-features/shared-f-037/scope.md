@@ -1,6 +1,6 @@
 ---
 title: "shared-f-037-scope"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-da513044"
 ---
 # shared-f-037 — Scope
@@ -19,7 +19,7 @@ Gives every private customer at least the consumer rights of the customer's own 
 ## Rules
 
 1. Mybizz supplies one rule set per zone: `GB`, `EU`, `US` and `CA` (decision 35). Each value cites its official source, carries the date it applies from, and changes only with a release. The client may make any value more generous for its own customers, never less.
-2. The rule set of a private customer is that of the customer's country: the zone it belongs to, else the client's own zone. A business customer (f-003 `sells_to`, a company with a verified tax number, f-033) gets no consumer rule set.
+2. The rule set of a private customer is that of the customer's country: the zone it belongs to, else the client's own zone. A business customer (f-003 `sells_to`, a company whose tax number is verified, or is of a kind Stripe cannot check, f-033) gets no consumer rule set.
 3. Goods bought at a distance by a `GB` or `EU` consumer may be cancelled without reason within 14 days of delivery; the refund, including the least expensive standard delivery, is paid within 14 days of the goods coming back or proof of return, or of the cancellation when nothing is to come back.
 4. A service bought at a distance by a `GB` or `EU` consumer may be cancelled without reason within 14 days of the booking. It starts within that period only at the customer's express request with the acknowledgement that the right ends once the service is fully given; a cancellation after an early start pays only for the part given. A leisure service on a set date the client marks as such has no cancellation right.
 5. A digital item is released within the cancellation period only after the customer's express consent and acknowledgement that the right is then lost.
@@ -36,4 +36,4 @@ Gives every private customer at least the consumer rights of the customer's own 
 
 ## Depends on
 
-- f-003 `sells_to`; f-004 the client's zone; f-016 contacts; f-018 email; f-025 portal; f-026 acceptance and Terms; f-027 public pages; f-031 bookings; f-032 refunds; f-033 tax numbers; f-038 products; f-040 orders; membership and returns features.
+- f-003 `sells_to`; f-005 alerts; f-004 the client's zone; f-016 contacts; f-018 email; f-025 portal; f-026 acceptance and Terms; f-027 public pages; f-031 bookings; f-032 refunds; f-033 tax numbers; f-038 products; f-040 orders; membership and returns features.

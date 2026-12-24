@@ -1,6 +1,6 @@
 ---
 title: "shared-f-036-scope"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-efc8392a"
 ---
 # shared-f-036 — Scope
@@ -20,7 +20,7 @@ When a customer disputes a card payment or claims back a Direct Debit, the clien
 1. Every dispute Stripe reports on a payment of the client's account becomes one `disputes` row linked to that payment, kept in step with Stripe by webhook; its status is Stripe's.
 2. An inquiry or early warning, with no money taken, is shown and alerted the same way and marked as such.
 3. The Owner and Managers are alerted when a dispute opens, with the amount, reason and evidence deadline, and reminded 2 days before the deadline while no response is sent.
-4. Mybizz assembles an evidence pack from its own records of the sale (invoice, acceptance of terms, the booking, order or membership, delivery or attendance, and messages with the customer); a team member reviews it, adds text and files, and either submits it or accepts the dispute. Mybizz never submits or accepts on its own.
+4. Mybizz assembles an evidence pack from its own records of the sale (invoice, acceptance of terms, the booking, order or membership, delivery or attendance, and messages with the customer); the Owner or a Manager reviews it, adds text and files, and either submits it or accepts the dispute. Mybizz never submits or accepts on its own.
 5. Money taken by a dispute is a `chargeback` payment with Stripe's dispute fee; money returned on a win is a `chargeback_reversal`; both at the amounts of Stripe's balance transactions.
 6. A lost or accepted dispute issues a Credit Note for the disputed amount and reverses its tax; a won dispute changes no document.
 7. A dispute that Stripe opens already decided (as for most Direct Debit claims) is recorded at once with its outcome and no evidence step.

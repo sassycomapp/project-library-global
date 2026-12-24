@@ -1,6 +1,6 @@
 ---
 title: "shared-f-001-scope"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-cac8704c"
 ---
 # shared-f-001 — Scope
@@ -37,7 +37,7 @@ f-001 has no parts. Every product the register names uses it whole.
 6. Accounts are created only by the server; nobody signs up alone.
    1. The first Owner account of a client instance is created by Mgmt's New client action (`mb-5-mgmt` f-071), with a welcome email holding a link to set a password.
    2. Team members are created by invitation (rule 16).
-   3. Customer accounts are created by the feature that gives the Customer portal access (f-025, and `mb-2-subs` f-050 when a Visitor joins a plan).
+   3. Customer accounts are created by the feature that gives the Customer portal access (f-025, and `mb-2-subs` f-051 when a Visitor joins a plan).
 7. No password is ever sent by email. Every new account sets its own password from an emailed single-use, time-limited link.
 8. A user confirms the email address before the first sign-in.
 

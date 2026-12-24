@@ -1,6 +1,6 @@
 ---
 title: "shared-f-035-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-47a6848f"
 ---
 # shared-f-035 — Specification
@@ -11,7 +11,7 @@ Rule numbers are those of `scope.md`. The valuation rules are in [[[default:shar
 
 ### 1.1 Expenses
 
-1. Finance & Reports → Expenses lists expenses by date. `save_expense` records date, supplier, category, amount paid (tax included), tax amount, payment method and notes; the receipt is a photo taken on a phone or an uploaded image or PDF of at most 10 MB, stored by f-008 in `expenses/receipts/` and linked by `receipt_r2_key`.
+1. Finance & Reports → Expenses lists expenses by date. `save_expense` records date, supplier, category, description, amount paid (tax included), tax amount, payment method and notes; the receipt is a photo taken on a phone or an uploaded image or PDF of at most 10 MB, stored by f-008 in `expenses/receipts/` and linked by `receipt_r2_key`.
 2. `void_expense` sets `void`; a void expense is left out of every report and export.
 3. Categories are seeded with common ones (advertising, bank and card charges, equipment, insurance, motor and travel, office and phone, premises, professional fees, software and subscriptions, stock and materials, training, other) in the business language and are editable; a category in use is made inactive, not deleted.
 
@@ -33,7 +33,7 @@ Finance & Reports → Accounts holds these, each for a chosen period and compute
 ### 1.4 Accounting exports
 
 1. Accounts → Export has one period (From and To, the last calendar month by default) and four buttons: Download for Xero, Download for QuickBooks, Download for Wave and Download ledger CSV. Each runs the background task `build_accounting_export(package, from, to)`, which writes `exports/accounting-{package}-{from}-{to}.zip` through f-008 and offers it for download; the ZIP holds the files of the package and a `README.txt` naming, in order, the screen of the package where each file is imported.
-2. The period holds: customers with an exported invoice or payment; invoices issued in the period that are not draft or cancelled, one row per line; succeeded payments and refunds received in the period; their Stripe fees; recorded expenses dated in the period; registered sales documents (1.2 step 5).
+2. The period holds: customers with an exported invoice or payment; invoices issued in the period that are not draft or cancelled, and credit notes issued in the period with negative amounts, one row per line; succeeded payments, refunds, chargebacks and chargeback reversals settled in the period; their Stripe fees; recorded expenses dated in the period; registered sales documents (1.2 step 5).
 3. Every file is UTF-8 CSV with a header row copied exactly from the package's current import template (read at build time), filling only the columns of the tables below. Amounts are plain decimals with the currency's decimal places and a dot, with no separator or symbol. Dates are `MM/DD/YYYY` when `business_profile.country` is `US`, else `DD/MM/YYYY`. Invoice lines are written excluding tax; an invoice's own fields repeat on each line. A file over a package's row limit is split into numbered files.
 4. No package imports payments against invoices from a file, so money that moved is written as a bank statement in the system currency, for the account that received it (for example a Stripe clearing account):
 
@@ -41,6 +41,7 @@ Finance & Reports → Accounts holds these, each for a chosen period and compute
 |---|---|---|---|---|
 | Payment | `system_amount`, positive | Contact's full name | `Payment {invoice_number} ({method})` | `gateway_reference`, else the payment's id |
 | Refund | `system_amount`, negative | Contact's full name | `Refund {invoice_number} ({method})` | `gateway_reference`, else the refund's id |
+| Chargeback; chargeback reversal | `system_amount`, negative; positive | Contact's full name | `Chargeback {invoice_number}`; `Chargeback reversed {invoice_number}` | `gateway_reference`, else the row's id |
 | Stripe fee | `fee`, negative | `Stripe` | `Stripe fee {invoice_number}` | The payment's `gateway_reference` |
 | Expense | `amount`, negative | `supplier` | `{category}: {description}` | `expense_id` |
 

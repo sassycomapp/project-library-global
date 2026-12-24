@@ -1,6 +1,6 @@
 ---
 title: "shared-f-040-scope"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-c6b1d296"
 ---
 # shared-f-040 — Scope
@@ -22,7 +22,7 @@ Records every sale of goods as an order, whether the customer buys online or a t
 
 1. Every sale of goods starts as an order in Mybizz before any payment (adr-shared-selling-module). An order line is a product variant, or a service or package that a product feature registers as sellable on an order, so one order can mix goods, digital items, services and packages.
 2. Each line keeps a snapshot of what was sold: title, SKU, item type, tax code, unit price, tax behaviour, discount and tax, so later catalogue changes never alter an order.
-3. An order is `draft`, `placed`, `completed` or `cancelled`. A team member's draft holds no stock and can be edited; an online draft holds its stock only while its checkout is open. Placing takes the order number, reserves and commits stock (f-039), records the consumer's rights (f-037) and links the customer to a contact (f-016). `completed` and `cancelled` are final.
+3. An order is `draft`, `placed`, `completed` or `cancelled`. A team member's draft holds no stock and can be edited; a draft being paid online or by QR code holds its stock only while its checkout is open. Placing takes the order number, reserves and commits stock (f-039), records the consumer's rights (f-037) and links the customer to a contact (f-016). `completed` and `cancelled` are final.
 4. Online, the customer buys from the product page: an order is drafted with the stock held for the checkout's hold time, and placed only when Stripe's signed webhook reports the payment; an expired or failed payment cancels the draft and releases the stock.
 5. At the counter or by phone, a team member builds the order and the customer pays by card through a QR code on the customer's own phone, by a payment link, in cash or by bank transfer. A business customer allowed to pay on invoice receives the order's invoice on the customer's terms.
 6. The order's currency, prices and tax behaviour come from f-034 and f-033 at placing; tax is recorded once, by Checkout or by the issued invoice.
@@ -38,4 +38,4 @@ Records every sale of goods as an order, whether the customer buys online or a t
 
 ## Depends on
 
-- f-016 contacts; f-018 email; f-019 roles; f-025 portal; f-026 acceptance; f-032 payments and invoices; f-033 tax; f-034 currencies; f-036 disputes; f-037 consumer rights; f-038 catalogue; f-039 stock; f-041 collection and downloads.
+- f-016 contacts; f-018 email; f-001 roles; f-025 portal; f-026 acceptance; f-032 payments and invoices; f-033 tax; f-034 currencies; f-036 disputes; f-037 consumer rights; f-038 catalogue; f-039 stock; f-041 collection and downloads.

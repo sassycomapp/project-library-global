@@ -1,7 +1,7 @@
 ---
 title: "authoritative-schema"
 doc-id: "mb-8b83e940"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Mybizz — Authoritative Database Schema
 
@@ -24,6 +24,7 @@ The rules every table of every Mybizz application follows, the column types, and
 - **History outside the tables.** Backups, history, webhook payloads, audit entries older than 30 days, email bodies older than 90 days, email attachments and expense receipts are kept in the client's R2 bucket (f-008).
 - **Credentials only in the Vault**, encrypted.
 - **Names** follow [[[default:specifications-global/spec-nomenclature|Nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md). A link column is named `{target}_id`, or in the plural for a multiple link. A link to a practitioner (a team member who delivers services) is always `practitioner_id`. A link to a bookable room or piece of equipment is always `resource_id`.
+- **Links to a table the product does not apply.** The column is left out of that product's table; it is the only exception to applying a table whole.
 - **Allowed values** are lowercase strings, written in this document as `value1` / `value2`. Code compares against these exact strings.
 - **Standard columns.** Every table has `created_at`. Every table whose rows are edited after creation has `updated_at`. Every core table (one holding a business record a client works with) has `metadata`, a simpleObject for client-level attributes; `bookings.metadata` holds the client-defined intake answers.
 - **Summary tables.** The tables that hold summaries and metrics are written by background tasks only; dashboards read them and never aggregate source tables.
@@ -63,6 +64,7 @@ Files held by the instance: the website's images (the media library, f-029), ord
 | `width` | number | Images: pixels |
 | `height` | number | Images: pixels |
 | `bytes` | number | |
+| `removed_at` | datetime | When the content was deleted from storage; empty while it exists |
 | `uploaded_by` | link → users | |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |

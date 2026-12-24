@@ -1,6 +1,6 @@
 ---
 title: "shared-f-039-scope"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-c57209f0"
 ---
 # shared-f-039 — Scope
@@ -35,4 +35,4 @@ Counts the goods the client holds at each of its locations, so a product is neve
 
 ## Depends on
 
-- f-005 alerts; f-019 roles; f-038 variants; f-040 orders and selling settings; f-041 collection; f-042 shipments; returns features.
+- f-005 alerts; f-001 roles; f-038 variants; f-040 orders and selling settings; f-041 collection; f-042 shipments; returns features.

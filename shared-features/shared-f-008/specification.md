@@ -49,7 +49,7 @@ Registered moves:
 | `activity_log` | 30 days | `audit/` | `move` | 2 years (audit logs) | f-001 |
 | `financial_audit_log` | 30 days | `financial-audit/` | `move` | 10 years (decision 34) | f-035 |
 | `webhook_log` | 30 days | `history/webhook_log/` | `move` | 10 years (transactions) | f-008 |
-| `consents` | 30 days | `consents/{policy_key}/` | `move` | 2 years for cookie consent, 7 years for acceptance of the Terms and Conditions and the Privacy Policy | f-026 |
+| `consents` | 30 days | `consents/{policy_key}/` | `move` | 2 years for cookie consent, 7 years for acceptance of the Terms and Conditions and the Privacy Policy, 10 years for the acceptances of f-037's keys | f-026 |
 | `email_messages` (`body_text`, `body_html`) | 90 days | `email/messages/` | `body` | As long as its row; deleted with it (f-018) | f-018 |
 
 ### 1.3 Pre-release copy and restore

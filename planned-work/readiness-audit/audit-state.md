@@ -17,11 +17,11 @@ Read this file first when the audit resumes, then `remediation-log.md` and `feat
 
 ## Exact next step
 
-Step 2. Read `findings/e-f035-042.md` and `findings/g-subs-cs.md`. Apply the high findings first. Confirm each quote in the real file first. Nothing from e or g is applied.
+Step 3. Read the unread areas, one group per session. Steps 1 and 2 are done, 2026-12-24: do not apply b, c, e, f, g again.
 
-Step 1 (b and c) is done, 2026-12-24. Do not apply b or c again. The two removals are approved and done. Two findings are questions 3 and 4.
+For Mybizz-Ecom in step 3: f-059 to f-062, f-064 and f-069 say "visitor's language" for public website texts; decision 26 says business language (finding g).
 
-`tools/brief.md` names a temporary `schema.json`. Regenerate it with `OUT=<temp path> python3 fcheck.py`, run from a temporary copy of `tools/`.
+`tools/brief.md` names a temporary `schema.json`. Regenerate it with `OUT=<temp file path> python3 fcheck.py`, run from a temporary copy of `tools/`.
 
 ## Baseline results
 
@@ -38,9 +38,9 @@ Step 1 (b and c) is done, 2026-12-24. Do not apply b or c again. The two removal
 ## Next steps, in order
 
 1. Done 2026-12-24: `findings/b-f010-018.md` and `findings/c-f019-026.md` (`tools/b1.py` to `b4.py`).
-2. Read and apply `findings/e-f035-042.md` and `findings/g-subs-cs.md`. Nothing from them is applied yet. Their high findings come first.
+2. Done 2026-12-24: `findings/e-f035-042.md` and `findings/g-subs-cs.md` (`tools/b6.py`, `b7.py`). Findings that are questions are saved below.
 3. Read these areas, which no finished reader covered: f-001 to f-009; f-027 to f-034; Mybizz-Ecom features and documents; Mgmt features and descriptions; global decision records and policies; global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides.
-4. Complete the scheduled-task lists. `tools/tasks.py` lists every task in the features. Section 6 of `spec-client-app-and-deploy` and the architecture references of Mybizz-Subs, Mybizz-CS and Mybizz-Ecom leave many out, so those tasks would never run. In Mybizz-FDA the calendar watch is added; the tasks of f-007, f-009, f-044 and f-049 are still missing.
+4. Complete the scheduled-task lists. `tools/tasks.py` lists every task in the features. Section 6 of `spec-client-app-and-deploy` and the architecture references of Mybizz-Subs, Mybizz-CS and Mybizz-Ecom leave many out, so those tasks would never run. In Mybizz-FDA the calendar watch is added; the tasks of f-007, f-009, f-044 and f-049 are still missing. f-041 now has the hourly task `release_downloads`.
 5. Check `planned-work/paddle-account-and-product.md` (Mgmt), which names only the 119 pound product, and `mybizz-schema-impact.md`, which names a retired document.
 6. Rerun `tools/fcheck.py`, `tools/parts.py` and `mb-doc-check.py` on all six libraries. The document check has not been run since the corrections began.
 7. Write `feature-ledger.md` (193 rows), the project reports, `report-testing.md` and `final-report.md`; update `scoping-operation.md` and `Workflow.md`.
@@ -74,16 +74,20 @@ Step 1 (b and c) is done, 2026-12-24. Do not apply b or c again. The two removal
 3. f-004 keeps two switches, a legal compliance switch and a data governance acknowledgement, which f-026 never describes. Are they still wanted? Recommended: no; removal needs David's yes.
 4. Mgmt f-079 starts at $1 = 0.80 pounds; f-013 names 0.745 as the only rate. Is the difference a deliberate safety margin? Recommended: use 0.745.
 5. May the missing `.gitignore` lines (`.env`, `.pytest_cache`) be added to the FDA, Subs, Ecom and Mgmt app folders? They are report-only in this audit. Recommended: yes.
-6. From readers, not yet confirmed in the files: paid bookings for non-members in Mybizz-Subs; the role for the Memberships settings tab; importing existing members to a plan; segments by membership status; early fraud warnings (f-036). See findings e and g.
+6. Does Mybizz-Subs take payment for a class or session outside a plan (by a non-member, or beyond the allowance)? Three Mybizz-Subs documents say yes; the register gives f-031.5 to Mybizz-CS only. Recommended: yes, payment in full only.
+7. Who may change the Memberships settings tab: Owner only (f-004) or Owner and Manager (f-051, twice)? Recommended: Owner and Manager.
+8. Can a Mybizz-Subs client import existing members straight onto a plan? Two documents promise it; no feature designs it. Recommended: yes.
+9. Should Mybizz-Subs have contact segments by membership status (active, paused, overdue, former)? Promised; not designed. Recommended: yes.
+10. Should the client be told of Stripe early fraud warnings? f-036 scope and test AT-03 say so; nothing receives them. Recommended: drop the words "or early warning" (needs David's yes).
 
 ## Observations to judge (not yet findings or corrections)
 
 - `mb-1-fda-f-016-a` says f-016 rules 13 and 14 do not apply, but the standard says an adaptation only adds; suite design 2.4 says Mybizz-FDA builds a reduced form.
 - AI scoping (known point 4): reader c checked 81 parts and found every feature number present; seven promises are not fully covered, listed at the end of `findings/c-f019-026.md`. `Workflow.md`'s "largely left out" looks out of date. Parts outside f-006, f-015, f-022, f-023 are not compared.
-- `findings/g`, high: paid bookings for non-members in Mybizz-Subs is an intent question (question 6).
 
 ## Removal requests
 
-Question 3 becomes one if David says the switches are not wanted.
+Question 3 becomes one if David says the switches are not wanted. Question 10 becomes one if David says no warnings.
 
+- R3 (open): remove "unpaid `expenses`" from the currency decision in f-035 and from `statutory-justification-register.md`. An expense is always recorded as paid, so there is no unpaid expense. Recommended: yes.
 - R1 (f-019, f-020 daily summary) and R2 (f-025 team inbox words): David approved both; done 2026-12-24 (`tools/b5.py`).

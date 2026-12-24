@@ -1,6 +1,6 @@
 ---
 title: "shared-f-037-schema"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-0c2ff673"
 ---
 # shared-f-037 — Schema
@@ -43,7 +43,7 @@ The rights given at one sale, and what happened under them.
 | `rule_set_version` | string | |
 | `rights` | simpleObject | The merged rights of `consumer_terms` |
 | `period_ends_at` | datetime | End of the cancellation or cooling-off period |
-| `early_start_consent_id` | link → consents | The f-026 acceptance, when given |
+| `early_start_consent_id` | string | The `consent_id` of the f-026 acceptance, when given; the row moves to the bucket after 30 days |
 | `notices` | simpleObject | Reminders and cooling-off notices sent, with times |
 | `withdrawn_at` | datetime | |
 | `withdrawal_via` | string | `withdraw_page` / `portal` / `manage_link` / `team` |

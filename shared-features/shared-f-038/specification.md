@@ -1,6 +1,6 @@
 ---
 title: "shared-f-038-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-5c6c7d5c"
 ---
 # shared-f-038 — Specification
@@ -69,7 +69,7 @@ No outside service. Tax codes through f-033; prices through f-034.
 
 ## 5. Security
 
-- Only the Owner and Managers change the catalogue (f-019); the server checks the role on every call.
+- Only the Owner and Managers change the catalogue (f-001); the server checks the role on every call.
 - Imports are checked whole before any row is saved, limited in size and rate; exports are protected against formula injection.
 - Product text is stored as entered and escaped on display; the rich-text description is sanitised to an allow-list of tags on save.
 - Sample products (f-015 `is_sample`) are left out of exports and the sitemap.

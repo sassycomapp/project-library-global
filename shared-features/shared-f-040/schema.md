@@ -1,6 +1,6 @@
 ---
 title: "shared-f-040-schema"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-a70a83c4"
 ---
 # shared-f-040 — Schema
@@ -49,11 +49,11 @@ A customer's order (f-040). Placed when the order's payment succeeds, or created
 | `order_number` | string | `ORD-{year}-{sequence}` |
 | `contact_id` | link → contacts | The "Counter customer" contact for an anonymous counter sale |
 | `email` | string | |
-| `channel` | string | `online` / `counter` / `team` (phone or trade) / `replacement` (specification 1.4 step 7) |
+| `channel` | string | `online` / `counter` / `team` (phone or trade) / `replacement` (specification 1.4 step 7) / `membership` (a box order, `mb-2-subs` f-051) |
 | `replaces_order_id` | link → sales_orders | For `replacement`: the order whose goods it replaces |
 | `buyer_type` | string | `consumer` / `business` |
 | `status` | string | `draft` / `placed` / `completed` / `cancelled` |
-| `payment_status` | string | `unpaid` / `paid` / `partially_refunded` / `refunded` / `not_required` (a replacement) |
+| `payment_status` | string | `unpaid` / `paid` / `partially_refunded` / `refunded` / `not_required` (a replacement, or a box paid within the membership charge) |
 | `fulfilment_status` | string | `not_shipped` / `partially_shipped` / `shipped` / `delivered` / `handed_over` (every physical line taken by the customer at the counter or on collection) / `not_required` (no physical line) |
 | `delivery_method` | string | `handover` / `collection` / `shipping` / `download` |
 | `pickup_location_id` | link → stock_locations | For `collection` (f-041) |
@@ -64,6 +64,7 @@ A customer's order (f-040). Placed when the order's payment succeeds, or created
 | `currency` | string | The customer's currency at placing |
 | `shipping_option_id` | link → shipping_options | Where shipping (f-042) is used |
 | `shipping_name` | string | Snapshot of the option's name |
+| `courier_service` | string | For a live-rate choice: Easyship's courier service, used by Buy label (f-042 specification 1.4 step 2) |
 | `prices_include_tax` | bool | True when the order's prices were shown including tax |
 | `items_subtotal` | number | All amounts in minor units of the order's currency, fixed at placing |
 | `discount_total` | number | |
@@ -105,7 +106,7 @@ One line of an order, with the line's snapshot (f-040).
 | `tax_behavior` | string | `inclusive` / `exclusive`, from f-034 `price_in` |
 | `discount_amount` | number | This line's share of discounts, including a member's plan discount |
 | `tax_code` | string | Snapshot |
-| `tax_rate` | number | Snapshot |
+| `tax_rate` | string | Snapshot |
 | `tax_amount` | number | |
 | `line_total` | number | |
 | `shipped_quantity` | number | |

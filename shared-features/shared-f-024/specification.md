@@ -11,7 +11,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.1 Asking for a review (f-024.1)
 
-1. At start-up each product feature calls `register_review_trigger(event, wait_days, related_type)`: mb-3-cs `booking_completed`, 0 days, `booking`; mb-2-subs `booking_completed` (a class), 0 days, `booking`, and `membership_joined`, 30 days, `membership`; mb-4-ecom `order_delivered`, 3 days, `order` (its adaptation).
+1. At start-up each product feature calls `register_review_trigger(event, wait_days, related_type)`: mb-3-cs `booking_completed`, 0 days, `booking`, and `work_delivered`, 3 days, `work_order`; mb-2-subs `booking_completed` (a class), 0 days, `booking`, and `membership_joined`, 30 days, `membership`; mb-4-ecom `order_delivered`, 3 days, `order` (its adaptation).
 2. f-021's `fire_event` calls f-024's `on_event(name, contact, occurrence_id, fields)`. For a registered trigger, with `config.review_requests_on` true (f-004, default true), a contact that is not a sample row (f-015) and no review requested of the contact in the last 30 days, it adds one `reviews` row with status `requested`, `trigger_reference` `{event}:{occurrence_id}` (unique, so a repeated event adds nothing), `related_type`, `related_id`, `subject` (the service, class or product name), `team_member_id` where the event has one, and `request_due_at` the event time plus the wait.
 3. `send_review_requests`, hourly, sends each due request through f-018 `send_email` with `kind` `transactional` and the contact's language; f-018's stop checks apply. A stopped send sets status `not_sent`. A sent request sets `requested_at` and `token_expires_at` (60 days later).
 

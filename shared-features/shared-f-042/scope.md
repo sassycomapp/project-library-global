@@ -1,6 +1,6 @@
 ---
 title: "shared-f-042-scope"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-9aba54e6"
 ---
 # shared-f-042 — Scope
@@ -26,7 +26,7 @@ Sends the client's goods by courier through the client's own Easyship account: d
 7. Shipping charged to the customer is an order line taxed with Stripe's shipping tax code; its price is shown in the customer's currency (f-034).
 8. A parcel to another customs territory carries the customs data Easyship needs: each product's description, HS code, country of origin and value.
 9. Mybizz-Ecom may send a prepaid Easyship return label for an approved return.
-10. The Owner and Managers connect Easyship and set delivery options; team members create shipments and buy labels.
+10. The Owner connects Easyship; the Owner and Managers set delivery options; team members create shipments and buy labels.
 
 ## Limits
 
@@ -34,4 +34,4 @@ Sends the client's goods by courier through the client's own Easyship account: d
 
 ## Depends on
 
-- f-002 the Vault; f-005 alerts; f-008 webhook payloads; f-009 webhook log and rate limits; f-015 sample data; f-018 email; f-019 roles; f-025 portal; f-033 tax; f-034 currencies; f-036 disputes; f-038 weights and customs data; f-039 stock; f-040 orders; f-041 collection.
+- f-002 the Vault; f-005 alerts; f-008 webhook payloads; f-009 webhook log and rate limits; f-015 sample data; f-018 email; f-001 roles; f-025 portal; f-033 tax; f-034 currencies; f-036 disputes; f-038 weights and customs data; f-039 stock; f-040 orders; f-041 collection.

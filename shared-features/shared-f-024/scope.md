@@ -1,6 +1,6 @@
 ---
 title: "shared-f-024-scope"
-updated: "2026-12-18"
+updated: "2026-12-24"
 doc-id: "mb-f220b711"
 ---
 # shared-f-024 — Scope
@@ -20,7 +20,7 @@ Customers rate and review the business after a visit, a class or a purchase; the
 
 ### f-024.1 Review requests and reviews
 
-1. Each product names the business events after which a customer is asked for a review, with a wait: Mybizz-CS a completed booking; Mybizz-Subs a completed class, and a membership 30 days after it starts; Mybizz-Ecom a delivered order (its adaptation). The Owner can switch review requests off.
+1. Each product names the business events after which a customer is asked for a review, with a wait: Mybizz-CS a completed booking, and delivered work 3 days after delivery; Mybizz-Subs a completed class, and a membership 30 days after it starts; Mybizz-Ecom a delivered order (its adaptation). The Owner can switch review requests off.
 2. A customer receives at most one review request in 30 days, never for a sample record, and never when the contact has `do_not_contact` (f-016) or the request would be suppressed (f-018).
 3. The request email holds a personal link, valid for 60 days and usable once, to a form for a star rating from 1 to 5 and an optional comment. The form tells the reviewer that the rating and comment may be published with the reviewer's first name and the initial of the surname, and that the review can be deleted at any time in the customer portal; a signed-in Customer also finds it in the customer portal under My Reviews (f-025).
 4. A submitted review waits for the client's decision and is not public until approved.

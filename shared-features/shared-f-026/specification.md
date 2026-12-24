@@ -1,7 +1,7 @@
 ---
 title: "shared-f-026-specification"
 doc-id: "mb-cb15091a"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # shared-f-026 — Specification
 
@@ -58,9 +58,9 @@ Rule numbers are those of `scope.md`.
 ### 1.6 The consent record (f-026.3)
 
 1. `record_acceptance`, `record_notice` and `record_cookie_choice(consent_id, choice, version)` write `consents` rows; nothing in the browser writes one.
-2. The last 30 days stay in the table. f-008's nightly task moves older rows to the client's private bucket in `consents/{policy_key}/{year}/{month}/` and deletes files past their retention: 2 years under `consents/cookies/`, 7 years under every other folder. The moved files are part of the client's data at exit.
+2. The last 30 days stay in the table. f-008's nightly task moves older rows to the client's private bucket in `consents/{policy_key}/{year}/{month}/` and deletes files past their retention: 2 years under `consents/cookies/`, 10 years under the folders of f-037's keys (`renewal_terms`, `early_start`, `early_access`), 7 years under every other folder. The moved files are part of the client's data at exit.
 3. A cookie record is found by the consent number; an acceptance record by the contact, matched to the kept copy of the version accepted.
-4. f-026 calls f-016 `register_contact_link("consents", "contact_id")` and f-009 `register_personal_data("consents", …)` with erase mode keep and `keep_for` 7 years, since an acceptance record proves the agreement; the person's other data is erased as f-009 sets out.
+4. f-026 calls f-016 `register_contact_link("consents", "contact_id")` and f-009 `register_personal_data("consents", …)` with erase mode keep and `keep_for` 7 years (10 years for the rows of f-037's keys), since an acceptance record proves the agreement; the person's other data is erased as f-009 sets out.
 
 ## 2. Server functions
 

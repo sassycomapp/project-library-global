@@ -1,6 +1,6 @@
 ---
 title: "shared-f-005-scope"
-updated: "2026-12-17"
+updated: "2026-12-24"
 doc-id: "mb-a0164411"
 ---
 # shared-f-005 — Scope
@@ -42,7 +42,7 @@ f-005 has no parts.
 
 - The sample data banner and **Clear sample data** belong to f-015.
 - The accounts reports belong to f-035; Mgmt's own dashboard belongs to `mb-5-mgmt`.
-- Figures per item, and figures of a project feature, are owned by that feature: service and practitioner figures by f-031, campaign figures by f-019, product figures by `mb-4-ecom-f-005-a`, membership figures by `mb-2-subs-f-050`.
+- Figures per item, and figures of a project feature, are owned by that feature: service and practitioner figures by f-031, campaign figures by f-019, product figures by `mb-4-ecom-f-005-a`, membership figures by `mb-2-subs-f-051`.
 
 ## Depends on
 

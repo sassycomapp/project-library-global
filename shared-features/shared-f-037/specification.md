@@ -1,6 +1,6 @@
 ---
 title: "shared-f-037-specification"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-f4adecd1"
 ---
 # shared-f-037 — Specification
@@ -52,7 +52,7 @@ The release carries the sets as `consumer_rules.json` with these values, their s
 These go beyond some zones' law and are kept everywhere, so one behaviour serves every client (rule 7):
 
 1. Online cancellation as easy as joining, from the portal and from the manage link, with an end-of-contract email at once.
-2. Reminder windows stated before the contract and sent by f-021's scheduler: renewals under 12 months, 7 to 3 days before the last renewal payment of each six-month period; renewals of 12 months or more, 42 to 28 days and 7 to 3 days before; a free or discounted period, 7 to 3 days before it converts. These fall inside every set's windows (`US`: 21 to 3 days and 45 to 15 days). The client may choose longer windows within them.
+2. Reminder windows stated before the contract and sent by the task `send_subscription_notices` (1.5 step 2): renewals under 12 months, 7 to 3 days before the last renewal payment of each six-month period; renewals of 12 months or more, 42 to 28 days and 7 to 3 days before; a free or discounted period, 7 to 3 days before it converts. These fall inside every set's windows (`US`: 21 to 3 days and 45 to 15 days). The client may choose longer windows within them.
 3. An annual reminder of the terms, the charges and how to cancel, on each anniversary of joining.
 4. A price change to a subscription takes effect only after a notice sent 30 to 14 days before it, stating the old and new price and how to cancel; the client cannot raise a price without it.
 5. A retention offer on cancelling is shown only beside a continuously shown "Cancel now" button that cancels in one step.
@@ -70,7 +70,7 @@ These go beyond some zones' law and are kept everywhere, so one behaviour serves
 ### 1.4 Goods, services and digital items
 
 1. **Services (f-031, and services ordered as delivered work).** For a `GB` or `EU` consumer ordering work, or booking a service at a distance whose appointment falls within the cancellation period, the booking step shows the f-026 acceptance box "Start my service within the 14-day cancellation period. I understand I will pay for any part given if I cancel, and lose the right to cancel once the service is fully given." Without it, the booking is offered only for a date after the period, and ordered work starts only when the period ends. A cancellation within the period refunds the price less the part given (nothing for an appointment not yet held), whatever the service's own cancellation policy says; after the period the service's policy applies. A service marked `leisure_dated` has no cancellation right, and the booking says so.
-2. **Goods (f-040, returns features).** A `GB` or `EU` consumer may cancel within 14 days of delivery from the portal or the withdrawal function; the refund, with the least expensive standard delivery, is due within 14 days of the goods' return or proof of return; f-032 `refund_payment` is called, and f-021 alerts the Owner on the 10th day if it is unpaid.
+2. **Goods (f-040, returns features).** A `GB` or `EU` consumer may cancel within 14 days of delivery from the portal or the withdrawal function; the refund, with the least expensive standard delivery, is due within 14 days of the goods' return or proof of return; f-032 `refund_payment` is called, and the Owner is alerted on the 10th day if it is unpaid (f-005 `register_alert("consumer_refund_due", "f-037", …)`).
 3. **Digital items (f-041).** Release within the period requires the f-026 acceptance "Give me access now. I understand I lose my right to cancel once access begins."; without it, the item is released when the period ends.
 4. **Faulty goods (returns features).** `fault_remedies(contact, delivered_at)` returns, from the sale's rule set, the end of the claim period, whether a fault is taken to have been present at delivery, and the remedies open now: within the `GB` short-term period a full refund with no deduction; otherwise repair or replacement first, then a price reduction or a refund. With no rule set (a business customer, `US`, `CA`) it returns no period and every remedy, for the team to decide under the client's terms.
 
@@ -92,7 +92,7 @@ These go beyond some zones' law and are kept everywhere, so one behaviour serves
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
 | `get_rule_sets`, `save_rule_overrides` | Owner, Manager | Set, values | Sets | `below_minimum` |
-| `withdraw` | Anyone (public page, portal) | Name, email, reference | Withdrawal | `not_found`, `period_ended`, `rate_limited` |
+| `withdraw` | Anyone (public page, portal) | Name, email, reference | Withdrawal | `rate_limited`; in the portal also `not_found`, `period_ended` |
 
 Server-only: `load_rule_sets`, `rule_set_for`, `consumer_terms`, `fault_remedies`, `reference_price`, `schedule_price_change`, `register_withdrawal_handler(record_type, fn)`, the task `send_subscription_notices` (hourly).
 

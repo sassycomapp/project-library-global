@@ -1,6 +1,6 @@
 ---
 title: "shared-f-041-scope"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-df56deae"
 ---
 # shared-f-041 — Scope
@@ -33,4 +33,4 @@ Gets what the customer bought into the customer's hands without a courier: goods
 
 ## Depends on
 
-- f-008 the client's storage; f-005 alerts; f-009 rate limits; f-018 email; f-019 roles; f-025 portal; f-036 disputes; f-037 consumer rights; f-038 variants; f-039 stock; f-040 orders.
+- f-008 the client's storage; f-005 alerts; f-009 rate limits; f-018 email; f-001 roles; f-025 portal; f-036 disputes; f-037 consumer rights; f-038 variants; f-039 stock; f-040 orders.

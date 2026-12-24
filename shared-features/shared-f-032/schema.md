@@ -1,6 +1,6 @@
 ---
 title: "shared-f-032-schema"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-90bb0899"
 ---
 # shared-f-032 — Schema
@@ -41,7 +41,7 @@ Invoices (f-032).
 | `invoice_id` | string | Unique id |
 | `invoice_number` | string | `INV-{year}-{sequence}` |
 | `contact_id` | link → contacts | |
-| `source_type` | string | `booking` / `order` / `quote` / `package` / `time` / `manual` |
+| `source_type` | string | `booking` / `order` / `quote` / `package` / `time` / `membership` / `manual` |
 | `pay_token_hash` | string | Hash of the pay link's token (specification 1.3 step 2) |
 | `invoice_date` | datetime | Issue date |
 | `issued_at` | datetime | When the invoice was issued (UTC); empty while draft |
@@ -82,7 +82,7 @@ Invoice lines.
 |---|---|---|
 | `invoice_id` | link → invoice | |
 | `line_type` | string | `service` / `goods` / `delivery` / `package` |
-| `item_type` | string | `service` / `physical` / `digital`; sets the default Stripe tax code of the line (`shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md`) |
+| `item_type` | string | `service` / `physical` / `digital` / `package` / `shipping` (f-042) / `gift_card` (Mybizz-Ecom); sets the default Stripe tax code of the line (`shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md`) |
 | `description` | string |  |
 | `quantity` | number | |
 | `unit_price` | number | |

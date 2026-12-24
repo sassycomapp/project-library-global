@@ -1,6 +1,6 @@
 ---
 title: "shared-f-036-tests"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-e44f6d28"
 ---
 # shared-f-036 — Acceptance tests
@@ -23,6 +23,6 @@ Shared by every product that uses f-036. Rule numbers are those of `scope.md`; g
 | f-036-AT-12 | A dispute | Accept it | Stripe status `lost`; Credit Note for the amount; tax reversed once | 6 | BR |
 | f-036-AT-13 | A sale whose tax transaction already has a reversal for the dispute | Lose the dispute | No second reversal | 6 | IN |
 | f-036-AT-14 | A SEPA Direct Debit claim opened as lost | Receive it | Chargeback and Credit Note at once; no evidence step | 7 | BR |
-| f-036-AT-15 | A Staff user | Open Disputes | `not_allowed` | 8 | SC |
+| f-036-AT-15 | A Staff user | Open Disputes | `not_allowed` | 4, 8 | SC |
 | f-036-AT-16 | Submit, accept and an outcome | Do each | Each writes one `financial_audit_log` row | 9 | SC |
 | f-036-AT-17 | A lost dispute on a membership | Close it | The membership feature's `on_closed` runs | 5 | IN |

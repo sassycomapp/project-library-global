@@ -1,6 +1,6 @@
 ---
 title: "shared-f-026-schema"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-47f5c1d4"
 ---
 # shared-f-026 — Schema
@@ -66,7 +66,7 @@ Every acceptance, every notice shown on a form and every cookie choice. The last
 | Column | Type | Notes |
 |---|---|---|
 | `consent_id` | string | A random record number; for a cookie record, the same as in the visitor's `mb_consent` cookie |
-| `policy_key` | string | The policy concerned: `cookies` / `privacy` / `terms` / another key |
+| `policy_key` | string | The policy concerned: `cookies` / `privacy` / `terms` / `renewal_terms`, `early_start`, `early_access` (f-037; `policy_version` 0) / another key |
 | `choice` | string | `accepted` / `refused` / `item:{service}` / `shown` |
 | `policy_version` | number | The version shown; `0` for a cookie choice while no Cookie Policy is published |
 | `contact_id` | link → contacts | The contact who accepted or was shown the notice; empty for a cookie record |
