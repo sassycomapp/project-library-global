@@ -1,11 +1,11 @@
 ---
 title: "remediation-log"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-0a1bdebb"
 ---
 # Readiness audit — remediation log
 
-Every correction made so far. The exact old and new text of the later groups is in `tools/b1.py` and `tools/b2.py`. Nothing is committed.
+Every correction made so far. The exact old and new text is in `tools/b1.py`, `tools/b2.py` and, for added columns, `tools/cols.py`. Rows 1 to 12 were committed by David on 2026-12-23.
 
 | No. | Issue and cause | Correction | Files | Check |
 |---|---|---|---|---|
@@ -22,8 +22,15 @@ Every correction made so far. The exact old and new text of the later groups is 
 | 11 | Front desk contradictions (43 edits, items 9 and 10 included) | See `tools/b1.py` | f-002, f-004, f-009, f-012, f-016, f-018, f-031, f-043 to f-049, `spec-security`, Mybizz-FDA documents and feature list | Not rechecked |
 | 12 | Demo sign-in code blocked; WhatsUp written for WhatsApp; referral banner on the wrong emails; quote acceptance not recorded; lead source lost; names sent to the AI; follow-ups never started (13 edits) | See `tools/b2.py` | f-014 to f-018, f-021, f-023, f-048 | Not rechecked |
 
+On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no new defect. That does not recheck the wording of rows 9 to 12 against other documents, and `mb-doc-check.py` has not been rerun by the audit.
+
 ## Technical decisions
 
 - Staff see only their own enquiries in the inbox, as f-016 rule 7 and f-049 rule 8 already say.
 - Webchat has its own Settings tab for Owner and Manager, as f-044 says.
 - Missing `research.md` files do not block the done test (section 6 of `docstd-feature-scoping`); outside research needs David's agreement.
+- Date columns: every table has `created_at`, and `updated_at` where rows are edited, per `authoritative-schema.md`; added, never removed.
+- Mgmt's `config` table is defined in f-070 because the register gives Mgmt no f-004.
+- Follow-up clock: f-048 calls f-021 `start_followup` after a send that is not itself a follow-up.
+- A `webform` enquiry creates a contact with source `enquiry`, which f-016 already allows.
+
