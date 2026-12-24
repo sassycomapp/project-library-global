@@ -92,7 +92,7 @@ These go beyond some zones' law and are kept everywhere, so one behaviour serves
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
 | `get_rule_sets`, `save_rule_overrides` | Owner, Manager | Set, values | Sets | `below_minimum` |
-| `withdraw` | Anyone (public page, portal) | Name, email, reference | Withdrawal | `rate_limited`; in the portal also `not_found`, `period_ended` |
+| `withdraw` | Anyone (public page, portal) | Name, email, reference, lines (empty: all) | Withdrawal | `rate_limited`; in the portal also `not_found`, `period_ended` |
 
 Server-only: `load_rule_sets`, `rule_set_for`, `consumer_terms`, `fault_remedies`, `reference_price`, `schedule_price_change`, `register_withdrawal_handler(record_type, fn)`, the task `send_subscription_notices` (hourly).
 

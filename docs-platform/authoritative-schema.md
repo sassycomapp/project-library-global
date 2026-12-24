@@ -57,7 +57,7 @@ Files held by the instance: the website's images (the media library, f-029), ord
 | `path` | string | |
 | `file` | media | For an image, the web copy (f-029) |
 | `file_version` | string | |
-| `kind` | string | `image` / `brief` / `delivery` / `download` |
+| `kind` | string | `image` / `brief` / `delivery` / `download` / `return` |
 | `alt_text` | string | Images: the alternative text |
 | `decorative` | bool | Images: shown with empty alternative text |
 | `thumbnail` | media | Images: the 400-pixel thumbnail |

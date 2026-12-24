@@ -9,14 +9,14 @@ One line per register row. A part takes the status of its feature folder.
 
 Status: **verified** (read, no finding), **corrected** (findings applied), **failed** (a known defect is still open), **blocked** (waits on an outside condition), **not checked** (folder not yet audited; not a pass).
 
-Automated checks on 2026-12-24, all rows: the part is in its scope; folders have the required files; every rule has a written test (953 rules, 1,632 tests, none run). One wording difference: f-018.2 is named differently in register and scope.
+Automated checks on 2026-12-24, all rows: the part is in its scope; folders have the required files; every rule has a written test (953 rules, 1,635 tests, none run). One wording difference: f-018.2 is named differently in register and scope.
 
 | Status | Rows |
 |---|---|
-| corrected | 158 |
+| corrected | 167 |
 | failed | 2 |
-| not checked | 23 |
-| verified | 10 |
+| not checked | 12 |
+| verified | 12 |
 | total | 193 |
 
 | No. | Folder | Status | Evidence |
@@ -154,13 +154,13 @@ Automated checks on 2026-12-24, all rows: the part is in its scope; folders have
 | f-028 | `shared-f-028` | corrected | findings/i applied |
 | f-029 | `shared-f-029` | corrected | findings/i applied; removal R4 applied |
 | f-030 | `shared-f-030` | corrected | findings/i applied |
-| f-031 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
-| f-031.1 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
-| f-031.2 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
-| f-031.3 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
-| f-031.4 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
-| f-031.5 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
-| f-031.6 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
+| f-031 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
+| f-031.1 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
+| f-031.2 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
+| f-031.3 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
+| f-031.4 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
+| f-031.5 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
+| f-031.6 | `shared-f-031` | corrected | Earlier findings applied; question 19 answered and applied |
 | f-032 | `shared-f-032` | corrected | findings/i applied |
 | f-033 | `shared-f-033` | corrected | findings/i applied |
 | f-034 | `shared-f-034` | corrected | findings/i applied |
@@ -182,26 +182,26 @@ Automated checks on 2026-12-24, all rows: the part is in its scope; folders have
 | f-047 | `shared-f-047` | corrected | findings/f applied; recheck pending; research.md missing |
 | f-048 | `shared-f-048` | corrected | findings/f applied; recheck pending |
 | f-049 | `shared-f-049` | corrected | findings/f applied; recheck pending |
-| f-050 | `mb-2-subs-f-050` | corrected | findings/g applied |
+| f-050 | `mb-2-subs-f-050` | corrected | Earlier findings applied; question 19 answered and applied |
 | f-051 | `mb-2-subs-f-051` | corrected | findings/g applied |
 | f-052 | `mb-2-subs-f-052` | corrected | findings/g applied |
 | f-053 | `mb-2-subs-f-053` | corrected | findings/g applied |
 | f-054 | `mb-3-cs-f-054` | corrected | findings/g applied |
 | f-055 | `mb-3-cs-f-055` | corrected | findings/g applied |
-| f-056 | `mb-3-cs-f-056` | corrected | findings/g applied |
+| f-056 | `mb-3-cs-f-056` | corrected | Earlier findings applied; question 19 answered and applied |
 | f-057 | `mb-3-cs-f-057` | corrected | findings/g applied |
 | f-058 | `mb-3-cs-f-058` | corrected | findings/g applied |
-| f-059 | `mb-4-ecom-f-059` | not checked | Folder not audited; website language wording fixed 2026-12-24 (f-059 to f-062, f-064, f-069) |
-| f-060 | `mb-4-ecom-f-060` | not checked | Folder not audited; website language wording fixed 2026-12-24 (f-059 to f-062, f-064, f-069) |
-| f-061 | `mb-4-ecom-f-061` | not checked | Folder not audited; website language wording fixed 2026-12-24 (f-059 to f-062, f-064, f-069) |
-| f-062 | `mb-4-ecom-f-062` | not checked | Folder not audited; website language wording fixed 2026-12-24 (f-059 to f-062, f-064, f-069) |
-| f-063 | `mb-4-ecom-f-063` | not checked | Folder not audited; website language wording fixed 2026-12-24 (f-059 to f-062, f-064, f-069) |
-| f-064 | `mb-4-ecom-f-064` | not checked | Folder not audited; website language wording fixed 2026-12-24 (f-059 to f-062, f-064, f-069) |
-| f-065 | `mb-4-ecom-f-065` | not checked | Folder not audited; website language wording fixed 2026-12-24 (f-059 to f-062, f-064, f-069) |
-| f-066 | `mb-4-ecom-f-066` | not checked | Folder not audited; website language wording fixed 2026-12-24 (f-059 to f-062, f-064, f-069) |
-| f-067 | `mb-4-ecom-f-067` | not checked | Folder not audited; website language wording fixed 2026-12-24 (f-059 to f-062, f-064, f-069) |
-| f-068 | `mb-4-ecom-f-068` | not checked | Folder not audited; website language wording fixed 2026-12-24 (f-059 to f-062, f-064, f-069) |
-| f-069 | `mb-4-ecom-f-069` | not checked | Folder not audited; website language wording fixed 2026-12-24 (f-059 to f-062, f-064, f-069) |
+| f-059 | `mb-4-ecom-f-059` | corrected | findings/j applied |
+| f-060 | `mb-4-ecom-f-060` | corrected | findings/j applied |
+| f-061 | `mb-4-ecom-f-061` | corrected | findings/j applied |
+| f-062 | `mb-4-ecom-f-062` | corrected | findings/j applied |
+| f-063 | `mb-4-ecom-f-063` | corrected | findings/j applied |
+| f-064 | `mb-4-ecom-f-064` | corrected | findings/j applied; question 16 answered and applied |
+| f-065 | `mb-4-ecom-f-065` | verified | Folder read in full by a reader; no finding |
+| f-066 | `mb-4-ecom-f-066` | verified | Folder read in full by a reader; no finding |
+| f-067 | `mb-4-ecom-f-067` | corrected | findings/j applied |
+| f-068 | `mb-4-ecom-f-068` | corrected | findings/j applied; question 17 answered and applied |
+| f-069 | `mb-4-ecom-f-069` | corrected | findings/j applied |
 | f-070 | `mb-5-mgmt-f-070` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
 | f-071 | `mb-5-mgmt-f-071` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |
 | f-072 | `mb-5-mgmt-f-072` | not checked | No finished reader; schema corrected (log row 6, 7); folder not audited |

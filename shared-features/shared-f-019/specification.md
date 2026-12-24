@@ -12,7 +12,7 @@ Rule numbers are those of `scope.md`.
 ### 1.1 Campaigns
 
 1. Customers & Marketing → Campaigns lists every campaign with its type, status, enrolled or recipient count and its figures for the last 30 days.
-2. The editor sets the name, type, segment or every contact, sender address and emails. Each email has a subject, a body in the email editor and, in a sequence, its delay in days; the merge fields are `{first_name}` and `{business_name}`; every link in the body is an ordinary link.
+2. The editor sets the name, type, segment or every contact, sender address and emails. Each email has a subject, a body in the email editor and, in a sequence, its delay in days; the merge fields are `{first_name}`, `{business_name}` and, in a sequence, any field a feature registers for its trigger event; every link in the body is an ordinary link.
 3. A sequence also has a trigger event, an optional exit event and a send hour (default 09:00 by the business's time zone). A broadcast has a send time, or now.
 4. `send_test(campaign_id, step)` sends one email to the signed-in user's own address, with "Test" in the subject.
 5. Status: `draft` → `scheduled` (a broadcast with a time) or `active` (a sequence) → `paused` ↔ `active` → `completed` (a broadcast sent, or a sequence stopped). Only a draft or paused campaign is edited; a sent email cannot be changed.
@@ -64,6 +64,7 @@ Server-only:
 
 | Function | Used by | Does |
 |---|---|---|
+| `register_merge_field(name, event, fn)` | Features, at start-up | Offers a merge field to sequences triggered by `event`; `fn(contact_id, occurrence_id)` gives its value at each send |
 | `on_event` | f-021 `fire_event` | 1.3 step 2 |
 | `enrol_contacts` | f-020, f-021 | 1.3 step 3 |
 | `load_ready_made` | f-003 | 1.2 |

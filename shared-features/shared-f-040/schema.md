@@ -117,5 +117,6 @@ One line of an order, with the line's snapshot (f-040).
 | `download_expires_at` | datetime | For a digital line |
 | `download_file_id` | link → files | For a digital line: the file at placing (f-041) |
 | `download_token_hash` | string | SHA-256 of the line's download token (f-041) |
+| `gift_details` | simpleObject | Mybizz-Ecom gift card line: recipient name and email, message, sending date (f-067) |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |

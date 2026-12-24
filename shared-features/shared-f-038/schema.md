@@ -1,6 +1,6 @@
 ---
 title: "shared-f-038-schema"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-20be3f2f"
 ---
 # shared-f-038 — Schema
@@ -17,7 +17,7 @@ What the shop sells (f-038). A product has one or more variants; the variant is 
 | `subtitle` | string | |
 | `description` | string | Rich text |
 | `kind` | string | `physical` / `digital`; `gift_card` in Mybizz-Ecom |
-| `item_type` | string | From `kind`: `physical` / `digital` (f-033) |
+| `item_type` | string | From `kind`: `physical` / `digital` (f-033); `gift_card` in Mybizz-Ecom |
 | `status` | string | `draft` / `published` / `archived` |
 | `brand` | string | Shown on the product page and in product feeds |
 | `condition` | string | `new` / `used` / `refurbished`; shown in product feeds |

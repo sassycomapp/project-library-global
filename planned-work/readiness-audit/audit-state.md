@@ -14,15 +14,16 @@ Read this file first when the audit resumes, then `remediation-log.md` and `feat
 
 - Phase 1, baseline: done 2026-12-23.
 - Phase 2, shared library: all shared feature folders are read and their findings applied (no question or removal request open). Global decision records, policies, specifications and Stripe documents are unread. Phase 3: Mybizz-FDA documents, Mgmt schemas, Mybizz-Subs and Mybizz-CS features corrected. Phases 4 and 5: not started.
-- Step 3, first group (shared f-001 to f-009 and f-027 to f-034): done 2026-12-24, with the Mybizz-Ecom website language wording (`findings/h`, `findings/i`; `tools/b15.py` to `b17.py`). Committed 2026-12-24 09:17. The later answers (`tools/b18.py`, `b19.py`) are not yet committed.
+- Step 3, first group (shared f-001 to f-009 and f-027 to f-034): done and committed 2026-12-24 (`findings/h`, `findings/i`; `tools/b15.py` to `b19.py`).
+- Step 3, second group (Mybizz-Ecom features and documents): done 2026-12-24 (`findings/j`, `findings/k`; `tools/b20.py` to `b23.py`). Not yet committed.
 - No reader is running.
-- `feature-ledger.md` is current: 158 corrected, 10 verified, 2 failed, 23 not checked. `tools/ledger.py` rewrites it.
+- `feature-ledger.md` is current. `tools/ledger.py` rewrites it.
 
 ## Exact next step
 
-Step 3, next group: Mybizz-Ecom features and documents. Then, one group per session: Mgmt features and descriptions; global decision records and policies; global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides.
+Step 3, next group: Mgmt features and descriptions. Then, one group per session: global decision records and policies; global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides.
 
-`tools/brief.md` names a temporary `schema.json`. Regenerate it with `OUT=<temp file path> python3 fcheck.py`, run from a temporary copy of `tools/`. Tell each reader not to use Bash.
+`tools/brief.md` names a temporary `schema.json`. Regenerate it with `OUT=<temp file path> python3 fcheck.py`, run from a temporary copy of `tools/`. Tell each reader not to use Bash. A reader reads `tables.txt` (one table per line) more easily than the JSON.
 
 ## Baseline results
 
@@ -40,7 +41,7 @@ Step 3, next group: Mybizz-Ecom features and documents. Then, one group per sess
 
 1. Done 2026-12-24: `findings/b-f010-018.md` and `findings/c-f019-026.md` (`tools/b1.py` to `b4.py`).
 2. Done 2026-12-24: `findings/e-f035-042.md` and `findings/g-subs-cs.md` (`tools/b6.py`, `b7.py`). Findings that are questions are saved below.
-3. Read these areas, which no finished reader covered (f-001 to f-009 and f-027 to f-034 are done): Mybizz-Ecom features and documents; Mgmt features and descriptions; global decision records and policies; global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides.
+3. Read these areas, which no finished reader covered (f-001 to f-009 and f-027 to f-034 are done): Mybizz-Ecom features and documents; Mgmt features and descriptions; global decision records and policies; global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides. (Mybizz-Ecom features and documents are done.)
 4. Complete the scheduled-task lists. `tools/tasks.py` lists every task in the features. Section 6 of `spec-client-app-and-deploy` and the architecture references of Mybizz-Subs, Mybizz-CS and Mybizz-Ecom leave many out, so those tasks would never run. In Mybizz-FDA the calendar watch is added; the tasks of f-007, f-009, f-044 and f-049 are still missing. f-041 now has the hourly task `release_downloads`.
 5. Check `planned-work/paddle-account-and-product.md` (Mgmt), which names only the 119 pound product, and `mybizz-schema-impact.md`, which names a retired document.
 6. Rerun `tools/fcheck.py`, `tools/parts.py` and `mb-doc-check.py` on all six libraries.
@@ -71,7 +72,9 @@ Step 3, next group: Mybizz-Ecom features and documents. Then, one group per sess
 
 ## Saved questions
 
-Question 13 answered yes 2026-12-24 and applied (`tools/b13.py`). Questions 14 and 15 answered by David 2026-12-24 and applied (`tools/b18.py`): 14 the financial audit log is never deleted, held in the client's bucket after 30 days; 15 a repeated booking is never paid up front and repeats stop at 12 months. No saved question is open.
+Questions 16 to 19 answered by David 2026-12-24 and applied (`tools/b22.py`, `b23.py`): 16 the lowest price wins, a public sale is not taken off a price-list price; 17 the collection email states how long the order is kept; 18 and 19 a member discount, included session or package credit needs sign-in. No saved question is open.
+
+Question 13 answered yes 2026-12-24 and applied (`tools/b13.py`). Questions 14 and 15 answered by David 2026-12-24 and applied (`tools/b18.py`): 14 the financial audit log is never deleted, held in the client's bucket after 30 days; 15 a repeated booking is never paid up front and repeats stop at 12 months.
 
 Question 12 answered yes 2026-12-24 and applied (`tools/b12.py`).
 
@@ -88,11 +91,14 @@ Answered by David 2026-12-24 and applied (`tools/b8.py`, `b9.py`): 1 one confirm
 - `mb-1-fda-f-016-a` says f-016 rules 13 and 14 do not apply, but the standard says an adaptation only adds; suite design 2.4 says Mybizz-FDA builds a reduced form.
 - AI scoping (known point 4): reader c checked 81 parts and found every feature number present; seven promises are not fully covered, listed at the end of `findings/c-f019-026.md`. `Workflow.md`'s "largely left out" looks out of date. Parts outside f-006, f-015, f-022, f-023 are not compared.
 - f-044 rule 3 shows the chat window's texts in the visitor's browser language; decision 26 puts the public website in the business language. Judge in step 7.
-- The Mybizz-Ecom reader should check that f-061 and its tests read correctly with Stripe Checkout embedded in the page (f-032 1.3).
+- Mybizz-Ecom tasks missing from the task lists (step 4) include `advance_discounts`, `send_gift_cards` and `remove_return_photos`.
+- The other project root `README.md` files (`C:\dev\dev-{slug}\`) are not checked.
 
 ## Removal requests
 
+R6 and R7: David approved 2026-12-24; done (`tools/b22.py`). No removal request is open.
+
 - R5: David approved 2026-12-24; "or until cancelled" removed from f-031 rule 14 (`tools/b18.py`).
-- R4: David approved 2026-12-24; f-029-AT-20 now has a Staff member refused both upload and delete (`tools/b19.py`). No removal request is open.
+- R4: David approved 2026-12-24; f-029-AT-20 now has a Staff member refused both upload and delete (`tools/b19.py`).
 - R3: David approved 2026-12-24; "unpaid `expenses`" removed from the f-035 currency decision and `statutory-justification-register.md`.
 - R1 (f-019, f-020 daily summary) and R2 (f-025 team inbox words): David approved both; done 2026-12-24 (`tools/b5.py`).

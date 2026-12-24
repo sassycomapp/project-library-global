@@ -42,6 +42,18 @@ Every correction made so far. The exact old and new text is in `tools/b1.py`, `t
 | 31 | Answer to question 14: two features deleted the financial audit log after 10 years, against the Baseline | Never deleted; held in the client's bucket after 30 days; test f-035-AT-22 now expects every row kept | f-008, f-035 | `fcheck.py`; `mb-doc-check.py` clear on global |
 | 32 | Answer to question 15 and removal R5, approved by David on 2026-12-24: payment of repeated bookings unstated; "until cancelled" against a 12-month limit | A repeat is never paid up front; repeats end within 12 months; "or until cancelled" removed; two tests added (`tools/b18.py`) | f-031 | As row 31 |
 | 33 | Test f-029-AT-20 had a Staff member writing blog posts, which only the Owner and Managers do | Replaced: a Staff member is refused upload and delete; removal R4, approved by David on 2026-12-24 (`tools/b19.py`) | f-029 | `fcheck.py`; `mb-doc-check.py` clear on global |
+| 34 | Reader j: a guest who typed a member email was charged the segment price | On an online order the price uses the signed-in customer only | f-040, Mybizz-Ecom f-060 | `fcheck.py`: no new line; `mb-doc-check.py` clear on Ecom |
+| 35 | Gift cards: recipient and message never reached the order; the code to email was not stored; cancelling credited the card twice | Columns `gift_details` added; code made when the email is sent; a taken amount returns by refund only | f-040, Mybizz-Ecom f-060, f-067 | As row 34 |
+| 36 | Abandoned cart: the restore link could not be put in the email; nothing stopped the reminder after an order; the checkout email had no function | Registered merge field; `cart_recovered` exit event; `set_cart_email` | f-019, f-040, Mybizz-Ecom f-060 | As row 34 |
+| 37 | Checkout and storefront: text for a separate Stripe page; order token stored nowhere; one rate key counted twice; price filter left out sales; country selector hidden | Embedded form; signed order id; own key; filter on `price_in`; selector always shown | Mybizz-Ecom f-061, f-062 | As row 34 |
+| 38 | Returns: remedies could not be entered; automatic cancellations had no location or label; part withdrawal impossible; photos had no file kind; portal registration unknown | Inputs added; default location and label; `withdraw` takes lines; kind `return`; portal section | f-037, `authoritative-schema`, Mybizz-Ecom f-063 | As row 34 |
+| 39 | Two price rules where one was designed; free delivery options had no column; checkout codes unlimited; product views and cart additions had no source; digital orders never completed; smaller mismatches | Lowest rule wins; `shipping_option_ids`; limit; sources named; completion at placing; `gift_card` item type, step number, error name | f-034, f-038, f-040, Mybizz-Ecom f-005-a, f-064, f-068, f-069 | As row 34 |
+| 40 | Reader k, Mybizz-Ecom documents: lifecycles disagreed with the features (discount uses, statuses, placing, fulfilment, deletion); images said to be in R2; gift cards said to expire; heartbeat, connections and schema rules wrong | 19 edits in four documents (`tools/b20.py`) | Mybizz-Ecom `docs-local` | As row 34 |
+| 41 | Answer to question 17: the shop policy said the collection email states how long an order is kept; the email did not | The email states the kept-until date | f-041 | `fcheck.py`; `mb-doc-check.py` |
+| 42 | Answer to question 18: a typed email unlocked the member product discount | Sign-in needed; team orders use the order's contact; one test | f-040, Mybizz-Subs f-050 and feature list | As row 41 |
+| 43 | Removals R6 and R7, approved by David on 2026-12-24: a tracking-update email no design sends; a project README naming two missing files | Promise removed; README status rewritten (old text in `findings/k`) | Mybizz-Ecom feature list; `dev-mb-4-ecom/README.md` | As row 41 |
+| 44 | Answer to question 16: a public sale on a price-list price, lowest or both | The lower of the two; one test | Mybizz-Ecom f-064 | `fcheck.py`; `mb-doc-check.py` |
+| 45 | Answer to question 19: a typed email could use a member's included sessions or a customer's package credits | Price rules run only for a signed-in customer or a team booking; one test | f-031 (covers Mybizz-Subs f-050 and Mybizz-CS f-056) | As row 44 |
 
 On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no new defect. That does not recheck the wording of rows 9 to 12 against other documents, and `mb-doc-check.py` has not been rerun by the audit.
 
@@ -67,4 +79,9 @@ On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no n
 - The `encryption_key` value is also written as a `secret` option, `encryption_key_value`: keyed hashes and the exit export need to read it.
 - A record is marked `test_mode` only while Stripe is connected in test mode, so bank and cash records made before connecting are not hidden later.
 - An invoice's amount due is its total less all its credit notes less the amount paid, never below zero.
+- The cart restore link's token is stored, as the booking manage link's is, because every reminder carries it.
+- `cart_recovered` fires on any online order by the contact, so no reminder follows a purchase.
+- The checkout result page's token is the signed order id; nothing is stored.
+- A gift card's code is made when its email is sent; only the hash is stored.
+- `shipping_option_ids` was added to discounts rather than removing "and options" from the specification.
 - Not checked: whether Xero, QuickBooks and Wave invoice imports accept negative lines (credit notes in f-035).

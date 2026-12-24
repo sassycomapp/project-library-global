@@ -1,6 +1,6 @@
 ---
 title: "shared-f-019-scope"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-e7d3f8f7"
 ---
 # shared-f-019 — Scope
@@ -13,7 +13,7 @@ The client keeps in touch with its customers from inside Mybizz, with no separat
 
 1. A campaign is a broadcast (one email to a segment, sent now or at a set time) or a sequence (a series of emails, each a set number of days after the previous one, that each enrolled contact follows on its own). No contact receives the same campaign email twice, save the one case the specification names (1.4 step 2), and a send that stops part-way resumes where it stopped.
 2. The Owner and Managers create, edit, test, send, pause and stop campaigns, while marketing is switched on (`marketing_enabled`, f-004).
-3. A campaign goes to one segment, or to every contact (f-016). Each email is written in the business language (f-006), with merge fields for the contact's first name and the business name, and sent from an address on the client's verified domain (f-018).
+3. A campaign goes to one segment, or to every contact (f-016). Each email is written in the business language (f-006), with merge fields for the contact's first name and the business name and, in a sequence, any link the product offers for its trigger event (the abandoned cart's restore link), and sent from an address on the client's verified domain (f-018).
 4. A contact is enrolled in a sequence by its trigger event, by hand, from a segment, by an automation rule (f-021) or by a lead capture (f-020), and only once at a time. A contact leaves the sequence on its exit event, on unsubscribing, or when it can no longer be emailed.
 5. Each product has ready-made sequences, loaded as drafts when the wizard finishes and edited freely: in Mybizz-CS New Client Welcome, Appointment Follow-Up, Re-engagement and Referral Request; in Mybizz-Subs New Member Welcome and Win-Back; in Mybizz-Ecom Welcome, Abandoned Cart and Win-Back.
 6. Before sending, a broadcast shows its number of recipients and the month's marketing email against the fair-use limit (`adr-fair-use-limits`); a broadcast that would pass the limit is not sent.

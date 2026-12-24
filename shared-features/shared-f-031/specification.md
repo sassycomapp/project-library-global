@@ -83,7 +83,7 @@ The task `send_booking_reminders` runs every 15 minutes and sends, once each, th
 
 ### 1.10 Price rules
 
-`register_booking_price_rule(key, feature, fn)` is called at start-up by product features; `fn(contact, service, places, start_datetime)` runs inside `create_booking`'s transaction, opened at Anvil's default serializable isolation and never `relaxed`, so two bookings drawing on the same balance cannot both succeed; it returns an alternative (`package` with the package, `membership` with the remaining allowance) or nothing. The booking page offers each alternative beside the service's own option; a chosen alternative sets `payment_option` and `payment_status` to it.
+`register_booking_price_rule(key, feature, fn)` is called at start-up by product features; `fn(contact, service, places, start_datetime)` runs inside `create_booking`'s transaction, opened at Anvil's default serializable isolation and never `relaxed`, so two bookings drawing on the same balance cannot both succeed; it returns an alternative (`package` with the package, `membership` with the remaining allowance) or nothing. The rules are called only for a signed-in customer (`contact` is that customer) or for a booking a team member makes (the booking's contact); for a visitor who is not signed in no alternative is offered, and `create_booking` refuses `invalid` a booking that asks for one. The booking page offers each alternative beside the service's own option; a chosen alternative sets `payment_option` and `payment_status` to it.
 
 ### 1.11 The calendar
 

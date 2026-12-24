@@ -17,7 +17,7 @@ Gets what the customer bought into the customer's hands without a courier: goods
 ## Rules
 
 1. A customer may choose collection at any active stock location marked as a pickup point. The order's stock is reserved at that location (f-039).
-2. A collection moves from `preparing` to `ready` (the customer is emailed "Ready for collection" with the address and opening times) to `collected`; it may be `cancelled` while not collected. One order may need several collections when goods are ready at different times.
+2. A collection moves from `preparing` to `ready` (the customer is emailed "Ready for collection" with the address, opening times and the date the order is kept until) to `collected`; it may be `cancelled` while not collected. One order may need several collections when goods are ready at different times.
 3. At collection a team member confirms the customer's name and the order number, then marks the lines collected; stock leaves through f-039 and the order completes when nothing is left to fulfil (f-040).
 4. A collection not collected within the client's collection period (14 days by default) alerts the Owner and Managers; Mybizz never cancels it on its own.
 5. A digital product's file is kept in a private downloads folder of the client's own Cloudflare storage, up to 1 GB per file (decision 36). It is never public and never part of the website's media library.

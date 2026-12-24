@@ -45,3 +45,4 @@ Shared by every product that uses f-031. Rule numbers are those of `scope.md`; g
 | f-031-AT-34 | A Mybizz-Subs service; a non-member | Book it | The full price is charged at Checkout; no deposit, pay-on-the-day or invoice option | 6 | BR |
 | f-031-AT-35 | A confirmed appointment of a service paid in full at booking | Repeat it weekly; complete the first repeat | Nothing is charged when the series is made; the repeat is invoiced when completed | 14 | BR |
 | f-031-AT-36 | A confirmed appointment | Repeat it with an end date 13 months ahead | Refused `invalid` | 14 | BR |
+| f-031-AT-37 | A visitor not signed in, typing the email of a customer with a package or membership | Book a covered service | No package or membership option; a booking asking for one is refused | 15 | SC |

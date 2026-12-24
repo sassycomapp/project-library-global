@@ -1,6 +1,6 @@
 ---
 title: "shared-f-041-tests"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-9ecacff9"
 ---
 # shared-f-041 — Acceptance tests
@@ -10,7 +10,7 @@ Shared by every product that uses f-041. Rule numbers are those of `scope.md`; g
 | Test | Starting state | Action | Passes when | Rule | Group |
 |---|---|---|---|---|---|
 | f-041-AT-01 | Two locations, one a pickup point | Buy now with collection | Only the pickup point offered; stock reserved there | 1 | BR |
-| f-041-AT-02 | A placed collection order | Prepare, mark ready | Status `ready`; "Ready for collection" email with address and instructions | 2 | LG |
+| f-041-AT-02 | A placed collection order | Prepare, mark ready | Status `ready`; "Ready for collection" email with address, instructions and the kept-until date | 2 | LG |
 | f-041-AT-03 | A ready collection | Mark collected with the checked name | Stock `handed_over`; reservation released; order completed | 3 | DM |
 | f-041-AT-04 | A collection of 2 units, 1 unfulfilled | Collect 2 | `exceeds_quantity` | 3 | BR |
 | f-041-AT-05 | Ready for 15 days | Run the alerts | One `uncollected` alert; the order is not cancelled | 4 | LG |
