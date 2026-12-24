@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-release-readiness"
 doc-id: "mb-540abe01"
-updated: "2026-12-14"
+updated: "2026-12-24"
 ---
 # Requirement — Release Readiness
 
@@ -17,7 +17,7 @@ Before a release proceeds, all of the following are explicitly true:
 
 1. [[[default:security-global/requirements/sec-requirements-pre-merge-master-template]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-pre-merge-master-template.md) was satisfied for everything included in this release.
 2. No `triage_findings` row tied to this release has a severity of `High` or `Critical` with no `resolved_at` and no `wontfix` label.
-3. Monitoring for the release (per the `mb-sentinel-review` step-intensity table, Step 45) is confirmed active before traffic reaches the new release.
+3. Monitoring for the release (per `specifications-global/spec-observability.md`) is confirmed active before traffic reaches the new release.
 
 ## Approved Pattern
 

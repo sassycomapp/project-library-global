@@ -1,6 +1,6 @@
 ---
 title: "ts-method"
-updated: "2026-12-16"
+updated: "2026-12-24"
 doc-id: "mb-2fad9223"
 ---
 # Test Suite — Method
@@ -20,6 +20,7 @@ The suite is held once, in `project-library-global\test-suite\`, and serves ever
 | `tools\ts_scan.py` | The scanner: automatic checks of Mybizz's rules over an Anvil app folder |
 | `tools\ts_report.py` | Produces a receipt's test counts from saved evidence, and checks a receipt against it |
 | `tools\ts_local.sh` | Writes an app's `.env`, starts and stops its local runtime, and runs test commands with `.env` loaded |
+| `tools\ses_standin.py` | The local stand-in for the SES API, which `ts_local.sh` starts and which delivers into the mail catcher |
 | `templates\` | `conftest.py`, `pytest.ini`, `ts-config.yaml` and `test_pr09_environment.py`, copied into each app that holds code at Step 11, with the theme's `docs/component-inventory.yaml` copied beside them; `access-matrix.yaml`, copied into the project library at Step 15 as `docs-local\design\app{n}\access-matrix.yaml` |
 
 ## 1. The security target
@@ -66,9 +67,11 @@ Shoppers buy as guests, without an account. Anvil can require a second factor on
 `tools\ts_local.sh` is the one way the local runtime is handled:
 
 - `bash ts_local.sh APP_FOLDER init` writes the app's `.env` with new random local keys and a test password. The developer runs it, because no agent reads or writes `.env`. It never overwrites an existing `.env`.
-- `bash ts_local.sh APP_FOLDER start` starts the mail catcher on port 8025 and the App Server for the app on `http://localhost:3030`, on a new empty database, with the keys from `.env`.
+- `bash ts_local.sh APP_FOLDER start` starts the mail catcher on port 8025, the local stand-in for the SES API on port 8026 and the App Server for the app on `http://localhost:3030`, on a new empty database, with the keys from `.env`.
 - `bash ts_local.sh APP_FOLDER run COMMAND` runs a test command in the app folder with `.env` loaded, so a test reads its keys without anyone seeing them.
-- `bash ts_local.sh APP_FOLDER stop` stops both.
+- `bash ts_local.sh APP_FOLDER stop` stops them all.
+
+The runtime runs in a WSL terminal or in a command outside Claude Code's sandbox, which blocks the built-in database. App 3 holds no code and no `tests` folder; it is scanned with `python3 ts_scan.py APP3_FOLDER --role app3 --config APP1_FOLDER/tests/ts-config.yaml`.
 
 The app's Users service must be switched on before the runtime can sign in a `TEST_` user. The local keys open only the local runtime; the keys for hosted App 1 are separate.
 

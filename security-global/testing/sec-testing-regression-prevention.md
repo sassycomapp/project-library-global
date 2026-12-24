@@ -1,7 +1,7 @@
 ---
 title: "sec-testing-regression-prevention"
 doc-id: "mb-f763bac6"
-updated: "2026-10-11"
+updated: "2026-12-24"
 ---
 # Security Regression Prevention
 
@@ -11,7 +11,7 @@ A security vulnerability is found and fixed once, then reintroduced later — by
 
 ## Security Requirement
 
-Every real, confirmed security finding (a `triage_findings` row resolved, not `wontfix`'d) gets a permanent, automated test proving the specific fixed behavior, so the same regression is caught automatically if it ever recurs — the same REGRESSION RULE already established for engineering review generally, per `step-15-plan-eng-review.md` Section 9's mandatory REGRESSION RULE, applied here specifically to security findings.
+Every real, confirmed security finding (a `triage_findings` row resolved, labelled neither `wontfix` nor `clear`) gets a permanent, automated test proving the specific fixed behavior, so the same regression is caught automatically if it ever recurs — the same REGRESSION RULE already established for engineering review generally, per test LG-07, applied here specifically to security findings.
 
 ## Approved Pattern
 
@@ -27,11 +27,11 @@ Treat a resolved security finding the same way any other confirmed regression ri
 
 ## Verification Requirements
 
-For a sample of resolved `triage_findings` rows, confirm a corresponding permanent test exists and genuinely fails if the original issue is reintroduced.
+For a sample of resolved `triage_findings` rows other than `clear` and `wontfix`, confirm a corresponding permanent test exists and genuinely fails if the original issue is reintroduced.
 
 ## Authoritative Sources
 
-- `15-plan-eng-review.md` Section 9 — REGRESSION RULE (mandatory, no `AskUserQuestion` required)
+- `test-suite/ts-catalogue.md` — test LG-07, every fixed fault has its test
 - `spec-postgres-ledger.md` (PDLF) — `triage_findings` schema
 
 ## Known Exceptions

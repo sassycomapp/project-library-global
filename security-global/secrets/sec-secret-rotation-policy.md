@@ -1,7 +1,7 @@
 ---
 title: "sec-secret-rotation-policy"
 doc-id: "mb-a7d05c2d"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Secret Rotation Policy
 
@@ -27,7 +27,7 @@ Treating "no known compromise" as equivalent to "no need to rotate" — the two 
 
 Client keys in the Vault reach their maximum age after one year, and platform credentials are replaced by Mgmt once a year (f-002 rules 14 and 18, [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md)).
 
-**Platform keys.** Each runner's server token is replaced every year by Mgmt itself. Mgmt's Hetzner and Ubicloud API keys ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)) are replaced every year. Mgmt sends the developer the rotation instructions 14 days before each key is due. The developer creates the replacement key with the same scope, enters it in Mgmt's Vault, confirms Mgmt's next check succeeds, and deletes the old key. The task takes about 10 minutes.
+**Platform keys.** Each runner's server token is replaced every year by Mgmt itself. Mgmt's Hetzner, Ubicloud, Paddle and Groq API keys and the Polly keys ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)) are replaced every year. Mgmt sends the developer the rotation instructions 14 days before each key is due. The developer creates the replacement key with the same scope, enters it in Mgmt's Vault, confirms Mgmt's next check succeeds, and deletes the old key. The task takes about 10 minutes.
 
 ## Verification Requirements
 
@@ -35,12 +35,12 @@ For each secret, confirm its actual age against its defined maximum; confirm any
 
 ## Authoritative Sources
 
-- [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §2 — token lifecycle, manual rotation in V1
-- [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §3 — Vault contents
+- [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §2 — token lifecycle
+- [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1.1 — where each credential is held
 
 ## Known Exceptions
 
-The master encryption key in Anvil Secrets is explicitly never rotated, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1 — this is a deliberate design decision, not an oversight; see [[[default:security-global/secrets/sec-master-encryption-key-protection]]](C:/dev/project-library-global/security-global/secrets/sec-master-encryption-key-protection.md) for why.
+Each instance's two container keys are never replaced, and the master encryption key in Anvil Secrets is explicitly never rotated (`mb-5-mgmt` f-071 rule 12). The key is described in [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1.1. This is a deliberate design decision, not an oversight; see [[[default:security-global/secrets/sec-master-encryption-key-protection]]](C:/dev/project-library-global/security-global/secrets/sec-master-encryption-key-protection.md) for why.
 
 ## Lessons Learned
 

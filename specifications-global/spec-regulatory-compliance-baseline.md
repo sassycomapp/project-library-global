@@ -47,7 +47,7 @@ Applies to any app that processes payments. The standard Mybizz approach: store 
 tokens, never raw card numbers — this places a compliant app in SAQ A, the lowest compliance
 scope. An annual Self-Assessment Questionnaire is required for any app in scope.
 
-SAQ A also requires that the payment page cannot be tampered with by scripts: card details are taken only on Stripe Checkout's hosted page, never in the app's own inputs; every script on a page that hosts or redirects to payment is listed and approved, and the list is checked at every release (test SC-10).
+SAQ A also requires that the payment page cannot be tampered with by scripts: card details are taken only in Stripe Checkout (its hosted page or its embedded form), never in the app's own inputs; every script on a page that hosts or redirects to payment is listed and approved, and the list is checked at every release (test SC-10).
 
 ## Standard Data Retention Periods (Mybizz-Wide Defaults)
 

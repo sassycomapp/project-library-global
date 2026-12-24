@@ -1,7 +1,7 @@
 ---
 title: "sec-development-environment-credential-hygiene"
 doc-id: "mb-24a86330"
-updated: "2026-10-10"
+updated: "2026-12-24"
 ---
 # Development Environment Credential Hygiene
 
@@ -15,7 +15,7 @@ Real database and service credentials are stored in plaintext `.env` files acros
 
 ## Approved Pattern
 
-`.env` present locally, excluded from git tracking, read only by the specific processes that need it (e.g. the PowerShell bridge reading `PGPASSWORD` for a direct database connection).
+`.env` present locally, excluded from git tracking, read only by the specific processes that need it (never an agent for the ledger password, which stays on the Windows side).
 
 ## Prohibited Pattern
 
@@ -31,7 +31,7 @@ For each repository containing a `.env` file, run `git status` and confirm the f
 
 ## Authoritative Sources
 
-- This session's own direct read of the Connection table in `[[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md).md` (PDLF), confirming `.env`-based credential storage as the current, real pattern
+- The Connection table of [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) (PDLF): the ledger password is held on the Windows side
 
 ## Known Exceptions
 

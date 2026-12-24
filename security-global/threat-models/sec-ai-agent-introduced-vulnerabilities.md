@@ -1,7 +1,7 @@
 ---
 title: "sec-ai-agent-introduced-vulnerabilities"
 doc-id: "mb-62aa13db"
-updated: "2026-12-14"
+updated: "2026-12-24"
 ---
 # Threat Model — AI-Agent-Introduced Vulnerabilities
 
@@ -18,7 +18,7 @@ No security-relevant code (anything touching auth, RBAC, payment, secrets, or cr
 ## Approved Pattern
 
 - New code implementing a pattern already documented in this library (e.g. [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md), [[[default:security-global/threat-models/sec-payment-manipulation]]](C:/dev/project-library-global/security-global/threat-models/sec-payment-manipulation.md)) is checked directly against that document's Approved/Prohibited pattern pair before being considered done.
-- Sentinel's own step-triggered review (per the Sentinel plan, Section 9) runs at the step where this kind of code is introduced — not left to a general, unscoped "review everything" pass.
+- Sentinel's own step-triggered review (per `mb-sentinel-review` Section 1) runs at the step where this kind of code is introduced — not left to a general, unscoped "review everything" pass.
 
 ## Prohibited Pattern
 
@@ -28,7 +28,7 @@ No security-relevant code (anything touching auth, RBAC, payment, secrets, or cr
 ## Implementation Guidance
 
 - When implementing anything touching an area covered by this library, the relevant document(s) are read first, not consulted only if something later looks wrong.
-- A Sentinel finding is never resolved by an agent's own re-assertion that it's fine — resolution requires the developer's explicit decision, per the Sentinel plan's core loop (Section 5).
+- A Sentinel finding is never resolved by an agent's own re-assertion that it's fine — resolution requires the developer's explicit decision, per `mb-sentinel-review`'s cycle (Section 2).
 
 ## Verification Requirements
 

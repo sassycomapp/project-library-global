@@ -1,7 +1,7 @@
 ---
 title: "sec-payment-manipulation"
 doc-id: "mb-14e0973e"
-updated: "2026-12-16"
+updated: "2026-12-24"
 ---
 # Threat Model — Payment Manipulation
 
@@ -18,8 +18,8 @@ The server, never the client, is the sole source of truth for any amount charged
 ```python
 @anvil.server.callable
 def create_checkout_session(booking_id):
-    booking = app_tables.bookings.get(id=booking_id)
-    amount = booking['service']['price']  # server-side lookup, not client-supplied
+    booking = app_tables.bookings.get(booking_id=booking_id)
+    amount = booking['total_price']  # server-side lookup, not client-supplied
     return gateway.create_session(amount=amount, booking_id=booking_id)
 ```
 

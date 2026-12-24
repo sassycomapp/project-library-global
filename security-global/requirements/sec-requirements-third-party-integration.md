@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-third-party-integration"
 doc-id: "mb-f6f30b31"
-updated: "2026-12-16"
+updated: "2026-12-24"
 ---
 # Requirement — New Third-Party Integration
 
@@ -13,8 +13,8 @@ A new external service integration (a new payment gateway, a new email provider,
 
 Before a new third-party integration is considered complete, all of the following are explicitly true:
 
-1. Its credentials are stored in the Vault, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) — never hardcoded, never in `payment_config` or an equivalent plain table, never in Anvil Secrets.
-2. Any inbound webhook validates its signature before processing, per the shared webhook handler requirements of [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) §2.5.
+1. Its credentials are held as f-002 sets out (a client's own key in the Vault; a credential Mybizz creates or supplies as a platform credential in the instance's settings file), per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) — never hardcoded, never in `payment_config` or any other settings table.
+2. Any inbound webhook validates its signature before processing, per the shared webhook handler requirements of [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) §2.4.
 3. Idempotency is checked before processing an inbound event, per the same section.
 4. The service and its dependency reviewed per [[[default:security-global/principles/sec-review-before-trust]]](C:/dev/project-library-global/security-global/principles/sec-review-before-trust.md) and [[[default:security-global/infrastructure/sec-dependency-skill-supply-chain]]](C:/dev/project-library-global/security-global/infrastructure/sec-dependency-skill-supply-chain.md) before being trusted.
 5. If it's a payment or data processor, its regulatory scope is checked per [[[default:security-global/cloud/sec-regulatory-compliance-cloud-processors]]](C:/dev/project-library-global/security-global/cloud/sec-regulatory-compliance-cloud-processors.md).

@@ -17,7 +17,9 @@
 #
 # The runtime serves the app at http://localhost:3030, the server and client
 # Uplink connections at ws://localhost:3030/_/uplink, and catches every email
-# the app sends in /tmp/mybizz-runtime/{app folder name}/mail.
+# the app sends in $TMPDIR/mybizz-runtime/{app folder name}/mail (/tmp where
+# TMPDIR is unset). The runtime does not start inside Claude Code's sandbox,
+# which blocks the Unix socket of the built-in database.
 set -euo pipefail
 
 if [ $# -lt 2 ]; then
@@ -30,9 +32,10 @@ ACTION=$2
 shift 2
 
 VENV="$HOME/mybizz-test-tools/venv"
-RUN="/tmp/mybizz-runtime/$(basename "$APP_DIR")"
+RUN="${TMPDIR:-/tmp}/mybizz-runtime/$(basename "$APP_DIR")"
 PORT=3030
 MAIL_PORT=8025
+SES_PORT=8026
 
 load_env() {
   if [ ! -f "$APP_DIR/.env" ]; then
@@ -46,7 +49,7 @@ load_env() {
 }
 
 stop_runtime() {
-  for name in app-server mail; do
+  for name in app-server mail ses; do
     if [ -f "$RUN/$name.pid" ]; then
       pid=$(cat "$RUN/$name.pid")
       # The App Server launcher's Java child outlives it unless killed too.
@@ -57,8 +60,8 @@ stop_runtime() {
   done
   # The runtime owns these ports alone; make sure a start begins ports-free
   # even when an orphaned child from an older run still holds one.
-  for port in "$PORT" "$MAIL_PORT" 2525; do
-    fuser -k "${port}/tcp" 2>/dev/null || true
+  for port in "$PORT" "$MAIL_PORT" "$SES_PORT" 2525; do
+    fuser -k "${port}/tcp" >/dev/null 2>&1 || true
   done
 }
 
@@ -71,15 +74,16 @@ case "$ACTION" in
       exit 1
     fi
     umask 077
-    printf 'TS_TARGET=local\nTS_UPLINK_URL=ws://localhost:%s/_/uplink\nANVIL_UPLINK_KEY=%s\nANVIL_CLIENT_KEY=%s\nTS_TEST_PASSWORD=%s\nTS_ROLE_COLUMN=role\n' \
-      "$PORT" "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" "$(openssl rand -hex 16)" > "$APP_DIR/.env"
+    printf 'TS_TARGET=local\nTS_UPLINK_URL=ws://localhost:%s/_/uplink\nANVIL_UPLINK_KEY=%s\nANVIL_CLIENT_KEY=%s\nTS_TEST_PASSWORD=%s\nTS_ROLE_COLUMN=role\nTS_ENCRYPTION_KEY=%s\nTS_MGMT_BEARER_TOKEN=%s\nTS_EVENT_PUSH_TOKEN=%s\n' \
+      "$PORT" "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" "$(openssl rand -hex 16)" \
+      "$(openssl rand -base64 16)" "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" > "$APP_DIR/.env"
     echo "Wrote $APP_DIR/.env (values not shown)."
     ;;
   start)
     [ -f "$APP_DIR/anvil.yaml" ] || { echo "$APP_DIR holds no anvil.yaml" >&2; exit 1; }
     load_env
     stop_runtime
-    for port in "$PORT" "$MAIL_PORT" 2525; do
+    for port in "$PORT" "$MAIL_PORT" "$SES_PORT" 2525; do
       if fuser "${port}/tcp" >/dev/null 2>&1; then
         echo "Port $port is still in use after stop; nothing started." >&2
         exit 1
@@ -95,9 +99,31 @@ case "$ACTION" in
     printf 'uplink-key: "%s"\nclient-uplink-key: "%s"\n' \
       "$ANVIL_UPLINK_KEY" "$ANVIL_CLIENT_KEY" > "$RUN/anvil.conf.yaml"
 
+    # The encryption key and the platform credentials of f-002 specification 1.1,
+    # as the server's settings file holds them. Local values only, never real ones.
+    : "${TS_ENCRYPTION_KEY:?.env has no TS_ENCRYPTION_KEY; remove .env and run init again}"
+    {
+      printf 'encryption-key:\n  encryption_key: "%s"\n' "$TS_ENCRYPTION_KEY"
+      printf 'secret:\n  encryption_key_value: "%s"\n' "$TS_ENCRYPTION_KEY"
+      printf '  mgmt_bearer_token: "%s"\n  event_push_token: "%s"\n' \
+        "$TS_MGMT_BEARER_TOKEN" "$TS_EVENT_PUSH_TOKEN"
+      for name in aws_access_key_id aws_secret_access_key r2_access_key_id r2_secret_access_key \
+          oauth_state_key google_calendar_client_id google_calendar_client_secret meta_app_id meta_config_id; do
+        printf '  %s: "%s"\n' "$name" "$(openssl rand -hex 16)"
+      done
+      printf '  test_copy: "false"\n  restore_drill: "false"\n'
+    } >> "$RUN/anvil.conf.yaml"
+
     nohup "$VENV/bin/python" -m aiosmtpd -n -l "127.0.0.1:$MAIL_PORT" \
       -c aiosmtpd.handlers.Mailbox "$RUN/mail" > "$RUN/mail.log" 2>&1 &
     echo $! > "$RUN/mail.pid"
+
+    # The application sends through the SES API: the AWS SDK of the runtime is
+    # pointed at a local stand-in, which delivers into the mail catcher.
+    nohup "$VENV/bin/python" "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/ses_standin.py" \
+      "$SES_PORT" "$RUN/mail" > "$RUN/ses.log" 2>&1 &
+    echo $! > "$RUN/ses.pid"
+    export AWS_ENDPOINT_URL_SESV2="http://127.0.0.1:$SES_PORT"
 
     # The server takes the app's package name from the directory it is given,
     # so serve the app through a package-named link in the runtime folder.
@@ -145,10 +171,11 @@ print(" ".join(flags))
 PYEOF
     )
     PKG=$(printf '%s\n' "$PLAN" | head -1)
-    read -r -a DEP_FLAGS <<< "$(printf '%s\n' "$PLAN" | tail -1)"
+    read -r -a DEP_FLAGS <<< "$(printf '%s\n' "$PLAN" | sed -n '2p')"
     ln -sfn "$APP_DIR" "$RUN/$PKG"
 
-    nohup "$VENV/bin/anvil-app-server" \
+    # The built-in database unpacks into Java's temporary folder.
+    JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=${TMPDIR:-/tmp}" nohup "$VENV/bin/anvil-app-server" \
       --config-file "$RUN/anvil.conf.yaml" \
       --app "$RUN/$PKG" \
       --data-dir "$RUN/data" \

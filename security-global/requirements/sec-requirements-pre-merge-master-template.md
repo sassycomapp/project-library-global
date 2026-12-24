@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-pre-merge-master-template"
 doc-id: "mb-5b61d0dc"
-updated: "2026-12-16"
+updated: "2026-12-24"
 ---
 # Requirement — Before a Release into master_template
 
@@ -11,17 +11,17 @@ A release pushed into `master_template` (Step 42) is built into the release imag
 
 ## Security Requirement
 
-Before a release is pushed into `master_template`, all of the following are explicitly true:
+Items 1 to 3 are explicitly true before a release is pushed into `master_template`; items 4 and 5 are true before Mgmt's Release action moves any client instance:
 
 1. Every new or modified server function meets [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) in full.
 2. Every new Data Table meets [[[default:security-global/requirements/sec-requirements-data-table-creation]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md) in full.
-3. Every open Sentinel finding (`triage_findings`) tied to this change has `triage_label = 'wontfix'` or `resolved_at IS NOT NULL` — the same real condition PDLF's own `build-verified` gate already enforces, per `[[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md).md` (PDLF).
-4. High-risk releases use the staged rollout described in [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) §3, not a direct full rollout.
+3. Every open Sentinel finding (`triage_findings`) tied to this change has `triage_label = 'wontfix'` or `resolved_at IS NOT NULL` — the same real condition PDLF's own `build-verified` gate already enforces, per [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) (PDLF).
+4. The release goes out by the staged rollout of [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) §3, as every release does.
 5. The whole test suite passes on the release image, and every ASVS Level 2 requirement and adopted Level 3 control has passing evidence (test RL-01).
 
 ## Approved Pattern
 
-Release only after items 1–5 are confirmed, in that order, not released first and verified after.
+Push only after items 1–3 are confirmed, and run Mgmt's Release action only after items 4 and 5, not released first and verified after.
 
 ## Prohibited Pattern
 
@@ -33,7 +33,7 @@ This document exists specifically because a release here is the single highest-c
 
 ## Verification Requirements
 
-Before any release into `master_template`, confirm items 1–5 directly, not from memory of having done them earlier.
+Before the push (items 1–3) and before Mgmt's Release action (items 4–5), confirm each item directly, not from memory of having done them earlier.
 
 ## Authoritative Sources
 

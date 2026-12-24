@@ -1,7 +1,7 @@
 ---
 title: "sec-payment-gateway-trust-boundary"
 doc-id: "mb-2f89aff9"
-updated: "2026-12-16"
+updated: "2026-12-24"
 ---
 # Payment Gateway Trust Boundary
 
@@ -11,7 +11,7 @@ Stripe is an external, third-party cloud service this project depends on for rea
 
 ## Security Requirement
 
-Only publishable keys are ever stored client-accessible (`payment_config` table); secret keys are Vault-only, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md). SAQ A scope must be maintained — meaning card data itself is never handled or stored by this project's own code, only passed through the gateway's own hosted checkout/API flow.
+Only the publishable key may reach the browser (held in `payment_config`, sent by a server function); secret keys are Vault-only, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md). SAQ A scope must be maintained — meaning card data itself is never handled or stored by this project's own code, only passed through the gateway's own hosted checkout/API flow.
 
 ## Approved Pattern
 

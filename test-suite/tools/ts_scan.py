@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mybizz test suite: static and conformance scanner for an Anvil app folder.
 
-Runs the automatic checks of the test catalogue's ST tests (ST-02 to ST-14)
+Runs the automatic checks of the test catalogue's ST tests (ST-02 to ST-15)
 over one Anvil app folder and writes a JUnit XML report: one test case per
 check, named with the catalogue test it belongs to. A check fails when it finds a violation. A check that only flags
 lines for review is reported as a failure of type "review"; it passes once the
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import json
 import os
 import re
 import subprocess
@@ -63,8 +64,11 @@ class Result:
 
 DEFAULT_CONFIG = {
     "role": "app1",
-    "access_decorators": ["require_role"],
-    "rate_limit_markers": ["rate_limited"],
+    "access_decorators": ["require_role", "require_permission"],
+    "rate_limit_markers": ["require_role", "require_permission", "check_rate"],
+    "access_matrix": "",
+    "screens_english_only": False,
+    "app2_app_id": "",
     "public_functions": [],
     "public_endpoints": [],
     "webhook_paths": [],
@@ -80,10 +84,9 @@ DEFAULT_CONFIG = {
     "theme_app_id": "UGGJBAZUZ74XZ7VU",
     "theme_package": "m3",
     "component_inventory": "",
-    "max_remember_me_days": 7,
-    "max_mfa_timeout_days": 7,
+    "max_mfa_timeout_days": 0,
     "allow_embedding": False,
-    "allow_signup": None,
+    "allow_signup": False,
 }
 
 SECRET_PATTERNS = [
@@ -200,7 +203,8 @@ def load_yaml(path: Path):
         return None
 
 
-VISIBLE_TEXT_PROPS = ("text", "placeholder", "tooltip", "title", "label", "content")
+VISIBLE_TEXT_PROPS = ("text", "placeholder", "tooltip", "title", "label", "content", "subtitle", "headline",
+                      "supporting_text", "overline", "trailing_text", "navigation_label", "items")
 PHRASE_KEY_RE = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+")
 T_CALL_RE = re.compile(r"\bt(?:_plural)?\(\s*[\"']([a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+)[\"']")
 PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z_][a-zA-Z0-9_]*)\}")
@@ -219,6 +223,22 @@ def phrase_dict(path: Path):
             except ValueError:
                 return None
     return None
+
+
+def visible_texts(prop: str, value) -> list[str]:
+    """The visible strings of one Designer property; items holds one label per entry or line."""
+    if not isinstance(value, str) or not value.strip():
+        return []
+    if prop != "items":
+        return [value.strip()]
+    if value.strip().startswith("["):
+        try:
+            entries = json.loads(value)
+        except ValueError:
+            return [value.strip()]
+        entries = [e[0] if isinstance(e, list) and e else e for e in entries]
+        return [e.strip() for e in entries if isinstance(e, str) and e.strip()]
+    return [line.strip() for line in value.splitlines() if line.strip()]
 
 
 def placeholders(text) -> set:
@@ -373,7 +393,34 @@ class Scanner:
                 path = endpoint_path(fn)
                 if path not in allowed_paths and not (names & access):
                     r.findings.append(Finding(rel(self.app, p), fn.lineno, f"HTTP endpoint '{path or fn.name}' is not a listed webhook, management or public endpoint"))
+        self.matrix_roles(r)
         self.add(r)
+
+    def matrix_roles(self, r):
+        """The roles of each require_role decorator equal the access matrix."""
+        guarded = []
+        for p, fn, k in self.server_functions():
+            for d in fn.decorator_list:
+                if k == "callable" and isinstance(d, ast.Call) and dotted(d).split(".")[-1] == "require_role":
+                    roles = {a.value for a in d.args if isinstance(a, ast.Constant)}
+                    guarded.append((p, fn, roles))
+        if not guarded:
+            return
+        name = self.cfg.get("access_matrix") or ""
+        matrix = load_yaml(self.app / name) if name and (self.app / name).is_file() else None
+        if not matrix:
+            r.findings.append(Finding("tests/ts-config.yaml", 0, "access_matrix does not name a readable matrix; roles not compared"))
+            return
+        listed = matrix.get("server_functions") or {}
+        for p, fn, roles in guarded:
+            if fn.name not in listed:
+                r.findings.append(Finding(rel(self.app, p), fn.lineno, f"'{fn.name}' is not in the access matrix"))
+                continue
+            scope = listed[fn.name].get("scope") or {}
+            want = {role.lower() for role, s in scope.items() if s != "none" and role != "SignedOut"}
+            if roles != want:
+                r.findings.append(Finding(rel(self.app, p), fn.lineno,
+                                          f"'{fn.name}' allows {sorted(roles)}; the access matrix says {sorted(want)}"))
 
     def st05(self):
         r = Result("ST-03", "Only the vault service reads Anvil Secrets")
@@ -389,6 +436,12 @@ class Scanner:
                 r.findings.append(Finding(rel(self.app, p), line, "anvil.secrets.get_secret called outside the vault-service module"))
         if len(calls) > 1:
             r.findings.append(Finding("(app)", 0, f"{len(calls)} call sites; exactly one is allowed"))
+        for p, t in self.trees.items():
+            if t is None or self.is_module(p, "vault_module"):
+                continue
+            for node in ast.walk(t):
+                if isinstance(node, ast.Call) and dotted(node).endswith(("secrets.encrypt_with_key", "secrets.decrypt_with_key")):
+                    r.findings.append(Finding(rel(self.app, p), node.lineno, f"{dotted(node)} called outside the vault-service module"))
         r.note = f"{len(calls)} call site(s)"
         self.add(r)
 
@@ -457,23 +510,26 @@ class Scanner:
                     elif all(isinstance(s, ast.Pass) for s in node.body):
                         r.findings.append(Finding(rel(self.app, p), node.lineno, "handler that only passes"))
             for fn in functions(t):
-                if re.search(r"save", fn.name, re.I):
-                    self.guard_order(p, fn, r)
+                self.guard_order(p, fn, r)
         self.add(r)
 
     def guard_order(self, p, fn, r):
-        """In a save function, AssertionError must be re-raised before any broad handler."""
+        """AssertionError (the Vault guard) must be re-raised before any broad handler."""
         for node in ast.walk(fn):
             if not isinstance(node, ast.Try):
                 continue
             types = [dotted(h.type) if h.type is not None else "" for h in node.handlers]
-            if "AssertionError" not in types:
-                continue
-            idx = types.index("AssertionError")
             broad = [i for i, ty in enumerate(types) if ty in ("Exception", "BaseException", "")]
-            if broad and min(broad) < idx:
+            if not broad:
+                continue
+            if "AssertionError" in types:
+                if min(broad) < types.index("AssertionError"):
+                    r.findings.append(Finding(rel(self.app, p), node.lineno,
+                                              f"'{fn.name}': a broad handler comes before AssertionError"))
+            elif any(isinstance(n, ast.Assert) for s in node.body for n in ast.walk(s)) and any(
+                    not any(isinstance(s, ast.Raise) for s in node.handlers[i].body) for i in broad):
                 r.findings.append(Finding(rel(self.app, p), node.lineno,
-                                          f"'{fn.name}': a broad handler comes before AssertionError"))
+                                          f"'{fn.name}': a broad handler can swallow the guard's AssertionError"))
 
     def st12(self):
         r = Result("ST-05", "Errors reach the client only as plain messages")
@@ -486,6 +542,8 @@ class Scanner:
                     for sub in ast.walk(node.value):
                         if isinstance(sub, ast.Call) and dotted(sub) in ("str", "repr") and sub.args \
                                 and isinstance(sub.args[0], ast.Name) and sub.args[0].id in exc_names:
+                            r.findings.append(Finding(rel(self.app, p), node.lineno, f"'{fn.name}' returns an exception's text"))
+                        if isinstance(sub, ast.FormattedValue) and isinstance(sub.value, ast.Name) and sub.value.id in exc_names:
                             r.findings.append(Finding(rel(self.app, p), node.lineno, f"'{fn.name}' returns an exception's text"))
                         if isinstance(sub, ast.Call) and dotted(sub).startswith("traceback."):
                             r.findings.append(Finding(rel(self.app, p), node.lineno, f"'{fn.name}' returns a traceback"))
@@ -557,13 +615,16 @@ class Scanner:
         if not any((self.app / n).exists() for n in ("README.md", "readme.md", "README")):
             r.findings.append(Finding("(app)", 0, "README missing"))
         deps = [d.get("resolution_hints", {}).get("app_id", "") for d in self.anvil.get("dependencies", []) or []]
-        if not deps:
+        app2 = self.cfg.get("app2_app_id")
+        if not deps or (app2 and app2 not in deps):
             r.findings.append(Finding("anvil.yaml", 0, "no dependency on App 2"))
         self.add(r)
 
     def st18(self):
         r = Result("ST-10", "Only approved dependency apps are used")
         approved = set(self.cfg["approved_dependencies"])
+        if self.cfg["role"] in ("app3", "client_instance") and self.cfg.get("app2_app_id"):
+            approved.add(self.cfg["app2_app_id"])
         for d in self.anvil.get("dependencies", []) or []:
             hints = d.get("resolution_hints", {}) or {}
             app_id = hints.get("app_id", "")
@@ -571,6 +632,11 @@ class Scanner:
                 r.findings.append(Finding("anvil.yaml", 0, f"dependency {hints.get('name', '?')} ({app_id}) is not approved"))
             if EXTRAS_HINT.search(str(hints)):
                 r.findings.append(Finding("anvil.yaml", 0, "Anvil Extras dependency"))
+        requirements = self.app / "server_code" / "requirements.txt"
+        if requirements.exists():
+            for i, line in code_lines(requirements):
+                if line.strip() and "==" not in line:
+                    r.findings.append(Finding(rel(self.app, requirements), i, f"package not pinned: {line.strip()[:40]}"))
         self.add(r)
 
     def st23(self):
@@ -652,7 +718,7 @@ class Scanner:
             if k != "endpoint" or endpoint_path(fn) not in hooks:
                 continue
             calls = [(n.lineno, dotted(n)) for n in ast.walk(fn) if isinstance(n, ast.Call)]
-            verify = [ln for ln, name in calls if "verify" in name.lower() or "signature" in name.lower()]
+            verify = [ln for ln, name in calls if "verify" in name.lower() or "signature" in name.lower() or name.endswith("Webhook.construct_event")]
             launch = [ln for ln, name in calls if name.endswith("launch_background_task")]
             if not verify:
                 r.findings.append(Finding(rel(self.app, p), fn.lineno, f"'{fn.name}' does not verify a signature"))
@@ -682,6 +748,9 @@ class Scanner:
         markers = set(self.cfg["rate_limit_markers"])
         for p, fn, k in self.server_functions():
             if k not in ("callable", "endpoint"):
+                continue
+            # A webhook or management endpoint has checked its caller's signature or token (f-009).
+            if k == "endpoint" and endpoint_path(fn) in set(self.cfg["webhook_paths"]) | set(self.cfg["management_paths"]):
                 continue
             names = {n.split(".")[-1] for n in decorator_names(fn)}
             called = {dotted(c).split(".")[-1] for c in ast.walk(fn) if isinstance(c, ast.Call)}
@@ -751,10 +820,11 @@ class Scanner:
             if t is None:
                 continue
             for node in ast.walk(t):
-                if isinstance(node, ast.Assign) and isinstance(node.value, ast.Call) and dotted(node.value).startswith("random."):
+                if isinstance(node, ast.Assign) and any(
+                        isinstance(c, ast.Call) and dotted(c).startswith("random.") for c in ast.walk(node.value)):
                     targets = " ".join(ast.unparse(tg) for tg in node.targets)
                     if SENSITIVE_RANDOM_RE.search(targets):
-                        r.findings.append(Finding(rel(self.app, p), node.lineno, f"{targets} made with {dotted(node.value)}"))
+                        r.findings.append(Finding(rel(self.app, p), node.lineno, f"{targets} made with random"))
         self.add(r)
 
     def st41(self):
@@ -776,14 +846,12 @@ class Scanner:
             need(users.get("require_secure_passwords") is True, "require_secure_passwords is not on")
             need(users.get("require_mfa") is True, "require_mfa (Require 2-factor authentication) is not on")
             need(users.get("confirm_email") is True, "confirm_email is not on")
-            if users.get("allow_remember_me"):
-                need((users.get("remember_me_days") or 0) <= self.cfg["max_remember_me_days"],
-                     f"remember_me_days is over {self.cfg['max_remember_me_days']}")
+            need(not users.get("allow_remember_me"), "remember-me is on")
             need((users.get("mfa_timeout_days") or 0) <= self.cfg["max_mfa_timeout_days"],
                  f"mfa_timeout_days is over {self.cfg['max_mfa_timeout_days']}")
             if self.cfg["allow_signup"] is not None:
                 need(bool(users.get("allow_signup")) == bool(self.cfg["allow_signup"]),
-                     "allow_signup differs from the access matrix")
+                     "allow_signup differs from the approved setting")
         need_embed = bool(self.anvil.get("allow_embedding")) == bool(self.cfg["allow_embedding"])
         if not need_embed:
             r.findings.append(Finding("anvil.yaml", 0, "allow_embedding differs from the approved setting"))
@@ -830,12 +898,24 @@ class Scanner:
         for cname, ctype in cols.items():
             if not cname:
                 continue
-            if TENANT_RE.search(cname) or cname.lower() == "client_id":
+            if TENANT_RE.search(cname) or (cname.lower() == "client_id" and "clients" not in self.tables()):
                 r["DD-06"].findings.append(Finding("anvil.yaml", 0, f"column '{name}.{cname}'"))
             if name not in ("vault", "users") and SECRET_COLUMN_RE.search(cname):
                 r["DD-08"].findings.append(Finding("anvil.yaml", 0, f"column '{name}.{cname}' ({ctype})"))
             if TIME_NAME_RE.search(cname) and ctype not in ("datetime", "date"):
                 r["DD-15"].findings.append(Finding("anvil.yaml", 0, f"column '{name}.{cname}' is {ctype}"))
+
+    def st_ledger(self):
+        r = Result("ST-15", "Financial tables depend on nothing above them")
+        common = {"exchange_rates", "invoice", "invoice_items", "credit_notes", "credit_note_items",
+                  "payments", "webhook_log", "financial_audit_log"}
+        trade = {"bookings", "group_sessions", "sales_orders", "order_items", "work_orders", "packages",
+                 "customer_packages", "carts", "cart_items", "gift_cards"}
+        for name, t in self.tables().items():
+            for c in (t.get("columns", []) or []) if name in common else []:
+                if c.get("target") in trade:
+                    r.findings.append(Finding("anvil.yaml", 0, f"'{name}.{c.get('name')}' links to '{c.get('target')}'"))
+        self.add(r)
 
     # -- UI scans (forms are HTML templates: spec-ui-standards, mo-ui-production)
     def theme_component(self, ty: str):
@@ -987,7 +1067,7 @@ class Scanner:
                 if (used & loopvars) - bound:
                     r26.findings.append(Finding(rel(self.app, p), sub.lineno,
                                                 "lambda uses a loop variable without binding it"))
-            if isinstance(sub, ast.Call) and dotted(sub).endswith("server.call"):
+            if isinstance(sub, ast.Call) and dotted(sub).endswith(("server.call", "server.call_s")):
                 r29.findings.append(Finding(rel(self.app, p), sub.lineno, "anvil.server.call inside a loop"))
 
     def ui_client(self, r26, r27, r29):
@@ -1022,12 +1102,12 @@ class Scanner:
     def st_translation(self):
         r = Result("ST-14", "Every visible text is a phrase key that exists in every language")
         tdir = self.app / "client_code" / "shared" / "translations"
-        if not tdir.exists():
-            r.skipped = "no client_code/shared/translations module"
+        if not tdir.exists() and not self.forms:
+            r.skipped = "no forms and no client_code/shared/translations module"
             self.add(r)
             return
         langs = {}
-        for f in sorted(tdir.glob("*.py")):
+        for f in sorted(tdir.glob("*.py")) if tdir.exists() else []:
             if f.stem in ("__init__", "formats", "glossary"):
                 continue
             phrases = phrase_dict(f)
@@ -1037,25 +1117,25 @@ class Scanner:
             langs[f.stem] = phrases
         if "en" not in langs:
             r.findings.append(Finding(rel(self.app, tdir), 0, "en.py is missing"))
-            self.add(r)
-            return
-        en = langs["en"]
+        en = langs.get("en", {})
         used = {}
         for f in self.forms:
             form = self.html.get(f)
             for c in (form.components if form else []):
                 for prop in VISIBLE_TEXT_PROPS:
-                    v = c.props.get(prop)
-                    if isinstance(v, str) and v.strip():
-                        if PHRASE_KEY_RE.fullmatch(v.strip()):
-                            used.setdefault(v.strip(), f"{rel(self.app, f)}:{c.line}")
+                    for v in visible_texts(prop, c.props.get(prop)):
+                        if PHRASE_KEY_RE.fullmatch(v):
+                            used.setdefault(v, f"{rel(self.app, f)}:{c.line}")
                         else:
                             r.findings.append(Finding(rel(self.app, f), c.line,
-                                f"{c.name or 'component'}.{prop} holds words, not a phrase key: {v.strip()[:40]!r}"))
+                                f"{c.name or 'component'}.{prop} holds words, not a phrase key: {v[:40]!r}"))
+        server_keys = set()
         for p in self.client + self.server:
             text = p.read_text(encoding="utf-8", errors="replace")
             for i, line in enumerate(text.splitlines(), 1):
                 for m in T_CALL_RE.finditer(line):
+                    if p in self.server:
+                        server_keys.add(m.group(1))
                     used.setdefault(m.group(1), f"{rel(self.app, p)}:{i}")
         for key, where in sorted(used.items()):
             if key not in en:
@@ -1065,7 +1145,8 @@ class Scanner:
                 continue
             for key, text in en.items():
                 if key not in phrases:
-                    r.findings.append(Finding(f"{lang}.py", 0, f"missing key {key!r}"))
+                    if not self.cfg.get("screens_english_only") or key in server_keys:
+                        r.findings.append(Finding(f"{lang}.py", 0, f"missing key {key!r}"))
                     continue
                 other = phrases[key]
                 if isinstance(text, dict) != isinstance(other, dict) or \
@@ -1080,7 +1161,7 @@ class Scanner:
         for check in (self.st02, self.st05, self.st06_07, self.st08, self.st09, self.st10, self.st12,
                       self.st13, self.st14, self.st15, self.st16, self.st18, self.st23, self.st24,
                       self.st25, self.st26, self.st28, self.st09_webhooks, self.st29, self.st30, self.st31, self.st34,
-                      self.st35, self.st37, self.st39, self.st41, self.dd_scans, self.ui_scans,
+                      self.st35, self.st37, self.st39, self.st41, self.dd_scans, self.st_ledger, self.ui_scans,
                       self.st_translation):
             try:
                 check()

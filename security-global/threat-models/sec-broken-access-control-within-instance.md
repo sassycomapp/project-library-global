@@ -1,7 +1,7 @@
 ---
 title: "sec-broken-access-control-within-instance"
 doc-id: "mb-c5a79f1e"
-updated: "2026-12-14"
+updated: "2026-12-24"
 ---
 # Threat Model — Broken Access Control Within a Client Instance
 
@@ -22,7 +22,7 @@ Every server function returning or modifying role-scoped data must derive the sc
 @require_role('staff')
 def get_my_bookings():
     user = anvil.users.get_user()
-    return app_tables.bookings.search(assigned_staff=user)
+    return app_tables.bookings.search(practitioner_id=user)
 ```
 
 Scope is derived from `anvil.users.get_user()`, server-side, not from any argument the client passed in.
@@ -33,12 +33,12 @@ Scope is derived from `anvil.users.get_user()`, server-side, not from any argume
 @anvil.server.callable
 @require_role('staff')
 def get_bookings(staff_id):
-    return app_tables.bookings.search(assigned_staff=staff_id)
+    return app_tables.bookings.search(practitioner_id=staff_id)
 ```
 
 `staff_id` is accepted directly from the client and used to filter data, with no check that it matches the requesting user's own identity. Any Staff-role user could pass another Staff member's ID and receive their bookings.
 
-**Exception:** this pattern is correct, not prohibited, for roles the RBAC table explicitly grants broader access — Owner (full access) and Manager (operational management across bookings/customers), per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §1. The prohibition applies to roles scoped to their own data only (Staff, Customer).
+**Exception:** this pattern is correct, not prohibited, for roles the RBAC table explicitly grants broader access — Owner (full access), Manager (day-to-day management) and Admin (bookings and customers), per [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) rule 3. The prohibition applies to roles scoped to their own data only (Staff, Customer).
 
 ## Implementation Guidance
 
@@ -52,12 +52,12 @@ For each RBAC-scoped Data Table: log in as User A (a role scoped to own-data-onl
 ## Authoritative Sources
 
 - [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) §1 — RBAC and Data Access
-- [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §1 — RBAC roles
+- [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) rule 3 — RBAC roles
 - [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) — confirms cross-client isolation is a separate, already-solved problem; this document does not duplicate that scope
 
 ## Known Exceptions
 
-Owner and Manager roles' broader access, per the RBAC table, is by design — not a violation of this document's rule.
+Owner, Manager and Admin roles' broader access, per the RBAC table, is by design — not a violation of this document's rule.
 
 ## Lessons Learned
 

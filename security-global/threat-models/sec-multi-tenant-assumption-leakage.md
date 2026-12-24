@@ -1,7 +1,7 @@
 ---
 title: "sec-multi-tenant-assumption-leakage"
 doc-id: "mb-e882c1c2"
-updated: "2026-12-14"
+updated: "2026-12-24"
 ---
 # Threat Model — Multi-Tenant Assumption Leakage
 
@@ -23,7 +23,7 @@ No code introduces a tenant discriminator column or tenant-filtered query of any
 app_tables.bookings.search(tenant_id=current_tenant)  # this pattern should never exist
 ```
 
-Any query, column, or check referencing a "tenant" concept — this architecture has none.
+Any query, column, or check referencing a data "tenant" concept — this architecture has none.
 
 ## Implementation Guidance
 
@@ -31,7 +31,7 @@ If an AI agent's proposed implementation includes any tenant-style filtering, th
 
 ## Verification Requirements
 
-Grep the codebase for `tenant`, `tenant_id`, or similar terms; confirm zero real matches outside comments explicitly explaining why the pattern is prohibited.
+Grep the client applications for `tenant`, `tenant_id` or similar terms; confirm the only matches are comments and Amazon SES's per-client sending tenant (f-018).
 
 ## Authoritative Sources
 

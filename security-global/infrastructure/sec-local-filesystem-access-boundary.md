@@ -1,7 +1,7 @@
 ---
 title: "sec-local-filesystem-access-boundary"
 doc-id: "mb-7ba3ee3f"
-updated: "2026-10-23"
+updated: "2026-12-24"
 ---
 # Local Filesystem Access Boundary
 
@@ -11,7 +11,7 @@ This environment spans two real, distinct filesystems — WSL's native Linux fil
 
 ## Security Requirement
 
-Through OpenCode's native permission system, `external_directory` scoping is correctly configured and verified, not assumed, for every project.
+For every project, Claude Code's workspace permission rules and sandbox, and OpenCode's `external_directory` scoping, are correctly configured and verified, not assumed.
 
 ## Approved Pattern
 

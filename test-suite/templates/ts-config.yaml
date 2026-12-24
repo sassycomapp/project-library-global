@@ -6,14 +6,19 @@
 role: app1
 
 # Decorators that apply the access rule to a server function (ST-02).
-access_decorators: [require_role]
+access_decorators: [require_role, require_permission]
 
 # Decorators or calls that apply the rate limit (ST-02).
-rate_limit_markers: [rate_limited]
+rate_limit_markers: [require_role, require_permission, check_rate]
 
 # Server functions that are intentionally public, each with its reason in the
 # access matrix (ST-02).
 public_functions: []
+
+# The access matrix the decorators' roles are compared with (ST-02), as a path
+# from the app folder, for example
+# ../mb-3-cs-project-library/docs-local/design/app1/access-matrix.yaml
+access_matrix: ""
 
 # HTTP endpoint paths (ST-02).
 public_endpoints: []
@@ -29,8 +34,9 @@ outbound_module: ""     # the only caller of third-party services (ST-09)
 pure_modules: []
 
 # Anvil dependency apps by app id (ST-10): m3-custom-theme and routing;
-# for App 3 and client instances, App 2 as well.
+# for App 3 and client instances, App 2 as well (app2_app_id).
 approved_dependencies: ["UGGJBAZUZ74XZ7VU", "3PIDO5P3H4VPEMPL"]
+app2_app_id: ""
 
 # Core tables that carry the metadata column (ST-07).
 core_tables: []
@@ -48,10 +54,18 @@ theme_package: m3
 
 # Anvil standard components forms may use (ST-11): only those the theme has no
 # component for (spec-ui-standards section 3).
-approved_components: [ColumnPanel, FlowPanel, LinearPanel, RepeatingPanel, DataGrid, DataRowPanel, GridPanel, Image, Spacer, Timer, Plot]
+approved_components: [ColumnPanel, FlowPanel, LinearPanel, RepeatingPanel, DataGrid, DataRowPanel, GridPanel, Image, Spacer, Timer, Plot, RichText]
 
-# Users service and app settings (ST-12); RS-16 sets the two periods.
-max_remember_me_days: 7
-max_mfa_timeout_days: 7
+# Users service and app settings (ST-12), as f-001 specification 1.1 sets them.
+max_mfa_timeout_days: 0
 allow_embedding: false
-allow_signup: null      # true or false, as the access matrix decides
+allow_signup: false
+
+# True for mb-5-mgmt only: its screens are in English; its emails are not (ST-14).
+screens_english_only: false
+
+# GitHub sources for the local runtime's dependency checkouts (ts_local.sh
+# clones each dependency at the tag or branch declared in anvil.yaml).
+dependency_sources:
+  "UGGJBAZUZ74XZ7VU": "https://github.com/sassycomapp/m3-custom-theme.git"
+  "3PIDO5P3H4VPEMPL": "https://github.com/anvil-works/routing.git"

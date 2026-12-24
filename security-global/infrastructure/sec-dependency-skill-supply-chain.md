@@ -1,7 +1,7 @@
 ---
 title: "sec-dependency-skill-supply-chain"
 doc-id: "mb-579a1ec8"
-updated: "2026-12-14"
+updated: "2026-12-24"
 ---
 # Dependency and Skill Supply Chain
 
@@ -23,7 +23,7 @@ Installing a skill or package because it appears to solve an immediate problem, 
 
 ## Implementation Guidance
 
-`/cso`'s own daily/monthly audit modes already cover dependency supply-chain scanning at the codebase level, per the Sentinel plan Section 3 — this document's requirement applies specifically to the decision point of adopting something new, before `/cso` would ever see it running in production.
+`/cso`'s own daily/monthly audit modes already cover dependency supply-chain scanning at the codebase level — this document's requirement applies specifically to the decision point of adopting something new, before `/cso` would ever see it running in production.
 
 ## Verification Requirements
 

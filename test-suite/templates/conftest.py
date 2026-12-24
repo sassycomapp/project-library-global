@@ -31,6 +31,7 @@ from __future__ import annotations
 import importlib.util
 import multiprocessing as mp
 import os
+import subprocess
 import sys
 import uuid
 from pathlib import Path
@@ -105,8 +106,22 @@ def make_test_user(role: str) -> dict:
     anvil.server.call("anvil.private.users.signup_with_email", email, password,
                       mfa_method=enrol["mfa_method"])
     user = app_tables.users.get(email=email)
-    user.update(enabled=True, confirmed_email=True, **{ROLE_COLUMN: role})
+    values = {"enabled": True, "confirmed_email": True, ROLE_COLUMN: role.lower()}
+    if any(column["name"] == "account_status" for column in app_tables.users.list_columns()):
+        values["account_status"] = "active"
+    user.update(**values)
     return {"email": email, "password": password, "totp_secret": enrol["secret"]}
+
+
+def leave_only_fido2(email: str) -> None:
+    """f-001 rule 11: an Owner with any other kind of second factor enrolled is
+    refused every Owner-only function. Runs in its own process, so the signed-in
+    client connection stays open."""
+    code = ("import os, sys, anvil.server\n"
+            "from anvil.tables import app_tables\n"
+            "anvil.server.connect(os.environ['ANVIL_UPLINK_KEY'], url=sys.argv[2], quiet=True)\n"
+            "app_tables.users.get(email=sys.argv[1])['mfa'] = [{'type': 'fido'}]\n")
+    subprocess.run([sys.executable, "-c", code, email, UPLINK_URL], check=True, timeout=60)
 
 
 def remove_test_users():
@@ -140,6 +155,8 @@ def client_as():
         import anvil.users
         mfa = {"type": "totp", "code": pyotp.TOTP(user["totp_secret"]).now()} if second_factor else None
         anvil.users.login_with_email(user["email"], user["password"], mfa=mfa)
+        if role.lower() == "owner":
+            leave_only_fido2(user["email"])
         return conn
     yield sign_in
     remove_test_users()

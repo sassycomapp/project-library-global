@@ -1,7 +1,7 @@
 ---
 title: "sec-secret-exposure-response"
 doc-id: "mb-fca7e1e5"
-updated: "2026-12-16"
+updated: "2026-12-24"
 ---
 # Secret Exposure Response
 
@@ -13,7 +13,7 @@ A secret that was correctly stored in the Vault is exposed through a different c
 
 ## Security Requirement
 
-No code path may log, print, or include a Vault secret in any output — error message, log line, or API response — under any circumstance, including exception handling. This extends the existing masking rule in [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §2 to cover error paths specifically, which that document does not explicitly address.
+No code path may log, print, or include a Vault secret in any output — error message, log line, or API response — under any circumstance, including exception handling. This extends the existing masking rule in [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1.8 and its section 2 rule to every error path.
 
 ## Approved Pattern
 
@@ -21,7 +21,8 @@ No code path may log, print, or include a Vault secret in any output — error m
 try:
     result = gateway.charge(secret=get_vault_secret('stripe_secret_key_live'))
 except GatewayError as e:
-    anvil.server.log(f"Gateway charge failed: {e.code}")  # error code only, never the secret
+    app_tables.error_log.add_row(function_name='charge', error_type='GatewayError', error_message=str(e.code),
+                                 severity='error', timestamp=datetime.now(), created_at=datetime.now())  # code only, never the secret
     raise
 ```
 
@@ -31,7 +32,7 @@ except GatewayError as e:
 try:
     result = gateway.charge(secret=get_vault_secret('stripe_secret_key_live'))
 except Exception as e:
-    anvil.server.log(f"Charge failed: {e}")  # e may include the request, secret included
+    print(f"Charge failed: {e}")  # e may include the request, secret included
 ```
 
 A broad exception handler logging the full exception object, which may include the secret if it was part of the failed request.
@@ -49,7 +50,7 @@ A broad exception handler logging the full exception object, which may include t
 
 ## Authoritative Sources
 
-- [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §2 — secret enforcement and masking (storage-side; this document covers the exposure-response gap it doesn't address)
+- [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1.8 and §2 — masking and error logging; this document adds the response to an exposure
 
 ## Known Exceptions
 

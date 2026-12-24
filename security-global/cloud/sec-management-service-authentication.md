@@ -1,7 +1,7 @@
 ---
 title: "sec-management-service-authentication"
 doc-id: "mb-620f1f5e"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Management Service Authentication
 
@@ -11,7 +11,7 @@ updated: "2026-12-22"
 
 ## Security Requirement
 
-Per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §2: a unique bearer token per client instance, stored in Mgmt's Vault (`mb-5-mgmt-f-002-a`), validated server-side on every management endpoint call, with invalid tokens rejected at HTTP 403.
+Per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §2: a unique bearer token per client instance, stored in Mgmt's Vault (`mb-5-mgmt-f-002-a`), validated server-side on every management endpoint call, with invalid tokens rejected at HTTP 401.
 
 ## Approved Pattern
 
@@ -23,11 +23,11 @@ A shared token across multiple client instances, or a management endpoint that t
 
 ## Implementation Guidance
 
-Token rotation is manual in V1, via re-provisioning, per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §2. This is a real, current limitation, not an oversight — confirm any suspected compromise triggers manual rotation promptly, since no automated rotation exists to fall back on.
+Mgmt replaces each client's management token once a year, and at once for a client whose credential is exposed (`mb-5-mgmt` f-071 specification 1.7), per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §2. A suspected compromise of a token is handled that way, not left to the yearly replacement.
 
 ## Verification Requirements
 
-Attempt a management endpoint call with an invalid or missing token; confirm HTTP 403 and no state change. Confirm one client's token cannot be used to act on a different client's instance.
+Attempt a management endpoint call with an invalid or missing token; confirm HTTP 401 and no state change. Confirm one client's token cannot be used to act on a different client's instance.
 
 ## Authoritative Sources
 

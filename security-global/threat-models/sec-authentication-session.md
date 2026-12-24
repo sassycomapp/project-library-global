@@ -1,7 +1,7 @@
 ---
 title: "sec-authentication-session"
 doc-id: "mb-e628fe60"
-updated: "2026-12-17"
+updated: "2026-12-24"
 ---
 # Threat Model — Authentication and Session Threats
 
@@ -17,14 +17,13 @@ Real, existing numeric standards already apply and are binding, per f-001 ([[[de
 
 ```python
 @anvil.server.callable
+@require_role('customer')
 def get_my_invoices():
     user = anvil.users.get_user()
-    if user is None:
-        raise anvil.server.PermissionDenied()
-    return app_tables.invoices.search(customer=user)
+    return app_tables.invoice.search(contact_id=user['contact_id'])
 ```
 
-Session validity checked server-side, every call, via `anvil.users.get_user()` — not cached or assumed from a prior check.
+Session validity checked server-side, every call, by f-001's decorator — not cached or assumed from a prior check.
 
 ## Prohibited Pattern
 
@@ -32,7 +31,7 @@ Session validity checked server-side, every call, via `anvil.users.get_user()` �
 @anvil.server.callable
 def get_my_invoices(is_logged_in, customer_id):  # trusts client-asserted state
     if is_logged_in:
-        return app_tables.invoices.search(customer=customer_id)
+        return app_tables.invoice.search(contact_id=customer_id)
 ```
 
 Trusting a client-supplied flag or identifier for authentication state, instead of checking the real, server-side session.
@@ -41,7 +40,7 @@ Trusting a client-supplied flag or identifier for authentication state, instead 
 
 - Never accept a boolean or identifier from the client as proof of authentication.
 - Password reset and login-failure messages must not reveal whether a given email address has an account — use identical wording for "wrong password" and "no such account."
-- Session timeout (30 minutes) is enforced by Anvil's own session mechanism; confirm this has not been overridden or extended anywhere in code.
+- The 30-minute idle limit and `sessions_valid_after` are enforced by f-001's decorator (f-001 specification 1.5), not by Anvil; confirm every callable carries it.
 
 ## Verification Requirements
 

@@ -1,7 +1,7 @@
 ---
 title: "sec-privilege-escalation"
 doc-id: "mb-a824bb8a"
-updated: "2026-12-14"
+updated: "2026-12-24"
 ---
 # Threat Model — Privilege Escalation
 
@@ -13,7 +13,7 @@ A server function's role check is written to require "any logged-in user" or a b
 
 ## Security Requirement
 
-Every server function's role decorator matches the specific role(s) intended, per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §1's role table — never a broader check "for convenience" during development that's left in place.
+Every server function's role decorator matches the specific role(s) intended, per [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) rule 3 — never a broader check "for convenience" during development that's left in place.
 
 ## Approved Pattern
 
@@ -39,7 +39,7 @@ A role check broader than the RBAC table actually specifies for this action.
 
 ## Implementation Guidance
 
-When a role check is written, cross-reference it directly against [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §1's role table for the specific action — never assume "logged in" is sufficient for anything beyond a role's own self-scoped data.
+When a role check is written, cross-reference it directly against [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) rule 3 for the specific action — never assume "logged in" is sufficient for anything beyond a role's own self-scoped data.
 
 ## Verification Requirements
 
@@ -47,7 +47,7 @@ Log in as each lower-privileged role in turn; attempt every higher-privileged ac
 
 ## Authoritative Sources
 
-- [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) §1 — RBAC roles
+- [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) rule 3 — RBAC roles
 
 ## Known Exceptions
 

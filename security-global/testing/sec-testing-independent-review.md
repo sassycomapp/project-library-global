@@ -1,7 +1,7 @@
 ---
 title: "sec-testing-independent-review"
 doc-id: "mb-be081259"
-updated: "2026-10-22"
+updated: "2026-12-24"
 ---
 # Independent Security Review
 
@@ -35,7 +35,7 @@ For security-relevant changes, confirm that `code-review`, `/cso --diff` and Sen
 
 ## Known Exceptions
 
-Low-risk changes, per Sentinel's own step-intensity table (Section 9), may not warrant this — the requirement scales with the same intensity already defined there.
+Low-risk changes, per Sentinel's own step-intensity table (`mb-sentinel-review` Section 1), may not warrant this — the requirement scales with the same intensity already defined there.
 
 ## Lessons Learned
 

@@ -1,7 +1,7 @@
 ---
 title: "sec-insecure-direct-object-reference"
 doc-id: "mb-841c6c1f"
-updated: "2026-12-14"
+updated: "2026-12-24"
 ---
 # Threat Model — Insecure Direct Object Reference
 
@@ -19,12 +19,13 @@ Any server function that retrieves a specific object by ID (not a search/list) v
 
 ```python
 @anvil.server.callable
+@require_role('owner', 'manager', 'customer')
 def get_invoice_pdf(invoice_id):
     user = anvil.users.get_user()
-    invoice = app_tables.invoices.get(id=invoice_id)
-    if invoice['customer'] != user and user['role'] not in ('owner', 'manager'):
+    invoice = app_tables.invoice.get(invoice_id=invoice_id)
+    if invoice['contact_id'] != user['contact_id'] and user['role'] not in ('owner', 'manager'):
         raise anvil.server.PermissionDenied()
-    return get_private_r2_object(invoice['pdf_r2_key'])
+    return r2_service.get(invoice['pdf_r2_key'])
 ```
 
 The same check applies to `einvoice_xml_r2_key` and to credit note documents. No public R2 URL and no `BlobMedia` column holds these documents.
@@ -34,7 +35,7 @@ The same check applies to `einvoice_xml_r2_key` and to credit note documents. No
 ```python
 @anvil.server.callable
 def get_invoice_pdf(invoice_id):
-    return get_private_r2_object(app_tables.invoices.get(id=invoice_id)['pdf_r2_key'])
+    return r2_service.get(app_tables.invoice.get(invoice_id=invoice_id)['pdf_r2_key'])
 ```
 
 Retrieving by ID with no ownership check — any authenticated user supplying any valid ID receives that document.

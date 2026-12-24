@@ -1,7 +1,7 @@
 ---
 title: "sec-injection-unsafe-input"
 doc-id: "mb-76e341f6"
-updated: "2026-12-14"
+updated: "2026-12-24"
 ---
 # Threat Model — Injection and Unsafe Input
 
@@ -16,7 +16,7 @@ All Data Table access goes through Anvil's own Data Tables API, per [[[default:s
 ## Approved Pattern
 
 ```python
-app_tables.bookings.search(customer_name=q.text)  # Anvil Data Tables API — parameterized by design
+app_tables.contacts.search(first_name=user_input)  # Anvil Data Tables API — parameterized by design
 ```
 
 ## Prohibited Pattern

@@ -1,7 +1,7 @@
 ---
 title: "sec-backup-recovery-integrity"
 doc-id: "mb-4189f46c"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Backup and Recovery Integrity
 
@@ -21,7 +21,7 @@ Real deletion, real reconstruction attempt, real verification the reconstructed 
 
 Treating "a backup process exists" as equivalent to "recovery is proven." An unexercised backup is an unverified claim, not a guarantee.
 
-Keeping backups that the keys Mybizz holds can delete or overwrite. An intruder with those keys could then destroy the backups along with the data.
+Keeping a client's nightly copies where the keys Mybizz holds can delete or overwrite them while they are retained under lock. An intruder with those keys could then destroy the backups along with the data.
 
 ## Implementation Guidance
 
@@ -33,7 +33,7 @@ Every component holding data that would be genuinely costly to lose (the PDLF le
 - **Locked copies:** the copies sit under `backups/` in the client's R2 bucket, and each copy is locked for its whole retention period: a daily copy (`backups/daily/`, the last 7 kept) for 7 days, and a weekly copy (`backups/weekly/`, the last 4 kept) for 28 days. No key, Mybizz's included, can delete or overwrite a copy while it is locked ([[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md)).
 - **Daily backup check:** Mgmt checks that each client's nightly copy arrived, with the right date and a plausible size.
 - **Monthly restore drill:** a scratch instance on the client's own server restores that client's latest nightly copy into a scratch database in Mybizz's database service, its row counts are compared with the copy's manifest, and the scratch instance and database are removed (`mb-5-mgmt` f-073).
-- **Rebuild:** Mgmt's **Rebuild** action is proven by restoring the test client instance in another region before the first paying client ([[[default:specifications-global/spec-deployment|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) section 10).
+- **Rebuild:** Mgmt's **Rebuild** action is proven by restoring the test client instance into a new database service before the first paying client ([[[default:specifications-global/spec-deployment|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) section 10).
 
 ## Verification Requirements
 

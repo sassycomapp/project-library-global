@@ -1,7 +1,7 @@
 ---
 title: "sec-ai-agent-secret-visibility"
 doc-id: "mb-a35bafbd"
-updated: "2026-12-14"
+updated: "2026-12-24"
 ---
 # AI Agent Secret Visibility
 
@@ -9,7 +9,7 @@ updated: "2026-12-14"
 
 ## Applicable Threat
 
-The AI agent building and maintaining this project reads files, runs commands, and debugs issues directly. Confirmed real, this session: `PGPASSWORD` was read directly from `.env` and used in a live PowerShell command. A real secret was, correctly and necessarily, made visible to the agent to accomplish a real task — this is not always avoidable, but it is a real exposure surface that needs its own explicit handling.
+The AI agent building and maintaining this project reads files, runs commands, and debugs issues directly. A real secret can become visible to the agent while it does a real task. This is not always avoidable, but it is a real exposure surface that needs its own explicit handling. The ledger password is never such a case: an agent never sets, reads or passes it.
 
 ## Security Requirement
 
@@ -17,7 +17,7 @@ When an agent must read or use a real secret to accomplish a legitimate task, th
 
 ## Approved Pattern
 
-Confirmed this session: `PGPASSWORD`'s real value was read, used directly in a command, and not otherwise repeated, echoed, or included in any output beyond the single command that needed it.
+An agent reaches the ledger through `pdlf-sql.sh`, and never sets, reads or passes its password. Any other secret a task needs is used in the one command that needs it, and is not repeated, echoed or included in any other output.
 
 ## Prohibited Pattern
 
@@ -33,7 +33,7 @@ Review any session transcript or log where a real secret was used; confirm the v
 
 ## Authoritative Sources
 
-- This session's own real handling of `PGPASSWORD` as the working example
+- `pdlf-library/specifications-local/spec-postgres-ledger.md` (PDLF) — the ledger connection
 
 ## Known Exceptions
 

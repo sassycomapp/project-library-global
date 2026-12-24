@@ -1,7 +1,7 @@
 ---
 title: "sec-dependency-version-currency"
 doc-id: "mb-eaac5791"
-updated: "2026-10-20"
+updated: "2026-12-24"
 ---
 # Dependency and Tool Version Currency
 
@@ -23,7 +23,7 @@ Noting a version gap in passing multiple times across a session without it ever 
 
 ## Implementation Guidance
 
-The GBrain version gap flagged this session should become a genuine, standalone task — the same standard this whole document set exists to apply to security findings generally.
+A GBrain upgrade is the developer's decision. It is decided together with GBrain's writer and ownership model (`mybizz-config-docs/gbrain/gbrain-config.md`).
 
 ## Verification Requirements
 

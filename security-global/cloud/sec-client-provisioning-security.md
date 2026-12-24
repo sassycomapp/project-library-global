@@ -1,7 +1,7 @@
 ---
 title: "sec-client-provisioning-security"
 doc-id: "mb-70793251"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Client Instance Provisioning Security
 
@@ -15,9 +15,9 @@ Each client instance's management token is uniquely generated at provisioning an
 
 ## Approved Pattern
 
-Token generation and storage exactly as specified — unique per instance, encrypted at rest in both locations, never reused from a prior provisioning.
+Token generation and storage exactly as specified — unique per instance, encrypted in Mgmt's Vault and, on the application server, in the settings file readable only by the system administrator account, never reused from a prior provisioning.
 
-**The provisioning runner.** A small Python service on each application server calls Mgmt over HTTPS with its own server's token, so no inbound port is opened for it. It exposes only fixed functions (create, release, resize, suspend, resume and remove an instance, update its settings, approve a domain, run a restore drill), each running fixed commands with checked arguments, and never a free-form command. Each server's token is held on that server, readable only by the system administrator account; Mgmt keeps only its hash. It reaches only that server's own jobs and report. No server holds an Anvil Uplink key: a Server Uplink key gives its holder the whole of Mgmt.
+**The provisioning runner.** A small Python service on each application server calls Mgmt over HTTPS with its own server's token, so no inbound port is opened for it. It exposes only fixed functions (create, release, resize, suspend, resume and remove an instance, update its settings, approve a domain, run a restore drill, export settings, set a database connection limit, create a database, refresh a test copy, replace its token), each running fixed commands with checked arguments, and never a free-form command. Each server's token is held on that server, readable only by the system administrator account; Mgmt keeps only its hash. It reaches only that server's own jobs and report. No server holds an Anvil Uplink key: a Server Uplink key gives its holder the whole of Mgmt.
 
 **Platform keys,** in Mgmt's Vault:
 
@@ -32,7 +32,7 @@ A leak of one project's Hetzner key cannot reach another project's servers or an
 
 ## Prohibited Pattern
 
-Manually copying a token from a previous client instance's provisioning as a shortcut, or storing the freshly generated token in plaintext even temporarily during the provisioning process.
+Manually copying a token from a previous client instance's provisioning as a shortcut, or storing the freshly generated token in plaintext anywhere but the client's settings file.
 
 A Hetzner key with access to the Hetzner project of more than one Mybizz project; a runner function that runs a free-form command; creating a database user from outside Mybizz's servers by opening the database firewall.
 
@@ -42,7 +42,7 @@ Provisioning should be a repeatable, verified procedure, per [[[default:specific
 
 ## Verification Requirements
 
-For each newly provisioned client instance, confirm its management token, `encryption_key` and container keys are genuinely unique (not matching any other client's), confirm each is stored encrypted where required, and confirm its database user is refused by every other client's database and carries its three limits. Confirm each Hetzner and Ubicloud API key is refused outside its own project and its own use.
+For each newly provisioned client instance, confirm its management token, `encryption_key` and container keys are genuinely unique (not matching any other client's), confirm each is stored only where Security Requirement says, and confirm its database user is refused by every other client's database and carries its three limits. Confirm each Hetzner and Ubicloud API key is refused outside its own project and its own use.
 
 ## Authoritative Sources
 

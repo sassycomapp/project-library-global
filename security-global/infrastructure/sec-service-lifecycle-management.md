@@ -1,7 +1,7 @@
 ---
 title: "sec-service-lifecycle-management"
 doc-id: "mb-c710aa8a"
-updated: "2026-10-20"
+updated: "2026-12-24"
 ---
 # Service Lifecycle Management
 
@@ -23,7 +23,7 @@ Assuming a service is running and correctly configured because it was started ea
 
 ## Implementation Guidance
 
-Any workflow step that depends on the governor, or any other manually-managed service, should verify that service's real state immediately before depending on it, not rely on an earlier confirmation from earlier in the same session.
+Any workflow step that depends on the governor, or any other service, should verify that service's real state immediately before depending on it, not rely on an earlier confirmation from earlier in the same session.
 
 ## Verification Requirements
 
@@ -35,7 +35,7 @@ Before any governed submission, confirm the governor process is actually listeni
 
 ## Known Exceptions
 
-None identified — no supervisor or service-manager currently exists for these processes; this is a real, open gap, not a resolved one.
+None identified. systemd starts both services and restarts either one that fails.
 
 ## Lessons Learned
 

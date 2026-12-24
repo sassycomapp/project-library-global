@@ -92,11 +92,18 @@ Every correction made so far. The exact old and new text is in `tools/b1.py`, `t
 | 80 | A second, outdated scheduled-task table with wrong times and missing tasks | Replaced by a pointer to the two lists that rule, approved by David on 2026-12-24 (removal R18; `tools/b37.py`, `b38.py`) | Mybizz-CS `integration-architecture`, `scaffold-spec` | `mb-doc-check.py` clear on CS |
 | 81 | Four homepage layouts planned as four forms, against f-058 | Removed, approved by David on 2026-12-24 (removal R19; `tools/b39.py`) | Mybizz-CS `scaffold-spec`, component matrix, `DESIGN.md` | `mb-doc-check.py` clear on CS |
 | 82 | A Dashboard notice for a failed webhook that no feature shows; a record saying failed webhooks are not retried, against the retry tasks | Notice removed, approved by David on 2026-12-24 (removal R20); the retry covers `received` and `failed` rows (`tools/b40.py`) | Mybizz-CS `observability-requirements`, `spec-api-specification`, `adr-real-time-and-background-tasks` | `fcheck.py`, `mb-doc-check.py` |
+| 83 | Reader w, security-global: platform credentials placed in the Vault; a 30-minute limit said to be Anvil's; wrong status code and rotation; a release test that could only run after the push; the agent barred from App 3's table changes; outside services missing from the processor list; examples naming tables, columns and functions that do not exist; an agent reading the ledger password; section numbers and references | Corrected against f-001, f-002, the schema, the hosting and deployment specifications and the Claude Code record (`tools/b41.py`); Cyber Essentials' 14 days in `ts-catalogue` | 36 `security-global` documents, `ts-catalogue` | Each finding confirmed in the file; `fcheck.py` and `mb-doc-check.py` at the end of this step |
+| 84 | An exposed platform credential had to be rotated at once, and Mgmt could only replace it on its yearly date | `replace_client_credentials` added (Mgmt Owner, fresh second factor), rule 12, one test | Mgmt f-071 | As row 83 |
+| 85 | Reader x, test-suite: the scanner ran no ST-15; allowed remember-me and open sign-up; failed correct code (Stripe's verification call, `require_permission`, Mgmt's client links); missed theme text, a swallowed guard, unpinned packages and a missing App 2 dependency | Scanner corrected (`tools/b45.py`) | `test-suite/tools/ts_scan.py`, `ts_report.py` | Planted faults on a throwaway app all reported; 13 app folders rescanned |
+| 86 | The local runtime gave the app no keys, fetched one dependency flag wrongly and wrote to a fixed `/tmp`; emails sent through the SES API never reached the mail catcher; test users did not match f-001 | Runtime and templates corrected, SES stand-in added (`tools/b42.py`, `b43.py`, `b44.py`, `b46.py`) | `ts_local.sh`, `ses_standin.py` (new), `conftest.py`, `pytest.ini`, `ts-config.yaml` | 9 of 9 tests pass on a throwaway app, with the unchanged script and its built-in database, run outside the sandbox |
+| 87 | Catalogue counts and wording against f-001, the API standard, fair-use limits and dark mode; the Baseline refused the embedded Checkout form that Mybizz-Ecom uses | Corrected (`tools/b47.py`) | `ts-catalogue.md`, `ts-method.md`, regulatory baseline, f-004 schema | `mb-doc-check.py`, `fcheck.py`: no new line |
 
 On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no new defect. That does not recheck the wording of rows 9 to 12 against other documents, and `mb-doc-check.py` has not been rerun by the audit.
 
 ## Technical decisions
 
+- An exposed platform credential is replaced by the same job as the yearly replacement, started by the Mgmt Owner for one client.
+- The master key statement is cited to `mb-5-mgmt` f-071 rule 12; f-002 does not say it.
 - Staff see only their own enquiries in the inbox, as f-016 rule 7 and f-049 rule 8 already say.
 - Webchat has its own Settings tab for Owner and Manager, as f-044 says.
 - Missing `research.md` files do not block the done test (section 6 of `docstd-feature-scoping`); outside research needs David's agreement.
@@ -136,3 +143,7 @@ On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no n
 - Voice tier numbers stay in the Mybizz-CS requirements, which define them.
 - Mybizz-CS `user-flows.md` has no flow for f-038 to f-041 or f-043 to f-047. No standard requires one; the feature folders set the behaviour, and no flow was written.
 - `m3-custom-theme` loads its own Floating UI, so Mybizz-CS needs no external script. The script tag in `mb-3-cs-app1` is earlier code, which is not repaired.
+- The application's SES email is caught locally by a stand-in that the AWS SDK is pointed at (`AWS_ENDPOINT_URL_SESV2`). This holds f-018 to the AWS SDK for sending.
+- The Stripe embedded Checkout form counts as Stripe Checkout.
+- The SES tenant name is stored as `ses_tenant`, so the tenant scan stays strict.
+- A webhook or management endpoint needs no rate-limit marker: it has checked its caller's signature or token (f-009).

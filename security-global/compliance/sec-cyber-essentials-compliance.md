@@ -1,7 +1,7 @@
 ---
 title: "sec-cyber-essentials-compliance"
 doc-id: "mb-98a2bbec"
-updated: "2026-12-16"
+updated: "2026-12-24"
 ---
 # Cyber Essentials Compliance
 
@@ -21,7 +21,7 @@ The whole organisation, with nothing excluded:
 |---|---|
 | Organisation | Mybizz-Live Ltd, with David as its only director and user |
 | Devices | David's laptop and David's phone |
-| Cloud services | Every cloud service Mybizz uses: Hetzner, Ubicloud, Anvil, AWS, Cloudflare, Paddle, GitHub, Groq, FreeAgent, Wise, the business email account and the IASME portal |
+| Cloud services | Every cloud service Mybizz uses: Hetzner, Ubicloud, Anvil, AWS, Cloudflare, Paddle, GitHub, Groq, UptimeRobot, Google Cloud, Meta, FreeAgent, Wise, the business email account and the IASME portal |
 | Applications | Apps 1 to 5 of every Mybizz business, and the client hosting platform: the release image, the application servers, the client containers and the database service |
 
 Cloud services cannot be excluded from scope. The asset and software register lists every item in scope.

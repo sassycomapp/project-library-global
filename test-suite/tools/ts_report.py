@@ -2,7 +2,7 @@
 """Mybizz test suite: receipt counts from saved test output (test PR-05).
 
 Reads every JUnit XML file in a step's output folder (pytest, ts_scan,
-ts_contrast, bandit and other tools that write JUnit XML) and prints the counts
+bandit and other tools that write JUnit XML) and prints the counts
 a step receipt must carry: per file and in total, passed, failed, for review,
 skipped and errors, with every failing test named. Nothing in a receipt's test
 counts is written by hand; it is pasted from this output, or checked against

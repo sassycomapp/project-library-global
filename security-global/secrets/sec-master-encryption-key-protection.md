@@ -1,7 +1,7 @@
 ---
 title: "sec-master-encryption-key-protection"
 doc-id: "mb-e441ad3d"
-updated: "2026-12-17"
+updated: "2026-12-24"
 ---
 # Master Encryption Key Protection
 
@@ -11,7 +11,7 @@ The instance's encryption key is the App Server `encryption-key` option; the pla
 
 ## Security Requirement
 
-The master key is never rotated, per [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) §1 — this is intentional, since rotating it would require re-encrypting every Vault secret. Its protection instead relies on three things. First, the key is held in the client's settings file on the Mybizz Hetzner application server, readable only by the system administrator account, and passed to the client's App Server as its encryption key when the container starts ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3). Second, no application code calls any `anvil.secrets` function outside `vault_service` (f-002 rule 6). Third, a copy is kept for disaster recovery only in Mgmt, inside the client's encrypted settings backup ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3). It is readable only with Mybizz's backup private key, held only in the developer's password manager.
+The master key is never rotated (`mb-5-mgmt` f-071 rule 12) — this is intentional, since rotating it would require re-encrypting every Vault secret. Its protection instead relies on three things. First, the key is held in the client's settings file on the Mybizz Hetzner application server, readable only by the system administrator account, and passed to the client's App Server as its encryption key when the container starts ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3). Second, no application code calls any `anvil.secrets` function outside `vault_service` (f-002 rule 6). Third, a copy is kept for disaster recovery only in Mgmt, inside the client's encrypted settings backup ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3). It is readable only with Mybizz's backup private key, held only in the developer's password manager.
 
 ## Approved Pattern
 
