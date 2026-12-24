@@ -30,6 +30,7 @@ One row: payment gateways (f-032). Secret keys are in the Vault.
 | `stripe_status_checked_at` | datetime | Last refresh from Stripe |
 | `stripe_status_error` | string | Last Stripe API error |
 | `configured_at` | datetime | |
+| `bank_details` | string | The client's bank details for transfers, shown on invoices and the pay page |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |
 
@@ -42,6 +43,7 @@ Invoices (f-032).
 | `invoice_number` | string | `INV-{year}-{sequence}` |
 | `contact_id` | link → contacts | |
 | `source_type` | string | `booking` / `order` / `quote` / `package` / `time` / `membership` / `manual` |
+| `test_mode` | bool | Written while Stripe was connected in test mode; left out of figures, reports and exports in live mode |
 | `pay_token_hash` | string | Hash of the pay link's token (specification 1.3 step 2) |
 | `invoice_date` | datetime | Issue date |
 | `issued_at` | datetime | When the invoice was issued (UTC); empty while draft |
@@ -61,6 +63,7 @@ Invoices (f-032).
 | `tax_transaction_id` | string | Stripe Tax |
 | `customer_tax_id` | string | Validated by Stripe Tax |
 | `reverse_charge` | bool |  |
+| `tax_country_mismatch` | bool | Billing or shipping country differs from the confirmed one after payment (f-033) |
 | `supply_date` | date |  |
 | `status` | string | `draft` / `sent` / `partially_paid` / `paid` / `overdue` / `cancelled` (drafts only); an issued invoice never changes except `status`, `amount_paid` and its timestamps |
 | `sent_at` | datetime | |
@@ -82,7 +85,7 @@ Invoice lines.
 |---|---|---|
 | `invoice_id` | link → invoice | |
 | `line_type` | string | `service` / `goods` / `delivery` / `package` |
-| `item_type` | string | `service` / `physical` / `digital` / `package` / `shipping` (f-042) / `gift_card` (Mybizz-Ecom); sets the default Stripe tax code of the line (`shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md`) |
+| `item_type` | string | `service` / `physical` / `digital` / `package` / `shipping` (f-042) / `gift_card` (Mybizz-Ecom); sets the default Stripe tax code of the line, `package` taking the `service` code (`shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md`) |
 | `description` | string |  |
 | `quantity` | number | |
 | `unit_price` | number | |
@@ -103,6 +106,7 @@ Corrections to issued invoices. Append-only.
 |---|---|---|
 | `credit_note_number` | string | `CN-{year}-{sequence}` |
 | `original_invoice_id` | link → invoice |  |
+| `test_mode` | bool | Written while Stripe was connected in test mode; left out of figures, reports and exports in live mode |
 | `currency` | string | As the invoice |
 | `subtotal_amount` | number |  |
 | `tax_amount` | number |  |
@@ -154,6 +158,7 @@ Every payment, refund and chargeback (f-032).
 | `balance_transaction_id` | string |  |
 | `payout_id` | string |  |
 | `original_payment_id` | link → payments | For a refund or chargeback |
+| `test_mode` | bool | Written while Stripe was connected in test mode; left out of figures, reports and exports in live mode |
 | `recorded_by` | link → users | For a manual payment or refund |
 | `settled_at` | datetime |  |
 | `notes` | string | |

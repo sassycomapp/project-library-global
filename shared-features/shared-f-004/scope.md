@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-scope"
-updated: "2026-12-17"
+updated: "2026-12-24"
 doc-id: "mb-2dd295fc"
 ---
 # shared-f-004 — Scope
@@ -40,6 +40,7 @@ f-004 has no parts.
 ## Limits
 
 - Settings is not part of Mgmt: Mgmt keeps its own settings (`mb-5-mgmt`).
+- In a demo app the business profile is read-only (f-014 rule 7).
 - Every tab other than Business profile and Feature switches is its feature's own screen; f-004 provides only the hub around it.
 
 ## Depends on

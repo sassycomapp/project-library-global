@@ -1,7 +1,7 @@
 ---
 title: "shared-f-002-specification"
 doc-id: "mb-4960a0bb"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # shared-f-002 — Specification
 
@@ -14,6 +14,7 @@ Rule numbers are those of `scope.md`.
 | Held in | What | Set by | Read by |
 |---|---|---|---|
 | App Server `encryption-key` option, name `encryption_key` | The instance's 128-bit AES key, base64 | Mgmt at New client, in the client's settings file | `vault_service` only, through `anvil.secrets.encrypt_with_key` and `decrypt_with_key` |
+| App Server `secret` option `encryption_key_value` | The same value as `encryption_key`, for keyed hashes and the exit export | Mgmt at New client, in the client's settings file | `vault_service` only |
 | App Server `secret` options | The platform credentials: `mgmt_bearer_token`, `event_push_token`, `aws_access_key_id`, `aws_secret_access_key`, `r2_access_key_id`, `r2_secret_access_key`, `oauth_state_key`, `google_calendar_client_id` and `google_calendar_client_secret` (where the product has calendar sync), `meta_app_id` and `meta_config_id` (where it has WhatsApp), the `test_copy` platform setting (`true` only in an Enterprise test copy, f-011) and the `restore_drill` platform setting (`true` only in a restore drill's scratch instance, f-008), held here rather than in the database because the test copy's tables are copied from the client's | Mgmt at New client and at each yearly replacement, in the client's settings file | `vault_service.get_platform_secret(name)` only |
 | App Server `smtp-password` option | The SES SMTP password | Mgmt, in the client's settings file | Anvil's Email service |
 | `vault` table | The client's keys (rule 1) | The Owner, or the instance for an `instance` entry | `vault_service.get_vault_secret(name)` only |
@@ -88,6 +89,8 @@ Server-only functions, not callable from the browser, all in `vault_service`:
 | `get_vault_secret(name)` | Every feature with a registered name | Returns the decrypted value; raises `VaultEntryMissing` when the entry is empty |
 | `set_vault_secret_system(name, value)`, `delete_vault_secret_system(name)` | The feature that registered an `instance` name | 1.5 step 4 |
 | `get_platform_secret(name)` | f-008, f-012, f-018 | Returns a platform credential from App Secrets; raises `PlatformSecretMissing` |
+| `keyed_hash(value)` | f-009, f-018, f-020, f-044 | HMAC-SHA-256 of the value with `encryption_key_value` |
+| `get_encryption_key_for_exit()` | f-008 `exit_export` only | Returns `encryption_key_value` for the exit export |
 | `register_check(name, check)` | A feature that checks values before saving | Adds the check `vault_save` runs |
 
 A function that reads a credential logs only an error code on failure, never the exception object, the value or the request.

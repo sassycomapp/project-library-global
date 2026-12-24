@@ -41,5 +41,5 @@ Shared by every product that uses f-031. Rule numbers are those of `scope.md`; g
 | f-031-AT-30 | A booking from a LinkedIn landing page link | Book | `source_detail` holds the `utm_*` values; the contact exists | 16 | IN |
 | f-031-AT-31 | Terms published | Book as a visitor | The acceptance box is shown and recorded | 16 | LG |
 | f-031-AT-32 | A booking marked completed | Complete it | `booking_completed` is fired once with service name and team member; the on-the-day amount is invoiced | 5 | IN |
-| f-031-AT-33 | Sample bookings, outside demo mode | Run reminders and the usage figure; open the calendar and the dashboard | No reminder sent; no sample booking in the usage figure; the calendar and dashboard show the sample bookings | 5 | BR |
+| f-031-AT-33 | Sample bookings, outside demo mode | Run reminders and the usage figure; open the calendar and the dashboard | No reminder sent; no sample booking in the usage figure; the calendar and dashboard show the sample bookings | 7 | BR |
 | f-031-AT-34 | A Mybizz-Subs service; a non-member | Book it | The full price is charged at Checkout; no deposit, pay-on-the-day or invoice option | 6 | BR |

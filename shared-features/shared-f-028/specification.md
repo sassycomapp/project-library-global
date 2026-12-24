@@ -1,6 +1,6 @@
 ---
 title: "shared-f-028-specification"
-updated: "2026-12-18"
+updated: "2026-12-24"
 doc-id: "mb-3545481a"
 ---
 # shared-f-028 — Specification
@@ -27,6 +27,8 @@ Rule numbers are those of `scope.md`.
 3. `publish_landing_page` checks that the call to action is valid (an active capture form, an open group session or a registered route), sets `status` `published`, `published_at` and, the first time, `first_published_at`; from then on `slug` cannot change. `unpublish_landing_page` sets `draft`. `duplicate_landing_page` copies a page as a draft with a new slug. `delete_landing_page` removes the page and keeps its figures' rows for the period already counted.
 4. f-028 registers `/landing/:slug` with f-027 `register_public_page(route, "f-028", title_fn, in_menu=False)`; a published page is in the sitemap.
 5. The page uses the blank layout: no header or menu, and the slim footer line of rule 2.
+
+6. f-028 registers `register_image_place("f-028", "landing_pages", "config")` (f-029).
 
 ### 1.3 Sources and campaign links
 

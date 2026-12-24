@@ -1,6 +1,6 @@
 ---
 title: "shared-f-033-tests"
-updated: "2026-12-18"
+updated: "2026-12-24"
 doc-id: "mb-b2a1b001"
 ---
 # shared-f-033 — Acceptance tests
@@ -26,7 +26,7 @@ Shared by every product that uses f-033. Rule numbers are those of `scope.md`; g
 | f-033-AT-15 | The cache refreshed today | Run the hourly task through the day | One refresh per local date | 6 | BR |
 | f-033-AT-16 | Country confirmed as FR | Pay with a German billing address | The record is flagged; the Owner is alerted before fulfilment | 7 | BR |
 | f-033-AT-17 | A visitor changes the display country | Pay | The charge follows the locked Checkout country, not the display | 7 | SC |
-| f-033-AT-18 | A quote sent 91 days ago | Accept it | A new calculation is made or acceptance is refused per f-017 rule 6; no expired calculation is used | 8 | BR |
+| f-033-AT-18 | A quote sent 91 days ago | Accept it | Acceptance is refused as `expired` (f-017 rules 6 and 10); no expired calculation is used | 8 | BR |
 | f-033-AT-19 | Onboarding with `home_tax_registered` `yes` and no registration | Finish onboarding | Refused until an active registration exists | 9 | LG |
 | f-033-AT-20 | Settings → Tax | Open it | Status, registrations and warnings are read-only; N-13 shows | 9 | LG |
 | f-033-AT-21 | An issued invoice | Open its PDF | Tax label, registration number, and each line's rate and amount show | 10 | LG |

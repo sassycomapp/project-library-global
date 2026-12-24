@@ -1,6 +1,6 @@
 ---
 title: "shared-f-003-schema"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-b3dbbf53"
 ---
 # shared-f-003 — Schema
@@ -15,7 +15,7 @@ A registration until its first payment (f-003.1).
 |---|---|---|
 | `product` | string | `mb-1-fda` / `mb-2-subs` / `mb-3-cs` / `mb-4-ecom` |
 | `business_name` | string | |
-| `trade` | string | One of the product's trade groups (f-015 rule 1) |
+| `trade` | string | One of the product's trade groups (f-015 rule 1); empty for `mb-1-fda` |
 | `country` | string | ISO 3166-1 alpha-2; one of Mybizz's markets (f-013) |
 | `owner_full_name` | string | |
 | `owner_email` | string | |

@@ -40,6 +40,7 @@ The order of the table is the order on the dashboard. ✔: the product has the c
 | `product_sales` | Units sold, top products and returns | `mb-4-ecom-f-005-a` | Owner, Manager | | | | ✔ |
 | `today` | Today's bookings | f-031.1 | Owner, Manager, Admin; Staff own | ✔ | ✔ | ✔ | |
 | `tasks` | Open tasks | f-021.2 | Owner, Manager, Admin; Staff own | | ✔ | ✔ | ✔ |
+| `comments` | Comments awaiting approval | f-030 | Owner, Manager | | ✔ | ✔ | ✔ |
 
 1. A card is registered by its feature with `register_card(key, feature, roles, read_fn)`.
 2. A figure card reads `daily_summary` or its feature's own table for the period and the previous period (rule 7). `today` and `tasks` are lists, read through their feature's paged function, at most 20 rows.
@@ -57,6 +58,14 @@ The order of the table is the order on the dashboard. ✔: the product has the c
 | `tax_country_mismatch` | Paid sales whose billing or shipping country differs from the confirmed one | f-033 | Open the sales concerned | mb-2-subs, mb-3-cs, mb-4-ecom |
 | `policy_values_changed` | Published policies whose filled-in values have changed | f-026 | Open the policies to review and publish again | All |
 | `reviews_awaiting` | Reviews awaiting approval | f-024 | Open the reviews | mb-2-subs, mb-3-cs, mb-4-ecom |
+| `image_limit` | Images at 80% of the plan's limit | f-029 | Open the media library | mb-2-subs, mb-3-cs, mb-4-ecom |
+| `exchange_rates_stale` | No new exchange rate for 3 days | f-034 | Open the currency settings | mb-2-subs, mb-3-cs, mb-4-ecom |
+| `dispute_open` | A Stripe dispute awaiting a response | f-036 | Open the dispute | mb-2-subs, mb-3-cs, mb-4-ecom |
+| `low_stock` | Variants at or below their low-stock threshold | f-039 | Open the stock list | mb-2-subs, mb-3-cs, mb-4-ecom |
+| `uncollected` | Collections ready longer than the collection days | f-041 | Open the orders concerned | mb-2-subs, mb-3-cs, mb-4-ecom |
+| `easyship_webhook` | Easyship's webhook may be switched off | f-042 | Open the shipping settings | mb-2-subs, mb-4-ecom |
+| `consumer_refund_due` | A consumer refund still unpaid | f-037 | Open the orders concerned | mb-2-subs, mb-3-cs, mb-4-ecom |
+| `refund_due` | A cancellation refund due within 4 days | `mb-4-ecom` f-063 | Open the returns | mb-4-ecom |
 
 1. A feature registers an alert with `register_alert(key, feature, check_fn)`. `refresh_alerts` runs at 02:00 by the business's time zone, from `hourly_run` (1.1 step 2); each check returns the records concerned, and the task writes or updates one open row per key in `dashboard_alerts`.
 2. An alert closes by itself when its check returns nothing; `dismiss_alert` closes it until its records change.
@@ -100,6 +109,8 @@ Server-only functions:
 | `recompute_days(first_day, last_day)` | f-015, imports | 1.1 step 4 |
 | `refresh_alerts` | `hourly_run`, at local 02:00 | 1.3 |
 | `send_scheduled_reports` | `hourly_run`, at local 06:00 | 1.4 step 3 |
+
+The activity feed shows: an Owner every entry; a Manager every entry except those on the Vault, the payment gateway and financial settings; an Admin the entries on contacts and bookings; Staff the entries on their own bookings and the records assigned to them.
 
 ## 3. Data flow
 

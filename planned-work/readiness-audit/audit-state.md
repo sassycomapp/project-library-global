@@ -13,18 +13,16 @@ Read this file first when the audit resumes, then `remediation-log.md` and `feat
 ## Position (saved 2026-12-24)
 
 - Phase 1, baseline: done 2026-12-23.
-- Phase 2, shared library: in progress. Phase 3: only Mybizz-FDA documents and Mgmt schemas corrected. Phases 4 and 5: not started.
-- Everything up to 2026-12-23 16:51 is committed in all six libraries; David ran `commit-all.sh`. All six were clean on 2026-12-24 before the record files were saved.
-- No reader is running. Eight were stopped at the usage limit and left no findings; their areas are unread (step 3).
-- `feature-ledger.md` is written (193 rows). `tools/ledger.py` rewrites it.
+- Phase 2, shared library: all shared feature folders are read and their findings applied (questions 14, 15 and requests R4, R5 open). Global decision records, policies, specifications and Stripe documents are unread. Phase 3: Mybizz-FDA documents, Mgmt schemas, Mybizz-Subs and Mybizz-CS features corrected. Phases 4 and 5: not started.
+- Step 3, first group (shared f-001 to f-009 and f-027 to f-034): done 2026-12-24, with the Mybizz-Ecom website language wording (`findings/h`, `findings/i`; `tools/b15.py` to `b17.py`). Not yet committed.
+- No reader is running.
+- `feature-ledger.md` is current: 148 corrected, 10 verified, 12 failed, 23 not checked. `tools/ledger.py` rewrites it.
 
 ## Exact next step
 
-Step 3. Read the unread areas, one group per session. Steps 1 and 2 are done, 2026-12-24: do not apply b, c, e, f, g again.
+Step 3, next group: Mybizz-Ecom features and documents. Then, one group per session: Mgmt features and descriptions; global decision records and policies; global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides.
 
-For Mybizz-Ecom in step 3: f-059 to f-062, f-064 and f-069 say "visitor's language" for public website texts; decision 26 says business language (finding g).
-
-`tools/brief.md` names a temporary `schema.json`. Regenerate it with `OUT=<temp file path> python3 fcheck.py`, run from a temporary copy of `tools/`.
+`tools/brief.md` names a temporary `schema.json`. Regenerate it with `OUT=<temp file path> python3 fcheck.py`, run from a temporary copy of `tools/`. Tell each reader not to use Bash.
 
 ## Baseline results
 
@@ -42,10 +40,10 @@ For Mybizz-Ecom in step 3: f-059 to f-062, f-064 and f-069 say "visitor's langua
 
 1. Done 2026-12-24: `findings/b-f010-018.md` and `findings/c-f019-026.md` (`tools/b1.py` to `b4.py`).
 2. Done 2026-12-24: `findings/e-f035-042.md` and `findings/g-subs-cs.md` (`tools/b6.py`, `b7.py`). Findings that are questions are saved below.
-3. Read these areas, which no finished reader covered: f-001 to f-009; f-027 to f-034; Mybizz-Ecom features and documents; Mgmt features and descriptions; global decision records and policies; global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides.
+3. Read these areas, which no finished reader covered (f-001 to f-009 and f-027 to f-034 are done): Mybizz-Ecom features and documents; Mgmt features and descriptions; global decision records and policies; global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides.
 4. Complete the scheduled-task lists. `tools/tasks.py` lists every task in the features. Section 6 of `spec-client-app-and-deploy` and the architecture references of Mybizz-Subs, Mybizz-CS and Mybizz-Ecom leave many out, so those tasks would never run. In Mybizz-FDA the calendar watch is added; the tasks of f-007, f-009, f-044 and f-049 are still missing. f-041 now has the hourly task `release_downloads`.
 5. Check `planned-work/paddle-account-and-product.md` (Mgmt), which names only the 119 pound product, and `mybizz-schema-impact.md`, which names a retired document.
-6. Rerun `tools/fcheck.py`, `tools/parts.py` and `mb-doc-check.py` on all six libraries. The document check has not been run since the corrections began.
+6. Rerun `tools/fcheck.py`, `tools/parts.py` and `mb-doc-check.py` on all six libraries.
 7. Write `feature-ledger.md` (193 rows), the project reports, `report-testing.md` and `final-report.md`; update `scoping-operation.md` and `Workflow.md`.
 
 ## Baseline detail (for `report-testing.md`)
@@ -68,11 +66,15 @@ For Mybizz-Ecom in step 3: f-059 to f-062, f-064 and f-069 say "visitor's langua
 ## Checks on the current files (2026-12-24)
 
 - `parts.py`: 193 rows, 81 main, 112 parts, 49 shared, 32 project; no part missing from a scope; no adaptation mismatch.
-- `fcheck.py`: 187 tables, 952 rules, 1,620 tests; no rule without a test. Remaining lines are expected: folders owning no table, adaptations without specification or schema, number order in a few test lists, Stripe event names, the Vault name table, rows listing two columns, and `config` defined in both f-004 (products) and f-070 (Mgmt).
+- `fcheck.py`: 187 tables, 953 rules, 1,630 tests; no rule without a test. Remaining lines are expected: folders owning no table, adaptations without specification or schema, number order in a few test lists, Stripe event names, the Vault name table, rows listing two columns, and `config` defined in both f-004 (products) and f-070 (Mgmt).
+- `mb-doc-check.py`: all six libraries clear after the step 3 corrections.
 
 ## Saved questions
 
-Question 13 answered yes 2026-12-24 and applied (`tools/b13.py`). No saved question is open.
+Question 13 answered yes 2026-12-24 and applied (`tools/b13.py`). Open:
+
+- 14. Financial audit log: the Baseline says never deleted; f-008 and f-035 (with test f-035-AT-22) delete it after 10 years, citing decision 34, which does not name it. Recommended: never deleted.
+- 15. Repeated bookings (f-031.6): nothing says how a repeat of a paid service is paid, and rule 14 says "or until cancelled" against a 12-month limit with nothing to extend it. Recommended: each repeat is paid on the day or invoiced, never taken up front; repeats stop at 12 months. Dropping "or until cancelled" is request R5.
 
 Question 12 answered yes 2026-12-24 and applied (`tools/b12.py`).
 
@@ -88,8 +90,12 @@ Answered by David 2026-12-24 and applied (`tools/b8.py`, `b9.py`): 1 one confirm
 
 - `mb-1-fda-f-016-a` says f-016 rules 13 and 14 do not apply, but the standard says an adaptation only adds; suite design 2.4 says Mybizz-FDA builds a reduced form.
 - AI scoping (known point 4): reader c checked 81 parts and found every feature number present; seven promises are not fully covered, listed at the end of `findings/c-f019-026.md`. `Workflow.md`'s "largely left out" looks out of date. Parts outside f-006, f-015, f-022, f-023 are not compared.
+- f-044 rule 3 shows the chat window's texts in the visitor's browser language; decision 26 puts the public website in the business language. Judge in step 7.
+- The Mybizz-Ecom reader should check that f-061 and its tests read correctly with Stripe Checkout embedded in the page (f-032 1.3).
 
 ## Removal requests
 
+- R5, open: remove the words "or until cancelled" from f-031 rule 14. A repeat then always ends, at most 12 months ahead. Lost: an endless repeat, which nothing in the specification could run.
+- R4, open: test f-029-AT-20 has a Staff member who writes blog posts upload an image. Only the Owner and Managers write posts (f-030 rule 2). Replace it with: a Staff member calls `upload_image` and `delete_image`; both are refused. Lost: the "upload works" case.
 - R3: David approved 2026-12-24; "unpaid `expenses`" removed from the f-035 currency decision and `statutory-justification-register.md`.
 - R1 (f-019, f-020 daily summary) and R2 (f-025 team inbox words): David approved both; done 2026-12-24 (`tools/b5.py`).

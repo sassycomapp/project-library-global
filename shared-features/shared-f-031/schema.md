@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-schema"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-9b513ecc"
 ---
 # shared-f-031 — Schema
@@ -97,6 +97,7 @@ Appointments and group places (f-031).
 |---|---|---|
 | `booking_id` | string | Unique id |
 | `booking_number` | string | `BK-{year}-{sequence}` |
+| `tax_country_mismatch` | bool | Billing or shipping country differs from the confirmed one after payment (f-033) |
 | `contact_id` | link → contacts | |
 | `service_id` | link → services | |
 | `practitioner_id` | link → users | |
@@ -125,7 +126,7 @@ Appointments and group places (f-031).
 | `metadata` | simpleObject | Intake form answers |
 | `source` | string | Where the customer came from (blog, landing page, social, direct) |
 | `source_detail` | simpleObject | `utm_source`, `utm_medium`, `utm_campaign` and referrer (f-020 rule 2) |
-| `manage_token_hash` | string | Hash of the manage link's token (specification 1.6) |
+| `manage_token` | string | The manage link's random token (specification 1.6) |
 | `needs_attention` | bool | Set when the Google event was moved or deleted (specification 1.8 step 4) |
 | `reminder_24h_sent_at` | datetime | Set when sent, so it is sent once |
 | `reminder_1h_sent_at` | datetime | Set when sent |

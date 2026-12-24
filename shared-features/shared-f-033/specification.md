@@ -1,6 +1,6 @@
 ---
 title: "shared-f-033-specification"
-updated: "2026-12-18"
+updated: "2026-12-24"
 doc-id: "mb-2c48a796"
 ---
 # shared-f-033 — Specification
@@ -38,7 +38,7 @@ Rule numbers are those of `scope.md`. Stripe's tax codes, tax locations, recordi
 
 ### 1.5 Settings and onboarding
 
-1. The onboarding question `home_tax_registered` (f-003, [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) 7.4) and Settings → Payment Gateway → Tax ([[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) 9.3) are as stated there; status comes from f-032's Stripe status refresh.
+1. The onboarding question `home_tax_registered` (f-003, [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) 7.4) and Settings → Payment Gateway → Tax ([[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) 9.3) are as stated there; status comes from f-032's Stripe status refresh. The `payment_gateway` step asks it; `set_home_tax_registered(answer)` (Owner) saves it, with the acknowledgement of notice N-10 for `no` written to the audit trail.
 2. Coverage warnings (N-12) are listed for each item type the client sells where Stripe Tax calculates no tax, and for each country sold to where no registration is active.
 
 ### 1.6 Registrations
@@ -54,6 +54,7 @@ Rule numbers are those of `scope.md`. Stripe's tax codes, tax locations, recordi
 | `verify_tax_number` | Owner, Manager, Admin | Company | Status | `invalid`, `stripe_failed` |
 | `display_price` | Anyone | Item, country | Price, behaviour | — |
 | `set_visit_country` | Anyone | Country | Country | `invalid` |
+| `set_home_tax_registered` | Owner | `answer`, N-10 acknowledgement | — | `invalid`, `demo_read_only` |
 
 Server-only: `tax_lines`, `calculate_tax`, `record_tax`, `reverse_tax`, the tasks `refresh_tax_display` (hourly, once per local date) and `refresh_tax_numbers` (hourly).
 

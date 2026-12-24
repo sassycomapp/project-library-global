@@ -15,6 +15,8 @@ Rule numbers are those of `scope.md`. Stripe's settings, events, keys and status
 2. The onboarding payment gateway step (f-003) is complete when A-1 to A-7 pass: the Stripe connection, settlement currency equal to the system currency, and Stripe Tax active.
 3. In demo mode the instance uses the test keys Mybizz entered once in the demo's Vault (f-014 specification 1.3); an Enterprise test copy uses only test-mode keys (f-011).
 
+4. Settings → Invoicing takes the client's bank details (Owner, fresh second factor), saved to `payment_config.bank_details` with `save_bank_details`, printed on every invoice and the pay page, and written to the audit trail.
+
 ### 1.2 Invoices
 
 1. Finance & Reports → Invoices lists invoices by status. `save_draft_invoice` builds lines (`line_type`, `item_type` and tax code per f-033), discount, terms and notes; the `invoice_message` assist (f-022) writes the message.
@@ -28,8 +30,8 @@ Rule numbers are those of `scope.md`. Stripe's settings, events, keys and status
 |---|---|---|
 | `draft` | `sent` | Issued |
 | `draft` | `cancelled` | Cancelled (drafts only) |
-| `sent`, `overdue` | `partially_paid` | Part of the total recorded (an overdue invoice stays `overdue` until paid) |
-| `sent`, `partially_paid`, `overdue` | `paid` | The total recorded |
+| `sent` | `partially_paid` | Part of the total recorded |
+| `sent`, `partially_paid`, `overdue` | `paid` | The amount due reaches zero (1.5 step 2). An overdue invoice part-paid stays `overdue` until then |
 | `sent`, `partially_paid` | `overdue` | The due date passed |
 
 ### 1.3 Paying online
@@ -51,7 +53,7 @@ Rule numbers are those of `scope.md`. Stripe's settings, events, keys and status
 ### 1.5 Refunds and credit notes
 
 1. `refund_payment(payment, amount, reason)` (Owner, Manager; and f-031 by rule) issues the Credit Note for the amount, refunds through Stripe or records a manual refund, and reverses tax as [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) 3.7, in one flow; `charge.refunded` completes the Stripe side.
-2. `issue_credit_note(invoice, lines, reason)` corrects an issued invoice without money moving (a post-issue discount or error).
+2. `issue_credit_note(invoice, lines, reason)` corrects an issued invoice without money moving (a post-issue discount or error), up to the invoice total less its earlier credit notes, whether or not anything is paid. An invoice's amount due is `total_amount` less all its credit notes less `amount_paid`, never below zero. The pay page, Checkout, reminders, `record_manual_payment` and f-035 use the amount due.
 3. Credit notes keep the original invoice's currency, tax rates and exchange rate and are numbered `CN-{year}-{sequence}`.
 
 ### 1.6 Customer access
@@ -60,6 +62,8 @@ Rule numbers are those of `scope.md`. Stripe's settings, events, keys and status
 2. `get_invoice_pdf(invoice)` checks the Owner or Manager role, or that the invoice belongs to the signed-in Customer, then serves the PDF from private storage.
 
 ### 1.7 Figures and registrations
+
+Each invoice, credit note and payment written while Stripe is connected in test mode has `test_mode` True; in live mode, figures, f-035 reports and exports leave those rows out.
 
 1. `payments_for_contacts(contacts, day)` returns the succeeded payments recorded on a day for the given contacts, each with the contact's lead creation date, for f-028's summary (f-028 specification 1.4 step 2).
 2. f-032 registers: its revenue figures with f-005 `register_summary`; with f-023 the screen `invoices`, filtered to unpaid (`register_voice_screen`), the payments, revenue and outstanding-invoice voice questions, the invoice voice form, the insights `revenue_comparison`, `revenue_by_service` and `revenue_progress`, as the product has them, and outstanding invoices in the briefing; with f-022 the `invoice_message` assist; with f-016 `register_contact_link` for `invoice` and `payments`; with f-009 `register_personal_data` for `invoice`, `credit_notes` and `payments` with erase mode `keep` for 10 years (the Baseline's Transactions row); with f-021 the event `invoice_overdue`; with f-012 `register_usage("card_payments", fn)`: the previous day's card payments that succeeded and that failed, as counts only.
@@ -75,7 +79,8 @@ Rule numbers are those of `scope.md`. Stripe's settings, events, keys and status
 | `refund_payment`, `issue_credit_note` | Owner, Manager | Payment or invoice, amount, reason | Credit note | `invalid`, `exceeds_paid`, `stripe_failed` |
 | `get_invoice_pdf` | Owner, Manager; the invoice's Customer | Invoice | PDF | `not_allowed` |
 | `get_pay_page`, `start_pay_session` | Anyone with the link | Token | Invoice and session | `not_found`, `paid`, `card_unavailable`, `rate_limited` |
-| `connect_stripe`, `refresh_stripe_status`, `switch_mode`, `disconnect_stripe` | Owner (fresh second factor) | Key, mode | Status | Notices N-02 to N-09 |
+| `save_bank_details` | Owner (fresh second factor) | Bank details | — | `invalid`, `fresh_second_factor_needed` |
+| `connect_stripe`, `refresh_stripe_status`, `switch_mode`, `disconnect_stripe` | Owner (fresh second factor, except `refresh_stripe_status`) | Key, mode | Status | Notices N-02 to N-09 |
 
 Server-only: `start_checkout`, `register_checkout_handler`, `record_voucher_payment`, `register_voucher`, `create_invoice_from_quote`, `issue_paid_invoice`, `issue_balance_invoice`, `payments_for_contacts`, the webhook endpoint `/_/api/webhooks/stripe`, the tasks `mark_overdue_invoices` (hourly, once per local date) and `refresh_stripe_status` (daily).
 

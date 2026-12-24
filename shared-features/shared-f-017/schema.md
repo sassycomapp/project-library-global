@@ -1,6 +1,6 @@
 ---
 title: "shared-f-017-schema"
-updated: "2026-12-18"
+updated: "2026-12-24"
 doc-id: "mb-a1afd8bb"
 ---
 # shared-f-017 — Schema
@@ -69,6 +69,9 @@ Quote lines.
 | `quantity` | number | |
 | `unit_price` | number | |
 | `amount` | number | `quantity` × `unit_price` |
+| `tax_code` | string | Stripe tax code (f-033) |
+| `tax_rate` | string | From the calculation at sending |
+| `tax_amount` | number | From the calculation at sending |
 | `sort_order` | number | |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |

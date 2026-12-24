@@ -69,7 +69,7 @@ Each container starts the App Server with these settings, held in the client's s
 | `ignore-invalid-schema` | Off. On after a rollback, until the next release |
 | `origin` | `https://` and the client's domain |
 | `disable-tls` | On (Caddy ends TLS) |
-| `encryption-key`, `secret` | `encryption_key` and the platform credentials, named in [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1 |
+| `encryption-key`, `secret` | `encryption_key`, its copy `encryption_key_value` and the platform credentials, named in [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.1 |
 | `smtp-host`, `smtp-port`, `smtp-encryption`, `smtp-username`, `smtp-password` | `email-smtp.eu-west-1.amazonaws.com`, port `587`, STARTTLS, and the client's scoped SES SMTP credentials |
 | `google-*`, `microsoft-*`, `facebook-*` | Mybizz's own sign-in keys, for each sign-in method the application uses |
 

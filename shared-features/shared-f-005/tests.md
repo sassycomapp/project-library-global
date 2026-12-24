@@ -1,6 +1,6 @@
 ---
 title: "shared-f-005-tests"
-updated: "2026-12-17"
+updated: "2026-12-24"
 doc-id: "mb-740a86cb"
 ---
 # shared-f-005 — Acceptance tests
@@ -14,7 +14,7 @@ Shared by every product that uses f-005. Rule numbers are those of `scope.md`; g
 | f-005-AT-03 | `refresh_summaries` started twice at once | Read `daily_summary` | One row per day, with the right figures | 2 | BR |
 | f-005-AT-04 | A business in `America/New_York` | A booking at 23:30 local time | It counts on that local day, not the UTC day | 2 | BR |
 | f-005-AT-05 | One registered summary function fails | Run the summary task | The other figures are written; the failure is logged and retried next hour | 3 | BR |
-| f-005-AT-06 | A payment of 120.00 with 20.00 tax, then a refund of 50.00 | Read the day's revenue | 50.00 in the system currency (100.00 less 50.00) | 4 | BR |
+| f-005-AT-06 | A payment of 120.00 with 20.00 tax, then a refund of 60.00, of which 10.00 is tax | Read the day's revenue | 50.00 in the system currency (100.00 less 50.00) | 4 | BR |
 | f-005-AT-07 | Sample data present | Clear sample data (f-015) | Every day the sample covered is worked out again from the client's own records | 5 | DM |
 | f-005-AT-08 | An instance of each product | Open the dashboard as Owner | The product's cards of 1.2 show, in order, and no other | 6 | LG |
 | f-005-AT-09 | Revenue this week 1,200, last week 1,000 | Open the dashboard on "this week" | Revenue shows 1,200, +20% and the daily trend | 7 | LG |

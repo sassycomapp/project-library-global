@@ -35,6 +35,10 @@ Every correction made so far. The exact old and new text is in `tools/b1.py`, `t
 | 24 | No boxes for a time an uploaded box member had paid ahead (question 13) | Boxes made for each prepaid period still to start; one test | Mybizz-Subs f-051 | `mb-doc-check.py` clear on Subs |
 | 25 | David asked that the client is told how boxes for paid-ahead time are dated | Notice on the upload screen at every upload; one test | Mybizz-Subs f-051 | `mb-doc-check.py` clear on Subs |
 | 26 | An uncommitted edit of 2026-12-16 in the Mybizz-CS config named the management app "Mgmt" without its "App 5" number | Both names stated, as the other documents do | `mb-3-cs-app1` config | Search of all uses |
+| 27 | Mybizz-Ecom website texts "in the visitor's language" against decision 26 | Business language; Stripe page language as f-006 says. See `tools/b15.py` | Mybizz-Ecom f-059 to f-062, f-064, f-069 | `mb-doc-check.py` clear on Ecom |
+| 28 | Reader i, shared f-027 to f-034: manage link unsendable, late refund percentage unreachable, bank details and test marks stored nowhere, credit notes not reducing the amount due, Stripe return address, missing functions, columns and dashboard entries | See `tools/b16.py` | f-004, f-005, f-017, f-027, f-028, f-031 to f-033, `stripe-reference`, Mybizz-Ecom f-061 | `fcheck.py`: no new defect line; `mb-doc-check.py` clear on all six |
+| 29 | Reader h, shared f-001 to f-009: release backup into a locked folder, old sessions passing again, trade and language lost at registration, Settings tabs missing, keys unreadable for hashing and export, missing retention, erasure and step checks | See `tools/b16.py` | f-001 to f-005, f-008, f-018, f-021, f-025, f-043, `spec-client-instance-hosting`, Mgmt f-070, f-071 | As row 28 |
+| 30 | f-051 never said how a joining member's account and language are made | It calls f-001 `create_customer_account` with the browser's language (`tools/b17.py`) | Mybizz-Subs f-051 | `mb-doc-check.py` clear on Subs |
 
 On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no new defect. That does not recheck the wording of rows 9 to 12 against other documents, and `mb-doc-check.py` has not been rerun by the audit.
 
@@ -56,4 +60,8 @@ On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no n
 - `sells_to` starts as `both` outside Mybizz-Ecom, so consumer protections apply unless a company is checked.
 - Acceptances of f-037's three boxes are kept 10 years.
 - A Mybizz-CS work order is cancelled by cancelling its order: f-040 has no single-line cancellation.
+- A link that later emails carry (booking manage link) has its token stored; a link sent once stores only the hash.
+- The `encryption_key` value is also written as a `secret` option, `encryption_key_value`: keyed hashes and the exit export need to read it.
+- A record is marked `test_mode` only while Stripe is connected in test mode, so bank and cash records made before connecting are not hidden later.
+- An invoice's amount due is its total less all its credit notes less the amount paid, never below zero.
 - Not checked: whether Xero, QuickBooks and Wave invoice imports accept negative lines (credit notes in f-035).

@@ -90,7 +90,7 @@ Server-only functions:
 | Function | Used by | Does |
 |---|---|---|
 | `register_step(key, check)` | Each feature named in 1.4 | Adds the feature's check for its step |
-| `create_wizard_steps(product)` | New client, through the management endpoint (f-012) | 1.2 step 1 |
+| `create_wizard_steps(product, trade, language)` | New client, through the management endpoint (f-012) | 1.2 step 1; writes `business_profile.trade` and `app_language` from the registration |
 | `is_live()` | Every public page, channel, booking and order entry point | True when `onboarding_status` is `completed` |
 | `registration_cleanup` (Mgmt, scheduled daily) | — | 1.1 step 7 |
 
@@ -100,7 +100,7 @@ Server-only functions:
 |---|---|---|
 | `registrations` (Mgmt) | Registration functions; Paddle `subscription.activated` | Registration functions; deleted at provisioning or by cleanup |
 | `onboarding_steps` | `get_wizard`, `complete_step` | `create_wizard_steps`, `complete_step`, `skip_step` |
-| `business_profile` (f-004): `onboarding_status`, `onboarding_completed_at` | `is_live`, sign-in | `create_wizard_steps`, `complete_step` |
+| `business_profile` (f-004): `onboarding_status`, `onboarding_completed_at`, `trade`, `app_language` | `is_live`, sign-in | `create_wizard_steps` (`trade` and `app_language` from the registration), `complete_step` |
 | Each step's own tables | That feature's check | That feature's form |
 
 ## 4. Integrations

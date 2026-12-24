@@ -98,6 +98,7 @@ Settings kept as keys (scope rules 11 to 13).
 | `account_state` | platform | Mgmt only: `{"state": "active"}` or `{"state": "suspended", "reason": ..., "since": ..., "public": "open" / "closed"}` | f-012, f-013 |
 | `usage_last_sent` | platform | The local date the heartbeat last carried the usage figures | f-012 |
 | `invoice_sequence` | sequence | Last invoice number used this year: `{"year": 2026, "last": 41}` | f-032 |
+| `credit_note_sequence` | sequence | As above, for `CN-` numbers | f-032 |
 | `quote_sequence` | sequence | As above, for `QT-` numbers | f-017 |
 | `overdue_last_run` | platform | The local date `mark_overdue_invoices` last ran | f-032 |
 | `tax_display_last_run` | platform | The local date the tax display figures were last refreshed | f-033 |

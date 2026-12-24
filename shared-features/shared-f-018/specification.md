@@ -16,6 +16,8 @@ Rule numbers are those of `scope.md`.
 3. The records of each mode, and when DMARC is written, are set by the domain step: [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md), 1.5 step 2. The MX record of domain mailboxes (`inbound-smtp.eu-west-1.amazonaws.com`, priority 10) is written only after the Owner's confirmation (rule 14). `email_config` records each check.
 4. `set_email_mode(mode)` in Settings → Email repeats the domain step's records for the new mode; switching from domain mailboxes to forwarding asks the Owner to point the mail record back to the client's own mail provider first.
 
+f-018 registers with f-003 `register_step` the check of the setup step `channels` (at least one channel is connected).
+
 ### 1.2 Receiving
 
 1. SES receives the email, scans it, checks SPF, DKIM and DMARC, stores the raw email under the client's prefix and publishes to the client's received-email topic, which calls `/_/api/email/inbound`.

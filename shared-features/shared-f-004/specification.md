@@ -23,12 +23,16 @@ The order of the table is the order of the tabs. ✔: the product has the tab.
 |---|---|---|---|---|---|---|---|
 | `business_profile` | Business profile | f-004 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
 | `palette` | Brand palette | f-010 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
+| `hours` | Hours | f-031 | Owner, Manager | ✔ | ✔ | ✔ | |
 | `system_currency` | System currency (view) | f-034 | Owner | | ✔ | ✔ | ✔ |
 | `storefront_currency` | Storefront currency | f-034 | Owner, Manager | | ✔ | ✔ | ✔ |
 | `legal_ack` | Legal acknowledgement (view) | f-026.2 | Owner | ✔ | ✔ | ✔ | ✔ |
 | `payment_gateways` | Payment gateways | f-032 | Owner | | ✔ | ✔ | ✔ |
 | `invoicing` | Invoicing | f-032 | Owner | | ✔ | ✔ | ✔ |
 | `memberships` | Memberships | f-050, f-051 | Owner, Manager | | ✔ | | |
+| `stock_locations` | Stock locations | f-039 | Owner, Manager | | ✔ | ✔ | ✔ |
+| `selling` | Selling | f-040 | Owner, Manager | | ✔ | ✔ | ✔ |
+| `gift_cards` | Gift cards | `mb-4-ecom` f-067 | Owner, Manager | | | | ✔ |
 | `shipping` | Shipping | f-042 | Owner | | ✔ | | ✔ |
 | `users` | Users and permissions | f-001 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
 | `email` | Email | f-018 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
@@ -73,7 +77,7 @@ The order of the table is the order of the tabs. ✔: the product has the tab.
 | `get_business_profile` | Owner, Manager | — | The fields of rule 8 | `not_allowed` |
 | `update_business_profile` | Owner, Manager | Changed fields of rule 8 | — | `not_allowed`, `field_invalid` with the field and message, `demo_read_only` |
 | `upload_logo` | Owner, Manager | `which` (`logo` / `business_logo`), file | — | `not_allowed`, `file_type`, `file_too_large`, `demo_read_only` |
-| `get_feature_switches` | Owner | — | The three switches | `not_allowed` |
+| `get_feature_switches` | Owner | — | The switches of 1.4 | `not_allowed` |
 | `set_feature_switch` | Owner | `switch`, `on` | — | `not_allowed`, `unknown_switch`, `demo_read_only` |
 
 Server-only functions:

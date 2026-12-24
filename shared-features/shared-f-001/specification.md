@@ -53,8 +53,8 @@ The sign-in, set-password and second-factor screens are the application's own, s
 ### 1.5 Every server call
 
 1. The decorator reads `anvil.users.get_user()`. No user, or a role not allowed, or a missing permission flag: the call returns `{'success': False, 'error': 'not_allowed'}` and writes nothing (rule 5).
-2. The session is refused, and the user signed out, when `last_login` is earlier than `sessions_valid_after` (rules 17 and 18), or when the last activity time the decorator keeps in `anvil.server.session` is more than 30 minutes old (rule 14); otherwise the decorator sets that time to now. This works the same on Anvil's hosted service and the App Server. After signing in again the user returns to the same form.
-3. A function marked as needing a fresh second factor is refused unless `last_login` is within the last 5 minutes; the screen asks the user to sign in again with password and second factor, then repeats the action (rule 15).
+2. The session is refused, and the user signed out, when this session's sign-in time, kept in `anvil.server.session` at sign-in, is earlier than `sessions_valid_after` (rules 17 and 18), or when the last activity time the decorator keeps in `anvil.server.session` is more than 30 minutes old (rule 14); otherwise the decorator sets that time to now. This works the same on Anvil's hosted service and the App Server. After signing in again the user returns to the same form.
+3. A function marked as needing a fresh second factor is refused unless this session's sign-in time is within the last 5 minutes; the screen asks the user to sign in again with password and second factor, then repeats the action (rule 15).
 
 ### 1.6 Managing users
 
@@ -79,7 +79,7 @@ The sign-in, set-password and second-factor screens are the application's own, s
 ### 1.9 Changing the sign-in email
 
 1. `request_email_change(new_email)` needs a fresh second factor (1.5 step 3). It refuses an address held by another user (`email_taken`) and, for a Customer, an address held by another contact (`email_taken`). It stores `pending_email`, the SHA-256 hash of a 32-byte token and its expiry 24 hours later, and sends the link to the new address through f-018 `send_email` with `kind` `system`.
-2. A GET of the link shows a Confirm page; the POST `confirm_email_change(token)` checks the token is valid, unexpired and unused, then in one transaction sets `users.email` to `pending_email` with `confirmed_email` true, changes the linked contact's email for a Customer (f-016), clears the token, writes the audit row (rule 20) and ends every other session of the user.
+2. A GET of the link shows a Confirm page; the POST `confirm_email_change(token)` checks the token is valid, unexpired and unused, then in one transaction sets `users.email` to `pending_email` with `confirmed_email` true, changes the linked contact's email for a Customer (f-016), clears the token, writes the audit row (rule 20) and ends every other session of the user; where the confirming session is the user's own, it takes a new sign-in time.
 3. A notice goes to the old address with the time of the change and what to do if the user did not make it: contact the business, or Mybizz for an Owner.
 4. Owners and Managers have no function that changes another user's sign-in email.
 
@@ -106,7 +106,7 @@ Server-only functions, not callable from the browser:
 |---|---|---|
 | `require_role(*roles)`, `require_permission(flag)` | Every feature | The decorators of 1.5 |
 | `require_fresh_second_factor` | Every feature with an action of rule 15 | The check of 1.5, step 3 |
-| `create_customer_account(contact_id)` | f-025, `mb-2-subs` f-051 | Creates a Customer account as in 1.3 |
+| `create_customer_account(contact_id, browser_language)` | f-025, `mb-2-subs` f-051 | Creates a Customer account as in 1.3 |
 | `create_owner_account(email, full_name)` | Mgmt's New client action, through the management endpoint (f-012) | Creates the first Owner account as in 1.3 |
 | `write_audit(...)` | Every feature | Writes one `activity_log` row |
 | `latest_team_sign_in()` | The heartbeat (f-012) | The latest `last_login` of any team member |
@@ -120,6 +120,8 @@ Server-only functions, not callable from the browser:
 | `activity_log` | `list_audit`; f-008's history task | `write_audit` only |
 | `rate_limits` (f-009) | Sign-in | Sign-in |
 | `contacts` (f-016) | `create_customer_account` | — |
+
+f-001 registers `users` with f-009 `register_personal_data`, found by `email`, erase mode `anonymise`: email, full name, phone and photo are emptied and the account is deactivated. An account that rule 17 does not allow to be deactivated is not erased while it is active.
 
 ## 4. Integrations
 

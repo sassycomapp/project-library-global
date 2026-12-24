@@ -1,6 +1,6 @@
 ---
 title: "shared-f-003-scope"
-updated: "2026-12-17"
+updated: "2026-12-24"
 doc-id: "mb-a8146b8c"
 ---
 # shared-f-003 — Scope
@@ -19,7 +19,7 @@ f-003 takes a business from its first visit to a working instance without help: 
 
 ### Registration (f-003.1)
 
-1. A business registers on Mybizz's registration page, which Mgmt serves, for one product. The page asks for the business name, trade, country, the Owner's full name and email, the client's domain (not for `mb-1-fda`), the instance name and the language.
+1. A business registers on Mybizz's registration page, which Mgmt serves, for one product. The page asks for the business name, trade (not for `mb-1-fda`), country, the Owner's full name and email, the client's domain (not for `mb-1-fda`), the instance name and the language.
 2. Registration accepts only a country in Mybizz's markets (f-013) and an instance name of 3 to 30 lowercase letters, digits and hyphens not already in use.
 3. The Owner's email is confirmed by a link valid for 24 hours before the registration goes on.
 4. The page then guides the client, with a short video, through opening the client's own free Cloudflare account, switching R2 on, adding the client's domain to Cloudflare DNS (not for `mb-1-fda`), and inviting Mybizz's Cloudflare user. The registration goes on only when Mgmt sees the invitation.
@@ -50,6 +50,7 @@ f-003 takes a business from its first visit to a working instance without help: 
 - Each step's own fields, texts and checks belong to the feature named in the step table, not to f-003.
 - Changing the email mode after setup is done in Settings, by f-018.
 - The Owner's account, password and second factor are f-001.
+- In a demo app the setup wizard is read-only (f-014 rule 7).
 
 ## Depends on
 

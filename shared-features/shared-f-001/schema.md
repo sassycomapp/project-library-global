@@ -1,6 +1,6 @@
 ---
 title: "shared-f-001-schema"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-23373611"
 ---
 # shared-f-001 — Schema
@@ -54,7 +54,7 @@ Every user: team members and Customers with a portal account. Extends the Anvil 
 | `specialisations` | string | Practitioner specialisations, shown in the booking flow (f-031) |
 | `meeting_link` | string | The practitioner's own video meeting address, used when no Google Calendar is connected (f-031) |
 | `is_demo_visitor` | bool | A demo app sign-in, removed at the nightly reset (f-014) |
-| `language` | string | Screen language code, default `en` (f-006) |
+| `language` | string | Screen language code, set when the account is created: the business language; for a Customer, the browser's language when offered (f-006 rule 3) |
 | `voice_answers` | string | `text` / `voice` / `both`, default `both` (f-023) |
 | `briefing_on` | bool | Morning briefing offered, default true (f-023) |
 | `last_briefing_at` | datetime | (f-023) |

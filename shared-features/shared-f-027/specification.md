@@ -1,6 +1,6 @@
 ---
 title: "shared-f-027-specification"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-0f8675ba"
 ---
 # shared-f-027 — Specification
@@ -12,7 +12,7 @@ Rule numbers are those of `scope.md`.
 ### 1.1 Routing and pages
 
 1. Public pages are served through Anvil Routing. Fixed routes: `/` (Home), `/about`, `/contact`, `/legal/:slug` (f-026), `/reviews` (f-024), `/p/:slug` for the client's own pages; each product feature registers its own routes (for example `/services`, `/blog`, `/shop`).
-2. `pages` holds Home, About, Contact and the client's own pages. Content & Website → Pages lists them with name, SEO title, address, published state and menu position; `create_page(name)` adds a page with a hero and a text section; `set_page_published`, `set_menu_order` and `delete_page` manage them (Home, About and Contact cannot be deleted).
+2. `pages` holds Home, About, Contact and the client's own pages. Content & Website → Pages lists them with name, SEO title, address, published state and menu position; `create_page(name)` adds a page with a hero and a text section; `set_page_published`, `save_page` (the name, menu name, SEO title and description), `set_menu_order` and `delete_page` manage them (Home, About and Contact cannot be deleted).
 3. `register_public_page(route, feature, title_fn, in_menu)` is called at start-up by each feature with public pages, so the menu, the sitemap and the meta tags cover them.
 4. `register_access_guard(fn)` is called at start-up by a product feature that restricts content to some customers. Every public render of a page or of a record of a registered route calls `fn(contact, record_type, record)` on the server; a refused record renders the teaser the feature returns (title, excerpt and how to gain access), never its content, and its full view carries `robots` `noindex`. With no guard registered, every published page and record is public.
 
@@ -22,6 +22,8 @@ Rule numbers are those of `scope.md`.
 2. The Home page's layout comes from `business_profile.homepage_template` (f-004), whose values and section orders are set by the product's layouts feature; changing the layout keeps every section's content.
 3. Content & Website → Pages → Homepage chooses the layout and switches optional sections on or off; content is edited on the page (1.3).
 4. A section whose content is empty is not shown to visitors.
+
+5. f-027 registers `register_image_place("f-027", "pages", "components")` (f-029).
 
 ### 1.3 Editing in place
 
@@ -53,7 +55,7 @@ Rule numbers are those of `scope.md`.
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
 | `get_public_page` | Anyone | Route | Page content and meta | `not_found`, `unavailable` |
-| `list_pages`, `create_page`, `set_page_published`, `set_menu_order`, `delete_page` | Owner, Manager | Page fields | Pages | `invalid`, `protected_page` |
+| `list_pages`, `create_page`, `set_page_published`, `set_menu_order`, `delete_page`, `save_page` | Owner, Manager | Page fields | Pages | `invalid`, `protected_page` |
 | `set_homepage_layout`, `set_section_visible` | Owner, Manager | Layout, section | — | `invalid` |
 | `save_page_edits` | Owner, Manager | Record, changes, `loaded_at` | — | `not_allowed`, `changed_elsewhere`, `invalid` |
 | `get_theme`, `save_theme` | Owner, Manager | `header_style` | — | `invalid` |

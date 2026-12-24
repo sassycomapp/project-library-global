@@ -13,7 +13,8 @@ Rule numbers are those of `scope.md`.
 
 | Folder | Holds | Written by |
 |---|---|---|
-| `backups/daily/{date}/` | The daily copy: one gzip JSON Lines file per table, the media files except the media library's images (f-029), and `manifest.json` | The nightly run; the pre-release copy |
+| `backups/daily/{date}/` | The daily copy: one gzip JSON Lines file per table, the media files except the media library's images (f-029), and `manifest.json` | The nightly run |
+| `backups/daily/{date}-release-{HHMMSS}/` | A pre-release copy (rule 4), under the same 7-day lock | `pre_release_backup` |
 | `backups/weekly/{date}/` | The Sunday copy, as above | The nightly run |
 | `history/{table}/{year}/{month}/` | Rows moved out of the tables, as JSON Lines | The nightly run |
 | `audit/{year}/{month}/` | `activity_log` rows older than 30 days | The nightly run (f-001) |
@@ -40,7 +41,8 @@ Rule numbers are those of `scope.md`.
 2. **Backup:** every data table is written to `backups/daily/{date}/`, page by page, with the media files of its media columns; the `files` rows of `kind` `image` are copied without their media files, whose originals the client keeps (decision 33); `manifest.json` lists each table's row count and the files' sizes, and is written last. On Sunday the same copy is written to `backups/weekly/{date}/`. Copies beyond the last 7 daily and 4 weekly are deleted once their lock has ended.
 3. **History moves:** each move registered with `register_archive(table, age_days, folder, mode)` runs in turn. `mode` is `move` (write the rows to the folder, then delete them) or `body` (write the body to the folder, empty it, keep the row as the index). A row is deleted or emptied only after its write is confirmed.
 4. **History deletion:** objects in each registered folder, raw payloads in `webhooks/` and dispute evidence packs in `disputes/` (f-036) (10 years each), older than their period in the bucket are deleted; the periods are those of the regulatory compliance baseline, named in the table below.
-5. The run writes one `storage_runs` row per step with its counts and outcome; a failed step is retried at the next hour, and its failure shows on the dashboard's errors card (f-005) and raises a `backup_failed` item (f-049 `raise_item`).
+5. **Table retention:** data requests closed for 2 years are deleted, and rows f-009 marked with an end date that has passed are deleted or anonymised (f-009 specification 1.3 step 4).
+6. The run writes one `storage_runs` row per step with its counts and outcome; a failed step is retried at the next hour, and its failure shows on the dashboard's errors card (f-005) and raises a `backup_failed` item (f-049 `raise_item`).
 
 Registered moves:
 
@@ -54,7 +56,7 @@ Registered moves:
 
 ### 1.3 Pre-release copy and restore
 
-1. Mgmt calls `pre_release_backup` through the management endpoint (f-012) before a release reaches the instance; it writes a copy as 1.2 step 2 and returns its manifest.
+1. Mgmt calls `pre_release_backup` through the management endpoint (f-012) before a release reaches the instance; it writes a copy as 1.2 step 2 into its own folder, `backups/daily/{date}-release-{HHMMSS}/`, and returns its manifest. Pre-release copies are not counted among the last 7 daily copies and are deleted once their lock has ended.
 2. Mgmt calls `restore_from_backup(copy, tables)`; the instance checks the copy's manifest, empties each chosen table and loads it from the copy in one background task (for `files`, only the rows not of `kind` `image`, which stay as they are), compares row counts with the manifest, applies again every erasure made since the copy (f-009 `reapply_erasures`), writes `data_restored` to the audit trail, and notifies the Owner.
 
 3. `backup_status`, called by Mgmt daily, returns the latest daily copy's date, its manifest's table row counts and file sizes, and the business's local date.

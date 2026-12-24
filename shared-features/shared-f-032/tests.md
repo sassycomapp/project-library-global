@@ -1,6 +1,6 @@
 ---
 title: "shared-f-032-tests"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-21dacbaa"
 ---
 # shared-f-032 — Acceptance tests
@@ -37,3 +37,5 @@ Shared by every product that uses f-032. Rule numbers are those of `scope.md`; g
 | f-032-AT-26 | A booking hold expired and the slot taken | The late payment completes | Refunded in full; customer and Owner told | 6 | BR |
 | f-032-AT-27 | Sample invoices, outside demo mode | Run the overdue task and the usage figure; open the invoice list and the dashboard | No reminder; no sample invoice in the usage figure; the list and dashboard show the sample invoices | 5 | BR |
 | f-032-AT-28 | Timezone Pacific/Auckland, 31 December 23:30 local (UTC still 31 December 10:30) and 1 January 00:30 local | Issue an invoice at each time | Numbers carry the local year of each | 3 | BR |
+| f-032-AT-29 | Owner saves the bank details | Issue an invoice and open its pay page; an Admin calls `save_bank_details` | Both show the details; the Admin is refused | 1 | SC |
+| f-032-AT-30 | An unpaid £100 invoice | Issue a £40 credit note, open the pay page; then credit the remaining £60 | £60 is asked; the invoice becomes `paid` and no reminder is sent | 4 | BR |

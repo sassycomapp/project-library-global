@@ -12,7 +12,7 @@ Rule numbers are those of `scope.md`.
 ### 1.1 Getting access
 
 1. The confirmation email of a contact's first booking, order, payment, accepted quote or membership carries the link "Create your account" to `/portal/access`, with the email filled in, when the contact has no Customer account.
-2. On `/portal/access` a person enters an email. `request_portal_access(email)` checks `check_rate("portal_access:" + client IP hash, 5, 1 hour)` (f-009); when the address belongs to a contact with at least one booking, order, payment, accepted quote or membership and no Customer account, it calls f-001 `create_customer_account(contact_id)`, which sends the set-password link. The page always says "If this address can have an account, an email is on its way."
+2. On `/portal/access` a person enters an email. `request_portal_access(email)` checks `check_rate("portal_access:" + client IP hash, 5, 1 hour)` (f-009); when the address belongs to a contact with at least one booking, order, payment, accepted quote or membership and no Customer account, it calls f-001 `create_customer_account(contact_id, browser_language)`, which sends the set-password link. The page always says "If this address can have an account, an email is on its way."
 3. `invite_to_portal(contact_id)` (Owner, Manager, Admin) does the same from the contact record.
 4. A contact with an account that is `invited` receives the set-password link again; an `active` account receives nothing new.
 5. A Customer then sets a password and a second factor and signs in as f-001 sets out, and lands on My Dashboard.
@@ -44,7 +44,7 @@ Rule numbers are those of `scope.md`.
 
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
-| `request_portal_access` | Anyone | `email` | — (same answer every time) | `rate_limited` |
+| `request_portal_access` | Anyone | `email`, `browser_language` | — (same answer every time) | `rate_limited` |
 | `invite_to_portal` | Owner, Manager, Admin | `contact_id` | — | `not_found`, `no_email`, `already_active` |
 | `get_portal_sections`, `get_portal_dashboard` | Customer | — | Sections, summaries | `unavailable` |
 | `get_my_account`, `update_my_details` | Customer | Fields | Details | `invalid`, `unavailable` |

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-043-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-65414367"
 ---
 # shared-f-043 — Specification
@@ -24,6 +24,8 @@ Rule numbers are those of `scope.md`.
    - the AI's own flags (custom pricing, commitment) can only add `needs_review`, never clear it, and a missing or malformed AI answer gives `needs_review`.
    A draft marked `needs_review` is never sent without a team member's approval (f-049).
 3. Knowledge → Preview (Owner, Manager) shows the pack as the AI sees it for a sample question, so the client can check what the AI knows.
+
+f-043 registers with f-003 `register_step` the checks of the setup steps `tone` (a tone and a signature are saved) and `services` (at least one service has its "from" price).
 
 ### 1.2 FAQs
 

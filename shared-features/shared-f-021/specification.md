@@ -18,6 +18,8 @@ Rule numbers are those of `scope.md`.
 5. When `account_state.public` is `closed` (f-013), the task drafts nothing; in a test copy f-048's sending holds anything for a non-team member (f-011).
 6. On `booking_completed` for a booking with a lead (f-031), a follow-up draft for the assigned team member is added to the approval queue (f-049).
 
+f-021 registers with f-003 `register_step` the check of the setup step `follow_up` (the delay and the maximum attempts are saved).
+
 ### 1.2 Tasks (f-021.2)
 
 1. `save_task` creates or edits a task, and clears `reminded_at` when `due_at` changes; `complete_task` sets `completed_at`; `reopen_task` clears `completed_at` and `reminded_at`, so a moved or reopened task reminds again.

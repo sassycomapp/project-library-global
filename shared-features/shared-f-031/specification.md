@@ -25,7 +25,7 @@ Rule numbers are those of `scope.md`. Times are stored in UTC and computed in th
 ### 1.3 Booking
 
 1. The flow: service → practitioner or "any available" → time (or session and places) → meeting type (and address for `at_customer`) → details (name, email, phone; pre-filled for a signed-in customer) → intake form when the service has one → notes → the payment option, with the alternatives of the price rules (1.10) → the f-026 acceptance box → confirm, whose button reads f-037's `book_and_pay` when the booking is paid at booking (f-037 specification 1.2 step 9).
-2. `create_booking(...)` runs in one transaction: re-checks the slot, practitioner, resource and places (rule 4); on a clash returns `slot_taken` with the nearest free times; creates or updates the contact (f-016 `register_contact_link`, `add_contact_event`); records the source and the `utm_*` values from the page (f-020 rule 2, f-028), and `lead_id` when the booking follows a lead; calls f-026 `record_acceptance`; creates the booking with `booking_number` `BK-{year}-{sequence}`; for a group booking adds the places to `places_taken`.
+2. `create_booking(...)` runs in one transaction: re-checks the slot, practitioner, resource and places (rule 4); on a clash returns `slot_taken` with the nearest free times; creates or updates the contact (f-016 `find_or_create_contact`, `add_contact_event`); records the source and the `utm_*` values from the page (f-020 rule 2, f-028), and `lead_id` when the booking follows a lead; calls f-026 `record_acceptance`; creates the booking with `booking_number` `BK-{year}-{sequence}`; for a group booking adds the places to `places_taken`.
 3. The meeting link: for `video`, a Google Meet link is created with the calendar event when the practitioner's calendar is connected (1.8), else the practitioner's `meeting_link`; a video booking with neither is refused at set-up, since the service cannot offer `video` to that practitioner.
 4. A booking with nothing to pay now is `confirmed` at once (rule 6). For `full` or `deposit`, the booking is `pending` with `hold_expires_at` 30 minutes ahead, and f-032 creates a Stripe Checkout Session for the amount with `expires_at` equal to `hold_expires_at`, embedded in the booking page so the flow has no outside redirect; the emailed payment link is that same session, so it ends with the hold.
 5. On confirmation: the confirmation email (f-018 transactional) with the `.ics` invite, the manage link, the call link or address, and "Create your account" when the contact has no Customer account (f-025 specification 1.1 step 1); the event `booking_confirmed` (f-021); when the booking came from a front desk conversation on webchat, WhatsApp or SMS, a short fixed confirmation is also handed to f-049 `decide` on that channel with `metadata.reply_kind` `booking_confirmation`; for Mybizz-FDA, the lead moves to `meeting_booked` (`mb-1-fda-f-016-a`).
@@ -54,10 +54,10 @@ Mybizz-Subs offers `full` only: a member beyond the allowance, or a non-member, 
 
 ### 1.6 Reschedule and cancel
 
-1. The manage link `/booking/{token}` carries a random token stored only as `manage_token_hash`; it is valid until the booking's start. Calls count against `check_rate("booking_manage:"+IP hash, 20, 1 hour)` (f-009).
+1. The manage link `/booking/{token}` carries a random token kept in `bookings.manage_token`, so that every email can carry the link; it is valid until the booking's start. Calls count against `check_rate("booking_manage:"+IP hash, 20, 1 hour)` (f-009).
 2. The customer reschedules or cancels there or in the portal's My Bookings until `free_cancel_hours` before the start; after it the page shows the business's contact details. A reschedule moves the booking in one transaction with the checks of rule 4 and sends a new invite.
 3. Cancellation: the slot, resource and places are freed; refunds follow rule 9 through f-032 `refund_payment`; a session paid through a price rule (1.10) returns to its package or allowance, which counts only bookings that are not cancelled; event `booking_cancelled`; an updated invite cancels the calendar entry.
-4. The business cancels or reschedules from the booking at any time, with a full refund of anything paid.
+4. The business cancels or reschedules from the booking at any time. `cancel_booking` takes `requested_by`: `business` refunds anything paid in full; `customer` (the customer asked the business to cancel) refunds by rule 9.
 
 ### 1.7 Reminders
 
@@ -65,7 +65,7 @@ The task `send_booking_reminders` runs every 15 minutes and sends, once each, th
 
 ### 1.8 Google Calendar (f-031.2)
 
-1. Settings → My calendar connects the signed-in team member's Google Calendar through one Mybizz-owned Google Cloud OAuth client, verified by Google for the scopes `calendar.freebusy` and `calendar.events`, whose consent screen links the Mybizz privacy notice (`mybizz.live/privacy.html`). The client id and secret are platform credentials of the instance (f-002), written by Mgmt (`mb-5-mgmt` f-074), never in the Vault and so never in an export.
+1. My calendar, in the team member's own account settings, connects the signed-in team member's Google Calendar through one Mybizz-owned Google Cloud OAuth client, verified by Google for the scopes `calendar.freebusy` and `calendar.events`, whose consent screen links the Mybizz privacy notice (`mybizz.live/privacy.html`). The client id and secret are platform credentials of the instance (f-002), written by Mgmt (`mb-5-mgmt` f-074), never in the Vault and so never in an export.
    - The instance sends the team member to Google with a signed `state`: the instance address, the user, a nonce and a 10-minute expiry, as `base64url(JSON {instance, user, nonce, expires})`, a full stop, and `base64url(HMAC-SHA256)` of the first part with `oauth_state_key`.
    - Google returns to the one fixed redirect `https://connect.mybizz.live/_/api/google/callback`, a stateless relay served by Mgmt. It checks the signature and expiry, forwards the code and `state` to that instance's management action `connect_calendar_code` (registered by f-031) and returns the browser to the instance; it stores nothing and never sees a token. A `state` that fails is refused.
    - The instance checks the `state` again (signature, expiry, user, unused nonce), exchanges the code for the tokens with the relay's address as `redirect_uri`, and stores the refresh token in the Vault (f-002).
@@ -94,9 +94,9 @@ The task `send_booking_reminders` runs every 15 minutes and sends, once each, th
 
 ### 1.12 Figures, registrations and sample rows
 
-1. `register_summary("f-031", summarise_bookings, …)` writes `service_performance` and `practitioner_performance` per day (f-005); revenue is filled only where the product takes payments.
+1. `register_summary("f-031", summarise_bookings, …)` writes `service_performance` and `practitioner_performance` per day (f-005); revenue is filled only where the product takes payments. A second `register_summary("f-031", summarise_booking_day, "daily_summary")` writes `booking_count`, `meetings_attended` and `meetings_no_show`.
 2. `register_usage("last_booking_date", …)` (f-012).
-3. f-031 registers with f-023 the screen `bookings` (`register_voice_screen`), the voice questions (the schedule of a day or week, the next appointment, the first customer of the day and a customer's last booking), the booking voice form, the insights `busiest_days`, `popular_slots`, `availability_advice`, `cancellations_by_service` and `average_booking_value`, as the product has them, and today's bookings in the briefing; with f-022 the assists `service_description`, `booking_insights` and `availability_insights`, as the product has them; with f-025 My Bookings (`register_portal_section("my_bookings", …)`, upcoming bookings as its summary); with f-021 the events `booking_confirmed`, `booking_completed`, `booking_no_show` and `booking_cancelled`; with f-029 its image places (`services.images`); with f-009 `bookings` (found through the contact; erase mode removes `special_requests`, `customer_address` and intake answers and keeps the booking for the accounts).
+3. f-031 registers with f-023 the screen `bookings` (`register_voice_screen`), the voice questions (the schedule of a day or week, the next appointment, the first customer of the day and a customer's last booking), the booking voice form, the insights `busiest_days`, `popular_slots`, `availability_advice`, `cancellations_by_service` and `average_booking_value`, as the product has them, and today's bookings in the briefing; with f-022 the assists `service_description`, `booking_insights` and `availability_insights`, as the product has them; with f-025 My Bookings (`register_portal_section("my_bookings", …)`, upcoming bookings as its summary); with f-021 the events `booking_confirmed`, `booking_completed`, `booking_no_show` and `booking_cancelled`; with f-029 its image places (`services.images`); with f-016 `register_contact_link` for `bookings` and `recurring_series`; with f-003 `register_step` the check of the setup step `team` (at least one practitioner has weekly hours); with f-009 `bookings` (found through the contact; erase mode removes `special_requests`, `customer_address` and intake answers and keeps the booking for the accounts).
 4. `register_dispute_evidence("booking", fn, on_closed)` (f-036 specification 1.2 step 1): `fn` gives the service, date and time, attendance status, the f-026 acceptance of the cancellation terms and the history of the manage link; `on_closed` marks the booking's payment status `disputed` when the dispute is lost.
 5. In a product with f-037, at booking and cancellation f-031 calls f-037 `consumer_terms(contact, "service", service)`; the early-start acceptance, the refund within the period and the `leisure_dated` exception follow f-037 specification 1.4 step 1. f-031 registers `register_withdrawal_handler("booking", on_booking_withdrawn)`: a withdrawal cancels the booking and refunds by f-037 specification 1.4 step 1.
 6. Outside demo mode, every public and portal read, the reminders, the calendar sync and the usage figures leave out sample rows (f-015 `is_sample`). The team's calendar, lists and figures show them while sample data exists (f-015 rule 11).
@@ -108,9 +108,9 @@ The task `send_booking_reminders` runs every 15 minutes and sends, once each, th
 | `get_free_times` | Anyone | Service, practitioner, dates, places | Times or sessions | `invalid` |
 | `create_booking` | Anyone; team members for others | Booking fields | Booking, checkout | `slot_taken`, `invalid`, `acceptance_needed` |
 | `get_booking_by_token`, `reschedule_by_token`, `cancel_by_token` | Anyone with the link | Token, time | Booking | `not_found`, `window_passed`, `slot_taken`, `rate_limited` |
-| `confirm_booking`, `complete_booking`, `mark_no_show`, `cancel_booking`, `reschedule_booking` | Owner, Manager, Admin; Staff for their own (`complete_booking`: also from a member check-in, f-052) | Booking | Booking | `invalid_status`, `slot_taken` |
+| `confirm_booking`, `complete_booking`, `mark_no_show`, `cancel_booking`, `reschedule_booking` | Owner, Manager, Admin; Staff for their own (`complete_booking`: also from a member check-in, f-052) | Booking; `cancel_booking` also `requested_by` | Booking | `invalid_status`, `slot_taken` |
 | `get_calendar_items` | Team members | Period, filters | Items | — |
-| `save_service`, `save_availability`, `save_exception`, `save_resource`, `save_group_session` | Owner, Manager; practitioners for their own hours | Fields | Row | `invalid` |
+| `save_service`, `save_availability`, `save_exception`, `save_resource`, `save_group_session`, `save_intake_form` | Owner, Manager; practitioners for their own hours | Fields | Row | `invalid` |
 | `create_recurring_series`, `cancel_recurring_series` | Customer for their own; team members | Booking, pattern, end | Series, clashes | `invalid` |
 | `connect_calendar`, `disconnect_calendar` | The team member | — | Google's sign-in address; — | `oauth_failed` |
 | `open_group_sessions` | Anyone | Service | Sessions with places left | — |
@@ -121,10 +121,10 @@ Server-only: `on_booking_paid` (f-032), `register_booking_price_rule`, `register
 
 | Data | Read | Written |
 |---|---|---|
-| `services`, `availability_rules`, `availability_exceptions`, `resources`, `group_sessions` | Free times, booking page, calendar | Set-up screens |
+| `services`, `availability_rules`, `availability_exceptions`, `resources`, `group_sessions`, `booking_metadata_schemas` | Free times, booking page, calendar | Set-up screens |
 | `bookings`, `recurring_series` | Calendar, portal, manage page, figures | Booking, statuses, tasks |
 | `calendar_connections`, the Vault | Free times, event writing | Connect, sync |
-| `service_performance`, `practitioner_performance` | f-005 | f-005 summary task |
+| `service_performance`, `practitioner_performance`, `daily_summary` (booking columns) | f-005 | f-005 summary task |
 
 ## 4. Integrations
 
@@ -138,7 +138,7 @@ Server-only: `on_booking_paid` (f-032), `register_booking_price_rule`, `register
 ## 5. Security
 
 - Every team function checks the role on the server; Staff are limited to their own bookings in every function, the calendar included.
-- Manage tokens are random, stored only as a hash, valid until the start, and rate-limited.
+- Manage tokens are random, valid until the start, and rate-limited.
 - Google tokens are in the Vault; the sync reads free/busy and its own events only. The OAuth `state` is signed, expires in 10 minutes and is used once; the relay holds no data.
 - Money and time logic run on the server only.
 
