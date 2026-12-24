@@ -1,7 +1,7 @@
 ---
 title: "anvil-ai-agent"
 doc-id: "mb-53f8aa46"
-updated: "2026-11-01"
+updated: "2026-12-24"
 ---
 # The Anvil AI Agent — What It Can Do and How MyBizz Uses It
 
@@ -75,8 +75,9 @@ The agent therefore prepares a schema change, and only the developer can make th
 
 | Use | PDLF step | Rule |
 |---|---|---|
-| Building each form from its approved wireframe, screen HTML and screen PNG | Step 29 | One form per conversation; the agent is told not to touch other forms, server modules or the schema |
-| Preparing schema changes from a project's `schema-migration-log.md` | Step 17 | One group of tables per conversation; the developer applies every change through **Resolve**; renames are done by hand |
+| Wiring each form to its server functions, as its spec sheet states | `mo-ui-production` section 4 | The agent fills the empty event handlers only; it is told not to touch the UI, server modules or the schema |
+
+The agent builds no form and prepares no schema change: `mb-form-builder` builds forms, and Claude writes schema changes into `anvil.yaml`.
 
 Every agent prompt MyBizz uses states three things: exactly what to change, everything that must not change, and that the agent lists its plan and waits for confirmation. Because the agent commits automatically, its work is pulled to the local copy afterwards (Steps 30 and 33) before any other agent works on the app.
 

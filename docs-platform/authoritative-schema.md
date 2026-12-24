@@ -111,7 +111,7 @@ Kept 30 days.
 |---|---|---|
 | `timestamp` | datetime | |
 | `status` | string | `healthy` / `degraded` / `unhealthy` |
-| `metrics` | simpleObject | Release version, schema fingerprint, background task status, queued retries, error count |
+| `metrics` | simpleObject | Release version, schema fingerprint, background task status, error count |
 | `created_at` | datetime | |
 
 ### `error_log`

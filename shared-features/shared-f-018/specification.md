@@ -42,7 +42,7 @@ f-018 registers with f-003 `register_step` the check of the setup step `channels
 | 3 | `is_sample` of the contact or related row (f-015), outside demo mode | `sample` |
 | 4 | `account_state.public` is `closed` and the recipient is not a team member (f-013) | `suspended` |
 | 5 | `is_test_copy` and the recipient is not an active team member (f-011); also writes `email_held` to the audit trail | `test_copy` |
-| 6 | Demo mode and the email has no demo user behind it, or goes to another address, except the sign-in code of `request_demo_code` (f-014) | `demo` |
+| 6 | Demo mode and the email has no demo user behind it, except the sign-in code of `request_demo_code` (f-014). An email with a demo user behind it goes to that user's proved address in place of the recipient's | `demo` |
 | 7 | `kind` is `marketing` and the contact has no `consent.marketing` or has `email_opt_out` (f-016); `consent_pending` instead while `consent.pending_since` is less than 30 days ago | `no_consent` / `consent_pending` |
 | 8 | `config.email_pause` holds `marketing` for a marketing email, or `all` for any kind but `system` | `paused` |
 

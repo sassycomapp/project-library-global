@@ -1,7 +1,7 @@
 ---
 title: "spec-testing-methodology-standards"
 doc-id: "mb-0ab4d14d"
-updated: "2026-10-23"
+updated: "2026-12-24"
 ---
 # Testing Methodology
 
@@ -97,7 +97,7 @@ A concrete test plan, regardless of project, includes:
 3. Each role's navigation shows only what it may use: a restricted link is **hidden**, not merely disabled (test BR-03).
 
 ```python
-@authenticated_endpoint(roles=['Owner', 'Manager', 'Admin'])
+@require_role('owner', 'manager', 'admin')
 def get_contacts():
     ...
 ```

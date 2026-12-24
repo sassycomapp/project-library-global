@@ -68,7 +68,7 @@ None is permitted. Stripe is the only payment webhook source.
 | Logging | Every webhook with a valid signature is logged to the `webhook_log` table. A webhook with an invalid signature gets HTTP 400, no `webhook_log` row and an `error_log` entry |
 | Processing | Deferred to background task — never process in HTTP handler |
 | Error handling | Log failures to `webhook_log.error_message` |
-| Reconciliation | Every 5 minutes, unprocessed `webhook_log` rows are retried by their feature's task: `retry_stripe_events` (f-032), `retry_ses_events` (f-018), `retry_easyship_events` (f-042) |
+| Reconciliation | Every 5 minutes, unprocessed `webhook_log` rows (`status` `received` or `failed`) are retried by their feature's task: `retry_stripe_events` (f-032), `retry_ses_events` (f-018), `retry_easyship_events` (f-042) |
 
 ---
 

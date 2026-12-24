@@ -17,13 +17,14 @@ Read this file first when the audit resumes, then `remediation-log.md` and `feat
 - Step 3, groups 1 to 3 (shared f-001 to f-009 and f-027 to f-034; Mybizz-Ecom; Mgmt): done and committed (`findings/h` to `m`; `tools/b15.py` to `b26.py`).
 - Step 3, fourth group (`adr-global`, `policy-global`): done 2026-12-24 (`findings/n`, `o`; `tools/b27.py`). Committed 2026-12-24. R10 and R11 are done, R9 is declined.
 - Step 3, fifth group (global specifications, `GLOSSARY.md`, Stripe documents): done 2026-12-24 (`findings/p`, `q`, `r`; `tools/b29.py` to `b31.py`). Committed 2026-12-24.
-- Step 3, sixth group (Mybizz-CS `docs-local`): done 2026-12-24 (`findings/s`, `t`; `tools/b32.py`). Waiting for David's `commit-all.sh`. R13 to R16 are done (`tools/b33.py`); R17 is open.
+- Step 3, sixth group (Mybizz-CS `docs-local`): done 2026-12-24 (`findings/s`, `t`; `tools/b32.py`). Committed 2026-12-24. R13 to R16 are done (`tools/b33.py`).
+- Step 3, seventh group (Mybizz-CS `docs-standard-local`, `guides-local`, `adr-local`, `specifications-local`, `policy-local`): done 2026-12-24 (`findings/u`, `v`; `tools/b34.py`, `b35.py`). R17 to R20 are done. Waiting for David's `commit-all.sh`.
 - No reader is running.
 - `feature-ledger.md` is current. `tools/ledger.py` rewrites it.
 
 ## Exact next step
 
-Step 3, next group: Mybizz-CS standard documents and guides. Then `security-global` and `test-suite` (added by David 2026-12-24).
+Step 3, last group: `security-global` and `test-suite` (added by David 2026-12-24).
 
 Start every audit session in the `Projects-Global` workspace. The other project workspaces refuse edits to these folders.
 
@@ -112,8 +113,6 @@ Answered by David 2026-12-24 and applied (`tools/b8.py`, `b9.py`): 1 one confirm
 
 ## Observations to judge (not yet findings or corrections)
 
-- Mybizz-CS `scaffold-spec.md` (Server code, template paragraph) makes the four homepage layouts separate forms; f-058 makes a layout a section order. Judge with the CS standard documents.
-
 - `security-global` and the `test-suite` documents are now the last reading group of step 3.
 
 - A few shared-feature tests sampled use BR or DM for matters that look like business rules (for example f-032). Mgmt's were corrected (log row 55). Check the group letters of the shared and product tests in step 7.
@@ -128,9 +127,12 @@ Answered by David 2026-12-24 and applied (`tools/b8.py`, `b9.py`): 1 one confirm
 
 ## Removal requests
 
-Open:
+None is open.
 
-- R17 (found 2026-12-24, not yet asked in a report): `docs-standard-local/integration-architecture.md` of Mybizz-CS says that when R2 is unavailable "the write is queued and retried (Background Tasks); the Owner is told if it keeps failing", the same promise R16 removed from `user-flows.md`. Ask with the CS standard documents.
+- R17: David approved 2026-12-24; the retry queue and its alerts removed (`tools/b36.py`).
+- R18: David approved 2026-12-24; the old scheduled-task table replaced by a pointer (`tools/b37.py`).
+- R19: David approved 2026-12-24; the four homepage local forms removed and the homepage layouts stated as section orders of one form (`tools/b39.py`).
+- R20: David approved 2026-12-24; the Dashboard notice for a failed webhook removed; retry of `received` and `failed` rows stated (`tools/b40.py`).
 
 - R13: David approved 2026-12-24; the trust strip removed from `DESIGN.md` and its four homepage section orders replaced by f-058's (`tools/b33.py`).
 - R14: David approved 2026-12-24; the content panel pattern removed from `DESIGN.md`.

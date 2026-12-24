@@ -98,7 +98,7 @@ Each background task must define its failure behavior. The following table speci
 | Appointment reminders (1h) | Retry, then skip | 2 | 5 minutes | Log to `error_log` — shorter window means fewer retries |
 | Lifecycle stage updates | Retry full batch | 2 | 30 minutes | Log to `error_log`, run at the next hourly run |
 | Automated task generation | Retry full batch | 2 | 30 minutes | Log to `error_log`, run on the next run (f-021) |
-| Webhook processing | Not retried automatically | — | — | Error kept on the `webhook_log` row and pushed to mb-5-mgmt; a failed dispatch is picked up by the 5-minute reconciliation task ([[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) section 2.4) |
+| Webhook processing | Retried by the 5-minute reconciliation task | — | 5 minutes | Error kept on the `webhook_log` row and counted in the heartbeat to mb-5-mgmt; the reconciliation task picks up every row not `processed` ([[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) section 2.4) |
 
 **General rules:**
 - All retries use exponential backoff unless specified otherwise
