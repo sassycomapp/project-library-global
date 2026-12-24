@@ -46,7 +46,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.7 Segments
 
-`preview_segment(rules, match)` returns the count and the first 50 contacts; `segment_contact_ids(segment_id)` returns the members at the time of use. The four built-in segments are created at first start with `segment_type` `prebuilt` and cannot be edited or deleted.
+`preview_segment(rules, match)` returns the count and the first 50 contacts; `segment_contact_ids(segment_id)` returns the members at the time of use. The four built-in segments are created at first start with `segment_type` `prebuilt` and cannot be edited or deleted. A product feature adds a rule with `register_segment_rule(key, match_fn)` and a built-in segment with `register_prebuilt_segment(name, rules)`; `match_fn(contact, value)` returns True when the contact meets the rule.
 
 ### 1.8 Personal data
 
@@ -84,6 +84,7 @@ Server-only:
 | `register_contact_link` | Every feature linking to `contacts` | 1.4 |
 | `create_lead` | f-020, f-043 to f-049, Add as lead | 1.6 |
 | `segment_contact_ids` | f-019 and product features | 1.7 |
+| `register_segment_rule`, `register_prebuilt_segment` | Product features, at start-up | 1.7 |
 | `update_lifecycle_stages` | Scheduled task, hourly in UTC, acting once per local date | 1.2 step 3 |
 
 ## 3. Data flow

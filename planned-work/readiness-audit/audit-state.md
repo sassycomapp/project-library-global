@@ -1,8 +1,11 @@
 ---
+
 title: "audit-state"
 updated: "2026-12-24"
 doc-id: "mb-b71710ba"
+
 ---
+
 # Readiness audit — state
 
 Read this file first when the audit resumes, then `remediation-log.md` and `feature-ledger.md`.
@@ -25,15 +28,15 @@ For Mybizz-Ecom in step 3: f-059 to f-062, f-064 and f-069 say "visitor's langua
 
 ## Baseline results
 
-| Check | Result before any change |
-|---|---|
-| Register | 193 rows: 81 main features, 112 parts; 49 shared, 32 project; none marked as unscoped |
-| Links and front matter, 6 libraries | No broken link |
-| Feature folders | 88: 81 features and 7 adaptations. The 7 adaptations had no `readme.md` or `tests.md`; 8 features own no table and have no `schema.md` |
-| Rules without a test | 0 in the 81 features; all 24 rules of the 7 adaptations |
-| Written tests | 1,586, none of which can be run until the applications are built |
-| App folders | 13 validate; no secret in any commit; scanner failures are listed under "Baseline detail" |
-| Copies against GitHub | All 13 app folders and 6 libraries equal the last commit on GitHub |
+| Check                               | Result before any change                                                                                                               |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Register                            | 193 rows: 81 main features, 112 parts; 49 shared, 32 project; none marked as unscoped                                                  |
+| Links and front matter, 6 libraries | No broken link                                                                                                                         |
+| Feature folders                     | 88: 81 features and 7 adaptations. The 7 adaptations had no `readme.md` or `tests.md`; 8 features own no table and have no `schema.md` |
+| Rules without a test                | 0 in the 81 features; all 24 rules of the 7 adaptations                                                                                |
+| Written tests                       | 1,586, none of which can be run until the applications are built                                                                       |
+| App folders                         | 13 validate; no secret in any commit; scanner failures are listed under "Baseline detail"                                              |
+| Copies against GitHub               | All 13 app folders and 6 libraries equal the last commit on GitHub                                                                     |
 
 ## Next steps, in order
 
@@ -69,16 +72,17 @@ For Mybizz-Ecom in step 3: f-059 to f-062, f-064 and f-069 say "visitor's langua
 
 ## Saved questions
 
-1. After a customer sends STOP by SMS or WhatsApp, does the customer get one confirmation message, or nothing? The feature folders (f-048 rule 3, f-016 rule 4) say one confirmation; the Mybizz-FDA concept and explainer say nothing further. Recommended: one confirmation.
-2. The Mybizz-FDA feature list promises screens "in English, with French, German, Spanish and Italian to follow". f-006 gives all five. Recommended: promise all five.
-3. f-004 keeps two switches, a legal compliance switch and a data governance acknowledgement, which f-026 never describes. Are they still wanted? Recommended: no; removal needs David's yes.
-4. Mgmt f-079 starts at $1 = 0.80 pounds; f-013 names 0.745 as the only rate. Is the difference a deliberate safety margin? Recommended: use 0.745.
-5. May the missing `.gitignore` lines (`.env`, `.pytest_cache`) be added to the FDA, Subs, Ecom and Mgmt app folders? They are report-only in this audit. Recommended: yes.
-6. Does Mybizz-Subs take payment for a class or session outside a plan (by a non-member, or beyond the allowance)? Three Mybizz-Subs documents say yes; the register gives f-031.5 to Mybizz-CS only. Recommended: yes, payment in full only.
-7. Who may change the Memberships settings tab: Owner only (f-004) or Owner and Manager (f-051, twice)? Recommended: Owner and Manager.
-8. Can a Mybizz-Subs client import existing members straight onto a plan? Two documents promise it; no feature designs it. Recommended: yes.
-9. Should Mybizz-Subs have contact segments by membership status (active, paused, overdue, former)? Promised; not designed. Recommended: yes.
-10. Should the client be told of Stripe early fraud warnings? f-036 scope and test AT-03 say so; nothing receives them. Recommended: drop the words "or early warning" (needs David's yes).
+Question 13 answered yes 2026-12-24 and applied (`tools/b13.py`). No saved question is open.
+
+Question 12 answered yes 2026-12-24 and applied (`tools/b12.py`).
+
+Question 8 answered yes, with a "paid up to" date, 2026-12-24, and applied (`tools/b11.py`).
+
+Question 11: David approved 2026-12-24; `legal_compliance_enabled` and `legal_compliance_enabled_at` removed from the f-004 schema.
+
+Question 4 answered 2026-12-24 (fetch the rate automatically) and applied (`tools/b10.py`).
+
+Answered by David 2026-12-24 and applied (`tools/b8.py`, `b9.py`): 1 one confirmation after STOP; 2 five languages; 3 keep both switches (data governance acknowledgement added to f-026.2; the other is question 11); 5 ignore lines added to the 10 app folders; 6 Mybizz-Subs takes payment at booking, in full only; 7 Memberships tab Owner and Manager; 9 segments by membership status; 10 the client is told of early fraud warnings.
 
 ## Observations to judge (not yet findings or corrections)
 
@@ -87,7 +91,5 @@ For Mybizz-Ecom in step 3: f-059 to f-062, f-064 and f-069 say "visitor's langua
 
 ## Removal requests
 
-Question 3 becomes one if David says the switches are not wanted. Question 10 becomes one if David says no warnings.
-
-- R3 (open): remove "unpaid `expenses`" from the currency decision in f-035 and from `statutory-justification-register.md`. An expense is always recorded as paid, so there is no unpaid expense. Recommended: yes.
+- R3: David approved 2026-12-24; "unpaid `expenses`" removed from the f-035 currency decision and `statutory-justification-register.md`.
 - R1 (f-019, f-020 daily summary) and R2 (f-025 team inbox words): David approved both; done 2026-12-24 (`tools/b5.py`).

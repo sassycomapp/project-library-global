@@ -1,6 +1,6 @@
 ---
 title: "stripe-config"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-8c705cc6"
 ---
 
@@ -97,6 +97,7 @@ The `Owner` creates the key in the Stripe Dashboard with exactly these permissio
 | `charge.dispute.created` | Record the chargeback and dispute fee; alert the `Owner` with the evidence deadline |
 | `charge.dispute.updated` | Refresh the dispute's status and deadline (f-036) |
 | `charge.dispute.closed` | Won: record the reinstated funds. Lost: finalise the chargeback, issue a Credit Note, reverse the tax |
+| `radar.early_fraud_warning.created` | Record the warning (f-036); email the `Owner` and `Manager`s and raise the alert; no money moves |
 | `payout.paid`, `payout.failed` | Stamp `payout_id` on the settled payments |
 | `account.updated` | Refresh account status (section 5) |
 | `tax.settings.updated` | Refresh Stripe Tax status (section 5) |

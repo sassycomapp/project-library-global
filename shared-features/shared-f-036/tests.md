@@ -11,7 +11,7 @@ Shared by every product that uses f-036. Rule numbers are those of `scope.md`; g
 |---|---|---|---|---|---|
 | f-036-AT-01 | A paid card booking in test mode | Create a test dispute | One `disputes` row linked to the payment, status `needs_response`, deadline set | 1 | IN |
 | f-036-AT-02 | The same dispute event delivered twice | Process both | One row; one chargeback | 1 | BR |
-| f-036-AT-03 | A test early fraud warning or inquiry | Receive it | Row with `is_inquiry`; alert sent; no chargeback | 2 | BR |
+| f-036-AT-03 | A test early fraud warning or inquiry | Receive it | Row with `is_inquiry` (a warning with status `early_warning`); alert sent; no chargeback | 2 | BR |
 | f-036-AT-04 | A new dispute | Receive it | Owner and Managers emailed and alerted with amount, reason and deadline | 3 | LG |
 | f-036-AT-05 | A dispute due in 47 hours, no response | Run the hourly task twice | One reminder | 3 | BR |
 | f-036-AT-06 | A disputed order with tracking | Open the dispute | Pack holds invoice PDF, acceptance records, tracking and delivery, and messages | 4 | LG |

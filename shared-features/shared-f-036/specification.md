@@ -1,6 +1,6 @@
 ---
 title: "shared-f-036-specification"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-8491b6e7"
 ---
 # shared-f-036 — Specification
@@ -11,7 +11,7 @@ Rule numbers are those of `scope.md`. Stripe's events, key permissions and webho
 
 ### 1.1 Receiving disputes
 
-1. f-032's webhook passes `charge.dispute.created`, `charge.dispute.updated` and `charge.dispute.closed` to `apply_dispute_event(event)`, which upserts the `disputes` row by `gateway_dispute_ref`: the payment (found by the charge's PaymentIntent), `reason`, `amount` and `currency`, `status`, `evidence_due_at` and `is_inquiry` (Stripe statuses `warning_needs_response`, `warning_under_review`, `warning_closed`).
+1. f-032's webhook passes `charge.dispute.created`, `charge.dispute.updated`, `charge.dispute.closed` and `radar.early_fraud_warning.created` to `apply_dispute_event(event)`. An early fraud warning is not a dispute: it makes its own row with `gateway_dispute_ref` the warning's id, `status` `early_warning`, `is_inquiry` True, `reason` its `fraud_type`, the payment's amount and no deadline; it cannot be answered or accepted (`not_open`), the team may refund the payment (f-032), and the alert shows it for 30 days. For a dispute it upserts the `disputes` row by `gateway_dispute_ref`: the payment (found by the charge's PaymentIntent), `reason`, `amount` and `currency`, `status`, `evidence_due_at` and `is_inquiry` (Stripe statuses `warning_needs_response`, `warning_under_review`, `warning_closed`).
 2. On creation the Owner and Managers are emailed (f-018) and a dashboard alert is raised (f-005 `register_alert("dispute_open")`) with the customer, amount, reason and deadline; the disputed record shows a dispute banner through the registered handler (1.2 step 1).
 3. The task `remind_disputes` runs hourly in UTC and, once per dispute, sends the reminder when `evidence_due_at` is within 2 days and the status is still `needs_response` or `warning_needs_response`.
 

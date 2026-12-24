@@ -1,6 +1,6 @@
 ---
 title: "shared-f-036-schema"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-17943781"
 ---
 # shared-f-036 — Schema
@@ -13,11 +13,11 @@ A dispute, chargeback, Direct Debit claim or inquiry Stripe opened against a pay
 | Column | Type | Notes |
 |---|---|---|
 | `payment_id` | link → payments | The disputed payment |
-| `gateway_dispute_ref` | string | Stripe's dispute id (`dp_…`); unique |
-| `reason` | string | Stripe's reason code |
+| `gateway_dispute_ref` | string | Stripe's dispute id (`dp_…`), or the early fraud warning's (`issfr_…`); unique |
+| `reason` | string | Stripe's reason code, or an early warning's fraud type |
 | `amount` | number | Minor units of `currency` |
 | `currency` | string | ISO 4217 |
-| `status` | string | Stripe's status: `warning_needs_response` / `warning_under_review` / `warning_closed` / `needs_response` / `under_review` / `won` / `lost` |
+| `status` | string | Stripe's status: `warning_needs_response` / `warning_under_review` / `warning_closed` / `early_warning` / `needs_response` / `under_review` / `won` / `lost` |
 | `is_inquiry` | bool | True for the `warning_` statuses: no money taken |
 | `evidence_due_at` | datetime | Stripe's deadline |
 | `reminder_sent_at` | datetime | |

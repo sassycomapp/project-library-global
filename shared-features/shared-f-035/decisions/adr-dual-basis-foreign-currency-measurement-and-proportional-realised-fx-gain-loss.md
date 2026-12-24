@@ -14,7 +14,7 @@ Ratified
 
 ## Decision
 1. **Dual-Basis Measurement:**
-   - **Accrual & Tax-Point Documents:** `invoice`, `quotes`, `sales_orders`, `bookings`, `customer_packages`, and unpaid `expenses` convert to `system_currency` at the statutory `document_rate` on their issue/receipt date (`quotes`, `orders`, `bookings`, and `customer_packages` are indicative only and produce zero FX gain/loss).
+   - **Accrual & Tax-Point Documents:** `invoice`, `quotes`, `sales_orders`, `bookings` and `customer_packages` convert to `system_currency` at the statutory `document_rate` on their issue/receipt date (`quotes`, `orders`, `bookings`, and `customer_packages` are indicative only and produce zero FX gain/loss).
    - **Cash Movements:** `payment`, `refund`, and `chargeback` records persist strictly at the actual `system_currency` amount credited to or debited from the `Client`'s Stripe `BalanceTransaction` or bank statement (`status = 'awaiting_conversion'` if Stripe settles into a non-system currency balance until manual conversion entry).
 2. **Proportional Realised FX Gain/Loss Formula:**
    - Computed upon final settlement (`status != 'awaiting_conversion'`); equals `0` when `currency == system_currency`:

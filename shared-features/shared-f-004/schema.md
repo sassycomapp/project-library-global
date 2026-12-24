@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-schema"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-00dd8f89"
 ---
 # shared-f-004 — Schema
@@ -55,11 +55,9 @@ One row: the client's business.
 | `default_payment_terms_days` | number | Default for new invoices; `0` = due on receipt (f-032) |
 | `onboarding_status` | string | `in_progress` / `completed` (f-003) |
 | `onboarding_completed_at` | datetime | (f-003) |
-| `legal_compliance_enabled` | bool | Legal Compliances switch; cannot be switched off once on (f-026) |
 | `referral_banner_in_emails` | bool | The referral kit's email banner is added to the client's campaign emails, sequences and broadcasts (f-013); default False |
 | `referral_badge_on` | bool | The referral kit's badge shows in the public website's footer (f-013); default False |
 | `referral_popup_on` | bool | The referral kit's pop-up shows on the public website (f-013); default False |
-| `legal_compliance_enabled_at` | datetime | (f-026) |
 | `legal_ack_accepted` | bool | Recorded once, cannot be reversed (f-026.2) |
 | `legal_ack_accepted_at` | datetime | (f-026.2) |
 | `one_to_one_pledge_at` | datetime | The Owner's one-to-one pledge (f-049) |

@@ -1,7 +1,7 @@
 ---
 title: "shared-f-026-scope"
 doc-id: "mb-48f56d2b"
-updated: "2026-12-20"
+updated: "2026-12-24"
 ---
 # shared-f-026 — Scope
 
@@ -32,7 +32,7 @@ Lets each client write and publish its own policies from Mybizz's suggested clau
 
 ### f-026.2 Legal acknowledgement
 
-8. During onboarding the Owner switches on the acknowledgement that the business alone is responsible for its policies and its legal obligations. The acknowledgement is recorded once, with the Owner and the time, in the instance and in Mgmt, and is never reversed.
+8. During onboarding the Owner switches on the acknowledgement that the business alone is responsible for its policies and its legal obligations, on a screen that also states what Mybizz holds about the business in its management application (f-012) and that the business's operational data stays in its own instance. The acknowledgement is recorded once, with the Owner and the time, in the instance and in Mgmt, and is never reversed.
 
 ### f-026.3 Consent records
 

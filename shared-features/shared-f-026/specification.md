@@ -27,7 +27,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.3 Legal acknowledgement (f-026.2)
 
-1. The onboarding step `legal` (f-003) shows the acknowledgement text and one switch. `acknowledge_legal()` (Owner) sets `business_profile.legal_ack_accepted` and `legal_ack_accepted_at` (f-004) once, writes the audit row (f-001) and pushes `legal_acknowledged` with the time to Mgmt (f-012). A second call is refused with `already_acknowledged`.
+1. The onboarding step `legal` (f-003) shows the acknowledgement text, the data governance statement (what Mybizz holds about the business in its management application, f-012, and that the business's operational data stays in its own instance) and one switch. `acknowledge_legal()` (Owner) sets `business_profile.legal_ack_accepted`, `legal_ack_accepted_at`, `data_governance_ack_accepted` and `data_governance_ack_accepted_at` (f-004) once, writes the audit row (f-001) and pushes `legal_acknowledged` with the time to Mgmt (f-012). A second call is refused with `already_acknowledged`.
 2. Settings → Legal acknowledgement shows the record, read-only (f-004 tab `legal_ack`).
 
 ### 1.4 Acceptance and notices (f-026.3)
@@ -87,7 +87,7 @@ Server-only: `record_acceptance`, `record_notice` (agreement points and forms), 
 | `policies`, `policy_clauses` | Editor, public pages, acceptance box | Owner, Manager |
 | `clause_library` | Editor | Releases only |
 | `consents` | Proof; f-008 history | Agreement points, forms, banner |
-| `business_profile.legal_ack_*` (f-004) | Settings | `acknowledge_legal` |
+| `business_profile.legal_ack_*`, `data_governance_ack_*` (f-004) | Settings | `acknowledge_legal` |
 | Private bucket `legal/`, `consents/` | Proof, exit | Publish, nightly task |
 
 ## 4. Integrations

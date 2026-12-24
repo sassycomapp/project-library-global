@@ -1,6 +1,6 @@
 ---
 title: "mybizz-feature-register"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-f48ee3f7"
 
 ---
@@ -177,7 +177,7 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 | f-031.2 | Google Calendar busy-time sync per team member                                                                     | `shared-f-031` | ✔        | ✔         | ✔       |           |           |
 | f-031.3 | Group sessions and classes                                                                                         | `shared-f-031` |          | ✔         | ✔       |           |           |
 | f-031.4 | Rooms and equipment booked with a booking                                                                          | `shared-f-031` |          | ✔         | ✔       |           |           |
-| f-031.5 | Payment at booking: in full, by deposit or on the day                                                              | `shared-f-031` |          |           | ✔       |           |           |
+| f-031.5 | Payment at booking: in full, by deposit or on the day                                                              | `shared-f-031` |          | ✔         | ✔       |           |           |
 | f-031.6 | Recurring bookings                                                                                                 | `shared-f-031` | ✔        |           | ✔       |           |           |
 
 ### Money

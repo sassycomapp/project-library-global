@@ -28,7 +28,7 @@ The order of the table is the order of the tabs. ✔: the product has the tab.
 | `legal_ack` | Legal acknowledgement (view) | f-026.2 | Owner | ✔ | ✔ | ✔ | ✔ |
 | `payment_gateways` | Payment gateways | f-032 | Owner | | ✔ | ✔ | ✔ |
 | `invoicing` | Invoicing | f-032 | Owner | | ✔ | ✔ | ✔ |
-| `memberships` | Memberships | f-050, f-051 | Owner | | ✔ | | |
+| `memberships` | Memberships | f-050, f-051 | Owner, Manager | | ✔ | | |
 | `shipping` | Shipping | f-042 | Owner | | ✔ | | ✔ |
 | `users` | Users and permissions | f-001 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
 | `email` | Email | f-018 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |

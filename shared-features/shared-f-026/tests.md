@@ -1,6 +1,6 @@
 ---
 title: "shared-f-026-tests"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-a0108ea2"
 ---
 # shared-f-026 — Acceptance tests
@@ -17,7 +17,7 @@ Shared by every product that uses f-026. Rule numbers are those of `scope.md`; g
 | f-026-AT-06 | A published policy | Edit a clause, then publish | The page changes only after publishing; the version rises by one; `legal/{slug}/v{n}.html` holds the new text; the old copy is unchanged | 6 | LG |
 | f-026-AT-07 | R2 unreachable | Publish | Refused with `storage_failed`; the version and page are unchanged | 6 | IN |
 | f-026-AT-08 | A published and an unpublished policy | Open the public site | Only the published one is linked and has a page | 7 | LG |
-| f-026-AT-09 | Onboarding | The Owner switches on the acknowledgement; then calls it again | Recorded once with the time, audited and pushed to Mgmt; the second call is refused | 8 | SC |
+| f-026-AT-09 | Onboarding | The Owner switches on the acknowledgement; then calls it again | Both acknowledgements recorded once with the time, audited and pushed to Mgmt; the second call is refused | 8 | SC |
 | f-026-AT-10 | A Manager in onboarding | Try to acknowledge | Refused | 8 | SC |
 | f-026-AT-11 | Terms and Privacy Policy published | Book without ticking; then tick and book | The first is refused; the second writes two `accepted` rows with the published versions and the contact | 9 | LG |
 | f-026-AT-12 | Neither published | Book | No box shows; no row is written | 9 | BR |

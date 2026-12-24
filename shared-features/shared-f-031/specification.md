@@ -33,6 +33,8 @@ Rule numbers are those of `scope.md`. Times are stored in UTC and computed in th
 
 ### 1.4 Payment at booking (f-031.5)
 
+Mybizz-Subs offers `full` only: a member beyond the allowance, or a non-member, pays the whole price at Checkout.
+
 1. `full`: the price is paid at Checkout; `deposit`: the deposit is paid and the balance is invoiced at completion; `on_the_day`: invoiced at completion; `invoice`: an invoice with the service's payment terms is issued at booking (f-032).
 2. f-032 calls `on_booking_paid(booking, payment)`: in one transaction the booking becomes `confirmed` and `payment_status` `paid` or `deposit_paid`. A payment that arrives after the hold released the booking confirms it only when the slot, practitioner, resource and places are all still free; otherwise f-032 refunds it in full and the customer and the Owner are told.
 3. The task `release_expired_holds` runs every 5 minutes and cancels each `pending` booking whose hold has expired, freeing its time, resource and places; f-032's `checkout.session.expired` webhook releases the booking at once. The late-payment re-check of step 2 stays for the rare payment completed in the last moment before expiry.
