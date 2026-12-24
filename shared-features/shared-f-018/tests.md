@@ -1,6 +1,6 @@
 ---
 title: "shared-f-018-tests"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-70f3fe4a"
 ---
 # shared-f-018 — Acceptance tests
@@ -19,7 +19,7 @@ Shared by every product that uses f-018. Rule numbers are those of `scope.md`; g
 | f-018-AT-08 | An address that hard-bounced | Send a confirmation and a marketing email to it | Both stopped `suppressed`; the contact's timeline shows the bounce | 10 | BR |
 | f-018-AT-09 | A marketing email received | Use the link, then the one-click POST, then a forged token | The contact's `email_opt_out` is set once; the forged token changes nothing; transactional email still goes | 10, 11 | BR |
 | f-018-AT-10 | Mgmt calls `email_pause` with `marketing`, then `all` | Send marketing, a confirmation and a password reset | Marketing stops; then everything stops except the password reset | 12 | BR |
-| f-018-AT-11 | `email_log` rows 91 days old; a day of sending | Run the nightly run and the heartbeat | The old rows are gone; the usage carries yesterday's `email_volume` by kind, team inbox email included | 13 | DM |
+| f-018-AT-11 | `email_log` rows 91 days old; a day of sending | Run the nightly run and the heartbeat | The old rows are gone; the usage carries the month and its `email_volume` so far, `marketing` and `all`, team inbox email included in `all` | 13 | DM |
 | f-018-AT-12 | The domain step, domain mailboxes | Try to finish without confirming the mail record | The MX record is not written until the Owner confirms | 14 | LG |
 | f-018-AT-13 | Staff member of `help@` only | List messages of `john@`, and of Unassigned | Both refused | 15 | SC |
 | f-018-AT-14 | A desk address with `feeds_front_desk` | Receive an email to it | It is in the team inbox and is a front-desk enquiry | 15 | IN |

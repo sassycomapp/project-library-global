@@ -1,6 +1,6 @@
 ---
 title: "shared-f-040-specification"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-ad16660f"
 ---
 # shared-f-040 — Specification
@@ -72,6 +72,8 @@ Settings → Selling holds the one `selling_settings` row. `sells_to`, `governin
 | `save_selling_settings` | Owner, Manager | Settings | Settings | `invalid` |
 
 Server-only: `register_order_item`, `register_line_discount`, `register_order_completed`, `register_order_adjustment`, `register_goods_return`, `place_replacement`, `complete_if_done`, `on_order_paid`, `on_order_expired`, `order_evidence`, `on_order_withdrawn`.
+
+At start-up, in Mybizz-Ecom, f-040 registers with f-023 `register_voice_question` and `register_briefing_line` the orders waiting to be shipped.
 
 `start_order_checkout` counts against f-009 `check_rate("checkout:"+IP hash, 20, 1 hour)`.
 

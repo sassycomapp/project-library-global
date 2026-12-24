@@ -21,6 +21,8 @@ Every correction made so far. The exact old and new text is in `tools/b1.py`, `t
 | 10 | The website chat broke the general rate limit | An endpoint may set its own limit; the chat has one | f-009, f-044, `spec-security` | Not rechecked |
 | 11 | Front desk contradictions (43 edits, items 9 and 10 included) | See `tools/b1.py` | f-002, f-004, f-009, f-012, f-016, f-018, f-031, f-043 to f-049, `spec-security`, Mybizz-FDA documents and feature list | Not rechecked |
 | 12 | Demo sign-in code blocked; WhatsUp written for WhatsApp; referral banner on the wrong emails; quote acceptance not recorded; lead source lost; names sent to the AI; follow-ups never started (13 edits) | See `tools/b2.py` | f-014 to f-018, f-021, f-023, f-048 | Not rechecked |
+| 13 | Reader b, shared f-010 to f-018 and f-032: missing event types, contact sources, roles, errors, columns, functions and references | See `tools/b3.py` and `b4.py` | f-003, f-010, f-012 to f-019, f-032, `adr-tiers-model`, `spec-client-instance-hosting` | `fcheck.py`, `parts.py`; `mb-doc-check.py` clear on global |
+| 14 | Reader c, shared f-019 to f-026: onboarding jobs with no caller, voice screens and questions never registered, names and numbers reaching the AI, bucket folders, roles, a referrer with no field | See `tools/b3.py` | f-003 to f-005, f-008, f-016, f-019, f-021 to f-025, f-030 to f-032, f-040, f-049, Mybizz-Subs f-051 | As row 13; `mb-doc-check.py` clear on Mybizz-Subs |
 
 On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no new defect. That does not recheck the wording of rows 9 to 12 against other documents, and `mb-doc-check.py` has not been rerun by the audit.
 
@@ -34,3 +36,7 @@ On 2026-12-24 `fcheck.py` and `parts.py` were rerun over the current files: no n
 - Follow-up clock: f-048 calls f-021 `start_followup` after a send that is not itself a follow-up.
 - A `webform` enquiry creates a contact with source `enquiry`, which f-016 already allows.
 
+- Orders waiting to be shipped are registered with f-023 by f-040, not by Mybizz-Ecom f-062, which is the storefront.
+- Voice screen keys: `bookings` (f-031), `invoices` (f-032), `campaigns` (f-019), `blog_editor` (f-030).
+- `contacts.source` gains `membership` and `cart`, not `webform`.
+- Payment failures stay named in the Mgmt visibility decision, marked as coming from Paddle.

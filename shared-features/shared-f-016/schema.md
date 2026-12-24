@@ -1,6 +1,6 @@
 ---
 title: "shared-f-016-schema"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-19da9e40"
 ---
 # shared-f-016 — Schema
@@ -21,7 +21,7 @@ One record per person (rule 1).
 | `address` | simpleObject | Shown on invoices; keys `address_line_1`, `address_line_2`, `city`, `region`, `postal_code`, `country` |
 | `status` | string | `lead` / `customer` / `inactive` (rule 3) |
 | `lifecycle_stage` | string | `new` / `active` / `at_risk` / `lost`, for customers only; recalculated nightly (rule 3) |
-| `source` | string | `booking` / `order` / `enquiry` / `landing_page` / `social` / `email` / `whatsapp` / `sms` / `webchat` / `import` / `manual` |
+| `source` | string | `booking` / `order` / `enquiry` / `landing_page` / `social` / `email` / `whatsapp` / `sms` / `webchat` / `membership` / `cart` / `import` / `manual` |
 | `tags` | simpleObject | List of tags |
 | `total_spent` | number | In the system currency, from `payments.system_amount`; updated with each payment |
 | `total_transactions` | number | |
@@ -33,6 +33,7 @@ One record per person (rule 1).
 | `payment_terms_days` | number | This customer's invoice terms; empty = `business_profile.default_payment_terms_days` |
 | `preferences` | simpleObject | |
 | `company` | string | Company name as given, in a product without f-017 companies |
+| `referred_by_id` | link → contacts | Optional; the contact who referred this person (f-023.15); shown on the contact form |
 | `language` | string | Language of the customer's messages |
 | `consent` | simpleObject | `{"marketing": bool, "given_at": ..., "source": ..., "pending_since": ..., "confirmed_at": ...}`; `marketing` is true only once consent is confirmed (rule 4) |
 | `do_not_contact` | bool | Stops every automated and marketing message (rule 4) |
@@ -57,7 +58,7 @@ The contact timeline.
 |---|---|---|
 | `event_id` | string | Unique id |
 | `contact_id` | link → contacts | |
-| `event_type` | string | `contact_created` / `update_suggested` / `booking` / `no_show` / `order` / `payment` / `refund` / `membership` / `quote` / `review` / `note` / `stage_move` / `consent` / `contacts_merged` |
+| `event_type` | string | `contact_created` / `update_suggested` / `booking` / `no_show` / `order` / `payment` / `refund` / `membership` / `quote` / `review` / `note` / `stage_move` / `consent` / `contacts_merged` / `checkin` / `work_order` / `package` / `email_bounced` / `email_complained` |
 | `event_date` | datetime | |
 | `event_data` | simpleObject | |
 | `related_id` | string | Id of the related row |

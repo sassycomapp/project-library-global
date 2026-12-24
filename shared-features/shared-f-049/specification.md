@@ -1,6 +1,6 @@
 ---
 title: "shared-f-049-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-e1b2a8b4"
 ---
 # shared-f-049 — Specification
@@ -70,7 +70,7 @@ Rule numbers are those of `scope.md`.
 | `reject` | Team members (rule 8) | Message, reason | — | `reason_required` |
 | `dismiss_item`, `snooze_item` | Team members (rule 8) | Item, note or time | Item | `not_allowed` |
 
-Server-only: `decide`, `raise_item`, `close_items`, the task `escalate_items`.
+Server-only: `decide`, `raise_item`, `close_items`, the task `escalate_items`. At start-up f-049 calls f-023 `register_briefing_line("flagged", …)` with the open high-priority items the user may see.
 
 ## 3. Data flow
 

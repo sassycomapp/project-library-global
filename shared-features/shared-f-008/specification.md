@@ -1,6 +1,6 @@
 ---
 title: "shared-f-008-specification"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-8aa3b5ea"
 ---
 # shared-f-008 — Specification
@@ -27,6 +27,9 @@ Rule numbers are those of `scope.md`.
 | `work/{work_order_id}/` | Briefs and delivered files of work ordered as a deliverable; private; served by signed addresses only | Product features |
 | `returns/{return_id}/` | Customers' photos of returned goods; private; served by signed addresses only; deleted 90 days after the return ends | Product features |
 | `feeds/{feed_id}` | The latest product feed file, replaced hourly; read only through the feed's own address | Product features |
+| `consents/{policy_key}/{year}/{month}/` | Consent records moved out of the table | The nightly run (f-026) |
+| `legal/{policy_key or slug}/` | Published policy versions | f-026 |
+| `captures/` | Files offered for download by a lead form | f-020 |
 | `exports/` | Data exports and the exit export | `start_export`, `exit_export` |
 
 `{date}` is the business's local date. The lock rules on `backups/daily/` (7 days) and `backups/weekly/` (28 days) are set by Mgmt with the bucket, and so is the bucket's one CORS rule: method `PUT` only, from the instance's own origins (the client's domain and its Mybizz address), header `Content-Type`, max age 3600 seconds, for f-041's browser uploads; no other method or origin.
@@ -46,7 +49,7 @@ Registered moves:
 | `activity_log` | 30 days | `audit/` | `move` | 2 years (audit logs) | f-001 |
 | `financial_audit_log` | 30 days | `financial-audit/` | `move` | 10 years (decision 34) | f-035 |
 | `webhook_log` | 30 days | `history/webhook_log/` | `move` | 10 years (transactions) | f-008 |
-| `consents` | 30 days | `history/consents/` | `move` | 2 years for cookie consent, 7 years for acceptance of the Terms and Conditions and the Privacy Policy | f-026 |
+| `consents` | 30 days | `consents/{policy_key}/` | `move` | 2 years for cookie consent, 7 years for acceptance of the Terms and Conditions and the Privacy Policy | f-026 |
 | `email_messages` (`body_text`, `body_html`) | 90 days | `email/messages/` | `body` | As long as its row; deleted with it (f-018) | f-018 |
 
 ### 1.3 Pre-release copy and restore

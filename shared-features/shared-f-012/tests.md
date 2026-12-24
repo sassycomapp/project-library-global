@@ -1,6 +1,6 @@
 ---
 title: "shared-f-012-tests"
-updated: "2026-12-17"
+updated: "2026-12-24"
 doc-id: "mb-8280517c"
 ---
 # shared-f-012 — Acceptance tests
@@ -19,7 +19,7 @@ Shared by every product that uses f-012. Rule numbers are those of `scope.md`; g
 | f-012-AT-08 | An event 8 days in the outbox | The next heartbeat | The row is gone; `events_dropped` is 1 | 5 | IN |
 | f-012-AT-09 | Mgmt holding the hash of the instance's event push token | The instance sends an event; another instance sends one with this instance's reference but its own token | Mgmt files the first under this instance; the second under the other instance | 6 | SC |
 | f-012-AT-10 | A week of events and heartbeats | Search every payload | No credential, Vault value, password or customer personal data; team members' data only in `owners_changed` and Help messages | 7 | SC |
-| f-012-AT-11 | An instance running | Wait 15 minutes, and across a local midnight | A heartbeat with every field of 1.4 arrives; the first after midnight also carries `usage` | 8 | IN |
+| f-012-AT-11 | An instance running | Wait 15 minutes, and across a local midnight | A heartbeat with every field of 1.5 arrives; the first after midnight also carries `usage` | 8 | IN |
 | f-012-AT-12 | A server function failing at one place | Make it fail 5 times in 10 minutes, then 20 more times in 30 minutes | One `error_threshold` event in the hour | 10 | IN |
 | f-012-AT-13 | A scheduled task | Make it fail | One `task_failed` event with the task's name | 10 | IN |
 | f-012-AT-14 | Mgmt answering | Send a Help message | The request reaches Mgmt with the event push token and returns the reference within 10 seconds | 1, 9 | IN |

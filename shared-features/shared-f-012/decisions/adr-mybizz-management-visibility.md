@@ -1,7 +1,7 @@
 ---
 title: "adr-mybizz-management-visibility"
 doc-id: "mb-1962f48d"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # `mybizz-management-visibility` ADR — mb-5-mgmt Visibility and Control
 
@@ -15,7 +15,7 @@ mb-5-mgmt requires three capabilities with respect to client instances:
 
 1. **Read** — health metrics, last active, error counts, billing status, background task health
 2. **Write and Control** — push notifications, suspend accounts, trigger configuration changes
-3. **Receive events** — payment failures, background task errors, Vault access alerts, error thresholds
+3. **Receive events** — payment failures (from Paddle, never from the client instance), background task errors, Vault access alerts, error thresholds
 
 Every client instance is a separate Anvil App Server with its own database ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)). Anvil provides no native cross-app data access outside of the dependency model. mb-5-mgmt cannot depend on each client instance (inverse of the intended dependency direction), and client instances cannot depend on mb-5-mgmt (circular, and architecturally wrong).
 
@@ -23,7 +23,7 @@ Every client instance is a separate Anvil App Server with its own database ([[[d
 
 ## Decision
 
-Communication between mb-5-mgmt and client instances is via **bidirectional HTTP endpoints**, secured with per-client Bearer tokens. Three communication patterns are implemented.
+Communication between mb-5-mgmt and client instances is via **bidirectional HTTP endpoints**, secured with per-client Bearer tokens. Three communication patterns are implemented here; the fourth, instance requests, is in the scope, rule 1.
 
 The client instances' containers and databases are created, released to and removed by mb-5-mgmt through each application server's provisioning runner (see Platform access below) ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) sections 6 to 8). The application itself is reached only through the endpoints below.
 
@@ -53,7 +53,7 @@ POST /_/api/management/plan_summary       → writes the plan, the next renewal 
 
 ## Communication Pattern 2 — Client Instance → mb-5-mgmt
 
-**Used for:** Event push — payment failures, background task errors, error threshold exceeded, Vault access
+**Used for:** Event push (payment failures are not pushed: they reach mb-5-mgmt from Paddle) — background task errors, error threshold exceeded, Vault access
 
 mb-5-mgmt exposes an event receiver HTTP endpoint:
 
@@ -146,7 +146,7 @@ Per-client tokens ensure that compromise of one client instance does not affect 
 
 The client registry, its fields and its amendment log are [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/schema]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/schema.md). The registry holds no credential: the management bearer token is in Mgmt's Vault (`mb-5-mgmt-f-002-a`), the event push token only as its SHA-256 hash.
 
-mb-5-mgmt also keeps a `referrals` table, one row per referral: `referrer_id` and `referred_id` (each a `client_id`), `state` (`pending`, `confirmed`, `used` or `void`), `registered_at`, `confirmed_at` and `used_at`. The states and the rules for credits are in [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 4.1.
+mb-5-mgmt also keeps a `referrals` table, one row per referral: `referrer_id` and `referred_id` (each a `client_id`), `state` (`pending`, `confirmed`, `used` or `void`), `registered_at`, `confirmed_at` and `used_at`. The states and the rules for credits are in [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 1.5.
 
 ---
 

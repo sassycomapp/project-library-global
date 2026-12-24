@@ -1,6 +1,6 @@
 ---
 title: "shared-f-012-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-eba28179"
 ---
 # shared-f-012 — Specification
@@ -24,11 +24,11 @@ Rule numbers are those of `scope.md`. Why the channels are built this way is in 
 | `import_pause` | Sets `config.import_pause` (f-004) to the bool `on` given, true or false, called by Mgmt under `adr-fair-use-limits` | — |
 | `exit_disconnect` | Runs every function registered with `register_exit_disconnect(fn)` (f-046, f-047), each in turn; one that fails does not stop the others | Each function's outcome |
 
-Registered by other features (each in its own specification): `create_owner_account` (f-001), `create_wizard_steps` (f-003), `set_platform_config` (f-004), `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check` (f-008), `push_notification` (the notification system, spec-mastertemplate-notification-system), `plan_summary` (f-013), `whatsapp_event` (f-046).
+Registered by other features (each in its own specification): `create_owner_account` (f-001), `create_wizard_steps` (f-003), `set_platform_config` (f-004), `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check`, `backup_status` (f-008), `email_pause` (f-018), `connect_calendar_code` (f-031), `push_notification` (the notification system, spec-mastertemplate-notification-system), `plan_summary` (f-013), `whatsapp_event` (f-046).
 
 ### 1.2 The event push
 
-1. `push_event(kind, data)` checks that `data` holds no value of the never-logged list (f-009 rule 4), writes a `mgmt_outbox` row and launches `send_outbox` as a background task; it returns at once.
+1. `push_event(kind, data)` checks that `data` holds no value of the never-logged list (f-009 rule 4), except the Owners' emails of `owners_changed` and the business name of `business_name_changed` (rule 7), writes a `mgmt_outbox` row and launches `send_outbox` as a background task; it returns at once.
 2. `send_outbox` sends the waiting rows oldest first to Mgmt's `POST /_/api/events/receive`, with `Authorization: Bearer` and the `event_push_token`, a JSON body of `kind`, `data` and `occurred_at`, 10 s timeout. A row is deleted when Mgmt answers 200; on any other answer it stops, records the attempt, and leaves the rest for the next heartbeat.
 3. The heartbeat calls `send_outbox` first. Rows older than 7 days are deleted and their number is carried in the next heartbeat as `events_dropped`.
 
@@ -74,7 +74,7 @@ No server function is callable from the browser. Server-only:
 | `push_event(kind, data)` | f-001, f-002, f-003, f-009 and every feature that tells Mgmt something | 1.2 |
 | `register_usage(name, fn)` | Every feature with a usage figure | 1.5 step 2 |
 | `imports_paused()` | Every bulk import | True while `config.import_pause` is true; the import is then refused with `imports_paused` |
-| `request_mgmt(action, data)` | f-003, f-007 | 1.3 |
+| `request_mgmt(action, data)` | f-003, f-007, f-013, f-022, f-023, f-045, f-046 | 1.3 |
 | `send_outbox`, `send_heartbeat` | Background task; scheduled task every 15 minutes | 1.2, 1.5 |
 | `is_suspended()` | f-013's suspended state, every layout | Reads `account_state` |
 
@@ -83,13 +83,13 @@ No server function is callable from the browser. Server-only:
 | Table | Read | Written |
 |---|---|---|
 | `mgmt_outbox` | `send_outbox`, `send_heartbeat` | `push_event`, `send_outbox` |
-| `config` (f-004): `account_state`, `usage_last_sent` | `status`, `is_suspended`, `send_heartbeat` | `suspend`, `unsuspend`, `send_heartbeat` |
+| `config` (f-004): `account_state`, `usage_last_sent`, `import_pause` | `status`, `is_suspended`, `send_heartbeat`, `imports_paused` | `suspend`, `unsuspend`, `send_heartbeat`, `import_pause` |
 | `error_log` (`authoritative-schema`) | 1.4, `send_heartbeat` | 1.4 |
 | `activity_log` (f-001) | — | `mgmt_call`, `mgmt_call_refused` |
 
 ## 4. Integrations
 
-Mgmt only: its `/_/api/events/receive` endpoint for events and heartbeats (`mb-5-mgmt` f-073), and its `/_/api/instance/{action}` endpoint for instance requests (f-071, f-078).
+Mgmt only: its `/_/api/events/receive` endpoint for events and heartbeats (`mb-5-mgmt` f-073), and its `/_/api/instance/{action}` endpoint for instance requests (f-071, f-074, f-076, f-078, f-079).
 
 ## 5. Security
 

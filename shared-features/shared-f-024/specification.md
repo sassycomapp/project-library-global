@@ -1,6 +1,6 @@
 ---
 title: "shared-f-024-specification"
-updated: "2026-12-20"
+updated: "2026-12-24"
 doc-id: "mb-c8be1d56"
 ---
 # shared-f-024 — Specification
@@ -31,13 +31,13 @@ Rule numbers are those of `scope.md`.
 
 ### 1.4 Testimonials and the homepage (f-024.2)
 
-1. `save_testimonial` and `delete_testimonial` keep `testimonials`; the photo is stored in R2.
+1. `save_testimonial` and `delete_testimonial` keep `testimonials`; the photo is stored in `testimonials.photo`.
 2. `set_homepage_selection(items)` saves an ordered list of up to 10 approved reviews and testimonials into `show_on_homepage` and `homepage_order`; more than 10, or a review that is not approved, is refused. A review that stops being approved leaves the selection.
 3. `get_homepage_testimonials()` returns the selection for f-027's testimonials section; a testimonial carries the label "Provided by the business".
 
 ### 1.5 Personal data
 
-1. At start-up f-024 calls f-016 `register_contact_link("reviews", "contact_id")` and f-009 `register_personal_data("reviews", ["rating", "comment", "subject"])`; on erasure the review rows of the contact are deleted.
+1. At start-up f-024 calls f-016 `register_contact_link("reviews", "contact_id")` and f-009 `register_personal_data("reviews", find_fn, "delete")`, found through the contact; on erasure the review rows of the contact are deleted.
 2. A testimonial's name and photo are given by the business; the business is responsible for having the person's permission.
 
 ## 2. Server functions
@@ -69,7 +69,7 @@ Server-only: `register_review_trigger` and `register_review_form` (product featu
 | Service | Use | On failure |
 |---|---|---|
 | Amazon SES, through f-018 | The request email | f-018 retries; `not_sent` on a stop check |
-| Cloudflare R2 | Testimonial photos | The testimonial saves without the photo, with a message |
+| Cloudflare R2 | Not used: testimonial photos are stored in `testimonials.photo` | — |
 
 ## 5. Security
 

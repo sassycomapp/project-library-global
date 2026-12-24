@@ -1,6 +1,6 @@
 ---
 title: "shared-f-016-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-a1f8cfbf"
 ---
 # shared-f-016 — Specification
@@ -19,7 +19,7 @@ Rule numbers are those of `scope.md`.
 ### 1.2 Status, lifecycle and totals
 
 1. `add_contact_event` with type `booking`, `order`, `payment` or `membership` sets `status` from `lead` to `customer`.
-2. `record_contact_payment(contact, system_amount)` adds a payment, or subtracts a refund, in `total_spent`, `total_transactions` and `average_order_value`, in the same transaction as the payment (f-032); for a payment it then calls f-021's `fire_event("payment_received", contact, payment_id)`.
+2. `record_contact_payment(contact, system_amount, payment_id)` adds a payment, or subtracts a refund, in `total_spent`, `total_transactions` and `average_order_value`, in the same transaction as the payment (f-032); for a payment it then calls f-021's `fire_event("payment_received", contact, payment_id)`.
 3. The scheduled task `update_lifecycle_stages` runs every hour in UTC (Anvil schedules run in UTC) and acts once per local date, at the business's local 02:00 or later, when `config.lifecycle_last_run` (f-004) is not that date; it sets `lifecycle_stage` for every customer as rule 3 sets out, calls f-021's `fire_event("customer_lapsed", contact, "{contact_id}:{local date}")` for each customer newly `at_risk`, refreshes every segment's `contact_count`, then sets `lifecycle_last_run`.
 
 ### 1.3 The timeline

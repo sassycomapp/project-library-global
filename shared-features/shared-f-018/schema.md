@@ -1,6 +1,6 @@
 ---
 title: "shared-f-018-schema"
-updated: "2026-12-18"
+updated: "2026-12-24"
 doc-id: "mb-a6c556e9"
 ---
 # shared-f-018 — Schema
@@ -27,13 +27,13 @@ One row: the client's email mode and domain (rules 3 and 8).
 | `updated_at` | datetime | When the row was last changed |
 
 ## `email_log`
-Every email sent or stopped outside the team inbox; deleted after 90 days (rule 13).
+Every email sent outside the team inbox, and every email stopped; deleted after 90 days (rule 13).
 
 | Column | Type | Notes |
 |---|---|---|
 | `recipient` | string | |
 | `contact_id` | link → contacts | |
-| `kind` | string | `transactional` / `marketing` / `system` |
+| `kind` | string | `transactional` / `marketing` / `system` / `team` (`team` only when stopped or failed) |
 | `related_id` | string | The row the email is about |
 | `subject` | string | |
 | `ses_message_id` | string | |
@@ -62,6 +62,7 @@ Every email received, and every email sent from the team inbox. Bodies older tha
 | `attachments` | simpleObject | List of bucket keys, names and sizes |
 | `message_id` | string | The `Message-ID` header |
 | `in_reply_to` | string | The `In-Reply-To` header |
+| `references` | string | The `References` header |
 | `thread_id` | string | The conversation |
 | `contact_id` | link → contacts | |
 | `is_read` | bool | Shared per address |
@@ -86,6 +87,7 @@ Addresses no email of any kind is sent to (rule 10); kept after erasure as a has
 | `email_hash` | string | HMAC-SHA-256 of `email` with `encryption_key`; set on creation |
 | `reason` | string | `bounce` / `complaint` |
 | `created_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
 
 ## f-018.3
 

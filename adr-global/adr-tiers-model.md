@@ -1,7 +1,7 @@
 ---
 title: "adr-tiers-model"
 doc-id: "mb-beb7c182"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Tiers Model
 Status: Accepted
@@ -61,7 +61,7 @@ Mybizz prices are set in pounds sterling (GBP) only, before tax. The annual pric
 - A credit is never paid out in cash. A client that leaves, or moves to the monthly or Enterprise plan, loses its credits.
 - A referred client gets the same offer: on the annual plan it has its own referral code and earns its own credits.
 - Mybizz gives each annual client a referral kit to share: its referral link, ready-made social posts, an email banner, and an optional badge and pop-up for its own website. Every kit item says that the client gains a discount when someone joins.
-- How credits are recorded, applied and shown is in [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 4.1.
+- How credits are recorded, applied and shown is in [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 1.5.
 
 ### Enterprise
 

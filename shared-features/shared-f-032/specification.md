@@ -1,6 +1,6 @@
 ---
 title: "shared-f-032-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-c1d8442d"
 ---
 # shared-f-032 — Specification
@@ -37,7 +37,7 @@ Rule numbers are those of `scope.md`. Stripe's settings, events, keys and status
 1. `start_checkout(record_type, record, lines, currency, expires_at)` creates a Checkout Session as [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) 3.3 with `ui_mode=embedded`, returned to the page that mounts it; a booking passes `expires_at` equal to its `hold_expires_at` (f-031 specification 1.4). A session for an already-issued invoice has automatic tax off ([[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) 3.6). So does a session for a record part-paid by a prepaid voucher: f-033 `calculate_tax` works out the tax on the full lines, the session carries one line for the amount still due, and `issue_paid_invoice` takes the tax from that calculation and records it with f-033 `record_tax`, since a voucher pays for goods and does not reduce their taxable amount.
 2. The pay link `/pay/{token}` (token stored only as `pay_token_hash`) opens a page on the instance that shows the invoice or held record and mounts its current session, creating a new one when the last has expired and the record can still be paid. Calls count against `check_rate("pay:"+IP hash, 30, 1 hour)` (f-009). The page carries the f-026 acceptance box where the record is an agreement point.
 3. At the counter, a hosted session's `url` is shown as a QR code ([[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) 3.4).
-4. `register_checkout_handler(record_type, on_paid, on_expired)` is called at start-up by each feature that sells: f-031 (`booking`: `on_booking_paid`, release), f-040 (`order`), f-017 (`quote`) and product features that sell packages or memberships. On `checkout.session.completed` or `async_payment_succeeded` f-032 records the payment, issues the Paid Invoice and calls `on_paid` in one transaction; on `checkout.session.expired` or `async_payment_failed` it calls `on_expired`.
+4. `register_checkout_handler(record_type, on_paid, on_expired)` is called at start-up by each feature that sells: f-031 (`booking`: `on_booking_paid`, release), f-040 (`order`) and product features that sell packages or memberships (f-017 registers none: a quote is paid through its invoice). On `checkout.session.completed` or `async_payment_succeeded` f-032 records the payment, issues the Paid Invoice and calls `on_paid` in one transaction; on `checkout.session.expired` or `async_payment_failed` it calls `on_expired`.
 5. A payment whose record was already released is refunded in full when `on_paid` refuses it, and the customer and the Owner are told (f-031 specification 1.4 step 2).
 
 ### 1.4 Recording payments
@@ -62,7 +62,7 @@ Rule numbers are those of `scope.md`. Stripe's settings, events, keys and status
 ### 1.7 Figures and registrations
 
 1. `payments_for_contacts(contacts, day)` returns the succeeded payments recorded on a day for the given contacts, each with the contact's lead creation date, for f-028's summary (f-028 specification 1.4 step 2).
-2. f-032 registers: its revenue figures with f-005 `register_summary`; with f-023 the payments, revenue and outstanding-invoice voice questions, the invoice voice form, the insights `revenue_comparison`, `revenue_by_service` and `revenue_progress`, as the product has them, and outstanding invoices in the briefing; with f-022 the `invoice_message` assist; with f-016 `register_contact_link` for `invoice` and `payments`; with f-009 `register_personal_data` for `invoice`, `credit_notes` and `payments` with erase mode `keep` for 10 years (the Baseline's Transactions row); with f-021 the event `invoice_overdue`; with f-012 `register_usage("card_payments", fn)`: the previous day's card payments that succeeded and that failed, as counts only.
+2. f-032 registers: its revenue figures with f-005 `register_summary`; with f-023 the screen `invoices`, filtered to unpaid (`register_voice_screen`), the payments, revenue and outstanding-invoice voice questions, the invoice voice form, the insights `revenue_comparison`, `revenue_by_service` and `revenue_progress`, as the product has them, and outstanding invoices in the briefing; with f-022 the `invoice_message` assist; with f-016 `register_contact_link` for `invoice` and `payments`; with f-009 `register_personal_data` for `invoice`, `credit_notes` and `payments` with erase mode `keep` for 10 years (the Baseline's Transactions row); with f-021 the event `invoice_overdue`; with f-012 `register_usage("card_payments", fn)`: the previous day's card payments that succeeded and that failed, as counts only.
 3. Outside demo mode, the portal, the reminders, every charge and the usage figures leave out sample rows (f-015 `is_sample`). The team's lists and figures show them while sample data exists (f-015 rule 11).
 
 ## 2. Server functions

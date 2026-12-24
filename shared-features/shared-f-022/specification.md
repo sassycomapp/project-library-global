@@ -1,6 +1,6 @@
 ---
 title: "shared-f-022-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-f4483a3a"
 ---
 # shared-f-022 — Specification
@@ -83,6 +83,7 @@ Server-only: `ai_request` (every feature that uses AI); `register_assist` (featu
 |---|---|---|
 | `ai_usage` | Usage page, spend, f-005 | `ai_request` |
 | `config` (f-004): `ai_preset`, `ai_monthly_ceiling` | `ai_request` | Settings |
+| `config.ai_fallback` (f-004) | `run_assist`, `ai_request` | `ai_request`, `test_ai_key`, the monthly reset |
 | Vault (f-002): the OpenRouter key | `ai_request` | Settings |
 | `rate_limits` (f-009) | Demo allowance | `check_rate` |
 

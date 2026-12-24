@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-ccb8c043"
 ---
 # shared-f-004 — Specification
@@ -40,7 +40,7 @@ The order of the table is the order of the tabs. ✔: the product has the tab.
 | `ai` | AI key and spending | f-022.2 | Owner | ✔ | | | |
 | `theme` | Theme | f-027 | Owner, Manager | | ✔ | ✔ | ✔ |
 | `feature_switches` | Feature switches | f-004 | Owner | | ✔ | ✔ | ✔ |
-| `legal_pages` | Legal pages | f-026.1 | Owner | ✔ | ✔ | ✔ | ✔ |
+| `legal_pages` | Legal pages | f-026.1 | Owner, Manager | ✔ | ✔ | ✔ | ✔ |
 | `data` | Data | f-008 | Owner | ✔ | ✔ | ✔ | ✔ |
 | `plan_billing` | Plan and billing | f-013 | Owner | ✔ | ✔ | ✔ | ✔ |
 | `vault` | Vault | f-002 | Owner | ✔ | ✔ | ✔ | ✔ |
@@ -55,7 +55,7 @@ The order of the table is the order of the tabs. ✔: the product has the tab.
 
 ### 1.4 Feature switches tab
 
-1. The tab shows `marketing_enabled` (f-019), `blog_enabled` (f-030) and `business_profile.enable_comments` (f-030).
+1. The tab shows `marketing_enabled` (f-019), `blog_enabled` (f-030) and `business_profile.enable_comments` (f-030), and, in the products with f-024, `review_requests_on` (f-024).
 2. `set_feature_switch` saves the switch; the menu and public routes read the switches at each load.
 3. Switching an area off hides its menu items and public pages and stops its scheduled sends; no record is deleted. Switching it on again restores them.
 

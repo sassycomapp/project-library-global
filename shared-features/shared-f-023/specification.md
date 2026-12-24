@@ -1,6 +1,6 @@
 ---
 title: "shared-f-023-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-b0e6e24e"
 ---
 # shared-f-023 — Specification
@@ -25,13 +25,13 @@ Rule numbers are those of `scope.md`.
 ### 1.3 Assists and tasks
 
 1. `assist`: the spoken request fills the chosen assist's input and runs it (f-022 `run_assist`); the result shows in the AI helper for the user to insert, edit or discard.
-2. `task`: the title, due date and time, contact and assignee (the user unless another is named) go to f-021 `create_task` with `source` `voice`; the answer confirms the task aloud. A named contact is matched as in 1.6 step 2.
+2. `task`: the title, due date and time, contact and assignee (the user unless another is named) go to f-021 `create_task` with `source` `voice`; the answer confirms the task aloud. A named contact is matched as in 1.5 step 2.
 
 ### 1.4 Questions and screens
 
 1. `register_voice_question(key, feature, roles, parameters, answer_fn)` is called by each feature at start-up; `answer_fn` returns the figures and records for the question, within the user's role. Each feature registers its own questions; the index: today's and tomorrow's schedule (f-031), payments, revenue and outstanding invoices (f-032), tasks due and overdue (f-021), a customer's last booking (f-031), the number of customers and a customer's contact number (f-016), membership renewals and overdue members (mb-2-subs), orders to ship (mb-4-ecom).
 2. `register_voice_screen(key, feature, roles, open_fn)` registers the screens WhatsUp may open; `open` opens the screen with its filter.
-3. The answer is written by the AI layer from the figures, with every person's name replaced by a label (`person_1`, `person_2`), and the instance puts the names back before showing and speaking it. A person who is restricted (f-009) is answered from the instance's own figures with no AI call.
+3. The answer is written by the AI layer from the figures, with every person's name, email address and telephone number replaced by a label (`person_1`, `person_1_phone`), and the instance puts them back before showing and speaking it. A person who is restricted (f-009) is answered from the instance's own figures with no AI call.
 4. `unknown`, or a question the data cannot answer, returns a message naming the kinds of questions WhatsUp answers.
 
 ### 1.5 Forms by voice

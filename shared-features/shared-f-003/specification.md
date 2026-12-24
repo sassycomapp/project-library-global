@@ -1,7 +1,7 @@
 ---
 title: "shared-f-003-specification"
 doc-id: "mb-edfcb7ed"
-updated: "2026-12-18"
+updated: "2026-12-24"
 ---
 # shared-f-003 — Specification
 
@@ -26,7 +26,7 @@ Rule numbers are those of `scope.md`.
 3. Each step shows its title, a short text, its help video and an action: a form shown in the wizard, or a button that opens the Settings tab with "Return to setup" (rule 11).
 4. "Done" calls `complete_step`, which runs the owning feature's check. A check that passes sets the step `done`; one that fails returns the feature's message and the step stays `open`.
 5. "Skip" is offered only on a step marked skippable in 1.4; it sets the step `skipped`. A skipped step stays in the progress list and can be completed later.
-6. When every required step is `done`, `complete_step` sets `onboarding_status` to `completed` and `onboarding_completed_at`, pushes `onboarding_completed` to Mgmt, and opens the finish screen of 1.4.
+6. When every required step is `done`, `complete_step` sets `onboarding_status` to `completed` and `onboarding_completed_at`, pushes `onboarding_completed` to Mgmt, in the platform applications starts f-019 `load_ready_made`, f-022 `first_website_text` and f-015 `load_sample_set`, and opens the finish screen of 1.4.
 7. After completion, Settings → Setup shows the steps with their states; an Owner may reopen any step that is not fixed (rule 12).
 
 ### 1.3 Going live
@@ -82,7 +82,7 @@ Finish screen: `mb-1-fda` runs a test enquiry through the web form channel end t
 | `get_wizard` | Owner | — | Steps of the product with states, the current step | `not_allowed` |
 | `complete_step` | Owner | `key`, the step's values where shown in the wizard | New state | `not_allowed`, `unknown_step`, `check_failed` with the feature's message, `step_fixed` |
 | `skip_step` | Owner | `key` | — | `not_allowed`, `not_skippable` |
-| `request_domain_records` | Owner | `mode` (`forwarding` / `mailboxes`); confirmation when `mailboxes` and MX points elsewhere | — | `not_allowed`, `invalid_mode`, `confirmation_needed`, `mgmt_unreachable` |
+| `request_domain_records` | Owner | `mode` (`forwarding` / `mailboxes`); confirmation when `mailboxes` and MX points elsewhere | — | `not_allowed`, `invalid_mode`, `confirmation_needed`, `mgmt_unavailable` |
 | `check_domain_records` | Owner | — | Each record's state; SES state | `not_allowed` |
 
 Server-only functions:

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-022-scope"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-f083cc65"
 ---
 # shared-f-022 — Scope
@@ -110,7 +110,7 @@ Which products use each part is in the register. Rules 1 to 3 and 16 to 18 apply
 ### Usage on Mybizz's keys (f-022.26 to f-022.29)
 
 41. The instance records every AI and voice call with its purpose, model and outcome; Mgmt's gateway counts its cost.
-42. When a client's AI and voice spend reaches the warning figure of `adr-fair-use-limits`, Mgmt emails the Owner with the figure and the limit (`mb-5-mgmt` f-075).
+42. When a client's AI and voice spend reaches the warning figure of `adr-fair-use-limits`, Mgmt emails every Owner with the figure and the limit (`mb-5-mgmt` f-075).
 43. At the hard limit, AI writing and the natural voice pause until the next month; typing replaces speaking, and the device's own voice reads answers aloud, so every screen keeps working.
 44. Requests above 20 a minute wait their turn; none is lost.
 

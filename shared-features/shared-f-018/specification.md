@@ -1,6 +1,6 @@
 ---
 title: "shared-f-018-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-c6927ad6"
 ---
 # shared-f-018 — Specification
@@ -52,7 +52,7 @@ Rule numbers are those of `scope.md`.
 ### 1.4 Sending events and unsubscribe
 
 1. SES publishes delivery, bounce, complaint and click events to the client's events topic, which calls `/_/api/email/events`, checked as in 1.2 step 2.
-2. Delivery sets `email_log.status` `delivered`. A hard bounce or a complaint adds the address to `email_suppressions` with its reason, sets `email_log.status` `bounced` or `complained`, adds a timeline event to the contact (f-016) and, for a front desk reply, a `send_failed` action-queue item (f-048). Each event of a marketing email, and each click, also goes to f-019's `record_campaign_event`.
+2. Delivery sets `email_log.status` `delivered`. A hard bounce or a complaint adds the address to `email_suppressions` with its reason, sets `email_log.status` `bounced` or `complained`, adds an `email_bounced` or `email_complained` timeline event to the contact (f-016) and, for a front desk reply, a `send_failed` action-queue item (f-048). Each event of a marketing email, and each click, also goes to f-019's `record_campaign_event`.
 3. `/_/api/email/unsubscribe` carries a signed token of the contact and the campaign. A GET only shows a page with a Confirm button, so a mail scanner that opens the link unsubscribes no one; the Confirm button sends a POST. A POST, from that button or a mail app's one-click request (RFC 8058, `List-Unsubscribe=One-Click`), sets the contact's `email_opt_out` (f-016), records the change on the timeline and passes the unsubscribe to f-019's `record_campaign_event`. An invalid token changes nothing.
 4. The management action `email_pause` (f-012 `register_management_action`), called by Mgmt under `adr-fair-use-limits`, sets `config.email_pause` to `none`, `marketing` or `all`.
 
@@ -67,7 +67,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.6 Storage
 
-`email_messages` bodies are moved to the bucket after 90 days through f-008's `register_archive`; the row stays as the index and opens its body from the bucket. `email_log` rows are deleted after 90 days (Baseline, Email logs). Every email is in the exit export (f-008).
+`email_messages` bodies are moved to the bucket after 90 days through f-008's `register_archive`; the row stays as the index and opens its body from the bucket. `purge_trash_and_spam` also deletes `email_log` rows after 90 days (Baseline, Email logs). Every email is in the exit export (f-008).
 
 ### 1.7 Personal data and usage
 
@@ -77,7 +77,8 @@ f-018 registers with f-009: `email_messages` with its bodies and attachments in 
 
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
-| `get_email_settings`, `set_email_mode` | Owner | Mode | Settings and record checks | `not_allowed`, `confirm_mx_needed` |
+| `get_email_settings` | Owner, Manager | — | Settings and record checks | `not_allowed` |
+| `set_email_mode` | Owner | Mode | Settings and record checks | `not_allowed`, `confirm_mx_needed`, `demo_read_only` |
 | `save_address`, `delete_address` | Owner, Manager | Address fields | The address | `not_allowed`, `address_taken`, `address_invalid` |
 | `list_messages`, `get_conversation` | Team member of the address; Owner; Owner and Manager for Unassigned | As 1.5 | Messages | `not_allowed` |
 | `send_message`, `save_draft` | Member of the sending address | Message | — | `not_allowed`, `stopped` with the reason |

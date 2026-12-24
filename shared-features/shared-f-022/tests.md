@@ -1,6 +1,6 @@
 ---
 title: "shared-f-022-tests"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-95fddbc7"
 ---
 # shared-f-022 — Acceptance tests
@@ -21,7 +21,7 @@ Shared by every product that uses f-022. Rule numbers are those of `scope.md`; g
 | f-022-AT-10 | Business language German, user language French | Write a service description, then explain the terms | The description is in German; the explanation in French | 10 | LG |
 | f-022-AT-11 | A demo user with 20 requests today | Run one more assist | The helper says today's demo AI limit is reached | 11 | BR |
 | f-022-AT-12 | A Mybizz-FDA wizard | Enter a wrong key, then a good one | The first test fails with `key_invalid`; the second passes; the key is in the Vault | 12 | IN |
-| f-022-AT-13 | Ceiling £10 equivalent; the month's spend just below it | Draft replies until it is passed | No further AI call is made; each new enquiry waits in the action queue for a team member's reply; one high-priority `ai_ceiling_reached` item; no call went through Mgmt | 13, 14 | BR |
+| f-022-AT-13 | Ceiling $10; the month's spend just below it | Draft replies until it is passed | No further AI call is made; each new enquiry waits in the action queue for a team member's reply; one high-priority `ai_ceiling_reached` item; no call went through Mgmt | 13, 14 | BR |
 | f-022-AT-14 | A Mybizz-FDA client | Revoke the key at OpenRouter, send an enquiry; then fix the key and run the key test | The 401 starts the fallback with one `ai_error` item; the enquiry waits for a team member; after the successful test the next enquiry is drafted by the AI | 14 | BR |
 | f-022-AT-15 | A Mybizz-FDA client | Inspect an OpenRouter request | It carries `data_collection` `deny` and zero data retention | 12 | SC |
 | f-022-AT-16 | A month with calls | Open the usage page | Calls by purpose, model and outcome, the spend and the ceiling | 15 | LG |
@@ -49,7 +49,7 @@ Shared by every product that uses f-022. Rule numbers are those of `scope.md`; g
 | f-022-AT-38 | Onboarding with a complete profile and one text already written by the client | Run first website text | Unpublished texts on the four pages; the client's own text is unchanged | 39 | BR |
 | f-022-AT-39 | A post published for the first time | Open Share, edit one caption, regenerate another | One caption per platform; both changes are kept | 40 | LG |
 | f-022-AT-40 | An AI call and a voice call | Read `ai_usage` and the gateway's figures | One row each in the instance without cost; the cost at the gateway | 41 | IN |
-| f-022-AT-41 | Spend just below the warning figure | Pass it | One email to the Owner with the figure and the limit; AI keeps working | 42 | IN |
+| f-022-AT-41 | Spend just below the warning figure | Pass it | One email to each Owner with the figure and the limit; AI keeps working | 42 | IN |
 | f-022-AT-42 | The hard limit reached | Tap the microphone; read a result aloud | Typing is offered; the device's own voice reads it | 43 | BR |
 | f-022-AT-43 | 21 requests in one minute | Watch the last | It shows that it is waiting, then answers | 44 | IN |
 | f-022-AT-44 | A platform instance | Run an assist, then search the gateway's tables and logs for its words | Counts and cost only; no word of the request or the answer | 6 | SC |

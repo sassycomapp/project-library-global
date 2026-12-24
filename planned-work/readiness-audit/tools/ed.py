@@ -9,6 +9,6 @@ def apply(edits):
         c=s.count(o)
         if c!=1: bad.append((p.replace(D,''),c,o[:80])); continue
         s=s.replace(o,n)
-        s=re.sub(r'^updated: "[\d-]+"','updated: "2026-12-23"',s,count=1,flags=re.M)
+        s=re.sub(r'^updated: "[\d-]+"','updated: "2026-12-24"',s,count=1,flags=re.M)
         open(p,'w',encoding='utf-8',newline='').write(s); ok+=1
     print('applied',ok,'of',len(edits)); [print('NOT APPLIED',b) for b in bad]

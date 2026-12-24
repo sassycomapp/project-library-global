@@ -1,6 +1,6 @@
 ---
 title: "shared-f-015-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-de115b16"
 ---
 # shared-f-015 — Specification
@@ -17,7 +17,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.2 Loading
 
-1. When the onboarding wizard finishes (f-003), `finish_onboarding` starts the background task `load_sample_set(trade)` with `business_profile.trade`; the finish screen shows "Preparing the sample business" until the task ends, then opens the Dashboard.
+1. When the onboarding wizard finishes (f-003), `complete_step` starts the background task `load_sample_set(trade)` with `business_profile.trade`; the finish screen shows "Preparing the sample business" until the task ends, then opens the Dashboard.
 2. The task refuses when `config.sample_set` is set. Otherwise it inserts the rows table by table in the business language and the system currency, with every date counted from the current day, records each row in `sample_rows`, sets `config.sample_set` to `{"trade": ..., "loaded_at": ...}`, and runs f-005's `recompute_days` for every day the sample covers.
 3. In a demo app, `demo_reset` (f-014) empties `sample_rows` with the other tables and calls the same loader with the product's demo trade group, without the `sample_set` check.
 4. A failed load writes `error_log` and pushes `task_failed` (f-012); the instance works without sample data.
@@ -58,7 +58,7 @@ Server-only:
 
 | Function | Used by | Does |
 |---|---|---|
-| `load_sample_set(trade)` | f-003 `finish_onboarding`, f-014 `demo_reset` | 1.2 |
+| `load_sample_set(trade)` | f-003 `complete_step`, f-014 `demo_reset` | 1.2 |
 | `is_sample(row)`, `sample_ids(table_name)` | The features of 1.3 | 1.3 |
 
 ## 3. Data flow

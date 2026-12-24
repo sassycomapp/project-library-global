@@ -1,6 +1,6 @@
 ---
 title: "shared-f-019-tests"
-updated: "2026-12-18"
+updated: "2026-12-24"
 doc-id: "mb-c08c2c0a"
 ---
 # shared-f-019 — Acceptance tests
@@ -17,7 +17,7 @@ Shared by every product that uses f-019. Rule numbers are those of `scope.md`; g
 | f-019-AT-06 | A new Mybizz-Subs instance in German | Finish the wizard twice | New Member Welcome and Win-Back exist once each, as German drafts | 5 | DM |
 | f-019-AT-07 | 24,000 marketing emails sent this month | Schedule a broadcast to 1,500 recipients | Refused with `over_monthly_limit`; the editor shows both figures | 6 | BR |
 | f-019-AT-08 | A broadcast | Send a test as a Manager | Only the Manager's own address receives it, marked "Test" | 7 | SC |
-| f-019-AT-09 | Recipients: one with `do_not_contact`, one without consent, one restricted, one sample | Send the broadcast and enrol all four in a sequence | Nothing reaches any of them; the restricted one is not enrolled; the others' enrolments end with their reasons | 8 | BR |
+| f-019-AT-09 | Recipients: one with `do_not_contact`, one without consent, one restricted, one sample | Send the broadcast and enrol all four in a sequence | Nothing reaches any of them; the restricted one and the sample are not enrolled; the other two enrolments end with their reasons | 8 | BR |
 | f-019-AT-10 | A fair-use pause on marketing | Run the task with enrolments due | Nothing is sent; the enrolments stay and send after the pause ends | 8 | BR |
 | f-019-AT-11 | A sent campaign | Inspect an email; deliver it and click a link | The email holds no open-tracking image; the day's row counts one delivered and one click | 9 | IN |
 | f-019-AT-12 | A contact clicked campaign A on day 1 and campaign B on day 3 | Record a payment of £80 on day 5, and another on day 12 | B gains one conversion and £80; A gains nothing; the day-12 payment counts for neither | 10 | BR |

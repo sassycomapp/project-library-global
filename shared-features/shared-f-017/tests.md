@@ -1,6 +1,6 @@
 ---
 title: "shared-f-017-tests"
-updated: "2026-12-18"
+updated: "2026-12-24"
 doc-id: "mb-dbba9baf"
 ---
 # shared-f-017 — Acceptance tests
@@ -23,5 +23,5 @@ Shared by every product that uses f-017. Rule numbers are those of `scope.md`; g
 | f-017-AT-12 | An unknown token | Open `/quote/{token}` 30 times in a minute | Nothing is shown about any quote; later calls are refused with `rate_limited` | 9 | SC |
 | f-017-AT-13 | A person with an accepted and a declined quote | Run erasure (f-009) | The accepted quote is kept with an end date 10 years on; the declined one is deleted | 12 | SC |
 | f-017-AT-14 | A draft with validity 91 days | Send it | Refused with `validity_too_long` | 6 | DM |
-| f-017-AT-15 | A sole trader company whose only contact is erased, with one invoice | Run erasure (f-009), then an access request for another of its former contacts | The company's email, telephone, address and notes are empty and its name stays; the access export includes the company | 12 | SC |
+| f-017-AT-15 | A sole trader company whose only contact is erased, with one invoice | Run an access request for that contact, then erasure (f-009) | The company's email, telephone, address and notes are empty and its name stays; the access export includes the company | 12 | SC |
 | f-017-AT-16 | A French-speaking contact | Send a quote | The PDF, email and accept page are in French | — | LG |

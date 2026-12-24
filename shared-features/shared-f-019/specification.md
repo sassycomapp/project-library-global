@@ -1,6 +1,6 @@
 ---
 title: "shared-f-019-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-29b26302"
 ---
 # shared-f-019 — Specification
@@ -19,7 +19,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.2 Ready-made sequences
 
-`load_ready_made(product, business_language)` is called by f-003's `finish_onboarding` and writes the product's sequences of rule 5 as drafts, in the business language, from `sequences/{product}.json`, which holds each sequence's trigger, exit event, delays, subjects and bodies in the five languages. Each has `template_key` set; loading twice adds nothing.
+`load_ready_made(product, business_language)` is called by f-003's `complete_step` and writes the product's sequences of rule 5 as drafts, in the business language, from `sequences/{product}.json`, which holds each sequence's trigger, exit event, delays, subjects and bodies in the five languages. Each has `template_key` set; loading twice adds nothing.
 
 ### 1.3 Trigger events and enrolment
 
@@ -31,11 +31,11 @@ Rule numbers are those of `scope.md`.
 ### 1.4 Sending
 
 1. `send_due_campaigns` runs every 15 minutes (UTC) as a background task:
-   - each scheduled broadcast whose time has come: in one transaction, status `sending` and one `contact_campaigns` row per recipient of its segment, with `next_step` 1 and `next_send_at` now; the broadcast is `completed` when no enrolment of it is left `enrolled`;
+   - each scheduled broadcast whose time has come: in one transaction, status `sending` and one `contact_campaigns` row per recipient of its segment, leaving out the contacts of 1.3 step 4, with `next_step` 1 and `next_send_at` now; the broadcast is `completed` when no enrolment of it is left `enrolled`;
    - each `enrolled` row of a sending broadcast or an active sequence whose `next_send_at` has passed, in batches within the SES sending rate: the next email, then `next_step` and `next_send_at` move on; after the last email the enrolment is `completed`.
 2. Each run claims an enrolment before sending it: in one transaction it checks that the row is still `enrolled` with `next_send_at` due and sets `claimed_until` to 15 minutes ahead; a row with `claimed_until` in the future is skipped. Only the run that made the claim sends, and it moves `next_step` and `next_send_at` on and clears `claimed_until` in the same transaction as recording the send. Overlapping runs and reruns therefore never send an email twice, and a broadcast stopped part-way resumes with its remaining recipients. The SES call itself is made outside any transaction, after the claim: a database transaction cannot include an email already sent. A run that fails between sending and recording leaves the claim to expire, so that email may be sent once more; this is the only case of a repeat.
 3. Before each email, `is_restricted` is checked again; a restricted contact's enrolment ends (`exit_reason` `restricted`).
-4. Each email goes through f-018's `send_email` with `kind` `marketing`, `related_id` the campaign and the step, and the unsubscribe token of the contact and the campaign. A result `stopped` for `suppressed`, `do_not_contact` or `no_consent` ends the contact's enrolment with that reason; `paused`, `suspended`, `test_copy` and `consent_pending` leave it `enrolled`, its claim cleared, to try again at the next run.
+4. Each email goes through f-018's `send_email` with `kind` `marketing`, `related_id` the campaign and the step, and the unsubscribe token of the contact and the campaign. A result `stopped` for `suppressed`, `do_not_contact` or `no_consent` ends the contact's enrolment with that reason; `paused`, `suspended`, `test_copy`, `demo` and `consent_pending` leave it `enrolled`, its claim cleared, to try again at the next run.
 5. A broadcast whose recipient count added to the month's marketing email passes 25,000 cannot be scheduled or sent (`over_monthly_limit`); the editor shows both figures (rule 6).
 
 ### 1.5 Events and figures
@@ -69,7 +69,7 @@ Server-only:
 | `load_ready_made` | f-003 | 1.2 |
 | `send_due_campaigns` | Scheduled task, every 15 minutes | 1.4 |
 | `record_campaign_event` | f-018 | 1.5 |
-| `register_insight("campaign_results", …)` (f-023) | At start-up | Registers the campaign-results insight ([[[default:shared-features/shared-f-023/specification]]](C:/dev/project-library-global/shared-features/shared-f-023/specification.md) 1.6) |
+| `register_insight("campaign_results", …)`, `register_voice_screen("campaigns", …)` (f-023) | At start-up | Registers the campaigns screen and the campaign-results insight ([[[default:shared-features/shared-f-023/specification]]](C:/dev/project-library-global/shared-features/shared-f-023/specification.md) 1.6) |
 
 ## 3. Data flow
 

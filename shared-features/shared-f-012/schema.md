@@ -1,6 +1,6 @@
 ---
 title: "shared-f-012-schema"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-440629ec"
 ---
 # shared-f-012 — Schema
@@ -13,7 +13,7 @@ Events waiting to reach Mgmt (scope rule 5).
 | Column | Type | Notes |
 |---|---|---|
 | `kind` | string | The event's registered name, e.g. `vault_opened`, `onboarding_completed`, `owners_changed`, `task_failed`, `error_threshold` |
-| `data` | simpleObject | The event's content: row ids, counts and codes only (scope rule 7) |
+| `data` | simpleObject | The event's content: row ids, counts and codes, and only where a feature names them the business name and the Owners' emails (scope rule 7) |
 | `occurred_at` | datetime | |
 | `attempts` | number | |
 | `last_attempt_at` | datetime | |
@@ -26,4 +26,4 @@ A row is deleted when Mgmt accepts the event, or after 7 days.
 
 | Table | Column or key | Owner |
 |---|---|---|
-| `config` | `account_state` and `usage_last_sent` (registered by f-012) | f-004 |
+| `config` | `account_state`, `usage_last_sent` and `import_pause` (registered by f-012) | f-004 |

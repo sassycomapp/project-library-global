@@ -1,6 +1,6 @@
 ---
 title: "shared-f-017-specification"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-07340b6f"
 ---
 # shared-f-017 — Specification
@@ -17,7 +17,7 @@ Rule numbers are those of `scope.md`.
 ### 1.2 Companies
 
 1. `save_company` creates or edits a company; `set_contact_company(contact_id, company_id)` links a contact.
-2. `get_company(company_id)` returns the company with its contacts, leads, quotes and invoices.
+2. `get_company(company_id)` returns the company with its contacts, leads, quotes and invoices. An invoice links to a company when its contact's `company_id` is that company, or when a quote of the company has it as `invoice_id`.
 3. `delete_company` refuses with `has_links` while any contact, lead, quote or invoice links to it.
 
 ### 1.3 Quotes
@@ -46,6 +46,7 @@ f-017 registers with f-009: `quotes` and `quote_items` (`keep` for 10 years when
 | `delete_company` | Owner, Manager | `company_id` | — | `not_allowed`, `has_links` |
 | `save_quote`, `send_quote`, `revise_quote` | Owner, Manager, Admin; Staff for own leads | Quote and lines | The quote | `not_allowed`, `not_draft`, `no_lines`, `tax_failed`, `validity_too_long` |
 | `accept_quote`, `decline_quote` | Anyone with the token; Customer in the portal | `token`; for `accept_quote`, the acceptances | Invoice payment link, or — | `acceptance_needed`, `not_found`, `expired`, `superseded`, `rate_limited` |
+| `list_my_quotes`, `get_quote`, `download_quote_pdf` | Customer: own quotes; `get_quote` and `download_quote_pdf` also anyone with the token | `quote_id` or `token` | The quotes, the quote or its PDF | `not_allowed`, `not_found`, `expired`, `superseded`, `rate_limited` |
 
 Server-only: `expire_quotes` (scheduled, hourly in UTC). At start-up f-017 registers the `quote_text` assist with f-022 `register_assist` on the quote editor ([[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md) 1.2), and the quote voice form and the lead-sources insight with f-023 `register_voice_form` and `register_insight` ([[[default:shared-features/shared-f-023/specification]]](C:/dev/project-library-global/shared-features/shared-f-023/specification.md) 1.5, 1.6).
 

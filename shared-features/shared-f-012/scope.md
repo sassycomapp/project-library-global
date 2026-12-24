@@ -1,6 +1,6 @@
 ---
 title: "shared-f-012-scope"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-0705f7a7"
 ---
 # shared-f-012 — Scope
@@ -15,7 +15,7 @@ f-012 has no parts.
 
 ## Rules
 
-1. Every instance carries four channels to Mgmt, built on [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md): the management endpoint (Mgmt calls the instance); the event push and the heartbeat (the instance tells Mgmt, without waiting); and instance requests (the instance calls Mgmt and waits for the answer, only for the actions Mgmt registers: f-003's domain records, f-007's Help, f-013's plan change and Paddle portal link, and the AI and voice calls of Mybizz's gateway (`mb-5-mgmt` f-079)). There is no other channel between Mgmt and an instance.
+1. Every instance carries four channels to Mgmt, built on [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md): the management endpoint (Mgmt calls the instance); the event push and the heartbeat (the instance tells Mgmt, without waiting); and instance requests (the instance calls Mgmt and waits for the answer, only for the actions Mgmt registers: f-003's domain records, f-007's Help, f-013's plan change and Paddle portal link, f-046's WhatsApp connection and disconnection, and the AI and voice calls of Mybizz's gateway (`mb-5-mgmt` f-079)). There is no other channel between Mgmt and an instance.
 2. **Management endpoint.** Mgmt calls the instance only at `/_/api/management/{action}`, with the instance's own management bearer token. A call with no token or a wrong token is refused and recorded; the endpoint is rate limited (f-009). It carries no credential: platform credentials reach the instance only through its settings file (decision 25).
 3. Each feature that Mgmt must reach registers its own actions with the endpoint; the endpoint itself provides `health`, `status`, `suspend` and `unsuspend`. Every call and its result are written to the audit trail (f-001) with the action name only.
 4. **Suspension.** `suspend` sets the instance's account state to suspended, which f-013 shows as its specification 1.6 and 1.8 set out; `unsuspend` clears it. The container keeps running and no data is changed.

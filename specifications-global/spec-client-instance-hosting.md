@@ -1,7 +1,7 @@
 ---
 title: "spec-client-instance-hosting"
 doc-id: "mb-0a52a7a2"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Mybizz — Client Instance Hosting (Specification)
 
@@ -86,7 +86,7 @@ At provisioning and after every settings change, Mgmt keeps an encrypted copy of
 - Every server function, form and background task, from App 2.
 - Every scheduled task, from App 3, with no timeout.
 - The management endpoints, the webhook endpoints and the inbound email endpoint `/_/api/email/inbound`.
-- The heartbeat to Mgmt every 15 minutes, carrying the client's database size and its AI and voice spend for the month ([[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)).
+- The heartbeat to Mgmt every 15 minutes, carrying the client's database size (Mybizz's AI gateway counts the AI and voice spend itself) ([[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)).
 - AI and voice metering and the AI request rate limit of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md).
 
 The instance's own `error_log`, `health_log` and `activity_log` tables carry the application's records ([[[default:adr-global/adr-observability-architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md)).

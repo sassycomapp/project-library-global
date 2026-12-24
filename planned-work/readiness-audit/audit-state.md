@@ -17,14 +17,9 @@ Read this file first when the audit resumes, then `remediation-log.md` and `feat
 
 ## Exact next step
 
-Step 1. In `findings/b-f010-018.md`, start at the first MEDIUM finding, "shared-f-016 — timeline event types" (`shared-f-016/schema.md`, `event_type` row). Work down b, then c. Confirm each quote in the real file first.
+Step 2. Read `findings/e-f035-042.md` and `findings/g-subs-cs.md`. Apply the high findings first. Confirm each quote in the real file first. Nothing from e or g is applied.
 
-Already applied, do not apply twice:
-
-- b: all four HIGH; "bounce item" (LOW); `create_lead` arguments; the f-012 `specification.md` additions for `whatsapp_connect`, `whatsapp_disconnect`, `whatsapp_event` (f-012 `scope.md` still open).
-- c: all three HIGH.
-- One conflict: b wants `webform` added to `contacts.source`; f-048 now says a `webform` enquiry uses source `enquiry`. Add only `membership` and `cart`.
-- b and c overlap on `finish_onboarding` (change once, to `complete_step`).
+Step 1 (b and c) is done, 2026-12-24. Do not apply b or c again. Two fixes wait for David (removal requests). Two findings are questions 3 and 4.
 
 `tools/brief.md` names a temporary `schema.json`. Regenerate it with `OUT=<temp path> python3 fcheck.py`, run from a temporary copy of `tools/`.
 
@@ -42,7 +37,7 @@ Already applied, do not apply twice:
 
 ## Next steps, in order
 
-1. Apply the rest of `findings/b-f010-018.md` and `findings/c-f019-026.md`. Their high findings are applied, and so is the f-018 bounce item; `tools/b1.py` and `tools/b2.py` show exactly what was applied. Confirm each quote in the real file first.
+1. Done 2026-12-24: `findings/b-f010-018.md` and `findings/c-f019-026.md` (`tools/b1.py` to `b4.py`).
 2. Read and apply `findings/e-f035-042.md` and `findings/g-subs-cs.md`. Nothing from them is applied yet. Their high findings come first.
 3. Read these areas, which no finished reader covered: f-001 to f-009; f-027 to f-034; Mybizz-Ecom features and documents; Mgmt features and descriptions; global decision records and policies; global specifications and Stripe documents; Mybizz-CS `docs-local`; Mybizz-CS standard documents and guides.
 4. Complete the scheduled-task lists. `tools/tasks.py` lists every task in the features. Section 6 of `spec-client-app-and-deploy` and the architecture references of Mybizz-Subs, Mybizz-CS and Mybizz-Ecom leave many out, so those tasks would never run. In Mybizz-FDA the calendar watch is added; the tasks of f-007, f-009, f-044 and f-049 are still missing.
@@ -89,4 +84,7 @@ Already applied, do not apply twice:
 
 ## Removal requests
 
-None yet. Question 3 becomes one if David says the switches are not wanted.
+Question 3 becomes one if David says the switches are not wanted.
+
+- R1. Remove "f-019 registers `summarise_campaigns`" (f-019 specification 1.4) and "f-020 registers its daily figures" (f-020 specification 1.3). The figures are already counted live. The daily summary would overwrite the live counts. Nothing a client sees is lost. Recommended: yes.
+- R2. Remove ", or the team inbox where the product has no f-048" (f-025 specification 1.4). Every product has f-048, so the words never apply. Recommended: yes.
