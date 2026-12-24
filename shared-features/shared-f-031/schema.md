@@ -231,7 +231,7 @@ A recurring booking's pattern (f-031).
 | `practitioner_id` | link → users | |
 | `pattern` | string | `weekly` / `fortnightly` / `monthly` |
 | `start_date` | date | |
-| `end_date` | date | Empty = until cancelled |
+| `end_date` | date | The last date of the series, at most 12 months ahead |
 | `status` | string | `active` / `ended` / `cancelled` |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |

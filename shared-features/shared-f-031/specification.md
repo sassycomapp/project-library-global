@@ -79,7 +79,7 @@ The task `send_booking_reminders` runs every 15 minutes and sends, once each, th
 
 1. Group sessions (f-031.3): Services → a group service → add a session, or a weekly series until a date (`series_key` shared). Cancelling a session cancels its bookings with full refunds and tells each customer. f-031 registers the session booking route `/services/:slug/sessions` with f-027 `register_public_page` and offers open sessions to f-028's Event Registration template through `open_group_sessions(service)`.
 2. Resources (f-031.4): Services → Resources lists rooms and equipment; a service's `required_resources` makes a time free only when one of them is free; the booking reserves it.
-3. Recurring bookings (f-031.6): after a confirmed appointment the customer or the team may repeat it weekly, every two weeks or monthly until a date or for up to 12 months ahead; `recurring_series` holds the pattern; each occurrence is a booking created in one transaction; occurrences that clash are listed to be moved. Cancelling the series cancels its future occurrences.
+3. Recurring bookings (f-031.6): after a confirmed appointment the customer or the team may repeat it weekly, every two weeks or monthly until a date at most 12 months ahead; `recurring_series` holds the pattern; each occurrence is a booking created in one transaction; occurrences that clash are listed to be moved. Cancelling the series cancels its future occurrences. Nothing is charged at Checkout or invoiced when the series is made: an occurrence with a price to pay takes `payment_option` `on_the_day`, is invoiced when completed with the service's payment terms, and is paid on the day or against that invoice.
 
 ### 1.10 Price rules
 

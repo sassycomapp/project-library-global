@@ -35,7 +35,7 @@ The one Mybizz booking engine, on the instance's own tables: customers book appo
 11. Google Calendar sync (f-031.2) is the team member's choice: busy times leave the free times, each booking is written to the calendar, and a moved or deleted event there is picked up. The sync reads only busy times, never event details.
 12. A group session (f-031.3) has a place limit; each place is a booking against it; a full session cannot be booked. The business creates sessions one at a time or as a weekly series until a date.
 13. A service may require a room or piece of equipment (f-031.4); it is reserved with the booking and freed when the booking is cancelled.
-14. Recurring bookings (f-031.6) repeat weekly, every two weeks or monthly, until an end date or until cancelled; each occurrence is a booking checked for free time when the series is made, and occurrences that clash are listed for the customer to move.
+14. Recurring bookings (f-031.6) repeat weekly, every two weeks or monthly, until an end date at most 12 months ahead; each occurrence is a booking checked for free time when the series is made, and occurrences that clash are listed for the customer to move. A repeat is never paid up front: where it has a price to pay, it is paid on the day or by invoice.
 15. Product features adjust what a booking costs through price rules: a package session (`mb-3-cs` f-056) or a membership allowance (`mb-2-subs` f-050) is offered beside the service's own payment option.
 16. The booking flow follows f-026 at its agreement point, records the source (f-020 rule 2), and creates or updates the contact (f-016).
 

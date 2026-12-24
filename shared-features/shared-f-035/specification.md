@@ -84,7 +84,7 @@ A `voucher` payment and its refund move no money and are not written to a statem
 ### 1.5 Financial audit trail
 
 1. `log_financial_action(entity, entity_id, action, before, after)` appends a `financial_audit_log` row with the acting user and role, inside the transaction of the action. f-032, f-034 and f-035 call it for every action of rule 10.
-2. f-035 registers with f-008 `register_archive("financial_audit_log", 30, "financial-audit/", "move")`, kept 10 years (decision 34). Accounts → Audit trail lists rows for the Owner, filtered by date, entity and user: the last 30 days from the table, older rows through f-008 `list_history("financial_audit", …)`, so the full 10 years show in one view.
+2. f-035 registers with f-008 `register_archive("financial_audit_log", 30, "financial-audit/", "move")`; the rows are never deleted while the instance exists (Baseline). Accounts → Audit trail lists rows for the Owner, filtered by date, entity and user: the last 30 days from the table, older rows through f-008 `list_history("financial_audit", …)`, so the whole trail shows in one view.
 
 ## 2. Server functions
 

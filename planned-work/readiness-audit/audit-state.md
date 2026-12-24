@@ -13,10 +13,10 @@ Read this file first when the audit resumes, then `remediation-log.md` and `feat
 ## Position (saved 2026-12-24)
 
 - Phase 1, baseline: done 2026-12-23.
-- Phase 2, shared library: all shared feature folders are read and their findings applied (questions 14, 15 and requests R4, R5 open). Global decision records, policies, specifications and Stripe documents are unread. Phase 3: Mybizz-FDA documents, Mgmt schemas, Mybizz-Subs and Mybizz-CS features corrected. Phases 4 and 5: not started.
-- Step 3, first group (shared f-001 to f-009 and f-027 to f-034): done 2026-12-24, with the Mybizz-Ecom website language wording (`findings/h`, `findings/i`; `tools/b15.py` to `b17.py`). Not yet committed.
+- Phase 2, shared library: all shared feature folders are read and their findings applied (no question or removal request open). Global decision records, policies, specifications and Stripe documents are unread. Phase 3: Mybizz-FDA documents, Mgmt schemas, Mybizz-Subs and Mybizz-CS features corrected. Phases 4 and 5: not started.
+- Step 3, first group (shared f-001 to f-009 and f-027 to f-034): done 2026-12-24, with the Mybizz-Ecom website language wording (`findings/h`, `findings/i`; `tools/b15.py` to `b17.py`). Committed 2026-12-24 09:17. The later answers (`tools/b18.py`, `b19.py`) are not yet committed.
 - No reader is running.
-- `feature-ledger.md` is current: 148 corrected, 10 verified, 12 failed, 23 not checked. `tools/ledger.py` rewrites it.
+- `feature-ledger.md` is current: 158 corrected, 10 verified, 2 failed, 23 not checked. `tools/ledger.py` rewrites it.
 
 ## Exact next step
 
@@ -71,10 +71,7 @@ Step 3, next group: Mybizz-Ecom features and documents. Then, one group per sess
 
 ## Saved questions
 
-Question 13 answered yes 2026-12-24 and applied (`tools/b13.py`). Open:
-
-- 14. Financial audit log: the Baseline says never deleted; f-008 and f-035 (with test f-035-AT-22) delete it after 10 years, citing decision 34, which does not name it. Recommended: never deleted.
-- 15. Repeated bookings (f-031.6): nothing says how a repeat of a paid service is paid, and rule 14 says "or until cancelled" against a 12-month limit with nothing to extend it. Recommended: each repeat is paid on the day or invoiced, never taken up front; repeats stop at 12 months. Dropping "or until cancelled" is request R5.
+Question 13 answered yes 2026-12-24 and applied (`tools/b13.py`). Questions 14 and 15 answered by David 2026-12-24 and applied (`tools/b18.py`): 14 the financial audit log is never deleted, held in the client's bucket after 30 days; 15 a repeated booking is never paid up front and repeats stop at 12 months. No saved question is open.
 
 Question 12 answered yes 2026-12-24 and applied (`tools/b12.py`).
 
@@ -95,7 +92,7 @@ Answered by David 2026-12-24 and applied (`tools/b8.py`, `b9.py`): 1 one confirm
 
 ## Removal requests
 
-- R5, open: remove the words "or until cancelled" from f-031 rule 14. A repeat then always ends, at most 12 months ahead. Lost: an endless repeat, which nothing in the specification could run.
-- R4, open: test f-029-AT-20 has a Staff member who writes blog posts upload an image. Only the Owner and Managers write posts (f-030 rule 2). Replace it with: a Staff member calls `upload_image` and `delete_image`; both are refused. Lost: the "upload works" case.
+- R5: David approved 2026-12-24; "or until cancelled" removed from f-031 rule 14 (`tools/b18.py`).
+- R4: David approved 2026-12-24; f-029-AT-20 now has a Staff member refused both upload and delete (`tools/b19.py`). No removal request is open.
 - R3: David approved 2026-12-24; "unpaid `expenses`" removed from the f-035 currency decision and `statutory-justification-register.md`.
 - R1 (f-019, f-020 daily summary) and R2 (f-025 team inbox words): David approved both; done 2026-12-24 (`tools/b5.py`).

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-029-tests"
-updated: "2026-12-18"
+updated: "2026-12-24"
 doc-id: "mb-5767446d"
 ---
 # shared-f-029 — Acceptance tests
@@ -28,5 +28,5 @@ Shared by every product that uses f-029. Rule numbers are those of `scope.md`; g
 | f-029-AT-17 | A carousel on Home | Wait 6 seconds; press pause; move it by hand | It advances, pauses, and does not restart | 8 | LG |
 | f-029-AT-18 | The device asks for reduced motion | Open Home | No parallax, no carousel rotation | 8 | LG |
 | f-029-AT-19 | Text over a hero image | Run the contrast check | AA passes | 8 | LG |
-| f-029-AT-20 | A Staff member who writes blog posts | Upload an image from the blog editor; call `delete_image` | Upload works; delete is refused | 9 | SC |
+| f-029-AT-20 | A Staff member | Call `upload_image`; call `delete_image` | Both are refused | 9 | SC |
 | f-029-AT-21 | A gallery of 10 images | Open one and move with the keyboard | The dialog opens; previous, next and close work by keyboard | 8 | LG |

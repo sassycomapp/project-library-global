@@ -9,12 +9,12 @@ One line per register row. A part takes the status of its feature folder.
 
 Status: **verified** (read, no finding), **corrected** (findings applied), **failed** (a known defect is still open), **blocked** (waits on an outside condition), **not checked** (folder not yet audited; not a pass).
 
-Automated checks on 2026-12-24, all rows: the part is in its scope; folders have the required files; every rule has a written test (953 rules, 1,630 tests, none run). One wording difference: f-018.2 is named differently in register and scope.
+Automated checks on 2026-12-24, all rows: the part is in its scope; folders have the required files; every rule has a written test (953 rules, 1,632 tests, none run). One wording difference: f-018.2 is named differently in register and scope.
 
 | Status | Rows |
 |---|---|
-| corrected | 148 |
-| failed | 12 |
+| corrected | 158 |
+| failed | 2 |
 | not checked | 23 |
 | verified | 10 |
 | total | 193 |
@@ -35,7 +35,7 @@ Automated checks on 2026-12-24, all rows: the part is in its scope; folders have
 | f-006.3 | `shared-f-006` | verified | Folder read in full by a reader; no finding |
 | f-006.4 | `shared-f-006` | verified | Folder read in full by a reader; no finding |
 | f-007 | `shared-f-007` | verified | Folder read in full by a reader; no finding |
-| f-008 | `shared-f-008` | failed | Findings applied; question 14 (financial audit log period) open |
+| f-008 | `shared-f-008` | corrected | Findings applied; question 14 answered and applied |
 | f-009 | `shared-f-009` | verified | Folder read in full by a reader; no finding |
 | f-010 | `shared-f-010` | corrected | findings/b applied |
 | f-011 | `shared-f-011` | verified | Folder read in full by a reader; no finding |
@@ -152,19 +152,19 @@ Automated checks on 2026-12-24, all rows: the part is in its scope; folders have
 | f-026.4 | `shared-f-026` | corrected | findings/c applied |
 | f-027 | `shared-f-027` | corrected | findings/i applied |
 | f-028 | `shared-f-028` | corrected | findings/i applied |
-| f-029 | `shared-f-029` | failed | Findings applied; request R4 (test f-029-AT-20) open |
+| f-029 | `shared-f-029` | corrected | findings/i applied; removal R4 applied |
 | f-030 | `shared-f-030` | corrected | findings/i applied |
-| f-031 | `shared-f-031` | failed | findings/i applied; question 15 (repeated paid bookings) open |
-| f-031.1 | `shared-f-031` | failed | findings/i applied; question 15 (repeated paid bookings) open |
-| f-031.2 | `shared-f-031` | failed | findings/i applied; question 15 (repeated paid bookings) open |
-| f-031.3 | `shared-f-031` | failed | findings/i applied; question 15 (repeated paid bookings) open |
-| f-031.4 | `shared-f-031` | failed | findings/i applied; question 15 (repeated paid bookings) open |
-| f-031.5 | `shared-f-031` | failed | findings/i applied; question 15 (repeated paid bookings) open |
-| f-031.6 | `shared-f-031` | failed | findings/i applied; question 15 (repeated paid bookings) open |
+| f-031 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
+| f-031.1 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
+| f-031.2 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
+| f-031.3 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
+| f-031.4 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
+| f-031.5 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
+| f-031.6 | `shared-f-031` | corrected | findings/i applied; question 15 and removal R5 applied |
 | f-032 | `shared-f-032` | corrected | findings/i applied |
 | f-033 | `shared-f-033` | corrected | findings/i applied |
 | f-034 | `shared-f-034` | corrected | findings/i applied |
-| f-035 | `shared-f-035` | failed | Findings applied; question 14 (financial audit log period) open |
+| f-035 | `shared-f-035` | corrected | Findings applied; question 14 answered and applied |
 | f-036 | `shared-f-036` | corrected | findings/e applied |
 | f-037 | `shared-f-037` | corrected | findings/e applied |
 | f-038 | `shared-f-038` | corrected | findings/e applied |

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-035-scope"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-88bcc80c"
 ---
 # shared-f-035 — Scope
@@ -30,7 +30,7 @@ Turns the invoices, payments and refunds the client already has in Mybizz into s
 9. An export covers a chosen period and is written as one file for Xero, QuickBooks Online or Wave in that package's own import format, or as a double-entry ledger CSV; it is kept in the client's private storage. Sample rows, drafts, cancelled invoices and void expenses are never exported.
 10. Every financial action (issue, payment, refund, credit note, expense, conversion entry, currency or payment setting) is written to an append-only financial audit trail.
 11. Only the Owner and Managers see the accounts and run exports; Admins may also record expenses.
-12. Financial records are kept 10 years (decision 34).
+12. Financial records are kept 10 years (decision 34). The financial audit trail is never deleted while the instance exists: after 30 days it is held in the client's bucket (f-008).
 
 ## Limits
 
