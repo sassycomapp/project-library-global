@@ -32,7 +32,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.4 Contacting the business
 
-1. "Contact us" opens the enquiry form of f-020.1 with the Customer's name and email filled in; the enquiry reaches the team as an f-048 message, or the team inbox where the product has no f-048.
+1. "Contact us" opens the enquiry form of f-020.1 with the Customer's name and email filled in; the enquiry reaches the team as an f-048 message.
 
 ### 1.5 Ownership and states
 

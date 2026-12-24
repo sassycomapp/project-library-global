@@ -43,7 +43,7 @@ Rule numbers are those of `scope.md`.
 1. f-018 passes each delivery, bounce, complaint, click and unsubscribe of a marketing email to `record_campaign_event(campaign_id, contact_id, kind, url)`. A click writes `campaign_clicks`; every event adds to the day's `campaign_metrics` row; an unsubscribe also ends the contact's enrolments.
 2. The SES configuration set tracks clicks and publishes no open events (f-018 specification 1.1, decision 31).
 3. `payment_received` (1.3) also checks the contact's clicks: a payment within 7 days of the contact's last click in a campaign adds one conversion and the payment's amount to that campaign's day (rule 10). A payment is counted for one campaign only, the most recently clicked.
-4. f-019 registers with f-005: `register_summary("f-019", summarise_campaigns, "campaign_metrics")` and `register_alert("high_unsubscribe", "f-019", check_unsubscribes)` (rule 11).
+4. f-019 registers with f-005: `register_alert("high_unsubscribe", "f-019", check_unsubscribes)` (rule 11).
 
 ### 1.6 Personal data and sample rows
 

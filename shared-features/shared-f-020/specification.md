@@ -1,6 +1,6 @@
 ---
 title: "shared-f-020-specification"
-updated: "2026-12-18"
+updated: "2026-12-24"
 doc-id: "mb-5318a13f"
 ---
 # shared-f-020 — Specification
@@ -32,7 +32,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.4 Figures
 
-`capture_metrics` holds views, submissions and stopped spam per form and day; the enquiry form is the row with no `capture_id`. Customers won are the form's leads whose contact has `status` `customer` (f-016), counted when the figures are read. f-020 registers its daily figures with f-005 `register_summary`.
+`capture_metrics` holds views, submissions and stopped spam per form and day; the enquiry form is the row with no `capture_id`. Customers won are the form's leads whose contact has `status` `customer` (f-016), counted when the figures are read.
 
 ### 1.5 Personal data and sample rows
 

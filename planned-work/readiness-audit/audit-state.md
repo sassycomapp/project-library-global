@@ -19,7 +19,7 @@ Read this file first when the audit resumes, then `remediation-log.md` and `feat
 
 Step 2. Read `findings/e-f035-042.md` and `findings/g-subs-cs.md`. Apply the high findings first. Confirm each quote in the real file first. Nothing from e or g is applied.
 
-Step 1 (b and c) is done, 2026-12-24. Do not apply b or c again. Two fixes wait for David (removal requests). Two findings are questions 3 and 4.
+Step 1 (b and c) is done, 2026-12-24. Do not apply b or c again. The two removals are approved and done. Two findings are questions 3 and 4.
 
 `tools/brief.md` names a temporary `schema.json`. Regenerate it with `OUT=<temp path> python3 fcheck.py`, run from a temporary copy of `tools/`.
 
@@ -86,5 +86,4 @@ Step 1 (b and c) is done, 2026-12-24. Do not apply b or c again. Two fixes wait 
 
 Question 3 becomes one if David says the switches are not wanted.
 
-- R1. Remove "f-019 registers `summarise_campaigns`" (f-019 specification 1.4) and "f-020 registers its daily figures" (f-020 specification 1.3). The figures are already counted live. The daily summary would overwrite the live counts. Nothing a client sees is lost. Recommended: yes.
-- R2. Remove ", or the team inbox where the product has no f-048" (f-025 specification 1.4). Every product has f-048, so the words never apply. Recommended: yes.
+- R1 (f-019, f-020 daily summary) and R2 (f-025 team inbox words): David approved both; done 2026-12-24 (`tools/b5.py`).
