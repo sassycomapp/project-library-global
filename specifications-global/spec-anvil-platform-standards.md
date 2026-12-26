@@ -98,9 +98,9 @@ finally:
   repairs code by itself" capability built into Anvil.works — don't assume one exists without
   direct confirmation.
 
-## 9. Anvil AI — Wiring
+## 9. Wiring
 
-The Anvil agent wires forms to server functions that already exist: it fills the empty event handlers a form's spec sheet names, and changes nothing else, as [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) sets out.
+Claude Code wires forms to server functions that already exist: it fills the empty event handlers a form's spec sheet names, and changes nothing else, as [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) sets out. Anvil's own agent is not used.
 
 **Vault System:** For the two-level secrets model, enforcement/masking pattern, implementation, and second-factor recovery — see [[[default:shared-features/shared-f-002/specification|Vault System Specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md). This document does not duplicate that content.
 

@@ -9,7 +9,7 @@ updated: "2026-12-26"
 
 - This method is how the forms of a Mybizz Anvil application are designed, built, wired and checked, one ticket at a time.
 - Every form it produces meets [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md).
-- The approved screen requirement is the design of a form. `mb-form-builder` writes each form from it as a real Anvil HTML form, and David checks the form in the Anvil editor.
+- The approved screen requirement is the design of a form. `mb-form-builder` writes each form from it as a real Anvil HTML form, Claude Code wires it, and David sees the finished screen in the browser when he signs off its group of tickets.
 - In PDLF, the whole application's tables are built at Step 17, and every screen requirement is written and approved at Steps 22 to 26. This method's per-ticket work runs in the build loop of Phase E.
 - Why: the form written from an approved requirement is the only design copy, so nothing is copied into Anvil by hand and nothing drifts.
 
@@ -17,38 +17,34 @@ updated: "2026-12-26"
 
 | Who | Does | Never does |
 |---|---|---|
-| David | Approves screen requirements and forms; makes Data Tables changes in the Data Tables view; commits; relays prompts | — |
-| Claude | Writes screen requirements; has helpers check them and review server code, forms, spec sheets and the Anvil agent's changes against [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md), `project-library-global` and the project library; writes prompts | Writes to GitHub |
-| Claude Code | Builds the scaffold, the data table schema, the server code and all application code; runs `mb-form-builder` | Wires forms |
-| Anvil agent | Fills the empty event handlers so they call the server functions the spec sheets name; checks its wiring against Anvil's standards with `/review-commit` | Builds, changes or judges the UI; renames, adds or removes forms, components or server functions |
+| David | Approves screen requirements; makes Data Tables changes in the Data Tables view; tries the finished features in the browser and signs them off | — |
+| Claude Code | Writes screen requirements; builds the scaffold, the data table schema, the server code and all application code; runs `mb-form-builder`; fills the empty event handlers so they call the server functions the spec sheets name; tests; saves the app | Reviews its own work; changes a form's components, layout, names or style while wiring |
+| Helper | A separate Claude agent with an empty memory: reviews screen requirements, server code, forms, spec sheets and wiring against [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md), `project-library-global` and the project library | Changes a file |
 
-Why the Anvil agent does not judge the UI: Anvil's own agent references cover only Anvil's base M3 theme, not `m3-custom-theme`.
+Why Claude Code wires the forms: it wrote the server code and the forms, so it holds both sides of each connection, with the spec sheet as the measure. A helper that wrote neither checks the result.
 
 ## 3. Once per Application
 
 1. The application's only theme dependency is `m3-custom-theme`, with the package name `m3`.
-2. David's Claude account is connected to the Anvil agent in the Anvil editor.
-3. The Anvil CLI is installed on David's computer.
-4. The application's `ts-config.yaml` lists the allowed Anvil standard components in `approved_components`, and its `tests/` folder holds a current copy of the theme's `docs/component-inventory.yaml`.
-5. Features are built in this order: `layouts` and `shared` first, `auth` second, then every other feature. Why: every page form sits on a layout, and the application starts on its sign-in form.
+2. The Anvil CLI is installed on David's computer.
+3. The application's `ts-config.yaml` lists the allowed Anvil standard components in `approved_components`, and its `tests/` folder holds a current copy of the theme's `docs/component-inventory.yaml`.
+4. Features are built in this order: `layouts` and `shared` first, `auth` second, then every other feature. Why: every page form sits on a layout, and the application starts on its sign-in form.
 
 ## 4. Per Ticket
 
-A ticket is a feature, or a group of its parts. Each ticket is built, checked and signed off by David before the next ticket starts. A review runs in a helper: a separate agent with an empty memory that did not write the change, given only the change, the ticket, the screens and the standards. Before the first ticket, the application's tables exist and every screen requirement of the run is approved.
+A ticket is a feature, or a group of its parts. Each ticket is built, wired, reviewed, tested and corrected before the next ticket starts. About six tickets that follow each other form a group, which David signs off together before the next group starts. A review runs in a helper: a separate agent with an empty memory that did not write the change, given only the change, the ticket, the screens and the standards. Before the first ticket, the application's tables exist and every screen requirement of the run is approved.
 
 1. **Helper:** Check that the ticket, its approved screen requirements, the feature folder (`scope.md`, `specification.md` and `tests.md`) and the application schema (`docs-local\application-schema.md`) still agree. **Claude:** Correct them where they disagree. A change to an approved screen requirement needs David's approval.
 2. **Claude Code:** Write the ticket's server module and server functions, named exactly as the screen requirements name them, and add each server function to `access-matrix.yaml`.
 3. **Helper:** Review the server code against the screen requirements and the feature folder (`scope.md`, `specification.md` and `tests.md`).
 4. **Claude Code:** Run `mb-form-builder` for the ticket (section 5).
 5. **Helper:** Review every form and spec sheet against its screen requirement and [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md).
-6. **David, WSL terminal:** Commit the documentation repositories with `commit-all`, then the app with `git pull` followed by `gcp`. The server code and the forms reach GitHub, and the Anvil editor shows them.
-7. **David, Anvil editor:** Open each form. Success means every component shows, nothing is reported missing, and the form looks as its screen requirement describes.
-8. **David, Anvil agent chat:** Give the Anvil agent the wiring task: "Wire the forms listed below to their server functions, as their spec sheets in `theme/assets/docs/app{n}/` state. Fill the empty event handlers only." Then list the forms by module path.
-9. **David, Anvil agent chat:** Run `/review-commit` on the Anvil agent's commit.
-10. **David, WSL terminal:** Pull the Anvil agent's commit, then run `anvil --json validate client_code` and `ts_scan.py`.
-11. **Helper:** Review the Anvil agent's commit. Success means only event handler bodies changed, each as its spec sheet states. Any deviation goes back to the Anvil agent as a correction prompt, and steps 9 to 11 repeat.
-12. **David, Anvil:** Run the application and carry out every action in every spec sheet of the ticket. Success means each action gives the result its spec sheet states.
-13. **Claude:** Close the ticket in the PDLF record.
+6. **Claude Code:** Save the app with `pdlf-commit.sh`. The server code and the forms reach GitHub, and from there Anvil.
+7. **Claude Code:** Wire the forms with the skill `client-forms`: fill each empty event handler as the form's spec sheet in `theme/assets/docs/app{n}/` states. Change event handler bodies only. Then run `anvil --json validate client_code` and `ts_scan.py`.
+8. **Helper:** Review the wiring against the commit of step 6. Success means only event handler bodies changed, each as its spec sheet states and by [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md). **Claude Code:** Correct each finding, and save the app.
+9. **Claude Code:** Open each form in the browser, on hosted App 1. Success means every component shows, nothing is reported missing, and the form looks as its screen requirement describes. Carry out every action in every spec sheet of the ticket, as each role. Success means each action gives the result its spec sheet states.
+10. **David, browser:** When every ticket of the group is finished, try its features and sign them off.
+11. **Claude:** Close the tickets in the PDLF record.
 
 A feature added to an application that already exists first passes through PDLF Steps 17 to 26 for its own tables and screen requirements, then follows these steps.
 
@@ -103,15 +99,13 @@ In the same run, for each old form the ticket replaces:
 |---|---|---|---|
 | 1 | Section 4, step 4 | `mb-form-builder` | `validate` and `ts_scan.py` pass before any commit |
 | 2 | Section 4, step 5 | Helper | Each form and spec sheet matches its screen requirement and [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) |
-| 3 | Section 4, step 7 | David | Each form displays as designed in Anvil |
-| 4 | Section 4, step 9 | Anvil agent | The wiring meets Anvil's standards |
-| 5 | Section 4, step 10 | David | `validate` and `ts_scan.py` still pass after the wiring |
-| 6 | Section 4, step 11 | Helper | The Anvil agent changed only event handler bodies |
-| 7 | Section 4, step 12 | David | Every action gives the result its spec sheet states |
+| 3 | Section 4, step 7 | Claude Code | `validate` and `ts_scan.py` still pass after the wiring |
+| 4 | Section 4, step 8 | Helper | Only event handler bodies changed, and the wiring meets Anvil's standards |
+| 5 | Section 4, step 9 | Claude Code | Each form displays as designed, and every action gives the result its spec sheet states |
+| 6 | Section 4, step 10 | David | The features do what he wants |
 
 ## 7. Rules
 
-1. Only David commits. Documentation repositories are committed with `commit-all`, which also updates GBrain. App repositories are committed with `git pull` followed by `gcp`.
+1. In a PDLF run Claude Code saves the project's own repositories with `pdlf-commit.sh`, and nothing else. App 2, release tags and every other repository are committed by David.
 2. Claude Code plans before it builds, and touches only the files its task names.
-3. The Anvil agent works on the `master` branch and commits automatically. Its work is reviewed after David pulls it, before the next ticket starts.
-4. The old forms a ticket replaces leave the application in the same run that adds its new forms, so the application never holds two versions of a form.
+3. The old forms a ticket replaces leave the application in the same run that adds its new forms, so the application never holds two versions of a form.

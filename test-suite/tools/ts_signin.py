@@ -647,7 +647,7 @@ def login(role: str, url: str, state: str | None) -> None:
             write_private(note, {"files": sorted(files | {str(jar)})})
         say(f"in browse: goto {address} | cookie-import {jar} | goto {address}")
     else:
-        say(f"in browse, with BROWSE_STATE_FILE={folder.parent / 'browse.json'}: state load {path.stem}")
+        say(f"in browse: state load {path.stem}")
 
 
 def write_session(path: Path, data) -> None:

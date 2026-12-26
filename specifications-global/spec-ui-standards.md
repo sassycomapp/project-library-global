@@ -202,7 +202,7 @@ Each form has two documents, both named after the form.
 ### 14.2 Spec Sheet
 
 - **Location:** `theme/assets/docs/app{n}/<package path>/<FormName>.md` in the application's folder.
-- **Read by:** the Anvil agent.
+- **Read by:** Claude Code, when it wires the form, and the helper that reviews the wiring.
 - **Written by:** `mb-form-builder`, from the approved screen requirement.
 - **Contents:**
   1. every component in the form and its purpose;
@@ -213,7 +213,7 @@ Each form has two documents, both named after the form.
   6. the checks that must pass.
 - **Public:** Anvil serves everything in `theme/assets/` at a public web address. A spec sheet therefore holds no secret, key, password or user data.
 
-Why: the screen requirement is the design David approves; the spec sheet is the same design restated for the Anvil agent, in the only place in the app the agent reads documents from.
+Why: the screen requirement is the design David approves; the spec sheet is the same design restated handler by handler, kept in the app beside the form it describes.
 
 ## 15. Checks
 

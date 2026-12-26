@@ -73,7 +73,9 @@ Shoppers buy as guests, without an account. Anvil can require a second factor on
 - `bash ts_local.sh APP_FOLDER run COMMAND` runs a test command in the app folder with `.env` loaded, so a test reads its keys without anyone seeing them.
 - `bash ts_local.sh APP_FOLDER stop` stops them all.
 
-The agent starts and stops the runtime itself, in a command outside Claude Code's sandbox, which blocks the built-in database, with the developer's approval of the command. App 3 holds no code and no `tests` folder; it is scanned with `python3 ts_scan.py APP3_FOLDER --role app3 --config APP1_FOLDER/tests/ts-config.yaml`.
+The agent starts and stops the runtime itself. Claude Code's sandbox blocks the built-in database, so `ts_local.sh`, written with its full path, runs outside the sandbox; its test actions need no approval of their own.
+
+**The browser.** `bash ts_local.sh APP_FOLDER browse COMMAND` is the one way the agent calls GStack's `browse`. It keeps one browser for each app, with the sessions `ts_signin.py login` saved, and refuses to import a person's own sign-ins. Wherever a skill or step writes `$B` or `browse`, this is the form meant. App 3 holds no code and no `tests` folder; it is scanned with `python3 ts_scan.py APP3_FOLDER --role app3 --config APP1_FOLDER/tests/ts-config.yaml`.
 
 **The release image.** The suite also runs on a release image, on this computer, before any image is published (test PR-08). Docker runs outside Claude Code's sandbox.
 

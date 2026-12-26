@@ -19,6 +19,8 @@
 #                                             keys of hosted App 1
 #   bash ts_local.sh APP_FOLDER run-hosted ts_signin.py ...
 #                                             the sign-in tool on hosted App 1
+#   bash ts_local.sh APP_FOLDER browse COMMAND...
+#                                             the test browser, with the app's saved TEST_ sessions
 #
 # Example:
 #   bash ts_local.sh /mnt/c/dev/dev-mb-3-cs/mb-3-cs-app1 run pytest tests/integration -m local
@@ -36,7 +38,7 @@
 set -euo pipefail
 
 if [ $# -lt 2 ]; then
-  echo "Usage: bash ts_local.sh APP_FOLDER init|start|stop|run COMMAND...|image-start IMAGE|image-stop|init-hosted|run-hosted COMMAND..." >&2
+  echo "Usage: bash ts_local.sh APP_FOLDER init|start|stop|run COMMAND...|image-start IMAGE|image-stop|init-hosted|run-hosted COMMAND...|browse COMMAND..." >&2
   exit 2
 fi
 
@@ -364,8 +366,21 @@ PYEOF
     test_environment
     exec "$VENV/bin/python" "$TOOLS/ts_signin.py" "$@"
     ;;
+  browse)
+    # GStack's own browser, kept apart for each app. It gets none of the app's
+    # keys, and never reads the sign-ins of a person's own browser.
+    [ $# -ge 1 ] || { echo "browse needs a command" >&2; exit 2; }
+    case "$*" in
+      *cookie-import-browser*) echo "Refused: a person's own sign-ins are never imported." >&2; exit 2 ;;
+    esac
+    unset "${!TS_@}" "${!ANVIL_@}"
+    (umask 077; mkdir -p "$RUN/signin")
+    cd "$RUN/signin"
+    export BROWSE_STATE_FILE="$RUN/signin/browse.json"
+    exec "$HOME/.claude/skills/gstack/browse/dist/browse" "$@"
+    ;;
   *)
-    echo "Unknown action: $ACTION (init, start, stop, run, image-start, image-stop, init-hosted or run-hosted)" >&2
+    echo "Unknown action: $ACTION (init, start, stop, run, image-start, image-stop, init-hosted, run-hosted or browse)" >&2
     exit 2
     ;;
 esac
