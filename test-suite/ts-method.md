@@ -1,6 +1,6 @@
 ---
 title: "ts-method"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-2fad9223"
 ---
 # Test Suite — Method
@@ -9,7 +9,7 @@ doc-id: "mb-2fad9223"
 
 The test suite is how Mybizz proves that every application it builds on Anvil is secure, works fully, keeps its data intact and obeys Mybizz's own rules. It is sized for one developer building on Anvil, with each client instance in its own container with its own database, and it produces the evidence a business customer's security questionnaire asks for: SOC 2 Type II readiness, an annual independent penetration test, PCI DSS SAQ A and UK GDPR documentation.
 
-The suite is held once, in `project-library-global\test-suite\`, and serves every Mybizz application (`mb-3-cs`, `mb-4-ecom` and every later one). Every PDLF step names the tests it runs in its own test specification, `{step}-test-spec.md`, the seventh file of the step.
+The suite is held once, in `project-library-global\test-suite\`, and serves every Mybizz application. Every PDLF step names the tests it runs in its own test specification, `{step}-test-spec.md`, the seventh file of the step.
 
 | File | What it holds |
 |---|---|
@@ -19,9 +19,11 @@ The suite is held once, in `project-library-global\test-suite\`, and serves ever
 | [[[default:test-suite/ts-rule-soundness-register]]](C:/dev/project-library-global/test-suite/ts-rule-soundness-register.md) | Rules found contradictory or out of date, and the fix the tests apply |
 | `tools\ts_scan.py` | The scanner: automatic checks of Mybizz's rules over an Anvil app folder |
 | `tools\ts_report.py` | Produces a receipt's test counts from saved evidence, and checks a receipt against it |
-| `tools\ts_local.sh` | Writes an app's `.env`, starts and stops its local runtime, and runs test commands with `.env` loaded |
+| `tools\ts_local.sh` | Writes an app's `.env`, starts and stops its local runtime or a release image, and runs test commands with `.env` loaded |
+| `tools\ts_signin.py` | Makes and removes the `TEST_` users and signs them in, without showing a key, password or code |
+| `tools\ts_load.py` | Loads the test client instance or the local runtime with signed-in browser sessions |
 | `tools\ses_standin.py` | The local stand-in for the SES API, which `ts_local.sh` starts and which delivers into the mail catcher |
-| `templates\` | `conftest.py`, `pytest.ini`, `ts-config.yaml` and `test_pr09_environment.py`, copied into each app that holds code at Step 11, with the theme's `docs/component-inventory.yaml` copied beside them; `access-matrix.yaml`, copied into the project library at Step 15 as `docs-local\design\app{n}\access-matrix.yaml` |
+| `templates\` | `conftest.py`, `pytest.ini`, `ts-config.yaml` and `test_pr09_environment.py`, copied into each app that holds code at Step 11, with the theme's `docs/component-inventory.yaml` copied beside them; `access-matrix.yaml`, copied into the project library at Step 15 as `docs-local\design\{app-run}\access-matrix.yaml` |
 
 ## 1. The security target
 
@@ -45,9 +47,9 @@ Shoppers buy as guests, without an account. Anvil can require a second factor on
 3. **Test the real code.** A test loads the module it tests; it never holds a copy of it.
 4. **Business rules live in pure modules,** with no Anvil imports, no data access and no side effects, so they can be tested on their own. Server modules are thin wrappers around them: the server module handles access and storage, the pure module the business rule.
 5. **Attacks are attempted, not reasoned about.** Each security control is proven by trying the attack it stops.
-6. **Never weaken a test to make it pass.** The code is fixed. A test is changed only with the developer's recorded approval.
+6. **No test is ever made easier to pass.** The code is fixed. A test that is strengthened, merged or removed as a duplicate is listed on the gate block, and the developer's yes at that gate is the recorded approval.
 7. **Nothing test-only in the application.** Tests reach the app from outside, through Uplink connections and a browser.
-8. **A failure stops the work.** At Step 35 it is fixed at once. From Step 35A on it is a finding: recorded, triaged at Step 39, fixed at Step 35.
+8. **A failure is corrected before the reviews and collected after them.** At Steps 35, 35A and 40B a failure is corrected at once, its cause found first, and recorded as resolved. From Step 36 on, a finding is recorded and waits; all are fixed together in one fix round at Step 39, which is part of that step.
 9. **Tests are permanent.** The whole suite runs before every release. Every fault found later gets a test before it is fixed.
 10. **Levels run in order.** For a feature, Level 2 starts only after Level 1 passes, and Level 3 only after Level 2 passes, so each level tests what the one before has proven.
 
@@ -66,16 +68,56 @@ Shoppers buy as guests, without an account. Anvil can require a second factor on
 
 `tools\ts_local.sh` is the one way the local runtime is handled:
 
-- `bash ts_local.sh APP_FOLDER init` writes the app's `.env` with new random local keys and a test password. The developer runs it, because no agent reads or writes `.env`. It never overwrites an existing `.env`.
+- `bash ts_local.sh APP_FOLDER init` writes the app's `.env` with new random local keys and a test password. The developer runs it, because no agent reads or writes `.env`. It never overwrites an existing `.env`. This and `init-hosted` below are the only commands of this script the developer runs.
 - `bash ts_local.sh APP_FOLDER start` starts the mail catcher on port 8025, the local stand-in for the SES API on port 8026 and the App Server for the app on `http://localhost:3030`, on a new empty database, with the keys from `.env`.
 - `bash ts_local.sh APP_FOLDER run COMMAND` runs a test command in the app folder with `.env` loaded, so a test reads its keys without anyone seeing them.
 - `bash ts_local.sh APP_FOLDER stop` stops them all.
 
-The runtime runs in a WSL terminal or in a command outside Claude Code's sandbox, which blocks the built-in database. App 3 holds no code and no `tests` folder; it is scanned with `python3 ts_scan.py APP3_FOLDER --role app3 --config APP1_FOLDER/tests/ts-config.yaml`.
+The agent starts and stops the runtime itself, in a command outside Claude Code's sandbox, which blocks the built-in database, with the developer's approval of the command. App 3 holds no code and no `tests` folder; it is scanned with `python3 ts_scan.py APP3_FOLDER --role app3 --config APP1_FOLDER/tests/ts-config.yaml`.
 
-The app's Users service must be switched on before the runtime can sign in a `TEST_` user. The local keys open only the local runtime; the keys for hosted App 1 are separate.
+**The release image.** The suite also runs on a release image, on this computer, before any image is published (test PR-08). Docker runs outside Claude Code's sandbox.
+
+| Command | What it does |
+|---|---|
+| `bash ts_local.sh APP_FOLDER image-start IMAGE@sha256:DIGEST` | Starts the image with a throw-away PostgreSQL 18 database in a second container, the settings made from `.env` and the mail and SES stand-ins, at `http://localhost:3030`, with a client container's memory limit of 1 GiB |
+| `bash ts_local.sh APP_FOLDER image-stop` | Stops both containers and deletes the database |
+
+`IMAGE` is a registry name with its digest. An image that was never published has no registry digest and is named by its image ID alone, `sha256:...`. A tag is refused. `run` works as with the runtime, so the whole suite runs on the image with no change to any test. An image can be run this way when it starts with no argument, reads the App Server settings from `/anvil-settings/config.yaml`, and names its app and dependencies itself.
+
+**Signing in.** Every command is `bash ts_local.sh APP_FOLDER run ts_signin.py ...`; `make owner`, `login` and `invite` start a hidden browser, so they run outside the sandbox.
+
+| Command | What it does |
+|---|---|
+| `make ROLE...` | One `TEST_` user for each role (owner, manager, admin, staff, customer), with its second factor |
+| `login ROLE --url URL [--state FILE]` | Signs the user in, saves the session and prints the `browse` commands that load it |
+| `invite ROLE --url URL [--email ADDRESS]` | Accepts a `TEST_` invitation: locally from the mail catcher; on the test client instance the developer runs it in a terminal and pastes the link |
+| `remove` | Removes every `TEST_` user of the app the keys are for, and every saved session |
+| `check` | Exit code 1 while any `TEST_` user remains |
+
+The exit code is 0 when done, 1 when it failed and 2 when refused. The tool opens only the local runtime and the addresses in `tests\ts-config.yaml`, block `signin_addresses`. A session ends after 30 idle minutes; `login` again then. `browse` loads a local session with `goto`, `cookie-import` and `goto`, because its `state load` drops every `localhost` cookie; it loads any other session with `state load`. `start` and `image-start` empty the runtime folder, which holds the saved users, so `remove` runs first while hosted `TEST_` users exist.
+
+**Keys of hosted App 1.** They are kept apart from the local keys, in `~/.mybizz-test-secrets/{app folder}.hosted.env`, readable by the developer's user only and outside every repository.
+
+- `bash ts_local.sh APP_FOLDER init-hosted`: the developer runs it in a terminal. It asks for the Uplink key and the client Uplink key of hosted App 1 without showing them, adds a new test password and writes the file. It never overwrites the file, and refuses without a terminal.
+- `bash ts_local.sh APP_FOLDER run-hosted ts_signin.py ...`: loads that file in place of `.env`. It runs `ts_signin.py` and nothing else.
+
+**Browsers.** Every flow is tested in Chrome, with `browse` and `/qa-only`. Public pages and checkout are also tested in Firefox and in WebKit, the engine of Safari, with Playwright: tests in `tests\browser\` use its `page` fixture, and run as `bash ts_local.sh APP_FOLDER run pytest tests/browser --browser firefox --browser webkit --base-url URL --junitxml=OUT.xml`, outside the sandbox. `URL` is the local runtime or the release image, or hosted App 1 where the step tests there; such a test reads and submits nothing that changes data on a hosted service.
+
+**Load.** `bash ts_local.sh APP_FOLDER run ts_load.py --url URL --sessions N --minutes M --junit OUT.xml`, outside the sandbox, signs in `N` browser sessions, runs the flows of `tests\load_flows.py` in each for `M` minutes, and writes for each flow its runs, errors and response times. The `TEST_` users of the flows' roles exist first. `URL` is the test client instance or the local runtime; every other address is refused. A flow fails on any error; memory and database connections are read in Mgmt, and the figures of [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) decide the pass. The flows file names each critical flow:
+
+```python
+async def bookings(page, url):
+    await page.goto(url + "/bookings")
+    await page.get_by_text("Upcoming bookings").wait_for()
+
+FLOWS = [{"name": "bookings", "role": "staff", "run": bookings}]
+```
+
+The app's Users service must be switched on before the runtime can sign in a `TEST_` user. The local keys open only the local runtime.
 
 **Hosted App 1.** Only what needs Anvil's hosted service is tested there: sign-up and reset emails, real webhooks from gateways in test mode, scheduled tasks, headers and certificates. Every test value starts with `TEST_` and is removed afterwards. Attacks and load tests are never aimed at Anvil's hosted service.
+
+**Mgmt after launch.** Mgmt is one app with one database. Once the gate `production-released` has passed for the run `mgmt`, everything Steps 35, 36, 38, 39 and 41 do on hosted App 1 is done for Mgmt on the local runtime: the whole app in the browser at `http://localhost:3030`, on an empty database, with simulated suppliers and a simulated runner. The developer tries the feature there too, and the agent starts the runtime for him. Hosted Mgmt gets only what Step 44 and Step 45 do: the developer publishes, then the release is watched, and a smoke test reads and changes nothing. A commit to `master` does not reach the live Mgmt, because Anvil serves the version published at Step 44; Step 44's instructions set Mgmt's environment to a published version, not to `master`. Tables take additions only; an added table or column does not disturb the version that is live. At Mgmt's first build, before that gate, hosted Mgmt is not live and is tested as App 1 is.
 
 **Two connections.** A server connection sets up and inspects data. A client connection, signed in as a test user of a role, acts exactly like a browser and is the only way access rules are proven. Each connection reads its key from `.env`, disconnects when its operation ends, and is reopened after the runtime is restarted whenever the app was changed in the Anvil editor.
 
@@ -95,10 +137,10 @@ The app's Users service must be switched on before the runtime can sign in a `TE
 - Evidence goes to `{slug}-project-library\pdlf-outputs\{step}\`: JUnit XML from pytest and the scanner, tool reports, review files and browser reports.
 - A test whose tool writes no JUnit XML (the document tests at Level D, the process tests, `anvil --json validate`, gitleaks) has its result recorded by the agent in the step's checks file, `{slug}-{step}-{run}-checks.xml`: JUnit XML with one test case per test ID, named by the ID, the evidence file named in the case's output, and a `failure` element when it fails. The tool's own output is saved beside it. Every result therefore reaches `ts_report.py`.
 - Every Step Receipt carries the table `ts_report.py {output folder} --prefix {slug}-{step}-{run}-` prints, unchanged; test PR-05 checks it with `--check`.
-- A failure from Step 35A on is recorded in the ledger's `triage_findings` with the test ID and its evidence.
+- A failure at Steps 35, 35A or 40B is recorded as resolved once corrected. A finding from Step 36 on is recorded in the ledger's `triage_findings` with the test ID and its evidence, and waits for the fix round at Step 39.
 - Severity follows [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) section 21: anything touching security, money or client data is Critical or High.
 - Every fixed finding gets a permanent test that fails without the fix.
-- Steps 36, 37 and 38 each write a findings file, `{slug}-{step}-{run}-findings.md`, that states every finding or, when there is none, a clean pass. A step whose findings file is missing has failed.
+- Steps 36, 37 and 38 each write a findings file, `{slug}-{step}-{run}-findings.md`, that states every finding or, when there is none, a clean pass. A step whose findings file is missing has failed. Each file gains a section for each fix round; nothing of an earlier round is overwritten.
 
 ## 6. Gates
 
@@ -141,7 +183,13 @@ Evidence is saved in the step's output folder, named `{slug}-{step}-{run}-{kind}
 | Anvil Uplink | Server and client connections |
 | pyotp | Second-factor and Vault codes for `TEST_` users |
 | aiosmtpd | The local mail catcher |
-| `ts_local.sh` | Starts and stops the local runtime |
+| `ts_local.sh` | Starts and stops the local runtime and the release image |
+| Docker Engine, with buildx | Builds and runs the release image |
+| PostgreSQL image | The throw-away database of the image mode |
+| Anvil App Server image | The base of every release image |
+| trivy | Scans a release image for known vulnerabilities and end-of-life software |
+| cosign | Signs a release image and verifies a signature |
+| Playwright, with pytest-playwright | Firefox and WebKit tests; the load tool |
 | PyYAML | The scanner |
 | pip-audit | Known vulnerabilities in packages |
 | gitleaks | Secrets in code and git history |
@@ -149,7 +197,7 @@ Evidence is saved in the step's output folder, named `{slug}-{step}-{run}-{kind}
 | OWASP ZAP | One dynamic scan per release (DAST), passive on hosted App 1 |
 | GStack `browse`, `/qa-only`, `/cso`, `benchmark`, `canary` | Browser tests, security review, performance, release watch |
 
-About 0.8 GB in WSL. The Python tools live in one virtual environment, `~/mybizz-test-tools/venv`, and ZAP in `~/mybizz-test-tools/ZAP_2.17.0`; Java and gitleaks are Ubuntu packages. Each tool is installed with the developer's approval at the version below, and never upgraded without the developer's decision.
+About 7.5 GB in WSL. The Python tools live in one virtual environment, `~/mybizz-test-tools/venv`, ZAP in `~/mybizz-test-tools/ZAP_2.17.0`, trivy and cosign in `~/mybizz-test-tools/bin` and Playwright's browsers in `~/mybizz-test-tools/browsers`; `ts_local.sh ... run` finds them all. Java, gitleaks, Docker and the browsers' system libraries are Ubuntu packages. Each tool is installed with the developer's approval at the version below, and never upgraded without the developer's decision.
 
 | Tool | Approved version |
 |---|---|
@@ -165,6 +213,21 @@ About 0.8 GB in WSL. The Python tools live in one virtual environment, `~/mybizz
 | gitleaks (Ubuntu package) | 8.16.0 |
 | OWASP ZAP | 2.17.0 |
 | GStack | The version installed for PDLF |
+| Docker Engine (`docker.io`) and `docker-buildx` (Ubuntu packages) | 29.1.3 and 0.30.1 |
+| PostgreSQL image (`postgres:18`) | `sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579` |
+| Anvil App Server image (`anvilworks/anvil-app-server:1.18.0`) | `sha256:ce64e7c6c31416d97a3b8319772aa0d23b3e01db6058125e7d7c30cab934d9ef` |
+| trivy | 0.77.0; binary SHA-256 `ced1c210b96d6c27142c6d08b2abcd5a818cc3248c9d98deb23e8f93ed39ac37` |
+| cosign | 3.1.7; binary SHA-256 `51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe` |
+| Playwright (Python package `playwright`) | 1.66.1; wheel SHA-256 `e7914239af3b60589b8f6c19ee6fb04a9d65ee094d1be30e7e839f5e71440aa7` |
+| pytest-playwright | 0.10.0; wheel SHA-256 `8314d1af726e2c15531635902ece3ee47ed83f5a75c937a7eda8686d3dae6c0d`, with `greenlet` 3.5.6, `python-slugify` 9.2.1 and `text-unidecode` 1.3 |
+| Playwright browsers (Chromium headless shell, Firefox, WebKit) | 161.0.8219.4, 162.0.1 and 27.2, the builds Playwright 1.66.1 names; Playwright publishes no checksum for them |
+
+**Scanner commands for App 3 and App 2.** App 3 holds no code and no `tests` folder; it is scanned with App 1's configuration. The second command proves that App 2 equals App 1's release tag except for `name` and `package_name`.
+
+```bash
+python3 ts_scan.py APP3_FOLDER --role app3 --config APP1_FOLDER/tests/ts-config.yaml --junit OUT.xml
+python3 ts_scan.py APP1_FOLDER --compare APP2_FOLDER --tag TAG --junit OUT.xml
+```
 
 ## Why it works this way
 

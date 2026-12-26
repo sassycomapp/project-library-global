@@ -1,7 +1,7 @@
 ---
 title: "spec-deployment"
 doc-id: "mb-4a8a251d"
-updated: "2026-12-24"
+updated: "2026-12-26"
 ---
 # Mybizz — Deployment Specification
 
@@ -16,7 +16,7 @@ Every project has App 1, App 2 and App 3 and its deployment repository `{slug}-d
 | App | Role in deployment |
 |---|---|
 | App 1 — `{slug}-app1` | Development. Features are built and tested here, and each release is tagged here (`vMAJOR.MINOR.PATCH`). |
-| App 2 — `master_template` | The release. It holds exactly App 1's latest released tag. |
+| App 2 — `master_template` | The release. It holds App 1's latest released tag, equal to it except for App 2's own `name` and `package_name` in `anvil.yaml`. |
 | App 3 — `blank_client_template` | The client app: the released table definitions, the startup module and the scheduled tasks. |
 | Release image | App 3, App 2 and App 2's Anvil dependencies on the pinned App Server, built once per release from the project's `{slug}-deploy` repository and stored under the release tag ([[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md)). |
 | App 4 — each client instance | One container running the release image, with its own database. |
@@ -32,27 +32,48 @@ Testing before release happens on the Anvil App Server on the developer's comput
 
 ```
 App 1 (tagged release, e.g. v1.4.0)
-    ↓ the developer pushes the tag into App 2's repository (Step 42)
+    ↓ the tag's file tree is copied into App 2 as one new commit (Step 42)
 App 2 — master_template + App 3 — blank_client_template
     ↓ built into the release image
-Test client instance
-    ↓ Mgmt's Release action
+Test client instance (Step 51)
+    ↓ tested (Steps 42A, 43 and 52), then Mgmt's Release action (Step 44)
 Every client instance
 ```
 
 ### Release Steps
 
 1. **Feature complete** in App 1, and signed off (`build-verified`)
-2. **Release ready** — every test passes and no High or Critical finding is open (Step 41)
+2. **Release ready:** every test passes and no High or Critical finding is open (Step 41)
 3. **Tag** the release in App 1
-4. **Back up**: Mgmt calls each client instance's `pre_release_backup` as it moves it (step 10)
-5. **Push** the tag into App 2's repository, which only the developer performs; the agent writes the release's table changes into App 3's table definitions, and the developer does the Resolve step in Anvil (Step 42)
+4. **Platform of the product** (Step 50): the product's application server is joined to Mgmt
+5. **Copy** the release into App 2 (Step 42): the tag's complete file tree is copied over App 2's as one new commit; App 2 keeps its own `name` and `package_name`; nothing is force-pushed. The agent prepares the copy and checks that the two trees are equal except for those two lines, and the developer commits it. The agent writes the release's table changes into App 3's table definitions, and the developer does the Resolve step in Anvil
 6. **Build** the release image and store it under the release tag
 7. **Check** the table definitions: the table-change check passes
 8. **Test** the release image: the whole test suite passes on it
-9. **Release to the test client instance** and pass its smoke test (Step 43)
-10. **Release to every client instance** with Mgmt's Release action (Step 44)
-11. **Send release notification** to clients from Mgmt
+9. **Release to the test client instance** (Step 51): the developer enters the release notes, confirms the suite passed and starts the test release in Mgmt
+10. **Test on the test client instance:** release regression (Step 42A), client instance check (Step 43), then the launch conditions (Step 52: all at a first release, small parts later)
+11. **Release to every client instance** (Step 44, the gate): the developer starts the rollout in Mgmt
+12. **Release notification:** Mgmt emails it to clients when the release completes
+
+Mgmt backs up each instance (`pre_release_backup`) as it moves it to a release. Only Mgmt creates, moves, rolls back or removes a client instance, the test client instance included.
+
+### The first release
+
+Release numbers are `vMAJOR.MINOR.PATCH`; a tag is never moved or used twice, and `v0.9.x` is for rehearsal only. At a first release nothing came before to roll back to, so Step 42 builds three images from the same commits, differing only in the version number.
+
+1. **Step 42:** `v1.0.0` is built, scanned, signed and passes the whole suite; then `v0.9.1`, then `v0.9.0`. The last one reported is the one Mgmt uses for the test client.
+2. **Step 51:** Mgmt creates the test client instance from `v0.9.0`.
+3. **Step 51:** the developer runs `v0.9.0` through Mgmt's release stages. It completes and is the current release.
+4. **Step 51, first product only:** the rehearsal client registers through the real registration page and pays in Paddle's sandbox. Mgmt creates its instance by itself.
+5. **Step 51:** the developer releases `v0.9.1` (test client, then 10%, then all) and rolls it back. Every instance is on `v0.9.0` again, with no data lost.
+6. **Step 51:** the developer starts the test release of `v1.0.0`. The test client instance runs it.
+7. **Steps 42A, 43 and 52** test `v1.0.0`.
+8. **Step 44:** the gate. The developer starts the rollout. `v1.0.0` completes and is the current release.
+
+- Mgmt asks for release notes and a confirmed suite for every release. A rehearsal version's note is one line in each language. The suite's result on `v1.0.0` stands for it, because the commits are the same.
+- The rehearsal versions reach only the test client and the rehearsal client. No public registration is open, so the gate at Step 44 stands before every real client.
+- `v0.9.1` is rolled back for good; Mgmt never releases it again.
+- A second or later product does the same without the rehearsal client.
 
 ### Pre-Release Checklist
 
@@ -126,7 +147,7 @@ A column that is no longer used stays in place, unused. It is never removed from
 | Every night | Every client instance copies its data to its own R2 bucket |
 | Before a test run on hosted App 1 | Back up App 1 |
 | After a passing test run on hosted App 1 | Back up App 1 (known good state) |
-| Before an instance is moved to a release (Step 44) | Mgmt calls the instance's `pre_release_backup` |
+| Before an instance is moved to a release | Mgmt calls the instance's `pre_release_backup` |
 | Never | Back up a failing state |
 
 Test runs on the local Anvil App Server need no backup: they start from an empty database each time.

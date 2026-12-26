@@ -1,6 +1,6 @@
 ---
 title: "shared-f-003-scope"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-a8146b8c"
 ---
 # shared-f-003 — Scope
@@ -44,12 +44,21 @@ f-003 takes a business from its first visit to a working instance without help: 
 17. The domain step opens with the client's choice of email mode (decision 16): forwarding, which keeps the client's existing mailbox (f-018.1), or domain mailboxes (f-018.3). Mgmt writes the records of that mode in the client's Cloudflare DNS, and the step checks them until every record is live. SPF is written on the MAIL FROM domain `mail.{domain}` only, never on the root domain, and DMARC is written only where the domain has none, so the client's own mail keeps working. Forwarding leaves MX untouched and shows the unique inbound address to forward enquiries to. Domain mailboxes move MX to Amazon SES; where the domain already receives email elsewhere, the Owner confirms first that all of the domain's email moves into the Team Inbox.
 18. The payment gateway step connects the client's Stripe account (f-032) in test or live mode. f-032's check also requires the account's settlement currency to equal the system currency and Stripe Tax to be on ([[[default:adr-global/adr-onboarding-vs-settings-boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md)).
 
+### Opening registration (f-003.1)
+
+19. Each product's registration is `closed`, `rehearsal` or `open`, and is `closed` until the Mgmt Owner changes it. Only the Mgmt Owner changes it, with a fresh second factor, and every change is audited. No release, task or other feature ever changes it: a released product may be sold, but only an `open` one can be registered for.
+20. While registration is `closed`, no registration starts and none under way goes on. The page says that registration is not open, and asks for nothing. A payment Paddle has already taken is always honoured.
+21. In `rehearsal`, one registration can be made through a private link that the Mgmt Owner makes. The link is long and random, works once, ends after 24 hours, and stops when another is made or the state changes. Anyone else sees the page of a closed product.
+22. Registration leaves `closed` only when the product has a completed release (`mb-5-mgmt` f-072).
+23. No product is open while Paddle is in sandbox: `open` is refused, and a product left `open` answers as `closed` until Paddle is live. `rehearsal` works in both.
+
 ## Limits
 
 - The website record of the client's domain is written by Mgmt at New client, so the instance is reached at the client's own domain from the first sign-in (`mb-5-mgmt` f-071).
 - Each step's own fields, texts and checks belong to the feature named in the step table, not to f-003.
 - Changing the email mode after setup is done in Settings, by f-018.
 - The Owner's account, password and second factor are f-001.
+- A test client and Mybizz's own client do not register: the Mgmt Owner makes them (`mb-5-mgmt` f-070).
 - In a demo app the setup wizard is read-only (f-014 rule 7).
 
 ## Depends on
@@ -59,4 +68,4 @@ f-003 takes a business from its first visit to a working instance without help: 
 - f-012: events to Mgmt.
 - f-013: the markets, plans and Paddle checkout.
 - Every feature named in the step table.
-- `mb-5-mgmt` f-070 and f-071: the reference number, the amendment log, New client and the DNS records.
+- `mb-5-mgmt` f-070, f-071, f-072 and f-080: the reference number, the amendment log, New client, the client's zone and DNS records, the completed release, and the audit record.

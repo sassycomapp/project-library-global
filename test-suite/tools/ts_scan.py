@@ -10,6 +10,10 @@ review note confirms each flagged line (the catalogue entry says so).
 Usage (WSL):
     python3 ts_scan.py APP_DIR [--config tests/ts-config.yaml]
                        [--junit OUT.xml] [--role app1|app2|app3|client_instance]
+    python3 ts_scan.py APP1_DIR --compare APP2_DIR --tag TAG [--junit OUT.xml]
+
+mb-5-mgmt uses the role app1. --compare checks that App 2's folder equals App 1's
+release tag except for the name and package_name lines of anvil.yaml.
 
 Needs Python 3.10 and PyYAML. Reads only; never changes the app.
 """
@@ -79,6 +83,9 @@ DEFAULT_CONFIG = {
     "pure_modules": [],
     "approved_dependencies": ["UGGJBAZUZ74XZ7VU", "3PIDO5P3H4VPEMPL"],
     "core_tables": [],
+    "common_packages": [],
+    "trade_packages": [],
+    "application_schema": "",
     "approved_client_views": [],
     "approved_components": [],
     "theme_app_id": "UGGJBAZUZ74XZ7VU",
@@ -616,8 +623,10 @@ class Scanner:
             r.findings.append(Finding("(app)", 0, "README missing"))
         deps = [d.get("resolution_hints", {}).get("app_id", "") for d in self.anvil.get("dependencies", []) or []]
         app2 = self.cfg.get("app2_app_id")
-        if not deps or (app2 and app2 not in deps):
-            r.findings.append(Finding("anvil.yaml", 0, "no dependency on App 2"))
+        if not app2:
+            r.findings.append(Finding("tests/ts-config.yaml", 0, "app2_app_id is not set; the dependency on App 2 cannot be proved"))
+        elif deps != [app2]:
+            r.findings.append(Finding("anvil.yaml", 0, f"the only direct dependency must be App 2; found {len(deps)}: {', '.join(deps) or 'none'}"))
         self.add(r)
 
     def st18(self):
@@ -833,7 +842,7 @@ class Scanner:
         for s in self.anvil.get("services", []) or []:
             if str(s.get("source", "")).endswith("users.yml"):
                 users = s.get("client_config", {}) or {}
-        if self.cfg["role"] in ("app3", "client_instance"):
+        if self.cfg["role"] == "client_instance":
             r.skipped = "settings are carried by App 2's code and checked there and at RL-10"
             self.add(r)
             return
@@ -915,6 +924,160 @@ class Scanner:
             for c in (t.get("columns", []) or []) if name in common else []:
                 if c.get("target") in trade:
                     r.findings.append(Finding("anvil.yaml", 0, f"'{name}.{c.get('name')}' links to '{c.get('target')}'"))
+        self.add(r)
+
+    # -- the common part stands alone (ST-15, adr-common-and-trade-modules)
+    def table_parts(self, path: Path, r) -> dict:
+        """The part of each table heading in application-schema.md: common, trade or None."""
+        parts: dict = {}
+        name = None
+        for i, line in enumerate(path.read_text(encoding="utf-8-sig", errors="replace").splitlines(), 1):
+            heading = re.match(r"#{1,6}\s+(.*)", line)
+            if heading:
+                text = heading.group(1).strip()
+                quoted = re.search(r"`([A-Za-z_]\w*)`", text)
+                name = quoted.group(1) if quoted else (text.split() or [""])[0]
+                if quoted:
+                    parts.setdefault(name, None)
+                continue
+            m = re.match(r"\*\*Part:\*\*\s*(common|trade)\s*$", line.strip())
+            if m and name:
+                if parts.get(name) not in (None, m.group(1)):
+                    r.findings.append(Finding(path.name, i, f"table '{name}' is marked both common and trade"))
+                parts[name] = m.group(1)
+        return parts
+
+    def st_common_tables(self):
+        r = Result("ST-15", "No common table links to a trade table")
+        name = self.cfg.get("application_schema") or ""
+        if not name:
+            r.skipped = "application_schema not set in ts-config.yaml"
+            self.add(r)
+            return
+        path = self.app / name
+        if not path.is_file():
+            r.findings.append(Finding("tests/ts-config.yaml", 0, f"application_schema names no file: {name}"))
+            self.add(r)
+            return
+        parts = self.table_parts(path, r)
+        tables = self.tables()
+        for table in sorted(set(tables) | set(parts)):
+            if parts.get(table) is None:
+                r.findings.append(Finding(path.name, 0, f"table '{table}' has no '**Part:** common' or '**Part:** trade' line"))
+        for table, t in tables.items():
+            if parts.get(table) != "common":
+                continue
+            for c in t.get("columns", []) or []:
+                if parts.get(c.get("target")) == "trade":
+                    r.findings.append(Finding("anvil.yaml", 0,
+                                              f"common table '{table}.{c.get('name')}' links to trade table '{c.get('target')}'"))
+        self.add(r)
+
+    def module_parts(self, p: Path) -> list[str]:
+        """The dotted module of a code file inside the app's package (client and server share it)."""
+        parts = list(p.relative_to(self.app).with_suffix("").parts[1:])
+        return parts[:-1] if parts and parts[-1] == "__init__" else parts
+
+    @staticmethod
+    def package_entry(entry: str) -> str:
+        entry = str(entry).replace("\\", "/").strip("/")
+        entry = re.sub(r"^(client_code|server_code)/", "", entry)
+        return re.sub(r"\.py$", "", entry).replace("/", ".")
+
+    def imports(self, p: Path, tree, top: set):
+        """(line, dotted module inside this app) for every import of the app's own code."""
+        own = self.anvil.get("package_name") or ""
+        package = self.module_parts(p)
+        if p.name != "__init__.py":
+            package = package[:-1]
+
+        def inside(name: str):
+            if own and (name == own or name.startswith(own + ".")):
+                return name[len(own) + 1:]
+            return name if name.split(".")[0] in top else None
+
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for a in node.names:
+                    target = inside(a.name)
+                    if target:
+                        yield node.lineno, target
+            elif isinstance(node, ast.ImportFrom):
+                if node.level:
+                    base = package[:max(len(package) - node.level + 1, 0)]
+                    base += node.module.split(".") if node.module else []
+                    base = ".".join(base)
+                else:
+                    base = inside(node.module or "")
+                    if base is None:
+                        continue
+                for a in node.names:
+                    yield node.lineno, ".".join(x for x in (base, a.name) if x and x != "*")
+
+    def st_common_packages(self):
+        r = Result("ST-15", "No common package imports a trade package")
+        common = {self.package_entry(e) for e in self.cfg.get("common_packages") or []}
+        trade = {self.package_entry(e) for e in self.cfg.get("trade_packages") or []}
+        if not common and not trade:
+            r.skipped = "no common_packages or trade_packages listed in ts-config.yaml"
+            self.add(r)
+            return
+        for e in sorted(common & trade):
+            r.findings.append(Finding("tests/ts-config.yaml", 0, f"package '{e}' is listed as both common and trade"))
+
+        def mark(module: str):
+            hits = [e for e in common | trade if module == e or module.startswith(e + ".")]
+            if not hits:
+                return None
+            return "trade" if max(hits, key=len) in trade else "common"
+
+        top = {self.module_parts(p)[0] for p in self.server + self.client if self.module_parts(p)}
+        forms_at_top = {f.parent.name for f in self.forms + self.yaml_forms
+                        if f.parent.parent == self.app / "client_code"}
+        unmarked = set()
+        for p in self.server + self.client:
+            folders = p.relative_to(self.app).parts[1:-1]
+            if folders and folders[0] not in forms_at_top and mark(".".join(self.module_parts(p))) is None:
+                unmarked.add("/".join(p.relative_to(self.app).parts[:-1]))
+        for folder in sorted(unmarked):
+            r.findings.append(Finding(folder, 0, "package is marked neither common nor trade"))
+
+        for p, t in self.trees.items():
+            if t is None or mark(".".join(self.module_parts(p))) != "common":
+                continue
+            for line, target in self.imports(p, t, top):
+                if mark(target) == "trade":
+                    r.findings.append(Finding(rel(self.app, p), line, f"common package imports trade module '{target}'"))
+        own = (self.anvil.get("package_name") or "") + "."
+        for f in self.forms:
+            form = self.html.get(f)
+            if form is None or mark(".".join(f.relative_to(self.app).parts[1:-1])) != "common":
+                continue
+            used = [(c.line, c.type) for c in form.components] + [(1, (form.root or {}).get("layout") or "")]
+            for line, spec in used:
+                spec = spec.split(":")[-1]
+                if spec.startswith(own) and mark(spec[len(own):]) == "trade":
+                    r.findings.append(Finding(rel(self.app, f), line, f"common form uses trade form '{spec[len(own):]}'"))
+        self.add(r)
+
+    def st_relative_imports(self):
+        r = Result("ST-10", "The app imports its own modules relatively")
+        own = self.anvil.get("package_name") or ""
+        for p, t in self.trees.items():
+            if t is None or not own:
+                continue
+            for node in ast.walk(t):
+                if isinstance(node, ast.Import):
+                    names = [a.name for a in node.names]
+                elif isinstance(node, ast.ImportFrom) and not node.level:
+                    names = [node.module or ""]
+                else:
+                    continue
+                for name in names:
+                    if name == own or name.startswith(own + "."):
+                        r.findings.append(Finding(rel(self.app, p), node.lineno, f"imports '{name}' by package name"))
+        if not own:
+            r.findings.append(Finding("anvil.yaml", 0, "package_name is missing"))
         self.add(r)
 
     # -- UI scans (forms are HTML templates: spec-ui-standards, mo-ui-production)
@@ -1161,7 +1324,8 @@ class Scanner:
         for check in (self.st02, self.st05, self.st06_07, self.st08, self.st09, self.st10, self.st12,
                       self.st13, self.st14, self.st15, self.st16, self.st18, self.st23, self.st24,
                       self.st25, self.st26, self.st28, self.st09_webhooks, self.st29, self.st30, self.st31, self.st34,
-                      self.st35, self.st37, self.st39, self.st41, self.dd_scans, self.st_ledger, self.ui_scans,
+                      self.st35, self.st37, self.st39, self.st41, self.dd_scans, self.st_ledger, self.st_common_tables,
+                      self.st_common_packages, self.st_relative_imports, self.ui_scans,
                       self.st_translation):
             try:
                 check()
@@ -1194,14 +1358,99 @@ def write_junit(results: list[Result], path: Path, app: Path, elapsed: float):
     ET.ElementTree(suite).write(path, encoding="utf-8", xml_declaration=True)
 
 
+# --------------------------------------------------------------------------- App 2 against App 1's tag
+
+def git(repo: Path, *args: str, data: bytes | None = None) -> bytes:
+    return subprocess.run(["git", "-C", str(repo), *args], input=data, capture_output=True,
+                          check=True, timeout=300).stdout
+
+
+def lf(data: bytes) -> bytes:
+    """Text with Windows line ends read as Unix ones; a binary file as it is."""
+    return data if b"\0" in data else data.replace(b"\r\n", b"\n")
+
+
+def tag_tree(repo: Path, tag: str) -> dict:
+    """{path: content} of every file under the tag."""
+    listing = git(repo, "ls-tree", "-r", "-z", "--full-tree", f"refs/tags/{tag}^{{commit}}").decode("utf-8")
+    entries = [(meta.split()[2], path) for meta, path in (e.split("\t", 1) for e in listing.split("\0") if e)
+               if meta.split()[1] == "blob"]
+    out = git(repo, "cat-file", "--batch", data="".join(f"{sha}\n" for sha, _ in entries).encode())
+    files, pos = {}, 0
+    for _, path in entries:
+        end = out.index(b"\n", pos)
+        size = int(out[pos:end].split()[2])
+        files[path] = out[end + 1:end + 1 + size]
+        pos = end + 2 + size
+    return files
+
+
+def compare_tag(app1: Path, app2: Path, tag: str) -> Result:
+    """App 2's folder (tracked files and new files git does not ignore) equals App 1's tag,
+    but for App 2's own name and package name, and that package name in form templates."""
+    r = Result("ST-10", f"App 2 equals App 1's tag {tag}")
+    want = tag_tree(app1, tag)
+    listed = git(app2, "ls-files", "-z", "--cached", "--others", "--exclude-standard").decode("utf-8")
+    have = {f for f in listed.split("\0") if f and (app2 / f).is_file()}
+    have |= {f for f in want if (app2 / f).is_file()}
+    # Step 42 gives form templates App 2's package name in place of App 1's.
+    package = lambda text: next(iter(re.findall(rb"^package_name:[ \t]*[\"']?(\w+)", text, re.M)), b"")
+    own_yaml = app2 / "anvil.yaml"
+    packages = (package(want.get("anvil.yaml", b"")), package(own_yaml.read_bytes()) if own_yaml.is_file() else b"")
+    names = re.compile(rb'((?:layout|container|type|prop:item_template)=")' + re.escape(packages[0]) + rb"\.")
+    for path in sorted(set(want) | have):
+        if path not in have:
+            r.findings.append(Finding(path, 0, "in the tag, not in App 2"))
+            continue
+        if path not in want:
+            r.findings.append(Finding(path, 0, "in App 2, not in the tag"))
+            continue
+        a, b = lf(want[path]), lf((app2 / path).read_bytes())
+        if path != "anvil.yaml":
+            if path.endswith("form_template.html") and all(packages):
+                a = names.sub(rb"\g<1>" + packages[1] + b".", a)
+            if a != b:
+                r.findings.append(Finding(path, 0, "differs from the tag"))
+            continue
+        own = re.compile(rb"^(name|package_name):[^\n]*", re.M)
+        if own.sub(rb"\1:", a) != own.sub(rb"\1:", b):
+            r.findings.append(Finding(path, 0, "differs from the tag beyond the name and package_name lines"))
+        values = lambda text: {m.group(1).decode(): m.group(0) for m in own.finditer(text)}
+        tagged, copied = values(a), values(b)
+        for key in ("name", "package_name"):
+            if key not in copied or copied.get(key) == tagged.get(key):
+                r.findings.append(Finding(path, 0, f"App 2 does not keep its own {key}"))
+    r.note = f"{len(want)} file(s) under the tag"
+    return r
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("app_dir")
     ap.add_argument("--config")
     ap.add_argument("--junit")
-    ap.add_argument("--role", choices=["app1", "app2", "app3", "client_instance"])
+    ap.add_argument("--role", choices=["app1", "app2", "app3", "client_instance"],
+                    help="mb-5-mgmt uses app1")
+    ap.add_argument("--compare", metavar="APP2_FOLDER", help="compare App 2 with APP_DIR's tag, and nothing else")
+    ap.add_argument("--tag", help="App 1's release tag, with --compare")
     a = ap.parse_args(argv)
+    if bool(a.compare) != bool(a.tag):
+        ap.error("--compare and --tag go together")
     app = Path(a.app_dir).resolve()
+    if a.compare:
+        start = time.time()
+        try:
+            result = compare_tag(app, Path(a.compare).resolve(), a.tag)
+        except (OSError, subprocess.SubprocessError) as e:
+            detail = getattr(e, "stderr", b"") or str(e).encode()
+            print(f"cannot compare: {detail.decode(errors='replace').strip()}", file=sys.stderr)
+            return 2
+        print(f"{result.test_id}  {result.status:<7}  {result.title}  ({result.note})")
+        for f in result.findings:
+            print(f"       {f.path}: {f.message}")
+        if a.junit:
+            write_junit([result], Path(a.junit), app, time.time() - start)
+        return 1 if result.findings else 0
     if not (app / "anvil.yaml").exists():
         print(f"not an Anvil app folder (no anvil.yaml): {app}", file=sys.stderr)
         return 2

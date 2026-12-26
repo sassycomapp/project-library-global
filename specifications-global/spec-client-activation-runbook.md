@@ -1,7 +1,7 @@
 ---
 title: "spec-client-activation-runbook"
 doc-id: "mb-b575e9fd"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # Client Instance Activation Runbook
 
@@ -27,7 +27,7 @@ Done once, before the project's first client, as [[[default:specifications-globa
 
 ## Prerequisites
 
-Before beginning activation:
+Before beginning activation. A `test` or `own` client (`mb-5-mgmt` f-070) is made by the Mgmt Owner with `create_test_client`: it does not register or pay, so the first line does not apply to it, and its Cloudflare account and domain may be ones Mybizz keeps for such clients (`mb-5-mgmt` f-071 rule 17).
 
 - [ ] The client has registered, accepted the subscription terms (before tax, or the fixed price in the client's currency: Mybizz-CS, Mybizz-Subs or Mybizz-Ecom £119 a month or £1,190 a year; Mybizz Front Desk Assistant £45 a month, with no annual plan; the Enterprise hosting plan £299 a month or £2,990 a year) and paid the first month, or the first year where the plan has one, in Paddle's checkout ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md); [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 3)
 - [ ] mb-5-mgmt has created the client record and the client reference number
@@ -35,6 +35,8 @@ Before beginning activation:
 - [ ] The client owns its domain (not Mybizz-FDA)
 - [ ] The client has opened a free Cloudflare account in its own name, on its own email address, added a payment method, switched R2 on, added its domain to Cloudflare DNS (not Mybizz-FDA), and invited Mybizz's Cloudflare user as a member with the roles R2 Admin and DNS
 - [ ] The business's servers have a free place for one more client (Mgmt's capacity view)
+
+The test client is created by Mgmt's `create_test_client`, without a payment: the registration, subscription terms and payment above and the Paddle IDs of Step 17 do not apply to it. Its domain and Cloudflare account are Mybizz's own, and everything else is as for every client.
 
 ---
 
@@ -205,7 +207,7 @@ Send the client, through the instance's email:
 ### Step 17 — Internal Records
 
 - [ ] Client activation date recorded in the client registry
-- [ ] The client's Paddle customer and subscription IDs recorded in the client registry, with `state` `active`
+- [ ] The client's `state` is `active` in the client registry, with its Paddle customer and subscription IDs; a `test` or `own` client has no Paddle IDs
 - [ ] The New client job is `done` in mb-5-mgmt, with its steps (f-071 `get_jobs`)
 
 ---

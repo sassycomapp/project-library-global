@@ -1,6 +1,6 @@
 ---
 title: "shared-f-014-tests"
-updated: "2026-12-23"
+updated: "2026-12-26"
 doc-id: "mb-a6ac9e1c"
 ---
 # shared-f-014 — Acceptance tests
@@ -29,3 +29,9 @@ Shared by every product that uses f-014. Rule numbers are those of `scope.md`; g
 | f-014-AT-18 | The sign-in page | Read it | The notice says the address is used only for the demo, deleted from the demo nightly, kept with a Help message for 30 days after its last reply and never used for marketing, and links to `mybizz.live`'s privacy policy | 4 | LG |
 | f-014-AT-19 | The sign-in page, banner and role switcher | Open each in the five languages | Every text is in that language | — | LG |
 | f-014-AT-20 | `mybizz.live`, its Privacy Policy published | Send an enquiry through the web form and the webchat; open the privacy link beside each | Both enquiries are stored in `mybizz.fda.mybizz.live` and in no other instance; each link opens the Privacy Policy of `mybizz.live`, which names Mybizz as controller | 12 | IN |
+| f-014-AT-21 | A demo app set up as specification 1.5 says | Sign in, send a Help message, ask the AI helper, pay with the test card; search its secrets, Vault and `config` for any client instance's value and for `mgmt_bearer_token` | All four work; no client's value and no management token is found | 13 | SC |
+| f-014-AT-22 | A demo user signed in | Send a team email to two other addresses with a copy and a blind copy; try to change the sign-in address | One email, to the user's proved address alone, from `{product}@demo.mybizz.live`, "Demo" in the subject; the change refused `demo_read_only` | 14 | SC |
+| f-014-AT-23 | A demo app | Ask for codes and cause emails until one address has had 20 and the app 500 in a day | No further email leaves for that address, then for any; each stopped email is recorded | 14 | SC |
+| f-014-AT-24 | A demo app's AWS key | Send from another address of `demo.mybizz.live`, from another identity, and call any other AWS action | All refused | 14 | SC |
+| f-014-AT-25 | A demo app | Call Anvil's password reset for a sample user from the browser | No email leaves | 14 | SC |
+| f-014-AT-26 | A demo app with an uploaded file | Read the bucket, then run `demo_reset` | The file is in `mybizz-demo-{product}` in Mybizz's account; after the reset only the sample business's files are there, and no nightly copy exists | 15 | IN |

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-014-scope"
-updated: "2026-12-22"
+updated: "2026-12-26"
 doc-id: "mb-bf32bb9d"
 ---
 # shared-f-014 — Scope
@@ -13,7 +13,7 @@ A prospect sees the real product working before paying, with no free trial and n
 
 | Part | Name | What it covers |
 |---|---|---|
-| f-014.1 | Demo app with sample data | Rules 1 to 10 |
+| f-014.1 | Demo app with sample data | Rules 1 to 10 and 13 to 15 |
 | f-014.2 | Trial on Mybizz's own front desk at `mybizz.live` | Rules 11 and 12 |
 
 ## Rules
@@ -28,9 +28,12 @@ A prospect sees the real product working before paying, with no free trial and n
 5. The demo is shared by every prospect at once. A banner on every page says so and asks the prospect not to enter real personal data. No demo user ever sees another demo user's email address: the users list, the audit views and every other list of users show only the sample business's team and the signed-in demo user.
 6. In demo mode, an email goes only to the prospect whose action caused it, at the proved address; an email with no prospect behind it (a reminder, a sequence step) is not sent. Payments run in the providers' test mode, with the test card shown on screen. AI and voice run within a daily allowance per prospect and a daily cap per demo app.
 7. In demo mode the Vault, users and permissions, the domain, plan and billing, and the business profile are read-only. The setup wizard shows every step filled in with the sample business's answers, read-only, so a prospect sees the whole setup without typing (decision 28).
-8. Every night the demo app is reset: every table but `config` and the Vault is emptied, the sample business is loaded again with its dates moved to the current day, and every demo sign-in is removed. A failed reset is pushed to Mgmt (f-012).
+8. Every night the demo app is reset: every table but `config` and the Vault is emptied, its bucket is emptied, the sample business is loaded again with its dates moved to the current day, and every demo sign-in is removed. A failed reset is pushed to Mgmt (f-012).
 9. Each release reaches the demo apps at the test client instance stage, so the demo always shows the current product.
 10. The demo's Register button opens the product's registration (f-003); a Help message from a demo is marked as one (f-007 rule 10).
+13. A demo app holds credentials of its own and none of any client's. The developer gives each one by hand before demo mode is switched on; a demo app is not provisioned by Mgmt, and Mgmt never calls it.
+14. A demo app sends every email through Amazon SES in Mybizz's AWS account (f-018 rule 1), from one demo address of its own, with a key that can send from that address and do nothing else. The sign-in code is the only email it sends to an address not yet proved: a fixed text holding the code, and nothing a visitor typed. Every other email goes to the proved address of the demo user who caused it and to no one else. A demo app sends at most 20 emails a day to one address and 500 a day in all.
+15. A demo app keeps its files in a bucket of its own in Mybizz's Cloudflare account, owned by Mybizz, with a key for that bucket only. The nightly reset empties it.
 
 ### f-014.2 Trial on Mybizz's own front desk
 
@@ -46,4 +49,5 @@ A prospect sees the real product working before paying, with no free trial and n
 
 - f-001: demo sign-ins (`users.is_demo_visitor`) and roles.
 - f-002, f-003, f-004: their read-only demo behaviour.
+- f-008: the bucket; f-009: rate limits.
 - f-007, f-012, f-015, f-018, f-022, f-032: Help, events, sample data, email, AI allowance and test-mode payments.

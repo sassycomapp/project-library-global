@@ -1,7 +1,7 @@
 ---
 title: "shared-f-002-specification"
 doc-id: "mb-4960a0bb"
-updated: "2026-12-24"
+updated: "2026-12-26"
 ---
 # shared-f-002 — Specification
 
@@ -20,6 +20,8 @@ Rule numbers are those of `scope.md`.
 | `vault` table | The client's keys (rule 1) | The Owner, or the instance for an `instance` entry | `vault_service.get_vault_secret(name)` only |
 
 The client's settings file, its encrypted copy in Mgmt and its handling are in [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3. The App Secrets service is in `anvil.yaml` with no stored values; on the App Server, every value comes from the settings file.
+
+**The demo app's exception.** A demo app (f-014) is not a client instance: it runs on anvil.works with the values of [[[default:shared-features/shared-f-014/specification|f-014]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md), section 1.5. Its `encryption_key_value` is a random value of its own and differs from `encryption_key`, which anvil.works does not show. A demo holds no real data and has no exit export, so nothing in it relies on the two being one.
 
 ### 1.2 Opening the Vault
 

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-013-specification"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-bc4cc414"
 ---
 # shared-f-013 — Specification
@@ -78,6 +78,7 @@ Mgmt counts the days from `payment_failed_at`; Paddle's payment recovery retries
 3. On the monthly plan of a platform application it shows the annual plan's offer and the button to change; on Mybizz-FDA it shows the monthly plan only.
 4. "Manage payment and invoices" asks Mgmt for a Paddle customer portal link (instance request `portal_link`) and opens it in a new tab.
 5. The referral kit (rule 13), on the annual plan only: the link with a copy button; a post for LinkedIn, Facebook, X and WhatsApp, copied and opened in the platform's own share window as the blog's Share panel does (f-030); and the three switches `referral_banner_in_emails` (f-018 adds the banner to campaign emails, sequences and broadcasts), `referral_badge_on` (f-027's footer badge) and `referral_popup_on` (shown on the home page only, once per page load, with nothing stored on the visitor's device, since remembering a marketing pop-up is not strictly necessary storage under PECR regulation 6), all in `business_profile` (f-004) and False by default. The posts, banner, badge and pop-up ship in the release in the five languages.
+6. With no `plan_summary` row, the tab shows only "No subscription is recorded for this app": no plan, amount, plan-change button, "Manage payment and invoices" or referral kit. Mgmt writes no row for a client without a subscription (`mb-5-mgmt` f-076); for a paying client the row arrives with Mgmt's next daily summary at the latest, and the tab then shows the plan.
 
 ### 1.8 The suspended pages
 
@@ -89,12 +90,12 @@ Mgmt counts the days from `payment_failed_at`; Paddle's payment recovery retries
 
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
-| `get_plan_summary` | Owner | — | The `plan_summary` row | `not_allowed` |
-| `change_plan` | Owner, fresh second factor | `plan`, `move_at` (Enterprise only) | — | `not_allowed`, `fresh_second_factor_needed`, `plan_not_offered`, `not_active`, `payment_failed`, `mgmt_unavailable`, `demo_read_only` |
-| `get_portal_link` | Owner | — | A Paddle customer portal link | `not_allowed`, `mgmt_unavailable` |
+| `get_plan_summary` | Owner | — | The `plan_summary` row, or nothing when there is none | `not_allowed` |
+| `change_plan` | Owner, fresh second factor | `plan`, `move_at` (Enterprise only) | — | `not_allowed`, `fresh_second_factor_needed`, `no_subscription`, `plan_not_offered`, `not_active`, `payment_failed`, `mgmt_unavailable`, `demo_read_only` |
+| `get_portal_link` | Owner | — | A Paddle customer portal link | `not_allowed`, `no_subscription`, `mgmt_unavailable` |
 | `get_referral_kit` | Owner | `platform` | The post text and share link | `not_allowed`, `not_annual` |
 
-Registered with f-012: the management action `plan_summary` (writes the row); the instance requests `change_plan` and `portal_link` (answered by `mb-5-mgmt` f-076). The suspended pages read f-012 `is_suspended` and `account_state`.
+Registered with f-012: the management action `plan_summary` (writes the row); the instance requests `change_plan` and `portal_link` (answered by `mb-5-mgmt` f-076, which gives `no_subscription`). The suspended pages read f-012 `is_suspended` and `account_state`.
 
 ## 3. Data flow
 

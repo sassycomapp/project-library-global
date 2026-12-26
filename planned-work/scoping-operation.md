@@ -1,6 +1,6 @@
 ---
 title: "scoping-operation"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-46d1a85b"
 ---
 # Scoping operation
@@ -53,7 +53,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 |---|---|---|---|
 | f-001 | Accounts, roles and sign-in | `shared-f-001` | scoped 2026-12-17 |
 | f-002 | The Vault | `shared-f-002` | scoped 2026-12-17 |
-| f-003 | Registration, onboarding and setup wizard | `shared-f-003` | scoped 2026-12-17 |
+| f-003 | Registration, onboarding and setup wizard | `shared-f-003` | scoped 2026-12-17; each product's registration switch scoped 2026-12-25 |
 | f-004 | Settings hub and business profile | `shared-f-004` | scoped 2026-12-17 |
 | f-005 | Dashboard and analytics | `shared-f-005` | scoped 2026-12-17 |
 | f-006 | Ease of use, tooltips, help videos and language | `shared-f-006` | scoped 2026-12-17; f-006.1 to f-006.4 scoped 2026-12-23 |
@@ -63,7 +63,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-010 | Design system | `shared-f-010` | scoped 2026-12-17 |
 | f-011 | Hosting, with the Enterprise plan for platform applications | `shared-f-011` | scoped 2026-12-17 |
 | f-012 | Mybizz management app (`mb-5-mgmt`) looks after the instance | `shared-f-012` | scoped 2026-12-17 |
-| f-013 | Plan, billing and referrals | `shared-f-013` | scoped 2026-12-17 |
+| f-013 | Plan, billing and referrals | `shared-f-013` | scoped 2026-12-17; an instance with no subscription scoped 2026-12-25 |
 | f-014 | Demo and trial | `shared-f-014` | scoped 2026-12-18 |
 | f-015 | Sample data | `shared-f-015` | scoped 2026-12-18; f-015.1 to f-015.3 scoped 2026-12-23; sample campaigns show with their results on the team's screens and count in no usage figure (f-015 rule 11); sample contacts fire no business event outside demo mode (f-021 specification 1.5) |
 | f-016 | CRM | `shared-f-016` | scoped 2026-12-18 |
@@ -125,18 +125,18 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 | f-067 | Gift cards | `mb-4-ecom-f-067` | scoped 2026-12-20 |
 | f-068 | Returns Policy and Delivery Policy clauses | `mb-4-ecom-f-068` | scoped 2026-12-20 |
 | f-069 | Website layouts for shops | `mb-4-ecom-f-069` | scoped 2026-12-20 |
-| f-070 | Client registry and Mybizz's records | `mb-5-mgmt-f-070` | scoped 2026-12-22 |
-| f-071 | Client lifecycle: new client, suspension, removal and exit | `mb-5-mgmt-f-071` | scoped 2026-12-22 |
-| f-072 | Releases | `mb-5-mgmt-f-072` | scoped 2026-12-22 |
+| f-070 | Client registry and Mybizz's records | `mb-5-mgmt-f-070` | scoped 2026-12-22; clients made without a payment scoped 2026-12-25 |
+| f-071 | Client lifecycle: new client, suspension, removal and exit | `mb-5-mgmt-f-071` | scoped 2026-12-22; the zone by the longest matching name and the removal of a `test` or `own` client scoped 2026-12-25 |
+| f-072 | Releases | `mb-5-mgmt-f-072` | scoped 2026-12-22; the first release's edge cases scoped 2026-12-25 |
 | f-073 | Health monitoring and the status endpoint | `mb-5-mgmt-f-073` | scoped 2026-12-22 |
-| f-074 | Servers, capacity and platform access keys | `mb-5-mgmt-f-074` | scoped 2026-12-22 |
+| f-074 | Servers, capacity and platform access keys | `mb-5-mgmt-f-074` | scoped 2026-12-22; the runner's repository and signed package scoped 2026-12-25 |
 | f-075 | Fair-use limits | `mb-5-mgmt-f-075` | scoped 2026-12-22 |
-| f-076 | Subscription billing and referrals by Paddle | `mb-5-mgmt-f-076` | scoped 2026-12-22 |
+| f-076 | Subscription billing and referrals by Paddle | `mb-5-mgmt-f-076` | scoped 2026-12-22; its limit to paying clients scoped 2026-12-25 |
 | f-077 | Platform notifications and settings pushed to instances | `mb-5-mgmt-f-077` | scoped 2026-12-22 |
 | f-078 | Support tickets and feedback | `mb-5-mgmt-f-078` | scoped 2026-12-22 |
 | f-079 | AI and voice gateway | `mb-5-mgmt-f-079` | scoped 2026-12-22 |
 | f-080 | Audit record, incident record and messages to the developer | `mb-5-mgmt-f-080` | scoped 2026-12-22 |
-| f-081 | Company operations | `mb-5-mgmt-f-081` | scoped 2026-12-22 |
+| f-081 | Company operations | `mb-5-mgmt-f-081` | scoped 2026-12-22; the reminders of the periodic checks scoped 2026-12-25 |
 
 ## 6. Open issues
 

@@ -1,7 +1,7 @@
 ---
 title: "spec-five-app-architecture-model"
 doc-id: "mb-1b7a1fda"
-updated: "2026-12-24"
+updated: "2026-12-26"
 ---
 # Mybizz — Five-App Architecture Model (Specification)
 
@@ -14,7 +14,7 @@ updated: "2026-12-24"
 | App | Role | Contains | Updated via |
 |---|---|---|---|
 | App 1 — `{slug}-app1` | Development workspace. All feature work happens here. Never a dependency for any client instance. | All Data Tables (dev/testing), all UI forms, all server modules, all application code | Daily development; each release is tagged here |
-| App 2 — `master_template` | Published dependency. Sole source of all server-side logic and UI forms for every client instance. | All server modules + all forms + all UI | The developer pushes App 1's tagged release into App 2's repository (Step 42) |
+| App 2 — `master_template` | Published dependency. Sole source of all server-side logic and UI forms for every client instance. | All server modules + all forms + all UI | The developer commits a copy of App 1's tagged release into App 2's repository; App 2 keeps its own `name` and `package_name` (Step 42) |
 | App 3 — `blank_client_template` | The client app. The app every client instance runs. | The full table definitions, one startup module, the scheduled tasks, the Users service settings, `master_template` as dependency. Zero server modules, zero forms. | Each release that changes the table definitions |
 | App 4 — `[client-name]-{vertical}` | One per paying client — a dedicated, isolated client instance. Has no repository: Mgmt's New client action creates it from the project's release image. | One container running the release image, and one database of its own. | Through the release image: Mgmt's Release action moves every client instance to each new release |
 | App 5 — `mb-5-mgmt` | The Mybizz management app: one app, its own project, managing every client of every project — provisioning, health monitoring, billing automation, release distribution. | Client registry, monitoring dashboard, billing status, the New client, Release and Remove actions | Built after the four projects are built, and tested live with them before the first client; updated by its own releases |
@@ -38,7 +38,7 @@ Every client instance carries a README stating this explicitly, from App 3 ([[[d
 
 ```
 {slug}-app1 (tagged release)
-    ↓ pushed into App 2's repository when tested and approved (Step 42)
+    ↓ copied into App 2 as one new commit when tested and approved (Step 42)
 master_template + blank_client_template
     ↓ built into the release image
 Test client instance

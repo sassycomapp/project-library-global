@@ -1,7 +1,7 @@
 ---
 title: "shared-f-003-specification"
 doc-id: "mb-edfcb7ed"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # shared-f-003 — Specification
 
@@ -11,11 +11,11 @@ Rule numbers are those of `scope.md`.
 
 ### 1.1 Registration (f-003.1)
 
-1. The visitor opens the registration page of one product, served by Mgmt at `mybizz.live/register/{product}`; a referral link (f-013) opens it with the referral code filled in.
+1. The visitor opens the registration page of one product, served by Mgmt at `mybizz.live/register/{product}`; a referral link (f-013) opens it with the referral code filled in. The page first asks `get_registration_page` whether registration is open to this visitor (1.6); when not, it shows the closed page and no form.
 2. The visitor enters the fields of rule 1 and accepts Mybizz's Terms of Service and Privacy Policy. `register_start` checks rule 2, writes a `registrations` row with `state` `email_sent`, and emails the confirmation link.
 3. The link calls `register_confirm_email`; the row moves to `email_confirmed` and the page shows the Cloudflare guide (rule 4).
-4. The client chooses "I have sent the invitation". `register_check_cloudflare` asks Cloudflare's API for the pending invitation to Mybizz's Cloudflare user whose sender (`invited_by`) is the Owner's email, accepts it, keeps the account's id on the row, and looks in that account for the client's domain where one is needed. When all is found, the row moves to `cloudflare_ready`; otherwise the page says what is missing, and a later check looks again in the accepted account.
-5. The page opens Paddle's checkout with the plan, assisted setup (where the product sells it) and referral code, and the registration id in Paddle's `custom_data` (f-013).
+4. The client chooses "I have sent the invitation". `register_check_cloudflare` asks Cloudflare's API for the pending invitation to Mybizz's Cloudflare user whose sender (`invited_by`) is the Owner's email, accepts it, keeps the account's id on the row, and looks in that account for the zone of the client's domain where one is needed, with `find_zone` (`mb-5-mgmt` f-071). When all is found, the row moves to `cloudflare_ready`; otherwise the page says what is missing, and a later check looks again in the accepted account.
+5. The page calls `register_checkout`, which checks 1.6 once more, and opens Paddle's checkout, in the environment and with the client-side token and price ids that `paddle_checkout_settings()` returns (`mb-5-mgmt` f-076, specification 1.8), with the plan, assisted setup (where the product sells it) and referral code, and the registration id in Paddle's `custom_data` (f-013).
 6. On Paddle's `subscription.activated` for that registration id, Mgmt creates the registry record and the client reference number from the row (`mb-5-mgmt` f-070), runs New client (`mb-5-mgmt` f-071), and deletes the row.
 7. `registration_cleanup`, daily, deletes every row older than 7 days, first leaving the Cloudflare account that its check joined, unless a client in the registry uses that account.
 
@@ -72,13 +72,27 @@ Finish screen: `mb-1-fda` runs a test enquiry through the web form channel end t
 5. `check_domain_records` looks each record up in public DNS and asks SES for the domain identity's state; the form calls it every 30 seconds while open, and the Owner may leave and come back.
 6. The step's check passes when every record is live and SES reports the identity verified. Forwarding: the step then shows the unique inbound address to forward enquiries to (f-018.1). Domain mailboxes: f-018 creates the Owner's personal address and the default sender address.
 
+### 1.6 Opening registration (f-003.1)
+
+1. `set_registration_state(product, state)`, on Mgmt's Registration screen, sets `registration_state`. It refuses `no_release` for `rehearsal` and `open` while the product has no `completed` release, and refuses `paddle_sandbox` for `open` while `paddle_environment` is `sandbox` (`mb-5-mgmt` f-076, specification 1.8). The screen names the product, its current release and what the new state means, and asks for confirmation. Every change ends the product's private link.
+2. `new_rehearsal_link(product)` refuses `not_rehearsal` in any other state. It makes a token of 32 random bytes, stores its SHA-256 hash with an end 24 hours on, in place of any earlier link, and shows `mybizz.live/register/{product}?invite={token}` once.
+3. `get_registration_page(product, invite)` answers `open` when the state is `open` and `paddle_environment` is `live`, or when it is `rehearsal` and the link is the current one, unused and not ended; otherwise `closed`. Opening the page does not use the link. An unknown, used and ended link get the same answer as none.
+4. `register_start` makes the same check on the server before it reads any other field. In `rehearsal` it marks the link used in the transaction that writes the row, with `rehearsal` true; of two calls at the same moment only one succeeds. A refused registration (rule 2) does not use the link.
+5. `register_confirm_email`, `register_check_cloudflare` and `register_checkout` go on only when the state is `open` with `paddle_environment` `live`, or is `rehearsal` and the row's `rehearsal` is true; otherwise `registration_closed`, and the page shows the closed page. The row stays until `registration_cleanup`. A `subscription.activated` for a registration id is always carried out (1.1 step 6), whatever the state.
+6. **The closed page** shows the product's name and "Registration is not open yet", with a link to `mybizz.live`. It has no form, takes no email address and does not say whether a rehearsal is running.
+
 ## 2. Server functions
 
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
-| `register_start` (Mgmt, public) | Visitor | Fields of rule 1, acceptance of Mybizz's terms | — | `country_not_served`, `instance_name_invalid`, `instance_name_taken`, `email_invalid`, `rate_limited` |
-| `register_confirm_email` (Mgmt, public) | Visitor with the link | `token` | — | `link_invalid`, `link_expired` |
-| `register_check_cloudflare` (Mgmt, public) | Visitor with a confirmed registration | `registration_id` | Ready, or what is missing | `not_confirmed`, `invitation_not_found`, `domain_not_in_account` |
+| `get_registration_page` (Mgmt, public) | Visitor | Product, the private link's token where there is one | `open` or `closed` | `unknown_product`, `rate_limited` |
+| `register_start` (Mgmt, public) | Visitor | Fields of rule 1, acceptance of Mybizz's terms, the private link's token where there is one | — | `registration_closed`, `country_not_served`, `instance_name_invalid`, `instance_name_taken`, `email_invalid`, `rate_limited` |
+| `register_confirm_email` (Mgmt, public) | Visitor with the link | `token` | — | `link_invalid`, `link_expired`, `registration_closed` |
+| `register_check_cloudflare` (Mgmt, public) | Visitor with a confirmed registration | `registration_id` | Ready, or what is missing | `not_confirmed`, `invitation_not_found`, `domain_not_in_account`, `registration_closed` |
+| `register_checkout` (Mgmt, public) | Visitor with a registration at `cloudflare_ready` | `registration_id` | What the checkout needs (f-013) | `not_ready`, `registration_closed` |
+| `get_registration_states` (Mgmt) | Mgmt Owner | — | Each product's state, and whether a private link waits, was used or ended | `not_allowed` |
+| `set_registration_state` (Mgmt) | Mgmt Owner, fresh second factor | Product, state | — | `not_allowed`, `invalid`, `no_release`, `paddle_sandbox` |
+| `new_rehearsal_link` (Mgmt) | Mgmt Owner, fresh second factor | Product | The link, once | `not_allowed`, `not_rehearsal` |
 | `get_wizard` | Owner | — | Steps of the product with states, the current step | `not_allowed` |
 | `complete_step` | Owner | `key`, the step's values where shown in the wizard | New state | `not_allowed`, `unknown_step`, `check_failed` with the feature's message, `step_fixed` |
 | `skip_step` | Owner | `key` | — | `not_allowed`, `not_skippable` |
@@ -99,6 +113,8 @@ Server-only functions:
 | Table | Read | Written |
 |---|---|---|
 | `registrations` (Mgmt) | Registration functions; Paddle `subscription.activated` | Registration functions; deleted at provisioning or by cleanup |
+| `config` (`mb-5-mgmt` f-070): `registration_state`, `rehearsal_link` | Every registration function | `set_registration_state`, `new_rehearsal_link`, `register_start` (`used_at`) |
+| `releases` (`mb-5-mgmt` f-072) | `set_registration_state` | — |
 | `onboarding_steps` | `get_wizard`, `complete_step` | `create_wizard_steps`, `complete_step`, `skip_step` |
 | `business_profile` (f-004): `onboarding_status`, `onboarding_completed_at`, `trade`, `app_language` | `is_live`, sign-in | `create_wizard_steps` (`trade` and `app_language` from the registration), `complete_step` |
 | Each step's own tables | That feature's check | That feature's form |
@@ -116,11 +132,12 @@ Server-only functions:
 ## 5. Security
 
 - **Role scope:** the wizard functions are Owner only; the registration functions are public, in Mgmt, and rate limited per address (f-009).
-- **Fresh second factor:** none of its own; a step that needs one asks through its feature (for example f-032's entry of the restricted key).
-- **Audited:** every `complete_step` and `skip_step`, and every domain record request, in `activity_log` (f-001); in Mgmt, every registration state change.
+- **Opening registration:** the state is checked on the server in every registration function, not only by the page; a missing or unreadable value counts as `closed`. The private link's token is stored only as a hash, compared in constant time, never logged, and the page sends no referrer, so the link does not leak to another site.
+- **Fresh second factor:** `set_registration_state` and `new_rehearsal_link`. In the wizard none of its own; a step that needs one asks through its feature (for example f-032's entry of the restricted key).
+- **Audited:** every `complete_step` and `skip_step`, and every domain record request, in `activity_log` (f-001); in Mgmt, every step a registration takes, every change of a product's registration state, and every private link made or used, by product and never with the token.
 - **Level 3 controls:** the payment gateway step follows f-032 and f-002.
 - **Personal data:** a registration holds the Owner's name and email only until provisioning or 7 days; the confirmation token is stored as a SHA-256 hash.
 
 ## 6. Text and languages
 
-The registration page, its emails and the Cloudflare guide videos exist in English, French, German, Spanish and Italian, in the language the visitor chooses. Every wizard text, help video, holding page and finish screen exists in the five languages, in the language chosen in the `language` step. Each step's own texts are its feature's.
+The registration page, the closed page, the registration emails and the Cloudflare guide videos exist in English, French, German, Spanish and Italian, in the language the visitor chooses. Every wizard text, help video, holding page and finish screen exists in the five languages, in the language chosen in the `language` step. Each step's own texts are its feature's.

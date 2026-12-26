@@ -1,7 +1,7 @@
 ---
 title: "sec-client-provisioning-security"
 doc-id: "mb-70793251"
-updated: "2026-12-24"
+updated: "2026-12-26"
 ---
 # Client Instance Provisioning Security
 
@@ -17,7 +17,7 @@ Each client instance's management token is uniquely generated at provisioning an
 
 Token generation and storage exactly as specified — unique per instance, encrypted in Mgmt's Vault and, on the application server, in the settings file readable only by the system administrator account, never reused from a prior provisioning.
 
-**The provisioning runner.** A small Python service on each application server calls Mgmt over HTTPS with its own server's token, so no inbound port is opened for it. It exposes only fixed functions (create, release, resize, suspend, resume and remove an instance, update its settings, approve a domain, run a restore drill, export settings, set a database connection limit, create a database, refresh a test copy, replace its token), each running fixed commands with checked arguments, and never a free-form command. Each server's token is held on that server, readable only by the system administrator account; Mgmt keeps only its hash. It reaches only that server's own jobs and report. No server holds an Anvil Uplink key: a Server Uplink key gives its holder the whole of Mgmt.
+**The provisioning runner.** A small Python service on each application server calls Mgmt over HTTPS with its own server's token, so no inbound port is opened for it. It exposes only fixed functions (create, release, resize, suspend, resume and remove an instance, update its settings, approve a domain, run a restore drill, export settings, set a database connection limit, create a database, refresh a test copy, replace its token, update its own software from a package whose signature verifies), each running fixed commands with checked arguments, and never a free-form command. Each server's token is held on that server, readable only by the system administrator account; Mgmt keeps only its hash. It reaches only that server's own jobs and report. No server holds an Anvil Uplink key: a Server Uplink key gives its holder the whole of Mgmt.
 
 **Platform keys,** in Mgmt's Vault:
 

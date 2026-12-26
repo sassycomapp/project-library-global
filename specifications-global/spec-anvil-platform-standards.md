@@ -1,7 +1,7 @@
 ---
 title: "spec-anvil-platform-standards"
 doc-id: "mb-57f2e70b"
-updated: "2026-12-24"
+updated: "2026-12-26"
 ---
 # Anvil Platform Mechanics
 
@@ -84,7 +84,7 @@ finally:
 ## 7. Releases and Environments
 
 - Each client instance has one environment and one database. Mybizz uses no staging environment.
-- App 1 is where development happens. A release is App 1's tagged release, pushed into App 2's repository by the developer, and built into the release image that every client instance runs.
+- App 1 is where development happens. A release is App 1's tagged release, copied into App 2 as one commit by the developer (App 2 keeps its own `name` and `package_name`), and built into the release image that every client instance runs.
 - Testing before release happens on the Anvil App Server on the developer's computer, on the release image and on the test client instance, not in a staging environment.
 - Rollback moves the client instances back to the previous release image — not a code revert ([[[default:specifications-global/spec-deployment|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) section 4).
 

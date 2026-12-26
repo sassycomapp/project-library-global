@@ -1,7 +1,7 @@
 ---
 title: "adr-dependency-update-model"
 doc-id: "mb-bf8aa7d8"
-updated: "2026-12-22"
+updated: "2026-12-26"
 ---
 # `dependency-update-model` ADR — Dependency Update Model
 
@@ -24,7 +24,7 @@ Every client instance runs the release image: the Anvil App Server with App 3, A
 | App | Purpose | How it is updated |
 |---|---|---|
 | App 1 — `{slug}-app1` | Development workspace | Daily development; each release is tagged `vMAJOR.MINOR.PATCH` |
-| App 2 — `master_template` | Published dependency | The developer pushes App 1's tagged release into App 2's repository (Step 42) |
+| App 2 — `master_template` | Published dependency | The developer commits a copy of App 1's tagged release into App 2's repository; App 2 keeps its own `name` and `package_name` (Step 42) |
 | App 3 — `blank_client_template` | The client app | Its table definitions carry the released schema |
 | App 4 — each client instance | Runs the release image | Mgmt's Release action |
 | App 5 — `mb-5-mgmt` | Mybizz management tooling | Its own repository |
@@ -33,7 +33,7 @@ Every client instance runs the release image: the Anvil App Server with App 3, A
 
 ```
 App 1 (tagged release)
-    ↓ pushed into App 2's repository when tested and approved (Step 42)
+    ↓ copied into App 2 as one new commit when tested and approved (Step 42)
 master_template + blank_client_template
     ↓ built into the release image, stored under the release tag
 Test client instance
@@ -42,7 +42,7 @@ Every client instance
 ```
 
 1. All feature development happens in App 1
-2. When a release is tested and approved, the developer pushes its tag into App 2's repository, and the release's table changes into App 3's table definitions
+2. When a release is tested and approved, its tag's file tree is copied into App 2 as one new commit, which the developer makes; App 2 keeps its own `name` and `package_name`. The release's table changes are written into App 3's table definitions
 3. The release image is built and stored under the release tag
 4. The table-change check passes, and the full test suite passes on the release image
 5. The test client instance moves to the release image and passes its smoke test

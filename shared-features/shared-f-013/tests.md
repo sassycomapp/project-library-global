@@ -1,6 +1,6 @@
 ---
 title: "shared-f-013-tests"
-updated: "2026-12-22"
+updated: "2026-12-26"
 doc-id: "mb-d4b8bbdb"
 ---
 # shared-f-013 — Acceptance tests
@@ -30,3 +30,4 @@ Shared by every product that uses f-013. Rule numbers are those of `scope.md`; g
 | f-013-AT-20 | A paid client; a chargeback in the sandbox | Advance to day 7, then pay from the payment-needed page | The team sees the page; the payment restores the client at once | 4 | BR |
 | f-013-AT-21 | An annual client with 2 credits | Choose the Enterprise plan | The tab says 2 credits will be lost before confirming; after it, no discount stands | 12 | BR |
 | f-013-AT-19 | The tab, the kit, the payment-needed and unavailable pages | Open each in the five languages | Every text is in that language | — | LG |
+| f-013-AT-22 | A `test` client instance with no `plan_summary` row, signed in as Owner with a fresh second factor | Open the tab in each of the five languages; call `change_plan` and `get_portal_link` directly | The tab says that no subscription is recorded and shows no button or kit; both calls are refused `no_subscription`; nothing reaches Paddle | 14 | IN |

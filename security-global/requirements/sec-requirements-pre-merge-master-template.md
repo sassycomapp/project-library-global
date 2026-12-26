@@ -1,17 +1,17 @@
 ---
 title: "sec-requirements-pre-merge-master-template"
 doc-id: "mb-5b61d0dc"
-updated: "2026-12-24"
+updated: "2026-12-26"
 ---
 # Requirement — Before a Release into master_template
 
 ## Applicable Threat
 
-A release pushed into `master_template` (Step 42) is built into the release image and reaches every live client instance through Mgmt's Release action, per [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)'s Update Deployment Model. A security gap released here reaches every client at once, with no per-client review step to catch it.
+A release copied into `master_template` (Step 42) is built into the release image and reaches every live client instance through Mgmt's Release action, per [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)'s Update Deployment Model. A security gap released here reaches every client at once, with no per-client review step to catch it.
 
 ## Security Requirement
 
-Items 1 to 3 are explicitly true before a release is pushed into `master_template`; items 4 and 5 are true before Mgmt's Release action moves any client instance:
+Items 1 to 3 are explicitly true before a release is committed to `master_template`; items 4 and 5 are true before Mgmt's Release action moves any client instance:
 
 1. Every new or modified server function meets [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) in full.
 2. Every new Data Table meets [[[default:security-global/requirements/sec-requirements-data-table-creation]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md) in full.
@@ -21,7 +21,7 @@ Items 1 to 3 are explicitly true before a release is pushed into `master_templat
 
 ## Approved Pattern
 
-Push only after items 1–3 are confirmed, and run Mgmt's Release action only after items 4 and 5, not released first and verified after.
+Commit the release to `master_template` only after items 1–3 are confirmed, and run Mgmt's Release action only after items 4 and 5, not released first and verified after.
 
 ## Prohibited Pattern
 
@@ -33,7 +33,7 @@ This document exists specifically because a release here is the single highest-c
 
 ## Verification Requirements
 
-Before the push (items 1–3) and before Mgmt's Release action (items 4–5), confirm each item directly, not from memory of having done them earlier.
+Before the commit to `master_template` (items 1–3) and before Mgmt's Release action (items 4–5), confirm each item directly, not from memory of having done them earlier.
 
 ## Authoritative Sources
 

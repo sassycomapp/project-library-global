@@ -6,3 +6,6 @@ quarantine/
 
 # Archive folders stay on the PC only
 archive/
+
+# Python writes these by itself
+__pycache__/

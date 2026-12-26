@@ -1,6 +1,6 @@
 ---
 title: "ts-conformance-checks"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-dd7a358e"
 ---
 # Test Suite — Conformance Checks
@@ -13,7 +13,7 @@ Every binding rule in Mybizz's global ADRs, specifications, policies and securit
 |---|---|---|---|
 | Architecture | Five apps; one app and one database per client; never multi-tenant | [[[default:adr-global/adr-dependency-based-not-multi-tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md); [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) | ST-06, SC-14 |
 | Architecture | A client instance runs only the release image: App 3's table definitions, startup module and README, and App 2; anything that differs between clients is data | [[[default:adr-global/adr-client-instance-architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md); [[[default:adr-global/adr-client-instance-readme-five-app-system]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md) | ST-10, RL-10 |
-| Architecture | App 2 is exactly App 1's release; App 3's table definitions and every client instance's database carry the released schema | [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md); [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) | RL-03, RL-04, RL-05 |
+| Architecture | App 2 is exactly App 1's release except for its own `name` and `package_name`; App 3's table definitions and every client instance's database carry the released schema | [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md); [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) | RL-03, RL-04, RL-05 |
 | Architecture | Each client instance runs on the Anvil App Server in its own container, with its own database | [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md) 2 | DC-03, RL-12 |
 | Architecture | The common aspects are shared; a deviation needs a business reason and an ADR; a reference platform's technology is never carried over | [[[default:adr-global/adr-common-architecture-across-mybizz-applications]]](C:/dev/project-library-global/adr-global/adr-common-architecture-across-mybizz-applications.md) | DC-02, DC-08 |
 | Architecture | Anvil's own facilities first; every design checked against Anvil's limits | [[[default:policy-global/pol-anvil-first-development]]](C:/dev/project-library-global/policy-global/pol-anvil-first-development.md); [[[default:adr-global/adr-anvil-platform-constraints]]](C:/dev/project-library-global/adr-global/adr-anvil-platform-constraints.md) | DC-03, DC-07 |

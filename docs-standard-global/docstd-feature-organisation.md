@@ -1,6 +1,6 @@
 ---
 title: "docstd-feature-organisation"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-775965eb"
 ---
 # Feature Organisation — Standard
@@ -91,5 +91,5 @@ The shared folder together with the adaptation folder is the complete requiremen
 ## 10. Decisions, screens and tickets
 
 - A decision about one feature lives in that feature's `decisions\`. A decision about one project as a whole lives in its `adr-local\`; about the whole suite, in `adr-global\`.
-- Screen requirements live in the feature's `screens.md`, modelled on [[[default:docs-standard-global/docstd-screens-model]]](C:/dev/project-library-global/docs-standard-global/docstd-screens-model.md): one section per form, headed by the form's name, with the form's module path in it. Each form belongs to exactly one feature, as each table does. A shared feature's forms are designed once in its shared folder; a project's differences are in its adaptation's `screens.md`. The file's front matter says `status: draft` until David approves every form in it, then `status: approved`.
-- Build tickets are work items, not requirements. They stay in the project library's `pdlf-tickets\`, and each ticket names its feature number.
+- Screen requirements live in the feature's `screens.md`, modelled on [[[default:docs-standard-global/docstd-screens-model]]](C:/dev/project-library-global/docs-standard-global/docstd-screens-model.md): one section per form, headed by the form's name, with the form's module path in it. Each form belongs to exactly one feature, as each table does. A shared feature's forms are designed once in its shared folder; a project's differences are in its adaptation's `screens.md`. The file's front matter says `status: draft` until David approves every form in it, then `status: approved`. A shared screen already approved is reused as it is by a later product.
+- Build tickets are work items, not requirements. They stay in the project library's `pdlf-tickets\`, and each ticket names its feature number. A ticket is a feature, or a group of its parts. A feature with more than about eight forms is split along its parts, each piece testable alone, and the ticket's file name gains the part.

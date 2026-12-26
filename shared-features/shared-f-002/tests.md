@@ -1,6 +1,6 @@
 ---
 title: "shared-f-002-tests"
-updated: "2026-12-17"
+updated: "2026-12-26"
 doc-id: "mb-a9cc5ba1"
 ---
 # shared-f-002 — Acceptance tests
@@ -33,3 +33,4 @@ Shared by every product that uses f-002. Rule numbers are those of `scope.md`; g
 | f-002-AT-22 | A platform credential due for replacement | Mgmt replaces it | The settings file and its Mgmt copy hold the new value; after the restart the instance reaches Mgmt with it | 18 | IN |
 | f-002-AT-23 | A demo instance | `vault_save` as the demo Owner | Refused with `demo_read_only` | Limits | DM |
 | f-002-AT-24 | The Vault form | Open it in each of the five languages | Every text and message is in that language | — | LG |
+| f-002-AT-25 | A demo app set up as f-014 specification 1.5 says | Run each feature that uses `keyed_hash`; look for an exit export | The hashes work with the demo's own `encryption_key_value`; no exit export exists | 5 | DM |

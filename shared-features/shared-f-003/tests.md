@@ -1,6 +1,6 @@
 ---
 title: "shared-f-003-tests"
-updated: "2026-12-18"
+updated: "2026-12-26"
 doc-id: "mb-6e7d04bf"
 ---
 # shared-f-003 — Acceptance tests
@@ -9,7 +9,7 @@ Shared by every product that uses f-003. Rule numbers are those of `scope.md`; g
 
 | Test | Starting state | Action | Passes when | Rule | Group |
 |---|---|---|---|---|---|
-| f-003-AT-01 | The `mb-3-cs` registration page | Register with every field filled | A `registrations` row exists with `state` `email_sent`; the confirmation email arrives | 1 | BR |
+| f-003-AT-01 | The `mb-3-cs` registration page, registration in `rehearsal`, its private link open | Register with every field filled | A `registrations` row exists with `state` `email_sent`; the confirmation email arrives | 1 | BR |
 | f-003-AT-02 | The registration page | Register with a country outside Mybizz's markets | Refused with `country_not_served`; no row written | 2 | BR |
 | f-003-AT-03 | A client using the instance name `acme` | Register `acme` again, then `A_cme` | Refused with `instance_name_taken`, then `instance_name_invalid` | 2 | BR |
 | f-003-AT-04 | A confirmation link sent 25 hours ago | Follow it | Refused with `link_expired`; the row stays `email_sent` | 3 | SC |
@@ -36,3 +36,12 @@ Shared by every product that uses f-003. Rule numbers are those of `scope.md`; g
 | f-003-AT-24 | The `payment_gateway` step | Connect Stripe in test mode | The step is done | 18 | IN |
 | f-003-AT-25 | The `mb-1-fda` wizard complete | The finish screen | A test enquiry has run end to end and its results show | 13 | IN |
 | f-003-AT-26 | A demo instance | Open the wizard | Every step shows the sample business's answers, read-only (f-014) | Limits | DM |
+| f-003-AT-28 | A new Mgmt with no `registration_state` | Read each product's state; call `set_registration_state` signed out, as Staff, and as the Mgmt Owner without and with a fresh second factor | Every product is `closed`; the first three refused; the last changes it with one audit row | 19 | SC |
+| f-003-AT-29 | A product whose registration is `closed` | Complete a release of it | The state is still `closed` | 19 | IN |
+| f-003-AT-30 | Registration `closed` | Open the page in each language, open it by a referral link, and call `register_start` directly with valid fields | The closed page with no form each time; `registration_closed`; no row, no email | 20 | SC |
+| f-003-AT-31 | One registration at `email_confirmed`, one at `cloudflare_ready` and one paid in Paddle's sandbox whose notification has not arrived | Set the state to `closed`; go on with the first two; let the notification arrive | The first two refused `registration_closed`; the paid one becomes a client | 20 | IN |
+| f-003-AT-32 | Registration in `rehearsal` | Open the page without a link, with a wrong token, with a link 25 hours old and with a replaced link | The same closed page each time | 21 | SC |
+| f-003-AT-33 | A current private link | Open it twice, then call `register_start` twice at the same moment, then open it again | Opening does not use it; one row only, with `rehearsal` true; the second call and the later opening are closed; Mgmt holds only the token's hash | 21 | SC |
+| f-003-AT-34 | A product with no completed release | `set_registration_state` with `rehearsal`, then `open` | Both refused `no_release` | 22 | LG |
+| f-003-AT-35 | Paddle in `sandbox`, a product with a completed release | Set `open`; set `rehearsal` and register through the link; with a product left `open`, open the page and call `register_start` | `paddle_sandbox`; the rehearsal registers; the closed page and `registration_closed` | 23 | SC |
+| f-003-AT-36 | A registration at `cloudflare_ready`, once with Paddle in `sandbox` and once `live` | Open the checkout | It opens in that environment with its client-side token and its price ids | 23 | IN |

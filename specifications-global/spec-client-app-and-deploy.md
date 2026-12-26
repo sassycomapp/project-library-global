@@ -1,6 +1,6 @@
 ---
 title: "spec-client-app-and-deploy"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-a09cbf4e"
 ---
 # Mybizz — Client App and Deployment Repository (Specification)
@@ -47,10 +47,10 @@ App 3 holds no form, no server module and no data. A form or server module in Ap
 
 ### 2.3 The startup module
 
-The startup module imports the project's startup form from App 2 and opens it; the startup form does all sign-in checks and routing. Each project's architecture reference names its startup form. For a project whose startup form is `auth.LoginForm`:
+The startup module imports the project's startup form from App 2 and opens it; the startup form does all sign-in checks and routing. Each project's architecture reference names its startup form. `{app2_package}` is App 2's real package name, the `package_name` of its `anvil.yaml`. For a project whose startup form is `auth.LoginForm`:
 
 ```python
-from master_template.auth.LoginForm import LoginForm
+from {app2_package}.auth.LoginForm import LoginForm
 from anvil import open_form
 open_form(LoginForm())
 ```
@@ -86,7 +86,7 @@ open_form(LoginForm())
 ## 4. The Release Image
 
 1. The build workflow runs on a release tag of `{slug}-deploy`, named after the release: `vMAJOR.MINOR.PATCH`.
-2. It checks out App 3 at the release, App 2 at the release tag and each of App 2's Anvil dependencies, side by side, each in a folder named for its dependency ID, so the App Server finds each dependency.
+2. It checks out App 3 at the release, App 2 at the release tag and each of App 2's Anvil dependencies, side by side, each in a folder named for its package name, and names each to the App Server with `--dep-id` and its dependency ID.
 3. It runs the release checks; a failed check stops the build.
 4. It builds the image, signs it, and stores it as a public image in GitHub's container registry as `ghcr.io/sassycomapp/{slug}:vMAJOR.MINOR.PATCH`. The image is public, and GitHub stores and serves public images free. The image holds no settings, keys or client data; these stay in each client's settings file on the server and are written in when the container starts.
 5. The workflow reports the image, its scan findings and any end-of-life software to Mgmt, and reports each weekly scan the same way, with the product's report token, held as a GitHub Actions secret ([[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-072/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-072/specification.md) section 1.1). The registry keeps the last three release images of each project and every image Mgmt's answer names as in use; the others are deleted at every release.

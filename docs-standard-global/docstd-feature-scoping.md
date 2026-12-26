@@ -1,6 +1,6 @@
 ---
 title: "docstd-feature-scoping"
-updated: "2026-12-23"
+updated: "2026-12-26"
 doc-id: "mb-cee2b60a"
 ---
 # Feature Scoping — Standard
@@ -25,6 +25,8 @@ One feature is scoped at a time, in one session, from the documents and from Dav
 | `screens.md` | No | Written by PDLF Step 22, with the product's design system from Step 20. The first product build that uses a shared feature writes the shared `screens.md`; a later build reads it and writes only its adaptation's screens. |
 
 Build tickets are written by PDLF Step 19, never by scoping.
+
+A feature that enters PDLF unscoped is scoped by PDLF Step 15. Step 12 asks which products use it, which settles its home. Once the plan is reviewed, Step 15 gives the feature its row and number in the feature register and writes `readme.md`, `scope.md`, `specification.md` and `tests.md` from the reviewed plan, to section 4; Step 17 writes `schema.md`. Where the folder already exists, Step 15 only corrects it to agree with the plan. David approves the folder with the plan.
 
 ## 3. Steps
 

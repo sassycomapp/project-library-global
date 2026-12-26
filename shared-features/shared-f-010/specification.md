@@ -1,6 +1,6 @@
 ---
 title: "shared-f-010-specification"
-updated: "2026-12-17"
+updated: "2026-12-26"
 doc-id: "mb-ff0bdb2b"
 ---
 # shared-f-010 — Specification
@@ -60,3 +60,7 @@ None. The theme is a dependency of App 2.
 ## 6. Text and languages
 
 The palette names, the business fits and every label of the selector exist in English, French, German, Spanish and Italian, in the user's language (f-006).
+
+## 7. Tone of text on shared screens
+
+This section is empty until the first product's PDLF Step 20 writes it, with David's yes to `DESIGN.md`.

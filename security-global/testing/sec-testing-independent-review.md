@@ -1,7 +1,7 @@
 ---
 title: "sec-testing-independent-review"
 doc-id: "mb-be081259"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # Independent Security Review
 
@@ -11,11 +11,11 @@ The same agent that implemented a feature reviews its own security — carrying 
 
 ## Security Requirement
 
-Security-relevant code is checked by genuinely separate reviewers — Matt Pocock's `code-review`, GStack's `/cso --diff` and Sentinel, each run in its own session — not solely by the session or agent that wrote it.
+Security-relevant code is checked by genuinely separate reviewers — Matt Pocock's `code-review`, GStack's `/cso --diff` and Sentinel, each run in its own helper: a separate agent with an empty memory — not solely by the session or agent that wrote it.
 
 ## Approved Pattern
 
-The pattern of Matt Pocock's own `code-review` skill: isolated reviewers check the same work independently, so neither one's judgment influences the other's. PDLF applies it to security with `code-review`, `/cso --diff` and Sentinel at Step 37, each in a separate session (test SC-15).
+The pattern of Matt Pocock's own `code-review` skill: isolated reviewers check the same work independently, so neither one's judgment influences the other's. PDLF applies it to security with `code-review`, `/cso --diff` and Sentinel at Step 37, each in a separate helper (test SC-15).
 
 ## Prohibited Pattern
 
@@ -23,11 +23,11 @@ Treating the implementing agent's own stated confidence in its work as equivalen
 
 ## Implementation Guidance
 
-Each reviewer runs in a fresh session that did not write the change, and its findings are recorded in the ledger before the change is accepted.
+Each reviewer runs in a helper that did not write the change, given only the change, the ticket, the screens and the standards. It writes its findings file and ends, and its findings are recorded in the ledger before the change is accepted.
 
 ## Verification Requirements
 
-For security-relevant changes, confirm that `code-review`, `/cso --diff` and Sentinel each reviewed the change in a separate session, with their output saved as evidence, not just the implementer's own confidence.
+For security-relevant changes, confirm that `code-review`, `/cso --diff` and Sentinel each reviewed the change in a separate helper, with their output saved as evidence, not just the implementer's own confidence.
 
 ## Authoritative Sources
 

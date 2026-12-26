@@ -1,6 +1,6 @@
 ---
 title: "shared-f-013-scope"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-dc6c6855"
 ---
 # shared-f-013 — Scope
@@ -13,7 +13,7 @@ Every client pays one fixed price, in advance, through Paddle, which carries the
 
 | Part | Name | What it covers |
 |---|---|---|
-| f-013.1 | Monthly plan, with the Plan and billing tab | Rules 1 to 7 |
+| f-013.1 | Monthly plan, with the Plan and billing tab | Rules 1 to 7 and 14 |
 | f-013.2 | Annual plan | Rules 8 and 9 |
 | f-013.3 | Referrals and the referral kit | Rules 10 to 13 |
 
@@ -40,6 +40,10 @@ Every client pays one fixed price, in advance, through Paddle, which carries the
 11. Each confirmed referral takes one month's price off the referring client's next annual renewal, at most 5 a renewal; more stand in reserve and replace any lost to a refund. Mgmt applies them as one Paddle discount for that renewal (`mb-5-mgmt` f-076).
 12. A credit is never paid in cash; a client that leaves or moves to the monthly or Enterprise plan loses its credits (decision 42).
 13. An annual client's Owner shares the referral kit from the Plan and billing tab: the link, a ready-made post per social platform, an email banner, a website badge and a pop-up. The banner, badge and pop-up are off until the Owner switches them on, and every item says that the client gains a discount when someone joins.
+
+### An instance with no subscription (f-013.1)
+
+14. A `test` or `own` client of Mybizz (`mb-5-mgmt` f-070) has no subscription. Its Plan and billing tab says so and offers no plan change, payment link or referral kit, and Mgmt refuses a request for one. Everything else in the instance works as for every client.
 
 ## Limits
 

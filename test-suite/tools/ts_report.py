@@ -14,7 +14,8 @@ Usage (WSL):
 
 --prefix counts only the evidence of one run of the step, because a step's
 output folder holds the files of every run (the whole application, and each
-feature).
+feature). Folders named round-* hold the evidence of an earlier pass of the
+step and are not counted.
 """
 from __future__ import annotations
 
@@ -77,7 +78,8 @@ def main(argv=None) -> int:
     ap.add_argument("--prefix", default="", help="count only files whose name starts with this, e.g. mb-3-cs-b12-app1-")
     a = ap.parse_args(argv)
     folder = Path(a.folder)
-    files = sorted(p for p in folder.rglob("*.xml") if p.name.startswith(a.prefix))
+    files = sorted(p for p in folder.rglob("*.xml") if p.name.startswith(a.prefix)
+                   and not any(d.startswith("round-") for d in p.relative_to(folder).parts[:-1]))
     rows = []
     for p in files:
         try:

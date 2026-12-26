@@ -1,5 +1,5 @@
 # Mybizz test suite: the access matrix of one application (DC-05).
-# Copy to the project library at Step 15 as docs-local/design/app{n}/access-matrix.yaml;
+# Copy to the project library at Step 15 as docs-local/design/{run}/access-matrix.yaml;
 # a feature extends its app's matrix.
 # Every server function, form and settings tab, against every role.
 # Forms are keyed by module path (package path, then form name, joined by dots).

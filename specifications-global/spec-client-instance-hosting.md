@@ -1,7 +1,7 @@
 ---
 title: "spec-client-instance-hosting"
 doc-id: "mb-0a52a7a2"
-updated: "2026-12-24"
+updated: "2026-12-26"
 ---
 # Mybizz — Client Instance Hosting (Specification)
 
@@ -59,7 +59,7 @@ Caddy adds these headers to every response of a client instance:
 
 ### App Server settings
 
-Each container starts the App Server with these settings, held in the client's settings file on the server, readable only by the system administrator account:
+Each container starts the App Server with these settings, held in the client's settings file on the server, readable only by the system administrator account. The file is mounted read-only in the container at `/anvil-settings/config.yaml`. The start script writes its lines `container-secret-key` and `container-live-object-key` into the two key files (Container keys, below) and starts the App Server with `--config-file` on a copy of the file without those two lines, kept inside the container and readable by the App Server's account only. On the server the file sits in a directory only the system administrator account can enter; it belongs to `root` with group 10900 and mode 0640. The App Server's account in the container is in that group, and no account of the server is. The settings are:
 
 | Setting | Value |
 |---|---|
@@ -132,7 +132,7 @@ Mgmt raises the service to each stage through Ubicloud's API in the next mainten
 
 ## 6. Releases
 
-1. The developer pushes App 1's tagged release into App 2's repository (Step 42). Table changes of the release are written into App 3's table definitions.
+1. App 1's tagged release is copied into App 2 as one new commit, which the developer makes; App 2 keeps its own `name` and `package_name` (Step 42). Table changes of the release are written into App 3's table definitions.
 2. The release image is built from App 2, App 3 and `m3`, and stored in the registry under the release tag.
 3. The image build stops if App 3 holds any form or server module ([[[default:adr-global/adr-client-instance-readme-five-app-system]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md)). The table-change check compares App 3's table definitions with the previous release. The release stops if any table or column is removed, renamed or changed in type. After a project's first release, releases only add tables and nullable columns.
 4. The full test suite passes on the release image.
@@ -150,8 +150,9 @@ Mgmt raises the service to each stage through Ubicloud's API in the next mainten
 ### The provisioning runner
 
 - A small Python service, the provisioning runner, runs on every application server and calls Mgmt over HTTPS with that server's own token to take its work (`mb-5-mgmt` f-074). No inbound port is opened for it, and no server holds an Anvil Uplink key.
-- The runner carries out only these functions for Mgmt: create instance, release instance, resize container, suspend instance, resume instance (the whole site, or the management endpoint only), remove instance, update settings (write the settings file and restart the container), export settings (encrypted to another server's key), approve domain, set database connection limit, create database, refresh test copy, run restore drill and replace token. Every 5 minutes it sends Mgmt its server report (each container's memory and data transfer, and the server's disk).
+- The runner carries out only these functions for Mgmt: create instance, release instance, resize container, suspend instance, resume instance (the whole site, or the management endpoint only), remove instance, update settings (write the settings file and restart the container), export settings (encrypted to another server's key), approve domain, set database connection limit, create database, refresh test copy, run restore drill, replace token and update runner. Every 5 minutes it sends Mgmt its server report (each container's memory and data transfer, and the server's disk).
 - Each function uses fixed commands with checked arguments; the runner never runs free-form commands.
+- The runner, the server's start-up script and the Caddy settings are kept in the repository `mb-5-mgmt-deploy`, whose workflow publishes them as one signed package. A server checks the signature before it installs, and **Update runner** moves the servers to a new version one at a time ([[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-074/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-074/specification.md) section 1.7).
 - Each server's token and the provisioning database role's password are held on the server, readable only by the system administrator account. Mgmt keeps the token's hash, and the role's password in its Vault ([[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)).
 
 ### Once for Mybizz
@@ -165,7 +166,7 @@ Mgmt raises the service to each stage through Ubicloud's API in the next mainten
 2. A Hetzner API key with read and write access to that project only, in Mgmt's Vault.
 3. The first application server, created by Mgmt's **Add server** action: the action orders a `CPX42` through the Hetzner API with backups on, and the server's start-up script installs Docker, Caddy and the runner and joins the server to Mgmt.
 4. The server's address added to the Ubicloud firewall.
-5. The test client instance: a container and a database of its own, run as a client.
+5. The test client instance: a container and a database of its own, run as a client. The Mgmt Owner makes it with `create_test_client` (`mb-5-mgmt` f-070), without a payment.
 
 ### Once per client
 

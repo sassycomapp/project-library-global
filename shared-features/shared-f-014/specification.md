@@ -1,6 +1,6 @@
 ---
 title: "shared-f-014-specification"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-6564a131"
 ---
 # shared-f-014 — Specification
@@ -11,7 +11,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.1 Signing in to a demo
 
-1. The demo's sign-in page asks for an email address and says that the address is used only for this demo and its emails, is deleted from the demo at the nightly reset, is kept by Mybizz only with a Help message the prospect sends, for 30 days after its last reply, and is never used for marketing, with a link to the privacy policy of `mybizz.live`, where Mybizz is the controller. It sends a 6-digit code to the address, valid 10 minutes (`request_demo_code`), and keeps the address, the code's hash and its expiry in `anvil.server.session`. Codes are rate limited at 3 an hour per address and 10 an hour per network address (f-009 `check_rate`).
+1. The demo's sign-in page asks for an email address and says that the address is used only for this demo and its emails, is deleted from the demo at the nightly reset, is kept by Mybizz only with a Help message the prospect sends, for 30 days after its last reply, and is never used for marketing, with a link to the privacy policy of `mybizz.live`, where Mybizz is the controller. It sends a 6-digit code to the address, valid 10 minutes (`request_demo_code`), and keeps the address, the code's hash and its expiry in `anvil.server.session`. Codes are rate limited at 3 an hour per address and 10 an hour per network address, and every email of the demo, codes included, at 20 a day per address and 500 a day for the app (f-009 `check_rate`). The code email has a fixed subject and text in the chosen language, holding the code and nothing the visitor typed. Past a limit nothing is sent.
 2. `demo_sign_in` checks the code, creates or reuses a user with `is_demo_visitor` True and that email address, and signs it in with the role Owner.
 3. A role switcher in the top bar, shown only in demo mode, changes the signed-in demo user's role at once (`switch_demo_role`); the Customer role opens the customer portal as the sample customer.
 
@@ -21,7 +21,9 @@ Rule numbers are those of `scope.md`.
 
 | Feature | In demo mode |
 |---|---|
-| f-018 email | Sends an email only when a demo user's action caused it, to that user's proved address, with "Demo" in the subject; the sign-in code of 1.1 step 1 is also sent; any other email is recorded and not sent |
+| f-018 email | Sends an email only when a demo user's action caused it, to that user's proved address alone (every other recipient, copy and blind copy is removed), with "Demo" in the subject; the sign-in code of 1.1 step 1 is also sent; any other email is recorded and not sent. The sender is `demo_from` of `config` key `ses` (1.5), in place of `email_config.default_from`. The limits of 1.1 step 1 apply; an email past one is recorded with the reason `demo` and not sent |
+| f-001 sign-in address | A demo user's address is set only by `demo_sign_in`; changing it is refused with `demo_read_only` |
+| f-008 storage | Files are stored in the demo's own bucket; no nightly copy, history move or data export runs |
 | f-032 payments | Uses each provider's test keys, held in the demo's Vault by Mybizz; the checkout shows the provider's test card |
 | f-022 AI and voice | Each demo user has 20 AI requests and 10 voice answers a day, and each demo app a daily cap in Mgmt's gateway (`mb-5-mgmt` f-079); at the cap the demo says that today's demo AI limit is reached |
 | f-002 Vault; f-001 users and permissions; f-004 business profile, domain and plan and billing tabs | Read-only, refused with `demo_read_only` |
@@ -33,13 +35,45 @@ Rule numbers are those of `scope.md`.
 ### 1.3 The nightly reset
 
 1. `demo_reset` runs every day at 00:30 UTC and acts only when `is_demo()` is True.
-2. It empties every table except `config` and the Vault, loads the product's sample business from f-015 with every date moved so that "today" in the sample is the current day, and removes every demo user. Mybizz enters the providers' test keys in the demo's Vault once; demo mode keeps the Vault read-only (f-002), so no key is ever held in the code.
+2. It empties every table except `config` and the Vault, deletes every object in the demo's bucket through `r2_service` (f-008), loads the product's sample business from f-015 with every date moved so that "today" in the sample is the current day, and removes every demo user. Mybizz enters the providers' test keys in the demo's Vault once; demo mode keeps the Vault read-only (f-002), so no key is ever held in the code.
 3. A failure writes `error_log` and pushes `task_failed` (f-012); Mgmt alerts the developer (`mb-5-mgmt` f-073).
 
 ### 1.4 Mybizz's own front desk (f-014.2)
 
 1. `mybizz.fda.mybizz.live` is provisioned as a client of Mybizz-FDA, with Mybizz as the client and its own reference number, and released with every client.
 2. Its web form and webchat code lines are placed on `mybizz.live`; its replies follow the instance's own settings, written by Mybizz.
+
+### 1.5 What a demo app is given (f-014.1)
+
+The developer makes the resources and gives each value once, by hand, when the demo app is created and before `demo_mode` is switched on. Every key is typed by the developer.
+
+Resources in Mybizz's own accounts:
+
+| Resource | Where | How many |
+|---|---|---|
+| SES domain identity `demo.mybizz.live`, with its DKIM, MAIL FROM and DMARC records in Mybizz's Cloudflare | SES, `eu-west-1` | One, for every demo |
+| SES configuration set `demo`, click and open tracking off, and SES tenant `demo` holding it and the identity | SES, `eu-west-1` | One, for every demo |
+| IAM user `mybizz-demo-{product}`, whose only permission is `ses:SendEmail` and `ses:SendRawEmail` on that identity and configuration set, with `ses:FromAddress` equal to `{product}@demo.mybizz.live`; one access key | IAM | One per demo |
+| R2 bucket `mybizz-demo-{product}`, with the CORS rule of f-008 specification 1.1 for the demo's own address and no lock rule | Cloudflare R2 | One per demo |
+| R2 API token, Object Read and Write, for that bucket only | Cloudflare R2 | One per demo |
+
+What the demo app is given:
+
+| Name | Where | Needed by | How it is given |
+|---|---|---|---|
+| `encryption_key` | App Secrets, an encryption key | f-002 | Added in the Anvil editor, which generates it |
+| `encryption_key_value` | App Secrets, a secret | f-002 keyed hashes | A new random 128-bit value, base64: the demo's exception of f-002 specification 1.1 |
+| `event_push_token` | App Secrets, a secret | f-012 events, Help and AI and voice requests | The developer makes it in Mgmt's Demo tokens panel (`mb-5-mgmt` f-073) and pastes it |
+| `mgmt_endpoint` | `config`, in Data Tables | f-012 | Mgmt's base address |
+| The payment providers' test keys, where the product takes payments | The Vault | f-032 | The developer creates his Owner account in the demo and enters them |
+| `aws_access_key_id`, `aws_secret_access_key` | App Secrets, secrets | f-018 sending | The access key of the demo's IAM user |
+| `ses` | `config`, in Data Tables | f-018 sending | Region `eu-west-1`, tenant `demo`, configuration set `demo`, and `demo_from` `{product}@demo.mybizz.live` |
+| `r2_access_key_id`, `r2_secret_access_key` | App Secrets, secrets | f-008 | The keys of the bucket's token |
+| `r2_bucket` | `config`, in Data Tables | f-008 | The bucket's name and the account's R2 endpoint |
+| Custom mail server | The app's Email service | Anvil's Users emails | `email-smtp.eu-west-1.amazonaws.com`, port 587, STARTTLS, with a password that opens nothing: a demo has no password sign-in, so it needs no Users email, and Anvil's own email service sends nothing (f-018 rule 1) |
+| `demo_mode` | `config`, in Data Tables | Every feature of 1.2 | Set to True last |
+
+A demo app has no `mgmt_bearer_token`: its releases are made by the developer (rule 9) and Mgmt never calls it. AI and voice go through Mgmt's gateway with `event_push_token`, so no provider key is given. No SES notification topic, received-email rule or SMTP credential is made for a demo: it receives no email, and SES's own suppression list stops a repeat to an address that bounced. The sign-in code and every other email are sent by the demo through f-018 (1.2), the only email path a demo has.
 
 ## 2. Server functions
 
@@ -63,16 +97,17 @@ Server-only:
 | `users` (f-001): `is_demo_visitor`, `role` | `demo_sign_in`, `switch_demo_role` | `demo_sign_in`, `switch_demo_role`, `demo_reset` |
 | `config` (f-004): `demo_mode` | `is_demo` | Set once when the demo app is created |
 | Every table | — | `demo_reset` |
-| `rate_limits` (f-009) | `request_demo_code` | `request_demo_code` |
+| `rate_limits` (f-009) | `request_demo_code`, `send_email` in demo mode | `request_demo_code`, `send_email` in demo mode |
 
 ## 4. Integrations
 
-None of its own: email through f-018, events through f-012.
+None of its own: email through f-018, files through f-008, events through f-012.
 
 ## 5. Security
 
 - **No real data:** the demo holds only f-015's sample business and what prospects type, which the banner warns against and the nightly reset removes.
-- **Sign-in:** an emailed code proves the address, so no email can be sent to an address its owner did not enter; codes are rate limited.
+- **Sign-in:** an emailed code proves the address before the visitor can do anything.
+- **A stranger cannot use a demo to email others:** to an address not yet proved, a demo sends only the code email, whose text nobody can change, at the limits of 1.1 step 1; every other email goes only to the signed-in user's own proved address (1.2); a demo user cannot change that address; and the IAM user's key can send only as the demo's own address. Anvil's Users emails are not sent (1.5).
 - **Isolation:** the demo apps run on Mybizz's Anvil account, apart from every client instance, and hold no platform credential of any client.
 - **`switch_demo_role`** refuses outside demo mode, so no role change exists in a client instance.
 

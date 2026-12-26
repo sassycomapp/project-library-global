@@ -1,7 +1,7 @@
 ---
 title: "spec-ui-standards"
 doc-id: "mb-8d841a9d"
-updated: "2026-12-24"
+updated: "2026-12-26"
 ---
 # Mybizz — UI Standards
 
@@ -191,7 +191,7 @@ Each form has two documents, both named after the form.
 - **Contents:**
   1. the form's module path, purpose, layout and route;
   2. every element of the screen, with the theme component chosen for it and the reason;
-  3. the data each element shows, by table and column in the authoritative schema;
+  3. the data each element shows, by table and column in the application schema (`docs-local\application-schema.md`);
   4. every user action, with the server function it calls and the result it gives;
   5. the empty state;
   6. the scope of every role, for the access matrix;
@@ -201,7 +201,7 @@ Each form has two documents, both named after the form.
 
 ### 14.2 Spec Sheet
 
-- **Location:** `{slug}-app{n}/theme/assets/docs/app{n}/<package path>/<FormName>.md`.
+- **Location:** `theme/assets/docs/app{n}/<package path>/<FormName>.md` in the application's folder.
 - **Read by:** the Anvil agent.
 - **Written by:** `mb-form-builder`, from the approved screen requirement.
 - **Contents:**

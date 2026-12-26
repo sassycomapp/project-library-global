@@ -1,6 +1,6 @@
 ---
 title: "shared-f-010-scope"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-5561563f"
 ---
 # shared-f-010 — Scope
@@ -28,7 +28,7 @@ f-010 has no parts.
 ## Limits
 
 - The theme itself, its tokens and its palettes' colour values are `m3-custom-theme`'s.
-- The public website's header style is f-027's; page layouts are each feature's own.
+- The public website's header style is f-027's; a page layout that one feature describes is that feature's own; the `layouts` package is otherwise f-010's.
 
 ## Depends on
 

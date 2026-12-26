@@ -1,6 +1,6 @@
 ---
 title: "GLOSSARY"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-eadd0899"
 ---
 # Mybizz — Common Glossary
@@ -334,7 +334,7 @@ The built image of the master template and the blank client template at one rele
 _Avoid_: build, deployment.
 
 **Release**:
-One approved, tagged release of the development workspace, pushed into the master template and built into the release image; it reaches every client instance through the management app's Release action, and after the first release it only ever adds tables and nullable columns.
+One approved, tagged release of the development workspace, copied into the master template and built into the release image; it reaches every client instance through the management app's Release action, and after the first release it only ever adds tables and nullable columns.
 _Avoid_: deploy.
 
 **Provisioning**:

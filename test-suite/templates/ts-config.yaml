@@ -2,7 +2,7 @@
 # Copy to the app repository as tests/ts-config.yaml at Step 11.
 # Step 32 fills it from the scanner settings Step 31 plans; Step 34 checks it.
 
-# app1 | app2 | app3 | client_instance
+# app1 | app2 | app3 | client_instance. mb-5-mgmt uses app1.
 role: app1
 
 # Decorators that apply the access rule to a server function (ST-02).
@@ -38,8 +38,22 @@ pure_modules: []
 approved_dependencies: ["UGGJBAZUZ74XZ7VU", "3PIDO5P3H4VPEMPL"]
 app2_app_id: ""
 
-# Core tables that carry the metadata column (ST-07).
+# Core tables that carry the metadata column (ST-07). Step 17 may fill it, with
+# every table whose schema.md gives it metadata, before it runs the scanner.
 core_tables: []
+
+# The common part stands alone (ST-15). The app's packages by the part Step 31
+# marks them with, each as its folder under client_code or server_code, for
+# example [auth, server_auth]. Both lists empty: the import check is skipped.
+common_packages: []
+trade_packages: []
+
+# The application's tables and their marks (ST-15), as a path from the app
+# folder, for example
+# ../mb-3-cs-project-library/docs-local/application-schema.md
+# Each table has its own heading and, under it, the line **Part:** common or
+# **Part:** trade. Empty: the table-link check is skipped.
+application_schema: ""
 
 # Tables the access matrix approves as client-readable views (ST-07).
 approved_client_views: []
@@ -69,3 +83,8 @@ screens_english_only: false
 dependency_sources:
   "UGGJBAZUZ74XZ7VU": "https://github.com/sassycomapp/m3-custom-theme.git"
   "3PIDO5P3H4VPEMPL": "https://github.com/anvil-works/routing.git"
+
+# The addresses ts_signin.py and ts_load.py may open, beside the local runtime.
+signin_addresses:
+  hosted_app1: ""   # https://....anvil.app; emptied for Mgmt once it is live
+  test_client: ""   # https address of the test client instance, from Step 51

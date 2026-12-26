@@ -1,6 +1,6 @@
 ---
 title: "mybizz-feature-register"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-f48ee3f7"
 
 ---
@@ -40,7 +40,7 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 | f-007     | Help button, support tickets and feedback                                                                | `shared-f-007` | ✔        | ✔         | ✔       | ✔         |           |
 | f-008     | Data, backups and history: 7 daily and 4 weekly backups in the client's R2 bucket; export and exit       | `shared-f-008` | ✔        | ✔         | ✔       | ✔         |           |
 | f-009     | Security and compliance                                                                                  | `shared-f-009` | ✔        | ✔         | ✔       | ✔         | ✔         |
-| f-010     | Design system: palettes, light and dark mode                                                             | `shared-f-010` | ✔        | ✔         | ✔       | ✔         | A         |
+| f-010     | Design system: palettes, light and dark mode, the `layouts` package and the shared components no other feature describes                                                | `shared-f-010` | ✔        | ✔         | ✔       | ✔         | A         |
 | f-011     | Hosting, with the Enterprise plan for platform applications                                              | `shared-f-011` |          |           |         |           |           |
 | f-011.1   | Hosting on a shared Mybizz application server                                                            | `shared-f-011` | ✔        | ✔         | ✔       | ✔         |           |
 | f-011.2   | Enterprise hosting plan: a dedicated server                                                              | `shared-f-011` |          | ✔         | ✔       | ✔         |           |

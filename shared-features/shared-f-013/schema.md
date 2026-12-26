@@ -1,6 +1,6 @@
 ---
 title: "shared-f-013-schema"
-updated: "2026-12-17"
+updated: "2026-12-26"
 doc-id: "mb-8676b549"
 ---
 # shared-f-013 — Schema
@@ -8,7 +8,7 @@ doc-id: "mb-8676b549"
 The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
 
 ## `plan_summary`
-One row, written only by Mgmt through the management endpoint's `plan_summary` action (f-012), daily and after every change; read by the Plan and billing tab. Its amounts are display text in the subscription's currency, as Paddle states them, and are not money records of the client's business ([[[default:shared-features/shared-f-013/decisions/adr-plan-summary-display-text]]](C:/dev/project-library-global/shared-features/shared-f-013/decisions/adr-plan-summary-display-text.md)).
+One row, or none for an instance with no subscription, written only by Mgmt through the management endpoint's `plan_summary` action (f-012), daily and after every change; read by the Plan and billing tab. Its amounts are display text in the subscription's currency, as Paddle states them, and are not money records of the client's business ([[[default:shared-features/shared-f-013/decisions/adr-plan-summary-display-text]]](C:/dev/project-library-global/shared-features/shared-f-013/decisions/adr-plan-summary-display-text.md)).
 
 | Column | Type | Notes |
 |---|---|---|
