@@ -9,7 +9,7 @@ doc-id: "mb-2fad9223"
 
 The test suite is how Mybizz proves that every application it builds on Anvil is secure, works fully, keeps its data intact and obeys Mybizz's own rules. It is sized for one developer building on Anvil, with each client instance in its own container with its own database, and it produces the evidence a business customer's security questionnaire asks for: SOC 2 Type II readiness, an annual independent penetration test, PCI DSS SAQ A and UK GDPR documentation.
 
-The suite is held once, in `project-library-global\test-suite\`, and serves every Mybizz application. Every PDLF step names the tests it runs in its own test specification, `{step}-test-spec.md`, the seventh file of the step.
+The suite is held once, in `project-library-global\test-suite\`, and serves every Mybizz application. Every PDLF step names the tests it runs in its own test specification, `{step}-test-spec.md`.
 
 | File | What it holds |
 |---|---|
