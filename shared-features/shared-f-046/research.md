@@ -1,6 +1,6 @@
 ---
 title: "shared-f-046-research"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-5bafa6d1"
 ---
 # Mybizz WhatsApp Provider Research
@@ -26,7 +26,7 @@ What the public documentation of Meta WhatsApp and Groq states about the points 
 
 ## 2. Design consequences
 
-- Embedded Signup runs on Mybizz's connect page at `connect.mybizz.live`, because each client's address cannot be listed in Mybizz's app (specification 1.1).
+- Embedded Signup runs on Mybizz's connect page at `mgmt.mybizz.live`, because each client's address cannot be listed in Mybizz's app (specification 1.1).
 - On the coexistence path Mgmt asks for the two synchronisations within 24 hours; nothing of what Meta then sends is kept (specification 1.1 step 3).
 - A template is used only while it is approved and still `utility` (specification 1.4 step 2).
 - The client adds a payment method to its WhatsApp Business account (specification 1.1 step 4).

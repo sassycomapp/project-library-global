@@ -52,10 +52,12 @@ Caddy adds these headers to every response of a client instance:
 | `Strict-Transport-Security` | `max-age=31536000`. `includeSubDomains` is added only on a domain Mybizz owns (`*.fda.mybizz.live`): a client owns the other subdomains of its own domain, which may run services Mybizz does not control |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
-| `Content-Security-Policy` | `frame-ancestors 'self'; object-src 'none'; base-uri 'self'`; on an embed path registered by the feature that serves the embed (the enquiry form of f-020 and the webchat of f-044), `frame-ancestors` lists the client's own website domains instead |
+| `Content-Security-Policy` | `frame-ancestors 'self'; object-src 'none'; base-uri 'self'; report-uri /_/api/security/csp-report`; on an embed path registered by the feature that serves the embed (the enquiry form of f-020 and the webchat of f-044), `frame-ancestors` lists the client's own website domains instead |
 | `Permissions-Policy` | `camera=(), geolocation=(), payment=(), microphone=(self)` |
+| `Cross-Origin-Opener-Policy` | `same-origin-allow-popups` |
+| `Cross-Origin-Resource-Policy` | `same-origin`; on a registered embed path, `cross-origin` |
 
-`script-src` is not set, because the Anvil runtime needs inline scripts and `eval`. Caddy removes the `Server` header. Scripts on payment pages are governed by the script list of PCI DSS SAQ A ([[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), PCI DSS).
+`script-src` is not set, because the Anvil runtime needs inline scripts and `eval`. Caddy removes the `Server` header. Scripts on payment pages are governed by the script list of PCI DSS SAQ A ([[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), PCI DSS). The instance's `/_/api/security/csp-report` endpoint is rate-limited and records each policy violation in `error_log`.
 
 ### App Server settings
 

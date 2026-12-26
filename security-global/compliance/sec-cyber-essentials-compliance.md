@@ -1,7 +1,7 @@
 ---
 title: "sec-cyber-essentials-compliance"
 doc-id: "mb-98a2bbec"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # Cyber Essentials Compliance
 
@@ -11,7 +11,7 @@ The common internet attacks that reach a small company: a stolen password used o
 
 ## Security Requirement
 
-Mybizz-Live Ltd holds Cyber Essentials certification for the whole organisation, renewed every year, and meets its five controls at all times, not only on the day of assessment. The requirements are the NCSC's Requirements for IT Infrastructure version 3.3, assessed with the Danzell question set. Whole-organisation scope also qualifies Mybizz-Live Ltd for the £25,000 cyber liability insurance included with certification.
+Mybizz-Live Ltd meets the five Cyber Essentials controls at all times, obtains Cyber Essentials certification for the whole organisation from its first client income, and renews it every year. The requirements are the NCSC's Requirements for IT Infrastructure version 3.3, assessed with the Danzell question set. Whole-organisation certification also qualifies Mybizz-Live Ltd for the £25,000 cyber liability insurance included with certification.
 
 ## Scope
 

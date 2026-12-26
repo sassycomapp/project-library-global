@@ -17,7 +17,7 @@ Items 1 to 3 are explicitly true before a release is committed to `master_templa
 2. Every new Data Table meets [[[default:security-global/requirements/sec-requirements-data-table-creation]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md) in full.
 3. Every open Sentinel finding (`triage_findings`) tied to this change has `triage_label = 'wontfix'` or `resolved_at IS NOT NULL` — the same real condition PDLF's own `build-verified` gate already enforces, per [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) (PDLF).
 4. The release goes out by the staged rollout of [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) §3, as every release does.
-5. The whole test suite passes on the release image, and every ASVS Level 2 requirement and adopted Level 3 control has passing evidence (test RL-01).
+5. The whole test suite passes on the release image, and every ASVS Level 2 requirement has passing evidence and the Level 3 register holds (tests RL-01, SC-19).
 
 ## Approved Pattern
 

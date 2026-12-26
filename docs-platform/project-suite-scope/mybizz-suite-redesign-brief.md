@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-redesign-brief"
-updated: "2026-12-23"
+updated: "2026-12-26"
 doc-id: "mb-73dd9fce"
 ---
 # Mybizz Project Suite Redesign — Brief
@@ -45,7 +45,7 @@ Every product is fully scoped before the Mybizz-CS build continues, so that the 
 11. Mybizz-FDA takes no payments.
 12. The Clause Builder applies to all four products, Mybizz-FDA included: each client sets its own policies for its own customers; Mybizz never dictates them.
 13. Website and landing pages are common to Mybizz-CS, Mybizz-Ecom and Mybizz-Subs, with layouts and templates of their own for each business. Mybizz-FDA has no client website.
-14. Brand, five languages, security target (OWASP ASVS Level 2; Level 3 for payment and admin paths) and the `m3-custom-theme` rules apply unchanged.
+14. Brand, five languages, security target (`test-suite/ts-method.md` section 1) and the `m3-custom-theme` rules apply unchanged.
 
 ## 4. Sources
 

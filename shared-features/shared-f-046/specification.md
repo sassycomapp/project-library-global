@@ -1,6 +1,6 @@
 ---
 title: "shared-f-046-specification"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-d7a1f695"
 ---
 # shared-f-046 — Specification
@@ -12,7 +12,7 @@ Rule numbers are those of `scope.md`.
 ### 1.1 Connecting the number (f-046.1)
 
 1. While `whatsapp_available` (f-004, Mgmt only) is false, the WhatsApp wizard step (f-003) and the WhatsApp screens are hidden.
-2. Connect WhatsApp (Owner) calls `start_whatsapp_connect`, which sends the Owner to Mybizz's connect page `https://connect.mybizz.live/_/api/whatsapp/connect` (`mb-5-mgmt` f-074) with a signed `state` (built and signed as f-031 specification 1.8 step 1). The page opens Meta's Embedded Signup, at the generally available version Mybizz's Meta app is configured for, with Mybizz's app id and configuration id (the platform values `meta_app_id` and `meta_config_id`, f-002, passed by the instance). Meta opens Embedded Signup only from a domain listed in Mybizz's app, so it runs on this page and not on the client's address. Meta offers the coexistence path itself when the number is already used in the WhatsApp Business app.
+2. Connect WhatsApp (Owner) calls `start_whatsapp_connect`, which sends the Owner to Mybizz's connect page `https://mgmt.mybizz.live/_/api/whatsapp/connect` (`mb-5-mgmt` f-074) with a signed `state` (built and signed as f-031 specification 1.8 step 1). The page opens Meta's Embedded Signup, at the generally available version Mybizz's Meta app is configured for, with Mybizz's app id and configuration id (the platform values `meta_app_id` and `meta_config_id`, f-002, passed by the instance). Meta opens Embedded Signup only from a domain listed in Mybizz's app, so it runs on this page and not on the client's address. Meta offers the coexistence path itself when the number is already used in the WhatsApp Business app.
 3. On completion the connect page sends the authorisation code, the WhatsApp Business account id, the phone number id, the sign-up path and the `state` to the relay, which checks the `state`, passes them to that instance's management action `connect_whatsapp_code` and returns the browser to the instance. The instance checks the `state` again and calls the instance request `whatsapp_connect` to Mgmt (f-012). Mgmt (`mb-5-mgmt` f-074):
    - exchanges the code for the business token with Mybizz's app secret;
    - subscribes Mybizz's app to the client's WhatsApp Business account;
@@ -25,7 +25,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.2 Receiving messages (f-046.2)
 
-1. Meta sends every webhook of Mybizz's app to Mgmt's relay `https://connect.mybizz.live/_/api/whatsapp/webhook`. Mgmt checks `X-Hub-Signature-256` with the app secret and posts to each instance's management endpoint action `whatsapp_event` only the entries of its own number (f-012, `mgmt_bearer_token`). It answers Meta with 200 only after the instance accepts, so Meta retries on failure, and it stores no message content.
+1. Meta sends every webhook of Mybizz's app to Mgmt's relay `https://mgmt.mybizz.live/_/api/whatsapp/webhook`. Mgmt checks `X-Hub-Signature-256` with the app secret and posts to each instance's management endpoint action `whatsapp_event` only the entries of its own number (f-012, `mgmt_bearer_token`). It answers Meta with 200 only after the instance accepts, so Meta retries on failure, and it stores no message content.
 2. `whatsapp_event` checks that the phone number id and account id are the instance's own, then handles each item:
    - **Message:** f-048 stores it with `external_id` the WhatsApp message id (a repeat is ignored), `channel` `whatsapp`, the sender's number in E.164 form, and `metadata.window_ends_at` 24 hours after it; the burst, opt-out, contact match and draft follow as f-048.
    - **Voice note:** the instance downloads it with the business token, sends it to Groq Whisper through Mgmt's gateway (f-079, `ai_usage` purpose `whatsapp_transcribe`) and keeps only the text, marked as a voice note.

@@ -7,13 +7,14 @@ doc-id: "mb-2fad9223"
 
 ## What the test suite is
 
-The test suite is how Mybizz proves that every application it builds on Anvil is secure, works fully, keeps its data intact and obeys Mybizz's own rules. It is sized for one developer building on Anvil, with each client instance in its own container with its own database, and it produces the evidence a business customer's security questionnaire asks for: SOC 2 Type II readiness, an annual independent penetration test, PCI DSS SAQ A and UK GDPR documentation.
+The test suite is how Mybizz proves that every application it builds on Anvil is secure, works fully, keeps its data intact and obeys Mybizz's own rules. It is sized for one developer building on Anvil, with each client instance in its own container with its own database, and it produces the evidence a business customer's security questionnaire asks for: SOC 2 Type II readiness, an independent penetration test (SC-16), PCI DSS SAQ A and UK GDPR documentation.
 
 The suite is held once, in `project-library-global\test-suite\`, and serves every Mybizz application. Every PDLF step names the tests it runs in its own test specification, `{step}-test-spec.md`.
 
 | File | What it holds |
 |---|---|
 | `ts-method.md` (this file) | How testing is done |
+| [[[default:test-suite/ts-asvs-l3-register]]](C:/dev/project-library-global/test-suite/ts-asvs-l3-register.md) | Every ASVS Level 3 requirement, where it applies, and the exceptions |
 | [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) | Every test, with its ID |
 | [[[default:test-suite/ts-conformance-checks]]](C:/dev/project-library-global/test-suite/ts-conformance-checks.md) | Every binding Mybizz rule, with the tests that prove it |
 | [[[default:test-suite/ts-rule-soundness-register]]](C:/dev/project-library-global/test-suite/ts-rule-soundness-register.md) | Rules found contradictory or out of date, and the fix the tests apply |
@@ -27,14 +28,16 @@ The suite is held once, in `project-library-global\test-suite\`, and serves ever
 
 ## 1. The security target
 
-Every application is **designed and reviewed against OWASP ASVS 5.0 Level 2 principles**, with Level 3 controls on payment, administration and high-value transaction paths. Mybizz states it in exactly those words. Mybizz never claims to be "ASVS certified", because ASVS has no certification.
+Every application is **designed and reviewed against OWASP ASVS 5.0 Level 2 principles**, meets every further Level 3 requirement that costs no money and does not make sign-in harder, and applies the sign-in checks on time, place and device (ASVS 8.1.3, 8.1.4, 8.2.4) to payment, administration, financial-record and high-value transaction paths. Each Level 3 requirement, where it applies and every exception are recorded in [[[default:test-suite/ts-asvs-l3-register]]](C:/dev/project-library-global/test-suite/ts-asvs-l3-register.md).
+
+In public, Mybizz states the target in exactly these words: "designed and reviewed against OWASP ASVS 5.0 Level 2 principles, with added Level 3 controls". Mybizz never claims to be "ASVS certified", because ASVS has no certification.
 
 | Level 3 control | What it means here | Tests |
 |---|---|---|
 | Phishing-resistant sign-in for owners | Every user signs in with a second factor; the Owner of a client instance uses only a hardware key or the device's own passkey (FIDO2) | SC-02 |
 | Detailed audit trail | Price changes, refunds, role changes, exports, payment actions, gateway changes and Vault access each record who, what, when, before and after | SC-12 |
 | Separate planes | Customers, the client's staff and Mybizz's own administration (Mgmt) cannot reach each other's functions | SC-08 |
-| Independent testing | A threat model at Step 15; an independent penetration test before the first public launch, every year, and before an enterprise sale | DC-06, SC-16, SC-17 |
+| Independent testing | A threat model at Step 15; an independent penetration test, ordered when income covers its price and before any enterprise sale, then every year | DC-06, SC-16, SC-17 |
 | Secure development controls | Code review gate, static analysis (SAST), dynamic testing of the running app (DAST), dependency scanning, developer approval of every release | SC-15, ST-13, SC-18, RL-01 |
 | Fresh second factor for high-value actions | Vault, refunds above the set limit, role changes, exports, gateway and price changes | SC-03 |
 
@@ -161,7 +164,7 @@ The suite's saved evidence answers the questions a business customer asks. Nothi
 | Assurance | What answers it |
 |---|---|
 | SOC 2 Type II readiness (security, availability, confidentiality) | Change control: every release approved at its gate, with code review and test evidence (RL-01, SC-15). Access control: role tests and second factors (IN-02, SC-02). Monitoring: heartbeats and watch after release (RL-09). Backup and recovery: restore drills (RL-02). Vendor review: package and service inventory (ST-13, DC-07). Periodic reviews: the operations cadence (RL-11). Kept over time in the ledger and the evidence folders, which is what a Type II audit samples. |
-| Annual penetration test | SC-16 |
+| Independent penetration test, once income covers it, then yearly | SC-16 |
 | PCI DSS SAQ A | Card details are taken only by the gateway; payment-page scripts are approved; amounts are set by the server; webhooks are verified (SC-10, IN-06, IN-07) |
 | UK GDPR and the client's own privacy law | Data inventory and lawful basis (DC-03), data-subject rights and retention (IN-14), exit handover (RL-08), legal documents (DC-14) |
 

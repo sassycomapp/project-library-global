@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-specification"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-a4d19245"
 ---
 # shared-f-031 — Specification
@@ -67,7 +67,7 @@ The task `send_booking_reminders` runs every 15 minutes and sends, once each, th
 
 1. My calendar, in the team member's own account settings, connects the signed-in team member's Google Calendar through one Mybizz-owned Google Cloud OAuth client, verified by Google for the scopes `calendar.freebusy` and `calendar.app.created`, whose consent screen links the Mybizz privacy notice (`mybizz.live/privacy.html`). The client id and secret are platform credentials of the instance (f-002), written by Mgmt (`mb-5-mgmt` f-074), never in the Vault and so never in an export.
    - The instance sends the team member to Google with a signed `state`: the instance address, the user, a nonce and a 10-minute expiry, as `base64url(JSON {instance, user, nonce, expires})`, a full stop, and `base64url(HMAC-SHA256)` of the first part with `oauth_state_key`.
-   - Google returns to the one fixed redirect `https://connect.mybizz.live/_/api/google/callback`, a stateless relay served by Mgmt. It checks the signature and expiry, forwards the code and `state` to that instance's management action `connect_calendar_code` (registered by f-031) and returns the browser to the instance; it stores nothing and never sees a token. A `state` that fails is refused.
+   - Google returns to the one fixed redirect `https://mgmt.mybizz.live/_/api/google/callback`, a stateless relay served by Mgmt. It checks the signature and expiry, forwards the code and `state` to that instance's management action `connect_calendar_code` (registered by f-031) and returns the browser to the instance; it stores nothing and never sees a token. A `state` that fails is refused.
    - The instance checks the `state` again (signature, expiry, user, unused nonce), exchanges the code for the tokens with the relay's address as `redirect_uri`, and stores the refresh token in the Vault (f-002).
    - On connecting, the instance makes the "Mybizz bookings" calendar (`calendars.insert`) and keeps its id in `calendar_connections.google_calendar_id`; a reconnection uses it again where it still exists.
    - The watch endpoint of step 4 stays on the instance's own domain.
@@ -131,7 +131,7 @@ Server-only: `on_booking_paid` (f-032), `register_booking_price_rule`, `register
 
 | Service | Use | On failure |
 |---|---|---|
-| Google OAuth through the Mybizz relay `connect.mybizz.live` (Mgmt) | Connecting a calendar (1.8 step 1) | Connecting fails with `oauth_failed`; bookings go on without the sync |
+| Google OAuth through the Mybizz relay `mgmt.mybizz.live` (Mgmt) | Connecting a calendar (1.8 step 1) | Connecting fails with `oauth_failed`; bookings go on without the sync |
 | Google Calendar API | Free/busy, events, Meet links, watch | Free times are computed without busy times for that member, and the member is alerted; event writes are retried |
 | Stripe Checkout (through f-032) | Payment at booking | The hold and the emailed payment link remain |
 | Amazon SES (through f-018) | Confirmations, invites, reminders | Retried by f-018 |

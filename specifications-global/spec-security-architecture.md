@@ -1,7 +1,7 @@
 ---
 title: "spec-security-architecture"
 doc-id: "mb-9112b5a3"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # Mybizz — Security & Secrets Architecture
 
@@ -63,7 +63,7 @@ The regulatory baseline (UK GDPR, the client's own privacy law, PCI DSS, standar
 
 ### Mybizz-Live Ltd's own security and cover
 
-- **Cyber Essentials:** Mybizz-Live Ltd holds whole-organisation Cyber Essentials certification, renewed yearly. Every cloud service Mybizz uses requires a hardware security key (FIDO2) for sign-in, and AWS's root user is kept unused ([[[default:security-global/compliance/sec-cyber-essentials-compliance]]](C:/dev/project-library-global/security-global/compliance/sec-cyber-essentials-compliance.md)).
+- **Cyber Essentials:** Mybizz-Live Ltd obtains whole-organisation Cyber Essentials certification from its first client income and renews it yearly, and meets its five controls from the start. Every cloud service Mybizz uses requires a hardware security key (FIDO2) for sign-in, and AWS's root user is kept unused ([[[default:security-global/compliance/sec-cyber-essentials-compliance]]](C:/dev/project-library-global/security-global/compliance/sec-cyber-essentials-compliance.md)).
 - **Insurance:** technology professional indemnity, cyber liability and public liability under one policy; each policy condition is met by a safeguard and checked by a test ([[[data-mybizz-mgt:business/mybizz-live/adr-business-insurance]]](C:/data-mybizz-mgt/business/mybizz-live/adr-business-insurance.md)).
 - **Incidents:** every business's incident response plan records each incident in Mgmt, calls the insurer's incident line before engaging any outside supplier, reports a personal data breach to the Information Commissioner's Office within 72 hours, and notifies affected clients without undue delay.
 - **Company obligations:** [[[data-mybizz-mgt:business/mybizz-live/adr-company-compliance]]](C:/data-mybizz-mgt/business/mybizz-live/adr-company-compliance.md).
@@ -77,7 +77,7 @@ Every kind of data an application holds is given one protection level. The level
 |---|---|---|---|
 | Public | Data meant for anyone: the catalogue, public prices, published pages | Anyone, signed in or not | No restriction beyond server authority over every change |
 | Internal | The client's business data that is not about a person: stock, services, schedules, settings | Signed-in roles the access matrix names | Served only by server functions; tables give client code no access |
-| Personal | Personal data under the UK GDPR: names, contact details, addresses, order and booking history of customers and staff | The person it is about, and the roles the access matrix names, limited to their own rows where the role is row-scoped | As Internal, plus: exported and deleted on the person's request; every export is recorded in the audit log; never written to logs in clear |
-| Restricted | Special category data under the UK GDPR, credentials and keys, payment tokens, management tokens, and anything whose leak causes direct financial loss | The Owner, or the server alone | As Personal, plus: the client's credentials and keys only in the Vault, platform credentials only in the instance's settings file (f-002 rule 2); payment card details never held (only the gateway's token); every read recorded in the audit log; a fresh second factor for any person who reads it |
+| Personal | Personal data under the UK GDPR: names, contact details, addresses, order and booking history of customers and staff; health details a customer mentions in an enquiry or booking | The person it is about, and the roles the access matrix names, limited to their own rows where the role is row-scoped | As Internal, plus: exported and deleted on the person's request; every export is recorded in the audit log; never written to logs in clear |
+| Restricted | Special category data under the UK GDPR (other than health details a customer mentions in an enquiry or booking), credentials and keys, payment tokens, management tokens, and anything whose leak causes direct financial loss | The Owner, or the server alone | As Personal, plus: the client's credentials and keys only in the Vault, platform credentials only in the instance's settings file (f-002 rule 2); payment card details never held (only the gateway's token); every read recorded in the audit log; a fresh second factor for any person who reads it |
 
 A kind of data that fits two levels takes the higher. Retention follows the defaults of [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md); a kind of data it does not list gets its own retention, with the reason, in the application's data inventory.
