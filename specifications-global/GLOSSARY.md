@@ -1,6 +1,6 @@
 ---
 title: "GLOSSARY"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-eadd0899"
 ---
 # Mybizz — Common Glossary
@@ -108,7 +108,7 @@ A contact's history: its contact events in order.
 _Avoid_: activity log (the instance's own audit trail), feed.
 
 **Enquiry**:
-A message a visitor sends through the client's enquiry form — name, email, phone and a message of at most 1,000 characters. Each enquiry becomes a contact, a lead and a front-desk message (f-020.1), which the front desk answers (f-048).
+Any message from someone wanting something from the client, sent by the enquiry form, email, webchat, WhatsApp or SMS. One sent through the enquiry form carries name, email, phone and a message of at most 1,000 characters (f-020.1); the front desk answers enquiries (f-048).
 _Avoid_: contact request, message thread.
 
 **Segment**:
@@ -182,6 +182,88 @@ _Avoid_: testimonial, feedback.
 **Testimonial**:
 A recommendation the client types in itself, shown on the public website as provided by the business (f-024).
 _Avoid_: quote, review.
+
+### The front desk
+
+**Front desk**:
+The part of a client instance that receives the enquiries of a client's business on every channel, answers them under the approval mode and hands the team what needs a person.
+_Avoid_: bot, assistant (for the whole front desk), helpdesk.
+
+**Channel**:
+One way a message reaches the client's business and is answered: web enquiry form, email, webchat, WhatsApp or SMS.
+_Avoid_: source, integration.
+
+**Channel status**:
+Whether one channel is connected and working.
+_Avoid_: health check, connection state.
+
+**Conversation**:
+The messages between one contact and the client's business on one channel, in order.
+_Avoid_: thread, chat (for channels other than webchat).
+
+**Burst**:
+Messages one person sends in quick succession, answered together as one.
+_Avoid_: batch, group.
+
+**Draft reply**:
+A reply that has been written and not yet approved or sent.
+_Avoid_: suggestion, proposed answer.
+
+**Approval mode**:
+The client's choice of how replies leave: approve-before-send, where a team member approves each reply, or autonomous, where only approved fixed texts are sent without approval.
+_Avoid_: auto mode, autopilot.
+
+**Acknowledgement**:
+The approved fixed text that tells a sender their enquiry has arrived.
+_Avoid_: auto-reply, autoresponder.
+
+**Superseded draft**:
+A draft reply replaced because the person sent a further message before it was approved.
+_Avoid_: stale draft, cancelled draft.
+
+**Action queue**:
+The team's home screen: every item that needs a person, so that nothing waits unseen.
+_Avoid_: inbox, to-do list, task list.
+
+**Action item**:
+One entry in the action queue: open, snoozed, done or dismissed.
+_Avoid_: task, ticket, alert.
+
+**Front desk assignee**:
+The team member who is told of a waiting reply when no one else is assigned to it.
+_Avoid_: default user, duty person.
+
+**Urgent enquiry**:
+An enquiry that the team is told of at once because it cannot wait.
+_Avoid_: priority enquiry.
+
+**High-value enquiry**:
+An enquiry whose stated budget reaches the figure the client has set.
+_Avoid_: hot lead, VIP.
+
+**Opt-out**:
+A person's instruction, such as STOP, that ends automated messages to them.
+_Avoid_: unsubscribe (that is for marketing email).
+
+**Follow-up**:
+A further message to a lead that has not moved on, due on a set date.
+_Avoid_: chaser, drip.
+
+**Webchat session**:
+One visitor's chat on the client's website, kept for 30 days.
+_Avoid_: visit, chat room.
+
+**Knowledge pack**:
+The approved facts about the client's business that a draft reply may state.
+_Avoid_: knowledge base, training data.
+
+**FAQ**:
+A question and its approved answer: draft, approved or archived.
+_Avoid_: help article.
+
+**Saved reply**:
+An approved ready-made answer that a team member or a draft reply can use.
+_Avoid_: canned response, snippet, email template.
 
 ### Content and legal
 
