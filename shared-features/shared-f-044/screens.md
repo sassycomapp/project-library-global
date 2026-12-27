@@ -1,0 +1,208 @@
+---
+title: "shared-f-044-screens"
+status: draft
+updated: "2026-12-27"
+doc-id: "mb-953b6d19"
+---
+# shared-f-044 — Screens
+
+The screen requirements of the forms this feature owns. `status: draft` until David approves every form below, then `status: approved`. Only an approved file is built.
+
+## Page: ChatWidgetForm
+
+Window texts follow the browser language when it is one of the five. It meets WCAG 2.2 AA: full keyboard use and new messages announced. The opening greeting is the business's own text.
+
+A server-served page, not an Anvil form: it is built from these requirements as plain HTML, coloured from the saved palette, so it uses native HTML elements in place of theme components.
+
+### 1. Form
+
+| Item | Value |
+|---|---|
+| Page name | `webchat.ChatWidgetForm` |
+| Purpose | The chat window visitors use on the business website, typing or speaking |
+| Screen type and width | Modal form, 480px |
+| Layout | `layouts.BlankLayout` |
+| Route | `/_/embed/chat` |
+
+### 2. Elements
+
+| Element | HTML element | Why this component | Role | `wrap_on` | Tooltip phrase key |
+|---|---|---|---|---|---|
+| `txt_ai` | `<p>` | Says this is an AI assistant (f-044 rule 2) | body-small | — | — |
+| `lnk_privacy` | `<a>` | Opens the published policy in a new tab, keeping the chat | — | — | `chat.privacy.tooltip` |
+| `rp_messages` | `<ol role="log">` | New messages are read out by screen readers (WCAG 2.2 AA) | — | — | — |
+| `txt_waiting` | `<p role="status">` | Read out when a person must reply | body-small | — | — |
+| `txt_message` | `<textarea>` | Several lines; Enter sends | — | — | `chat.message.tooltip` |
+| `btn_send` | `<button type="submit">` | Sends on click or the Enter key | — | — | `chat.send.button.tooltip` |
+| `card_details` | `<fieldset>` | Groups the short contact form under one label | — | — | — |
+| `txt_name` | `<input type="text">` | One line of text | — | — | `chat.name.tooltip` |
+| `txt_contact` | `<input type="text">` | Takes an email address or a phone number | — | — | `chat.contact.tooltip` |
+| `btn_details` | `<button>` | Saves the contact details | — | — | `chat.details.button.tooltip` |
+| `btn_skip` | `<button>`, styled as a link | A quieter choice than saving | — | — | `chat.skip.button.tooltip` |
+| `btn_mic` | `<button>` with an icon and a text label | Reachable by keyboard and named for screen readers | — | — | `chat.mic.tooltip` |
+| `dlg_voice` | `<dialog>` | The browser holds focus in it and closes it with Escape | — | — | — |
+| `sw_speak` | `<input type="checkbox" role="switch">` | An on or off choice | — | — | `chat.speak.tooltip` |
+| `btn_play` | `<button>` | A click is what browsers need before playing sound | — | — | `chat.play.tooltip` |
+
+### 3. Data
+
+The form shows no stored data.
+
+### 4. Actions
+
+| Action | Event handler | Server function | Result |
+|---|---|---|---|
+| Open | `form_show` | `/_/api/webchat/start` | Greeting and earlier messages |
+| Send | `btn_send_click` | `/_/api/webchat/send`, then `/_/api/webchat/poll` | Reply, or a team member will reply |
+| Details | `btn_details_click` | `/_/api/webchat/details` | Contact and lead made |
+| Speak | `btn_mic_click` | `/_/api/webchat/voice` | Text sent; reply read aloud |
+| Play | `btn_play_click` | `/_/api/webchat/speak` | Reply heard |
+
+### 5. Empty State
+
+| Part | Content |
+|---|---|
+| Icon | `mi:chat` |
+| Heading | `chat.empty.heading` |
+| Body text | `chat.empty.body` |
+| Primary action | `btn_send` |
+
+### 6. Access
+
+| Role | Scope |
+|---|---|
+| Owner | all |
+| Manager | all |
+| Admin | all |
+| Staff | all |
+| Customer | all |
+| SignedOut | all |
+
+### 7. Text
+
+| Phrase key | English text |
+|---|---|
+| `chat.ai.body` | You are talking to our AI assistant. |
+| `chat.privacy.tooltip` | Read how we use your details. |
+| `chat.privacy.link` | See our Privacy Policy |
+| `chat.waiting.message` | A team member will reply shortly. |
+| `chat.message.tooltip` | Type and send. |
+| `chat.message.label` | Your message |
+| `chat.send.button.tooltip` | Send your message. |
+| `chat.send.button` | Send |
+| `chat.name.tooltip` | So we know who you are. |
+| `chat.name.label` | Your name |
+| `chat.contact.tooltip` | So we can reply to you. |
+| `chat.contact.label` | Email or phone |
+| `chat.details.button.tooltip` | Save your contact details. |
+| `chat.details.button` | Save details |
+| `chat.skip.button.tooltip` | Continue without details. |
+| `chat.skip.button` | Skip |
+| `chat.mic.tooltip` | Speak instead of typing. |
+| `chat.mic.button` | Speak |
+| `chat.voice.body` | Your speech is turned into text by an AI service. No recording is kept. |
+| `chat.voice.continue` | Continue |
+| `chat.speak.tooltip` | Hear replies read aloud. |
+| `chat.play.tooltip` | Play this reply. |
+| `chat.play.button` | Play |
+| `chat.empty.heading` | How can we help? |
+| `chat.empty.body` | Type your question below. |
+| `chat.limit.message` | Please type your question instead. |
+| `chat.unavailable.message` | Temporarily unavailable. |
+| `help.process.chat` | Ask a question in the chat |
+
+### 8. Help Videos
+
+| Process | Help video |
+|---|---|
+| `help.process.chat` | `public_chat` |
+
+### 9. User Flows
+
+| Flow | Part this form plays |
+|---|---|
+| UF-10 | The chat |
+
+## WebchatTab
+
+### 1. Form
+
+| Item | Value |
+|---|---|
+| Module path | `settings.WebchatTab` |
+| Purpose | Switch the chat on and set how it looks and greets |
+| Screen type and width | Settings, 1000px (a tab of `settings.SettingsForm`) |
+| Layout | Inside `settings.SettingsForm` on `layouts.AdminLayout` |
+| Route | None: tab `webchat` |
+
+### 2. Elements
+
+| Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
+|---|---|---|---|---|---|
+| `sw_enabled` | `Switch` beside a `Text` | An on or off setting; the `Text` names it, as `Switch` has no text of its own | — | — | `webchat.enabled.tooltip` |
+| `rg_position` | `RadioGroupPanel` with `RadioButton` | One of two | — | — | `webchat.position.tooltip` |
+| `txt_greeting` | `TextArea` (outlined) | “Greeting” can run to several lines; `TextArea` grows the field and keeps its label | — | — | `webchat.greeting.tooltip` |
+| `txt_days` | `TextBox` (outlined) | One line for “Keep unnamed chats, days”, with the label and `error` state built in | — | — | `webchat.days.tooltip` |
+| `txt_code` | `Text` | The line of code and listed domains | body-medium | — | — |
+| `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `common.save.button.tooltip` |
+
+### 3. Data
+
+| Element | Table | Column |
+|---|---|---|
+| settings | `config` | `key`, `value` (`webchat_enabled`, `webchat_position`, `webchat_greeting`, `webchat_anonymous_days`) |
+| code line | `config` | `key`, `value` (`allowed_origins`) |
+
+### 4. Actions
+
+| Action | Event handler | Server function | Result |
+|---|---|---|---|
+| Page load | `form_show` | `get_website_code`, `get_webchat_settings` | Current values |
+| Save | `btn_save_click` | `save_webchat_settings` | Saved, or the refused setting |
+
+### 5. Empty State
+
+No empty state: the form asks for input and lists no data.
+
+### 6. Access
+
+| Role | Scope |
+|---|---|
+| Owner | all |
+| Manager | all |
+| Admin | none |
+| Staff | none |
+| Customer | none |
+| SignedOut | none |
+
+### 7. Text
+
+| Phrase key | English text |
+|---|---|
+| `webchat.enabled.tooltip` | Needs a published Privacy Policy. |
+| `webchat.enabled.label` | Chat on my website |
+| `webchat.position.tooltip` | Which corner it sits in. |
+| `webchat.position.right` | Bottom right |
+| `webchat.position.left` | Bottom left |
+| `webchat.greeting.tooltip` | At most 200 characters, in your business language. |
+| `webchat.greeting.label` | Greeting |
+| `webchat.days.tooltip` | From 30 to 365. |
+| `webchat.days.label` | Keep unnamed chats, days |
+| `common.save.button.tooltip` | Save your changes. |
+| `common.save.button` | Save |
+| `webchat.invalid.error` | Check this setting. |
+| `webchat.policy.error` | Publish your Privacy Policy first. |
+| `webchat.saved.message` | Saved. |
+| `help.process.webchat` | Set up website chat |
+
+### 8. Help Videos
+
+| Process | Help video |
+|---|---|
+| `help.process.webchat` | `settings_webchat` |
+
+### 9. User Flows
+
+| Flow | Part this form plays |
+|---|---|
+| UF-04 | The Webchat tab |

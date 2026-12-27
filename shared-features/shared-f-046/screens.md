@@ -1,0 +1,114 @@
+---
+title: "shared-f-046-screens"
+status: draft
+updated: "2026-12-27"
+doc-id: "mb-7aa23ea2"
+---
+# shared-f-046 — Screens
+
+The screen requirements of the forms this feature owns. `status: draft` until David approves every form below, then `status: approved`. Only an approved file is built.
+
+## WhatsAppTab
+
+Shown inside `settings.ChannelsTab`, only while `whatsapp_available` is on.
+
+### 1. Form
+
+| Item | Value |
+|---|---|
+| Module path | `settings.WhatsAppTab` |
+| Purpose | Connect the business's own WhatsApp number and watch its templates |
+| Screen type and width | Settings, 1000px (a tab of `settings.SettingsForm`) |
+| Layout | Inside `settings.SettingsForm` on `layouts.AdminLayout` |
+| Route | None: tab `channels` |
+
+### 2. Elements
+
+| Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
+|---|---|---|---|---|---|
+| `card_wa` | `Card` with `CardContentContainer` | Keeps everything about “WhatsApp” together as one subject | — | — | — |
+| `li_number` | `ListItem` | The connected number and its state | — | — | — |
+| `txt_cost` | `Text` | Who pays Meta, and the payment method reminder | body-medium | — | — |
+| `btn_connect` | `Button` (filled) | Filled: “Connect number” is the main action while not connected | — | — | `whatsapp.connect.button.tooltip` |
+| `btn_test` | `Button` (outlined) | Outlined: “Send test” ranks below the main action | — | — | `whatsapp.test.button.tooltip` |
+| `btn_disconnect` | `Button` (text) | Text button: “Disconnect” is a side action, kept quiet (destructive) | — | — | `whatsapp.disconnect.button.tooltip` |
+| `grid_templates` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `btn_resubmit` | `Button` (text) | On a rejected or paused template; Owner and Manager | — | — | `whatsapp.resubmit.tooltip` |
+| `dlg_confirm` | `Dialog` | Confirms disconnecting | — | — | — |
+
+### 3. Data
+
+| Element | Table | Column |
+|---|---|---|
+| state | `channel_status` | `channel`, `status`, `detail`, `last_checked_at` |
+| templates | `whatsapp_templates` | `template_key`, `language`, `status`, `status_reason` |
+
+### 4. Actions
+
+| Action | Event handler | Server function | Result |
+|---|---|---|---|
+| Page load | `form_show` | `get_whatsapp_settings` | State and templates |
+| Connect | `btn_connect_click` | `start_whatsapp_connect`, then `connect_whatsapp` | Meta's sign-up opens; connected |
+| Test | `btn_test_click` | `send_whatsapp_test` | Sent |
+| Disconnect | `btn_disconnect_click` | `disconnect_whatsapp` | Disconnected after confirmation |
+| Send again | `btn_resubmit_click` | `resubmit_template` | Submitted |
+
+### 5. Empty State
+
+| Part | Content |
+|---|---|
+| Icon | `mi:chat` |
+| Heading | `whatsapp.empty.heading` |
+| Body text | `whatsapp.empty.body` |
+| Primary action | `btn_connect` |
+
+### 6. Access
+
+| Role | Scope |
+|---|---|
+| Owner | all |
+| Manager | none |
+| Admin | none |
+| Staff | none |
+| Customer | none |
+| SignedOut | none |
+
+### 7. Text
+
+| Phrase key | English text |
+|---|---|
+| `whatsapp.title` | WhatsApp |
+| `channel.state.unconfigured` | Not set up |
+| `channel.state.connected` | Connected |
+| `channel.state.disconnected` | Disconnected |
+| `whatsapp.cost.body` | Meta bills you directly. Add a payment method to your WhatsApp Business account. |
+| `whatsapp.connect.button.tooltip` | Sign in with Meta to connect your number. |
+| `whatsapp.connect.button` | Connect number |
+| `whatsapp.test.button.tooltip` | Send a test message to you. |
+| `whatsapp.test.button` | Send test |
+| `whatsapp.disconnect.button.tooltip` | Stop using this number. |
+| `whatsapp.disconnect.button` | Disconnect |
+| `whatsapp.grid.template.column` | Message |
+| `whatsapp.grid.language.column` | Language |
+| `whatsapp.grid.status.column` | Status |
+| `whatsapp.resubmit.tooltip` | Send it to Meta again. |
+| `whatsapp.resubmit.button` | Send again |
+| `whatsapp.empty.heading` | No number connected |
+| `whatsapp.empty.body` | Connect your own number to take enquiries. |
+| `whatsapp.failed.error` | Could not connect. Try again. |
+| `whatsapp.disconnect.body` | Disconnect this number? No more messages are sent. |
+| `whatsapp.sent.message` | Test sent. |
+| `help.process.whatsapp` | Connect WhatsApp |
+
+### 8. Help Videos
+
+| Process | Help video |
+|---|---|
+| `help.process.whatsapp` | `settings_whatsapp` |
+
+### 9. User Flows
+
+| Flow | Part this form plays |
+|---|---|
+| UF-02 | The wizard's channels step |
+| UF-04 | The Channels tab |

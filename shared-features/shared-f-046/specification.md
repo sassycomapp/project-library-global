@@ -1,6 +1,6 @@
 ---
 title: "shared-f-046-specification"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-d7a1f695"
 ---
 # shared-f-046 — Specification
@@ -57,6 +57,7 @@ Rule numbers are those of `scope.md`.
 | `disconnect_whatsapp` | Owner | — | Channel status | — |
 | `send_whatsapp_test` | Owner | — | Sent | `not_connected` |
 | `resubmit_template` | Owner, Manager | Template | Template | `not_connected` |
+| `get_whatsapp_settings` | Owner | — | Availability, number, state and templates | `not_allowed` |
 
 Server-only: `send_whatsapp`; the management endpoint actions `whatsapp_event` and `connect_whatsapp_code`; the instance requests `whatsapp_connect` and `whatsapp_disconnect` (f-012).
 

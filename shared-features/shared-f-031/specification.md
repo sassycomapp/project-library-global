@@ -13,7 +13,7 @@ Rule numbers are those of `scope.md`. Times are stored in UTC and computed in th
 
 1. Services → each service sets its duration, price, practitioners, meeting types, buffers, travel time, required room or equipment, group flag, payment option and cancellation terms, intake form, minimum notice (`min_notice_hours`, default 2) and booking window (`max_days_ahead`, default 90). Its images come from the media library (f-029); its video address shows through f-029's component. The `service_description` assist (f-022) writes the description. `save_service` also runs every check a product feature registers with `register_service_check(fn)`; `fn(service)` returns the fields it refuses, and the save is refused `invalid` with them.
 2. Settings → Hours sets the business's opening hours (`availability_rules` with no practitioner) and closures; each practitioner's weekly hours and exceptions are set by the Owner or Manager, or by the practitioner for their own.
-3. A practitioner is a user with `is_practitioner` (f-001), with photo, specialisations and `meeting_link`.
+3. A practitioner is a user with `is_practitioner` (f-001), with photo, specialisations and `meeting_link`. The Owner or a Manager sets `is_practitioner` on the Users screen; each person edits their own photo, specialisations and `meeting_link` on their account (`save_practitioner`). Photo and specialisations are optional, since a team member's photo on a public page is their personal data; the public booking page shows the name, and the photo and specialisations when given.
 
 ### 1.2 Free times
 
@@ -119,6 +119,12 @@ A booking message that waits for approval expires at the booking's start or canc
 | `create_recurring_series`, `cancel_recurring_series` | Customer for their own; team members | Booking, pattern, end | Series, clashes | `invalid` |
 | `connect_calendar`, `disconnect_calendar` | The team member | — | Google's sign-in address; — | `oauth_failed` |
 | `open_group_sessions` | Anyone | Service | Sessions with places left | — |
+| `list_services` | Team members | — | Services, intake forms and practitioners | `not_allowed` |
+| `get_availability` | Owner, Manager; Admin and Staff their own | Practitioner, or none for opening hours | Weekly rows and dated exceptions | `not_allowed` |
+| `get_booking` | Team members; Staff their own | `booking_id` | The booking and its series | `not_allowed`, `not_found` |
+| `save_practitioner` | Owner, Manager for `is_practitioner`; each team member for their own photo, specialisations and `meeting_link` | `user_id`, fields | — | `not_allowed`, `invalid` |
+| `get_booking_page` | Anyone | Practitioner, optional | Active services, practitioners, intake fields, time zone | `not_found`, `rate_limited` |
+| `get_calendar_connection` | Team members, own | — | `connected` | `not_allowed` |
 
 Server-only: `on_booking_paid` (f-032), `register_booking_price_rule`, `register_service_check`, the tasks `release_expired_holds` (every 5 minutes), `send_booking_reminders` (every 15 minutes), `renew_calendar_watches` (daily), the Google watch endpoint, and the management action `connect_calendar_code`.
 

@@ -1,7 +1,7 @@
 ---
 title: "spec-ui-standards"
 doc-id: "mb-8d841a9d"
-updated: "2026-12-26"
+updated: "2026-12-27"
 ---
 # Mybizz — UI Standards
 
@@ -122,6 +122,8 @@ Why: HTML templates are the format Anvil's own agent rules prefer, they are read
    | Card in a grid | 320px | Embedded |
    | Modal form | 480px | Dialog |
    | Modal detail | 640px | Dialog |
+
+   The theme's layout roles give these widths: `width-` followed by `sign-in`, `list`, `dashboard`, `editor`, `public`, `settings`, `onboarding`, `grid-card`, `modal-form` or `modal-detail`, set on the screen's outermost `ColumnPanel`.
 
 ## 8. Controls and Text Styles
 

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-017-schema"
-updated: "2026-12-24"
+updated: "2026-12-27"
 doc-id: "mb-a1afd8bb"
 ---
 # shared-f-017 — Schema
@@ -63,7 +63,7 @@ Quote lines.
 | Column | Type | Notes |
 |---|---|---|
 | `quote_id` | link → quotes | |
-| `service_id` | link → services | Optional |
+| `service_key` | string | The service's key, with no link (`adr-common-and-trade-modules` decision 2). Optional |
 | `item_type` | string | `service` / `physical` / `digital`; copied to the invoice line when the quote is accepted |
 | `description` | string | |
 | `quantity` | number | |

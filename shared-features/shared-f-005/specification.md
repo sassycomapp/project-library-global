@@ -1,6 +1,6 @@
 ---
 title: "shared-f-005-specification"
-updated: "2026-12-24"
+updated: "2026-12-27"
 doc-id: "mb-80220979"
 ---
 # shared-f-005 — Specification
@@ -98,6 +98,7 @@ The order of the table is the order on the dashboard. ✔: the product has the c
 | `export_view` | Owner, Manager | `view`, `start`, `end`, `format` (`pdf` / `csv`) | A file | `not_allowed`, `unknown_view` |
 | `schedule_report` | Owner, Manager | `view`, `frequency` (`daily` / `weekly` / `monthly`) | — | `not_allowed`, `unknown_view` |
 | `cancel_report` | Owner, Manager | `schedule` | — | `not_allowed`, `not_yours` |
+| `list_reports` | Owner, Manager | — | The caller's scheduled reports | `not_allowed` |
 
 Server-only functions:
 

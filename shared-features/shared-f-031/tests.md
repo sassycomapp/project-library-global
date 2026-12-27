@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-tests"
-updated: "2026-12-25"
+updated: "2026-12-27"
 doc-id: "mb-bdac7e50"
 ---
 # shared-f-031 — Acceptance tests
@@ -47,3 +47,5 @@ Shared by every product that uses f-031. Rule numbers are those of `scope.md`; g
 | f-031-AT-36 | A confirmed appointment | Repeat it with an end date 13 months ahead | Refused `invalid` | 14 | BR |
 | f-031-AT-37 | A visitor not signed in, typing the email of a customer with a package or membership | Book a covered service | No package or membership option; a booking asking for one is refused | 15 | SC |
 | f-031-AT-38 | A connected team member with a private event in the main calendar | Inspect the granted scopes and the requests to Google | Only `calendar.freebusy` and `calendar.app.created`; no details of the private event are read | 11 | SC |
+| f-031-AT-39 | A Manager, and a Staff member who takes no bookings | The Manager marks the Staff member as taking bookings | The booking page offers them by name, with no photo or specialisations until they add them; the same call by an Admin or Staff is refused `not_allowed` | 2 | SC |
+| f-031-AT-40 | A practitioner signed in | Saves their own photo, specialisations and video link, then tries the same for a colleague | Their own are saved and show on the booking page; the colleague's are refused `not_allowed` for every role | 2 | SC |

@@ -44,7 +44,7 @@ The sign-in, set-password and second-factor screens are the application's own, s
 
 ### 1.4 Signing in
 
-1. The user enters email and password, then the second factor.
+1. The user enters email and password, then the second factor. The form calls `sign_in`, which makes the check of step 2, calls `anvil.users.login_with_email` on the server and keeps the sign-in time of 1.5 step 2; a session that did not come through `sign_in` or `set_password` holds no sign-in time and is refused by every server function, so calling the Users service directly from a browser gains nothing.
 2. Before the attempt, the server checks `rate_limits` (f-009) for `signin:{email}`. A locked address is refused with the same message as a wrong password, so the message never reveals whether the address exists.
 3. A failed attempt adds one to the counter and writes `login_failed`. The fifth failure within 15 minutes sets `reset_time` 15 minutes ahead, writes `login_locked` and emails the user (rule 13).
 4. A success clears the counter and writes `login`. A team member lands on the product's home screen (the Dashboard, or the action queue of f-049 where the product makes it the home screen); a Customer lands in the customer portal (f-025).
@@ -79,7 +79,7 @@ The sign-in, set-password and second-factor screens are the application's own, s
 ### 1.9 Changing the sign-in email
 
 1. `request_email_change(new_email)` needs a fresh second factor (1.5 step 3). It refuses an address held by another user (`email_taken`) and, for a Customer, an address held by another contact (`email_taken`). It stores `pending_email`, the SHA-256 hash of a 32-byte token and its expiry 24 hours later, and sends the link to the new address through f-018 `send_email` with `kind` `system`.
-2. A GET of the link shows a Confirm page; the POST `confirm_email_change(token)` checks the token is valid, unexpired and unused, then in one transaction sets `users.email` to `pending_email` with `confirmed_email` true, changes the linked contact's email for a Customer (f-016), clears the token, writes the audit row (rule 20) and ends every other session of the user; where the confirming session is the user's own, it takes a new sign-in time.
+2. A GET of the link, `/_/api/account/confirm-email`, is answered by the endpoint with a plain Confirm page; the POST `confirm_email_change(token)` checks the token is valid, unexpired and unused, then in one transaction sets `users.email` to `pending_email` with `confirmed_email` true, changes the linked contact's email for a Customer (f-016), clears the token, writes the audit row (rule 20) and ends every other session of the user; where the confirming session is the user's own, it takes a new sign-in time.
 3. A notice goes to the old address with the time of the change and what to do if the user did not make it: contact the business, or Mybizz for an Owner.
 4. Owners and Managers have no function that changes another user's sign-in email.
 
@@ -99,6 +99,8 @@ The sign-in, set-password and second-factor screens are the application's own, s
 | `request_email_change` | Any signed-in user, own account, fresh second factor | `new_email` | — | `fresh_second_factor_needed`, `email_taken`, `invalid_value` |
 | `confirm_email_change` | Anyone with the link | `token` | — | `not_found`, `expired`, `used`, `email_taken` |
 | `list_audit` | Owner | filters: dates, user, action, object | Audit rows still in the instance | `not_allowed` |
+| `sign_in` | Anyone | Email, password, second factor | The landing page, or the reason refused | `signin_failed`, `mfa_required`, `rate_limited` |
+| `list_team_members` | Team members | — | `id`, `full_name`, `is_practitioner` | `not_allowed` |
 
 Server-only functions, not callable from the browser:
 

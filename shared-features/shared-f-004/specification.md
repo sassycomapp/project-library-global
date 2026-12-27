@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-specification"
-updated: "2026-12-24"
+updated: "2026-12-27"
 doc-id: "mb-ccb8c043"
 ---
 # shared-f-004 — Specification
@@ -79,6 +79,7 @@ The order of the table is the order of the tabs. ✔: the product has the tab.
 | `upload_logo` | Owner, Manager | `which` (`logo` / `business_logo`), file | — | `not_allowed`, `file_type`, `file_too_large`, `demo_read_only` |
 | `get_feature_switches` | Owner | — | The switches of 1.4 | `not_allowed` |
 | `set_feature_switch` | Owner | `switch`, `on` | — | `not_allowed`, `unknown_switch`, `demo_read_only` |
+| `get_public_header` | Anyone | — | `business_name`, `logo`, `business_logo`, `contact_email`, `phone`, `address` | — |
 
 Server-only functions:
 

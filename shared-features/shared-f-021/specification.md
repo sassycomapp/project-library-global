@@ -54,6 +54,7 @@ f-021 registers with f-009: `tasks` linked to the contact (`delete`) and `automa
 | `list_tasks`, `save_task`, `complete_task`, `reopen_task`, `delete_task` | Owner, Manager, Admin; Staff own | Task fields | Tasks | `not_allowed` |
 | `list_rules`, `save_rule`, `switch_rule`, `delete_rule` | Owner, Manager | Rule fields | Rules | `not_allowed`, `unknown_event` |
 | `list_runs` | Owner, Manager | `rule_id`, dates | Runs | `not_allowed` |
+| `save_follow_up_settings` | Owner, Manager | Delay, attempts | Settings | `not_allowed`, `invalid_setting` |
 
 Server-only:
 

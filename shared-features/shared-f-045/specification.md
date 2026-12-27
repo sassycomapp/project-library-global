@@ -1,6 +1,6 @@
 ---
 title: "shared-f-045-specification"
-updated: "2026-12-25"
+updated: "2026-12-27"
 doc-id: "mb-1243d8c8"
 ---
 # shared-f-045 — Specification
@@ -42,6 +42,7 @@ Rule numbers are those of `scope.md`.
 |---|---|---|---|---|
 | `save_voice_settings` | Owner, Manager | Settings | Settings | `invalid_voice` |
 | `play_voice_sample` | Owner, Manager | Voice | Audio | `capped` |
+| `get_voice_settings` | Owner, Manager | — | Settings and the voices of the business language | `not_allowed` |
 
 HTTP endpoints, public: `/_/api/webchat/voice`, `/_/api/webchat/speak`.
 

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-044-specification"
-updated: "2026-12-23"
+updated: "2026-12-27"
 doc-id: "mb-7c74a872"
 ---
 # shared-f-044 — Specification
@@ -13,7 +13,7 @@ Rule numbers are those of `scope.md`.
 
 1. Settings → Webchat (Owner, Manager) holds the `config` keys `webchat_enabled`, `webchat_position` (`right` / `left`), `webchat_greeting` (business language, at most 200 characters) and `webchat_anonymous_days` (f-004), and shows the code line of f-020 with the domains in `allowed_origins`.
 2. `/_/api/embed.js` (f-020) reads `webchat_enabled` and the palette (f-010) with its configuration; when on, it adds a bubble in the chosen corner that opens an iframe of `/_/embed/chat`. f-044 registers `/_/embed/chat` as an embed path (`spec-client-instance-hosting` section 3), so its `frame-ancestors` lists `allowed_origins` instead of `'self'`.
-3. `/_/embed/chat` is a small HTML page with its own script, served by an HTTP endpoint. On opening it shows:
+3. `/_/embed/chat` is a small HTML page with its own script, served by an HTTP endpoint and not an Anvil form, so that nothing is stored in the browser before the first message (f-044-AT-06). On opening it shows:
    - the AI line (rule 2) and the client's greeting, in the window language (rule 3);
    - "See our Privacy Policy", linked to the published Privacy Policy (f-026), while one is published;
    - the conversation so far when the browser holds a session key.
@@ -47,6 +47,7 @@ Rule numbers are those of `scope.md`.
 |---|---|---|---|---|
 | `save_webchat_settings` | Owner, Manager | Settings | Settings | `invalid_setting` |
 | `reply_in_chat` | Team members | Session, text | Message | `session_closed` |
+| `get_webchat_settings` | Owner, Manager | — | Settings and the domains | `not_allowed` |
 
 HTTP endpoints, public: `/_/embed/chat`, `/_/api/webchat/start`, `/_/api/webchat/send`, `/_/api/webchat/poll`, `/_/api/webchat/details`. Server-only: the task `purge_anonymous_chats`.
 

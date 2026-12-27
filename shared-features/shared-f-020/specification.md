@@ -1,6 +1,6 @@
 ---
 title: "shared-f-020-specification"
-updated: "2026-12-24"
+updated: "2026-12-27"
 doc-id: "mb-5318a13f"
 ---
 # shared-f-020 — Specification
@@ -12,7 +12,7 @@ Rule numbers are those of `scope.md`.
 ### 1.1 The line of code (f-020.1)
 
 1. `/_/api/embed.js` is one small script per instance; the client's line of code is `<script src="https://{instance address}/_/api/embed.js" async></script>`. The script adds the enquiry form where the client places an element with the id `mybizz-form`, and the chat bubble of f-044 when it is on.
-2. The form is an iframe of the instance's page `/_/embed/form`. f-020 registers `/_/embed/form` as an embed path (`spec-client-instance-hosting`), so its `frame-ancestors` lists the domains in `config.allowed_origins` (f-004) instead of `'self'`; any other website cannot show the form.
+2. The form is an iframe of the instance's page `/_/embed/form`, a small HTML page served by an HTTP endpoint and not an Anvil form, so that it loads fast inside another website and needs no Anvil session; it posts to the same address, which calls `submit_enquiry`. f-020 registers `/_/embed/form` as an embed path (`spec-client-instance-hosting`), so its `frame-ancestors` lists the domains in `config.allowed_origins` (f-004) instead of `'self'`; any other website cannot show the form.
 3. `get_website_code()` returns the line for the wizard (f-003 `website_code`) and Settings → Channels.
 
 ### 1.2 Submitting
@@ -46,6 +46,8 @@ The contact, lead and message are registered by f-016 and f-048. The rate-limit 
 | `get_website_code` | Owner | — | The line of code | `not_allowed` |
 | `list_captures`, `get_capture`, `get_capture_figures` | Owner, Manager | Filters / id, dates | Forms and figures | `not_allowed` |
 | `save_capture`, `delete_capture` | Owner, Manager | Form fields | The form | `not_allowed`, `file_too_large` |
+| `get_channel_settings` | Owner | — | Allowed domains and each channel state | `not_allowed` |
+| `save_allowed_origins` | Owner | Domains | Settings | `not_allowed`, `invalid_setting` |
 
 Server-only: `/_/api/embed.js` and `/_/embed/form` (HTTP endpoints).
 

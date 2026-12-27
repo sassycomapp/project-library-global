@@ -1,0 +1,250 @@
+---
+title: "shared-f-005-screens"
+status: draft
+updated: "2026-12-27"
+doc-id: "mb-48bd83c8"
+---
+# shared-f-005 — Screens
+
+The screen requirements of the forms this feature owns. `status: draft` until David approves every form below, then `status: approved`. Only an approved file is built.
+
+## DashboardForm
+
+Cards are only those of the role: Staff see only their own bookings and today's list; alerts are for Owner and Manager. Each card shows the value, the change against the earlier period and a trend. The home screen is the action queue (D4).
+
+### 1. Form
+
+| Item | Value |
+|---|---|
+| Module path | `dashboard.DashboardForm` |
+| Purpose | How the business is doing, with alerts and recent activity |
+| Screen type and width | Dashboard, 1200px |
+| Layout | `layouts.AdminLayout` |
+| Route | `/dashboard` |
+
+### 2. Elements
+
+| Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
+|---|---|---|---|---|---|
+| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `btn_return` | `Button` (text) | Returns to the screen the user came from | — | — | `common.return.button.tooltip` |
+| `bg_period` | `ButtonGroup` (single choice) | One of four periods | — | — | `dashboard.period.tooltip` |
+| `dp_start` | `DatePicker` | “From” is one date, typed or picked from a calendar | — | — | `dashboard.from.tooltip` |
+| `dp_end` | `DatePicker` | “To” is one date, typed or picked from a calendar | — | — | `dashboard.to.tooltip` |
+| `rp_alerts` | `RepeatingPanel` (standard) of `Card` | Each alert with its one action | — | — | — |
+| `btn_act` | `Button` (outlined) | Outlined: “Open” ranks below the main action on an alert | — | — | `dashboard.alert.open.button.tooltip` |
+| `btn_dismiss` | `Button` (text) | Text button: “Dismiss” is a side action, kept quiet | — | — | `dashboard.alert.dismiss.button.tooltip` |
+| `rp_cards` | `RepeatingPanel` (standard) of `Card` in a `FlowPanel` (standard) | Cards that wrap on a narrow screen | — | — | — |
+| `lnk_customer` | `Link` | Opens a named customer's record (rule 11) | — | — | `dashboard.customer.tooltip` |
+| `card_activity` | `Card` with `CardContentContainer` | The activity feed | — | — | — |
+| `rp_activity` | `RepeatingPanel` (standard) of `ListItem` | One line per entry | — | — | — |
+| `btn_more` | `Button` (text) | Text button: “Show more” is a side action, kept quiet | — | — | `dashboard.more.button.tooltip` |
+| `btn_analytics` | `Button` (filled) | Filled: “View analytics” is the main action (Owner and Manager) | — | — | `dashboard.analytics.button.tooltip` |
+
+### 3. Data
+
+| Element | Table | Column |
+|---|---|---|
+| figures | `daily_summary` | `booking_count`, `meetings_attended`, `meetings_no_show`, `new_contacts`, `enquiries_by_channel`, `answered_within`, `followups_sent`, `stage_moves`, `approvals_total`, `approvals_unedited`, `ai_outcomes`, `errors` |
+| alerts | `dashboard_alerts` | `key`, `status`, `count`, `records` |
+| feed | `activity_log` | `description`, `actor`, `created_at` |
+
+### 4. Actions
+
+| Action | Event handler | Server function | Result |
+|---|---|---|---|
+| Page load, period | `form_show`, `bg_period_change`, `dp_start_change`, `dp_end_change` | `get_dashboard`, `get_alerts`, `get_activity_feed` | Cards, alerts, activity |
+| Act on alert | `btn_act_click` | `act_on_alert` | Opens the place to fix it |
+| Dismiss | `btn_dismiss_click` | `dismiss_alert` | Hidden |
+| More activity | `btn_more_click` | `get_activity_feed` | Older entries |
+| Analytics | `btn_analytics_click` | none | `analytics.AnalyticsForm` opens |
+| Return | `btn_return_click` | none | Back to the previous screen |
+
+### 5. Empty State
+
+| Part | Content |
+|---|---|
+| Icon | `mi:insights` |
+| Heading | `dashboard.empty.heading` |
+| Body text | `dashboard.empty.body` |
+| Primary action | `btn_return` |
+
+### 6. Access
+
+| Role | Scope |
+|---|---|
+| Owner | all |
+| Manager | all |
+| Admin | all |
+| Staff | all |
+| Customer | none |
+| SignedOut | none |
+
+### 7. Text
+
+| Phrase key | English text |
+|---|---|
+| `dashboard.title` | Dashboard |
+| `common.return.button.tooltip` | Go back. |
+| `common.return.button` | Return |
+| `dashboard.period.tooltip` | Choose the period. |
+| `period.today` | Today |
+| `period.week` | This week |
+| `period.month` | This month |
+| `period.custom` | Custom |
+| `dashboard.from.tooltip` | Start of your period. |
+| `dashboard.from.label` | From |
+| `dashboard.to.tooltip` | End of your period. |
+| `dashboard.to.label` | To |
+| `dashboard.alert.open.button.tooltip` | Deal with this alert. |
+| `dashboard.alert.open.button` | Open |
+| `dashboard.alert.dismiss.button.tooltip` | Hide until something changes. |
+| `dashboard.alert.dismiss.button` | Dismiss |
+| `card.bookings` | Bookings made |
+| `card.show_rate` | Show rate |
+| `card.new_contacts` | New contacts |
+| `card.enquiries` | Enquiries by channel |
+| `card.response_time` | Answered within 5, 15 and 60 minutes |
+| `card.follow_ups` | Follow-ups sent |
+| `card.stage_moves` | Stage movement |
+| `card.approvals` | Drafts approved without major edit |
+| `card.ai_outcomes` | AI results |
+| `card.errors` | Channel and backup errors |
+| `card.today` | Today's bookings |
+| `dashboard.customer.tooltip` | Open this customer. |
+| `dashboard.activity.title` | Recent activity |
+| `dashboard.more.button.tooltip` | Load older entries. |
+| `dashboard.more.button` | Show more |
+| `dashboard.analytics.button.tooltip` | See the breakdowns. |
+| `dashboard.analytics.button` | View analytics |
+| `dashboard.empty.heading` | No figures yet |
+| `dashboard.empty.body` | Figures appear after your first enquiries and bookings. |
+| `dashboard.range.error` | Choose a start before the end. |
+| `dashboard.change` | {percent} against the period before |
+| `help.process.dashboard` | Read your dashboard |
+
+### 8. Help Videos
+
+| Process | Help video |
+|---|---|
+| `help.process.dashboard` | `dashboard_overview` |
+
+### 9. User Flows
+
+| Flow | Part this form plays |
+|---|---|
+| UF-23 | Cards and alerts |
+
+## AnalyticsForm
+
+Mybizz-FDA takes no payments, so no revenue columns.
+
+### 1. Form
+
+| Item | Value |
+|---|---|
+| Module path | `analytics.AnalyticsForm` |
+| Purpose | Breakdowns by service, person, channel and team activity, with export and reports |
+| Screen type and width | List, 1200px |
+| Layout | `layouts.AdminLayout` |
+| Route | `/analytics` |
+
+### 2. Elements
+
+| Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
+|---|---|---|---|---|---|
+| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `tabs_view` | `Tabs` | Four views of one subject | — | — | — |
+| `dp_start` | `DatePicker` | “From” is one date, typed or picked from a calendar | — | — | `analytics.from.tooltip` |
+| `dp_end` | `DatePicker` | “To” is one date, typed or picked from a calendar | — | — | `analytics.to.tooltip` |
+| `grid_view` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `btn_csv` | `Button` (outlined) | Outlined: “CSV” ranks below the main action | — | — | `analytics.csv.button.tooltip` |
+| `btn_pdf` | `Button` (outlined) | Outlined: “PDF” ranks below the main action | — | — | `analytics.pdf.button.tooltip` |
+| `dd_frequency` | `DropdownMenu` (outlined) | “Email me”: daily, weekly or monthly, picked in one field without taking screen space | — | — | `analytics.frequency.tooltip` |
+| `btn_schedule` | `Button` (filled) | Filled: “Schedule” is the main action | — | — | `analytics.schedule.button.tooltip` |
+| `rp_schedules` | `RepeatingPanel` (standard) of `ListItem` | My scheduled reports | — | — | — |
+| `btn_cancel_report` | `Button` (text) | Text button: “Stop” is a side action, kept quiet | — | — | `analytics.stop.button.tooltip` |
+
+### 3. Data
+
+| Element | Table | Column |
+|---|---|---|
+| rows | `daily_summary` | `date`, `enquiries_by_channel`, `activity_by_user` |
+| service view | `service_performance` | `service_id`, `date`, `booking_count`, `completed_count` |
+| person view | `practitioner_performance` | `practitioner_id`, `date`, `booking_count` |
+| reports | `report_schedules` | `view`, `frequency`, `active`, `last_sent_at` |
+
+### 4. Actions
+
+| Action | Event handler | Server function | Result |
+|---|---|---|---|
+| Page load, view, period | `form_show`, `tabs_view_change`, `dp_start_change`, `dp_end_change` | `get_analytics`, `list_reports` | The view's rows and my reports |
+| Export | `btn_csv_click`, `btn_pdf_click` | `export_view` | A file downloads |
+| Schedule | `btn_schedule_click` | `schedule_report` | Saved |
+| Stop | `btn_cancel_report_click` | `cancel_report` | Stopped |
+
+### 5. Empty State
+
+| Part | Content |
+|---|---|
+| Icon | `mi:bar_chart` |
+| Heading | `analytics.empty.heading` |
+| Body text | `analytics.empty.body` |
+| Primary action | `btn_schedule` |
+
+### 6. Access
+
+| Role | Scope |
+|---|---|
+| Owner | all |
+| Manager | all |
+| Admin | none |
+| Staff | none |
+| Customer | none |
+| SignedOut | none |
+
+### 7. Text
+
+| Phrase key | English text |
+|---|---|
+| `analytics.title` | Analytics |
+| `analytics.view.services` | By service |
+| `analytics.view.people` | By team member |
+| `analytics.view.channels` | By channel |
+| `analytics.view.activity` | Team activity |
+| `analytics.from.tooltip` | Start of the period. |
+| `analytics.from.label` | From |
+| `analytics.to.tooltip` | End of the period. |
+| `analytics.to.label` | To |
+| `analytics.grid.name.column` | Name |
+| `analytics.grid.count.column` | Count |
+| `analytics.grid.rate.column` | Rate |
+| `analytics.csv.button.tooltip` | Download as a spreadsheet file. |
+| `analytics.csv.button` | CSV |
+| `analytics.pdf.button.tooltip` | Download as a PDF. |
+| `analytics.pdf.button` | PDF |
+| `analytics.frequency.tooltip` | How often to email this view. |
+| `analytics.frequency.label` | Email me |
+| `analytics.schedule.button.tooltip` | Email this view to me. |
+| `analytics.schedule.button` | Schedule |
+| `analytics.stop.button.tooltip` | Stop this report. |
+| `analytics.stop.button` | Stop |
+| `analytics.empty.heading` | No figures in this period |
+| `analytics.empty.body` | Choose a longer period. |
+| `analytics.daily` | Daily |
+| `analytics.weekly` | Weekly |
+| `analytics.monthly` | Monthly |
+| `analytics.scheduled.message` | Report scheduled. |
+| `help.process.analytics` | Use analytics |
+
+### 8. Help Videos
+
+| Process | Help video |
+|---|---|
+| `help.process.analytics` | `analytics_overview` |
+
+### 9. User Flows
+
+| Flow | Part this form plays |
+|---|---|
+| UF-23 | Breakdowns and export |

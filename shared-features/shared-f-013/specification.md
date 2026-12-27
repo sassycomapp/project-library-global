@@ -94,6 +94,7 @@ Mgmt counts the days from `payment_failed_at`; Paddle's payment recovery retries
 | `change_plan` | Owner, fresh second factor | `plan`, `move_at` (Enterprise only) | — | `not_allowed`, `fresh_second_factor_needed`, `no_subscription`, `plan_not_offered`, `not_active`, `payment_failed`, `mgmt_unavailable`, `demo_read_only` |
 | `get_portal_link` | Owner | — | A Paddle customer portal link | `not_allowed`, `no_subscription`, `mgmt_unavailable` |
 | `get_referral_kit` | Owner | `platform` | The post text and share link | `not_allowed`, `not_annual` |
+| `get_account_state` | Anyone | — | Whether suspended, the reason and dates the role may see | — |
 
 Registered with f-012: the management action `plan_summary` (writes the row); the instance requests `change_plan` and `portal_link` (answered by `mb-5-mgmt` f-076, which gives `no_subscription`). The suspended pages read f-012 `is_suspended` and `account_state`.
 

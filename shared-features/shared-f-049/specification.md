@@ -69,6 +69,7 @@ Rule numbers are those of `scope.md`.
 | `edit_and_send` | Team members (rule 8) | Message, text | Sent message | `not_allowed`, `send_refused`, `too_long` |
 | `reject` | Team members (rule 8) | Message, reason | — | `reason_required` |
 | `dismiss_item`, `snooze_item` | Team members (rule 8) | Item, note or time | Item | `not_allowed` |
+| `get_front_desk_settings` | Owner, Manager | — | Approval mode, pledge, urgent and follow-up settings | `not_allowed` |
 
 Server-only: `decide`, `raise_item`, `close_items`, the task `escalate_items`. At start-up f-049 calls f-023 `register_briefing_line("flagged", …)` with the open high-priority items the user may see.
 

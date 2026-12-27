@@ -68,6 +68,8 @@ Registered moves:
 2. `start_export` starts a background task that writes every data table as CSV into one zip file in `exports/`, records it in `data_exports`, and emails the Owner when it is ready. `get_export_link` returns a signed download address valid for 24 hours.
 3. `exit_export`, called by Mgmt (f-071), writes the exit contents of rule 11 into `exports/exit-{date}/`, reads back the size of every file written, and returns the manifest; a file missing or of the wrong size makes the call fail.
 
+**The closing page.** While `account_state` is suspended with reason `exit`, the Owner opens `storage.ExitForm`: it says that the account is closing and the data is copied into the business's own storage, warns that the exit export holds the saved keys, which are to be changed once the account is closed, says that the website's images are not included, and offers a fresh export (`start_export`, `get_export_link`) and Help.
+
 ## 2. Server functions
 
 | Function | Roles | Inputs | Result | Errors |
@@ -75,6 +77,7 @@ Registered moves:
 | `list_history` | Owner | `kind`, `start`, `end`, `cursor` | Rows from the bucket | `not_allowed`, `bad_range`, `storage_unavailable` |
 | `start_export` | Owner, fresh second factor (f-001 rule 15) | — | The export's id | `not_allowed`, `fresh_second_factor_needed`, `export_running`, `demo_read_only` |
 | `get_export_link` | Owner | `export` | A signed address valid 24 hours | `not_allowed`, `not_ready`, `expired` |
+| `get_export_status` | Owner | — | The latest export, its state and end time | `not_allowed` |
 
 Called by Mgmt through the management endpoint (f-012): `pre_release_backup`, `restore_from_backup`, `exit_export`, `storage_check`, `backup_status`.
 

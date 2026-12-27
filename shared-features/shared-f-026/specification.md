@@ -1,7 +1,7 @@
 ---
 title: "shared-f-026-specification"
 doc-id: "mb-cb15091a"
-updated: "2026-12-25"
+updated: "2026-12-27"
 ---
 # shared-f-026 — Specification
 
@@ -77,6 +77,7 @@ Rule numbers are those of `scope.md`.
 | `acceptance_box` | Anyone | — | Box text and links, or none | — |
 | `record_cookie_choice` | Anyone | `consent_id`, `choice`, `version` | — | `invalid`, `rate_limited` |
 | `get_pending_acceptance`, `accept_pending` | Customer | — | Versions to accept | — |
+| `get_legal_acknowledgement` | Owner, Manager | — | `legal_ack_accepted_at`, `data_governance_ack_accepted_at` | `not_allowed` |
 
 Server-only: `record_acceptance`, `record_notice` (agreement points and forms), `pending_acceptance` (f-025), `register_standard_policy` (a product feature, at start-up).
 
