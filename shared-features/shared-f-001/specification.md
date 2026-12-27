@@ -1,6 +1,6 @@
 ---
 title: "shared-f-001-specification"
-updated: "2026-12-24"
+updated: "2026-12-27"
 doc-id: "mb-11c348b8"
 ---
 # shared-f-001 — Specification
@@ -47,7 +47,7 @@ The sign-in, set-password and second-factor screens are the application's own, s
 1. The user enters email and password, then the second factor.
 2. Before the attempt, the server checks `rate_limits` (f-009) for `signin:{email}`. A locked address is refused with the same message as a wrong password, so the message never reveals whether the address exists.
 3. A failed attempt adds one to the counter and writes `login_failed`. The fifth failure within 15 minutes sets `reset_time` 15 minutes ahead, writes `login_locked` and emails the user (rule 13).
-4. A success clears the counter and writes `login`. A team member lands on the Dashboard; a Customer lands in the customer portal (f-025).
+4. A success clears the counter and writes `login`. A team member lands on the product's home screen (the Dashboard, or the action queue of f-049 where the product makes it the home screen); a Customer lands in the customer portal (f-025).
 5. For an Owner, the server checks that only FIDO2 factors are enrolled; otherwise every Owner-only function is refused to that Owner, who is shown how to remove the other factor (rule 11).
 
 ### 1.5 Every server call

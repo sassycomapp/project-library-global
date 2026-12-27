@@ -1,6 +1,6 @@
 ---
 title: "shared-f-016-schema"
-updated: "2026-12-24"
+updated: "2026-12-27"
 doc-id: "mb-19da9e40"
 ---
 # shared-f-016 — Schema
@@ -98,12 +98,13 @@ One enquiry of one contact (rule 11).
 | `status` | string | `open` / `archived`; an archived lead leaves the pipeline view |
 | `captured_at` | datetime | |
 | `stage` | string | `new_enquiry` / `responded` / `meeting_booked` / `proposal_quote` / `won` / `lost_not_fit` / `stalled` |
-| `service_id` | link → services | Service of interest |
+| `service_key` | string | Service of interest: the service's `service_id` value (f-031), held as text with no link |
 | `urgency` | string | `normal` / `urgent` |
 | `summary` | string | One sentence |
 | `assigned_to_id` | link → users | |
 | `next_action` | string | |
-| `next_action_at` | datetime | |
+| `next_action_at` | datetime | The team's next action |
+| `followup_due_at` | datetime | When the next follow-up is due (f-021.1); empty when none |
 | `followup_count` | number | |
 | `value` | number | Expected sale value in the system currency (f-017) |
 | `expected_close_date` | date | (f-017) |

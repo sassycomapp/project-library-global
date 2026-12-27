@@ -1,6 +1,6 @@
 ---
 title: "shared-f-044-scope"
-updated: "2026-12-23"
+updated: "2026-12-27"
 doc-id: "mb-1e1253d5"
 ---
 # shared-f-044 — Scope
@@ -17,11 +17,11 @@ A chat bubble on the client's own website, answered by the front desk AI from th
 
 ## Rules
 
-1. The bubble is added by the one line of code of f-020 (`/_/api/embed.js`) when the webchat is switched on. The chat window is a page of the instance shown in a frame, and only the website domains the client lists (`allowed_origins`, f-004) may show it.
+1. The bubble is added by the one line of code of f-020 (`/_/api/embed.js`) when the webchat is switched on and the client has published a Privacy Policy (f-026). The chat window is a page of the instance shown in a frame, and only the website domains the client lists (`allowed_origins`, f-004) may show it.
 2. Every chat opens with a line telling the visitor that the visitor is talking to the business's AI assistant, and with "See our Privacy Policy" while the client's Privacy Policy is published (f-026).
 3. The chat window's own texts are in the visitor's browser language when it is one of the five languages, otherwise in the business language; the AI answers in the visitor's language (f-048).
 4. A conversation is kept by a random session key held in the visitor's browser from the first message sent; the instance stores only a hash of the key. A visitor who returns within 30 days sees the conversation and its replies.
-5. Every message the visitor sends is an inbound message of f-048, answered from the knowledge pack of f-043, under the approval mode of f-049. A reply the approval mode allows is shown at once; otherwise the chat shows "A team member will reply shortly", and the approved reply is shown in the chat and also sent by email or SMS to the details the visitor left.
+5. Every message the visitor sends is an inbound message of f-048, answered from the knowledge pack of f-043, under the approval mode of f-049. A reply the approval mode allows is shown at once; otherwise the chat shows "A team member will reply shortly", and the approved reply is shown in the chat and also sent by email or SMS to the details the visitor left. A visitor who sends an opt-out word (f-048 rule 3) sees the opt-out confirmation in the chat; no confirmation email is sent.
 6. The chat asks for a name and an email address or phone number once the first answer is given, and again before a reply waits for approval. The details create or match the contact and the lead (f-016, source `webchat`). They are used to answer the enquiry only; leaving them never gives marketing consent.
 7. A team member can reply in the chat from the inbox. Once a team member has replied, nothing in that conversation is sent without a team member's approval.
 8. Spam and abuse: limits per hashed network address and per conversation, and the same quiet answer for refused messages as for accepted ones.

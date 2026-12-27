@@ -1,6 +1,6 @@
 ---
 title: "shared-f-049-specification"
-updated: "2026-12-24"
+updated: "2026-12-27"
 doc-id: "mb-e1b2a8b4"
 ---
 # shared-f-049 — Specification
@@ -27,7 +27,7 @@ Rule numbers are those of `scope.md`.
 ### 1.2 The approval screen
 
 1. Shows the enquiry with its thread, channel, contact, classification, summary and urgency; the draft with its review reasons and the claims that failed f-043's check highlighted; Insert saved reply (f-043); Redraft (f-048 `redraft`).
-2. `approve(message)` marks the draft `approved` with `approved_by_id` and `approved_at`, hands it to f-048 `send_reply`, and closes the item. For a reply to an `unanswered_question` (f-048), the screen then offers Save to FAQs (f-043).
+2. `approve(message)` marks the draft `approved` with `approved_by_id` and `approved_at`, hands it to f-048 `send_reply`, and closes the item. For a reply to an `unanswered_question` (f-048), the screen then offers Save to FAQs (f-043). `approve`, `edit_and_send` and `reject` act on a draft inside one transaction and only while its status is `draft`; a second caller is told that the reply is already handled, so one reply is sent once. The send is claimed inside that transaction and made after it commits; an unknown outcome raises an item, and the system never sends the reply again. A refused or failed send leaves the queue item open with the reason.
 3. `edit_and_send(message, text)` writes a new outbound message with `replaces_id` and `actor` `user`, marks the draft `superseded`, and sends the new message as in step 2.
 4. `reject(message, reason)` marks the draft `rejected` with the reason; the item stays open, with no draft, until a team member writes a reply or dismisses it.
 5. Each approval adds to f-005's `approvals_total`; it adds to `approvals_unedited` when sent unedited or with an edit that keeps a similarity ratio of 0.9 or more to the draft (Python `difflib.SequenceMatcher`).
@@ -55,9 +55,9 @@ Rule numbers are those of `scope.md`.
 | `backup_failed` | high | f-008 |
 
 4. The queue (`ActionQueueForm`; Mybizz-FDA's home screen, a dashboard tile elsewhere) lists open items by priority, then age, with Approve, Edit and send, Reject, Dismiss (with an optional note) and Snooze (1 hour, tomorrow morning or a chosen time). A snoozed item returns at `snoozed_until`.
-5. The hourly task `escalate_items` raises `approve_reply` items open for more than 24 hours to high priority and emails every Owner once per item (f-018 system email).
+5. The hourly task `escalate_items` raises `approve_reply` items open for more than 24 hours to high priority and emails every Owner once per item (f-018 system email). Every time a reply waits for approval, a notice email (f-018 system email) goes at once to the person assigned, else `front_desk_assignee`, else every Owner. It is never delayed or bundled, holds only a link, with no enquiry text or customer detail; the notice of an urgent enquiry counts as it.
 6. `urgent_enquiry` notifies the lead's assignee, else `front_desk_assignee` (f-004), and every Owner, by the queue badge and by email.
-7. Visibility (rule 8): Owners and Managers see every item; Admin and Staff see `approve_reply`, `urgent_enquiry` and `new_question` items assigned to them or to no one.
+7. Visibility (rule 8): Owners and Managers see every item; Admin and Staff see `approve_reply`, `urgent_enquiry` and `new_question` items assigned to them or to no one, and `booking_changed` items assigned to them.
 
 ## 2. Server functions
 

@@ -1,7 +1,7 @@
 ---
 title: "shared-f-003-specification"
 doc-id: "mb-edfcb7ed"
-updated: "2026-12-26"
+updated: "2026-12-27"
 ---
 # shared-f-003 — Specification
 
@@ -12,7 +12,7 @@ Rule numbers are those of `scope.md`.
 ### 1.1 Registration (f-003.1)
 
 1. The visitor opens the registration page of one product, served by Mgmt at `mybizz.live/register/{product}`; a referral link (f-013) opens it with the referral code filled in. The page first asks `get_registration_page` whether registration is open to this visitor (1.6); when not, it shows the closed page and no form.
-2. The visitor enters the fields of rule 1 and accepts Mybizz's Terms of Service and Privacy Policy. `register_start` checks rule 2, writes a `registrations` row with `state` `email_sent`, and emails the confirmation link.
+2. The visitor enters the fields of rule 1 and accepts Mybizz's Terms of Service, Privacy Policy, Acceptable Use Policy and Data Processing Agreement, each named and linked. `register_start` checks rule 2, writes a `registrations` row with `state` `email_sent`, and emails the confirmation link.
 3. The link calls `register_confirm_email`; the row moves to `email_confirmed` and the page shows the Cloudflare guide (rule 4).
 4. The client chooses "I have sent the invitation". `register_check_cloudflare` asks Cloudflare's API for the pending invitation to Mybizz's Cloudflare user whose sender (`invited_by`) is the Owner's email, accepts it, keeps the account's id on the row, and looks in that account for the zone of the client's domain where one is needed, with `find_zone` (`mb-5-mgmt` f-071). When all is found, the row moves to `cloudflare_ready`; otherwise the page says what is missing, and a later check looks again in the accepted account.
 5. The page calls `register_checkout`, which checks 1.6 once more, and opens Paddle's checkout, in the environment and with the client-side token and price ids that `paddle_checkout_settings()` returns (`mb-5-mgmt` f-076, specification 1.8), with the plan, assisted setup (where the product sells it) and referral code, and the registration id in Paddle's `custom_data` (f-013).

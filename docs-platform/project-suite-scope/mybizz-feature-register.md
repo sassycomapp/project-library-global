@@ -1,6 +1,6 @@
 ---
 title: "mybizz-feature-register"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-f48ee3f7"
 
 ---
@@ -27,7 +27,7 @@ Folders in `C:\dev\project-library-global\shared-features\`.
 | f-001     | Accounts, roles and sign-in: five roles, two-factor authentication for every account holder, audit trail | `shared-f-001` | ✔        | ✔         | ✔       | ✔         | A         |
 | f-002     | The Vault: encrypted store for the client's keys                                                         | `shared-f-002` | ✔        | ✔         | ✔       | ✔         | A         |
 | f-003     | Registration, onboarding and setup wizard                                                                | `shared-f-003` |          |           |         |           |           |
-| f-003.1   | Self-registration with the client reference number                                                       | `shared-f-003` | ✔        | ✔         | ✔       | ✔         |           |
+| f-003.1   | Self-registration with the client reference number                                                       | `shared-f-003` | ✔        | ✔         | ✔       | ✔         | ✔         |
 | f-003.2   | Guided setup wizard, resumable, with a help video on every step                                          | `shared-f-003` | ✔        | ✔         | ✔       | ✔         |           |
 | f-003.3   | Setup wizard steps for brand palette, domain and payment gateway                                         | `shared-f-003` |          | ✔         | ✔       | ✔         |           |
 | f-004     | Settings hub and business profile                                                                        | `shared-f-004` | ✔        | ✔         | ✔       | ✔         |           |

@@ -1,11 +1,11 @@
 ---
 title: "shared-f-021-schema"
-updated: "2026-12-18"
+updated: "2026-12-27"
 doc-id: "mb-2f6d2f4f"
 ---
 # shared-f-021 — Schema
 
-The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md). Follow-up (f-021.1) owns no table: it uses `leads.next_action_at` and `followup_count` (f-016).
+The tables this feature owns. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md). Follow-up (f-021.1) owns no table: it uses `leads.followup_due_at` and `followup_count` (f-016).
 
 ## f-021.2
 

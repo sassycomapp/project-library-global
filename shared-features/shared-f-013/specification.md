@@ -1,6 +1,6 @@
 ---
 title: "shared-f-013-specification"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-bc4cc414"
 ---
 # shared-f-013 — Specification
@@ -43,7 +43,7 @@ After every change, Mgmt writes the `plan_summary` row through the management en
 
 ### 1.4 Changing the plan
 
-1. The Owner picks the new plan on the tab; `change_plan` checks the fresh second factor and sends the instance request `change_plan` to Mgmt (f-012).
+1. The Owner picks the new plan on the tab; `change_plan` checks the fresh second factor and sends the instance request `change_plan` to Mgmt (f-012). Where the product has no other plan, the tab shows no button and `change_plan` answers `plan_not_offered`.
 2. Monthly to annual, and to Enterprise (except Enterprise annual to Enterprise monthly): Mgmt changes the Paddle subscription's price at once, Paddle crediting the unused part of the paid period (`proration_billing_mode` `prorated_immediately`); the Enterprise move follows at a time the Owner chooses on the tab.
 3. Every other change, such as annual to monthly or away from Enterprise: Paddle has no scheduled price change (its `scheduled_change` covers only pause, cancel and resume), so Mgmt keeps the request and changes the subscription's price itself when the paid period ends, before Paddle bills the renewal.
 4. The tab shows the change as requested (`requested_change`) until Paddle's `subscription.updated` reaches Mgmt and Mgmt writes the new `plan_summary`.

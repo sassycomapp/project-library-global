@@ -1,6 +1,6 @@
 ---
 title: "shared-f-020-scope"
-updated: "2026-12-18"
+updated: "2026-12-27"
 doc-id: "mb-ed1ee803"
 ---
 # shared-f-020 — Scope
@@ -28,7 +28,7 @@ Rules 1 to 4 and 12 to 14 apply to both parts.
 ### f-020.1 Enquiry form
 
 5. The form asks for a name, an email address or a telephone number (at least one), and a message of up to 1,000 characters.
-6. The client places the form on its own website by pasting one line of code once, given in the setup wizard (f-003) and in Settings → Channels (f-004). The form works only on the website domains the client lists there.
+6. The client places the form on its own website by pasting one line of code once, given in the setup wizard (f-003) and in Settings → Channels (f-004). The form works only on the website domains the client lists there, and it is off until the client has published a Privacy Policy (f-026).
 7. Each enquiry also reaches the front desk (f-048) as a web form message.
 
 ### f-020.2 Lead capture forms

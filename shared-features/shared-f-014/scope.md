@@ -1,6 +1,6 @@
 ---
 title: "shared-f-014-scope"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-bf32bb9d"
 ---
 # shared-f-014 — Scope
@@ -37,8 +37,8 @@ A prospect sees the real product working before paying, with no free trial and n
 
 ### f-014.2 Trial on Mybizz's own front desk
 
-11. Mybizz runs its own Mybizz-FDA instance as the front desk of `mybizz.live`: a normal client instance, `mybizz.fda.mybizz.live`, paid by Mybizz and never in demo mode. A prospect tries Mybizz-FDA by sending an enquiry through the web form or webchat on `mybizz.live` and receiving the reply, under every hard rule of Mybizz-FDA.
-12. The enquiries are Mybizz's own records, with Mybizz as controller, under the privacy policy of `mybizz.live`.
+11. Mybizz runs its own Mybizz-FDA instance as the front desk of `mybizz.live`: a normal client instance, `mybizz.fda.mybizz.live`, made as an `own` client (`mb-5-mgmt` f-070), with no registration and no payment, and never in demo mode. A prospect tries Mybizz-FDA by sending an enquiry through the web form or webchat on `mybizz.live` and receiving the reply, under every hard rule of Mybizz-FDA.
+12. The enquiries are Mybizz's own records, with Mybizz as controller, under the privacy policy of `mybizz.live`; the instance publishes that policy as its own Privacy Policy (f-026), so the links beside its web form and webchat open it.
 
 ## Limits
 

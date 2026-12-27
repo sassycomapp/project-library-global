@@ -1,6 +1,6 @@
 ---
 title: "shared-f-048-schema"
-updated: "2026-12-25"
+updated: "2026-12-27"
 doc-id: "mb-21d32bf8"
 ---
 # shared-f-048 — Schema
@@ -44,6 +44,7 @@ The tables this feature owns. Every table follows the rules and column types of 
 | `actor_user_id` | link → users | When `actor` is `user` |
 | `approved_by_id` | link → users | |
 | `approved_at` | datetime | |
+| `claimed_at` | datetime | Set inside a transaction when a task takes the message to process or send it, so no second task takes it; empty when unclaimed |
 | `rejection_reason` | string | |
 | `created_at`, `updated_at` | datetime | `updated_at` changes only with a status change |
 | `metadata` | simpleObject | Channel details: `window_ends_at`, `voice_note`, `media`, `sent_from_phone`, `whatsapp_followup_notice`, `whatsapp_followup_consent` (f-046); `voice` (f-045); `reply_kind`: `acknowledgement` / `answer` / `booking_confirmation` / `booking_reminder` (f-048, f-031) |

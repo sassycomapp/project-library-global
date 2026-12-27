@@ -1,6 +1,6 @@
 ---
 title: "shared-f-022-specification"
-updated: "2026-12-25"
+updated: "2026-12-27"
 doc-id: "mb-f4483a3a"
 ---
 # shared-f-022 — Specification
@@ -33,7 +33,7 @@ Rule numbers are those of `scope.md`.
 1. Settings → AI (f-004 `ai`) holds the key (in the Vault), the preset (`ai_preset`) and the ceiling (`ai_monthly_ceiling`); `test_ai_key` sends one small request and shows the result (f-003 `ai_line`). The wizard step and Settings → AI tell the Owner to set the OpenRouter account's privacy setting to "ZDR only", for Google and for other models, before the key is tested; no request can set it.
 2. The month's spend is the sum of the month's `ai_usage.cost`; each call reads its cost from OpenRouter's usage data for the generation.
 3. The fallback: no AI call is made, and each enquiry waits in the action queue for a team member to write and send the reply (f-049). It starts:
-   - when the month's spend reaches the ceiling (`ai_request` returns `capped`), with one high-priority `ai_ceiling_reached` item; it ends on the first day of the next month or when the Owner raises the ceiling;
+   - when the month's spend reaches the ceiling (`ai_request` returns `capped`), with one high-priority `ai_ceiling_reached` item; it ends on the first day of the next month, when the first AI request or hourly run of that month clears it, or when the Owner raises the ceiling;
    - when OpenRouter answers 401 (key invalid or expired), 402 (no credit) or 403 with `limit_source` `openrouter_key_limit` (the key's own limit spent), or after 3 `provider_error` results in a row, with one high-priority `ai_error` item naming the cause; it ends when `test_ai_key` succeeds after the Owner's fix.
    `config.ai_fallback` (f-004) holds `none`, `ceiling` or `error` while the fallback lasts.
 4. The usage page lists the month's calls by purpose, model and outcome with the estimated spend, against the ceiling.

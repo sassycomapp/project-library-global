@@ -1,6 +1,6 @@
 ---
 title: "shared-f-018-scope"
-updated: "2026-12-25"
+updated: "2026-12-27"
 doc-id: "mb-62fbcb00"
 ---
 # shared-f-018 — Scope
@@ -17,7 +17,7 @@ Every email of a client instance, received and sent, travels through one email s
 | f-018.2 | Email sent through Amazon SES | 8 to 13 |
 | f-018.3 | Domain mailboxes with a team inbox | 14 to 18 |
 
-Rules 1 to 4 and 19 apply to every part.
+Rules 1 to 4 and 19 apply to every part. The purge of Spam and Trash (rule 16), the timeline entry (rule 17) and the archiving of bodies (rule 18) apply to forwarding mode too.
 
 ## Rules
 

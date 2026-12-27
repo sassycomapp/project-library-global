@@ -1,7 +1,7 @@
 ---
 title: "adr-client-billing-merchant-of-record"
 doc-id: "mb-9b20b385"
-updated: "2026-12-16"
+updated: "2026-12-27"
 ---
 # Client Billing Through a Merchant of Record
 Status: Accepted
@@ -10,7 +10,7 @@ Status: Accepted
 
 ## Context
 
-Every Mybizz business sells its £119 monthly subscription, and its annual plan, to client businesses in many countries ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md)). Selling software across borders carries a tax duty in each buyer's country: VAT in the United Kingdom and the European Union, GST in Canada and Australia, and sales tax in many US states. A seller that collects the payments itself must register for tax in each place where it passes a threshold, file returns there, pay the tax over, and carry the liability in any audit.
+Every Mybizz business sells its monthly subscription, and its annual plan where it has one, to client businesses in many countries ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md)). Selling software across borders carries a tax duty in each buyer's country: VAT in the United Kingdom and the European Union, GST in Canada and Australia, and sales tax in many US states. A seller that collects the payments itself must register for tax in each place where it passes a threshold, file returns there, pay the tax over, and carry the liability in any audit.
 
 Mybizz is a small company that sells one product at one price. The work and the liability of worldwide tax registration and filing would take time away from the product, and an error in any one country would fall on Mybizz.
 

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-specification"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-a4d19245"
 ---
 # shared-f-031 — Specification
@@ -54,6 +54,8 @@ Mybizz-Subs offers `full` only: a member beyond the allowance, or a non-member, 
 
 ### 1.6 Reschedule and cancel
 
+A booking link sent in a front desk reply opens `/book` or `/book/{team member}` and holds the lead and the channel. The server signs it and checks the signature and the expiry; it discloses no contact data. The booking records that channel in `bookings.source`.
+
 1. The manage link `/booking/{token}` carries a random token kept in `bookings.manage_token`, so that every email can carry the link; it is valid until the booking's start. Calls count against `check_rate("booking_manage:"+IP hash, 20, 1 hour)` (f-009).
 2. The customer reschedules or cancels there or in the portal's My Bookings until `free_cancel_hours` before the start; after it the page shows the business's contact details. A reschedule moves the booking in one transaction with the checks of rule 4 and sends a new invite.
 3. Cancellation: the slot, resource and places are freed; refunds follow rule 9 through f-032 `refund_payment`; a session paid through a price rule (1.10) returns to its package or allowance, which counts only bookings that are not cancelled; event `booking_cancelled`; an updated invite cancels the calendar entry.
@@ -62,6 +64,8 @@ Mybizz-Subs offers `full` only: a member beyond the allowance, or a non-member, 
 ### 1.7 Reminders
 
 The task `send_booking_reminders` runs every 15 minutes and sends, once each, the 24-hour and 1-hour reminders of every confirmed booking, with the call link or address and the manage link; `reminder_24h_sent_at` and `reminder_1h_sent_at` record them. For a booking from a front desk conversation on webchat, WhatsApp or SMS, each reminder is also handed to f-049 `decide` on that channel with `metadata.reply_kind` `booking_reminder`.
+
+A booking message that waits for approval expires at the booking's start or cancellation, and is not sent after it.
 
 ### 1.8 Google Calendar (f-031.2)
 

@@ -1,7 +1,7 @@
 ---
 title: "adr-tiers-model"
 doc-id: "mb-beb7c182"
-updated: "2026-12-24"
+updated: "2026-12-27"
 ---
 # Tiers Model
 Status: Accepted
@@ -39,7 +39,7 @@ Prices are charged in the client's own currency at the fixed price for that curr
 | Staff | Unlimited staff logins |
 | Add-ons | None; nothing is sold on top of the subscription |
 | Hosting | Each client instance on its own container and its own database, on a shared application server, included in the price; Enterprise on a dedicated server (below) ([[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)) |
-| Trial | None; prospects use the demo apps ([[[default:shared-features/shared-f-014/decisions/adr-no-free-trial\|No Free Trial]]](C:/dev/project-library-global/shared-features/shared-f-014/decisions/adr-no-free-trial.md)) |
+| Trial | None; prospects use the demo apps ([[[default:shared-features/shared-f-014/decisions/adr-no-free-trial\|No Free Trial]]](C:/dev/project-library-global/shared-features/shared-f-014/decisions/adr-no-free-trial.md)); Mybizz-FDA has no demo app, and a prospect tries it on Mybizz's own front desk (f-014.2) |
 
 ### Price
 

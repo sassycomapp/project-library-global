@@ -1,6 +1,6 @@
 ---
 title: "shared-f-010-specification"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-ff0bdb2b"
 ---
 # shared-f-010 — Specification
@@ -29,7 +29,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.3 Choosing a palette
 
-1. The selector (setup step and Settings tab) shows the cards of rule 8; picking one calls `m3x_theming.set_palette` on the page as a preview.
+1. The selector (the setup step where the product has one, and the Settings tab) shows the cards of rule 8; picking one calls `m3x_theming.set_palette` on the page as a preview.
 2. Save calls `set_palette`, which stores `business_profile.palette` and `palette_updated_at`; the user's screens already show it; other users see it at their next page load.
 3. Cancel restores the saved palette.
 
@@ -63,4 +63,6 @@ The palette names, the business fits and every label of the selector exist in En
 
 ## 7. Tone of text on shared screens
 
-This section is empty until the first product's PDLF Step 20 writes it, with David's yes to `DESIGN.md`.
+Clear, calm and practical. Short, plain sentences say what happened and what to do next. Friendly, never chatty. No technical jargon, no exaggeration, no pushing.
+
+This is the tone of the English phrase texts on the screens shared by every Mybizz product.

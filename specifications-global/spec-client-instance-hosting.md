@@ -1,7 +1,7 @@
 ---
 title: "spec-client-instance-hosting"
 doc-id: "mb-0a52a7a2"
-updated: "2026-12-26"
+updated: "2026-12-27"
 ---
 # Mybizz — Client Instance Hosting (Specification)
 
@@ -42,6 +42,10 @@ Each project's release image is defined in the project's deployment repository, 
 - **Places:** an application server holds 12 places. A 1 GiB container takes one place and a 2 GiB container takes two. The remaining memory serves the operating system, Docker, Caddy and the runner.
 - **Certificates:** Caddy asks the runner before it obtains a certificate for a domain, and the runner answers yes only for a domain Mgmt has approved for one of that server's clients. A client domain proxied through Cloudflare passes the certificate check through Cloudflare.
 - Each container's output is kept by Docker, rotated at 10 MB with three files kept.
+
+### Client addresses
+
+Caddy trusts a forwarded client address only when the request comes from one of Cloudflare's published address ranges; every limit per address counts that address.
 
 ### Security headers
 

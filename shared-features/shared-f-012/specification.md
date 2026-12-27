@@ -1,6 +1,6 @@
 ---
 title: "shared-f-012-specification"
-updated: "2026-12-24"
+updated: "2026-12-27"
 doc-id: "mb-eba28179"
 ---
 # shared-f-012 — Specification
@@ -59,6 +59,8 @@ Registered by other features (each in its own specification): `create_owner_acco
 | `last_active` | f-001 `latest_team_sign_in` |
 | `events_waiting`, `events_dropped` | `mgmt_outbox` |
 | `account_state` | `config` |
+| `channel_status` | f-048 `channel_status`, each channel's state, where the product has f-048 |
+| `ai_fallback` | `config.ai_fallback` (f-022), where the product has f-022.2 |
 
 2. Once per local day, when `usage_last_sent` is not today, the heartbeat also carries `usage`: each figure registered with `register_usage(name, fn)`, counting no sample row (f-015), for example email volume (f-018), last booking date (f-031), active members (mb-2-subs f-050) or taxed sales (f-033); then `usage_last_sent` is set.
 3. If Mgmt cannot be reached the heartbeat is not queued; the next one carries the current figures.

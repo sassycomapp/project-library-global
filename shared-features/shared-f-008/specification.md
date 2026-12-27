@@ -1,6 +1,6 @@
 ---
 title: "shared-f-008-specification"
-updated: "2026-12-24"
+updated: "2026-12-27"
 doc-id: "mb-8aa3b5ea"
 ---
 # shared-f-008 — Specification
@@ -19,7 +19,7 @@ Rule numbers are those of `scope.md`.
 | `history/{table}/{year}/{month}/` | Rows moved out of the tables, as JSON Lines | The nightly run |
 | `audit/{year}/{month}/` | `activity_log` rows older than 30 days | The nightly run (f-001) |
 | `financial-audit/{year}/{month}/` | `financial_audit_log` rows older than 30 days | The nightly run (f-035) |
-| `webhooks/{sender}/{year}/{month}/` | Raw webhook payloads | Each webhook endpoint, on receipt |
+| `webhooks/{sender}/{year}/{month}/` | Raw webhook payloads, except those of the WhatsApp and SMS message channels | Each webhook endpoint, on receipt |
 | `email/messages/{address}/{year}/{month}/`, `email/attachments/` | Email bodies and attachments | f-018 |
 | `whatsapp/media/{year}/{month}/` | Images and PDF documents received on WhatsApp, kept with their message (f-048) | f-046 |
 | `expenses/receipts/` | Expense receipts | f-035 |
