@@ -1,7 +1,7 @@
 ---
 title: "shared-f-044-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-953b6d19"
 ---
 # shared-f-044 — Screens
@@ -41,8 +41,10 @@ A server-served page, not an Anvil form: it is built from these requirements as 
 | `btn_skip` | `<button>`, styled as a link | A quieter choice than saving | — | — | `chat.skip.button.tooltip` |
 | `btn_mic` | `<button>` with an icon and a text label | Reachable by keyboard and named for screen readers | — | — | `chat.mic.tooltip` |
 | `dlg_voice` | `<dialog>` | The browser holds focus in it and closes it with Escape | — | — | — |
-| `sw_speak` | `<input type="checkbox" role="switch">` | An on or off choice | — | — | `chat.speak.tooltip` |
+| `btn_voice_continue` | `<button>` | Accepts the voice notice and starts listening | — | — | `chat.voice.continue.tooltip` |
+| `sw_speak` | `<input type="checkbox" role="switch">` with a `<label>` | An on or off choice; the label names it | — | — | `chat.speak.tooltip` |
 | `btn_play` | `<button>` | A click is what browsers need before playing sound | — | — | `chat.play.tooltip` |
+| `lnk_help` | `<a>` | Opens the help video in a new tab; the theme's help menu cannot stand in a server-served page | — | — | `chat.help.tooltip` |
 
 ### 3. Data
 
@@ -57,6 +59,8 @@ The form shows no stored data.
 | Details | `btn_details_click` | `/_/api/webchat/details` | Contact and lead made |
 | Speak | `btn_mic_click` | `/_/api/webchat/voice` | Text sent; reply read aloud |
 | Play | `btn_play_click` | `/_/api/webchat/speak` | Reply heard |
+| Watch the help video | `lnk_help_click` | none | The video opens in a new tab |
+| Accept the voice notice | `btn_voice_continue_click` | none | The notice closes and listening starts |
 
 ### 5. Empty State
 
@@ -101,10 +105,14 @@ The form shows no stored data.
 | `chat.mic.tooltip` | Speak instead of typing. |
 | `chat.mic.button` | Speak |
 | `chat.voice.body` | Your speech is turned into text by an AI service. No recording is kept. |
+| `chat.voice.continue.tooltip` | Start speaking. |
 | `chat.voice.continue` | Continue |
 | `chat.speak.tooltip` | Hear replies read aloud. |
+| `chat.speak.label` | Read replies aloud |
 | `chat.play.tooltip` | Play this reply. |
 | `chat.play.button` | Play |
+| `chat.help.tooltip` | Watch a short video about this chat. |
+| `chat.help.link` | Help |
 | `chat.empty.heading` | How can we help? |
 | `chat.empty.body` | Type your question below. |
 | `chat.limit.message` | Please type your question instead. |
@@ -143,7 +151,7 @@ The form shows no stored data.
 | `rg_position` | `RadioGroupPanel` with `RadioButton` | One of two | — | — | `webchat.position.tooltip` |
 | `txt_greeting` | `TextArea` (outlined) | “Greeting” can run to several lines; `TextArea` grows the field and keeps its label | — | — | `webchat.greeting.tooltip` |
 | `txt_days` | `TextBox` (outlined) | One line for “Keep unnamed chats, days”, with the label and `error` state built in | — | — | `webchat.days.tooltip` |
-| `txt_code` | `Text` | The line of code and listed domains | body-medium | — | — |
+| `text_code` | `Text` | The line of code and listed domains | body-medium | — | — |
 | `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `common.save.button.tooltip` |
 
 ### 3. Data

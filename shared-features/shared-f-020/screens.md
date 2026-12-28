@@ -1,7 +1,7 @@
 ---
 title: "shared-f-020-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-f461e38c"
 ---
 # shared-f-020 — Screens
@@ -36,6 +36,7 @@ A server-served page, not an Anvil form: it is built from these requirements as 
 | `txt_trap` | `<input type="text">`, moved off screen | Spam trap (f-020 rule 4); hidden from people and screen readers | — | — | — |
 | `lnk_privacy` | `<a>` | Opens the published policy in a new tab, keeping what was typed | — | — | `enquiry.privacy.tooltip` |
 | `btn_send` | `<button type="submit">` | Sends on click or the Enter key | — | — | `enquiry.send.button.tooltip` |
+| `lnk_help` | `<a>` | Opens the help video in a new tab; the theme's help menu cannot stand in a server-served page | — | — | `enquiry.help.tooltip` |
 | `txt_done` | `<p role="status">` | Read out by screen readers when it appears | headline-small | — | — |
 
 ### 3. Data
@@ -47,6 +48,7 @@ The form shows no stored data.
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | Send | `btn_send_click` | `submit_enquiry` | Thank-you shown; contact and lead made |
+| Watch the help video | `lnk_help_click` | none | The video opens in a new tab |
 
 ### 5. Empty State
 
@@ -80,6 +82,8 @@ No empty state: the form asks for input and lists no data.
 | `enquiry.privacy.link` | See our Privacy Policy |
 | `enquiry.send.button.tooltip` | Send your enquiry. |
 | `enquiry.send.button` | Send |
+| `enquiry.help.tooltip` | Watch a short video about this form. |
+| `enquiry.help.link` | Help |
 | `enquiry.done.message` | Thank you. We will reply soon. |
 | `enquiry.unavailable.message` | Temporarily unavailable. |
 | `enquiry.contact.error` | Give an email or a phone number. |
@@ -115,11 +119,13 @@ No empty state: the form asks for input and lists no data.
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `card_web` | `Card` with `CardContentContainer` | Keeps everything about “Web form” together as one subject | — | — | — |
-| `txt_code` | `Text` | The one line of code to paste | body-medium | — | — |
-| `btn_copy` | `IconButton` | Copies the line | — | — | `channels.copy.tooltip` |
+| `hdg_web` | `Heading` | Names the “Web form” panel, as `Card` has no title of its own | title-medium | — | — |
+| `text_code` | `Text` | The one line of code to paste | body-medium | — | — |
+| `ibtn_copy` | `IconButton` | Copies the line | — | — | `channels.copy.tooltip` |
 | `txt_domains` | `TextArea` (outlined) | “Your website domains” can run to several lines; `TextArea` grows the field and keeps its label | — | — | `channels.domains.tooltip` |
 | `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `common.save.button.tooltip` |
 | `card_states` | `Card` with `CardContentContainer` | Keeps everything about “Channels” together as one subject | — | — | — |
+| `hdg_states` | `Heading` | Names the “Channels” panel, as `Card` has no title of its own | title-medium | — | — |
 | `rp_channels` | `RepeatingPanel` (standard) of `ListItem` | Each channel with its state | — | — | — |
 | `slot_whatsapp` | `settings.WhatsAppTab` | Shown inside this tab, for the Owner | — | — | — |
 | `slot_sms` | `settings.SmsTab` | Shown inside this tab, for the Owner | — | — | — |
@@ -137,6 +143,7 @@ No empty state: the form asks for input and lists no data.
 |---|---|---|---|
 | Page load | `form_show` | `get_website_code`, `get_channel_settings` | Line, domains and states |
 | Save domains | `btn_save_click` | `save_allowed_origins` | Saved |
+| Copy the line | `ibtn_copy_click` | none | The line is copied and confirmed |
 
 ### 5. Empty State
 
@@ -145,7 +152,7 @@ No empty state: the form asks for input and lists no data.
 | Icon | `mi:hub` |
 | Heading | `channels.empty.heading` |
 | Body text | `channels.empty.body` |
-| Primary action | `btn_copy` |
+| Primary action | `ibtn_copy` |
 
 ### 6. Access
 

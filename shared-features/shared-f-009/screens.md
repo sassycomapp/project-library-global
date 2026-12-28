@@ -1,7 +1,7 @@
 ---
 title: "shared-f-009-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-571e1639"
 ---
 # shared-f-009 — Screens
@@ -24,16 +24,16 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
 | `btn_add` | `Button` (filled) | Filled: “Record request” is the main action | — | — | `privacy.add.button.tooltip` |
 | `dd_status` | `DropdownMenu` (outlined) | “State”: one of three states, picked in one field without taking screen space | — | — | `privacy.status.tooltip` |
-| `grid_requests` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `dg_requests` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
 | `lnk_request` | `Link` | Opens the request | — | — | `privacy.open.tooltip` |
 | `dlg_request` | `Dialog`, modal detail 640px | Keeps the list in place | — | — | — |
 | `dd_kind` | `DropdownMenu` (outlined) | “Request”: one of six kinds, picked in one field without taking screen space | — | — | `privacy.kind.tooltip` |
 | `txt_email` | `TextBox` (outlined) | One line for “Person's email”, with the label and `error` state built in; `type` email gives the email keyboard | — | — | `privacy.email.tooltip` |
 | `txt_name` | `TextBox` (outlined) | One line for “Person's name”, with the label and `error` state built in | — | — | `privacy.name.tooltip` |
-| `dp_received` | `DatePicker` | “Received on” is one date, typed or picked from a calendar | — | — | `privacy.received.tooltip` |
+| `dp_received` | `DatePicker` | “Received on” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `privacy.received.tooltip` |
 | `dd_via` | `DropdownMenu` (outlined) | “How it came”: one of a fixed set, picked in one field without taking screen space | — | — | `privacy.via.tooltip` |
 | `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `common.save.button.tooltip` |
 | `btn_cancel` | `Button` (text) | Text button: “Cancel” is a side action, kept quiet | — | — | `common.cancel.button.tooltip` |
@@ -65,6 +65,9 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 | Restrict | `sw_restrict_change` | `set_restriction` | Saved |
 | Extend | `btn_extend_click` | `extend_data_request` | New deadline |
 | Close | `btn_close_click` | `close_data_request` | Closed |
+| Start a request | `btn_add_click` | none | The dialog opens empty |
+| Open a request | `lnk_request_click` | none | The dialog opens with that request |
+| Cancel | `btn_cancel_click` | none | The dialog closes and nothing is saved |
 
 ### 5. Empty State
 

@@ -1,7 +1,7 @@
 ---
 title: "shared-f-047-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-96e6006c"
 ---
 # shared-f-047 — Screens
@@ -27,14 +27,15 @@ Shown inside `settings.ChannelsTab`. The four details go to the Vault, which nee
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `card_sms` | `Card` with `CardContentContainer` | Keeps everything about “Text messages” together as one subject | — | — | — |
-| `txt_steps` | `Text` | The set-up steps for the phone app | body-medium | — | — |
-| `txt_notice` | `Text` | The cost and carrier notice (rule 7) | body-medium | — | — |
+| `hdg_sms` | `Heading` | Names the “Text messages” panel, as `Card` has no title of its own | title-medium | — | — |
+| `text_steps` | `Text` | The set-up steps for the phone app | body-medium | — | — |
+| `text_notice` | `Text` | The cost and carrier notice (rule 7) | body-medium | — | — |
 | `cb_understand` | `Checkbox` | Must be ticked before connecting | — | — | `sms.understand.tooltip` |
 | `txt_user` | `TextBox` (outlined) | One line for “SMSGate username”, with the label and `error` state built in | — | — | `sms.username.tooltip` |
-| `txt_password` | `TextBox` (outlined) | One line for “SMSGate password”, with the label and `error` state built in | — | — | `sms.password.tooltip` |
-| `txt_signing` | `TextBox` (outlined) | One line for “Signing key”, with the label and `error` state built in | — | — | `sms.signing.tooltip` |
-| `txt_passphrase` | `TextBox` (outlined) | One line for “Encryption passphrase”, with the label and `error` state built in | — | — | `sms.passphrase.tooltip` |
-| `btn_connect` | `Button` (filled) | Filled: “Connect phone” is the main action while not connected | — | — | `sms.connect.button.tooltip` |
+| `txt_password` | `TextBox` (outlined) | `hide_text` keeps “SMSGate password” unreadable on screen | — | — | `sms.password.tooltip` |
+| `txt_signing` | `TextBox` (outlined) | `hide_text` keeps “Signing key” unreadable on screen | — | — | `sms.signing.tooltip` |
+| `txt_passphrase` | `TextBox` (outlined) | `hide_text` keeps “Encryption passphrase” unreadable on screen | — | — | `sms.passphrase.tooltip` |
+| `btn_connect` | `Button` (outlined) | Outlined: “Connect phone” ranks below the one main action of the Channels tab that holds this form (while not connected) | — | — | `sms.connect.button.tooltip` |
 | `li_phone` | `ListItem` | The phone, its state and when last seen | — | — | — |
 | `btn_test` | `Button` (outlined) | Outlined: “Send test” ranks below the main action | — | — | `sms.test.button.tooltip` |
 | `btn_disconnect` | `Button` (text) | Text button: “Disconnect” is a side action, kept quiet (destructive) | — | — | `sms.disconnect.button.tooltip` |

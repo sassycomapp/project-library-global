@@ -1,7 +1,7 @@
 ---
 title: "shared-f-043-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-a0ed6ccf"
 ---
 # shared-f-043 — Screens
@@ -26,12 +26,12 @@ Admin and Staff propose drafts; the Preview tab is for Owner and Manager.
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `tabs_kind` | `Tabs` | Two lists of one subject | — | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `tabs_kind` | `Tabs` | Two lists of one subject. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `knowledge.tabs.tooltip` |
 | `btn_add` | `Button` (filled) | Filled: “Add” is the main action | — | — | `knowledge.add.button.tooltip` |
-| `search` | `SearchBar` | Finds by words | — | — | `knowledge.search.tooltip` |
+| `srch_items` | `SearchBar` | Finds by words. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `knowledge.search.tooltip` |
 | `dd_status` | `DropdownMenu` (outlined) | “Status”: one of three states, picked in one field without taking screen space | — | — | `knowledge.status.tooltip` |
-| `grid_items` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `dg_items` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
 | `lnk_item` | `Link` | Opens an item | — | — | `knowledge.open.tooltip` |
 | `dlg_item` | `Dialog`, modal form 480px | A short editor over the list | — | — | — |
 | `txt_title` | `TextBox` (outlined) | One line for “Question or title”, with the label and `error` state built in | — | — | `knowledge.question.tooltip` |
@@ -58,11 +58,14 @@ Admin and Staff propose drafts; the Preview tab is for Owner and Manager.
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
-| Page load, tab, filter | `form_show`, `tabs_kind_change`, `dd_status_change`, `search_change` | `list_faqs`, `list_saved_replies` | The list |
+| Page load, tab, filter | `form_show`, `tabs_kind_change`, `dd_status_change`, `srch_items_change` | `list_faqs`, `list_saved_replies` | The list |
 | Save | `btn_save_click` | `save_faq`, `save_saved_reply` | Saved as draft, or approved for Owner and Manager |
 | Approve | `btn_approve_click` | `approve_faq`, `approve_saved_reply` | Approved |
 | Archive | `btn_archive_click` | `archive_faq`, `archive_saved_reply` | Archived after confirmation |
 | Preview | `btn_preview_click` | `preview_knowledge` | The pack |
+| Add an item | `btn_add_click` | none | The dialog opens empty |
+| Open an item | `lnk_item_click` | none | The dialog opens with that item |
+| Cancel | `btn_cancel_click` | none | The dialog closes and nothing is saved |
 
 ### 5. Empty State
 
@@ -89,6 +92,7 @@ Admin and Staff propose drafts; the Preview tab is for Owner and Manager.
 | Phrase key | English text |
 |---|---|
 | `knowledge.title` | Knowledge |
+| `knowledge.tabs.tooltip` | Choose questions, saved replies or the preview. |
 | `knowledge.tab.faqs` | Questions |
 | `knowledge.tab.replies` | Saved replies |
 | `knowledge.tab.preview` | Preview |

@@ -1,7 +1,7 @@
 ---
 title: "shared-f-016-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-2a272ca1"
 ---
 # shared-f-016 — Screens
@@ -26,17 +26,17 @@ Where the product has segments, a segment filter stands beside the status filter
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
 | `btn_add` | `Button` (filled) | Filled: “Add contact” is the main action | — | — | `contacts.add.button.tooltip` |
 | `btn_import` | `Button` (outlined) | Outlined: “Import” ranks below the main action | — | — | `contacts.import.button.tooltip` |
 | `btn_export` | `Button` (outlined) | Outlined: “Export” ranks below the main action (Owner and Manager) | — | — | `contacts.export.button.tooltip` |
-| `sb_search` | `SearchBar` | The theme's own search field with a suggestion view | — | — | `contacts.search.tooltip` |
+| `srch_search` | `SearchBar` | The theme's own search field with a suggestion view. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `contacts.search.tooltip` |
 | `dd_status` | `DropdownMenu` (outlined) | “Status”: one of three statuses, picked in one field without taking screen space | — | — | `contacts.filter.status.tooltip` |
-| `grid_contacts` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `dg_contacts` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
 | `cb_select` | `Checkbox` | Chooses rows to export | — | — | `contacts.select.tooltip` |
 | `lnk_name` | `Link` | Opens the record from its name; a button in every row would be noisy | — | — | `contacts.open.tooltip` |
-| `btn_prev` | `IconButton` | Paging | — | — | `common.previous.tooltip` |
-| `btn_next` | `IconButton` | Paging | — | — | `common.next.tooltip` |
+| `ibtn_prev` | `IconButton` | Paging | — | — | `common.previous.tooltip` |
+| `ibtn_next` | `IconButton` | Paging | — | — | `common.next.tooltip` |
 
 ### 3. Data
 
@@ -48,7 +48,7 @@ Where the product has segments, a segment filter stands beside the status filter
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
-| Page load, search, filter, page | `form_show`, `sb_search_change`, `dd_status_change`, `btn_next_click`, `btn_prev_click` | `list_contacts` | The matching contacts |
+| Page load, search, filter, page | `form_show`, `srch_search_change`, `dd_status_change`, `ibtn_next_click`, `ibtn_prev_click` | `list_contacts` | The matching contacts |
 | Open | `lnk_name_click` | none | `crm.ContactForm` opens |
 | Add | `btn_add_click` | none | An empty `crm.ContactForm` opens |
 | Import | `btn_import_click` | none | `crm.ImportForm` opens |
@@ -141,8 +141,9 @@ Staff see the record and add notes; the fields are read-only and the buttons the
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title: the person's name | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title: the person's name | headline-large | — | — |
 | `card_details` | `Card` with `CardContentContainer` | Keeps everything about “Details” together as one subject | — | — | — |
+| `hdg_details` | `Heading` | Names the “Details” panel, as `Card` has no title of its own | title-medium | — | — |
 | `txt_first` | `TextBox` (outlined) | One line for “First name”, with the label and `error` state built in | — | — | `contact.first.tooltip` |
 | `txt_last` | `TextBox` (outlined) | One line for “Last name”, with the label and `error` state built in | — | — | `contact.last.tooltip` |
 | `txt_email` | `TextBox` (outlined) | One line for “Email”, with the label and `error` state built in; `type` email gives the email keyboard | — | — | `contact.email.tooltip` |
@@ -153,9 +154,10 @@ Staff see the record and add notes; the fields are read-only and the buttons the
 | `dd_language` | `DropdownMenu` (outlined) | “Language”: one of the offered languages, picked in one field without taking screen space | — | — | `contact.language.tooltip` |
 | `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `common.save.button.tooltip` |
 | `sw_dnc` | `Switch` beside a `Text` | An on or off setting; the `Text` names it, as `Switch` has no text of its own | — | — | `contact.dnc.tooltip` |
-| `txt_opt_out` | `Text` with icon | Shows an email opt-out | body-medium | — | — |
+| `text_opt_out` | `Text` with icon | Shows an email opt-out | body-medium | — | — |
 | `assist_sentiment` | `components.AssistButton` | The AI summary of the person, where the product has the assist | — | — | — |
 | `card_timeline` | `Card` with `CardContentContainer` | Keeps everything about “Timeline” together as one subject | — | — | — |
+| `hdg_timeline` | `Heading` | Names the “Timeline” panel, as `Card` has no title of its own | title-medium | — | — |
 | `txt_note` | `TextArea` (outlined) | “Add a note” can run to several lines; `TextArea` grows the field and keeps its label | — | — | `contact.note.tooltip` |
 | `btn_note` | `Button` (outlined) | Outlined: “Add note” ranks below the main action | — | — | `contact.note.button.tooltip` |
 | `rp_timeline` | `RepeatingPanel` (standard) of `ListItem` | Each event is a headline with supporting text and an icon | — | — | — |
@@ -169,7 +171,7 @@ Staff see the record and add notes; the fields are read-only and the buttons the
 | Element | Table | Column |
 |---|---|---|
 | detail fields | `contacts` | `first_name`, `last_name`, `email`, `phone`, `company`, `tags`, `status`, `language` |
-| `sw_dnc`, `txt_opt_out` | `contacts` | `do_not_contact`, `email_opt_out` |
+| `sw_dnc`, `text_opt_out` | `contacts` | `do_not_contact`, `email_opt_out` |
 | `rp_timeline` | `contact_events` | `event_type`, `event_date`, `event_data`, `actor` |
 | `rp_timeline` | `messages` | `channel`, `direction`, `body`, `created_at` |
 | `rp_timeline` | `email_messages` | `direction`, `subject`, `received_at`, `sent_at` |
@@ -289,18 +291,18 @@ Staff see and change only their own leads. The team members offered in the assig
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `tabs_stage` | `Tabs` (secondary) | One stage in view; a row of seven columns would not fit a phone | — | — | `leads.stage.tabs.tooltip` |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `tabs_stage` | `Tabs` (secondary) | One stage in view; a row of seven columns would not fit a phone. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `leads.stage.tabs.tooltip` |
 | `dd_assignee` | `DropdownMenu` (outlined) | “Assigned to”: one of the team, picked in one field without taking screen space | — | — | `leads.filter.assignee.tooltip` |
 | `rp_leads` | `RepeatingPanel` (standard) of `Card` | Each lead has several facts and actions, more than a `ListItem` holds | — | — | — |
 | `lnk_contact` | `Link` | Opens the person's record | — | — | `leads.contact.tooltip` |
 | `chip_urgent` | `Chip` (assist) with icon | Marks an urgent lead with a word and icon | — | — | — |
-| `txt_summary` | `Text` | What was asked | body-medium | — | — |
+| `text_summary` | `Text` | What was asked | body-medium | — | — |
 | `dd_stage` | `DropdownMenu` (outlined) | “Stage”: moving a stage is one choice, picked in one field without taking screen space | — | — | `lead.stage.tooltip` |
 | `dd_owner` | `DropdownMenu` (outlined) | “Assigned to”: one of the team, picked in one field without taking screen space | — | — | `lead.assign.tooltip` |
 | `txt_next` | `TextBox` (outlined) | One line for “Next action”, with the label and `error` state built in | — | — | `lead.next.tooltip` |
-| `dp_next` | `DatePicker` | “Next action date” is one date, typed or picked from a calendar | — | — | `lead.next_date.tooltip` |
-| `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `common.save.button.tooltip` |
+| `dp_next` | `DatePicker` | “Next action date” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `lead.next_date.tooltip` |
+| `btn_save` | `Button` (outlined) | Outlined: “Save” repeats on every lead, so it is not filled | — | — | `common.save.button.tooltip` |
 | `btn_archive` | `Button` (text) | Text button: “Archive” is a side action, kept quiet | — | — | `lead.archive.button.tooltip` |
 | `btn_contacts` | `Button` (outlined) | The empty state's action | — | — | `leads.contacts.button.tooltip` |
 
@@ -314,12 +316,13 @@ Staff see and change only their own leads. The team members offered in the assig
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
-| Page load, stage, assignee | `form_show`, `tabs_stage_tab_click`, `dd_assignee_change` | `list_leads`, `list_team_members` | The leads |
+| Page load, stage, assignee | `form_show`, `tabs_stage_change`, `dd_assignee_change` | `list_leads`, `list_team_members` | The leads |
 | Move stage | `dd_stage_change` | `move_lead_stage` | Moved and written to the timeline |
 | Assign | `dd_owner_change` | `assign_lead` | Assigned |
 | Save next action | `btn_save_click` | `set_next_action` | Saved |
 | Archive | `btn_archive_click` | `archive_lead` | Leaves the list |
 | Open contact | `lnk_contact_click` | none | `crm.ContactForm` opens |
+| Go to contacts | `btn_contacts_click` | none | `crm.ContactListForm` opens |
 
 ### 5. Empty State
 
@@ -404,15 +407,15 @@ Staff see and change only their own leads. The team members offered in the assig
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `txt_help` | `Text` | Says what file is needed | body-medium | — | — |
-| `fl_file` | `FileLoader` | “CSV file” opens the device's file chooser | — | — | `import.file.tooltip` |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `text_help` | `Text` | Says what file is needed | body-medium | — | — |
+| `fu_file` | `FileLoader` | “CSV file” opens the device's file chooser | — | — | `import.file.tooltip` |
 | `rp_mapping` | `RepeatingPanel` (standard) of `DropdownMenu` | “Field”: one choice of field for each column of the file, picked in one field without taking screen space | — | — | `import.map.tooltip` |
 | `cb_consent` | `Checkbox` | Shown only where the product sends marketing | — | — | `import.consent.tooltip` |
 | `btn_import` | `Button` (filled) | Filled: “Import” is the main action | — | — | `import.run.button.tooltip` |
-| `prg_run` | `LinearProgressIndicator` | Shows the background task is running | — | — | — |
-| `txt_result` | `Text` | Counts of added, matched and refused rows | title-medium | — | — |
-| `grid_refused` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `lpi_run` | `LinearProgressIndicator` | Shows the background task is running | — | — | — |
+| `hdg_result` | `Heading` | Counts of added, matched and refused rows | title-medium | — | — |
+| `dg_refused` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
 
 ### 3. Data
 
@@ -424,7 +427,7 @@ Staff see and change only their own leads. The team members offered in the assig
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
-| Choose a file | `fl_file_change` | none | Its columns are listed for matching |
+| Choose a file | `fu_file_change` | none | Its columns are listed for matching |
 | Import | `btn_import_click` | `import_contacts` | Progress, then the counts and refused rows |
 
 ### 5. Empty State
@@ -493,10 +496,10 @@ No empty state: the form asks for input and lists no data.
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `txt_help` | `Text` | Says what happens | body-medium | — | — |
-| `txt_keep` | `Text` | The record that stays | title-medium | — | — |
-| `sb_other` | `SearchBar` | Finds the second record | — | — | `merge.search.tooltip` |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `text_help` | `Text` | Says what happens | body-medium | — | — |
+| `hdg_keep` | `Heading` | The record that stays | title-medium | — | — |
+| `srch_other` | `SearchBar` | Finds the second record. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `merge.search.tooltip` |
 | `li_other` | `ListItem` | Shows the chosen second record with its email and phone | — | — | — |
 | `btn_merge` | `Button` (filled) | Filled: “Merge” is the main action | — | — | `merge.run.button.tooltip` |
 | `btn_cancel` | `Button` (text) | Text button: “Cancel” is a side action, kept quiet | — | — | `common.cancel.button.tooltip` |
@@ -513,7 +516,7 @@ No empty state: the form asks for input and lists no data.
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | Page load | `form_show` | `get_contact` | The kept record shows |
-| Search | `sb_other_change` | `list_contacts` | Matches to choose |
+| Search | `srch_other_change` | `list_contacts` | Matches to choose |
 | Merge | `btn_merge_click` | `merge_contacts` | After confirmation the records are joined and the kept one opens |
 | Cancel | `btn_cancel_click` | none | Back to the contact |
 
@@ -524,7 +527,7 @@ No empty state: the form asks for input and lists no data.
 | Icon | `mi:person_search` |
 | Heading | `merge.empty.heading` |
 | Body text | `merge.empty.body` |
-| Primary action | `sb_other` |
+| Primary action | `srch_other` |
 
 ### 6. Access
 

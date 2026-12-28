@@ -1,7 +1,7 @@
 ---
 title: "shared-f-004-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-fbfd6e84"
 ---
 # shared-f-004 — Screens
@@ -26,9 +26,9 @@ Each tab holds the form its feature owns; the Setup tab opens `onboarding.Wizard
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `tabs_settings` | `Tabs` (secondary) | One subject in view at a time; the theme's own tab component (f-004 specification 1.1) | — | — | `settings.tabs.tooltip` |
-| `pnl_tab` | `ColumnPanel` (standard) | Holds the chosen tab's form; the theme has no container component | — | mobile | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `tabs_settings` | `Tabs` (secondary) | One subject in view at a time; the theme's own tab component (f-004 specification 1.1). Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `settings.tabs.tooltip` |
+| `col_tab` | `ColumnPanel` (standard) | Holds the chosen tab's form; the theme has no container component | — | mobile | — |
 | `btn_return_setup` | `Button` (outlined) | Outlined: “Return to setup” ranks below the main action (shown only during setup) | — | — | `settings.return_setup.button.tooltip` |
 
 ### 3. Data
@@ -40,7 +40,7 @@ The form shows no stored data.
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | Page load | `form_show` | `get_settings_tabs` | The product's tabs the role may see, in the order of f-004 specification 1.2 |
-| Choose a tab | `tabs_settings_tab_click` | none | That feature's form loads |
+| Choose a tab | `tabs_settings_change` | none | That feature's form loads |
 | Return to setup | `btn_return_setup_click` | none | `onboarding.WizardForm` opens |
 
 ### 5. Empty State
@@ -128,12 +128,14 @@ Required fields: business name, contact email, phone, country and time zone (sco
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `card_identity` | `Card` with `CardContentContainer` | Keeps everything about “Business” together as one subject | — | — | — |
+| `hdg_identity` | `Heading` | Names the “Business” panel, as `Card` has no title of its own | title-medium | — | — |
 | `txt_name` | `TextBox` (outlined) | One line for “Business name”, with the label and `error` state built in | — | — | `profile.name.tooltip` |
 | `txt_tagline` | `TextBox` (outlined) | One line for “Tagline”, with the label and `error` state built in | — | — | `profile.tagline.tooltip` |
 | `txt_description` | `TextArea` (outlined) | “Description” can run to several lines; `TextArea` grows the field and keeps its label | — | — | `profile.description.tooltip` |
 | `dd_entity` | `DropdownMenu` (outlined) | “Business type”: one of two fixed values, picked in one field without taking screen space | — | — | `profile.entity.tooltip` |
 | `txt_accreditations` | `TextBox` (outlined) | One line for “Accreditations”, with the label and `error` state built in | — | — | `profile.accreditations.tooltip` |
 | `card_contact` | `Card` with `CardContentContainer` | Keeps everything about “Contact and address” together as one subject | — | — | — |
+| `hdg_contact` | `Heading` | Names the “Contact and address” panel, as `Card` has no title of its own | title-medium | — | — |
 | `txt_email` | `TextBox` (outlined) | One line for “Contact email”, with the label and `error` state built in; `type` email gives the email keyboard | — | — | `profile.email.tooltip` |
 | `txt_phone` | `TextBox` (outlined) | One line for “Phone”, with the label and `error` state built in; `type` tel gives the number keyboard | — | — | `profile.phone.tooltip` |
 | `txt_website` | `TextBox` (outlined) | One line for “Website”, with the label and `error` state built in | — | — | `profile.website.tooltip` |
@@ -145,15 +147,17 @@ Required fields: business name, contact email, phone, country and time zone (sco
 | `dd_timezone` | `DropdownMenu` (outlined) | “Time zone”: a fixed list of IANA zones, picked in one field without taking screen space | — | — | `profile.timezone.tooltip` |
 | `dd_language` | `DropdownMenu` (outlined) | “Business language”: one of the offered languages, picked in one field without taking screen space | — | — | `profile.language.tooltip` |
 | `card_social` | `Card` with `CardContentContainer` | Keeps everything about “Social links” together as one subject | — | — | — |
+| `hdg_social` | `Heading` | Names the “Social links” panel, as `Card` has no title of its own | title-medium | — | — |
 | `txt_facebook` | `TextBox` (outlined) | One line for “Facebook”, with the label and `error` state built in | — | — | `profile.facebook.tooltip` |
 | `txt_instagram` | `TextBox` (outlined) | One line for “Instagram”, with the label and `error` state built in | — | — | `profile.instagram.tooltip` |
 | `txt_x` | `TextBox` (outlined) | One line for “X”, with the label and `error` state built in | — | — | `profile.x.tooltip` |
 | `txt_linkedin` | `TextBox` (outlined) | One line for “LinkedIn”, with the label and `error` state built in | — | — | `profile.linkedin.tooltip` |
 | `card_logos` | `Card` with `CardContentContainer` | Keeps everything about “Logos” together as one subject | — | — | — |
+| `hdg_logos` | `Heading` | Names the “Logos” panel, as `Card` has no title of its own | title-medium | — | — |
 | `img_logo` | `Image` (standard) | Shows the stored logo; the theme has no picture component | — | — | — |
-| `fl_logo` | `FileLoader` | “Admin and documents logo” opens the device's file chooser | — | — | `profile.logo.tooltip` |
+| `fu_logo` | `FileLoader` | “Admin and documents logo” opens the device's file chooser | — | — | `profile.logo.tooltip` |
 | `img_business_logo` | `Image` (standard) | Shows the stored logo | — | — | — |
-| `fl_business_logo` | `FileLoader` | “Public website logo” opens the device's file chooser | — | — | `profile.business_logo.tooltip` |
+| `fu_business_logo` | `FileLoader` | “Public website logo” opens the device's file chooser | — | — | `profile.business_logo.tooltip` |
 | `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `common.save.button.tooltip` |
 
 ### 3. Data
@@ -169,7 +173,7 @@ Required fields: business name, contact email, phone, country and time zone (sco
 |---|---|---|---|
 | Page load | `form_show` | `get_business_profile`, `get_offered_languages` | Fields filled; required fields marked |
 | Save | `btn_save_click` | `update_business_profile`, `set_app_language` | Saved, or the message on each refused field |
-| Upload a logo | `fl_logo_change`, `fl_business_logo_change` | `upload_logo` | The new logo shows, or why the file is refused |
+| Upload a logo | `fu_logo_change`, `fu_business_logo_change` | `upload_logo` | The new logo shows, or why the file is refused |
 
 ### 5. Empty State
 

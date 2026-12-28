@@ -1,7 +1,7 @@
 ---
 title: "shared-f-022-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-2055f38c"
 ---
 # shared-f-022 — Screens
@@ -27,17 +27,19 @@ The key is held in the Vault. While AI is paused the tab says why (limit reached
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `card_key` | `Card` with `CardContentContainer` | Keeps everything about “Your AI key” together as one subject | — | — | — |
-| `txt_privacy` | `Text` | The instruction to set before testing | body-medium | — | — |
-| `txt_key` | `TextBox` (outlined) | One line for “OpenRouter key”, with the label and `error` state built in | — | — | `ai.key.tooltip` |
+| `hdg_key` | `Heading` | Names the “Your AI key” panel, as `Card` has no title of its own | title-medium | — | — |
+| `text_privacy` | `Text` | The instruction to set before testing | body-medium | — | — |
+| `txt_key` | `TextBox` (outlined) | `hide_text` keeps “OpenRouter key” unreadable on screen | — | — | `ai.key.tooltip` |
 | `btn_test` | `Button` (outlined) | Outlined: “Test key” ranks below the main action | — | — | `ai.test.button.tooltip` |
 | `dd_preset` | `DropdownMenu` (outlined) | “Level”: one of three presets, picked in one field without taking screen space | — | — | `ai.preset.tooltip` |
 | `txt_ceiling` | `TextBox` (outlined) | One line for “Monthly limit, US dollars”, with the label and `error` state built in | — | — | `ai.ceiling.tooltip` |
 | `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `common.save.button.tooltip` |
 | `card_usage` | `Card` with `CardContentContainer` | Keeps everything about “Use this month” together as one subject | — | — | — |
+| `hdg_usage` | `Heading` | Names the “Use this month” panel, as `Card` has no title of its own | title-medium | — | — |
 | `li_spend` | `ListItem` | Estimated spend against the limit | — | — | — |
-| `pi_spend` | `LinearProgressIndicator` | Spend as part of the limit | — | — | — |
+| `lpi_spend` | `LinearProgressIndicator` | Spend as part of the limit | — | — | — |
 | `dd_month` | `DropdownMenu` (outlined) | “Month”: one of the months held, picked in one field without taking screen space | — | — | `ai.month.tooltip` |
-| `grid_usage` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `dg_usage` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
 
 ### 3. Data
 
@@ -124,7 +126,7 @@ The key is held in the Vault. While AI is paused the tab says why (limit reached
 
 ## AssistButton
 
-Away from its own page an assist offers copy only. Mybizz-FDA registers only the assists its features give it.
+Away from its own page an assist offers copy only. Only the assists the product's features register are offered.
 
 ### 1. Form
 
@@ -140,17 +142,17 @@ Away from its own page an assist offers copy only. Mybizz-FDA registers only the
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `btn_assist` | `IconButton` | A small control beside the field or page title | — | — | `assist.open.tooltip` |
+| `ibtn_assist` | `IconButton` | A small control beside the field or page title | — | — | `assist.open.tooltip` |
 | `dlg_assist` | `Dialog` | A floating panel that keeps the page visible | — | — | — |
 | `dd_assist` | `DropdownMenu` (outlined) | “Help with”: one of the assists the role allows, picked in one field without taking screen space | — | — | `assist.kind.tooltip` |
 | `txt_hint` | `TextArea` (outlined) | “A few words from you” can run to several lines; `TextArea` grows the field and keeps its label | — | — | `assist.hint.tooltip` |
 | `btn_run` | `Button` (filled) | Filled: “Write” is the main action | — | — | `assist.run.button.tooltip` |
-| `pi_wait` | `LinearProgressIndicator` | Shows the request is working or waiting | — | — | — |
+| `lpi_wait` | `LinearProgressIndicator` | Shows the request is working or waiting | — | — | — |
 | `txt_result` | `TextArea` (outlined) | The draft must be editable | — | — | `assist.result.tooltip` |
 | `btn_insert` | `Button` (outlined) | Outlined: “Insert” ranks below the main action | — | — | `assist.insert.button.tooltip` |
 | `btn_replace` | `Button` (outlined) | Outlined: “Replace” ranks below the main action | — | — | `assist.replace.button.tooltip` |
 | `btn_append` | `Button` (outlined) | Outlined: “Add to end” ranks below the main action | — | — | `assist.append.button.tooltip` |
-| `btn_copy` | `IconButton` | Copies in one tap | — | — | `assist.copy.tooltip` |
+| `ibtn_copy` | `IconButton` | Copies in one tap | — | — | `assist.copy.tooltip` |
 | `btn_cancel` | `Button` (text) | Text button: “Cancel” is a side action, kept quiet | — | — | `common.cancel.button.tooltip` |
 
 ### 3. Data
@@ -161,9 +163,11 @@ The form shows no stored data.
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
-| Open | `btn_assist_click` | `list_assists` | The page's assist chosen |
+| Open | `ibtn_assist_click` | `list_assists` | The page's assist chosen |
 | Write | `btn_run_click` | `run_assist` | A draft, or why not |
 | Use the draft | `btn_insert_click`, `btn_replace_click`, `btn_append_click` | none | Raises the component's `x-` event for the page; nothing is saved until the page saves |
+| Copy the draft | `ibtn_copy_click` | none | The draft is copied |
+| Cancel | `btn_cancel_click` | none | The panel closes and the page is unchanged |
 
 ### 5. Empty State
 

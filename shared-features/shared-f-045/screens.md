@@ -1,7 +1,7 @@
 ---
 title: "shared-f-045-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-2d9fdf74"
 ---
 # shared-f-045 — Screens
@@ -26,7 +26,7 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 |---|---|---|---|---|---|
 | `sw_voice` | `Switch` beside a `Text` | An on or off setting; the `Text` names it, as `Switch` has no text of its own | — | — | `voice.enabled.tooltip` |
 | `dd_voice` | `DropdownMenu` (outlined) | “Voice”: one of the voices of your language, picked in one field without taking screen space | — | — | `voice.name.tooltip` |
-| `btn_sample` | `IconButton` | Plays a sample | — | — | `voice.sample.tooltip` |
+| `ibtn_sample` | `IconButton` | Plays a sample | — | — | `voice.sample.tooltip` |
 | `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `common.save.button.tooltip` |
 
 ### 3. Data
@@ -40,7 +40,7 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | Page load | `form_show` | `get_voice_settings` | Current values |
-| Sample | `btn_sample_click` | `play_voice_sample` | A sample plays, or AI is paused |
+| Sample | `ibtn_sample_click` | `play_voice_sample` | A sample plays, or AI is paused |
 | Save | `btn_save_click` | `save_voice_settings` | Saved |
 
 ### 5. Empty State

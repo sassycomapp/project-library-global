@@ -1,7 +1,7 @@
 ---
 title: "shared-f-031-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-e6d62dec"
 ---
 # shared-f-031 — Screens
@@ -26,9 +26,9 @@ Where the product takes payments, payment option, deposit and refund fields are 
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
 | `btn_add` | `Button` (filled) | Filled: “Add service” is the main action | — | — | `services.add.button.tooltip` |
-| `grid_services` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `dg_services` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
 | `lnk_name` | `Link` | Opens the service from its name | — | — | `services.open.tooltip` |
 | `dlg_service` | `Dialog`, `full_screen` on a narrow window | A long editor that keeps the list in place | — | — | — |
 | `txt_name` | `TextBox` (outlined) | One line for “Name”, with the label and `error` state built in | — | — | `service.name.tooltip` |
@@ -47,6 +47,7 @@ Where the product takes payments, payment option, deposit and refund fields are 
 | `dd_intake` | `DropdownMenu` (outlined) | “Questions form”: one saved form, picked in one field without taking screen space | — | — | `service.intake.tooltip` |
 | `sw_active` | `Switch` beside a `Text` | An on or off setting; the `Text` names it, as `Switch` has no text of its own | — | — | `service.active.tooltip` |
 | `card_intake` | `Card` with `CardContentContainer` | Keeps everything about “Questions form” together as one subject | — | — | — |
+| `hdg_intake` | `Heading` | Names the “Questions form” panel, as `Card` has no title of its own | title-medium | — | — |
 | `txt_form_name` | `TextBox` (outlined) | One line for “Form name”, with the label and `error` state built in | — | — | `intake.name.tooltip` |
 | `rp_fields` | `RepeatingPanel` (standard) of `TextBox` and `DropdownMenu` rows | “Question”: one row per question, picked in one field without taking screen space | — | — | `intake.field.tooltip` |
 | `btn_add_field` | `Button` (text) | Text button: “Add question” is a side action, kept quiet | — | — | `intake.add.button.tooltip` |
@@ -69,6 +70,8 @@ Where the product takes payments, payment option, deposit and refund fields are 
 | Add or open | `btn_add_click`, `lnk_name_click` | none | The editor opens |
 | Save | `btn_save_click` | `save_service` | Saved, or the refused fields |
 | Save questions | `btn_save_intake_click` | `save_intake_form` | Saved and selectable |
+| Add a question | `btn_add_field_click` | none | An empty question row is added |
+| Cancel | `btn_cancel_click` | none | The editor closes and nothing is saved |
 
 ### 5. Empty State
 
@@ -189,18 +192,19 @@ Admin and Staff see and change only their own hours.
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
 | `dd_person` | `DropdownMenu` (outlined) | “Team member”: one of the team; Owner and Manager only, picked in one field without taking screen space | — | — | `availability.person.tooltip` |
 | `rp_week` | `RepeatingPanel` (standard) of weekday rows | Seven repeated rows | — | — | — |
 | `sw_day` | `Switch` | Open or closed that day | — | — | `availability.day.tooltip` |
-| `tp_start` | `TimePicker` | “From” is one time of day, typed or set on a dial | — | — | `availability.start.tooltip` |
-| `tp_end` | `TimePicker` | “To” is one time of day, typed or set on a dial | — | — | `availability.end.tooltip` |
+| `tp_start` | `TimePicker` | “From” is one time of day, typed or set on a dial. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `availability.start.tooltip` |
+| `tp_end` | `TimePicker` | “To” is one time of day, typed or set on a dial. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `availability.end.tooltip` |
 | `btn_save_hours` | `Button` (filled) | Filled: “Save hours” is the main action | — | — | `availability.save.button.tooltip` |
 | `card_exceptions` | `Card` with `CardContentContainer` | Keeps everything about “Days that differ” together as one subject | — | — | — |
-| `dp_date` | `DatePicker` | “Date” is one date, typed or picked from a calendar | — | — | `availability.exception.date.tooltip` |
+| `hdg_exceptions` | `Heading` | Names the “Days that differ” panel, as `Card` has no title of its own | title-medium | — | — |
+| `dp_date` | `DatePicker` | “Date” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `availability.exception.date.tooltip` |
 | `sw_available` | `Switch` beside a `Text` | An on or off setting; the `Text` names it, as `Switch` has no text of its own | — | — | `availability.exception.available.tooltip` |
-| `tp_ex_start` | `TimePicker` | “From” is one time of day, typed or set on a dial | — | — | `availability.exception.start.tooltip` |
-| `tp_ex_end` | `TimePicker` | “To” is one time of day, typed or set on a dial | — | — | `availability.exception.end.tooltip` |
+| `tp_ex_start` | `TimePicker` | “From” is one time of day, typed or set on a dial. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `availability.exception.start.tooltip` |
+| `tp_ex_end` | `TimePicker` | “To” is one time of day, typed or set on a dial. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `availability.exception.end.tooltip` |
 | `txt_reason` | `TextBox` (outlined) | One line for “Reason”, with the label and `error` state built in | — | — | `availability.exception.reason.tooltip` |
 | `btn_add_exception` | `Button` (outlined) | Outlined: “Add date” ranks below the main action | — | — | `availability.exception.add.button.tooltip` |
 | `rp_exceptions` | `RepeatingPanel` (standard) of `ListItem` | One row for each date | — | — | — |
@@ -313,14 +317,15 @@ These rows have no practitioner: they limit every practitioner's slots.
 |---|---|---|---|---|---|
 | `rp_week` | `RepeatingPanel` (standard) of weekday rows | Seven repeated rows | — | — | — |
 | `sw_day` | `Switch` | Open or closed that day | — | — | `hours.day.tooltip` |
-| `tp_start` | `TimePicker` | “From” is one time of day, typed or set on a dial | — | — | `hours.start.tooltip` |
-| `tp_end` | `TimePicker` | “To” is one time of day, typed or set on a dial | — | — | `hours.end.tooltip` |
+| `tp_start` | `TimePicker` | “From” is one time of day, typed or set on a dial. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `hours.start.tooltip` |
+| `tp_end` | `TimePicker` | “To” is one time of day, typed or set on a dial. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `hours.end.tooltip` |
 | `btn_save_hours` | `Button` (filled) | Filled: “Save hours” is the main action | — | — | `hours.save.button.tooltip` |
 | `card_exceptions` | `Card` with `CardContentContainer` | Keeps everything about “Days that differ” together as one subject | — | — | — |
-| `dp_date` | `DatePicker` | “Date” is one date, typed or picked from a calendar | — | — | `hours.exception.date.tooltip` |
+| `hdg_exceptions` | `Heading` | Names the “Days that differ” panel, as `Card` has no title of its own | title-medium | — | — |
+| `dp_date` | `DatePicker` | “Date” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `hours.exception.date.tooltip` |
 | `sw_available` | `Switch` beside a `Text` | An on or off setting; the `Text` names it, as `Switch` has no text of its own | — | — | `hours.exception.available.tooltip` |
-| `tp_ex_start` | `TimePicker` | “From” is one time of day, typed or set on a dial | — | — | `hours.exception.start.tooltip` |
-| `tp_ex_end` | `TimePicker` | “To” is one time of day, typed or set on a dial | — | — | `hours.exception.end.tooltip` |
+| `tp_ex_start` | `TimePicker` | “From” is one time of day, typed or set on a dial. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `hours.exception.start.tooltip` |
+| `tp_ex_end` | `TimePicker` | “To” is one time of day, typed or set on a dial. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `hours.exception.end.tooltip` |
 | `txt_reason` | `TextBox` (outlined) | One line for “Reason”, with the label and `error` state built in | — | — | `hours.exception.reason.tooltip` |
 | `btn_add_exception` | `Button` (outlined) | Outlined: “Add date” ranks below the main action | — | — | `hours.exception.add.button.tooltip` |
 | `rp_exceptions` | `RepeatingPanel` (standard) of `ListItem` | One row for each date | — | — | — |
@@ -409,7 +414,7 @@ These rows have no practitioner: they limit every practitioner's slots.
 
 ## CalendarForm
 
-Staff see only their own bookings and no team member choice. Status colours wait for the theme status colour roles; the status word and icon are always shown.
+Staff see only their own bookings and no team member choice. The status icon takes `theme:status-pending` for a pending booking and `theme:status-success` for a confirmed or completed one; the status word and icon are always shown.
 
 ### 1. Form
 
@@ -425,16 +430,17 @@ Staff see only their own bookings and no team member choice. Status colours wait
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
 | `btn_new` | `Button` (filled) | Filled: “New booking” is the main action (Owner, Manager and Admin) | — | — | `calendar.new.button.tooltip` |
-| `bg_view` | `ButtonGroup` (single choice) | One of three views | — | — | `calendar.view.tooltip` |
-| `btn_prev` | `IconButton` | Moves back | — | — | `common.previous.tooltip` |
+| `bgrp_view` | `ButtonGroup` (single choice) | One of three views. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `calendar.view.tooltip` |
+| `ibtn_prev` | `IconButton` | Moves back | — | — | `common.previous.tooltip` |
 | `btn_today` | `Button` (text) | Jumps to today | — | — | `calendar.today.tooltip` |
-| `btn_next` | `IconButton` | Moves on | — | — | `common.next.tooltip` |
+| `ibtn_next` | `IconButton` | Moves on | — | — | `common.next.tooltip` |
 | `dd_person` | `DropdownMenu` (outlined) | “Team member”: one of the team, picked in one field without taking screen space | — | — | `calendar.person.tooltip` |
 | `cb_cancelled` | `Checkbox` | Shows cancelled bookings | — | — | `calendar.cancelled.tooltip` |
 | `grid_days` | `GridPanel` (standard) with a `RepeatingPanel` per day | The theme has no calendar or grid container | — | — | — |
 | `chip_item` | `Chip` (assist) with icon | One booking or blocked time, small enough for a day cell | — | — | `calendar.item.tooltip` |
+| `text_item_status` | `Text` with icon | The status icon beside the item; `icon_color` carries the status colour, which `Chip` has no property for | body-small | — | — |
 | `tmr_refresh` | `Timer` (standard) | Refreshes every 60 seconds; the theme has none | — | — | — |
 
 ### 3. Data
@@ -449,7 +455,7 @@ Staff see only their own bookings and no team member choice. Status colours wait
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | List the team | `form_show` | `list_team_members` | The person filter |
-| Page load, view, move, filter, timer | `form_show`, `bg_view_change`, `btn_prev_click`, `btn_next_click`, `btn_today_click`, `dd_person_change`, `cb_cancelled_change`, `tmr_refresh_tick` | `get_calendar_items` | The period's items |
+| Page load, view, move, filter, timer | `form_show`, `bgrp_view_change`, `ibtn_prev_click`, `ibtn_next_click`, `btn_today_click`, `dd_person_change`, `cb_cancelled_change`, `tmr_refresh_tick` | `get_calendar_items` | The period's items |
 | Open a booking | `chip_item_click` | none | `bookings.BookingForm` opens |
 | New booking | `btn_new_click` | none | `bookings.BookingForm` opens empty, or with the chosen slot |
 
@@ -525,7 +531,7 @@ Staff see only their own bookings and no team member choice. Status colours wait
 
 ## BookingForm
 
-Only the actions the status allows are shown. Status colours wait for the theme status colour roles; the status word and icon are always shown.
+Only the actions the status allows are shown. The status icon takes `theme:status-pending` for a pending booking and `theme:status-success` for a confirmed or completed one; the status word and icon are always shown.
 
 ### 1. Form
 
@@ -541,12 +547,13 @@ Only the actions the status allows are shown. Status colours wait for the theme 
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `sheet_new` | The layout's sidesheet with `SidesheetContent` | A guided multi-step task (UI Standards section 8) | — | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `side_new` | The layout's sidesheet with `SidesheetContent` | A guided multi-step task (UI Standards section 8) | — | — | — |
 | `dd_service` | `DropdownMenu` (outlined) | “Service”: one of the services, picked in one field without taking screen space | — | — | `booking.service.tooltip` |
 | `dd_person` | `DropdownMenu` (outlined) | “Team member”: one of the team, or any available, picked in one field without taking screen space | — | — | `booking.person.tooltip` |
-| `dp_day` | `DatePicker` | “Day” is one date, typed or picked from a calendar | — | — | `booking.day.tooltip` |
-| `rp_slots` | `RepeatingPanel` (standard) of `Chip` (filter) | The free slots as quick choices | — | — | `booking.slot.tooltip` |
+| `dp_day` | `DatePicker` | “Day” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `booking.day.tooltip` |
+| `rp_slots` | `RepeatingPanel` (standard) of `Chip` (filter) | The free slots as quick choices | — | — | — |
+| `chip_slot` | `Chip` (filter) | One free time; a click chooses it | — | — | `booking.slot.tooltip` |
 | `dd_meeting` | `DropdownMenu` (outlined) | “Meeting type”: the service's types, picked in one field without taking screen space | — | — | `booking.meeting.tooltip` |
 | `txt_address` | `TextArea` (outlined) | “Customer's address” can run to several lines; `TextArea` grows the field and keeps its label | — | — | `booking.address.tooltip` |
 | `txt_first` | `TextBox` (outlined) | One line for “First name”, with the label and `error` state built in | — | — | `booking.first_name.tooltip` |
@@ -556,9 +563,9 @@ Only the actions the status allows are shown. Status colours wait for the theme 
 | `txt_notes` | `TextArea` (outlined) | “Notes” can run to several lines; `TextArea` grows the field and keeps its label | — | — | `booking.notes.tooltip` |
 | `btn_create` | `Button` (filled) | Filled: “Book” is the main action of a new booking | — | — | `booking.create.button.tooltip` |
 | `li_facts` | `ListItem` rows | Shows the facts of an existing booking | — | — | — |
-| `chip_status` | `Chip` (assist) with icon | The status word and icon | — | — | — |
-| `btn_confirm` | `Button` (filled) | Filled: “Confirm” is the main actionPrimary action of a pending booking | — | — | `booking.confirm.button.tooltip` |
-| `btn_complete` | `Button` (filled) | Filled: “Mark completed” is the main actionPrimary action of a confirmed booking | — | — | `booking.complete.button.tooltip` |
+| `text_status` | `Text` with icon | A short state with a word and an icon; `icon_color` carries the status colour, which `Chip` has no property for | body-medium | — | — |
+| `btn_confirm` | `Button` (filled) | Filled: “Confirm” is the main action of a pending booking | — | — | `booking.confirm.button.tooltip` |
+| `btn_complete` | `Button` (filled) | Filled: “Mark completed” is the main action of a confirmed booking | — | — | `booking.complete.button.tooltip` |
 | `btn_no_show` | `Button` (outlined) | Outlined: “Did not attend” ranks below the main action | — | — | `booking.no_show.button.tooltip` |
 | `btn_move` | `Button` (outlined) | Outlined: “Change time” ranks below the main action | — | — | `booking.move.button.tooltip` |
 | `btn_repeat` | `Button` (outlined) | Outlined: “Repeat” ranks below the main action | — | — | `booking.repeat.button.tooltip` |
@@ -584,6 +591,7 @@ Only the actions the status allows are shown. Status colours wait for the theme 
 | Change time | `btn_move_click` | `get_free_times`, `reschedule_booking` | Moved; new invite sent |
 | Cancel | `btn_cancel_booking_click` | `cancel_booking` | Cancelled after confirmation |
 | Repeat | `btn_repeat_click` | none | `bookings.RecurringForm` opens |
+| Choose a time | `chip_slot_click` | none | The time is chosen for the booking |
 
 ### 5. Empty State
 
@@ -683,14 +691,16 @@ No empty state: the form asks for input and lists no data.
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `rp_services` | `RepeatingPanel` (standard) of `InteractiveCard` | The whole card chooses the service | — | — | `book.service.tooltip` |
-| `sheet_steps` | The layout's sidesheet with `SidesheetContent` | The guided steps (UI Standards section 8) | — | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `rp_services` | `RepeatingPanel` (standard) of `InteractiveCard` | The whole card chooses the service | — | — | — |
+| `icard_service` | `InteractiveCard` | One service; the whole card is the choice | — | — | `book.service.tooltip` |
+| `side_steps` | The layout's sidesheet with `SidesheetContent` | The guided steps (UI Standards section 8) | — | — | — |
 | `dd_person` | `DropdownMenu` (outlined) | “With”: a practitioner, or any available, picked in one field without taking screen space | — | — | `book.person.tooltip` |
-| `dp_day` | `DatePicker` | “Day” is one date, typed or picked from a calendar | — | — | `book.day.tooltip` |
-| `rp_slots` | `RepeatingPanel` (standard) of `Chip` (filter) | The free slots | — | — | `book.slot.tooltip` |
-| `txt_zone` | `Text` | Names the time zone of the shown times | body-small | — | — |
-| `sw_zone` | `Switch` | Shows the business's time zone | — | — | `book.zone.tooltip` |
+| `dp_day` | `DatePicker` | “Day” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `book.day.tooltip` |
+| `rp_slots` | `RepeatingPanel` (standard) of `Chip` (filter) | The free slots | — | — | — |
+| `chip_slot` | `Chip` (filter) | One free time; a click chooses it | — | — | `book.slot.tooltip` |
+| `text_zone` | `Text` | Names the time zone of the shown times | body-small | — | — |
+| `sw_zone` | `Switch` beside a `Text` | Shows the business's time zone; the `Text` names it, as `Switch` has no text of its own | — | — | `book.zone.tooltip` |
 | `dd_meeting` | `DropdownMenu` (outlined) | “How to meet”: the service's types, picked in one field without taking screen space | — | — | `book.meeting.tooltip` |
 | `txt_address` | `TextArea` (outlined) | “Your address” can run to several lines; `TextArea` grows the field and keeps its label | — | — | `book.address.tooltip` |
 | `txt_name` | `TextBox` (outlined) | One line for “Your name”, with the label and `error` state built in | — | — | `book.name.tooltip` |
@@ -701,7 +711,7 @@ No empty state: the form asks for input and lists no data.
 | `cb_accept` | `Checkbox` | Never ticked in advance (f-026 rule 9) | — | — | `book.accept.tooltip` |
 | `lnk_policies` | `Link` | Opens the published policies | — | — | `book.policy.tooltip` |
 | `btn_book` | `Button` (filled) | Filled: “Confirm booking” is the main action | — | — | `book.confirm.button.tooltip` |
-| `txt_done` | `Text` | Confirms the booking on screen | headline-small | — | — |
+| `hdg_done` | `Heading` | Confirms the booking on screen | headline-small | — | — |
 
 ### 3. Data
 
@@ -717,6 +727,9 @@ No empty state: the form asks for input and lists no data.
 | Page load | `form_show` | `get_booking_page`, `acceptance_box` | Services; the acceptance text where policies are published |
 | Choose person, day, zone | `dd_person_change`, `dp_day_change`, `sw_zone_change` | `get_free_times` | Free slots |
 | Confirm | `btn_book_click` | `create_booking` | Booked, shown on screen and emailed; or the nearest free times |
+| Choose a time | `chip_slot_click` | none | The time is chosen for the booking |
+| Choose a service | `icard_service_click` | none | The guided steps open for that service |
+| Read the policies | `lnk_policies_click` | none | `public_pages.PolicyForm` opens |
 
 ### 5. Empty State
 
@@ -750,6 +763,7 @@ No empty state: the form asks for input and lists no data.
 | `book.day.label` | Day |
 | `book.slot.tooltip` | Choose a start time. |
 | `book.zone.tooltip` | Show times in the business time zone. |
+| `book.zone.label` | Business time zone |
 | `book.meeting.tooltip` | Choose how to meet. |
 | `book.meeting.label` | How to meet |
 | `book.address.tooltip` | Needed for a visit. |
@@ -807,14 +821,15 @@ No empty state: the form asks for input and lists no data.
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
 | `li_facts` | `ListItem` rows | Service, date, time and status | — | — | — |
 | `btn_reschedule` | `Button` (filled) | Filled: “Change time” is the main action | — | — | `manage.move.button.tooltip` |
-| `dp_day` | `DatePicker` | “New day” is one date, typed or picked from a calendar | — | — | `manage.day.tooltip` |
-| `rp_slots` | `RepeatingPanel` (standard) of `Chip` (filter) | The free slots | — | — | `manage.slot.tooltip` |
+| `dp_day` | `DatePicker` | “New day” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `manage.day.tooltip` |
+| `rp_slots` | `RepeatingPanel` (standard) of `Chip` (filter) | The free slots | — | — | — |
+| `chip_slot` | `Chip` (filter) | One free time; a click chooses it | — | — | `manage.slot.tooltip` |
 | `btn_cancel_booking` | `Button` (outlined) | Outlined: “Cancel booking” ranks below the main action | — | — | `manage.cancel.button.tooltip` |
 | `dlg_confirm` | `Dialog` | Confirms the cancellation | — | — | — |
-| `txt_contact` | `Text` | How to reach the business after the free-cancellation time | body-medium | — | — |
+| `text_contact` | `Text` | How to reach the business after the free-cancellation time | body-medium | — | — |
 | `btn_book_again` | `Button` (outlined) | The empty state's action | — | — | `manage.book.button.tooltip` |
 
 ### 3. Data
@@ -832,6 +847,8 @@ No empty state: the form asks for input and lists no data.
 | Choose a day | `dp_day_change` | `get_free_times` | Free slots |
 | Move | `btn_reschedule_click` | `reschedule_by_token` | Moved; new invite sent |
 | Cancel | `btn_cancel_booking_click` | `cancel_by_token` | Cancelled after confirmation |
+| Choose a time | `chip_slot_click` | none | The time is chosen; “Change time” moves the booking to it |
+| Book again | `btn_book_again_click` | none | `bookings.PublicBookingForm` opens |
 
 ### 5. Empty State
 
@@ -888,6 +905,8 @@ No empty state: the form asks for input and lists no data.
 
 ## RecurringForm
 
+Staff repeat, and stop, only their own bookings.
+
 ### 1. Form
 
 | Item | Value |
@@ -904,7 +923,7 @@ No empty state: the form asks for input and lists no data.
 |---|---|---|---|---|---|
 | `dlg_repeat` | `Dialog` | A short form over the booking | — | — | — |
 | `dd_pattern` | `DropdownMenu` (outlined) | “How often”: one of three fixed values, picked in one field without taking screen space | — | — | `repeat.pattern.tooltip` |
-| `dp_end` | `DatePicker` | “Until” is one date, typed or picked from a calendar | — | — | `repeat.end.tooltip` |
+| `dp_end` | `DatePicker` | “Until” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `repeat.end.tooltip` |
 | `btn_create` | `Button` (filled) | Filled: “Make series” is the main action | — | — | `repeat.create.button.tooltip` |
 | `rp_clashes` | `RepeatingPanel` (standard) of `ListItem` | Lists times that could not be booked | — | — | — |
 | `btn_stop` | `Button` (text) | Text button: “Stop series” is a side action, kept quiet (destructive, shown for an existing series) | — | — | `repeat.stop.button.tooltip` |
@@ -923,6 +942,7 @@ No empty state: the form asks for input and lists no data.
 | Page load | `form_show` | `get_booking` | The booking and any series |
 | Make series | `btn_create_click` | `create_recurring_series` | Bookings made; clashes listed |
 | Stop series | `btn_stop_click` | `cancel_recurring_series` | Future bookings cancelled after confirmation |
+| Cancel | `btn_cancel_click` | none | The dialog closes and nothing is saved |
 
 ### 5. Empty State
 
@@ -935,7 +955,7 @@ No empty state: the form asks for input and lists no data.
 | Owner | all |
 | Manager | all |
 | Admin | all |
-| Staff | all |
+| Staff | own |
 | Customer | none |
 | SignedOut | none |
 

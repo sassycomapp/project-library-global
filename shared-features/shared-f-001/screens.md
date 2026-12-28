@@ -1,7 +1,7 @@
 ---
 title: "shared-f-001-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-2090755f"
 ---
 # shared-f-001 — Screens
@@ -25,7 +25,7 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `card_signin` | `Card` with `CardContentContainer` | One centred card (UI Standards section 7) | — | — | — |
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
 | `txt_email` | `TextBox` (outlined) | One line for “Email”, with the label and `error` state built in; `type` email gives the email keyboard | — | — | `auth.signin.email.tooltip` |
 | `txt_password` | `TextBox` (outlined) | `hide_text` hides the password (UI Standards section 8) | — | — | `auth.signin.password.tooltip` |
 | `btn_signin` | `Button` (filled) | Filled: “Sign in” is the main action | — | — | `auth.signin.submit.button.tooltip` |
@@ -34,8 +34,8 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 | `btn_verify` | `Button` (filled) | Filled: “Verify” is the main action of the second step (shown in place of `btn_signin`) | — | — | `auth.signin.verify.button.tooltip` |
 | `btn_passkey` | `Button` (outlined) | The other kind of second factor | — | — | `auth.signin.passkey.button.tooltip` |
 | `btn_reset_factor` | `Button` (text) | Text button: “Lost your second factor?” is a side action, kept quiet | — | — | `auth.signin.reset_factor.button.tooltip` |
-| `prg_wait` | `LoadingIndicator` | A short wait of unknown length | — | — | — |
-| `txt_message` | `Text` | Error or result, with an icon so that colour is not the only signal | body-medium | — | — |
+| `load_wait` | `LoadingIndicator` | A short wait of unknown length | — | — | — |
+| `text_message` | `Text` | Error or result, with an icon so that colour is not the only signal | body-medium | — | — |
 
 ### 3. Data
 
@@ -123,17 +123,17 @@ No empty state: the form asks for input and lists no data.
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `card_setpw` | `Card` with `CardContentContainer` | One centred card | — | — | — |
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
 | `txt_password` | `TextBox` (outlined) | `hide_text`; `supporting_text` states the rule | — | — | `auth.setpw.password.tooltip` |
 | `txt_repeat` | `TextBox` (outlined) | `hide_text` keeps “Repeat password” unreadable on screen | — | — | `auth.setpw.repeat.tooltip` |
-| `btn_save_password` | `Button` (filled) | Filled: “Set password” is the main actionPrimary action of the first step | — | — | `auth.setpw.submit.button.tooltip` |
-| `txt_factor` | `Text` | Explains the second step | body-medium | — | — |
+| `btn_save_password` | `Button` (filled) | Filled: “Set password” is the main action of the first step | — | — | `auth.setpw.submit.button.tooltip` |
+| `text_factor` | `Text` | Explains the second step | body-medium | — | — |
 | `btn_use_passkey` | `Button` (outlined) | One of the two kinds of second factor | — | — | `auth.setpw.passkey.button.tooltip` |
 | `btn_use_app` | `Button` (outlined) | The other kind; hidden for an Owner | — | — | `auth.setpw.app.button.tooltip` |
 | `img_qr` | `Image` (standard) | The theme has no component that shows a picture | — | — | — |
 | `txt_code` | `TextBox` (outlined) | One line for “6-digit code”, with the label and `error` state built in | — | — | `auth.setpw.code.tooltip` |
-| `btn_confirm_code` | `Button` (filled) | Filled: “Confirm” is the main actionPrimary action of the authenticator step | — | — | `auth.setpw.confirm.button.tooltip` |
-| `txt_message` | `Text` | Error or result, with an icon | body-medium | — | — |
+| `btn_confirm_code` | `Button` (filled) | Filled: “Confirm” is the main action of the authenticator step | — | — | `auth.setpw.confirm.button.tooltip` |
+| `text_message` | `Text` | Error or result, with an icon | body-medium | — | — |
 
 ### 3. Data
 
@@ -208,7 +208,7 @@ No empty state: the form asks for input and lists no data.
 
 ## UsersForm
 
-A row never offers an action the server refuses: none on the signed-in user's own role or status, none that removes the last active Owner, and for a Manager only Admin and Staff rows and roles. The status chip's success and pending colours wait for the theme status colour roles.
+A row never offers an action the server refuses: none on the signed-in user's own role or status, none that removes the last active Owner, and for a Manager only Admin and Staff rows and roles. An active person's status icon takes `theme:status-success` and an invited person's `theme:status-pending`. “Takes bookings” (`mnu_practitioner`) calls a function of f-031 and is wired with the f-031 ticket that builds it.
 
 ### 1. Form
 
@@ -226,19 +226,19 @@ A row never offers an action the server refuses: none on the signed-in user's ow
 |---|---|---|---|---|---|
 | `btn_invite` | `Button` (filled) | Filled: “Invite team member” is the main action of the list | — | — | `users.invite.button.tooltip` |
 | `btn_audit` | `Button` (outlined) | Outlined: “Audit trail” ranks below the main action (Owner only) | — | — | `users.audit.button.tooltip` |
-| `grid_users` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
-| `chip_status` | `Chip` (assist) with icon | A short state with a word and an icon | — | — | — |
-| `imenu_row` | `IconButtonMenu` | Several actions of a row without a button for each | — | — | `users.row.menu.tooltip` |
-| `mi_role` | `MenuItem` | Menu row “Change role” acts on its own row only | — | — | `users.row.role.tooltip` |
-| `mi_resend` | `MenuItem` | Menu row “Send invitation again” acts on its own row only, only while invited | — | — | `users.row.resend.tooltip` |
-| `mi_status` | `MenuItem` | Menu row “Deactivate” acts on its own row only | — | — | `users.row.status.tooltip` |
-| `mi_practitioner` | `MenuItem` with `selected` | Shows and changes whether this person takes bookings; only where the product has bookings | — | — | `users.row.practitioner.tooltip` |
-| `mi_sessions` | `MenuItem` | Owner only | — | — | `users.row.sessions.tooltip` |
+| `dg_users` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `text_status` | `Text` with icon | A short state with a word and an icon; `icon_color` carries the status colour, which `Chip` has no property for | body-medium | — | — |
+| `ibm_row` | `IconButtonMenu` | Several actions of a row without a button for each | — | — | `users.row.menu.tooltip` |
+| `mnu_role` | `MenuItem` | Menu row “Change role” acts on its own row only | — | — | `users.row.role.tooltip` |
+| `mnu_resend` | `MenuItem` | Menu row “Send invitation again” acts on its own row only, only while invited | — | — | `users.row.resend.tooltip` |
+| `mnu_status` | `MenuItem` | Menu row “Deactivate” acts on its own row only | — | — | `users.row.status.tooltip` |
+| `mnu_practitioner` | `MenuItem` with `selected` | Shows and changes whether this person takes bookings; only where the product has bookings | — | — | `users.row.practitioner.tooltip` |
+| `mnu_sessions` | `MenuItem` | Owner only | — | — | `users.row.sessions.tooltip` |
 | `dlg_invite` | `Dialog`, modal form 480px | A short form that keeps the list in view | — | — | — |
 | `txt_name` | `TextBox` (outlined) | One line for “Full name”, with the label and `error` state built in | — | — | `users.invite.name.tooltip` |
 | `txt_email` | `TextBox` (outlined) | One line for “Email”, with the label and `error` state built in; `type` email gives the email keyboard | — | — | `users.invite.email.tooltip` |
 | `dd_role` | `DropdownMenu` (outlined) | “Role”: one of a few fixed values, picked in one field without taking screen space | — | — | `users.invite.role.tooltip` |
-| `btn_send_invite` | `Button` (filled) | Filled: “Send invitation” is the main actionPrimary action of the dialog | — | — | `users.invite.send.button.tooltip` |
+| `btn_send_invite` | `Button` (filled) | Filled: “Send invitation” is the main action of the dialog | — | — | `users.invite.send.button.tooltip` |
 | `btn_cancel` | `Button` (text) | Closes the dialog | — | — | `common.cancel.button.tooltip` |
 | `dlg_confirm` | `Dialog` | Confirms a change that ends access | — | — | — |
 
@@ -254,13 +254,15 @@ A row never offers an action the server refuses: none on the signed-in user's ow
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | Page load | `form_show` | `list_users` | The team list |
-| Set who takes bookings | `mi_practitioner_click` | `save_practitioner` | The person is offered, or no longer offered, for booking |
+| Set who takes bookings | `mnu_practitioner_click` | `save_practitioner` | The person is offered, or no longer offered, for booking |
 | Invite | `btn_send_invite_click` | `invite_user` | The person is listed as invited; a fresh sign-in is asked first when the role is Owner |
 | Open the audit trail | `btn_audit_click` | none | `settings.AuditForm` opens |
-| Send again | `mi_resend_click` | `resend_invitation` | A new link is sent |
-| Change role | `mi_role_click` | `change_role` | After a fresh sign-in the new role shows |
-| Deactivate or reactivate | `mi_status_click` | `set_account_status` | Status changes after confirmation |
-| End sessions | `mi_sessions_click` | `end_user_sessions` | Signed out everywhere after confirmation |
+| Send again | `mnu_resend_click` | `resend_invitation` | A new link is sent |
+| Change role | `mnu_role_click` | `change_role` | After a fresh sign-in the new role shows |
+| Deactivate or reactivate | `mnu_status_click` | `set_account_status` | Status changes after confirmation |
+| End sessions | `mnu_sessions_click` | `end_user_sessions` | Signed out everywhere after confirmation |
+| Open the invitation | `btn_invite_click` | none | The invitation dialog opens |
+| Cancel | `btn_cancel_click` | none | The dialog closes and nothing is saved |
 
 ### 5. Empty State
 
@@ -353,7 +355,7 @@ A row never offers an action the server refuses: none on the signed-in user's ow
 
 ## AccountForm
 
-My booking profile (`card_booking`) is built with ticket 15 and shows only to a person who takes bookings. My calendar (`card_calendar`) is built with ticket 21 and shows only where the product has f-031.2. The calendar state comes from `get_calendar_connection` (f-031), so the common account function reads no booking data.
+My booking profile (`card_booking`) is built with the ticket of f-031 that builds `save_practitioner` and shows only to a person who takes bookings. My calendar (`card_calendar`) is built with the ticket of f-031.2 and shows only where the product has f-031.2. The calendar state comes from `get_calendar_connection` (f-031), so the common account function reads no booking data.
 
 ### 1. Form
 
@@ -369,28 +371,33 @@ My booking profile (`card_booking`) is built with ticket 15 and shows only to a 
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
 | `card_profile` | `Card` with `CardContentContainer` | Keeps everything about “Your details” together as one subject | — | — | — |
+| `hdg_profile` | `Heading` | Names the “Your details” panel, as `Card` has no title of its own | title-medium | — | — |
 | `txt_name` | `TextBox` (outlined) | One line for “Full name”, with the label and `error` state built in | — | — | `account.name.tooltip` |
 | `txt_phone` | `TextBox` (outlined) | One line for “Phone”, with the label and `error` state built in; `type` tel gives the number keyboard | — | — | `account.phone.tooltip` |
 | `dd_language` | `DropdownMenu` (outlined) | “Language”: one of the offered languages, picked in one field without taking screen space | — | — | `account.language.tooltip` |
 | `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `common.save.button.tooltip` |
 | `card_password` | `Card` with `CardContentContainer` | Keeps everything about “Password” together as one subject | — | — | — |
+| `hdg_password` | `Heading` | Names the “Password” panel, as `Card` has no title of its own | title-medium | — | — |
 | `txt_old` | `TextBox` (outlined) | `hide_text` keeps “Current password” unreadable on screen | — | — | `account.password.old.tooltip` |
 | `txt_new` | `TextBox` (outlined) | `hide_text` keeps “New password” unreadable on screen | — | — | `account.password.new.tooltip` |
 | `btn_password` | `Button` (outlined) | Outlined: “Change password” ranks below the main action | — | — | `account.password.button.tooltip` |
 | `card_email` | `Card` with `CardContentContainer` | Keeps everything about “Sign-in email” together as one subject | — | — | — |
-| `txt_current_email` | `Text` | Shows the current address | body-medium | — | — |
+| `hdg_email` | `Heading` | Names the “Sign-in email” panel, as `Card` has no title of its own | title-medium | — | — |
+| `text_current_email` | `Text` | Shows the current address | body-medium | — | — |
 | `txt_new_email` | `TextBox` (outlined) | One line for “New email”, with the label and `error` state built in; `type` email gives the email keyboard | — | — | `account.email.new.tooltip` |
 | `btn_email` | `Button` (outlined) | Outlined: “Change email” ranks below the main action | — | — | `account.email.button.tooltip` |
 | `card_booking` | `Card` with `CardContentContainer` | Keeps everything about “My booking profile” together as one subject | — | — | — |
+| `hdg_booking` | `Heading` | Names the “My booking profile” panel, as `Card` has no title of its own | title-medium | — | — |
 | `img_photo` | `Image` (standard) | The theme has no component that shows a stored picture | — | — | — |
-| `fl_photo` | `FileLoader` | “Photo (optional)” opens the device's file chooser | — | — | `account.booking.photo.tooltip` |
+| `fu_photo` | `FileLoader` | “Photo (optional)” opens the device's file chooser | — | — | `account.booking.photo.tooltip` |
 | `txt_specialisations` | `TextBox` (outlined) | One line for “What you specialise in (optional)”, with the label and `error` state built in | — | — | `account.booking.specialisations.tooltip` |
 | `txt_meeting_link` | `TextBox` (outlined) | One line for “Video meeting link (optional)”, with the label and `error` state built in | — | — | `account.booking.link.tooltip` |
 | `btn_save_booking` | `Button` (outlined) | Outlined: “Save booking profile” ranks below the main action | — | — | `account.booking.save.button.tooltip` |
 | `card_calendar` | `Card` with `CardContentContainer` | Keeps everything about “My calendar” together as one subject | — | — | — |
-| `txt_calendar_state` | `Text` with icon | Says whether the calendar is connected | body-medium | — | — |
+| `hdg_calendar` | `Heading` | Names the “My calendar” panel, as `Card` has no title of its own | title-medium | — | — |
+| `text_calendar_state` | `Text` with icon | Says whether the calendar is connected | body-medium | — | — |
 | `btn_connect` | `Button` (outlined) | Shown while not connected | — | — | `account.calendar.connect.button.tooltip` |
 | `btn_disconnect` | `Button` (text) | Shown while connected | — | — | `account.calendar.disconnect.button.tooltip` |
 
@@ -399,8 +406,8 @@ My booking profile (`card_booking`) is built with ticket 15 and shows only to a 
 | Element | Table | Column |
 |---|---|---|
 | `txt_name`, `txt_phone`, `dd_language` | `users` | `full_name`, `phone`, `language` |
-| `txt_current_email` | `users` | `email`, `pending_email` |
-| `txt_calendar_state` | `calendar_connections` | `connected` |
+| `text_current_email` | `users` | `email`, `pending_email` |
+| `text_calendar_state` | `calendar_connections` | `connected` |
 | `img_photo` | `users` | `photo` |
 | `txt_specialisations` | `users` | `specialisations` |
 | `txt_meeting_link` | `users` | `meeting_link` |
@@ -518,15 +525,15 @@ No empty state: the form always shows the user's own account.
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `pnl_filters` | `FlowPanel` (standard) | A row of filters; the theme has no container component | — | — | — |
-| `dp_from` | `DatePicker` | “From” is one date, typed or picked from a calendar | — | — | `audit.filter.from.tooltip` |
-| `dp_to` | `DatePicker` | “To” is one date, typed or picked from a calendar | — | — | `audit.filter.to.tooltip` |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `flow_filters` | `FlowPanel` (standard) | A row of filters; the theme has no container component | — | — | — |
+| `dp_from` | `DatePicker` | “From” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `audit.filter.from.tooltip` |
+| `dp_to` | `DatePicker` | “To” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `audit.filter.to.tooltip` |
 | `dd_user` | `DropdownMenu` (outlined) | “Person”: one of the team, picked in one field without taking screen space | — | — | `audit.filter.user.tooltip` |
 | `dd_action` | `DropdownMenu` (outlined) | “Action”: one of the recorded kinds, picked in one field without taking screen space | — | — | `audit.filter.action.tooltip` |
 | `dd_object` | `DropdownMenu` (outlined) | “Record type”: one of the recorded types, picked in one field without taking screen space | — | — | `audit.filter.object.tooltip` |
 | `btn_clear` | `Button` (outlined) | Outlined: “Clear filters” ranks below the main action (also the empty state's action) | — | — | `common.clear_filters.button.tooltip` |
-| `grid_audit` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `dg_audit` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
 
 ### 3. Data
 
@@ -539,7 +546,7 @@ No empty state: the form always shows the user's own account.
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | Page load | `form_show` | `list_audit`, `list_users` | Newest entries |
-| Change a filter | `dp_from_change` and each filter's `change` | `list_audit` | Filtered entries |
+| Change a filter | `dp_from_change`, `dp_to_change`, `dd_user_change`, `dd_action_change`, `dd_object_change` | `list_audit` | Filtered entries |
 | Clear filters | `btn_clear_click` | `list_audit` | All entries |
 
 ### 5. Empty State

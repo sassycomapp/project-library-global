@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-specification"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-a4d19245"
 ---
 # shared-f-031 — Specification
@@ -116,7 +116,7 @@ A booking message that waits for approval expires at the booking's start or canc
 | `confirm_booking`, `complete_booking`, `mark_no_show`, `cancel_booking`, `reschedule_booking` | Owner, Manager, Admin; Staff for their own (`complete_booking`: also from a member check-in, f-052) | Booking; `cancel_booking` also `requested_by` | Booking | `invalid_status`, `slot_taken` |
 | `get_calendar_items` | Team members | Period, filters | Items | — |
 | `save_service`, `save_availability`, `save_exception`, `save_resource`, `save_group_session`, `save_intake_form` | Owner, Manager; practitioners for their own hours | Fields | Row | `invalid` |
-| `create_recurring_series`, `cancel_recurring_series` | Customer for their own; team members | Booking, pattern, end | Series, clashes | `invalid` |
+| `create_recurring_series`, `cancel_recurring_series` | Customer for their own; Owner, Manager, Admin; Staff for their own | Booking, pattern, end | Series, clashes | `invalid` |
 | `connect_calendar`, `disconnect_calendar` | The team member | — | Google's sign-in address; — | `oauth_failed` |
 | `open_group_sessions` | Anyone | Service | Sessions with places left | — |
 | `list_services` | Team members | — | Services, intake forms and practitioners | `not_allowed` |
@@ -156,3 +156,11 @@ Server-only: `on_booking_paid` (f-032), `register_booking_price_rule`, `register
 ## 6. Text and languages
 
 Emails, invites and the manage page are in the customer's own language when the customer has an account, else in the business language (decision 26). Service texts are in the business language. Fixed texts exist in the five languages.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-timezone-utc-storage-display-conversion]]](C:/dev/project-library-global/adr-global/adr-timezone-utc-storage-display-conversion.md) (storing and showing times); [[[default:security-global/threat-models/sec-business-logic-race-conditions]]](C:/dev/project-library-global/security-global/threat-models/sec-business-logic-race-conditions.md) (double booking); [[[default:security-global/threat-models/sec-third-party-calendar-access]]](C:/dev/project-library-global/security-global/threat-models/sec-third-party-calendar-access.md) (Google Calendar); [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) and [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles); [[[default:security-global/requirements/sec-requirements-third-party-integration]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-third-party-integration.md) (outside services); [[[default:adr-global/adr-real-time-and-background-tasks]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) (scheduled tasks); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts in five languages).
+- **Uses:** the features under "Depends on" in the scope, and these, which only this specification names: [[[default:shared-features/shared-f-003/scope|f-003]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (setup steps); [[[default:shared-features/shared-f-010/scope|f-010]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md) (status colours); [[[default:shared-features/shared-f-036/scope|f-036]]](C:/dev/project-library-global/shared-features/shared-f-036/scope.md) (dispute evidence); [[[default:shared-features/shared-f-037/scope|f-037]]](C:/dev/project-library-global/shared-features/shared-f-037/scope.md) (consumer terms); [[[default:shared-features/shared-f-049/scope|f-049]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md) (front desk replies).
+- **Built from:** [[[default:shared-features/shared-f-031/scope|the scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md); [[[default:shared-features/shared-f-031/shared-f-031-schema]]](C:/dev/project-library-global/shared-features/shared-f-031/shared-f-031-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-031/tests|the acceptance tests]]](C:/dev/project-library-global/shared-features/shared-f-031/tests.md).
+- **Topics:** bookings; payments; messages; outside services; security; languages.

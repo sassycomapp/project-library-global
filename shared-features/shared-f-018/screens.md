@@ -1,7 +1,7 @@
 ---
 title: "shared-f-018-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-c6750d99"
 ---
 # shared-f-018 — Screens
@@ -10,7 +10,7 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 
 ## EmailTab
 
-Mybizz-FDA forwards only, so there is no choice of email mode and `set_email_mode` has no control here. The auto-reply is edited as a saved reply on `knowledge.KnowledgeForm`. The legal lines and links of each email are added by the system and are not shown for editing.
+Where the product only forwards email, there is no choice of email mode and `set_email_mode` has no control here. “Set up records” and “Check again” show to the Owner only. The auto-reply is edited as a saved reply on `knowledge.KnowledgeForm`. The legal lines and links of each email are added by the system and are not shown for editing.
 
 ### 1. Form
 
@@ -27,20 +27,23 @@ Mybizz-FDA forwards only, so there is no choice of email mode and `set_email_mod
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `card_receive` | `Card` with `CardContentContainer` | Keeps everything about “Receiving enquiries” together as one subject | — | — | — |
-| `txt_inbound` | `Text` | Shows the forwarding address | title-medium | — | — |
-| `btn_copy` | `IconButton` | Copies the address | — | — | `email.copy.tooltip` |
-| `txt_forward` | `Text` | How to forward from your own mailbox | body-medium | — | — |
+| `hdg_receive` | `Heading` | Names the “Receiving enquiries” panel, as `Card` has no title of its own | title-medium | — | — |
+| `hdg_inbound` | `Heading` | Shows the forwarding address | title-medium | — | — |
+| `ibtn_copy` | `IconButton` | Copies the address | — | — | `email.copy.tooltip` |
+| `text_forward` | `Text` | How to forward from your own mailbox | body-medium | — | — |
 | `card_send` | `Card` with `CardContentContainer` | Keeps everything about “Sending” together as one subject | — | — | — |
+| `hdg_send` | `Heading` | Names the “Sending” panel, as `Card` has no title of its own | title-medium | — | — |
 | `li_from` | `ListItem` | The address your emails come from | — | — | — |
 | `rp_records` | `RepeatingPanel` (standard) of `ListItem` | Each domain record with its state, as a word and icon | — | — | — |
-| `btn_request` | `Button` (outlined) | Outlined: “Set up records” ranks below the main action (shown with your own domain) | — | — | `email.records.button.tooltip` |
-| `btn_check` | `Button` (text) | Text button: “Check again” is a side action, kept quiet | — | — | `email.check.button.tooltip` |
+| `btn_request` | `Button` (outlined) | Outlined: “Set up records” ranks below the main action (Owner only, shown with your own domain) | — | — | `email.records.button.tooltip` |
+| `btn_check` | `Button` (text) | Text button: “Check again” is a side action, kept quiet (Owner only) | — | — | `email.check.button.tooltip` |
 | `card_templates` | `Card` with `CardContentContainer` | Keeps everything about “Email wording” together as one subject | — | — | — |
+| `hdg_templates` | `Heading` | Names the “Email wording” panel, as `Card` has no title of its own | title-medium | — | — |
 | `dd_type` | `DropdownMenu` (outlined) | “Email”: one of the template types, picked in one field without taking screen space | — | — | `email.type.tooltip` |
 | `dd_language` | `DropdownMenu` (outlined) | “Language”: one of five languages, picked in one field without taking screen space | — | — | `email.language.tooltip` |
 | `txt_subject` | `TextBox` (outlined) | One line for “Subject”, with the label and `error` state built in | — | — | `email.subject.tooltip` |
 | `txt_message` | `TextArea` (outlined) | “Message” can run to several lines; `TextArea` grows the field and keeps its label | — | — | `email.message.tooltip` |
-| `txt_edited` | `Text` | Says whether the wording is yours or the standard one | body-small | — | — |
+| `text_edited` | `Text` | Says whether the wording is yours or the standard one | body-small | — | — |
 | `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `common.save.button.tooltip` |
 | `btn_reset` | `Button` (text) | Text button: “Use standard” is a side action, kept quiet | — | — | `email.reset.button.tooltip` |
 
@@ -61,6 +64,7 @@ Mybizz-FDA forwards only, so there is no choice of email mode and `set_email_mod
 | Choose email or language | `dd_type_change`, `dd_language_change` | `get_templates` | The wording in use |
 | Save | `btn_save_click` | `save_template` | Saved, or the unknown placeholder named |
 | Use standard | `btn_reset_click` | `reset_template` | Standard wording again |
+| Copy the address | `ibtn_copy_click` | none | The address is copied |
 
 ### 5. Empty State
 

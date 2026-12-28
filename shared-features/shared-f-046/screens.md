@@ -1,7 +1,7 @@
 ---
 title: "shared-f-046-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-7aa23ea2"
 ---
 # shared-f-046 — Screens
@@ -27,12 +27,13 @@ Shown inside `settings.ChannelsTab`, only while `whatsapp_available` is on.
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `card_wa` | `Card` with `CardContentContainer` | Keeps everything about “WhatsApp” together as one subject | — | — | — |
+| `hdg_wa` | `Heading` | Names the “WhatsApp” panel, as `Card` has no title of its own | title-medium | — | — |
 | `li_number` | `ListItem` | The connected number and its state | — | — | — |
-| `txt_cost` | `Text` | Who pays Meta, and the payment method reminder | body-medium | — | — |
-| `btn_connect` | `Button` (filled) | Filled: “Connect number” is the main action while not connected | — | — | `whatsapp.connect.button.tooltip` |
+| `text_cost` | `Text` | Who pays Meta, and the payment method reminder | body-medium | — | — |
+| `btn_connect` | `Button` (outlined) | Outlined: “Connect number” ranks below the one main action of the Channels tab that holds this form (while not connected) | — | — | `whatsapp.connect.button.tooltip` |
 | `btn_test` | `Button` (outlined) | Outlined: “Send test” ranks below the main action | — | — | `whatsapp.test.button.tooltip` |
 | `btn_disconnect` | `Button` (text) | Text button: “Disconnect” is a side action, kept quiet (destructive) | — | — | `whatsapp.disconnect.button.tooltip` |
-| `grid_templates` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `dg_templates` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
 | `btn_resubmit` | `Button` (text) | On a rejected or paused template; Owner and Manager | — | — | `whatsapp.resubmit.tooltip` |
 | `dlg_confirm` | `Dialog` | Confirms disconnecting | — | — | — |
 

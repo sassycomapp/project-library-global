@@ -1,7 +1,7 @@
 ---
 title: "shared-f-003-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-873de378"
 ---
 # shared-f-003 — Screens
@@ -10,7 +10,7 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 
 ## WizardForm
 
-Each step has its own help video and tooltip, taken from the feature it belongs to. A step that sets a Settings value shows that tab with "Return to setup". The legal step cannot be changed after it is confirmed.
+Each step has its own help video and tooltip, taken from the feature it belongs to. A step that sets a Settings value has a button that opens that tab with "Return to setup". The legal step cannot be changed after it is confirmed.
 
 ### 1. Form
 
@@ -26,10 +26,12 @@ Each step has its own help video and tooltip, taken from the feature it belongs 
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `pi_progress` | `LinearProgressIndicator` | Progress through the steps | — | — | — |
-| `rp_steps` | `RepeatingPanel` (standard) of `ListItem` | Every step with its state; an earlier step can be opened | — | — | `wizard.step.tooltip` |
-| `slot_step` | `ColumnPanel` (standard) holding the step's own fields or Settings tab | Each step belongs to its feature | — | mobile | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `lpi_progress` | `LinearProgressIndicator` | Progress through the steps | — | — | — |
+| `rp_steps` | `RepeatingPanel` (standard) of `ListItem` | Every step with its state; an earlier step can be opened | — | — | — |
+| `li_step` | `ListItem`, `clickable` | One step with its state; a click opens an earlier step. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `wizard.step.tooltip` |
+| `col_step` | `ColumnPanel` (standard) holding the step's own fields, or `btn_open_tab` | Each step belongs to its feature | — | mobile | — |
+| `btn_open_tab` | `Button` (outlined) | Outlined: “Open settings” ranks below the main action (on a step that sets a Settings value) | — | — | `wizard.open_tab.button.tooltip` |
 | `btn_next` | `Button` (filled) | Filled: “Save and continue” is the main action | — | — | `wizard.next.button.tooltip` |
 | `btn_back` | `Button` (text) | Text button: “Back” is a side action, kept quiet | — | — | `wizard.back.button.tooltip` |
 | `btn_skip` | `Button` (text) | On steps that may be skipped | — | — | `wizard.skip.button.tooltip` |
@@ -51,6 +53,9 @@ Each step has its own help video and tooltip, taken from the feature it belongs 
 | Continue | `btn_next_click` | `complete_step` | Saved, or what is missing |
 | Skip | `btn_skip_click` | `skip_step` | Marked skipped |
 | Test enquiry | `btn_test_click` | `submit_enquiry` | The path shown |
+| Back | `btn_back_click` | none | The step before shows |
+| Open an earlier step | `li_step_click` | none | That step shows |
+| Open a Settings tab | `btn_open_tab_click` | none | `settings.SettingsForm` opens at the step's tab, with "Return to setup" |
 
 ### 5. Empty State
 
@@ -96,6 +101,8 @@ No empty state: the form asks for input and lists no data.
 | `wizard.back.button` | Back |
 | `wizard.skip.button.tooltip` | Do this later. |
 | `wizard.skip.button` | Skip for now |
+| `wizard.open_tab.button.tooltip` | Set this up in Settings, then return here. |
+| `wizard.open_tab.button` | Open settings |
 | `wizard.test.button.tooltip` | Try your web form end to end. |
 | `wizard.test.button` | Run a test enquiry |
 | `wizard.failed.error` | This step is not complete yet. |
@@ -133,9 +140,9 @@ The footer links the published policies (D14).
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `txt_name` | `Text` | The business name | headline-small | — | — |
-| `txt_body` | `Text` | The holding message | body-medium | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_name` | `Heading` | The business name | headline-small | — | — |
+| `text_body` | `Text` | The holding message | body-medium | — | — |
 | `btn_sign_in` | `Button` (text) | For the team | — | — | `holding.sign_in.button.tooltip` |
 
 ### 3. Data

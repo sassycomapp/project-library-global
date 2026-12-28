@@ -1,7 +1,7 @@
 ---
 title: "shared-f-008-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-091915ab"
 ---
 # shared-f-008 — Screens
@@ -27,15 +27,17 @@ The rows come from files in the business's own storage, not from a table. While 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `card_export` | `Card` with `CardContentContainer` | Keeps everything about “Export your data” together as one subject | — | — | — |
-| `txt_export` | `Text` | What the export holds | body-medium | — | — |
+| `hdg_export` | `Heading` | Names the “Export your data” panel, as `Card` has no title of its own | title-medium | — | — |
+| `text_export` | `Text` | What the export holds | body-medium | — | — |
 | `btn_export` | `Button` (filled) | Filled: “Export all data” is the main action (needs a fresh sign-in check) | — | — | `data.export.button.tooltip` |
-| `pi_export` | `LinearProgressIndicator` | Shows the export is running | — | — | — |
+| `lpi_export` | `LinearProgressIndicator` | Shows the export is running | — | — | — |
 | `btn_download` | `Button` (outlined) | Outlined: “Download” ranks below the main action when ready | — | — | `data.download.button.tooltip` |
 | `card_history` | `Card` with `CardContentContainer` | Keeps everything about “History” together as one subject | — | — | — |
+| `hdg_history` | `Heading` | Names the “History” panel, as `Card` has no title of its own | title-medium | — | — |
 | `dd_kind` | `DropdownMenu` (outlined) | “What”: one of three kinds, picked in one field without taking screen space | — | — | `data.kind.tooltip` |
-| `dp_start` | `DatePicker` | “From” is one date, typed or picked from a calendar | — | — | `data.from.tooltip` |
-| `dp_end` | `DatePicker` | “To” is one date, typed or picked from a calendar | — | — | `data.to.tooltip` |
-| `grid_history` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `dp_start` | `DatePicker` | “From” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `data.from.tooltip` |
+| `dp_end` | `DatePicker` | “To” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `data.to.tooltip` |
+| `dg_history` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
 | `btn_more` | `Button` (text) | Text button: “Show more” is a side action, kept quiet | — | — | `data.more.button.tooltip` |
 
 ### 3. Data
@@ -135,10 +137,10 @@ As f-008 specification, "The closing page". The exit export itself is made at My
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `txt_where` | `Text` | Where the data goes (f-013 1.8, f-008) | body-medium | — | — |
-| `txt_keys` | `Text` | The keys warning (f-008 security) | body-medium | — | — |
-| `txt_images` | `Text` | What is not included | body-medium | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `text_where` | `Text` | Where the data goes (f-013 1.8, f-008) | body-medium | — | — |
+| `text_keys` | `Text` | The keys warning (f-008 security) | body-medium | — | — |
+| `text_images` | `Text` | What is not included | body-medium | — | — |
 | `btn_export` | `Button` (filled) | Filled: “Export all data” is the main action (needs a fresh sign-in check) | — | — | `exit.export.button.tooltip` |
 | `btn_download` | `Button` (outlined) | Outlined: “Download” ranks below the main action when ready | — | — | `exit.download.button.tooltip` |
 | `btn_help` | `Button` (text) | Text button: “Help” is a side action, kept quiet | — | — | `exit.help.button.tooltip` |

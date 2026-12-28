@@ -1,7 +1,7 @@
 ---
 title: "shared-f-013-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-3f76b0b4"
 ---
 # shared-f-013 — Screens
@@ -10,7 +10,7 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 
 ## PlanForm
 
-There is no change-plan button (D25). Mybizz-FDA has no annual plan and no referral kit.
+There is no change-plan button (D25). An annual plan and a referral kit are added only where the product has them.
 
 ### 1. Form
 
@@ -20,17 +20,18 @@ There is no change-plan button (D25). Mybizz-FDA has no annual plan and no refer
 | Purpose | The plan, the next renewal and the way to payment and invoices |
 | Screen type and width | Settings, 1000px (a tab of `settings.SettingsForm`) |
 | Layout | Inside `settings.SettingsForm` on `layouts.AdminLayout` |
-| Route | None: tab `plan` |
+| Route | None: tab `plan_billing` |
 
 ### 2. Elements
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `card_plan` | `Card` with `CardContentContainer` | Keeps everything about “Plan and billing” together as one subject | — | — | — |
+| `hdg_plan` | `Heading` | Names the “Plan and billing” panel, as `Card` has no title of its own | title-medium | — | — |
 | `li_plan` | `ListItem` | The plan and the next renewal date | — | — | — |
 | `rp_lines` | `RepeatingPanel` (standard) of `ListItem` | The lines of the next invoice and the total | — | — | — |
 | `btn_portal` | `Button` (filled) | Filled: “Payment and invoices” is the main action | — | — | `plan.portal.button.tooltip` |
-| `txt_none` | `Text` | For an account with no subscription (rule 14) | body-medium | — | — |
+| `text_none` | `Text` | For an account with no subscription (rule 14) | body-medium | — | — |
 
 ### 3. Data
 
@@ -109,8 +110,8 @@ A visitor or customer sees only the "Temporarily unavailable" text, with no reas
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Text` | The heading for the reason | headline-small | — | — |
-| `txt_body` | `Text` | The detail for the reason and the role | body-medium | — | — |
+| `hdg_title` | `Heading` | Page title: the reason | headline-large | — | — |
+| `text_body` | `Text` | The detail for the reason and the role | body-medium | — | — |
 | `btn_payment` | `Button` (filled) | Filled: “Manage payment” is the main action (Owner and payment reason only) | — | — | `suspended.payment.button.tooltip` |
 | `btn_settings` | `Button` (text) | Open to Owners | — | — | `suspended.settings.button.tooltip` |
 | `btn_help` | `Button` (text) | Open to Owners | — | — | `suspended.help.button.tooltip` |

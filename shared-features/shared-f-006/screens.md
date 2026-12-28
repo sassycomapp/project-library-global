@@ -1,7 +1,7 @@
 ---
 title: "shared-f-006-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-b24badca"
 ---
 # shared-f-006 — Screens
@@ -24,7 +24,7 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `sw_tooltips` | `Switch` | An on or off state; a `Button` would not show which is set | — | — | `tooltip.switch.tooltip` |
+| `sw_tooltips` | `Switch` beside a `Text` | An on or off state; a `Button` would not show which is set; the `Text` names it, as `Switch` has no text of its own | — | — | `tooltip.switch.tooltip` |
 
 ### 3. Data
 
@@ -58,6 +58,7 @@ No empty state: the switch always has a value (on for a new user).
 | Phrase key | English text |
 |---|---|
 | `tooltip.switch.tooltip` | Show or hide these short explanations. |
+| `tooltip.switch.label` | Tooltips |
 | `help.process.tooltips` | Turn tooltips on or off |
 
 ### 8. Help Videos
@@ -88,10 +89,10 @@ No empty state: the switch always has a value (on for a new user).
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `imenu_help` | `IconButtonMenu` | An icon in the app bar that opens a list; a `ButtonMenu` would take the width of words | — | — | `help.menu.button.tooltip` |
-| `mi_video` | `MenuItem`, one for each process | A menu row of the theme's own menu | — | — | `help.menu.item.tooltip` |
-| `mi_all` | `MenuItem` with `selected` | Shows whether all videos are listed; a `Switch` cannot sit in a theme menu | — | — | `help.menu.all.tooltip` |
-| `mi_none` | `MenuItem`, `enabled` false | Says that a page has no video | — | — | — |
+| `ibm_help` | `IconButtonMenu` | An icon in the app bar that opens a list; a `ButtonMenu` would take the width of words | — | — | `help.menu.button.tooltip` |
+| `mnu_video` | `MenuItem`, one for each process | A menu row of the theme's own menu | — | — | `help.menu.item.tooltip` |
+| `mnu_all` | `MenuItem` with `selected` | Shows whether all videos are listed; a `Switch` cannot sit in a theme menu | — | — | `help.menu.all.tooltip` |
+| `mnu_none` | `MenuItem`, `enabled` false | Says that a page has no video | — | — | — |
 
 ### 3. Data
 
@@ -101,12 +102,12 @@ The form shows no stored data.
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
-| Choose a video | `mi_video_click` | none | `components.VideoPlayer` opens with that video |
-| Show all help videos | `mi_all_click` | none | The list changes between this page and every page |
+| Choose a video | `mnu_video_click` | none | `components.VideoPlayer` opens with that video |
+| Show all help videos | `mnu_all_click` | none | The list changes between this page and every page |
 
 ### 5. Empty State
 
-No empty state of four parts: the menu shows the fixed catalogue, not stored data; a page without a video shows `mi_none`.
+No empty state of four parts: the menu shows the fixed catalogue, not stored data; a page without a video shows `mnu_none`.
 
 ### 6. Access
 

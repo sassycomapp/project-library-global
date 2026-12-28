@@ -1,6 +1,6 @@
 ---
 title: "shared-f-006-scope"
-updated: "2026-12-23"
+updated: "2026-12-28"
 doc-id: "mb-f169bccd"
 ---
 # shared-f-006 — Scope
@@ -32,7 +32,7 @@ Which products use each part is in the register. Rule 12 applies to every part.
 
 ### Help
 
-6. Every page shows the always-available controls of [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) section 12: the tooltips switch, the help video menu and the dashboard link.
+6. Pages show the always-available controls of [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) section 12: the help video menu on every page, the tooltips switch for every signed-in user, and the dashboard link for team members only.
 7. Every actionable component has a tooltip, which shows while the user's tooltips switch (`users.tooltips_on`, f-001) is on. The switch is on for a new user.
 8. The help video menu lists the help video of every process on the page, with a switch to list every help video of the application.
 9. A help video plays in a pop-up, f-006's own plain HTML5 video player with a subtitle track, in the user's language. Where that language's version does not yet exist, the English version plays with subtitles in the user's language.

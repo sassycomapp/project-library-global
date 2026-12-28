@@ -1,7 +1,7 @@
 ---
 title: "shared-f-026-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-5d18452e"
 ---
 # shared-f-026 — Screens
@@ -24,7 +24,7 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
 | `btn_add` | `Button` (filled) | Filled: “New policy” is the main action | — | — | `policies.add.button.tooltip` |
 | `rp_policies` | `RepeatingPanel` (standard) of `ListItem` | Name, status and version in one row each | — | — | — |
 | `lnk_edit` | `Link` | Opens the editor | — | — | `policies.open.tooltip` |
@@ -32,7 +32,7 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 | `dlg_new` | `Dialog`, modal form 480px | A short choice | — | — | — |
 | `dd_kind` | `DropdownMenu` (outlined) | “Policy”: one of the standard kinds, picked in one field without taking screen space | — | — | `policies.new.kind.tooltip` |
 | `txt_name` | `TextBox` (outlined) | One line for “Name”, with the label and `error` state built in | — | — | `policies.new.name.tooltip` |
-| `btn_create` | `Button` (filled) | Filled: “Create” is the main actionPrimary action of the dialog | — | — | `policies.create.button.tooltip` |
+| `btn_create` | `Button` (filled) | Filled: “Create” is the main action of the dialog | — | — | `policies.create.button.tooltip` |
 | `btn_cancel` | `Button` (text) | Text button: “Cancel” is a side action, kept quiet | — | — | `common.cancel.button.tooltip` |
 | `btn_delete` | `Button` (text) | Text button: “Delete” is a side action, kept quiet (drafts only) | — | — | `policies.delete.button.tooltip` |
 
@@ -50,6 +50,8 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 | Create | `btn_create_click` | `create_policy` | The editor opens |
 | Edit | `lnk_edit_click` | none | `policies.PolicyEditorForm` opens |
 | Delete | `btn_delete_click` | `delete_policy` | Removed, or refused while published |
+| Start a policy | `btn_add_click` | none | The dialog opens |
+| Cancel | `btn_cancel_click` | none | The dialog closes and nothing is saved |
 
 ### 5. Empty State
 
@@ -131,20 +133,21 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
 | `btn_publish` | `Button` (filled) | Filled: “Publish” is the main action | — | — | `policy.publish.button.tooltip` |
 | `btn_unpublish` | `Button` (text) | Text button: “Unpublish” is a side action, kept quiet | — | — | `policy.unpublish.button.tooltip` |
-| `txt_state` | `Text` | Version and publish date | body-small | — | — |
+| `text_state` | `Text` | Version and publish date | body-small | — | — |
 | `rp_clauses` | `RepeatingPanel` (standard) of `Card` | Each clause has a title, text and actions | — | — | — |
 | `txt_clause_title` | `TextBox` (outlined) | One line for “Title”, with the label and `error` state built in | — | — | `clause.title.tooltip` |
 | `txt_clause_text` | `TextArea` (outlined) | “Text” can run to several lines; `TextArea` grows the field and keeps its label | — | — | `clause.text.tooltip` |
 | `sw_active` | `Switch` beside a `Text` | An on or off setting; the `Text` names it, as `Switch` has no text of its own | — | — | `clause.active.tooltip` |
-| `btn_up` | `IconButton` | Moves a clause up | — | — | `clause.up.tooltip` |
-| `btn_down` | `IconButton` | Moves a clause down | — | — | `clause.down.tooltip` |
+| `ibtn_up` | `IconButton` | Moves a clause up | — | — | `clause.up.tooltip` |
+| `ibtn_down` | `IconButton` | Moves a clause down | — | — | `clause.down.tooltip` |
 | `btn_save_clause` | `Button` (outlined) | Outlined: “Save clause” ranks below the main action | — | — | `clause.save.button.tooltip` |
 | `btn_delete_clause` | `Button` (text) | Text button: “Delete” is a side action, kept quiet (destructive) | — | — | `clause.delete.button.tooltip` |
 | `assist_explain` | `components.AssistButton` | Explains the chosen clause in plain words | — | — | — |
 | `card_suggested` | `Card` with `CardContentContainer` | Keeps everything about “Suggested clauses” together as one subject | — | — | — |
+| `hdg_suggested` | `Heading` | Names the “Suggested clauses” panel, as `Card` has no title of its own | title-medium | — | — |
 | `rp_suggested` | `RepeatingPanel` (standard) of `ListItem` | Each suggestion with its title | — | — | — |
 | `btn_add_suggested` | `Button` (outlined) | Outlined: “Add” ranks below the main action | — | — | `clause.add_suggested.button.tooltip` |
 | `btn_add_own` | `Button` (text) | Text button: “Write my own” is a side action, kept quiet | — | — | `clause.add_own.button.tooltip` |
@@ -166,7 +169,7 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 | Add suggested | `btn_add_suggested_click` | `add_suggested_clause` | Copied, values filled in |
 | Save or write own | `btn_save_clause_click`, `btn_add_own_click` | `save_clause` | Saved |
 | Include | `sw_active_change` | `set_clause_active` | Saved |
-| Move | `btn_up_click`, `btn_down_click` | `reorder_clauses` | New order |
+| Move | `ibtn_up_click`, `ibtn_down_click` | `reorder_clauses` | New order |
 | Delete | `btn_delete_clause_click` | `delete_clause` | Removed after confirmation |
 | Publish | `btn_publish_click` | `publish_policy` | New version public |
 | Unpublish | `btn_unpublish_click` | `unpublish_policy` | Page taken down |
@@ -256,8 +259,8 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `txt_version` | `Text` | Version date | body-small | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `text_version` | `Text` | Version date | body-small | — | — |
 | `rt_policy` | `RichText` (standard) | Formatting comes from the content (UI Standards section 3); the theme has no rich text component | — | — | — |
 | `btn_home` | `Button` (outlined) | The empty state's action | — | — | `public.policy.book.button.tooltip` |
 
@@ -265,13 +268,14 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 
 | Element | Table | Column |
 |---|---|---|
-| `rt_policy`, `txt_version` | `policies` | `published_html`, `published_at`, `name` |
+| `rt_policy`, `text_version` | `policies` | `published_html`, `published_at`, `name` |
 
 ### 4. Actions
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | Page load | `form_show` | `get_policy_page` | The published text |
+| Book a time | `btn_home_click` | none | `bookings.PublicBookingForm` opens |
 
 ### 5. Empty State
 
@@ -342,7 +346,7 @@ It lists the same policies as `policies.PolicyListForm` and opens the same edito
 | `dlg_new` | `Dialog`, modal form 480px | A short choice | — | — | — |
 | `dd_kind` | `DropdownMenu` (outlined) | “Policy”: one of the standard kinds, picked in one field without taking screen space | — | — | `policies.new.kind.tooltip` |
 | `txt_name` | `TextBox` (outlined) | One line for “Name”, with the label and `error` state built in | — | — | `policies.new.name.tooltip` |
-| `btn_create` | `Button` (filled) | Filled: “Create” is the main actionPrimary action of the dialog | — | — | `policies.create.button.tooltip` |
+| `btn_create` | `Button` (filled) | Filled: “Create” is the main action of the dialog | — | — | `policies.create.button.tooltip` |
 | `btn_cancel` | `Button` (text) | Text button: “Cancel” is a side action, kept quiet | — | — | `common.cancel.button.tooltip` |
 | `btn_delete` | `Button` (text) | Text button: “Delete” is a side action, kept quiet (drafts only) | — | — | `policies.delete.button.tooltip` |
 
@@ -360,6 +364,8 @@ It lists the same policies as `policies.PolicyListForm` and opens the same edito
 | Create | `btn_create_click` | `create_policy` | The editor opens |
 | Edit | `lnk_edit_click` | none | `policies.PolicyEditorForm` opens |
 | Delete | `btn_delete_click` | `delete_policy` | Removed, or refused while published |
+| Start a policy | `btn_add_click` | none | The dialog opens |
+| Cancel | `btn_cancel_click` | none | The dialog closes and nothing is saved |
 
 ### 5. Empty State
 
@@ -444,7 +450,7 @@ The acknowledgement itself is given in the setup wizard.
 |---|---|---|---|---|---|
 | `li_legal` | `ListItem` | The policy acknowledgement and its date | — | — | — |
 | `li_data` | `ListItem` | The data statement and its date | — | — | — |
-| `txt_statement` | `Text` | What was acknowledged | body-medium | — | — |
+| `text_statement` | `Text` | What was acknowledged | body-medium | — | — |
 | `btn_setup` | `Button` (outlined) | The empty state's action | — | — | `ack.setup.button.tooltip` |
 
 ### 3. Data

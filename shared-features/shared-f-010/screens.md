@@ -1,7 +1,7 @@
 ---
 title: "shared-f-010-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-e2818191"
 ---
 # shared-f-010 — Screens
@@ -12,7 +12,7 @@ Where a product has a `palette` step in its setup wizard, the wizard shows the s
 
 ## AdminLayout
 
-The links are the areas of the product, in this order, each shown only where the product has the area and the role may use it. "Return to setup" shows only to an Owner while setup is in progress.
+The links are the areas of the product, in this order, each shown only where the product has the area and the role may use it. "Return to setup" shows only to an Owner while setup is in progress. `get_my_account` is a function of f-001 and is wired with the f-001 sign-in ticket.
 
 ### 1. Form
 
@@ -29,30 +29,33 @@ The links are the areas of the product, in this order, each shown only where the
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `layout_shell` | `m3.Layouts.NavigationDrawerLayout` | A drawer holds more than the 3 to 7 places a navigation rail is meant for | — | — | — |
-| `txt_business_name` | `Text` in slot `app_bar_title` | Plain text in the app bar; a `Heading` would compete with the page title | title-medium | — | — |
+| `text_business_name` | `Text` in slot `app_bar_title` | Plain text in the app bar; a `Heading` would compete with the page title | body-large | — | — |
 | `img_logo` | `Image` (standard) | The theme has no component that shows a stored picture | — | — | — |
-| `lnk_queue` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected`; its `badge_count` shows the number of waiting items | — | — | `nav.queue.link.tooltip` |
-| `lnk_dashboard` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.dashboard.link.tooltip` |
-| `lnk_inbox` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.inbox.link.tooltip` |
-| `lnk_contacts` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.contacts.link.tooltip` |
-| `lnk_leads` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.leads.link.tooltip` |
-| `lnk_calendar` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.calendar.link.tooltip` |
-| `lnk_services` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.services.link.tooltip` |
-| `lnk_knowledge` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.knowledge.link.tooltip` |
-| `lnk_policies` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.policies.link.tooltip` |
-| `lnk_analytics` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.analytics.link.tooltip` |
-| `lnk_settings` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.settings.link.tooltip` |
-| `lnk_help` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.help.link.tooltip` |
+| `nav_queue` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected`; its `badge_count` shows the number of waiting items | — | — | `nav.queue.link.tooltip` |
+| `nav_dashboard` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.dashboard.link.tooltip` |
+| `nav_inbox` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.inbox.link.tooltip` |
+| `nav_contacts` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.contacts.link.tooltip` |
+| `nav_leads` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.leads.link.tooltip` |
+| `nav_calendar` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.calendar.link.tooltip` |
+| `nav_services` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.services.link.tooltip` |
+| `nav_knowledge` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.knowledge.link.tooltip` |
+| `nav_policies` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.policies.link.tooltip` |
+| `nav_analytics` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.analytics.link.tooltip` |
+| `nav_settings` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.settings.link.tooltip` |
+| `nav_help` | `NavigationLink` | The layout's own navigation component (UI Standards section 9); marks the open page with `selected` | — | — | `nav.help.link.tooltip` |
 | `tooltip_switch` | `components.TooltipSwitch` in slot `app_bar_links` | The always-available tooltips control (UI Standards section 12) | — | — | — |
 | `help_menu` | `components.HelpMenu` in slot `app_bar_links` | The always-available help video control | — | — | — |
-| `btn_dashboard` | `IconButton` in slot `app_bar_links` | The always-available Dashboard control; an icon fits the app bar where a `Button` with words would not | — | — | `nav.dashboard.button.tooltip` |
+| `ibtn_dashboard` | `IconButton` in slot `app_bar_links` | The always-available Dashboard control; an icon fits the app bar where a `Button` with words would not | — | — | `nav.dashboard.button.tooltip` |
 | `avm_account` | `AvatarMenu` in slot `app_bar_links` | Shows who is signed in and holds the account actions in one place; `ButtonMenu` shows no person | — | — | `nav.account.menu.tooltip` |
+| `mnu_account` | `MenuItem` | Menu row “My account” | — | — | `nav.account.menu.account.tooltip` |
+| `mnu_signout` | `MenuItem` | Menu row “Sign out” | — | — | `nav.account.menu.signout.tooltip` |
+| `mnu_setup` | `MenuItem` | Menu row “Return to setup”, only for an Owner while setup is in progress | — | — | `nav.account.menu.complete_setup.tooltip` |
 
 ### 3. Data
 
 | Element | Table | Column |
 |---|---|---|
-| `txt_business_name` | `business_profile` | `business_name` |
+| `text_business_name` | `business_profile` | `business_name` |
 | `img_logo` | `business_profile` | `logo` |
 | `avm_account` | `users` | `full_name`, `photo` |
 | palette, applied to the page | `business_profile` | `palette` |
@@ -63,10 +66,11 @@ The links are the areas of the product, in this order, each shown only where the
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | Page load | `form_show` | `get_palette`, `get_public_header`, `get_my_account` | The saved palette, the device's light or dark mode, the role's links only and the user's tooltip setting are applied |
-| Choose a navigation link | `lnk_<name>_click` | none | The page opens |
-| Dashboard | `btn_dashboard_click` | none | The dashboard opens and remembers this page for its Return button |
-| My account | `avm_account_click` | none | `settings.AccountForm` opens |
-| Sign out | `avm_account_click` | none (`anvil.users.logout`) | The sign-in page opens |
+| Choose a navigation link | `nav_<name>_click` | none | The page opens |
+| Dashboard | `ibtn_dashboard_click` | none | The dashboard opens and remembers this page for its Return button |
+| My account | `mnu_account_click` | none | `settings.AccountForm` opens |
+| Sign out | `mnu_signout_click` | none (`anvil.users.logout`) | The sign-in page opens |
+| Return to setup | `mnu_setup_click` | none | `onboarding.WizardForm` opens |
 
 ### 5. Empty State
 
@@ -115,8 +119,11 @@ No empty state: the layout shows no list or record of its own.
 | `nav.dashboard.button` | Dashboard |
 | `nav.account.menu.tooltip` | Your account and sign out. |
 | `nav.account.menu.account` | My account |
+| `nav.account.menu.account.tooltip` | Open your own details. |
 | `nav.account.menu.signout` | Sign out |
+| `nav.account.menu.signout.tooltip` | Leave your account on this device. |
 | `nav.account.menu.complete_setup` | Return to setup |
+| `nav.account.menu.complete_setup.tooltip` | Go back to the setup steps. |
 
 ### 8. Help Videos
 
@@ -130,6 +137,8 @@ No process of its own, so no help video.
 | UF-24 | Holds the tooltips and help video controls on every page |
 
 ## CustomerLayout
+
+`get_published_policies` is a function of f-026 and is wired with the f-026 ticket that builds it; until then the footer shows no policy link.
 
 ### 1. Form
 
@@ -147,20 +156,20 @@ No process of its own, so no help video.
 |---|---|---|---|---|---|
 | `layout_shell` | `m3.Layouts.NavigationDrawerLayout` | Every layout is built on a theme layout (UI Standards section 7) | — | — | — |
 | `img_business_logo` | `Image` (standard) | The theme has no component that shows a stored picture | — | — | — |
-| `txt_business_name` | `Text` in slot `app_bar_title` | Plain text in the app bar | title-medium | — | — |
+| `text_business_name` | `Text` in slot `app_bar_title` | Plain text in the app bar | body-large | — | — |
 | `help_menu` | `components.HelpMenu` | Help videos on every page | — | — | — |
-| `pnl_footer` | `FlowPanel` (standard) | A row of footer items; the theme has no container component | — | — | — |
+| `flow_footer` | `FlowPanel` (standard) | A row of footer items; the theme has no container component | — | — | — |
 | `lnk_policy` | `Link` in a `RepeatingPanel` | A quiet text link suits a footer; a `Button` would compete with the page's action | — | — | `public.footer.policy.link.tooltip` |
-| `txt_contact` | `Text` | The business's contact details, shown only | body-small | — | — |
+| `text_contact` | `Text` | The business's contact details, shown only | body-small | — | — |
 
 ### 3. Data
 
 | Element | Table | Column |
 |---|---|---|
 | `img_business_logo` | `business_profile` | `business_logo` |
-| `txt_business_name` | `business_profile` | `business_name` |
+| `text_business_name` | `business_profile` | `business_name` |
 | `lnk_policy` | `policies` | title and address of each published policy |
-| `txt_contact` | `business_profile` | `contact_email`, `phone`, address columns |
+| `text_contact` | `business_profile` | `contact_email`, `phone`, address columns |
 
 ### 4. Actions
 
@@ -210,14 +219,15 @@ No process of its own, so no help video.
 | Module path | `layouts.BlankLayout` |
 | Purpose | A page with no navigation: sign-in, the setup wizard, and the web form and chat placed on the client's own site |
 | Screen type and width | Layout; the page sets its own width |
-| Layout | `m3.Layouts.NavigationDrawerLayout` with empty `navigation` and `app_bar_links` slots |
+| Layout | `m3.Layouts.NavigationDrawerLayout` with an empty `navigation` slot |
 | Route | None: a layout has no route |
 
 ### 2. Elements
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `layout_shell` | `m3.Layouts.NavigationDrawerLayout` | Every layout is built on a theme layout; its slots are left empty | — | — | — |
+| `layout_shell` | `m3.Layouts.NavigationDrawerLayout` | Every layout is built on a theme layout; only the help menu fills a slot | — | — | — |
+| `help_menu` | `components.HelpMenu` in slot `app_bar_links` | Help videos on every page (UI Standards section 12) | — | — | — |
 
 ### 3. Data
 
@@ -277,8 +287,9 @@ No process of its own, so no help video.
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `layout_shell` | `m3.Layouts.NavigationDrawerLayout` | Every layout is built on a theme layout | — | — | — |
-| `txt_heading` | `Heading` | The page's title | headline-large | — | — |
-| `txt_body` | `Text` | Says what to do next | body-medium | — | — |
+| `help_menu` | `components.HelpMenu` in slot `app_bar_links` | Help videos on every page (UI Standards section 12) | — | — | — |
+| `hdg_heading` | `Heading` | The page's title | headline-large | — | — |
+| `text_body` | `Text` | Says what to do next | body-medium | — | — |
 | `btn_home` | `Button` (filled) | Filled: “Go to start page” is the main action | — | — | `error.page.home.button.tooltip` |
 
 ### 3. Data
@@ -342,13 +353,13 @@ No process of its own, so no help video.
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `rp_palettes` | `RepeatingPanel` (standard) in a `FlowPanel` | Repeated cards (UI Standards section 3, item 6) | — | — | — |
-| `card_palette` | `InteractiveCard` | The whole card is the choice; a `RadioButton` list could not show a preview | — | — | `settings.palette.card.tooltip` |
-| `txt_palette_name` | `Text` | Card title | title-medium | — | — |
-| `txt_palette_fit` | `Text` | Kind of business the palette suits | body-small | — | — |
+| `icard_palette` | `InteractiveCard` | The whole card is the choice; a `RadioButton` list could not show a preview | — | — | `settings.palette.card.tooltip` |
+| `hdg_palette_name` | `Heading` | Card title | title-medium | — | — |
+| `text_palette_fit` | `Text` | Kind of business the palette suits | body-small | — | — |
 | `btn_sample_filled` | `Button` (tonal) | The card's sample of a main button; a second filled button on the screen is not allowed | — | — | — |
 | `btn_sample_outlined` | `Button` (outlined) | Sample of a secondary button | — | — | — |
 | `lnk_sample` | `Link` | Sample of a link | — | — | — |
-| `txt_sample_heading` | `Text` | Sample of a heading (scope rule 8) | headline-small | — | — |
+| `hdg_sample_heading` | `Heading` | Sample of a heading (scope rule 8) | headline-small | — | — |
 | `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `settings.palette.save.button.tooltip` |
 | `btn_cancel` | `Button` (text) | Text button: “Cancel” is a side action, kept quiet | — | — | `settings.palette.cancel.button.tooltip` |
 
@@ -362,7 +373,7 @@ No process of its own, so no help video.
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
-| Choose a card | `card_palette_click` | none | The palette is previewed on the whole screen |
+| Choose a card | `icard_palette_click` | none | The palette is previewed on the whole screen |
 | Save | `btn_save_click` | `set_palette` | Saved and confirmed by a `Snackbar`; others see it at their next page load |
 | Cancel | `btn_cancel_click` | none | The saved palette is restored |
 

@@ -1,7 +1,7 @@
 ---
 title: "shared-f-005-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-48bd83c8"
 ---
 # shared-f-005 — Screens
@@ -26,17 +26,18 @@ Cards are only those of the role: Staff see only their own bookings and today's 
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
 | `btn_return` | `Button` (text) | Returns to the screen the user came from | — | — | `common.return.button.tooltip` |
-| `bg_period` | `ButtonGroup` (single choice) | One of four periods | — | — | `dashboard.period.tooltip` |
-| `dp_start` | `DatePicker` | “From” is one date, typed or picked from a calendar | — | — | `dashboard.from.tooltip` |
-| `dp_end` | `DatePicker` | “To” is one date, typed or picked from a calendar | — | — | `dashboard.to.tooltip` |
+| `bgrp_period` | `ButtonGroup` (single choice) | One of four periods. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `dashboard.period.tooltip` |
+| `dp_start` | `DatePicker` | “From” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `dashboard.from.tooltip` |
+| `dp_end` | `DatePicker` | “To” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `dashboard.to.tooltip` |
 | `rp_alerts` | `RepeatingPanel` (standard) of `Card` | Each alert with its one action | — | — | — |
 | `btn_act` | `Button` (outlined) | Outlined: “Open” ranks below the main action on an alert | — | — | `dashboard.alert.open.button.tooltip` |
 | `btn_dismiss` | `Button` (text) | Text button: “Dismiss” is a side action, kept quiet | — | — | `dashboard.alert.dismiss.button.tooltip` |
 | `rp_cards` | `RepeatingPanel` (standard) of `Card` in a `FlowPanel` (standard) | Cards that wrap on a narrow screen | — | — | — |
 | `lnk_customer` | `Link` | Opens a named customer's record (rule 11) | — | — | `dashboard.customer.tooltip` |
 | `card_activity` | `Card` with `CardContentContainer` | The activity feed | — | — | — |
+| `hdg_activity` | `Heading` | Names the “Recent activity” panel, as `Card` has no title of its own | title-medium | — | — |
 | `rp_activity` | `RepeatingPanel` (standard) of `ListItem` | One line per entry | — | — | — |
 | `btn_more` | `Button` (text) | Text button: “Show more” is a side action, kept quiet | — | — | `dashboard.more.button.tooltip` |
 | `btn_analytics` | `Button` (filled) | Filled: “View analytics” is the main action (Owner and Manager) | — | — | `dashboard.analytics.button.tooltip` |
@@ -53,12 +54,13 @@ Cards are only those of the role: Staff see only their own bookings and today's 
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
-| Page load, period | `form_show`, `bg_period_change`, `dp_start_change`, `dp_end_change` | `get_dashboard`, `get_alerts`, `get_activity_feed` | Cards, alerts, activity |
+| Page load, period | `form_show`, `bgrp_period_change`, `dp_start_change`, `dp_end_change` | `get_dashboard`, `get_alerts`, `get_activity_feed` | Cards, alerts, activity |
 | Act on alert | `btn_act_click` | `act_on_alert` | Opens the place to fix it |
 | Dismiss | `btn_dismiss_click` | `dismiss_alert` | Hidden |
 | More activity | `btn_more_click` | `get_activity_feed` | Older entries |
 | Analytics | `btn_analytics_click` | none | `analytics.AnalyticsForm` opens |
 | Return | `btn_return_click` | none | Back to the previous screen |
+| Open a customer | `lnk_customer_click` | none | `crm.ContactForm` opens |
 
 ### 5. Empty State
 
@@ -137,7 +139,7 @@ Cards are only those of the role: Staff see only their own bookings and today's 
 
 ## AnalyticsForm
 
-Mybizz-FDA takes no payments, so no revenue columns.
+Where the product takes payments, revenue columns are added.
 
 ### 1. Form
 
@@ -153,11 +155,11 @@ Mybizz-FDA takes no payments, so no revenue columns.
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `tabs_view` | `Tabs` | Four views of one subject | — | — | — |
-| `dp_start` | `DatePicker` | “From” is one date, typed or picked from a calendar | — | — | `analytics.from.tooltip` |
-| `dp_end` | `DatePicker` | “To” is one date, typed or picked from a calendar | — | — | `analytics.to.tooltip` |
-| `grid_view` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `tabs_view` | `Tabs` | Four views of one subject. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `analytics.view.tabs.tooltip` |
+| `dp_start` | `DatePicker` | “From” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `analytics.from.tooltip` |
+| `dp_end` | `DatePicker` | “To” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `analytics.to.tooltip` |
+| `dg_view` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
 | `btn_csv` | `Button` (outlined) | Outlined: “CSV” ranks below the main action | — | — | `analytics.csv.button.tooltip` |
 | `btn_pdf` | `Button` (outlined) | Outlined: “PDF” ranks below the main action | — | — | `analytics.pdf.button.tooltip` |
 | `dd_frequency` | `DropdownMenu` (outlined) | “Email me”: daily, weekly or monthly, picked in one field without taking screen space | — | — | `analytics.frequency.tooltip` |
@@ -208,6 +210,7 @@ Mybizz-FDA takes no payments, so no revenue columns.
 | Phrase key | English text |
 |---|---|
 | `analytics.title` | Analytics |
+| `analytics.view.tabs.tooltip` | Choose which breakdown to see. |
 | `analytics.view.services` | By service |
 | `analytics.view.people` | By team member |
 | `analytics.view.channels` | By channel |

@@ -1,7 +1,7 @@
 ---
 title: "shared-f-007-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-2e467603"
 ---
 # shared-f-007 — Screens
@@ -26,16 +26,17 @@ Every admin page has the Help button that opens this form (a BaseLayout part). T
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
-| `txt_targets` | `Text` | Response targets (rule 8) | body-medium | — | — |
-| `txt_privacy` | `Text` | Said before sending (rule 3) | body-small | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
+| `text_targets` | `Text` | Response targets (rule 8) | body-medium | — | — |
+| `text_privacy` | `Text` | Said before sending (rule 3) | body-small | — | — |
 | `rg_type` | `RadioGroupPanel` with `RadioButton` | One of two | — | — | `help.type.tooltip` |
 | `cb_stops` | `Checkbox` | Shown for a problem | — | — | `help.stops.tooltip` |
 | `txt_subject` | `TextBox` (outlined) | One line for “Subject”, with the label and `error` state built in | — | — | `help.subject.tooltip` |
 | `txt_message` | `TextArea` (outlined) | “Message” can run to several lines; `TextArea` grows the field and keeps its label | — | — | `help.message.tooltip` |
-| `fl_screenshot` | `FileLoader` | One PNG or JPEG, at most 5 MB | — | — | `help.screenshot.tooltip` |
+| `fu_screenshot` | `FileLoader` | One PNG or JPEG, at most 5 MB | — | — | `help.screenshot.tooltip` |
 | `btn_send` | `Button` (filled) | Filled: “Send” is the main action | — | — | `help.send.button.tooltip` |
 | `card_tickets` | `Card` with `CardContentContainer` | Keeps everything about “My messages” together as one subject | — | — | — |
+| `hdg_tickets` | `Heading` | Names the “My messages” panel, as `Card` has no title of its own | title-medium | — | — |
 | `rp_tickets` | `RepeatingPanel` (standard) of `ListItem` | Reference, subject and status | — | — | — |
 | `lnk_ticket` | `Link` | Opens the thread | — | — | `help.open.tooltip` |
 | `rp_thread` | `RepeatingPanel` (standard) of `Card` | Messages of the thread | — | — | — |

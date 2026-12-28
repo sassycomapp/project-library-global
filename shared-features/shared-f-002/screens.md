@@ -1,7 +1,7 @@
 ---
 title: "shared-f-002-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-0d670353"
 ---
 # shared-f-002 — Screens
@@ -10,7 +10,7 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 
 ## VaultForm
 
-The "Set" state colour waits for the theme status colour roles.
+The icon of the "Set" state takes `theme:status-success` and that of "Not set" `theme:status-pending`.
 
 ### 1. Form
 
@@ -26,25 +26,26 @@ The "Set" state colour waits for the theme status colour roles.
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_intro` | `Text` | Says what the Vault is | body-medium | — | — |
+| `text_intro` | `Text` | Says what the Vault is | body-medium | — | — |
 | `card_enrol` | `Card` with `CardContentContainer` | Keeps everything about “Set up your Vault code” together as one subject | — | — | — |
+| `hdg_enrol` | `Heading` | Names the “Set up your Vault code” panel, as `Card` has no title of its own | title-medium | — | — |
 | `img_qr` | `Image` (standard) | The theme has no picture component | — | — | — |
 | `txt_code` | `TextBox` (outlined) | One line for “6-digit Vault code”, with the label and `error` state built in | — | — | `vault.code.tooltip` |
-| `btn_confirm_enrol` | `Button` (filled) | Filled: “Confirm code” is the main actionPrimary action while setting up the code | — | — | `vault.enrol.confirm.button.tooltip` |
-| `btn_open` | `Button` (filled) | Filled: “Open Vault” is the main actionPrimary action while the Vault is closed | — | — | `vault.open.button.tooltip` |
+| `btn_confirm_enrol` | `Button` (filled) | Filled: “Confirm code” is the main action while setting up the code | — | — | `vault.enrol.confirm.button.tooltip` |
+| `btn_open` | `Button` (filled) | Filled: “Open Vault” is the main action while the Vault is closed | — | — | `vault.open.button.tooltip` |
 | `btn_reset` | `Button` (text) | Text button: “Lost your authenticator?” is a side action, kept quiet | — | — | `vault.reset.button.tooltip` |
 | `btn_close` | `Button` (outlined) | Outlined: “Close Vault” ranks below the main action while open | — | — | `vault.close.button.tooltip` |
-| `grid_entries` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
-| `chip_state` | `Chip` (assist) with icon | A short state with a word and an icon | — | — | — |
-| `imenu_row` | `IconButtonMenu` | Row actions | — | — | `vault.row.menu.tooltip` |
-| `mi_set` | `MenuItem` | Menu row “Enter key” acts on its own row only | — | — | `vault.row.set.tooltip` |
-| `mi_delete` | `MenuItem` | Menu row “Delete” acts on its own row only | — | — | `vault.row.delete.tooltip` |
+| `dg_entries` | `DataGrid` with `RepeatingPanel` and `DataRowPanel` (standard) | The theme has no table | — | mobile | — |
+| `text_state` | `Text` with icon | A short state with a word and an icon; `icon_color` carries the status colour, which `Chip` has no property for | body-medium | — | — |
+| `ibm_row` | `IconButtonMenu` | Row actions | — | — | `vault.row.menu.tooltip` |
+| `mnu_set` | `MenuItem` | Menu row “Enter key” acts on its own row only | — | — | `vault.row.set.tooltip` |
+| `mnu_delete` | `MenuItem` | Menu row “Delete” acts on its own row only | — | — | `vault.row.delete.tooltip` |
 | `dlg_value` | `Dialog`, modal form 480px | Keeps the list in view | — | — | — |
 | `txt_value` | `TextBox` (outlined) | `hide_text` hides the value | — | — | `vault.value.tooltip` |
 | `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `common.save.button.tooltip` |
 | `btn_cancel` | `Button` (text) | Text button: “Cancel” is a side action, kept quiet | — | — | `common.cancel.button.tooltip` |
 | `dlg_confirm` | `Dialog` | Confirms a deletion and names what stops working | — | — | — |
-| `txt_message` | `Text` | Error or state, with an icon | body-medium | — | — |
+| `text_message` | `Text` | Error or state, with an icon | body-medium | — | — |
 
 ### 3. Data
 
@@ -62,10 +63,12 @@ The "Set" state colour waits for the theme status colour roles.
 | Confirm code | `btn_confirm_enrol_click` | `vault_confirm_enrolment` | The Vault opens |
 | Open | `btn_open_click` | `vault_open`, `vault_list` | Entries show, or the code is refused |
 | Store a key | `btn_save_click` | `vault_save` | Stored; the field is cleared |
-| Delete a key | `mi_delete_click` | `vault_delete` | Removed after confirmation |
+| Delete a key | `mnu_delete_click` | `vault_delete` | Removed after confirmation |
 | Close | `btn_close_click`, `form_hide` | `vault_close` | Closed |
 | Reset code | `btn_reset_click` | `vault_request_code_reset` | An email is sent |
 | Open the reset link | `form_show` | `vault_complete_code_reset` | The code is cleared; set up again |
+| Enter or replace a key | `mnu_set_click` | none | The dialog opens for that key |
+| Cancel | `btn_cancel_click` | none | The dialog closes and nothing is saved |
 
 ### 5. Empty State
 

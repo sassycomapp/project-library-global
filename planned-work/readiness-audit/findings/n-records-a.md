@@ -1,6 +1,6 @@
 ---
 title: "n-records-a"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-beab8b31"
 ---
 # Findings: global ADRs (first 20)
@@ -65,7 +65,7 @@ Counts: high 5, medium 7, low 4.
 - Severity: high
 - Evidence:
   - adr:33 "`bookings` stores `contact_name` alongside `contact_id` to avoid a second lookup."; :53 `booking_date=date_str`; :66-69 `b.contact_name`, `b.service_name`, `b.booking_date`, `b.total_amount` (attribute access on a row).
-  - [[[default:shared-features/shared-f-031/schema]]](C:/dev/project-library-global/shared-features/shared-f-031/schema.md):93-139: `bookings` has `contact_id`, `service_id`, `start_datetime`, `total_price`; none of `contact_name`, `service_name`, `booking_date`, `total_amount`.
+  - [[[default:shared-features/shared-f-031/shared-f-031-schema]]](C:/dev/project-library-global/shared-features/shared-f-031/shared-f-031-schema.md):93-139: `bookings` has `contact_id`, `service_id`, `start_datetime`, `total_price`; none of `contact_name`, `service_name`, `booking_date`, `total_amount`.
 - Which side is right: the f-031 schema. Technical.
 - Smallest correction:
   - adr:33 DELETE the sentence "For example, `bookings` stores `contact_name` alongside `contact_id` to avoid a second lookup."

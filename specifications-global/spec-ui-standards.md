@@ -1,7 +1,7 @@
 ---
 title: "spec-ui-standards"
 doc-id: "mb-8d841a9d"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 # Mybizz — UI Standards
 
@@ -158,11 +158,11 @@ Why: HTML templates are the format Anvil's own agent rules prefer, they are read
 
 ## 12. Always-Available Controls
 
-1. Every page shows three controls at all times:
+1. Three controls are always available. **Help videos** shows on every page. **Tooltips on/off** shows for every signed-in user, on the admin layout and, where customers sign in, on the customer layout; a visitor has no saved preference. **Dashboard** shows for team members only, on the admin layout; a customer or visitor has no dashboard:
    - **Tooltips on/off:** switches tooltips on or off for the signed-in user. The choice is saved in the user's preferences and applies on every page.
    - **Help videos:** opens a menu listing a help video link for every process on the current page. The menu has a switch to show all help videos or only those of the current page. Each video plays in the user's language, as [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) sets out.
    - **Dashboard:** opens the dashboard.
-2. The three controls live in the layout forms, so every page that sits on a layout has them.
+2. The controls live in the layout forms: the admin layout holds all three; the customer, blank and error layouts hold Help videos; the customer layout also holds Tooltips on/off where customers sign in. A server-served page, which sits on no layout, holds a link to its help video.
 3. Every actionable component has a tooltip. The tooltip is a phrase key, and it shows only while the user has tooltips switched on.
 4. The dashboard shows each user only what that user's role may see, as the application's access matrix sets out.
 5. The dashboard has a clear **Return** button that takes the user back to the page the dashboard was opened from.

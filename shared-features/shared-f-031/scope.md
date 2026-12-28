@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-scope"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-330f8e5b"
 ---
 # shared-f-031 — Scope
@@ -45,4 +45,9 @@ The one Mybizz booking engine, on the instance's own tables: customers book appo
 
 ## Depends on
 
-- f-001 users and practitioners; f-002 the Vault; f-004 time zone and settings; f-005 summaries; f-009 personal data and rate limits; f-012 usage; f-015 sample rows; f-016 contacts and leads; f-018 email; f-020 sources; f-021 business events; f-022 assists; f-023 voice; f-024 reviews; f-025 portal; f-026 acceptance; f-027 public pages; f-028 event registration; f-029 media; f-032 payments, invoices and refunds.
+- [[[default:shared-features/shared-f-001/scope|f-001]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) users and practitioners; [[[default:shared-features/shared-f-002/scope|f-002]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) the Vault; [[[default:shared-features/shared-f-004/scope|f-004]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) time zone and settings; [[[default:shared-features/shared-f-005/scope|f-005]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) summaries; [[[default:shared-features/shared-f-009/scope|f-009]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) personal data and rate limits; [[[default:shared-features/shared-f-012/scope|f-012]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) usage; [[[default:shared-features/shared-f-015/scope|f-015]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) sample rows; [[[default:shared-features/shared-f-016/scope|f-016]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) contacts and leads; [[[default:shared-features/shared-f-018/scope|f-018]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) email; [[[default:shared-features/shared-f-020/scope|f-020]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) sources; [[[default:shared-features/shared-f-021/scope|f-021]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md) business events; [[[default:shared-features/shared-f-022/scope|f-022]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md) assists; [[[default:shared-features/shared-f-023/scope|f-023]]](C:/dev/project-library-global/shared-features/shared-f-023/scope.md) voice; [[[default:shared-features/shared-f-024/scope|f-024]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md) reviews; [[[default:shared-features/shared-f-025/scope|f-025]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md) portal; [[[default:shared-features/shared-f-026/scope|f-026]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) acceptance; [[[default:shared-features/shared-f-027/scope|f-027]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md) public pages; [[[default:shared-features/shared-f-028/scope|f-028]]](C:/dev/project-library-global/shared-features/shared-f-028/scope.md) event registration; [[[default:shared-features/shared-f-029/scope|f-029]]](C:/dev/project-library-global/shared-features/shared-f-029/scope.md) media; [[[default:shared-features/shared-f-032/scope|f-032]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) payments, invoices and refunds.
+
+## Links
+
+- **Tested by:** [[[default:shared-features/shared-f-031/tests|the acceptance tests]]](C:/dev/project-library-global/shared-features/shared-f-031/tests.md).
+- **Topics:** bookings; contacts; payments; messages; website pages; outside services.

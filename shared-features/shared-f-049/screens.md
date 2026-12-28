@@ -1,7 +1,7 @@
 ---
 title: "shared-f-049-screens"
 status: draft
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-055f6a17"
 ---
 # shared-f-049 — Screens
@@ -26,7 +26,7 @@ Approve is offered only on reply items, and not in draft-only mode. Admin and St
 
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
-| `txt_title` | `Heading` | Page title | headline-large | — | — |
+| `hdg_title` | `Heading` | Page title | headline-large | — | — |
 | `dd_kind` | `DropdownMenu` (outlined) | “Show”: one of the item types, picked in one field without taking screen space | — | — | `queue.kind.tooltip` |
 | `rp_items` | `RepeatingPanel` (standard) of `Card` | Each item has a title, a line of detail and its own actions | — | — | — |
 | `chip_priority` | `Chip` (assist) with icon | High or normal, as a word and icon | — | — | — |
@@ -35,11 +35,15 @@ Approve is offered only on reply items, and not in draft-only mode. Admin and St
 | `btn_reject` | `Button` (text) | Text button: “Reject” is a side action, kept quiet (destructive) | — | — | `queue.reject.button.tooltip` |
 | `btn_snooze` | `Button` (text) | Text button: “Later” is a side action, kept quiet | — | — | `queue.snooze.button.tooltip` |
 | `btn_dismiss` | `Button` (text) | Text button: “Dismiss” is a side action, kept quiet | — | — | `queue.dismiss.button.tooltip` |
-| `menu_snooze` | `IconButtonMenu` with `MenuItem` | Three fixed choices | — | — | `queue.snooze.tooltip` |
-| `dlg_note` | `Dialog`, modal form 480px | Asks for a note or a reason | — | — | — |
+| `ibm_snooze` | `IconButtonMenu` | Three fixed choices | — | — | `queue.snooze.tooltip` |
+| `mnu_snooze_hour` | `MenuItem` | Menu row “In 1 hour” | — | — | `queue.snooze.hour.tooltip` |
+| `mnu_snooze_tomorrow` | `MenuItem` | Menu row “Tomorrow morning” | — | — | `queue.snooze.tomorrow.tooltip` |
+| `mnu_snooze_choose` | `MenuItem` | Menu row “Choose a time” | — | — | `queue.snooze.choose.tooltip` |
+| `dlg_note` | `Dialog`, modal form 480px | Asks for a note, a reason, or a day and time | — | — | — |
 | `txt_note` | `TextBox` (outlined) | One line for “Note”, with the label and `error` state built in | — | — | `queue.note.tooltip` |
-| `dp_until` | `DatePicker` | “Day” is one date, typed or picked from a calendar | — | — | `queue.until.tooltip` |
-| `tp_until` | `TimePicker` | “Time” is one time of day, typed or set on a dial | — | — | `queue.until_time.tooltip` |
+| `dp_until` | `DatePicker` | “Day” is one date, typed or picked from a calendar. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `queue.until.tooltip` |
+| `tp_until` | `TimePicker` | “Time” is one time of day, typed or set on a dial. Tooltip shown with `m3.RichTooltip`, as the component has no `tooltip` property | — | — | `queue.until_time.tooltip` |
+| `btn_save_note` | `Button` (filled) | Filled: “Save” is the main action of the dialog | — | — | `queue.note.save.button.tooltip` |
 | `btn_refresh` | `Button` (text) | The empty state's action | — | — | `queue.refresh.button.tooltip` |
 | `btn_cancel` | `Button` (text) | Text button: “Cancel” is a side action, kept quiet | — | — | `common.cancel.button.tooltip` |
 
@@ -56,9 +60,12 @@ Approve is offered only on reply items, and not in draft-only mode. Admin and St
 | Page load, filter, refresh | `form_show`, `dd_kind_change`, `btn_refresh_click` | `list_items` | Open items by priority then age |
 | Approve | `btn_approve_click` | `approve` | Sent once; item closed |
 | Edit | `btn_edit_click` | none | `inbox.ThreadForm` opens |
-| Reject | `btn_reject_click` | `reject` | Draft rejected |
-| Snooze | `menu_snooze`, item clicks | `snooze_item` | Hidden until then |
-| Dismiss | `btn_dismiss_click` | `dismiss_item` | Closed with any note |
+| Reject | `btn_reject_click` | none | The dialog asks for the reason |
+| Snooze for a set time | `mnu_snooze_hour_click`, `mnu_snooze_tomorrow_click` | `snooze_item` | Hidden until then |
+| Choose when it returns | `btn_snooze_click`, `mnu_snooze_choose_click` | none | The dialog asks for the day and time |
+| Dismiss | `btn_dismiss_click` | none | The dialog asks for an optional note |
+| Save in the dialog | `btn_save_note_click` | `reject`, `dismiss_item` or `snooze_item` | Draft rejected with its reason, item closed with any note, or item hidden until then |
+| Cancel | `btn_cancel_click` | none | The dialog closes and nothing is saved |
 
 ### 5. Empty State
 
@@ -101,10 +108,15 @@ Approve is offered only on reply items, and not in draft-only mode. Admin and St
 | `queue.dismiss.button` | Dismiss |
 | `queue.snooze.tooltip` | Choose when it returns. |
 | `queue.snooze.hour` | In 1 hour |
+| `queue.snooze.hour.tooltip` | Bring it back in 1 hour. |
 | `queue.snooze.tomorrow` | Tomorrow morning |
+| `queue.snooze.tomorrow.tooltip` | Bring it back tomorrow morning. |
 | `queue.snooze.choose` | Choose a time |
+| `queue.snooze.choose.tooltip` | Pick the day and time it returns. |
 | `queue.note.tooltip` | A reason, or a note for the record. |
 | `queue.note.label` | Note |
+| `queue.note.save.button.tooltip` | Finish with what you entered. |
+| `queue.note.save.button` | Save |
 | `queue.until.tooltip` | When it should return. |
 | `queue.until.label` | Day |
 | `queue.until_time.tooltip` | What time. |
@@ -151,12 +163,15 @@ The pledge itself is given once, in the setup wizard.
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | `card_mode` | `Card` with `CardContentContainer` | Keeps everything about “Sending replies” together as one subject | — | — | — |
+| `hdg_mode` | `Heading` | Names the “Sending replies” panel, as `Card` has no title of its own | title-medium | — | — |
 | `rg_mode` | `RadioGroupPanel` with `RadioButton` | One of three, all visible | — | — | `approval.mode.tooltip` |
-| `txt_pledge` | `Text` | Shows the recorded pledge and its date | body-medium | — | — |
+| `text_pledge` | `Text` | Shows the recorded pledge and its date | body-medium | — | — |
 | `card_front` | `Card` with `CardContentContainer` | Keeps everything about “Urgent enquiries” together as one subject | — | — | — |
+| `hdg_front` | `Heading` | Names the “Urgent enquiries” panel, as `Card` has no title of its own | title-medium | — | — |
 | `dd_assignee` | `DropdownMenu` (outlined) | “Tell this person”: one of the team, picked in one field without taking screen space | — | — | `approval.assignee.tooltip` |
 | `txt_high` | `TextBox` (outlined) | One line for “High value from”, with the label and `error` state built in | — | — | `approval.high_value.tooltip` |
 | `card_follow` | `Card` with `CardContentContainer` | Keeps everything about “Follow-ups” together as one subject | — | — | — |
+| `hdg_follow` | `Heading` | Names the “Follow-ups” panel, as `Card` has no title of its own | title-medium | — | — |
 | `txt_delay` | `TextBox` (outlined) | One line for “Wait, hours”, with the label and `error` state built in | — | — | `approval.delay.tooltip` |
 | `txt_attempts` | `TextBox` (outlined) | One line for “Most follow-ups”, with the label and `error` state built in | — | — | `approval.attempts.tooltip` |
 | `btn_save` | `Button` (filled) | Filled: “Save” is the main action | — | — | `common.save.button.tooltip` |
