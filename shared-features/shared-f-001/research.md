@@ -1,6 +1,6 @@
 ---
 title: "shared-f-001-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-72323884"
 ---
 # Mybizz Accounts Provider Research
@@ -25,3 +25,8 @@ What the public documentation of Amazon SES and Cloudflare states about the poin
 
 1. A set-password email arrives from a client's verified domain.
 2. A test bucket accepts and returns an archived audit file.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (the Amazon SES email the account emails leave through).
+- **Topics:** outside services; messages; access and roles.

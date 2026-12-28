@@ -1,6 +1,6 @@
 ---
 title: "shared-f-003-scope"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-a8146b8c"
 ---
 # shared-f-003 — Scope
@@ -69,3 +69,10 @@ f-003 takes a business from its first visit to a working instance without help: 
 - f-013: the markets, plans and Paddle checkout.
 - Every feature named in the step table.
 - `mb-5-mgmt` f-070, f-071, f-072 and f-080: the reference number, the amendment log, New client, the client's zone and DNS records, the completed release, and the audit record.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-onboarding-vs-settings-boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md) (what setup fixes and what Settings changes); [[[default:adr-global/adr-onboarding-finality]]](C:/dev/project-library-global/adr-global/adr-onboarding-finality.md) (confirmations that are never changed).
+- **Uses:** [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) (read-only wizard in demos); [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the Owner account and welcome email); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) (help videos, tooltips and app language); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (events to Mgmt); [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) (markets, plans and Paddle checkout).
+- **Tested by:** [[[default:shared-features/shared-f-003/tests]]](C:/dev/project-library-global/shared-features/shared-f-003/tests.md).
+- **Topics:** screens; payments; hosting; access and roles.

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-001-scope"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-cac8704c"
 ---
 # shared-f-001 — Scope
@@ -92,3 +92,10 @@ f-001 has no parts. Every product the register names uses it whole.
 - f-009: the `rate_limits` table that counts failed sign-ins.
 - f-012: a client instance's heartbeat and event push to Mgmt.
 - f-018.2: the emails this feature sends, through Amazon SES.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (role check on every server function); [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md) (how long audit rows are kept); [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) (the last_active heartbeat).
+- **Uses:** [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) (demo sign-ins without a second factor); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (the contact record behind a Customer account); [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md) (the customer portal); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) (screen language and tooltips switch); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (moving audit rows to the client's storage); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (the counter of failed sign-ins); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (heartbeat and events to Mgmt); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (the emails this feature sends).
+- **Tested by:** [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md).
+- **Topics:** access and roles; security.

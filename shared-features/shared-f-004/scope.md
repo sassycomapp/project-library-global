@@ -48,3 +48,10 @@ f-004 has no parts.
 - f-001: roles and the audit trail.
 - f-003: "Return to setup" and fixed values.
 - Every feature named in the tab table.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-onboarding-vs-settings-boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md) (values fixed at setup are read-only).
+- **Uses:** [[[default:shared-features/shared-f-004/shared-f-004-schema]]](C:/dev/project-library-global/shared-features/shared-f-004/shared-f-004-schema.md) (the registered settings keys); [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) (read-only profile in demos); [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles and the audit trail); [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (return to setup and fixed values).
+- **Tested by:** [[[default:shared-features/shared-f-004/tests]]](C:/dev/project-library-global/shared-features/shared-f-004/tests.md).
+- **Topics:** screens; access and roles; business.

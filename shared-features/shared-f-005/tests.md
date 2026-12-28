@@ -1,6 +1,6 @@
 ---
 title: "shared-f-005-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-740a86cb"
 ---
 # shared-f-005 — Acceptance tests
@@ -30,3 +30,8 @@ Shared by every product that uses f-005. Rule numbers are those of `scope.md`; g
 | f-005-AT-19 | A daily report scheduled | 06:00 business time | The report arrives as a PDF at the scheduling user's address only | 14 | IN |
 | f-005-AT-21 | The dashboard | Open it in each of the five languages | Every card, label, tooltip and message is in that language; money is in the system currency | — | LG |
 | f-005-AT-20 | A business in `Europe/London`, on the night the clocks go back | Hourly runs through the night | `refresh_alerts` runs once for that local date | 10 | BR |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md); [[[default:shared-features/shared-f-005/specification]]](C:/dev/project-library-global/shared-features/shared-f-005/specification.md).
+- **Topics:** testing; reports.

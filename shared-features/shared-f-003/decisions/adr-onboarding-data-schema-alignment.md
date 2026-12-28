@@ -101,3 +101,7 @@ Without strict alignment:
 - [[[default:adr-global/adr-onboarding-vs-settings-boundary|Onboarding vs Settings Boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md) — Onboarding scope definition
 - Database architecture documentation
 
+## Links
+
+- **Uses:** [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (the schema onboarding must match); [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (the onboarding feature); [[[default:shared-features/shared-f-003/shared-f-003-schema]]](C:/dev/project-library-global/shared-features/shared-f-003/shared-f-003-schema.md) (the onboarding tables).
+- **Topics:** database; screens.

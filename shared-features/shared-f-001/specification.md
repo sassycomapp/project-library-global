@@ -1,6 +1,6 @@
 ---
 title: "shared-f-001-specification"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-11c348b8"
 ---
 # shared-f-001 — Specification
@@ -152,3 +152,11 @@ Every message below exists in English, French, German, Spanish and Italian, and 
 6. The screen messages for every error code of section 2.
 
 Anvil's own emails (email confirmation, second-factor reset) use one template each, holding all five languages, English first ([[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md), section 7).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles); [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (role decorator and rate limits); [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) (every callable server function); [[[default:security-global/threat-models/sec-authentication-session]]](C:/dev/project-library-global/security-global/threat-models/sec-authentication-session.md) (sign-in and sessions); [[[default:security-global/threat-models/sec-privilege-escalation]]](C:/dev/project-library-global/security-global/threat-models/sec-privilege-escalation.md) (role changes and Owner appointment); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (Level 3 controls on administration paths); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts and Anvil emails in five languages).
+- **Uses:** [[[default:anvil-docs/users/logging-in-using-code]]](C:/dev/project-library-global/anvil-docs/users/logging-in-using-code.md) (sign-in, passwords and second factor from the app's own forms); [[[default:anvil-docs/users/two-factor-authentication]]](C:/dev/project-library-global/anvil-docs/users/two-factor-authentication.md) (authenticator apps, FIDO2 and reset by email); [[[default:anvil-docs/users/the-users-table]]](C:/dev/project-library-global/anvil-docs/users/the-users-table.md) (the Users service table); [[[default:anvil-docs/users/configuring-emails]]](C:/dev/project-library-global/anvil-docs/users/configuring-emails.md) (the Users service email templates); [[[default:anvil-docs/server/sessions-and-cookies]]](C:/dev/project-library-global/anvil-docs/server/sessions-and-cookies.md) (sign-in and last activity times kept in the session); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart.md) (the confirm-email endpoint); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (changing a Customer's contact email); [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md) (the customer portal); [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md) (action queue as the home screen).
+- **Built from:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md); [[[default:shared-features/shared-f-001/shared-f-001-schema]]](C:/dev/project-library-global/shared-features/shared-f-001/shared-f-001-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md).
+- **Topics:** access and roles; security; messages; database.

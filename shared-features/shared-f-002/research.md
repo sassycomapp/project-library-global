@@ -1,6 +1,6 @@
 ---
 title: "shared-f-002-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-e96c412a"
 ---
 # Mybizz Vault Provider Research
@@ -26,3 +26,7 @@ What the public documentation of Amazon SES and Cloudflare states about the poin
 
 1. The SMTP password derived from a client's keys signs in at the `eu-west-1` endpoint.
 2. A token limited to one bucket reads and writes that bucket only.
+
+## Links
+
+- **Topics:** outside services; security.

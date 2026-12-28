@@ -1,7 +1,7 @@
 ---
 title: "adr-onboarding-resumability"
 doc-id: "mb-46bfcbde"
-updated: "2026-12-16"
+updated: "2026-12-28"
 ---
 # Onboarding Resumability
 Status: Accepted
@@ -105,3 +105,7 @@ The onboarding flow captures substantial business information but may not suppor
 - User experience documentation
 - Onboarding flow documentation
 
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (the onboarding feature); [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) (how progress is saved and resumed).
+- **Topics:** screens; database.

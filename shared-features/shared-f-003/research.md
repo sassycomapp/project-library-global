@@ -1,6 +1,6 @@
 ---
 title: "shared-f-003-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-8483d098"
 ---
 # Mybizz Registration and Onboarding Provider Research
@@ -38,3 +38,8 @@ What the public documentation of Amazon SES, Cloudflare and Paddle states about 
 1. An invited user accepts an invitation through the API, sees the zones and can leave the account again.
 2. Which subscription events a purchase without a trial sends.
 3. Plan and assisted setup bought in one checkout.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-018/specification]]](C:/dev/project-library-global/shared-features/shared-f-018/specification.md) (the SES receipt rule limit per AWS account).
+- **Topics:** outside services; payments; hosting.

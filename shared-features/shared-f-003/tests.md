@@ -1,6 +1,6 @@
 ---
 title: "shared-f-003-tests"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-6e7d04bf"
 ---
 # shared-f-003 — Acceptance tests
@@ -45,3 +45,8 @@ Shared by every product that uses f-003. Rule numbers are those of `scope.md`; g
 | f-003-AT-34 | A product with no completed release | `set_registration_state` with `rehearsal`, then `open` | Both refused `no_release` | 22 | LG |
 | f-003-AT-35 | Paddle in `sandbox`, a product with a completed release | Set `open`; set `rehearsal` and register through the link; with a product left `open`, open the page and call `register_start` | `paddle_sandbox`; the rehearsal registers; the closed page and `registration_closed` | 23 | SC |
 | f-003-AT-36 | A registration at `cloudflare_ready`, once with Paddle in `sandbox` and once `live` | Open the checkout | It opens in that environment with its client-side token and its price ids | 23 | IN |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md); [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md).
+- **Topics:** testing; screens.

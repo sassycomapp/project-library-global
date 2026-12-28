@@ -1,6 +1,6 @@
 ---
 title: "shared-f-005-scope"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-a0164411"
 ---
 # shared-f-005 — Scope
@@ -51,3 +51,10 @@ f-005 has no parts.
 - f-018.2: sending scheduled reports.
 - f-034: the system currency.
 - Every feature named in the card, alert and analytics tables.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-data-access-patterns]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) (figures read from summary tables); [[[default:adr-global/adr-real-time-and-background-tasks]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) (the hourly and nightly tasks).
+- **Uses:** [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (figures worked out again after sample data is cleared); [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md) (Customers use the portal, not the dashboard); [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles, activity log and audit trail); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (customer records and communications log); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (sending scheduled reports); [[[default:shared-features/shared-f-034/scope]]](C:/dev/project-library-global/shared-features/shared-f-034/scope.md) (the system currency).
+- **Tested by:** [[[default:shared-features/shared-f-005/tests]]](C:/dev/project-library-global/shared-features/shared-f-005/tests.md).
+- **Topics:** reports; screens; access and roles.
