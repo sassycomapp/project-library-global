@@ -1,7 +1,7 @@
 ---
 title: "enterprise"
 doc-id: "mb-1abc0ba1"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Anvil Enterprise](#anvil-enterprise)
 
@@ -22,3 +22,8 @@ Anvil does not need an Internet connection - you can even use it on a network co
 Get in touch with us at [sales@anvil.works](mailto:sales@anvil.works) to discuss further - we would be happy to talk you through the Enterprise deployment options and offer advice about your specific use-cases.
 
 [Get in touch](mailto:contact@anvil.works)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/_index]]](C:/dev/project-library-global/anvil-docs/enterprise/_index.md) (Enterprise deployment); [[[default:anvil-docs/plans-and-accounts/_index]]](C:/dev/project-library-global/anvil-docs/plans-and-accounts/_index.md) (plans).
+- **Topics:** hosting.

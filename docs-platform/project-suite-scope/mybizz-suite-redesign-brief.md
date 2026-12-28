@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-redesign-brief"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-73dd9fce"
 ---
 # Mybizz Project Suite Redesign — Brief
@@ -73,3 +73,8 @@ Resolved aspects then move to their final homes: `docs-platform` and the other f
 3. Every fact is validated at its source file. GBrain is advisory.
 4. Lowercase kebab-case names, except where that causes a functional problem. Speech-to-text errors are corrected silently.
 5. No commits or pushes by Claude; David runs them in WSL while Claude is idle.
+
+## Links
+
+- **Uses:** [[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md) (the design that results); [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (David's decisions); [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (the one schema).
+- **Topics:** business; documents.

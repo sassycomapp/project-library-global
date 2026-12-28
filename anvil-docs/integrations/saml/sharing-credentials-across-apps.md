@@ -1,7 +1,7 @@
 ---
 title: "sharing-credentials-across-apps"
 doc-id: "mb-8f43492e"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Sharing SAML credentials across Anvil apps](#sharing-saml-credentials-across-anvil-apps)
 
@@ -22,3 +22,9 @@ If the SAML configuration is not shared, then the service provider is the app it
 If the SAML configuration is shared, then the service provider is your organisation’s Anvil account, and all your apps share the `entityID.`
 
 Therefore, if you will want to share your SAML configuration across apps, it’s best to enable this option before setting up your first app, to ensure that you use the shared `entityID` from the start.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/integrations/saml/_index]]](C:/dev/project-library-global/anvil-docs/integrations/saml/_index.md) (SAML).
+- **Topics:** outside services; access and roles.

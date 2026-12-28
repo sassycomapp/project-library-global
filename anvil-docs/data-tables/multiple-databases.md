@@ -1,7 +1,7 @@
 ---
 title: "multiple-databases"
 doc-id: "mb-d0f05e6c"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Using Multiple Databases](#using-multiple-databases)
 
@@ -40,3 +40,9 @@ The next time you begin using a database that is out of sync with the app’s sc
 Clicking the `Resolve` button in the prompt will open the database schema window. This will tell you how the [database schemas](https://www.ibm.com/think/topics/database-schema) don’t match and give you options to resolve the mismatch.
 
 Modifying the [database the editor is currently using](#switching-between-databases-in-the-editor) will update the app’s database schema.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-single-tenant-database-isolation-and-repository-hierarchy]]](C:/dev/project-library-global/adr-global/adr-single-tenant-database-isolation-and-repository-hierarchy.md) (one database per client).
+- **Uses:** [[[default:anvil-docs/data-tables/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/_index.md) (Data Tables); [[[default:anvil-docs/deployment/environments/_index]]](C:/dev/project-library-global/anvil-docs/deployment/environments/_index.md) (databases per environment).
+- **Topics:** database.

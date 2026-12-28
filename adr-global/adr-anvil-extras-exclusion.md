@@ -1,7 +1,7 @@
 ---
 title: "adr-anvil-extras-exclusion"
 doc-id: "mb-d08beff2"
-updated: "2026-11-11"
+updated: "2026-12-28"
 ---
 # Anvil Extras Exclusion
 Status: Accepted
@@ -50,3 +50,8 @@ This exclusion applies to:
 - Custom Components built from native M3 primitives
 - Material Web Components only if explicitly required and approved via ADR
 
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (which components forms use).
+- **Uses:** [[[default:anvil-docs/components/material-3/_index]]](C:/dev/project-library-global/anvil-docs/components/material-3/_index.md) (the Material 3 components); [[[default:anvil-docs/client/customisation/custom-components/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/custom-components/_index.md) (building a missing component).
+- **Topics:** screens.

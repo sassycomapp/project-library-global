@@ -1,7 +1,7 @@
 ---
 title: "logging-in-using-code"
 doc-id: "mb-92551c46"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 # [Logging in Using Code](#logging-in-using-code)
 
@@ -288,3 +288,9 @@ def login_with_password(username, password):
   else:
     return None
 ```
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (sign-in rules).
+- **Uses:** [[[default:anvil-docs/users/_index]]](C:/dev/project-library-global/anvil-docs/users/_index.md) (the Users service); [[[default:anvil-docs/users/the-users-table]]](C:/dev/project-library-global/anvil-docs/users/the-users-table.md) (the table); [[[default:anvil-docs/api/anvil.users]]](C:/dev/project-library-global/anvil-docs/api/anvil.users.md) (the module).
+- **Topics:** access and roles; security.

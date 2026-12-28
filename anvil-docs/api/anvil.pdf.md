@@ -1,7 +1,7 @@
 ---
 title: "anvil.pdf"
 doc-id: "mb-f1a10592"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.pdf` Module
 
@@ -52,3 +52,8 @@ Returns a PDF as an Anvil Media object.
 Render an Anvil form to PDF. Pass the name of the form you want to render, plus any arguments you want to pass to its constructor.
 
 Returns a PDF as an Anvil Media object.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/other-concepts/creating-pdf-files/_index]]](C:/dev/project-library-global/anvil-docs/other-concepts/creating-pdf-files/_index.md) (creating PDFs); [[[default:anvil-docs/other-concepts/creating-pdf-files/quickstart]]](C:/dev/project-library-global/anvil-docs/other-concepts/creating-pdf-files/quickstart.md) (first PDF).
+- **Topics:** reports; media.

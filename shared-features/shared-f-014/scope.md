@@ -1,6 +1,6 @@
 ---
 title: "shared-f-014-scope"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-bf32bb9d"
 ---
 # shared-f-014 — Scope
@@ -51,3 +51,10 @@ A prospect sees the real product working before paying, with no free trial and n
 - f-002, f-003, f-004: their read-only demo behaviour.
 - f-008: the bucket; f-009: rate limits.
 - f-007, f-012, f-015, f-018, f-022, f-032: Help, events, sample data, email, AI allowance and test-mode payments.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-014/decisions/adr-no-free-trial]]](C:/dev/project-library-global/shared-features/shared-f-014/decisions/adr-no-free-trial.md) (no free trial or money-back guarantee).
+- **Uses:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (demo sign-ins and roles); [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) (read-only Vault in demo); [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (read-only wizard in demo); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (read-only settings in demo); [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md) (Help from a demo); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (the demo's bucket); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (rate limits); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (events to Mgmt); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (the sample business); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (email in demo mode); [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md) (the AI allowance); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (test-mode payments); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (the Privacy Policy on the trial front desk).
+- **Tested by:** [[[default:shared-features/shared-f-014/tests]]](C:/dev/project-library-global/shared-features/shared-f-014/tests.md).
+- **Topics:** marketing; business; access and roles.

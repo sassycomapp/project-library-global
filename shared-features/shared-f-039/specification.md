@@ -1,6 +1,6 @@
 ---
 title: "shared-f-039-specification"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-151117f7"
 ---
 # shared-f-039 — Specification
@@ -70,3 +70,11 @@ No outside service.
 ## 6. Text and languages
 
 Screens, reasons and alerts in all five languages.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts in five languages).
+- **Uses:** [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (first location from the business address); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (imports paused); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (checkout hold and refunds); [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (reserving without selling twice); [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (releasing expired holds); [[[default:anvil-docs/data-tables/csv-and-excel]]](C:/dev/project-library-global/anvil-docs/data-tables/csv-and-excel.md) (importing received stock and counts); [[[default:shared-features/shared-f-041/scope]]](C:/dev/project-library-global/shared-features/shared-f-041/scope.md); [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md); [[[default:shared-features/shared-f-042/scope]]](C:/dev/project-library-global/shared-features/shared-f-042/scope.md); [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-039/scope]]](C:/dev/project-library-global/shared-features/shared-f-039/scope.md); [[[default:shared-features/shared-f-039/shared-f-039-schema]]](C:/dev/project-library-global/shared-features/shared-f-039/shared-f-039-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-039/tests]]](C:/dev/project-library-global/shared-features/shared-f-039/tests.md).
+- **Topics:** database; payments.

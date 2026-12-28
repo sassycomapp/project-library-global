@@ -1,6 +1,6 @@
 ---
 title: "ts-asvs-l3-register"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-2df33fd9"
 ---
 # Test Suite — ASVS 5.0 Level 3 Register
@@ -110,3 +110,8 @@ Where an app is hosted on anvil.works, the web server and browser settings are A
 | 17.2.6 | Media | Not applicable | — | No live audio or video |
 | 17.2.7 | Media | Not applicable | — | No live audio or video |
 | 17.2.8 | Media | Not applicable | — | No live audio or video |
+
+## Links
+
+- **Uses:** [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) (the tests).
+- **Topics:** testing; security.

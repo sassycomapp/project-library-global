@@ -1,7 +1,7 @@
 ---
 title: "sec-authentication-session"
 doc-id: "mb-e628fe60"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Threat Model — Authentication and Session Threats
 
@@ -59,3 +59,9 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (password, session and sign-in rules); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server-side checks).
+- **Uses:** [[[default:anvil-docs/users/authentication-choices]]](C:/dev/project-library-global/anvil-docs/users/authentication-choices.md) (Anvil sign-in settings); [[[default:anvil-docs/users/two-factor-authentication]]](C:/dev/project-library-global/anvil-docs/users/two-factor-authentication.md) (second factor); [[[default:anvil-docs/server/sessions-and-cookies]]](C:/dev/project-library-global/anvil-docs/server/sessions-and-cookies.md) (session handling); [[[default:anvil-docs/users/logging-in-using-code]]](C:/dev/project-library-global/anvil-docs/users/logging-in-using-code.md) (checking the signed-in user).
+- **Topics:** security; access and roles.

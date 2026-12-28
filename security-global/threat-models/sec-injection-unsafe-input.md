@@ -1,7 +1,7 @@
 ---
 title: "sec-injection-unsafe-input"
 doc-id: "mb-76e341f6"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Threat Model — Injection and Unsafe Input
 
@@ -51,3 +51,9 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (data access through Data Tables); [[[default:adr-global/adr-htmltemplate-use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) (no raw HTML forms).
+- **Uses:** [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (parameterised queries); [[[default:anvil-docs/client/adding-ui-elements/adding-html-elements]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/adding-html-elements.md) (showing text safely).
+- **Topics:** security.

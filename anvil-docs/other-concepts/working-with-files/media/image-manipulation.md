@@ -1,7 +1,7 @@
 ---
 title: "image-manipulation"
 doc-id: "mb-5db994bc"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [`image` module](#image-module)
 
@@ -65,3 +65,9 @@ The available options are:
 2.  `zoom_to_fill` - this scales the image to fill the entire Image component while maintaining its aspect ratio. If the image is too big, it will be cropped to fit.
 3.  `fill_width` - this scales the image until it fills the width of the Image component while maintaining its aspect ratio.
 4.  `original_size` - this displays the image at whatever the browser thinks the original size is. If that would cause the image to be wider than the Image component, it shrinks the image to ensure it fits within the width of the Image component.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md) (images are resized automatically).
+- **Uses:** [[[default:anvil-docs/other-concepts/working-with-files/media/_index]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/_index.md) (Media objects); [[[default:anvil-docs/api/anvil.image]]](C:/dev/project-library-global/anvil-docs/api/anvil.image.md) (the module).
+- **Topics:** media.

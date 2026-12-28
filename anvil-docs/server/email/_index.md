@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-c1c56e6b"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Email](#email)
 
@@ -24,3 +24,9 @@ For more information, see [Sending and Receiving Email](/docs/email/sending_and_
 If you’re working with sensitive data, it’s important to verify that emails come from who they claim to. Anvil has built-in support for DKIM, a system that allows senders to sign emails. You can also use some simple techniques of your own.
 
 For more information see [Security and DKIM](/docs/email/security_and_dkim)
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md) (Amazon SES is the only email service).
+- **Uses:** [[[default:anvil-docs/server/email/sending-and-receiving]]](C:/dev/project-library-global/anvil-docs/server/email/sending-and-receiving.md) (sending); [[[default:anvil-docs/server/email/attachments]]](C:/dev/project-library-global/anvil-docs/server/email/attachments.md) (attachments); [[[default:anvil-docs/server/email/security-and-dkim]]](C:/dev/project-library-global/anvil-docs/server/email/security-and-dkim.md) (trusting mail).
+- **Topics:** messages.

@@ -11,3 +11,9 @@ The feature's name, number and the products that use it are in [[[default:docs-p
 
 - [[[default:adr-global/adr-client-data-management-rights-and-mybizz-retention-boundary]]](C:/dev/project-library-global/adr-global/adr-client-data-management-rights-and-mybizz-retention-boundary.md): what Mybizz may hold of a client's data.
 - [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md): the pages the Help button sits on.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-client-data-management-rights-and-mybizz-retention-boundary]]](C:/dev/project-library-global/adr-global/adr-client-data-management-rights-and-mybizz-retention-boundary.md) (what Mybizz may hold of client data); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (the pages the Help button sits on).
+- **Uses:** [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md) (the feature's rules); [[[default:shared-features/shared-f-007/specification]]](C:/dev/project-library-global/shared-features/shared-f-007/specification.md) (how the feature works).
+- **Topics:** documents; messages.

@@ -1,7 +1,7 @@
 ---
 title: "uplink-security"
 doc-id: "mb-59b3adae"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 # [Uplink Security](#uplink-security)
 
@@ -54,3 +54,9 @@ When your app makes an `anvil.server.call()`, it will look for server functions 
 2.  Shared Uplinks in other environments of this app.
 3.  Shared Uplinks in dependency apps.
 4.  Server Modules.
+
+## Links
+
+- **Governs:** [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (the Uplink keys used in testing).
+- **Uses:** [[[default:anvil-docs/external-resources/uplink/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/_index.md) (the Uplink); [[[default:anvil-docs/external-resources/uplink/setting-up]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/setting-up.md) (enabling it).
+- **Topics:** outside services; security.

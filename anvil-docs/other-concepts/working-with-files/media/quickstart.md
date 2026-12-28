@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-9079d34b"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Files, Media and Binary Data](#quickstart-files-media-and-binary-data)
 
@@ -87,3 +87,8 @@ Media objects are a powerful way to handle binary data: Anvil supports storing, 
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/other-concepts/working-with-files/media/_index]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/_index.md) (Media objects).
+- **Topics:** media.

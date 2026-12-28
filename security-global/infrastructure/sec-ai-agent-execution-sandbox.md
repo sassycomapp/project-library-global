@@ -1,7 +1,7 @@
 ---
 title: "sec-ai-agent-execution-sandbox"
 doc-id: "mb-b4c0c169"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # AI Agent Execution Sandbox
 
@@ -40,3 +40,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/infrastructure/sec-local-filesystem-access-boundary]]](C:/dev/project-library-global/security-global/infrastructure/sec-local-filesystem-access-boundary.md) (directory limits); [[[default:security-global/threat-models/sec-ai-agent-introduced-vulnerabilities]]](C:/dev/project-library-global/security-global/threat-models/sec-ai-agent-introduced-vulnerabilities.md) (agent risks).
+- **Topics:** security; PDLF.

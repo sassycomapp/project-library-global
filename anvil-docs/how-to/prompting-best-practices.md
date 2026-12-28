@@ -1,7 +1,7 @@
 ---
 title: "prompting-best-practices"
 doc-id: "mb-3fd68caa"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Prompting best practices](#prompting-best-practices)
 
@@ -82,3 +82,8 @@ When the context window is full, the agent compacts automatically. You can also 
 -   After the agent has finished a task and you want to continue in the same conversation
 -   After the agent has laid out a plan you’re happy with, before it starts implementing
 -   When the context window indicator is getting high
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/ai/_index]]](C:/dev/project-library-global/anvil-docs/ai/_index.md) (the agent); [[[default:anvil-docs/ai-agent/anvil-ai-agent]]](C:/dev/project-library-global/anvil-docs/ai-agent/anvil-ai-agent.md) (how Mybizz uses it).
+- **Topics:** AI and voice.

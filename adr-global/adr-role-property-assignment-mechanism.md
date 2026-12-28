@@ -1,7 +1,7 @@
 ---
 title: "adr-role-property-assignment-mechanism"
 doc-id: "mb-0475ad64"
-updated: "2026-11-06"
+updated: "2026-12-28"
 ---
 # `role-property-assignment-mechanism` ADR: Role Property Assignment
 
@@ -33,3 +33,9 @@ A role in the form template is visible in review and in version control, sits be
 |---|---|
 | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) | States the rule for every form |
 | Anvil Roles documentation | `https://anvil.works/docs/client/customisation/using-css/roles` |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (the rule for every form).
+- **Uses:** [[[default:anvil-docs/client/customisation/using-css/roles]]](C:/dev/project-library-global/anvil-docs/client/customisation/using-css/roles.md) (how roles work).
+- **Topics:** screens.

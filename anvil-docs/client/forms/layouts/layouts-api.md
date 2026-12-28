@@ -1,7 +1,7 @@
 ---
 title: "layouts-api"
 doc-id: "mb-04f177ca"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [The Layouts API](#the-layouts-api)
 
@@ -82,3 +82,8 @@ class MyPage(WithLayout, layout=MyLayout):
 ```
 
 If you need to provide keyword arguments to the Layout’s constructor, call `super().__init__(prop="value")` in your `__init__()` function. Keyword arguments to this function will be provided as properties for the Layout.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/forms/layouts/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/_index.md) (layouts); [[[default:anvil-docs/client/forms/layouts/quickstart]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/quickstart.md) (first layout).
+- **Topics:** screens.

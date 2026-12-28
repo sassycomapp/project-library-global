@@ -1,6 +1,6 @@
 ---
 title: "shared-f-011-scope"
-updated: "2026-12-17"
+updated: "2026-12-28"
 doc-id: "mb-59fe6c12"
 ---
 # shared-f-011 — Scope
@@ -46,3 +46,10 @@ Every client instance runs alone, in its own container with its own database, on
 - f-009: the registration of personal data, which decides what the test copy holds.
 - f-012: the reports and endpoints Mgmt uses.
 - f-013: the start and end of the Enterprise plan.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (one container and database per client); [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) (per-client limits); [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) (the Enterprise plan); [[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md) (raising containers and the database).
+- **Uses:** [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (the nightly copies a rebuild restores from); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (personal data registration decides what a test copy holds); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (the reports and endpoints Mgmt uses); [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) (start and end of the Enterprise plan).
+- **Tested by:** [[[default:shared-features/shared-f-011/tests]]](C:/dev/project-library-global/shared-features/shared-f-011/tests.md).
+- **Topics:** hosting.

@@ -1,7 +1,7 @@
 ---
 title: "linking-azure-and-anvil"
 doc-id: "mb-e984fbae"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 # [Connecting Entra ID to Anvil](#connecting-entra-id-to-anvil)
 
@@ -77,3 +77,9 @@ This checks that your Anvil app is successfully linked to your Entra ID app - if
 ### Access Microsoft APIs
 
 Now you have your Anvil app set up to connect your Entra ID tenant, you can access a whole universe of Microsoft APIs. Read [Accessing Microsoft APIs](accessing-microsoft-apis) to see how (you’re most of the way there already).
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/integrations/microsoft/_index]]](C:/dev/project-library-global/anvil-docs/integrations/microsoft/_index.md) (Microsoft service); [[[default:anvil-docs/integrations/microsoft/microsoft-single-sign-on]]](C:/dev/project-library-global/anvil-docs/integrations/microsoft/microsoft-single-sign-on.md) (sign-in).
+- **Topics:** outside services; access and roles.

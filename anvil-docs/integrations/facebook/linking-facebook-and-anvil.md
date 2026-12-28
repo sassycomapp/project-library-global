@@ -1,7 +1,7 @@
 ---
 title: "linking-facebook-and-anvil"
 doc-id: "mb-d72edb12"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Connecting Facebook to Anvil](#connecting-facebook-to-anvil)
 
@@ -72,3 +72,9 @@ You can also use `anvil.facebook.auth.login()` to present a simple login dialog 
 The Microsoft and Google services allow user management with Microsoft and Google Single-Sign-On services in a very similar way.
 
 They also provide integration with Google and Microsoft Azure REST APIs, plus Python bindings for Google Drive and Gmail.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/integrations/facebook/_index]]](C:/dev/project-library-global/anvil-docs/integrations/facebook/_index.md) (Facebook integration); [[[default:anvil-docs/users/authentication-choices]]](C:/dev/project-library-global/anvil-docs/users/authentication-choices.md) (sign-in methods).
+- **Topics:** outside services; access and roles.

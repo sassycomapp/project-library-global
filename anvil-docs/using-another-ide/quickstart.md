@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-9b32b0c6"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Build an app locally with the Anvil CLI](#quickstart-build-an-app-locally-with-the-anvil-cli)
 
@@ -113,3 +113,8 @@ Read more about [building apps from your preferred IDE](/docs/using-another-ide)
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/using-another-ide/_index]]](C:/dev/project-library-global/anvil-docs/using-another-ide/_index.md) (working outside the editor); [[[default:anvil-docs/using-another-ide/commands]]](C:/dev/project-library-global/anvil-docs/using-another-ide/commands.md) (commands).
+- **Topics:** hosting.

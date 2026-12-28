@@ -1,7 +1,7 @@
 ---
 title: "adr-onboarding-finality"
 doc-id: "mb-e9266696"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 
 # Onboarding Finality
@@ -45,3 +45,9 @@ Ratified
 - `adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md`
 - `shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md`
 - `shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md`
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-onboarding-vs-settings-boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md) (what Settings can change); [[[default:adr-global/adr-single-tenant-database-isolation-and-repository-hierarchy]]](C:/dev/project-library-global/adr-global/adr-single-tenant-database-isolation-and-repository-hierarchy.md) (one database per client); [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) (Stripe is required).
+- **Uses:** [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (the onboarding steps); [[[default:shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/shared-features/shared-f-034/decisions/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md) (the locked currency); [[[default:shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation]]](C:/dev/project-library-global/shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md) (the locked rate source).
+- **Topics:** personal data and law; payments; screens.

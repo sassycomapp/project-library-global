@@ -1,6 +1,6 @@
 ---
 title: "shared-f-035-scope"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-88bcc80c"
 ---
 # shared-f-035 — Scope
@@ -39,3 +39,10 @@ Turns the invoices, payments and refunds the client already has in Mybizz into s
 ## Depends on
 
 - f-004 settings; f-005 alerts; f-008 private storage and exports; f-009 retention; f-015 sample rows; f-016 contacts; f-018 email; f-032 invoices, credit notes and payments; f-033 tax; f-034 currencies and locked values; product features registering sales documents.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (decision 34).
+- **Uses:** [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (settings); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (alerts); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (private storage and exports); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (retention); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample rows); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (email); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (invoices, credit notes and payments); [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md) (tax); [[[default:shared-features/shared-f-034/scope]]](C:/dev/project-library-global/shared-features/shared-f-034/scope.md) (currencies and locked values).
+- **Tested by:** [[[default:shared-features/shared-f-035/tests]]](C:/dev/project-library-global/shared-features/shared-f-035/tests.md).
+- **Topics:** payments; reports.

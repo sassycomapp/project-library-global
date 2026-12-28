@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-data-table-creation"
 doc-id: "mb-81c33fe4"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Requirement — New Data Table Creation
 
@@ -49,3 +49,9 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (access pattern).
+- **Uses:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles); [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (secrets never in tables); [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (table permissions); [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md) (the threat addressed).
+- **Topics:** security; database.

@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-b773a495"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Making HTTP requests](#making-http-requests)
 
@@ -121,3 +121,9 @@ print(resp.json())
 ```
 
 For more details on how to use the `requests` library, take a look at [their documentation](https://requests.readthedocs.io/).
+
+## Links
+
+- **Governs:** [[[default:security-global/threat-models/sec-outbound-lookup-services]]](C:/dev/project-library-global/security-global/threat-models/sec-outbound-lookup-services.md) (outbound lookup rules).
+- **Uses:** [[[default:anvil-docs/external-resources/http-apis/making-http-requests/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/making-http-requests/quickstart.md) (first request); [[[default:anvil-docs/api/anvil.http]]](C:/dev/project-library-global/anvil-docs/api/anvil.http.md) (the module).
+- **Topics:** outside services.

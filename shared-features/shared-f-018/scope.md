@@ -1,6 +1,6 @@
 ---
 title: "shared-f-018-scope"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-62fbcb00"
 ---
 # shared-f-018 — Scope
@@ -62,3 +62,10 @@ Rules 1 to 4 and 19 apply to every part. The purge of Spam and Trash (rule 16), 
 ## Depends on
 
 - f-002 platform credentials; f-003 the domain step; f-008 the bucket; f-009 personal data; f-011 test copy; f-012 usage and management actions; f-013 suspension and the referral banner; f-014 demo mode; f-015 sample rows; f-016 contacts, consent and the timeline; f-022 the AI reply; f-048 the front desk.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md) (Amazon SES for every email); [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) (the email volume limit).
+- **Uses:** [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) (platform credentials); [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (the domain step); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (attachments and old bodies in the bucket); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (personal data); [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md) (email held in a test copy); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (usage figures and management actions); [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) (suspension and the referral banner); [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) (demo mode); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample rows); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts, consent and timeline); [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md) (the AI reply); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (the front desk); [[[default:shared-features/shared-f-019/scope]]](C:/dev/project-library-global/shared-features/shared-f-019/scope.md) (marketing campaigns).
+- **Tested by:** [[[default:shared-features/shared-f-018/tests]]](C:/dev/project-library-global/shared-features/shared-f-018/tests.md).
+- **Topics:** messages; outside services; personal data and law.

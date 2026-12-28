@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-da07f1e8"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: User Interfaces](#quickstart-user-interfaces)
 
@@ -64,3 +64,9 @@ Read more about [building user interfaces in Anvil](/docs/client).
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (form rules).
+- **Uses:** [[[default:anvil-docs/client/forms/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/_index.md) (forms); [[[default:anvil-docs/client/adding-ui-elements/_index]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/_index.md) (components); [[[default:anvil-docs/client/events/_index]]](C:/dev/project-library-global/anvil-docs/client/events/_index.md) (event handlers).
+- **Topics:** screens.

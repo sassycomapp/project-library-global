@@ -1,7 +1,7 @@
 ---
 title: "pico"
 doc-id: "mb-2f44c83b"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Create Internet-Connected Gadgets with Anvil and the Pico W](#create-internet-connected-gadgets-with-anvil-and-the-pico-w)
 
@@ -139,3 +139,8 @@ You can only pass simple, literal values to and from server functions defined in
 ## [Troubleshooting](#troubleshooting)
 
 Sometimes after loading the Anvil firmware onto your Pico W and reconnecting it to your computer, the USB mass storage device fails to show up. When that happens we have found that fully wiping the Pico W flash memory and then reloading the Anvil firmware can fix the problem. See the [section on resetting your flash memory in the Raspberry Pi Pico docs](https://www.raspberrypi.com/documentation/microcontrollers/raspberry-pi-pico.html#resetting-flash-memory) for instructions.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/external-resources/uplink/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/_index.md) (the Uplink); [[[default:anvil-docs/api/anvil.pico-micro-uplink]]](C:/dev/project-library-global/anvil-docs/api/anvil.pico-micro-uplink.md) (the module).
+- **Topics:** outside services.

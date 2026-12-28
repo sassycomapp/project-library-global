@@ -20,3 +20,10 @@ Every AI call (rule 1); no prompt or answer is stored; rows deleted after 90 day
 | `cost` | number | OpenRouter calls only: the call's cost as OpenRouter reports it, in US dollars, the currency of the ceiling |
 | `outcome` | string | `ok` / `invalid_output` / `provider_error` / `capped` / `rate_limited` / `restricted` |
 | `created_at` | datetime | |
+
+## Links
+
+- **Governs:** [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (rules and column types of every table); [[[default:security-global/requirements/sec-requirements-data-table-creation]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md) (who may read and write a new table).
+- **Uses:** [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (tables closed to client code).
+- **Built from:** [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md).
+- **Topics:** database; AI and voice.

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-039-scope"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-c57209f0"
 ---
 # shared-f-039 — Scope
@@ -36,3 +36,9 @@ Counts the goods the client holds at each of its locations, so a product is neve
 ## Depends on
 
 - f-005 alerts; f-001 roles; f-038 variants; f-040 orders and selling settings; f-041 collection; f-042 shipments; returns features.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (alerts); [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles); [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md) (variants); [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md) (orders and selling settings); [[[default:shared-features/shared-f-041/scope]]](C:/dev/project-library-global/shared-features/shared-f-041/scope.md) (collection); [[[default:shared-features/shared-f-042/scope]]](C:/dev/project-library-global/shared-features/shared-f-042/scope.md) (shipments).
+- **Tested by:** [[[default:shared-features/shared-f-039/tests]]](C:/dev/project-library-global/shared-features/shared-f-039/tests.md).
+- **Topics:** database; payments.

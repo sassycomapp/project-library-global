@@ -1,6 +1,6 @@
 ---
 title: "shared-f-018-tests"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-70f3fe4a"
 ---
 # shared-f-018 — Acceptance tests
@@ -35,3 +35,8 @@ Shared by every product that uses f-018. Rule numbers are those of `scope.md`; g
 | f-018-AT-24 | A platform application in the setup wizard; a Mybizz-FDA instance | Choose forwarding in the wizard; in Settings → Email change to domain mailboxes, then back; look for the choice in Mybizz-FDA | Each choice is saved and its domain records are requested; the change back first asks the Owner to point the mail record to the client's own mail provider; Mybizz-FDA offers forwarding only | 3 | LG |
 | f-018-AT-25 | An Owner, a Manager and a Staff member of a client instance | Each edits the booking confirmation in Settings → Email; a booking is made; then reset it and book again | The Owner's and Manager's wording is sent with the booking details and manage link kept; the Staff member is refused; after reset the default is sent | 20 | BR |
 | f-018-AT-26 | The template editor | Save a message holding `{password}` and one holding an HTML script tag | The first is refused; the second arrives as plain text and nothing runs | 20 | SC |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md); [[[default:shared-features/shared-f-018/specification]]](C:/dev/project-library-global/shared-features/shared-f-018/specification.md).
+- **Topics:** testing; messages.

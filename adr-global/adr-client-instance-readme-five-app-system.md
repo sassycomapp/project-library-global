@@ -1,7 +1,7 @@
 ---
 title: "adr-client-instance-readme-five-app-system"
 doc-id: "mb-ed135450"
-updated: "2026-12-15"
+updated: "2026-12-28"
 ---
 # Mandatory README in Every Client Instance Documenting the Five-App System
 
@@ -56,3 +56,9 @@ The image build in `{slug}-deploy` stops if App 3 holds any form or server modul
 
 - **Rely on developer training and tacit convention alone.** Rejected — does not transfer to AI agents, new hires, or anyone acting under time pressure.
 - **Document the rule only in a central/external architecture document.** Rejected — context not present at the point of action is context that can be skipped; the constraint needs to live where the risk is, not only where the explanation is.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-client-instance-architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) (what each app holds).
+- **Uses:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (where instances run); [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md) (App 3 and the image build check); [[[default:anvil-docs/deployment/dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/dependencies.md) (a local copy overrides the dependency).
+- **Topics:** hosting; documents.

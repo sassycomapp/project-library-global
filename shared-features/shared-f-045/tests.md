@@ -1,6 +1,6 @@
 ---
 title: "shared-f-045-tests"
-updated: "2026-12-19"
+updated: "2026-12-28"
 doc-id: "mb-8b0e56a3"
 ---
 # shared-f-045 — Acceptance tests
@@ -26,3 +26,8 @@ Shared by every product that uses f-045. Rule numbers are those of `scope.md`; g
 | f-045-AT-15 | The visitor refuses the microphone | Tap the microphone | The button hides; typing works | 7 | LG |
 | f-045-AT-16 | A message of another session | Call `speak` with its id | Refused; nothing spoken | 6 | SC |
 | f-045-AT-17 | Voice settings | List the voices | Only Amazon Polly neural voices of the business language; no custom or cloned voice | 8 | BR |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-045/scope]]](C:/dev/project-library-global/shared-features/shared-f-045/scope.md); [[[default:shared-features/shared-f-045/specification]]](C:/dev/project-library-global/shared-features/shared-f-045/specification.md).
+- **Topics:** AI and voice; testing.

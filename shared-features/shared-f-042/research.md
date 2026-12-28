@@ -1,6 +1,6 @@
 ---
 title: "shared-f-042-research"
-updated: "2026-12-23"
+updated: "2026-12-28"
 doc-id: "mb-4c839a35"
 ---
 # Mybizz Easyship Research
@@ -35,3 +35,9 @@ David opens a free Easyship account (no card) and reads, in its plan and billing
 4. The event-type spelling of one real tracking webhook, sent to a test address.
 
 The results are added to section 1 before any build starts, Mybizz-CS included (Phase E of its run), as decision 10 requires.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (decision 10).
+- **Uses:** [[[default:shared-features/shared-f-042/scope]]](C:/dev/project-library-global/shared-features/shared-f-042/scope.md) (the rules these facts serve); [[[default:shared-features/shared-f-042/specification]]](C:/dev/project-library-global/shared-features/shared-f-042/specification.md) (the design that relies on them).
+- **Topics:** outside services; payments.

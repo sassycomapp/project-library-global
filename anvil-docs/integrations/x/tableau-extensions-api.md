@@ -1,7 +1,7 @@
 ---
 title: "tableau-extensions-api"
 doc-id: "mb-0b6cf839"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 # [The Tableau Extensions API](#the-tableau-extensions-api)
 
@@ -52,3 +52,8 @@ class Form1(Form1Template):
 ## [Learning more](#learning-more)
 
 To learn more about the Tableau Extensions API, please see the [Tableau Extensions API Basics page](https://tableau.github.io/extensions-api/docs/trex_api_about.html) and consult the [API reference documentation.](https://tableau.github.io/extensions-api/docs/index.html)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/x/_index]]](C:/dev/project-library-global/anvil-docs/integrations/x/_index.md) (Anvil X).
+- **Topics:** outside services; reports.

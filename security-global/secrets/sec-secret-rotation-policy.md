@@ -1,7 +1,7 @@
 ---
 title: "sec-secret-rotation-policy"
 doc-id: "mb-a7d05c2d"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Secret Rotation Policy
 
@@ -45,3 +45,8 @@ Each instance's two container keys are never replaced, and the master encryption
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md) (rotation after exposure); [[[default:security-global/secrets/sec-master-encryption-key-protection]]](C:/dev/project-library-global/security-global/secrets/sec-master-encryption-key-protection.md) (the key that is never rotated); [[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md) (tokens created at provisioning); [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) (token lifecycle); [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (where secrets are held).
+- **Topics:** security.

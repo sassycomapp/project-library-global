@@ -1,7 +1,7 @@
 ---
 title: "adr-lead-capture-simultaneous-creation"
 doc-id: "mb-c6554efe"
-updated: "2026-12-16"
+updated: "2026-12-28"
 ---
 # Lead Capture: Simultaneous leads + contacts Creation
 Status: Accepted
@@ -47,3 +47,9 @@ lead creation — it is never null for a successfully captured lead.
 - The application's schema defines `leads`, `contacts` and `lead_captures` with the relationship above.
 - The lead capture server function creates both rows in one operation and enrols the contact in the welcome sequence.
 - No manual conversion step exists anywhere in the application.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-single-contacts-table]]](C:/dev/project-library-global/adr-global/adr-single-contacts-table.md) (one contacts table).
+- **Uses:** [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) (the capture forms); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (the contacts and leads tables).
+- **Topics:** contacts; database.

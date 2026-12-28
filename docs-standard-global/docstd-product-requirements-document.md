@@ -1,7 +1,7 @@
 ---
 title: "docstd-product-requirements-document"
 doc-id: "mb-ff79bc42"
-updated: "2026-12-16"
+updated: "2026-12-28"
 ---
 # {Project Name} — Product Requirements Document (PRD)
 
@@ -139,3 +139,8 @@ review) perform a deeper, adversarial version of Sections 5–6 as part of the p
 itself — this PRD is the standard, portable artifact suitable for external reference; it
 does not replace that review, and should be reconciled against it, not treated as a
 substitute for it. If they diverge, resolve the divergence, don't let both stand.*
+
+## Links
+
+- **Uses:** [[[default:docs-standard-global/docstd-business-requirements-document]]](C:/dev/project-library-global/docs-standard-global/docstd-business-requirements-document.md) (the document before); [[[default:docs-standard-global/docstd-software-requirements-specification]]](C:/dev/project-library-global/docs-standard-global/docstd-software-requirements-specification.md) (the document after).
+- **Topics:** documents.

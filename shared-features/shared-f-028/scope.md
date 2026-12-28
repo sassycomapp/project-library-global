@@ -1,6 +1,6 @@
 ---
 title: "shared-f-028-scope"
-updated: "2026-12-18"
+updated: "2026-12-28"
 doc-id: "mb-ee858a2a"
 ---
 # shared-f-028 — Scope
@@ -28,3 +28,9 @@ Gives the client focused single-purpose pages for campaigns: a page with no site
 ## Depends on
 
 - f-005 marketing return; f-013 badge and closed state; f-015 sample rows; f-016 contacts and leads; f-020 capture forms and sources; f-022 the `website_text` assist; f-026 policies and cookie banner; f-027 public pages, edit mode and page views; f-029 media; f-031 group sessions and booking; f-032 payments for revenue.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (marketing return); [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) (badge and closed state); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample rows); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts and leads); [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) (capture forms and sources); [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md) (the website_text assist); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (policies and cookie banner); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md) (public pages, edit mode and page views); [[[default:shared-features/shared-f-029/scope]]](C:/dev/project-library-global/shared-features/shared-f-029/scope.md) (media); [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (group sessions and booking); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (payments for revenue).
+- **Tested by:** [[[default:shared-features/shared-f-028/tests]]](C:/dev/project-library-global/shared-features/shared-f-028/tests.md).
+- **Topics:** marketing; website pages; reports.

@@ -1,7 +1,7 @@
 ---
 title: "alerts-and-notifications"
 doc-id: "mb-ab35d23f"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Alerts and Notifications](#alerts-and-notifications)
 
@@ -145,3 +145,9 @@ Notification("A message",
              title="A message title",
              style="success").show()
 ```
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (alerts and confirmations).
+- **Uses:** [[[default:anvil-docs/client/adding-ui-elements/_index]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/_index.md) (UI elements); [[[default:anvil-docs/api/anvil]]](C:/dev/project-library-global/anvil-docs/api/anvil.md) (alert and Notification).
+- **Topics:** screens; messages.

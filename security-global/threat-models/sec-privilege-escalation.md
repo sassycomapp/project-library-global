@@ -1,7 +1,7 @@
 ---
 title: "sec-privilege-escalation"
 doc-id: "mb-a824bb8a"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Threat Model — Privilege Escalation
 
@@ -56,3 +56,9 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles).
+- **Uses:** [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md) (related threat); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server functions).
+- **Topics:** security; access and roles.

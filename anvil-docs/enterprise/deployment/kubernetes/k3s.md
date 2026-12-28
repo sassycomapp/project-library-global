@@ -1,7 +1,7 @@
 ---
 title: "k3s"
 doc-id: "mb-7b5f6669"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [K3s: Lightweight Kubernetes](#k3s-lightweight-kubernetes)
 
@@ -32,3 +32,8 @@ Anvil will store your App source code and database contents in the default K3s L
 ## [Install Anvil](#install-anvil)
 
 Once K3s is installed and configured, you can [proceed with the Anvil Enterprise installation process](installation).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/kubernetes/installation]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/installation.md) (installing); [[[default:anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites.md) (prerequisites).
+- **Topics:** hosting.

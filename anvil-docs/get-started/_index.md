@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-343163f5"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Get started with Anvil](#get-started-with-anvil)
 
@@ -50,3 +50,8 @@ Need help with Anvil? We have a number of resources to help you find answers:
 [Anvil Community Forum](/forum?l=get-started-next-steps)
 
 [See more resources](/docs/get-started/help?l=general-resources)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/get-started/how-does-it-work]]](C:/dev/project-library-global/anvil-docs/get-started/how-does-it-work.md) (how Anvil works); [[[default:anvil-docs/get-started/build-first-app]]](C:/dev/project-library-global/anvil-docs/get-started/build-first-app.md) (first app).
+- **Topics:** screens.

@@ -10,3 +10,9 @@ The feature's name, number, parts and the products that use each part are in [[[
 ## Decisions of this feature
 
 - [[[default:shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation]]](C:/dev/project-library-global/shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation.md): the lead and its contact are created together.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation]]](C:/dev/project-library-global/shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation.md) (a lead and contact made together).
+- **Uses:** [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) (the feature's rules); [[[default:shared-features/shared-f-020/specification]]](C:/dev/project-library-global/shared-features/shared-f-020/specification.md) (how the feature works).
+- **Topics:** contacts; documents.

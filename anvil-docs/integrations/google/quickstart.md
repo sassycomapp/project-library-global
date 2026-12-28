@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-b4ba4fbc"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Google integration](#quickstart-google-integration)
 
@@ -92,3 +92,8 @@ There’s much more to the Google API Service.
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/google/_index]]](C:/dev/project-library-global/anvil-docs/integrations/google/_index.md) (Google service); [[[default:anvil-docs/integrations/google/google-drive]]](C:/dev/project-library-global/anvil-docs/integrations/google/google-drive.md) (Drive).
+- **Topics:** outside services; media.

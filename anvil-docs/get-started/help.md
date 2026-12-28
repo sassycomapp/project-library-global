@@ -1,7 +1,7 @@
 ---
 title: "help"
 doc-id: "mb-2b0a9732"
-updated: "2026-10-04"
+updated: "2026-12-28"
 ---
 # [How to get help](#how-to-get-help)
 
@@ -86,3 +86,8 @@ Anvil apps are written in the [Python](http://www.python.org) programming langua
 -   The [Python Library reference](https://docs.python.org/3/library/index.html) is very well-written and great if you want to know how to do something specific.
 -   The python.org wiki has a long list of tutorials [for programmers](https://wiki.python.org/moin/BeginnersGuide/Programmers) and for [non-programmers](https://wiki.python.org/moin/BeginnersGuide/NonProgrammers).
 -   Or just [install Python](https://realpython.com/installing-python), type Python in a terminal window, and start trying commands! Try typing `help()` at the `python` prompt to get some interactive help.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/how-to/_index]]](C:/dev/project-library-global/anvil-docs/how-to/_index.md) (how-to guides); [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (API reference).
+- **Topics:** documents.

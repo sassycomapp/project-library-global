@@ -1,7 +1,7 @@
 ---
 title: "adr-tiers-model"
 doc-id: "mb-beb7c182"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 # Tiers Model
 Status: Accepted
@@ -101,3 +101,9 @@ Mybizz prices are stated in pounds sterling (GBP), before tax; each other market
 - [[[default:shared-features/shared-f-003/specification|Onboarding System — Engineering Plan]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) — Onboarding flow
 - [[[default:shared-features/shared-f-014/decisions/adr-no-free-trial|No Free Trial]]](C:/dev/project-library-global/shared-features/shared-f-014/decisions/adr-no-free-trial.md) — The demo apps
 - [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) — How the subscription is billed and collected
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) (Enterprise allowances).
+- **Uses:** [[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) (billing, collection and referral credit); [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) (onboarding); [[[default:shared-features/shared-f-014/decisions/adr-no-free-trial]]](C:/dev/project-library-global/shared-features/shared-f-014/decisions/adr-no-free-trial.md) (the demo apps); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (Enterprise server).
+- **Topics:** business; payments; hosting.

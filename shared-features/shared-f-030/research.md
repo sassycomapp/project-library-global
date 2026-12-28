@@ -1,6 +1,6 @@
 ---
 title: "shared-f-030-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-fc8d8f9d"
 ---
 # Mybizz Sharing Provider Research
@@ -27,3 +27,7 @@ What the public documentation of the share windows states about the points that 
 
 1. The Facebook and LinkedIn addresses open a share window showing the post's preview.
 2. The device share menu takes the image and caption on an Android phone and an iPhone.
+
+## Links
+
+- **Topics:** outside services; website pages.

@@ -1,7 +1,7 @@
 ---
 title: "anvil.js"
 doc-id: "mb-6b9ed360"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.js` Module
 
@@ -102,3 +102,9 @@ An Error that occurs in Javascript will be raised in Python as an anvil.js.Exter
 **original_error** - *Javascript object*
 
 The original Javascript error that was raised.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-anvil-extras-exclusion]]](C:/dev/project-library-global/adr-global/adr-anvil-extras-exclusion.md) (no custom JavaScript frameworks).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/client/customisation/javascript/accessing-javascript]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/accessing-javascript.md) (using JavaScript); [[[default:anvil-docs/client/customisation/javascript/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/_index.md) (JavaScript in Anvil).
+- **Topics:** screens.

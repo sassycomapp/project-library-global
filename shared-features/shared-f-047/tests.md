@@ -1,6 +1,6 @@
 ---
 title: "shared-f-047-tests"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-d62fb181"
 ---
 # shared-f-047 — Acceptance tests
@@ -26,3 +26,8 @@ Shared by every product that uses f-047. Rule numbers are those of `scope.md`; g
 | f-047-AT-15 | Opening the SMS step | Read it | The notice shows the carrier terms and the install from outside Google Play, and must be accepted before connecting | 7 | LG |
 | f-047-AT-16 | Connected | Disconnect | Webhooks deleted; Vault entries gone; a later approval sends nothing | 8 | SC |
 | f-047-AT-17 | A business in German | A customer texts in Italian | The reply drafted in Italian | 3 | IN |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-047/scope]]](C:/dev/project-library-global/shared-features/shared-f-047/scope.md); [[[default:shared-features/shared-f-047/specification]]](C:/dev/project-library-global/shared-features/shared-f-047/specification.md).
+- **Topics:** messages; testing.

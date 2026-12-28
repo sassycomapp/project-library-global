@@ -1,7 +1,7 @@
 ---
 title: "dependencies"
 doc-id: "mb-96dee846"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Sharing Uplinks](#sharing-uplinks)
 
@@ -33,3 +33,8 @@ When your app makes an `anvil.server.call()`, it will look for server functions 
 2.  Shared Uplinks in other environments of this app.
 3.  Shared Uplinks in dependency apps.
 4.  Server Modules.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/external-resources/uplink/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/_index.md) (the Uplink); [[[default:anvil-docs/deployment/dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/dependencies.md) (app dependencies); [[[default:anvil-docs/deployment/environments/_index]]](C:/dev/project-library-global/anvil-docs/deployment/environments/_index.md) (environments).
+- **Topics:** outside services; hosting.

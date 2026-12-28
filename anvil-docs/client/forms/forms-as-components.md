@@ -1,7 +1,7 @@
 ---
 title: "forms-as-components"
 doc-id: "mb-7b325c71"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Forms as Components](#forms-as-components)
 
@@ -50,3 +50,8 @@ Similarly, if you want to add a Form from a [dependency app](/docs/deployment/de
 ```
 
 If you’ve added a dependency Form from Design view, this will show up in your Form’s HTML using a unique identifier string, for example, `form:dep_abc123xyz789`.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/forms/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/_index.md) (forms); [[[default:anvil-docs/client/customisation/custom-components/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/custom-components/_index.md) (custom components).
+- **Topics:** screens.

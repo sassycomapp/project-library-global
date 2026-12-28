@@ -1,7 +1,7 @@
 ---
 title: "coming-from-streamlit"
 doc-id: "mb-e763e50a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Comparing Streamlit to Anvil](#comparing-streamlit-to-anvil)
 
@@ -319,3 +319,8 @@ Here are just a few things that you can do:
 -   **Build multi-user applications**: Present users with a login form using one line of code and manage user accounts from within Anvil. Check out the [tutorial](/learn/tutorials/multi-user-apps) and [documentation](../users).
 -   **Store API keys and other sensitive information** with App Secrets. Learn how [here](../workflows/security/encrypting-secret-data).
 -   **Send and receive emails** from your app. Learn more in our [documentation](../email).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/_index]]](C:/dev/project-library-global/anvil-docs/client/_index.md) (front end); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server code); [[[default:anvil-docs/client/navigation/_index]]](C:/dev/project-library-global/anvil-docs/client/navigation/_index.md) (navigation).
+- **Topics:** screens.

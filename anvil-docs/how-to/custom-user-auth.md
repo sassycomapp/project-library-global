@@ -1,7 +1,7 @@
 ---
 title: "custom-user-auth"
 doc-id: "mb-a9f37d61"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Customising the Users service](#customising-the-users-service)
 
@@ -473,3 +473,9 @@ You can use the following link to clone the Custom signup flow app in the Anvil 
 3.  use it as a starting point to build your own custom signup flow
 
 [Open in Anvil](https://anvil.works/build?l=clone-link#clone:3HBGAFAGNJ6FUQZV%3d4NPQMV4R47BAOIHSXTVRLP5R)
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (Mybizz sign-in rules).
+- **Uses:** [[[default:anvil-docs/users/_index]]](C:/dev/project-library-global/anvil-docs/users/_index.md) (the Users service); [[[default:anvil-docs/users/logging-in-using-code]]](C:/dev/project-library-global/anvil-docs/users/logging-in-using-code.md) (sign-in in code); [[[default:anvil-docs/users/configuring-emails]]](C:/dev/project-library-global/anvil-docs/users/configuring-emails.md) (account emails).
+- **Topics:** access and roles.

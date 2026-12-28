@@ -1,6 +1,6 @@
 ---
 title: "shared-f-046-research"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-5bafa6d1"
 ---
 # Mybizz WhatsApp Provider Research
@@ -37,3 +37,7 @@ What the public documentation of Meta WhatsApp and Groq states about the points 
 
 1. Embedded Signup from the connect page, on the ordinary and the coexistence path.
 2. The category Meta gives each of the four templates.
+
+## Links
+
+- **Topics:** messages; outside services.

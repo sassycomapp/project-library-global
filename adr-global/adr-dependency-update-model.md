@@ -1,7 +1,7 @@
 ---
 title: "adr-dependency-update-model"
 doc-id: "mb-bf8aa7d8"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # `dependency-update-model` ADR — Dependency Update Model
 
@@ -140,3 +140,10 @@ Releasing to the test client instance, a staged rollout, and rollback to the pre
 | [[[default:adr-global/adr-client-instance-architecture\|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) | Defines what lives in client instance vs master_template |
 | [[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) | The release image and Mgmt's actions |
 | [[[default:specifications-global/spec-deployment\|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) | Release, rollback and backup procedures |
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-client-instance-architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) (what lives in each app); [[[default:security-global/compliance/sec-cyber-essentials-compliance]]](C:/dev/project-library-global/security-global/compliance/sec-cyber-essentials-compliance.md) (security updates within 14 days).
+- **Uses:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (the release image and Mgmt's actions); [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (release, rollback and backup); [[[default:anvil-docs/deployment/dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/dependencies.md) (the published dependency); [[[default:anvil-docs/enterprise/deployment/docker]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/docker.md) (the release image).
+- **Tested by:** [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) (release and rollback tests RL-05 and RL-07).
+- **Topics:** hosting; testing; security.

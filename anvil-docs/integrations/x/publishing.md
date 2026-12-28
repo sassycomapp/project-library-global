@@ -1,7 +1,7 @@
 ---
 title: "publishing"
 doc-id: "mb-79fbf2f3"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Publishing a version of your extension](#publishing-a-version-of-your-extension)
 
@@ -56,3 +56,8 @@ Among other things, you can configure:
 -   Whether your app runs [Scheduled Tasks](../../server/scheduled-tasks) in each environment
 
 To learn more, read about [deployment environments in Anvil](../../deployment/environments).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/x/_index]]](C:/dev/project-library-global/anvil-docs/integrations/x/_index.md) (Anvil X).
+- **Topics:** outside services; reports.

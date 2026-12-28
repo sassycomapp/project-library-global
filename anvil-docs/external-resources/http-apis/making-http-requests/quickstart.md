@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-bbb29aac"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Making HTTP requests](#quickstart-making-http-requests)
 
@@ -70,3 +70,9 @@ Read more about [HTTP APIs and requests in Anvil](/docs/http-apis).
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:security-global/threat-models/sec-outbound-lookup-services]]](C:/dev/project-library-global/security-global/threat-models/sec-outbound-lookup-services.md) (outbound lookup rules).
+- **Uses:** [[[default:anvil-docs/external-resources/http-apis/making-http-requests/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/making-http-requests/_index.md) (making requests).
+- **Topics:** outside services.

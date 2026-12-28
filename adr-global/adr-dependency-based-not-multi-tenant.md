@@ -1,7 +1,7 @@
 ---
 title: "adr-dependency-based-not-multi-tenant"
 doc-id: "mb-e66b2305"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # `dependency-based-not-multi-tenant` ADR — Dependency-Based, Not Multi-Tenant
 
@@ -249,3 +249,8 @@ If you find an existing function that includes a `client_id`, `tenant_id`, or eq
 | [[[default:adr-global/adr-client-instance-architecture\|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) | Defines client instance structure and the Anvil behaviour it rests on |
 | [[[default:adr-global/adr-dependency-update-model\|Dependency Update Model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md) | How master_template updates reach all client instances |
 
+## Links
+
+- **Governs:** [[[default:adr-global/adr-client-instance-architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) (the client instance structure); [[[default:adr-global/adr-dependency-update-model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md) (how releases reach all instances).
+- **Uses:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (one server and database per client); [[[default:anvil-docs/deployment/dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/dependencies.md) (how a dependency's code runs); [[[default:anvil-docs/users/the-users-table]]](C:/dev/project-library-global/anvil-docs/users/the-users-table.md) (roles within one client).
+- **Topics:** database; hosting; access and roles.

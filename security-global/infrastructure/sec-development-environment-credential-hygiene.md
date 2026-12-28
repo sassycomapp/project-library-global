@@ -1,7 +1,7 @@
 ---
 title: "sec-development-environment-credential-hygiene"
 doc-id: "mb-24a86330"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Development Environment Credential Hygiene
 
@@ -40,3 +40,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md) (if a credential leaks); [[[default:security-global/secrets/sec-secret-rotation-policy]]](C:/dev/project-library-global/security-global/secrets/sec-secret-rotation-policy.md) (rotating credentials).
+- **Topics:** security.

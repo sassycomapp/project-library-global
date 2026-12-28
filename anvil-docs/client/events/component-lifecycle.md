@@ -1,7 +1,7 @@
 ---
 title: "component-lifecycle"
 doc-id: "mb-90fd1fab"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Component Lifecycle](#component-lifecycle)
 
@@ -74,3 +74,8 @@ def Form(FormTemplate):
 ```
 
 While you can run suspending functions in your `show` and `hide` events, functions called within page events should be lightweight and should not call `open_form`, suspend, or invoke server functions.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/events/_index]]](C:/dev/project-library-global/anvil-docs/client/events/_index.md) (events); [[[default:anvil-docs/client/customisation/custom-components/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/custom-components/_index.md) (custom components).
+- **Topics:** screens.

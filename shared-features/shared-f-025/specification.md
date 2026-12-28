@@ -1,6 +1,6 @@
 ---
 title: "shared-f-025-specification"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-b9ffa87b"
 ---
 # shared-f-025 — Specification
@@ -74,3 +74,11 @@ None of its own; payments open Stripe-hosted pages through the owning feature.
 ## 6. Text and languages
 
 Every portal screen, email and message exists in English, French, German, Spanish and Italian, in the Customer's language (f-006).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (Customer role and ownership checks); [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) (every portal server function); [[[default:security-global/threat-models/sec-insecure-direct-object-reference]]](C:/dev/project-library-global/security-global/threat-models/sec-insecure-direct-object-reference.md) (a Customer reaches only own records); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts in five languages).
+- **Uses:** [[[default:anvil-docs/client/navigation/routing/_index]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/_index.md) (portal page addresses); [[[default:anvil-docs/users/logging-in-using-code]]](C:/dev/project-library-global/anvil-docs/users/logging-in-using-code.md) (set password and second factor); [[[default:shared-features/shared-f-001/specification]]](C:/dev/project-library-global/shared-features/shared-f-001/specification.md) (account creation and email change); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (rate limits and data requests); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contact details and consent); [[[default:shared-features/shared-f-017/scope]]](C:/dev/project-library-global/shared-features/shared-f-017/scope.md) (My Quotes); [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) (the enquiry form); [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md) (My Reviews); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (My Invoices); [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md) (company tax number check); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md); [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md); [[[default:shared-features/shared-f-025/shared-f-025-schema]]](C:/dev/project-library-global/shared-features/shared-f-025/shared-f-025-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-025/tests]]](C:/dev/project-library-global/shared-features/shared-f-025/tests.md).
+- **Topics:** screens; access and roles; security.

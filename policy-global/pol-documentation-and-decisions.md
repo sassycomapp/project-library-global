@@ -1,7 +1,7 @@
 ---
 title: "pol-documentation-and-decisions"
 doc-id: "mb-ab7b68ea"
-updated: "2026-12-12"
+updated: "2026-12-28"
 ---
 # Policy — Documentation and Decisions
 
@@ -78,3 +78,8 @@ the decisions worth a future developer reading in full, not document routine cho
 
 Every project this operation builds, and this operation's own shared documentation
 (`specifications-global`, `adr-global`, `policy-global`, `docs-standard-global`) alike.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-document-frontmatter-and-identity]]](C:/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md) (every document's frontmatter).
+- **Topics:** documents.

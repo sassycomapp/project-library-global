@@ -1,7 +1,7 @@
 ---
 title: "adr-single-tenant-database-isolation-and-repository-hierarchy"
 doc-id: "mb-1fa06cc0"
-updated: "2026-12-16"
+updated: "2026-12-28"
 ---
 
 # Single-Tenant Database Isolation (App2 / App4) and Repository Hierarchy
@@ -30,3 +30,9 @@ Ratified
 
 ## Justification
 - Physical PostgreSQL database isolation per `App4` instance eliminates cross-tenant data leakage (`IDOR` / tenant-filter defects), simplifies jurisdiction-specific backups and right-to-erasure compliance, and enables independent packaging of `App2` releases per commercial product.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-dependency-based-not-multi-tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) (not multi-tenant); [[[default:adr-global/adr-client-instance-architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) (what an instance holds).
+- **Uses:** [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (the five apps); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (hosting each instance); [[[default:anvil-docs/deployment/dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/dependencies.md) (App 2 as a dependency).
+- **Topics:** hosting; database.

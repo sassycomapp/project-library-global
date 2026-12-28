@@ -1,6 +1,6 @@
 ---
 title: "shared-f-044-specification"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-7c74a872"
 ---
 # shared-f-044 — Specification
@@ -73,3 +73,11 @@ None of its own; email and SMS follow-ups go through f-018 and f-047.
 ## 6. Text and languages
 
 The window's texts in the five languages (rule 3); the greeting in the business language; replies in the visitor's language (f-048).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (embed paths and frame ancestors); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts in five languages).
+- **Uses:** [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (closed state); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (replies by email); [[[default:shared-features/shared-f-047/scope]]](C:/dev/project-library-global/shared-features/shared-f-047/scope.md) (replies by SMS); [[[default:shared-features/shared-f-045/scope]]](C:/dev/project-library-global/shared-features/shared-f-045/scope.md) (speech in the chat); [[[default:anvil-docs/how-to/serving-ui-from-http-routes]]](C:/dev/project-library-global/anvil-docs/how-to/serving-ui-from-http-routes.md) (the chat page served by an endpoint); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart.md) (webchat endpoints); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/security-cross-site]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/security-cross-site.md) (origin checks on the endpoints); [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (purging anonymous chats); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md); [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md); [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md); [[[default:shared-features/shared-f-043/scope]]](C:/dev/project-library-global/shared-features/shared-f-043/scope.md); [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-044/scope]]](C:/dev/project-library-global/shared-features/shared-f-044/scope.md); [[[default:shared-features/shared-f-044/shared-f-044-schema]]](C:/dev/project-library-global/shared-features/shared-f-044/shared-f-044-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-044/tests]]](C:/dev/project-library-global/shared-features/shared-f-044/tests.md).
+- **Topics:** messages; AI and voice; security.

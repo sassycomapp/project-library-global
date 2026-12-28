@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-75e4c0c6"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Data Files](#quickstart-data-files)
 
@@ -83,3 +83,8 @@ Click on the button below to clone a finished version of this app into your acco
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/data-tables/data-files/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/data-files/_index.md) (data files); [[[default:anvil-docs/api/anvil.files]]](C:/dev/project-library-global/anvil-docs/api/anvil.files.md) (the module).
+- **Topics:** database; media.

@@ -1,7 +1,7 @@
 ---
 title: "profiling-and-tracing"
 doc-id: "mb-0cf10cd9"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Profiling and Tracing](#profiling-and-tracing)
 
@@ -31,3 +31,8 @@ Clicking on a task name will bring up a panel with more information about that i
 Hovering over a sub-task will show you the sub-task’s name, duration and the service that ran the process.
 
 Hovering over the duration bars next to the sub-task name will show you more precisely how long the sub-task ran for as well as when it started and ended.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/editor/app-logs/_index]]](C:/dev/project-library-global/anvil-docs/editor/app-logs/_index.md) (app logs).
+- **Topics:** testing.

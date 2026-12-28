@@ -1,7 +1,7 @@
 ---
 title: "html-components"
 doc-id: "mb-d462b09a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Building Custom Components from Scratch](#building-custom-components-from-scratch)
 
@@ -161,3 +161,9 @@ For example, the following code has one slot. Components can be dragged into the
   <anvil-slot name="default"></anvil-slot>
 </div>
 ```
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-htmltemplate-use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) (HTMLTemplate is banned); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (component rules).
+- **Uses:** [[[default:anvil-docs/client/customisation/custom-components/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/custom-components/_index.md) (custom components); [[[default:anvil-docs/client/customisation/javascript/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/_index.md) (JavaScript); [[[default:anvil-docs/client/events/component-lifecycle]]](C:/dev/project-library-global/anvil-docs/client/events/component-lifecycle.md) (page events).
+- **Topics:** screens.

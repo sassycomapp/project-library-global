@@ -1,6 +1,6 @@
 ---
 title: "shared-f-029-scope"
-updated: "2026-12-18"
+updated: "2026-12-28"
 doc-id: "mb-cb80d6df"
 ---
 # shared-f-029 — Scope
@@ -28,3 +28,10 @@ Shows the client's images, video and audio on the website, landing pages and blo
 ## Depends on
 
 - f-004 business profile; f-008 backups and exit export; f-010 palette and motion; f-013 plan; f-015 sample images; f-026 consent; f-027 edit mode and sections; f-028 and f-030 hosts.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) (image limit by plan); [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (decisions 19 and 33).
+- **Uses:** [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (business profile); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (backups and exit export); [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md) (palette and motion); [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) (plan); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample images); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (consent); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md) (edit mode and sections); [[[default:shared-features/shared-f-028/scope]]](C:/dev/project-library-global/shared-features/shared-f-028/scope.md) (host of the images); [[[default:shared-features/shared-f-030/scope]]](C:/dev/project-library-global/shared-features/shared-f-030/scope.md) (host of the images).
+- **Tested by:** [[[default:shared-features/shared-f-029/tests]]](C:/dev/project-library-global/shared-features/shared-f-029/tests.md).
+- **Topics:** media; website pages.

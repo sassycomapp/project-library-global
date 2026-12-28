@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-9dc70494"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [App Logs](#app-logs)
 
@@ -54,3 +54,9 @@ To view compute usage across all apps in your plan, see [Account Quotas](/docs/p
 ## [Memory Usage](#memory-usage)
 
 The Memory Usage chart shows what percentage of your app’s allocated memory is being used. You can select time ranges of 24 hours, 1 week, or 2 months, and filter by environment.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-observability]]](C:/dev/project-library-global/specifications-global/spec-observability.md) (logging rules).
+- **Uses:** [[[default:anvil-docs/editor/app-logs/profiling-and-tracing]]](C:/dev/project-library-global/anvil-docs/editor/app-logs/profiling-and-tracing.md) (performance).
+- **Topics:** testing; hosting.

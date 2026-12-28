@@ -1,7 +1,7 @@
 ---
 title: "sec-fail-closed"
 doc-id: "mb-9629b209"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # Principle — Fail Closed
 
@@ -26,3 +26,8 @@ For any check that can fail, time out, or be inconclusive, the default outcome o
 ## Known Exceptions
 
 None identified.
+
+## Links
+
+- **Uses:** [[[default:security-global/principles/sec-defense-in-depth]]](C:/dev/project-library-global/security-global/principles/sec-defense-in-depth.md) (layered controls).
+- **Topics:** security.

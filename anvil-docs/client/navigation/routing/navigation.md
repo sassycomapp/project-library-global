@@ -1,7 +1,7 @@
 ---
 title: "navigation"
 doc-id: "mb-8c7ee5aa"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Navigation](#navigation)
 
@@ -144,3 +144,9 @@ class IndexRoute(Route):
 ```
 
 A determined user will be able to bypass the redirect by opening the form directly. Always ensure you check the user is logged in on the server before sending sensitive data to the client.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-navigation-lambda-link-open-form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) (navigation pattern).
+- **Uses:** [[[default:anvil-docs/client/navigation/routing/_index]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/_index.md) (routing); [[[default:anvil-docs/client/navigation/routing/router]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/router.md) (the router); [[[default:anvil-docs/client/navigation/routing/parameters]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/parameters.md) (parameters).
+- **Topics:** screens.

@@ -1,7 +1,7 @@
 ---
 title: "security-and-dkim"
 doc-id: "mb-c9a1dadb"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Trusting Incoming Email](#trusting-incoming-email)
 
@@ -47,3 +47,9 @@ Anvil’s DKIM support accepts only signatures that cover the entire message (no
 `msg.dkim.domains` is a list of the `d=` fields of all acceptable DKIM signatures.
 
 `msg.dkim.valid_from_sender` is `True` only if the SMTP envelope `from` address ends in `@<domain>`, where `domain` is the `d=` field in an acceptable DKIM signature.
+
+## Links
+
+- **Governs:** [[[default:security-global/cloud/sec-email-service-trust-boundary]]](C:/dev/project-library-global/security-global/cloud/sec-email-service-trust-boundary.md) (email trust rules).
+- **Uses:** [[[default:anvil-docs/server/email/sending-and-receiving]]](C:/dev/project-library-global/anvil-docs/server/email/sending-and-receiving.md) (receiving).
+- **Topics:** messages; security.

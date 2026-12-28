@@ -1,7 +1,7 @@
 ---
 title: "spec-component-properties"
 doc-id: "mb-5162b6c9"
-updated: "2026-11-12"
+updated: "2026-12-28"
 ---
 # Component Properties Specification
 
@@ -115,3 +115,9 @@ Not writeback-capable: every other property, including RadioButton, FileLoader a
 ## 5. Anvil Standard Components
 
 A form uses an Anvil standard component only where the theme has none for the purpose, and only if it is in `approved_components` in the application's `ts-config.yaml` (UI Standards section 3). Their properties are in Anvil's own documentation, in `project-library-global/anvil-docs/components/`. `HTMLTemplate`, `HtmlPanel` and `Label` are banned; [[[default:adr-global/adr-htmltemplate-use|HTMLTemplate Use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) governs `HTMLTemplate`.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-htmltemplate-use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) (HTMLTemplate not used); [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md) (names); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (text properties).
+- **Uses:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (components and writeback); [[[default:anvil-docs/client/component-properties/data-bindings]]](C:/dev/project-library-global/anvil-docs/client/component-properties/data-bindings.md) (data bindings); [[[default:anvil-docs/client/events/_index]]](C:/dev/project-library-global/anvil-docs/client/events/_index.md) (event wiring); [[[default:anvil-docs/components/material-3/components]]](C:/dev/project-library-global/anvil-docs/components/material-3/components.md) (theme components).
+- **Topics:** screens.

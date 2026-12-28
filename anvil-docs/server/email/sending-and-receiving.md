@@ -1,7 +1,7 @@
 ---
 title: "sending-and-receiving"
 doc-id: "mb-27c5a912"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 # [Sending and Receiving Email in your Apps](#sending-and-receiving-email-in-your-apps)
 
@@ -111,3 +111,9 @@ Outgoing email is subject to a monthly quota, [depending on your account plan](/
 If you exceed your monthly quota, all outgoing emails will be re-routed to the app owner, just like in Test Mode. Your monthly quota resets on the 1st of each month.
 
 Email sent through a custom SMTP server does not count towards your monthly quota.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md) (Amazon SES is the only email service).
+- **Uses:** [[[default:anvil-docs/server/email/attachments]]](C:/dev/project-library-global/anvil-docs/server/email/attachments.md) (attachments); [[[default:anvil-docs/server/email/security-and-dkim]]](C:/dev/project-library-global/anvil-docs/server/email/security-and-dkim.md) (trusting mail).
+- **Topics:** messages.

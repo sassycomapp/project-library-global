@@ -1,6 +1,6 @@
 ---
 title: "shared-f-010-specification"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-ff0bdb2b"
 ---
 # shared-f-010 — Specification
@@ -66,3 +66,11 @@ The palette names, the business fits and every label of the selector exist in En
 Clear, calm and practical. Short, plain sentences say what happened and what to do next. Friendly, never chatty. No technical jargon, no exaggeration, no pushing.
 
 This is the tone of the English phrase texts on the screens shared by every Mybizz product.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (theme colours and tone of screens); [[[default:adr-global/adr-ui-customization-approach]]](C:/dev/project-library-global/adr-global/adr-ui-customization-approach.md) (palettes, never CSS); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts in five languages).
+- **Uses:** [[[default:anvil-docs/client/customisation/colour-schemes]]](C:/dev/project-library-global/anvil-docs/client/customisation/colour-schemes.md) (applying a palette and dark mode); [[[default:anvil-docs/client/forms/layouts/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/_index.md) (the layouts that apply the palette at start); [[[default:anvil-docs/components/material-3/_index]]](C:/dev/project-library-global/anvil-docs/components/material-3/_index.md) (the component set the theme styles); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md); [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md); [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md); [[[default:shared-features/shared-f-010/shared-f-010-schema]]](C:/dev/project-library-global/shared-features/shared-f-010/shared-f-010-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-010/tests]]](C:/dev/project-library-global/shared-features/shared-f-010/tests.md).
+- **Topics:** screens.

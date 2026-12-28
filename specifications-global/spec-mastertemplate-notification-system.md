@@ -1,7 +1,7 @@
 ---
 title: "spec-mastertemplate-notification-system"
 doc-id: "mb-387d1b6b"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # `mastertemplate-notification-system` Spec — Notification Engine for Client Instances
 
@@ -259,3 +259,8 @@ Anvil components map onto the source design's five frontend components closely e
 | [[[default:adr-global/adr-client-instance-readme-five-app-system\|Client Instance Readme Five App System]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md) | Governs where this code may and may not live |
 | `Notification-System-Design.md` | Source design this spec derives from; §5.4 documents deviations |
 
+## Links
+
+- **Governs:** [[[default:adr-global/adr-client-instance-architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) (per-instance tables); [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md) (email delivery); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (the screens).
+- **Uses:** [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) (the management app link); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (scheduled tasks on instances); [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (the notification tables); [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (delivery tasks); [[[default:anvil-docs/client/adding-ui-elements/alerts-and-notifications]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/alerts-and-notifications.md) (toasts); [[[default:anvil-docs/client/forms/forms-as-components]]](C:/dev/project-library-global/anvil-docs/client/forms/forms-as-components.md) (bell and feed components).
+- **Topics:** messages; screens.

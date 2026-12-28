@@ -10,3 +10,8 @@ The feature's name, number and the products that use or adapt it are in [[[defau
 ## Decisions of this feature
 
 - Decision 32 (who decides which reviews are published) in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md).
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md) (the feature's rules); [[[default:shared-features/shared-f-024/specification]]](C:/dev/project-library-global/shared-features/shared-f-024/specification.md) (how the feature works).
+- **Topics:** documents; website pages.

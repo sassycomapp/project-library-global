@@ -1,6 +1,6 @@
 ---
 title: "shared-f-023-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-127de189"
 ---
 # Mybizz Voice Provider Research
@@ -35,3 +35,7 @@ What the public documentation of Groq and Amazon Polly states about the points t
 1. One short recording in each of the five languages is turned into text correctly.
 2. The account's rate limits in the Groq console.
 3. Each default voice answers in `eu-west-1`.
+
+## Links
+
+- **Topics:** AI and voice; outside services.

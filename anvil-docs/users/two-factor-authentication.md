@@ -1,7 +1,7 @@
 ---
 title: "two-factor-authentication"
 doc-id: "mb-84ee3fc6"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Two-Factor Authentication](#two-factor-authentication)
 
@@ -49,3 +49,9 @@ Administrators can clear the remembered two-factor authentication state for the 
 Administrators can also force the user to reset their two-factor authentication the next time they log in, by selecting ‘Force two-factor authentication on next login’ from the Dropdown in the Users Table.
 
 This forces the user to complete the reset form, which requires both their password and second factor authentication using either a hardware token or authenticator app.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (second factor rules).
+- **Uses:** [[[default:anvil-docs/users/_index]]](C:/dev/project-library-global/anvil-docs/users/_index.md) (the Users service); [[[default:anvil-docs/api/anvil.users.mfa]]](C:/dev/project-library-global/anvil-docs/api/anvil.users.mfa.md) (the module); [[[default:anvil-docs/users/logging-in-using-code]]](C:/dev/project-library-global/anvil-docs/users/logging-in-using-code.md) (sign-in in code).
+- **Topics:** access and roles; security.

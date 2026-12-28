@@ -1,7 +1,7 @@
 ---
 title: "plots"
 doc-id: "mb-42f98be8"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Plots](#plots)
 
@@ -135,3 +135,9 @@ If you don’t want this interactivity, you can create a static plot by setting 
 You can use other plotting libraries with Anvil. Many libraries such as Alatair, Bokeh and Pygal produce dynamic plots that work fully interactively in Anvil.
 
 For more detail, see the How-to Guide on [Making Plots in Anvil](/docs/how-to/plot).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (theme colours).
+- **Uses:** [[[default:anvil-docs/api/anvil.plotly_templates]]](C:/dev/project-library-global/anvil-docs/api/anvil.plotly_templates.md) (plot templates); [[[default:anvil-docs/components/standard-components/_index]]](C:/dev/project-library-global/anvil-docs/components/standard-components/_index.md) (the library).
+- **Topics:** reports; screens.

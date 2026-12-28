@@ -1,7 +1,7 @@
 ---
 title: "anvil.google.drive"
 doc-id: "mb-613213bd"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.google.drive` Module
 
@@ -149,3 +149,8 @@ Return the top-level folder containing all the files in the Users drive. anvil.g
 #### `login([extra_scopes=])` [(more info)](/docs/integrations/google/google-drive#user-files)
 
 Prompt the user to log in to their Google account and ask permission to access their Google Drive files.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/api/anvil.google.auth]]](C:/dev/project-library-global/anvil-docs/api/anvil.google.auth.md) (Google sign-in it needs).
+- **Topics:** outside services; media.

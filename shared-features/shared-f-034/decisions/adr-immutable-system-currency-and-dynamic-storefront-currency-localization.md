@@ -1,7 +1,7 @@
 ---
 title: "adr-immutable-system-currency-and-dynamic-storefront-currency-localization"
 doc-id: "mb-82e9e90b"
-updated: "2026-12-16"
+updated: "2026-12-28"
 ---
 
 # Immutable System Currency and Dynamic Storefront Currency Localization
@@ -36,3 +36,8 @@ Ratified
 
 ## Justification
 - Locking `system_currency` prevents historical ledger distortion across accounting periods. Charging in the `Customer`'s displayed currency eliminates checkout price shock, while settling in `system_currency` ensures every Stripe payout matches the `Client`'s domestic tax-reporting currency.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-034/scope]]](C:/dev/project-library-global/shared-features/shared-f-034/scope.md) (the currency rules that carry out this decision); [[[default:shared-features/shared-f-034/specification]]](C:/dev/project-library-global/shared-features/shared-f-034/specification.md) (how prices are converted and locked); [[[default:shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation]]](C:/dev/project-library-global/shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md) (official rate sources).
+- **Topics:** payments; website pages.

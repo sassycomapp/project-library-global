@@ -1,7 +1,7 @@
 ---
 title: "anvil-docs-config"
 doc-id: "mb-01e370c7"
-updated: "2026-11-01"
+updated: "2026-12-28"
 ---
 # anvil-docs — Configuration
 
@@ -92,3 +92,8 @@ Current Operational Status for the live state.
 | 2 | Docs-side drift vs. the live site since the Sep 2–4 snapshot — re-scrapeable per [[[default:anvil-docs/anvil-docs-reference\|Reference: Navigation, Verification, Maintenance]]](C:/dev/project-library-global/anvil-docs/anvil-docs-reference.md). | Open |
 | 3 | No standing backup exists for this corpus — bulk operations require the before/after count discipline in [[[default:anvil-docs/anvil-docs-reference\|Reference: Navigation, Verification, Maintenance]]](C:/dev/project-library-global/anvil-docs/anvil-docs-reference.md). | Open |
 | 4 | `_components.py` orphan artifacts unverified (see content gaps). | Open |
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/anvil-docs-explainer]]](C:/dev/project-library-global/anvil-docs/anvil-docs-explainer.md) (why the corpus is built this way); [[[default:anvil-docs/anvil-docs-reference]]](C:/dev/project-library-global/anvil-docs/anvil-docs-reference.md) (navigation and maintenance); [[[default:anvil-docs/site-map]]](C:/dev/project-library-global/anvil-docs/site-map.md) (finding pages).
+- **Topics:** documents.

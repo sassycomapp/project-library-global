@@ -1,7 +1,7 @@
 ---
 title: "choosing-the-right-plan"
 doc-id: "mb-be7fd3d7"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Choosing The Right Plan](#choosing-the-right-plan)
 
@@ -57,3 +57,8 @@ We offer four different price plans, each designed to cater to different types o
     -   Custom solutions and integrations tailored to the enterprise’s specific needs.
     -   Advanced security features, compliance, and SLA (Service Level Agreement) availability.
     -   Best for regulated/sovereign data, large-scale projects, mission-critical applications, and organizations with complex requirements needing full-scale deployment and support.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/plans-and-accounts/free-vs-paid]]](C:/dev/project-library-global/anvil-docs/plans-and-accounts/free-vs-paid.md) (features by plan); [[[default:anvil-docs/plans-and-accounts/enterprise]]](C:/dev/project-library-global/anvil-docs/plans-and-accounts/enterprise.md) (Enterprise).
+- **Topics:** hosting.

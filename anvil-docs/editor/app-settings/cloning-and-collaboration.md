@@ -1,7 +1,7 @@
 ---
 title: "cloning-and-collaboration"
 doc-id: "mb-144bc3cb"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Collaboration with other Anvil developers](#collaboration-with-other-anvil-developers)
 
@@ -40,3 +40,9 @@ https://anvil.works/build#clone:<app_id>=<secret_token>
 You can regenerate the `<secret_token>` in case you want to revoke access to your app from people who currently have the clone link. The `<app_id>` is a unique ID for your app that never changes (you can access it from code using `anvil.app.id`.)
 
 Note that using a clone link will always share the latest version of the app, including the content of all Data Tables. Make sure you regenerate the secret token if you have previously shared a Clone Link and subsequently add sensitive data to your app.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (how Mybizz apps are copied).
+- **Uses:** [[[default:anvil-docs/editor/app-settings/_index]]](C:/dev/project-library-global/anvil-docs/editor/app-settings/_index.md) (app settings); [[[default:anvil-docs/workflows/version-control/git/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/_index.md) (git).
+- **Topics:** hosting.

@@ -46,3 +46,10 @@ One download of a digital line (f-041). Never changed.
 | `user_agent` | string | First 200 characters |
 | `created_at` | datetime | |
 | `updated_at` | datetime | Equal to `created_at` |
+
+## Links
+
+- **Governs:** [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (rules and column types of every table); [[[default:security-global/requirements/sec-requirements-data-table-creation]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md) (who may read and write a new table).
+- **Uses:** [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (tables closed to client code); [[[default:shared-features/shared-f-040/shared-f-040-schema]]](C:/dev/project-library-global/shared-features/shared-f-040/shared-f-040-schema.md) (the order and line tables it writes).
+- **Built from:** [[[default:shared-features/shared-f-041/scope]]](C:/dev/project-library-global/shared-features/shared-f-041/scope.md).
+- **Topics:** database; media.

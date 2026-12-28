@@ -1,7 +1,7 @@
 ---
 title: "embedding-webpage-iframe"
 doc-id: "mb-ff9cfae4"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Embed a Webpage in an Anvil App](#embed-a-webpage-in-an-anvilapp)
 
@@ -58,3 +58,8 @@ We’ve learnt how to:
 Here’s a link if you would like to clone a finished example:
 
 [Open in Anvil](https://anvil.works/build?l=clone-link#clone:BSCEDQFEQTOLPZXA%3dMOEWITBLNADXXOHYXNU434KT)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/customisation/javascript/accessing-javascript]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/accessing-javascript.md) (using the page DOM); [[[default:anvil-docs/deployment/embedding-your-app]]](C:/dev/project-library-global/anvil-docs/deployment/embedding-your-app.md) (embedding).
+- **Topics:** website pages; screens.

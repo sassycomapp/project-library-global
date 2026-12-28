@@ -1,7 +1,7 @@
 ---
 title: "links-between-tables"
 doc-id: "mb-5d456164"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Links Between Tables](#links-between-tables)
 
@@ -96,3 +96,8 @@ When configuring a link column that references a single row, you can choose from
 -   **Set to None**: When the referenced row is deleted, the link is cleared automatically by setting the column value to `None`.
 -   **Cascade Delete**: When the referenced row is deleted, any row containing the link is also deleted. This is useful when child rows should not exist without their parent.
 -   **Restrict**: Deleting a referenced row is prevented while it is still being referenced by another row. Attempting to delete the row raises an exception until those references have been removed.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (using tables).
+- **Topics:** database.

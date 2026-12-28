@@ -42,3 +42,10 @@ One row per landing page and day, written by f-005's summary task (specification
 | `revenue` | number | Revenue within 90 days of the lead, system currency (specification 1.4 step 2) |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |
+
+## Links
+
+- **Governs:** [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (rules and column types of every table); [[[default:security-global/requirements/sec-requirements-data-table-creation]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md) (who may read and write a new table).
+- **Uses:** [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (tables closed to client code); [[[default:shared-features/shared-f-020/shared-f-020-schema]]](C:/dev/project-library-global/shared-features/shared-f-020/shared-f-020-schema.md) (the capture form link); [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (group sessions); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-028/scope]]](C:/dev/project-library-global/shared-features/shared-f-028/scope.md).
+- **Topics:** database; marketing.

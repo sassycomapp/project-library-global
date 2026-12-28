@@ -1,6 +1,6 @@
 ---
 title: "stripe-learnings"
-updated: "2026-12-16"
+updated: "2026-12-28"
 doc-id: "mb-6bc3fcf3"
 ---
 
@@ -105,3 +105,9 @@ All sources were read on 10 December 2026.
 | https://stripe.com/gb/tax/pricing | Tax Basic and Tax Complete prices |
 | https://docs.stripe.com/tax/use-taxually-to-register | Taxually onboarding |
 | https://docs.stripe.com/tax/filing | Filing by Stripe and partners |
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-stripe-official-python-library-not-anvil-stripe-service]]](C:/dev/project-library-global/adr-global/adr-stripe-official-python-library-not-anvil-stripe-service.md) (which library); [[[default:adr-global/adr-payment-security-boundary-vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) (where keys live).
+- **Uses:** [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (current settings); [[[default:docs-platform/mybizz-stripe-research]]](C:/dev/project-library-global/docs-platform/mybizz-stripe-research.md) (the research these entries test); [[[default:anvil-docs/integrations/stripe/_index]]](C:/dev/project-library-global/anvil-docs/integrations/stripe/_index.md) (Anvil's Stripe integration); [[[default:anvil-docs/server/custom-packages/packages]]](C:/dev/project-library-global/anvil-docs/server/custom-packages/packages.md) (installing the stripe package).
+- **Topics:** payments; outside services.

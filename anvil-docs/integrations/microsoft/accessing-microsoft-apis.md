@@ -1,7 +1,7 @@
 ---
 title: "accessing-microsoft-apis"
 doc-id: "mb-a453b90c"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Accessing Microsoft Azure APIs](#accessing-microsoft-azure-apis)
 
@@ -175,3 +175,8 @@ Take a look at the [Microsoft Azure REST API documentation](https://docs.microso
 ## [Next up](#next-up)
 
 You can also use the Microsoft API Service for user authentication and authorization. Read [Microsoft Single Sign-On](microsoft-single-sign-on) to log users in with their global Microsoft accounts or [Connecting Entra ID to Anvil](linking-azure-and-anvil) to restrict access to users within your organization.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/microsoft/_index]]](C:/dev/project-library-global/anvil-docs/integrations/microsoft/_index.md) (Microsoft service); [[[default:anvil-docs/external-resources/http-apis/making-http-requests/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/making-http-requests/_index.md) (making requests).
+- **Topics:** outside services.

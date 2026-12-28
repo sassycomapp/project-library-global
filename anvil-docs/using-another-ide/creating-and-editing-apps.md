@@ -1,7 +1,7 @@
 ---
 title: "creating-and-editing-apps"
 doc-id: "mb-262860a1"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # Creating Anvil apps locally
 
@@ -76,10 +76,7 @@ Once you've launched the web server with the `anvil-app-server` command, you can
 
 The sample code provided in these template Anvil apps is permissively licensed for anyone to use. See the 'LICENSE' files in each app directory for more information. 
 
+## Links
 
-
-
-
-
-
-
+- **Uses:** [[[default:anvil-docs/using-another-ide/_index]]](C:/dev/project-library-global/anvil-docs/using-another-ide/_index.md) (working outside the editor); [[[default:anvil-docs/app-structure/app-structure]]](C:/dev/project-library-global/anvil-docs/app-structure/app-structure.md) (app files); [[[default:anvil-docs/workflows/version-control/git/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/_index.md) (git).
+- **Topics:** hosting.

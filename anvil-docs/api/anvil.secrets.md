@@ -1,7 +1,7 @@
 ---
 title: "anvil.secrets"
 doc-id: "mb-ee3edad8"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.secrets` Module
 
@@ -44,3 +44,9 @@ Encrypt a string with a cryptographic key derived from the named secret
 #### `get_secret(secret_name)`
 
 Retrieve the named secret
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) (only the Vault service reads secrets).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/workflows/security/encrypting-secret-data]]](C:/dev/project-library-global/anvil-docs/workflows/security/encrypting-secret-data.md) (encrypting secrets).
+- **Topics:** security.

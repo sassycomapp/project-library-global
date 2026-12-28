@@ -1,7 +1,7 @@
 ---
 title: "serving-ui-from-http-routes"
 doc-id: "mb-84769c79"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Serving your app’s user interface from HTTP routes](#serving-your-apps-user-interface-from-http-routes)
 
@@ -76,3 +76,8 @@ class DirectoryForm(DirectoryFormTemplate):
 You can clone the example app from this guide and run it yourself:
 
 [Open in Anvil](https://anvil.works/build?l=clone-link#clone:QY5NIV3SARZP4FYB%3dXSQZREIO7AXQSN37JSHCP3XQ)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/_index.md) (HTTP endpoints); [[[default:anvil-docs/client/navigation/routing/_index]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/_index.md) (routing).
+- **Topics:** website pages; outside services.

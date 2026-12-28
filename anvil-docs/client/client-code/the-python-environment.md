@@ -1,7 +1,7 @@
 ---
 title: "the-python-environment"
 doc-id: "mb-f7f3c950"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [The Client-side Python Environment](#the-client-side-python-environment)
 
@@ -103,3 +103,9 @@ Common dunders that **do** support blocking code:
 -   `__init__`, `__new__`
 -   `__len__`
 -   `__contains__`
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (client and server boundary).
+- **Uses:** [[[default:anvil-docs/client/client-code/_index]]](C:/dev/project-library-global/anvil-docs/client/client-code/_index.md) (client code); [[[default:anvil-docs/client/client-code/modules]]](C:/dev/project-library-global/anvil-docs/client/client-code/modules.md) (modules); [[[default:anvil-docs/client/customisation/javascript/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/_index.md) (JavaScript interop).
+- **Topics:** screens.

@@ -1,7 +1,7 @@
 ---
 title: "custom-domains"
 doc-id: "mb-fe331c34"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Using your own domain name](#using-your-own-domain-name)
 
@@ -50,3 +50,9 @@ The cloud icon next to the ‘add’ button toggles Cloudflare’s CDN and other
 SSL certificates for hosted apps are managed by Anvil. There will be a delay between setting up your custom domain and the certificates being registered.
 
 You **do not** need to purchase your own SSL or TLS certificate.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (how client instances get their address).
+- **Uses:** [[[default:anvil-docs/deployment/environments/_index]]](C:/dev/project-library-global/anvil-docs/deployment/environments/_index.md) (environment addresses).
+- **Topics:** hosting.

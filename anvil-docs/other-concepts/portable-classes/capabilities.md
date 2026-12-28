@@ -1,7 +1,7 @@
 ---
 title: "capabilities"
 doc-id: "mb-0f14b02f"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Capabilities](#capabilities)
 
@@ -101,3 +101,9 @@ def get_my_videos():
 ```
 
 This code does the permissions check – Is this user logged in? Are they an administrator? – once, in the same place as it returns the `Video` objects. This makes it easy to reason about which users get which level of access to which objects.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (client code is untrusted).
+- **Uses:** [[[default:anvil-docs/other-concepts/portable-classes/_index]]](C:/dev/project-library-global/anvil-docs/other-concepts/portable-classes/_index.md) (portable classes); [[[default:anvil-docs/other-concepts/portable-classes/capability-scoped-cache-updates]]](C:/dev/project-library-global/anvil-docs/other-concepts/portable-classes/capability-scoped-cache-updates.md) (cache updates).
+- **Topics:** security.

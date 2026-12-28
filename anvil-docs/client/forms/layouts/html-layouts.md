@@ -1,7 +1,7 @@
 ---
 title: "html-layouts"
 doc-id: "mb-9b3c36a1"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Building Layouts from HTML](#building-layouts-from-html)
 
@@ -38,3 +38,9 @@ You might want to add prompts to your Layout that are not visible when the app i
 </div>
 <anvil-slot name="slot_1"></anvil-slot>
 ```
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-htmltemplate-use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) (HTMLTemplate is banned).
+- **Uses:** [[[default:anvil-docs/client/forms/layouts/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/_index.md) (layouts); [[[default:anvil-docs/client/forms/forms-as-html]]](C:/dev/project-library-global/anvil-docs/client/forms/forms-as-html.md) (Forms as HTML).
+- **Topics:** screens.

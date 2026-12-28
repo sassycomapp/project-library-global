@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-6ba2f7cc"
 ---
 # Mybizz Bookings and Calendar Provider Research
@@ -36,3 +36,7 @@ What the public documentation of Google Calendar and sign-in, Stripe and Amazon 
 1. A Meet link is made on a calendar the app created.
 2. A watch channel reports a moved event to a test instance.
 3. Stripe's answer to a session expiry under 30 minutes.
+
+## Links
+
+- **Topics:** bookings; outside services.

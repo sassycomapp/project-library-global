@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-d6cb9a3f"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Building Secure Apps](#building-secure-apps)
 
@@ -56,3 +56,9 @@ If a Google Drive [app file](/docs/integrations/google/google-drive)’s permiss
 ## [Anvil security policy](#anvil-security-policy)
 
 We take security very seriously. If you have a query or issue with the Anvil security model or implementation, please contact us at [security@anvil.works](mailto:security@anvil.works).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (Mybizz security rules).
+- **Uses:** [[[default:anvil-docs/workflows/security/encrypting-secret-data]]](C:/dev/project-library-global/anvil-docs/workflows/security/encrypting-secret-data.md) (secrets); [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (table access).
+- **Topics:** security.

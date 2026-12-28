@@ -1,7 +1,7 @@
 ---
 title: "anvil.googlemap"
 doc-id: "mb-0a501d12"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.GoogleMap` Module
 
@@ -870,3 +870,9 @@ Construct new ZoomControlOptions with the specified options.
 #### ZoomControlOptions Attributes
 
 **position** - *anvil.GoogleMap.ControlPosition* — Position of the controls.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (components forms may use).
+- **Uses:** [[[default:anvil-docs/api/anvil.googlemap.data]]](C:/dev/project-library-global/anvil-docs/api/anvil.googlemap.data.md) (map data classes); [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules).
+- **Topics:** screens; outside services.

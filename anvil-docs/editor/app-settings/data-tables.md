@@ -1,7 +1,7 @@
 ---
 title: "data-tables"
 doc-id: "mb-86720272"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Settings for Data Tables](#settings-for-data-tables)
 
@@ -24,3 +24,8 @@ Do keep in mind that the Legacy Data Tables API is deprecated, and is only maint
 If you enable “Create new tables in Faster Storage mode”, new Data Tables created in this app will use the Faster Storage engine.
 
 For more details, see the [Faster Storage documentation](/docs/data-tables/faster-storage).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/editor/app-settings/_index]]](C:/dev/project-library-global/anvil-docs/editor/app-settings/_index.md) (app settings); [[[default:anvil-docs/data-tables/legacy-tables]]](C:/dev/project-library-global/anvil-docs/data-tables/legacy-tables.md) (legacy tables).
+- **Topics:** database.

@@ -1,6 +1,6 @@
 ---
 title: "spec-client-app-and-deploy"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-a09cbf4e"
 ---
 # Mybizz — Client App and Deployment Repository (Specification)
@@ -128,3 +128,9 @@ These tasks serve global features that every project applies, so every App 3 hol
 | Email events: `retry_ses_events` | Every 5 minutes | f-018 |
 | Website chat: `purge_anonymous_chats` | Daily | f-044 |
 | Front desk: `escalate_items` | Hourly | f-049 |
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-client-instance-readme-five-app-system]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md) (App 3 stays empty); [[[default:policy-global/pol-documentation-and-decisions]]](C:/dev/project-library-global/policy-global/pol-documentation-and-decisions.md) (documentation kinds).
+- **Uses:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (the release image in use); [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (release workflow); [[[default:anvil-docs/deployment/dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/dependencies.md) (App 3 depends on App 2); [[[default:anvil-docs/client/client-code/modules]]](C:/dev/project-library-global/anvil-docs/client/client-code/modules.md) (the startup module); [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (tasks App 3 holds); [[[default:anvil-docs/workflows/version-control/git/direct-checkout]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/direct-checkout.md) (how App 3 is held and changed).
+- **Topics:** hosting; PDLF.

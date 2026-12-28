@@ -1,7 +1,7 @@
 ---
 title: "how-to-import-things"
 doc-id: "mb-7c527622"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [How to import things](#how-to-import-things)
 
@@ -101,3 +101,9 @@ This is how to import a Module:
 ```python
 from .. import Module1
 ```
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (import and naming rules).
+- **Uses:** [[[default:anvil-docs/workflows/app-architecture/python-directory-structure]]](C:/dev/project-library-global/anvil-docs/workflows/app-architecture/python-directory-structure.md) (directories).
+- **Topics:** screens.

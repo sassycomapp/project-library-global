@@ -1,7 +1,7 @@
 ---
 title: "spec-security"
 doc-id: "mb-d16f800e"
-updated: "2026-12-23"
+updated: "2026-12-28"
 ---
 # Security Specification
 
@@ -37,3 +37,8 @@ Passwords, second factors and sessions are f-001 ([[[default:shared-features/sha
 | Rate limit — unauthenticated | 10 requests/minute/IP, except an endpoint whose feature sets a limit of its own, and an endpoint that has already checked its caller's token or signature (f-009) |
 | Rate limit — authenticated | 100 requests/minute/user |
 
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md) (regulatory duties).
+- **Uses:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles); [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (the Vault document); [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (tables closed to client code); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (checks in server functions).
+- **Topics:** security; access and roles.

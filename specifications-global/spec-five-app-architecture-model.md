@@ -1,7 +1,7 @@
 ---
 title: "spec-five-app-architecture-model"
 doc-id: "mb-1b7a1fda"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Mybizz — Five-App Architecture Model (Specification)
 
@@ -47,3 +47,9 @@ Every client instance
 ```
 
 No manual per-client update action exists. Releasing to client instances is a production action — release discipline (the whole test suite passing on the release image before release) is the quality gate. Every release is staged: the test client instance, then 10% of client instances, then all the others ([[[default:specifications-global/spec-deployment|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)).
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-client-instance-readme-five-app-system]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md) (no code in App 3).
+- **Uses:** [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md) (App 3 and the release image); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (where instances run); [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (releases); [[[default:anvil-docs/deployment/dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/dependencies.md) (App 2 as a dependency).
+- **Topics:** hosting; PDLF.

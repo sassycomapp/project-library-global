@@ -1,7 +1,7 @@
 ---
 title: "adr-structured-b2b-e-invoicing-and-canonical-accounting-exports"
 doc-id: "mb-2c2057bf"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 
 # Structured B2B E-Invoicing (EN 16931) and Canonical Accounting Exports
@@ -25,3 +25,9 @@ Ratified
 
 ## Justification
 - Ensures every B2B invoice generated in `App4` is immediately compliant with EU and upcoming UK structured e-invoicing standards without incurring third-party Peppol Access Point fees during MVP, while enabling seamless handoff of `App4` financial records to external accountants and bookkeeping platforms.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-accounting-implementation]]](C:/dev/project-library-global/specifications-global/spec-accounting-implementation.md) (accounting layer rules); [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md) (legal duties).
+- **Uses:** [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (invoices and e-invoice files); [[[default:shared-features/shared-f-035/specification]]](C:/dev/project-library-global/shared-features/shared-f-035/specification.md) (export formats); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (private storage).
+- **Topics:** payments; reports.

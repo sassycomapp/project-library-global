@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-41a49ef7"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Working With Files, Media And Binary Data](#working-with-files-media-and-binary-data)
 
@@ -26,3 +26,8 @@ To add Data Files to your Anvil app, click the **+** button in the Sidebar Menu,
 Assets are files that are part of your app’s source code. For development of your app, you can add your own HTML templates, CSS files, JavaScript or images to [Assets](/docs/client/themes-and-styling#adding-your-own-asset-files). Files in Assets are mostly used to customise your app’s [Theme](/docs/client/themes-and-styling) or to inject your own [JavaScript objects](/docs/client/customisation/javascript).
 
 You don’t need to write HTML, CSS or JS to use Anvil - but [we know it’s nice to have the option.](https://anvil.works/blog/escape-hatches-and-ejector-seats)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/other-concepts/working-with-files/media/_index]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/_index.md) (Media objects); [[[default:anvil-docs/data-tables/data-files/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/data-files/_index.md) (data files).
+- **Topics:** media.

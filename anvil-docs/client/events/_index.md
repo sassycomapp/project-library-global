@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-cf03ca11"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Events](#events)
 
@@ -162,3 +162,8 @@ To help handle these situations, all components have a `show` and `hide` event, 
 The `show` event does not necessarily mean the component is visible to the eye - a component may be invisible, but its `show` event still fires when it is added to the page. To be precise, these events trigger after the component is added to the browser’s HTML DOM. To learn more about component lifecycle events, check out [Component Lifecycle](/docs/client/events/component-lifecycle).
 
 `show` and `hide` propagate across containers: If a component’s container is added to the page, it too is added to the page. A container’s `show` or `hide` event is raised *after* all its children.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/events/component-lifecycle]]](C:/dev/project-library-global/anvil-docs/client/events/component-lifecycle.md) (page events); [[[default:anvil-docs/client/component-properties/_index]]](C:/dev/project-library-global/anvil-docs/client/component-properties/_index.md) (properties); [[[default:anvil-docs/client/forms/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/_index.md) (forms).
+- **Topics:** screens.

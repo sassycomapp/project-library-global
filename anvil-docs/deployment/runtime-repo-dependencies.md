@@ -146,3 +146,9 @@ This usually means the application cannot find its dependency. The following che
 * Check you’re using the correct dependency ID
 * If you’re using one, check the Config file is in the correct place in your directories
 * Check that both apps are in the same parent directory
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (client instance images).
+- **Uses:** [[[default:anvil-docs/deployment/dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/dependencies.md) (depending on apps).
+- **Topics:** hosting.

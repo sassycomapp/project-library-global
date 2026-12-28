@@ -1,7 +1,7 @@
 ---
 title: "aks"
 doc-id: "mb-d1a2eb9a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Azure Managed Kubernetes Service](#azure-managed-kubernetes-service)
 
@@ -32,3 +32,8 @@ az account set --subscription 'YOUR_SUBSCRIPTION_ID'
 ## [Install Anvil Enterprise](#install-anvil-enterprise)
 
 Once logged in to the Azure CLI, and with an AKS cluster deployed, you can [proceed with the Anvil Enterprise installation process](installation).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/kubernetes/installation]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/installation.md) (installing); [[[default:anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites.md) (prerequisites).
+- **Topics:** hosting.

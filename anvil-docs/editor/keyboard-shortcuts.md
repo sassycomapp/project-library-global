@@ -1,7 +1,7 @@
 ---
 title: "keyboard-shortcuts"
 doc-id: "mb-6156e7df"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Keyboard Shortcuts](#keyboard-shortcuts)
 
@@ -95,3 +95,8 @@ You can fold regions of source code using the folding icons on the gutter betwee
 -   `Tab` - Move to the cell on the right.
 -   `Shift-Tab` - Move to the cell on the left.
 -   `Escape` - Clear the current selection.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/editor/_index]]](C:/dev/project-library-global/anvil-docs/editor/_index.md) (the editor).
+- **Topics:** screens.

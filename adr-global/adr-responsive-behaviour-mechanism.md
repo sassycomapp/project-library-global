@@ -1,7 +1,7 @@
 ---
 title: "adr-responsive-behaviour-mechanism"
 doc-id: "mb-c7aafcbe"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # `responsive-behaviour-mechanism` ADR: Responsive Behaviour Mechanism
 
@@ -46,3 +46,8 @@ No breakpoint-pixel table is used. Navigation collapse remains separately automa
 | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) | Every screen requirement states `wrap_on` for each container |
 | [[[default:adr-global/adr-ui-customization-approach\|UI Customization Approach]]](C:/dev/project-library-global/adr-global/adr-ui-customization-approach.md) | Broader UI customization approach; this ADR is a specific responsive instance |
 
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (wrap_on on every container); [[[default:adr-global/adr-ui-customization-approach]]](C:/dev/project-library-global/adr-global/adr-ui-customization-approach.md) (the interface approach).
+- **Uses:** [[[default:anvil-docs/components/material-3/layouts]]](C:/dev/project-library-global/anvil-docs/components/material-3/layouts.md) (layouts that collapse on small screens); [[[default:anvil-docs/components/standard-components/data-grids]]](C:/dev/project-library-global/anvil-docs/components/standard-components/data-grids.md) (DataGrid wrapping).
+- **Topics:** screens.

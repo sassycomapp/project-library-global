@@ -1,7 +1,7 @@
 ---
 title: "sec-payment-gateway-trust-boundary"
 doc-id: "mb-2f89aff9"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Payment Gateway Trust Boundary
 
@@ -41,3 +41,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (where keys are held); [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) (regulatory scope); [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (keys and permissions); [[[default:anvil-docs/integrations/stripe/_index]]](C:/dev/project-library-global/anvil-docs/integrations/stripe/_index.md) (Anvil's Stripe integration).
+- **Topics:** security; payments.

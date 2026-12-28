@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-bbb0d607"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Custom Python packages](#custom-python-packages)
 
@@ -116,3 +116,9 @@ This will open up a text editor in which you can type your package list directly
 ### Running bash scripts
 
 You can add pre-install or post-install bash scripts to run in your app’s server environment by clicking the ‘advanced settings…’ and adding the scripts in the relevant field.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-dependency-update-model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md) (when packages are updated).
+- **Uses:** [[[default:anvil-docs/server/custom-packages/packages]]](C:/dev/project-library-global/anvil-docs/server/custom-packages/packages.md) (available packages); [[[default:anvil-docs/server/server-modules/_index]]](C:/dev/project-library-global/anvil-docs/server/server-modules/_index.md) (server modules).
+- **Topics:** hosting.

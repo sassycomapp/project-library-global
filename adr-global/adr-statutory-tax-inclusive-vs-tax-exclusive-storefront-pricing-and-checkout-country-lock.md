@@ -1,7 +1,7 @@
 ---
 title: "adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock"
 doc-id: "mb-229da5ad"
-updated: "2026-12-25"
+updated: "2026-12-28"
 ---
 
 # Statutory Tax-Inclusive vs. Tax-Exclusive Storefront Pricing and Checkout Country Lock
@@ -28,3 +28,9 @@ Ratified
 
 ## Justification
 - Satisfies UK and EU consumer-protection statutes without maintaining custom VAT-rate tables in `App2`, prevents `Customer` tax manipulation via checkout country switching, and guarantees exact parity between displayed storefront prices and Stripe Checkout totals.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-stripe-payments-and-tax]]](C:/dev/project-library-global/specifications-global/spec-stripe-payments-and-tax.md) (tax behaviour).
+- **Uses:** [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md) (tax and price display); [[[default:shared-features/shared-f-033/specification]]](C:/dev/project-library-global/shared-features/shared-f-033/specification.md) (display and country lock); [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (tax behaviour and locations).
+- **Topics:** payments; website pages.

@@ -56,3 +56,10 @@ Which products use each part is in the register. Rule 12 applies to every part.
 
 - f-001: `users.language` and `users.tooltips_on`.
 - f-003 and f-004: where the business language is set.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (how phrases are translated); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (the always-available controls); [[[default:adr-global/adr-supported-languages]]](C:/dev/project-library-global/adr-global/adr-supported-languages.md) (the five languages).
+- **Uses:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (users.language and tooltips_on); [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (the wizard step that sets the business language); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (the Settings tab that changes the business language); [[[default:shared-features/shared-f-023/scope]]](C:/dev/project-library-global/shared-features/shared-f-023/scope.md) (WhatsUp's spoken answers); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (the language of replies); [[[default:shared-features/shared-f-045/scope]]](C:/dev/project-library-global/shared-features/shared-f-045/scope.md); [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md).
+- **Tested by:** [[[default:shared-features/shared-f-006/tests]]](C:/dev/project-library-global/shared-features/shared-f-006/tests.md).
+- **Topics:** languages; screens.

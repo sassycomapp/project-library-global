@@ -1,7 +1,7 @@
 ---
 title: "patterns"
 doc-id: "mb-2fbb59d5"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Best Practices with Model Classes](#best-practices-with-model-classes)
 
@@ -50,3 +50,8 @@ To enable buffering everywhere and ensure that nothing is saved to the database 
 ## [Ask for help on the forum](#ask-for-help-on-the-forum)
 
 The [Anvil Forum](https://anvil.works/forum) is a great resource. It’s full of people who have built large apps before, and the Anvil team post there regularly. If you’re wondering how to structure your app, try asking there!
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/data-tables/model-classes/creating]]](C:/dev/project-library-global/anvil-docs/data-tables/model-classes/creating.md) (creating them); [[[default:anvil-docs/data-tables/buffering]]](C:/dev/project-library-global/anvil-docs/data-tables/buffering.md) (buffered changes); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server methods).
+- **Topics:** database.

@@ -1,7 +1,7 @@
 ---
 title: "buffering"
 doc-id: "mb-70bb8a5e"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Buffering Changes](#buffering-changes)
 
@@ -59,3 +59,8 @@ Until a draft has been saved, its `get_id()` method will return `None` as it has
 Buffered changes respect all the usual security boundaries of Data Tables - they merely defer the update or creation of a row.
 
 However, buffered changes are most useful on the client, where they allow you to use [Data Bindings](/docs/client/component-properties/data-bindings) on a row object without committing changes to the database on every UI operation. By default, client-side code cannot write to the database, so the examples on this page only work if Data Tables have [write access](/docs/data-tables/data-security#permissions). However, you can now use [model classes](/docs/data-tables/model-classes) to support client-side operations where appropriate (e.g. by setting `client_writable` to `True` and overwriting the Row’s [`_do_update`](/docs/data-tables/model-classes/validation#low-level-api) method to check the user’s permissions when the update comes from the client).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/data-tables/model-classes/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/model-classes/_index.md) (model classes); [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (who may save); [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (rows).
+- **Topics:** database.

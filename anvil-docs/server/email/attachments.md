@@ -1,7 +1,7 @@
 ---
 title: "attachments"
 doc-id: "mb-c0a53d35"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Sending and Receiving Email Attachments](#sending-and-receiving-email-attachments)
 
@@ -61,3 +61,9 @@ def send_picture(picture):
 And here’s what that email looks like, when opened in Gmail:
 
 ![Screenshot of an HTML email with an image](img/attachments/email-with-inline-attachment.jpg)
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md) (Amazon SES is the only email service).
+- **Uses:** [[[default:anvil-docs/server/email/sending-and-receiving]]](C:/dev/project-library-global/anvil-docs/server/email/sending-and-receiving.md) (sending); [[[default:anvil-docs/other-concepts/working-with-files/media/_index]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/_index.md) (Media objects).
+- **Topics:** messages; media.

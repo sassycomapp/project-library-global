@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-ad6b208c"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Data Files in Your App](#data-files-in-your-app)
 
@@ -95,3 +95,8 @@ As each database has its own set of files, if you’re using multiple [environme
 Files and directories are downloaded and cached on disk the first time they are accessed by your app. This makes it faster to access them the next time the file is used.
 
 The version column is updated each time you upload a new file to the same path in the Data Files interface. When the version is changed, the file is re-cached the next time it is accessed.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/data-tables/data-files/quickstart]]](C:/dev/project-library-global/anvil-docs/data-tables/data-files/quickstart.md) (first use); [[[default:anvil-docs/data-tables/csv-and-excel]]](C:/dev/project-library-global/anvil-docs/data-tables/csv-and-excel.md) (importing); [[[default:anvil-docs/api/anvil.files]]](C:/dev/project-library-global/anvil-docs/api/anvil.files.md) (the module).
+- **Topics:** database; media.

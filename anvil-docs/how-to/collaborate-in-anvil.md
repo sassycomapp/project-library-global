@@ -1,7 +1,7 @@
 ---
 title: "collaborate-in-anvil"
 doc-id: "mb-ad765639"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Collaborate as a team in Anvil](#collaborate-as-a-team-in-anvil)
 
@@ -122,3 +122,9 @@ This allows project maintainers to review contributions from the wider community
 Even though the `master` branch on GitHub is protected from direct changes, it’s still possible to edit the `master` branch directly within the Anvil editor. This will cause your Anvil `master` branch to become **out of sync** with the remote `master` branch on GitHub. You can fix this by [synchronising changes](/docs/version-control/git#synchronising-changes).
 
 If your production app is deployed from the latest version of your Anvil `master` branch, **any edits made on this branch in the Anvil Editor will go live immediately—bypassing your GitHub review process**. These changes won’t appear in the remote repository, but users will still see them. You can fix this by [resetting the local branch to match the remote one](/docs/version-control/git#synchronising-changes). This is why it’s very important to keep your production app separate and restricted to admin access.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (how Mybizz apps are developed).
+- **Uses:** [[[default:anvil-docs/editor/app-settings/cloning-and-collaboration]]](C:/dev/project-library-global/anvil-docs/editor/app-settings/cloning-and-collaboration.md) (collaborators); [[[default:anvil-docs/deployment/environments/_index]]](C:/dev/project-library-global/anvil-docs/deployment/environments/_index.md) (environments); [[[default:anvil-docs/workflows/version-control/git/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/_index.md) (git).
+- **Topics:** hosting.

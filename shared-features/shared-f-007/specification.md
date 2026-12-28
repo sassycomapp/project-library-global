@@ -1,6 +1,6 @@
 ---
 title: "shared-f-007-specification"
-updated: "2026-12-22"
+updated: "2026-12-28"
 doc-id: "mb-ad8233a5"
 ---
 # shared-f-007 — Specification
@@ -59,3 +59,11 @@ Mgmt returns only the calling instance's tickets, filtered by user (rule 6), as 
 ## 6. Text and languages
 
 The Help form, the Help view and every message of f-007 exist in English, French, German, Spanish and Italian, in the user's language (f-006). The user's own text is sent as written; Mybizz answers in English or in the user's language where it can.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles); [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) (every callable server function); [[[default:security-global/requirements/sec-requirements-third-party-integration]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-third-party-integration.md) (calls to Mgmt); [[[default:security-global/cloud/sec-management-service-authentication]]](C:/dev/project-library-global/security-global/cloud/sec-management-service-authentication.md) (the token that identifies the instance); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts in five languages).
+- **Uses:** [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) (the channel to Mgmt); [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (the event_push_token); [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (retrying the outbox every 15 minutes); [[[default:anvil-docs/external-resources/http-apis/making-http-requests/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/making-http-requests/quickstart.md) (sending to Mgmt); [[[default:anvil-docs/client/adding-ui-elements/alerts-and-notifications]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/alerts-and-notifications.md) (the form opened over the current page); [[[default:anvil-docs/other-concepts/working-with-files/media/quickstart]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/quickstart.md) (the screenshot upload); [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md); [[[default:shared-features/shared-f-007/shared-f-007-schema]]](C:/dev/project-library-global/shared-features/shared-f-007/shared-f-007-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-007/tests]]](C:/dev/project-library-global/shared-features/shared-f-007/tests.md).
+- **Topics:** messages; screens; security.

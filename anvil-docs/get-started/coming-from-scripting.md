@@ -1,7 +1,7 @@
 ---
 title: "coming-from-scripting"
 doc-id: "mb-dc7169b7"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Introduction to GUI and Server Programming](#introduction-to-gui-and-server-programming)
 
@@ -82,3 +82,8 @@ If you want to get to grips with Anvil, check out our full range of tutorials:
 Or dive into our reference documentation:
 
 [Full documentation](/docs)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/_index]]](C:/dev/project-library-global/anvil-docs/client/_index.md) (front end); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server code); [[[default:anvil-docs/data-tables/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/_index.md) (database).
+- **Topics:** screens.

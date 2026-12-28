@@ -1,6 +1,6 @@
 ---
 title: "shared-f-011-specification"
-updated: "2026-12-17"
+updated: "2026-12-28"
 doc-id: "mb-32bcb65f"
 ---
 # shared-f-011 — Specification
@@ -57,3 +57,11 @@ Hetzner Cloud, Ubicloud and Cloudflare, each reached only by Mgmt and the provis
 ## 6. Text and languages
 
 The test-copy banner exists in English, French, German, Spanish and Italian, in the user's language (f-006).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (the hosting design); [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) (per-client limits); [[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md) (the provisioning runner); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts in five languages).
+- **Uses:** [[[default:anvil-docs/deployment/on-site]]](C:/dev/project-library-global/anvil-docs/deployment/on-site.md) (running the app on the App Server); [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (the test_copy platform setting); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (email held in a test copy); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (test-mode payment keys only); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md); [[[default:shared-features/shared-f-011/shared-f-011-schema]]](C:/dev/project-library-global/shared-features/shared-f-011/shared-f-011-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-011/tests]]](C:/dev/project-library-global/shared-features/shared-f-011/tests.md).
+- **Topics:** hosting; security.

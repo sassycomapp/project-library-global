@@ -1,7 +1,7 @@
 ---
 title: "sec-local-network-exposure"
 doc-id: "mb-c47ab5eb"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # Local Network Exposure of Internal Services
 
@@ -40,3 +40,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/infrastructure/sec-service-lifecycle-management]]](C:/dev/project-library-global/security-global/infrastructure/sec-service-lifecycle-management.md) (checking running services).
+- **Topics:** security.

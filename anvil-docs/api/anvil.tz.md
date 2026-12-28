@@ -1,7 +1,7 @@
 ---
 title: "anvil.tz"
 doc-id: "mb-a291bb1c"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.tz` Module
 
@@ -54,3 +54,9 @@ Create a timezone set to utc
 #### `UTC`
 
 An object representing the UTC timezone
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-timezone-utc-storage-display-conversion]]](C:/dev/project-library-global/adr-global/adr-timezone-utc-storage-display-conversion.md) (UTC storage and display).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/workflows/dealing-with-timezones]]](C:/dev/project-library-global/anvil-docs/workflows/dealing-with-timezones.md) (datetimes in Anvil).
+- **Topics:** database.

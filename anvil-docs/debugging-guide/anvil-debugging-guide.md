@@ -1,7 +1,7 @@
 ---
 title: "anvil-debugging-guide"
 doc-id: "mb-a0fa89b4"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 Anvil Debugging Guide
 
@@ -189,3 +189,9 @@ form.refer_drop_down.items = ['No', 'Yes']
 - Running App Console for client-side interaction while app runs.
 
 Compiled from Anvil Docs: https://anvil.works/docs/debugger and subpages on 2024.
+
+## Links
+
+- **Governs:** [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how Mybizz tests).
+- **Uses:** [[[default:anvil-docs/editor/app-logs/_index]]](C:/dev/project-library-global/anvil-docs/editor/app-logs/_index.md) (logs); [[[default:anvil-docs/editor/app-logs/profiling-and-tracing]]](C:/dev/project-library-global/anvil-docs/editor/app-logs/profiling-and-tracing.md) (performance).
+- **Topics:** testing.

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-047-scope"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-02fede03"
 ---
 # shared-f-047 — Scope
@@ -33,3 +33,10 @@ Lets the client's customers text the business's own mobile number and receive re
 ## Depends on
 
 - f-002 the Vault; f-003 setup wizard; f-004 settings; f-009 rate limits; f-016 contacts; f-021 follow-ups; f-048 enquiry handling; f-049 approval and the action queue; f-071 client exit.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (decision 17).
+- **Uses:** [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) (the Vault); [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (setup wizard); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (settings); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (rate limits); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts); [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md) (follow-ups); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (enquiry handling); [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md) (approval and the action queue).
+- **Tested by:** [[[default:shared-features/shared-f-047/tests]]](C:/dev/project-library-global/shared-features/shared-f-047/tests.md).
+- **Topics:** messages; outside services.

@@ -1,7 +1,7 @@
 ---
 title: "payments-and-subscriptions"
 doc-id: "mb-9cd62448"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Payments and Subscriptions](#payments-and-subscriptions)
 
@@ -125,3 +125,9 @@ Stripe provides a simple way to test your app without making actual payments. Wh
 When you are ready to accept real payments, simply click “Switch to live mode” on the Stripe service settings page.
 
 You can find out whether you are in live or test mode by calling `stripe.checkout.is_live_mode()` from client code.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-stripe-official-python-library-not-anvil-stripe-service]]](C:/dev/project-library-global/adr-global/adr-stripe-official-python-library-not-anvil-stripe-service.md) (this service is never used); [[[default:adr-global/adr-payment-security-boundary-vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) (where keys sit).
+- **Uses:** [[[default:anvil-docs/integrations/stripe/_index]]](C:/dev/project-library-global/anvil-docs/integrations/stripe/_index.md) (Stripe in Anvil); [[[default:anvil-docs/integrations/stripe/raw-api-tokens]]](C:/dev/project-library-global/anvil-docs/integrations/stripe/raw-api-tokens.md) (official library).
+- **Topics:** payments.

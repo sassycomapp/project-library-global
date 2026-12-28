@@ -1,7 +1,7 @@
 ---
 title: "adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss"
 doc-id: "mb-ed3f11a3"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 
 # Dual-Basis Foreign Currency Measurement and Proportional Realised FX Gain/Loss
@@ -29,3 +29,9 @@ Ratified
 
 ## Justification
 - Guarantees that `App4` cash balances reconcile to the exact minor unit against Stripe payouts and bank statements while preserving statutory tax-point valuations on invoices and supporting both full and partial instalment settlements.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-accounting-implementation]]](C:/dev/project-library-global/specifications-global/spec-accounting-implementation.md) (the accounting layer's rules).
+- **Uses:** [[[default:shared-features/shared-f-035/scope]]](C:/dev/project-library-global/shared-features/shared-f-035/scope.md) (the accounts that carry out this decision); [[[default:shared-features/shared-f-035/specification]]](C:/dev/project-library-global/shared-features/shared-f-035/specification.md) (settlement entries); [[[default:shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation]]](C:/dev/project-library-global/shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md) (which rate values a document).
+- **Topics:** payments; reports.

@@ -1,7 +1,7 @@
 ---
 title: "configuration-options"
 doc-id: "mb-0e498e65"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Configuring your SAML Authentication](#configuring-your-saml-authentication)
 
@@ -52,3 +52,9 @@ The metadata can be downloaded with the `Download Service Provider Metadata` but
 You will also need the Assertion Consumer Service URL for your app. If your app is running on Anvil’s hosted service, this URL is `https://anvil.works/apps/_/saml_auth_login`.
 
 If you are using Anvil Enterprise and hosting apps within your own infrastructure, please contact **[support@anvil.works](mailto:support@anvil.works)** for help with your Assertion Consumer Service URL and general SAML configuration.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/integrations/saml/_index]]](C:/dev/project-library-global/anvil-docs/integrations/saml/_index.md) (SAML).
+- **Topics:** outside services; access and roles.

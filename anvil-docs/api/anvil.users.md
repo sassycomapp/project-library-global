@@ -1,7 +1,7 @@
 ---
 title: "anvil.users"
 doc-id: "mb-dbe4a9e7"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 ## `anvil.users` Module
 
@@ -154,3 +154,9 @@ By default, login status is not remembered between sessions; set remember=True t
 Sign up for a new account with the email address associated with the user's SAML account. Prompts the user to authenticate via SAML, then registers a new user with that email address. Raises anvil.users.UserExists if this email address is already registered; returns new user or None if cancelled.
 
 By default, login status is not remembered between sessions; set remember=True to remember login status.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (sign-in password and role rules).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/users/_index]]](C:/dev/project-library-global/anvil-docs/users/_index.md) (the Users service); [[[default:anvil-docs/users/logging-in-using-code]]](C:/dev/project-library-global/anvil-docs/users/logging-in-using-code.md) (sign-in in code); [[[default:anvil-docs/api/anvil.users.mfa]]](C:/dev/project-library-global/anvil-docs/api/anvil.users.mfa.md) (second factor).
+- **Topics:** access and roles; security.

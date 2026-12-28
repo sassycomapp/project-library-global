@@ -1,7 +1,7 @@
 ---
 title: "basic"
 doc-id: "mb-dd439cc2"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Basic Components](#basic-components)
 
@@ -410,3 +410,9 @@ YouTube videos can be paused, played and stopped using the `pause()`, `play()` a
 You can get and set the current position of the YouTube video using `current_time`.
 
 There is a `state_change` event that gets raised when the video is paused, played or stopped.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (which components forms use).
+- **Uses:** [[[default:anvil-docs/components/standard-components/_index]]](C:/dev/project-library-global/anvil-docs/components/standard-components/_index.md) (the library); [[[default:anvil-docs/client/events/_index]]](C:/dev/project-library-global/anvil-docs/client/events/_index.md) (events); [[[default:anvil-docs/api/anvil]]](C:/dev/project-library-global/anvil-docs/api/anvil.md) (properties and events).
+- **Topics:** screens.

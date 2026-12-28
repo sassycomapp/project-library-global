@@ -1,6 +1,6 @@
 ---
 title: "shared-f-040-specification"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-ad16660f"
 ---
 # shared-f-040 — Specification
@@ -57,7 +57,7 @@ Rule numbers are those of `scope.md`.
 
 ### 1.6 Selling settings
 
-Settings → Selling holds the one `selling_settings` row. `sells_to` is set at onboarding in Mybizz-Ecom (f-003) and starts as `both` elsewhere; `governing_law_country` starts as `business_profile.country`, `guest_checkout` as True and `default_stock_location_id` as the first location (f-039); the rest take their defaults. `cart_hold_minutes` is never below 30 and `return_window_days` never below f-037's goods cancellation period.
+Settings → Selling holds the one `selling_settings` row. `sells_to` is set at onboarding in Mybizz-Ecom (f-003) and starts as `both` elsewhere; `governing_law_country` starts as `business_profile.country`, `guest_checkout` as True and `default_stock_location_id` as the first location (f-039); the rest take their defaults. `cart_hold_minutes` is never below 31 and `return_window_days` never below f-037's goods cancellation period.
 
 ## 2. Server functions
 
@@ -101,3 +101,11 @@ Stripe through f-032 (Checkout, refunds) and f-033 (tax); no other outside servi
 ## 6. Text and languages
 
 Screens, emails, the portal and the QR screen in all five languages; emails go in the customer's language (decision 26).
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) (every sale starts as an order); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts in five languages).
+- **Uses:** [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (selling audience set at onboarding); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (keeping order records); [[[default:shared-features/shared-f-023/scope]]](C:/dev/project-library-global/shared-features/shared-f-023/scope.md) (voice); [[[default:shared-features/shared-f-035/scope]]](C:/dev/project-library-global/shared-features/shared-f-035/scope.md) (logging refunds in the books); [[[default:shared-features/shared-f-042/scope]]](C:/dev/project-library-global/shared-features/shared-f-042/scope.md) (shipments); [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (each status change in one transaction); [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md); [[[default:shared-features/shared-f-034/scope]]](C:/dev/project-library-global/shared-features/shared-f-034/scope.md); [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md); [[[default:shared-features/shared-f-039/scope]]](C:/dev/project-library-global/shared-features/shared-f-039/scope.md); [[[default:shared-features/shared-f-037/scope]]](C:/dev/project-library-global/shared-features/shared-f-037/scope.md); [[[default:shared-features/shared-f-041/scope]]](C:/dev/project-library-global/shared-features/shared-f-041/scope.md); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md); [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md); [[[default:shared-features/shared-f-036/scope]]](C:/dev/project-library-global/shared-features/shared-f-036/scope.md); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md); [[[default:shared-features/shared-f-040/shared-f-040-schema]]](C:/dev/project-library-global/shared-features/shared-f-040/shared-f-040-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-040/tests]]](C:/dev/project-library-global/shared-features/shared-f-040/tests.md).
+- **Topics:** payments; contacts.

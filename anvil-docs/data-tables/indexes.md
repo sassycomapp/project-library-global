@@ -1,7 +1,7 @@
 ---
 title: "indexes"
 doc-id: "mb-2426a630"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Indexes](#indexes)
 
@@ -46,3 +46,9 @@ Pattern matching indexes are available on text columns and support a single colu
 ### Full-text search indexes
 
 Full-text search indexes are available on text columns and are limited to a single column per index. They speed up full-text searches using [`q.full_text_match()`](data-tables-in-code#query-operators).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (table standards).
+- **Uses:** [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (searching); [[[default:anvil-docs/api/anvil.tables.query]]](C:/dev/project-library-global/anvil-docs/api/anvil.tables.query.md) (query operators).
+- **Topics:** database.

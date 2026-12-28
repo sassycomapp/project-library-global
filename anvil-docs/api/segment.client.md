@@ -1,7 +1,7 @@
 ---
 title: "segment.client"
 doc-id: "mb-13ea02b4"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 ## `segment.client` Module
 
@@ -30,3 +30,9 @@ Register a virtual page change
 #### `track(event, [properties], [options])`
 
 Track an action performed by the current user
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md) (tracking and personal data).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules).
+- **Topics:** outside services; reports.

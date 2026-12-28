@@ -1,7 +1,7 @@
 ---
 title: "anvil.tables.query"
 doc-id: "mb-a1cf4ddc"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.tables.query` Module
 
@@ -76,3 +76,9 @@ Control which columns are accessible from a view, restricting access to specific
 #### `page_size(rows)`
 
 Define the number of rows that are fetched per round trip to the server.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-data-access-patterns]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) (how Mybizz reads data).
+- **Uses:** [[[default:anvil-docs/api/anvil.tables]]](C:/dev/project-library-global/anvil-docs/api/anvil.tables.md) (the tables module); [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (searching tables).
+- **Topics:** database.

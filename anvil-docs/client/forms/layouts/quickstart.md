@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-a10902f6"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Layouts](#quickstart-layouts)
 
@@ -44,3 +44,9 @@ Because we added a Slot to `Homepage`, we can add components to our new Form.
 For a more in-depth explanation on how to use Layouts to create a multi-page app, see our tutorial:
 
 [Using Layouts to Create a Multi-page App](/learn/tutorials/using-layouts-to-create-multi-page-app)
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (page layout rules).
+- **Uses:** [[[default:anvil-docs/client/forms/layouts/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/_index.md) (layouts); [[[default:anvil-docs/client/navigation/_index]]](C:/dev/project-library-global/anvil-docs/client/navigation/_index.md) (navigation).
+- **Topics:** screens.

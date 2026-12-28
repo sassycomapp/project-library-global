@@ -1,6 +1,6 @@
 ---
 title: "shared-f-046-tests"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-244dba74"
 ---
 # shared-f-046 — Acceptance tests
@@ -30,3 +30,8 @@ Shared by every product that uses f-046. Rule numbers are those of `scope.md`; g
 | f-046-AT-19 | Meta pauses `enquiry_follow_up` | The webhook arrives | Template `paused`; a high-priority item | 8 | BR |
 | f-046-AT-20 | Connected | The Owner disconnects | Token deleted; Mgmt's registry entry gone; a later approval sends nothing | 9 | SC |
 | f-046-AT-21 | A 5,000-character reply in the window | Approve it | `too_long`; returned for editing | 5 | BR |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-046/scope]]](C:/dev/project-library-global/shared-features/shared-f-046/scope.md); [[[default:shared-features/shared-f-046/specification]]](C:/dev/project-library-global/shared-features/shared-f-046/specification.md).
+- **Topics:** messages; testing.

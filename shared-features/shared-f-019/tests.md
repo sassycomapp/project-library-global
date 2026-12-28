@@ -1,6 +1,6 @@
 ---
 title: "shared-f-019-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-c08c2c0a"
 ---
 # shared-f-019 — Acceptance tests
@@ -27,3 +27,8 @@ Shared by every product that uses f-019. Rule numbers are those of `scope.md`; g
 | f-019-AT-16 | A broadcast to 1,000 contacts | Stop the task after 400 sends, then run it twice | The other 600 receive one email each; none of the first 400 receives a second | 1 | DM |
 | f-019-AT-17 | 50 enrolments due | Start two runs of the task at once | Each contact receives exactly one email | 1 | DM |
 | f-019-AT-18 | The campaign screens | Open them in the five languages | Every screen text is in that language | — | LG |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-019/scope]]](C:/dev/project-library-global/shared-features/shared-f-019/scope.md); [[[default:shared-features/shared-f-019/specification]]](C:/dev/project-library-global/shared-features/shared-f-019/specification.md).
+- **Topics:** testing; marketing.

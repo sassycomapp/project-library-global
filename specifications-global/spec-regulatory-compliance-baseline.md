@@ -1,7 +1,7 @@
 ---
 title: "spec-regulatory-compliance-baseline"
 doc-id: "mb-6f1553b6"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Mybizz — Regulatory Compliance Baseline (Specification)
 
@@ -93,3 +93,7 @@ On client offboarding, all the client's data is written to the client's own R2 b
 **Legal basis:** Article 20 of the UK GDPR and of the EU GDPR (right to data portability). The procedure ensures clients can take their data to another
 provider without platform lock-in.
 
+## Links
+
+- **Uses:** [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) (which apps each duty applies to); [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md) (offboarding handover); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (the client's policies); [[[default:shared-features/shared-f-026/specification]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md) (legal documents); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (data requests and retention).
+- **Topics:** personal data and law; security.

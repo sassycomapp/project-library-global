@@ -1,7 +1,7 @@
 ---
 title: "anvil-docs-reference"
 doc-id: "mb-70ba045c"
-updated: "2026-10-03"
+updated: "2026-12-28"
 ---
 # anvil-docs — Reference: Navigation, Verification, Maintenance
 
@@ -102,3 +102,8 @@ distribute it as part of an application (reasoning in [[[default:anvil-docs/anvi
 - Do not treat the 91 excluded `server/` files as missing by accident — deliberately excluded, per category, in [[[default:anvil-docs/anvil-docs-explainer|Explainer]]](C:/dev/project-library-global/anvil-docs/anvil-docs-explainer.md).
 - Do not submit corpus content through Memory Governor — ordinary host-source sync only (settled policy, config.md).
 - Do not treat GBrain summaries of corpus content as authoritative over the files themselves — the file wins (settled policy).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/anvil-docs-config]]](C:/dev/project-library-global/anvil-docs/anvil-docs-config.md) (current state); [[[default:anvil-docs/anvil-docs-explainer]]](C:/dev/project-library-global/anvil-docs/anvil-docs-explainer.md) (what the corpus is); [[[default:anvil-docs/site-map]]](C:/dev/project-library-global/anvil-docs/site-map.md) (page lookup).
+- **Topics:** documents.

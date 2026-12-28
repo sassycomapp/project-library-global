@@ -50,4 +50,4 @@ The one Mybizz booking engine, on the instance's own tables: customers book appo
 ## Links
 
 - **Tested by:** [[[default:shared-features/shared-f-031/tests|the acceptance tests]]](C:/dev/project-library-global/shared-features/shared-f-031/tests.md).
-- **Topics:** bookings; contacts; payments; messages; website pages; outside services.
+- **Topics:** bookings; payments; messages; outside services.

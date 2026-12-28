@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-2a2f5698"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Standard Anvil Components](#standard-anvil-components)
 
@@ -15,3 +15,9 @@ The Standard Anvil Components are Anvil’s original set of components. This com
 -   [Maps](standard-components/maps) - Google Maps in Python.
 -   [Canvas](standard-components/canvas) - these provide area where you can draw graphics, like an HTML canvas but in Python.
 -   [HTMLComponent](standard-components/html-component) - Anvil represents native HTML elements as HTMLComponents.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (which library forms use).
+- **Uses:** [[[default:anvil-docs/components/standard-components/basic]]](C:/dev/project-library-global/anvil-docs/components/standard-components/basic.md) (basic components); [[[default:anvil-docs/components/standard-components/containers]]](C:/dev/project-library-global/anvil-docs/components/standard-components/containers.md) (containers); [[[default:anvil-docs/components/material-3/_index]]](C:/dev/project-library-global/anvil-docs/components/material-3/_index.md) (Material 3).
+- **Topics:** screens.

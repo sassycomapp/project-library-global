@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-1d3d16d3"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Creating PDFs](#creating-pdfs)
 
@@ -92,3 +92,8 @@ You may specify the following arguments to the `PDFRenderer()` constructor:
     -   `"printer"`: Output similar to the Acrobat Distiller “Print Optimized” setting.
     -   `"prepress"`: Output similar to Acrobat Distiller “Prepress Optimized” setting.
     -   `"default"`: Output intended to be useful across a wide variety of uses, possibly at the expense of a larger output file.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/other-concepts/creating-pdf-files/quickstart]]](C:/dev/project-library-global/anvil-docs/other-concepts/creating-pdf-files/quickstart.md) (first PDF); [[[default:anvil-docs/api/anvil.pdf]]](C:/dev/project-library-global/anvil-docs/api/anvil.pdf.md) (the module); [[[default:anvil-docs/server/email/attachments]]](C:/dev/project-library-global/anvil-docs/server/email/attachments.md) (emailing a PDF).
+- **Topics:** reports.

@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-748c33e9"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Creating Custom Components](#creating-custom-components)
 
@@ -174,3 +174,9 @@ if anvil.designer.in_designer:
 If code from a custom component produces output or raises exceptions, that output will appear in the [Designer Output tab](/docs/editor#designer-output) in the bottom panel. If a custom component is a Form and raises an exception in the constructor, then a static image of the component with a red border will be displayed instead of the live component.
 
 If the custom component is not a Form (e.g. it was created entirely in code), then the entire component will be replaced with an error message. If a [container component](/docs/client/customisation/custom-components/html-components#making-a-custom-component-a-container) raises an exception while a child component is being added to it, then the child component will be moved to the [Orphaned Components panel](/docs/ui/layouts#orphaned-components).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (component rules).
+- **Uses:** [[[default:anvil-docs/client/forms/forms-as-components]]](C:/dev/project-library-global/anvil-docs/client/forms/forms-as-components.md) (forms inside forms); [[[default:anvil-docs/client/customisation/custom-components/html-components]]](C:/dev/project-library-global/anvil-docs/client/customisation/custom-components/html-components.md) (HTML components); [[[default:anvil-docs/client/events/_index]]](C:/dev/project-library-global/anvil-docs/client/events/_index.md) (events); [[[default:anvil-docs/client/component-properties/_index]]](C:/dev/project-library-global/anvil-docs/client/component-properties/_index.md) (properties).
+- **Topics:** screens.

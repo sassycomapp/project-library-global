@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-09aa52d7"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Managing Users](#managing-users)
 
@@ -36,3 +36,9 @@ You can add your own columns to this Data Table - it’s common to add a `role` 
 You can get the currently logged-in user using `anvil.users.get_user()`. This returns a row from the Users table.
 
 This allows you to set up Python code in your Server Modules that checks usernames or roles before running particular code or returning particular data. This is Anvil’s authorisation model. See [User Permissions](users/permissions) for more detail.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (Mybizz sign-in and role rules).
+- **Uses:** [[[default:anvil-docs/users/authentication-choices]]](C:/dev/project-library-global/anvil-docs/users/authentication-choices.md) (sign-in methods); [[[default:anvil-docs/users/logging-in-using-code]]](C:/dev/project-library-global/anvil-docs/users/logging-in-using-code.md) (sign-in in code); [[[default:anvil-docs/users/the-users-table]]](C:/dev/project-library-global/anvil-docs/users/the-users-table.md) (the table); [[[default:anvil-docs/users/two-factor-authentication]]](C:/dev/project-library-global/anvil-docs/users/two-factor-authentication.md) (second factor); [[[default:anvil-docs/users/configuring-emails]]](C:/dev/project-library-global/anvil-docs/users/configuring-emails.md) (emails).
+- **Topics:** access and roles.

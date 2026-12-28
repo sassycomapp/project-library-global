@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-7bef3fd1"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Email](#quickstart-email)
 
@@ -102,3 +102,9 @@ Read more about [Sending and receiving email in Anvil](/docs/email)
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md) (Amazon SES is the only email service).
+- **Uses:** [[[default:anvil-docs/server/email/sending-and-receiving]]](C:/dev/project-library-global/anvil-docs/server/email/sending-and-receiving.md) (sending).
+- **Topics:** messages.

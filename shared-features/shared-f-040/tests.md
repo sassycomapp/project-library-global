@@ -1,6 +1,6 @@
 ---
 title: "shared-f-040-tests"
-updated: "2026-12-19"
+updated: "2026-12-28"
 doc-id: "mb-0a22ea21"
 ---
 # shared-f-040 — Acceptance tests
@@ -33,3 +33,8 @@ Shared by every product that uses f-040. Rule numbers are those of `scope.md`; g
 | f-040-AT-22 | A UK consumer's delivered order | Withdraw within 14 days | Withdrawal recorded; refund after return within f-037's deadline | 8 | BR |
 | f-040-AT-23 | A disputed order | Build the evidence pack | Lines, addresses and the handover or tracking record included | 7 | IN |
 | f-040-AT-24 | 21 checkouts from one address in an hour | Start another | `rate_limited` | 4 | SC |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md); [[[default:shared-features/shared-f-040/specification]]](C:/dev/project-library-global/shared-features/shared-f-040/specification.md).
+- **Topics:** payments; testing.

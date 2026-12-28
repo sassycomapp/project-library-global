@@ -1,6 +1,6 @@
 ---
 title: "shared-f-049-scope"
-updated: "2026-12-19"
+updated: "2026-12-28"
 doc-id: "mb-6754048c"
 ---
 # shared-f-049 — Scope
@@ -33,3 +33,10 @@ Decides which replies need a person and which the front desk may send itself, an
 ## Depends on
 
 - f-001 roles and audit; f-003 onboarding; f-004 settings; f-005 dashboard figures; f-008 backups; f-015 sample data; f-018 email to team members; f-021 follow-ups; f-022 AI fallback; f-031 bookings; f-043 knowledge; f-044 to f-048 channels and enquiry handling.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (decision 17).
+- **Uses:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles and audit); [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (onboarding); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (settings); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (dashboard figures); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (backups); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample data); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (email to team members); [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md) (follow-ups); [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md) (AI fallback); [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (bookings); [[[default:shared-features/shared-f-043/scope]]](C:/dev/project-library-global/shared-features/shared-f-043/scope.md) (knowledge); [[[default:shared-features/shared-f-044/scope]]](C:/dev/project-library-global/shared-features/shared-f-044/scope.md) (channels and enquiry handling); [[[default:shared-features/shared-f-045/scope]]](C:/dev/project-library-global/shared-features/shared-f-045/scope.md) (channels and enquiry handling); [[[default:shared-features/shared-f-046/scope]]](C:/dev/project-library-global/shared-features/shared-f-046/scope.md) (channels and enquiry handling); [[[default:shared-features/shared-f-047/scope]]](C:/dev/project-library-global/shared-features/shared-f-047/scope.md) (channels and enquiry handling); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (channels and enquiry handling).
+- **Tested by:** [[[default:shared-features/shared-f-049/tests]]](C:/dev/project-library-global/shared-features/shared-f-049/tests.md).
+- **Topics:** messages; screens.

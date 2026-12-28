@@ -1,6 +1,6 @@
 ---
 title: "shared-f-033-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-7e0e8f4a"
 ---
 # Mybizz Tax Provider Research
@@ -27,3 +27,7 @@ What the public documentation of Stripe states about the points that [[[default:
 
 1. A reversal against a Checkout sale's tax transaction.
 2. How test-mode and live calculation calls appear on the Stripe bill.
+
+## Links
+
+- **Topics:** payments; outside services.

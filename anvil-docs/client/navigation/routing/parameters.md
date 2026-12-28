@@ -1,7 +1,7 @@
 ---
 title: "parameters"
 doc-id: "mb-d472e7c9"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Parameters](#parameters)
 
@@ -136,3 +136,8 @@ With this code, navigating to both `/my-app/profiles/user-1?show-optional-panel=
 `/my-app/profiles/user-1:None`
 
 This means that all changes to the page brought by the query get cached in the same location.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/navigation/routing/_index]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/_index.md) (routing); [[[default:anvil-docs/client/navigation/routing/router]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/router.md) (the router); [[[default:anvil-docs/client/navigation/routing/caching]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/caching.md) (caching).
+- **Topics:** screens.

@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-d7b5947b"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Connecting to External Resources](#connecting-to-external-resources)
 
@@ -18,3 +18,8 @@ Anvil makes it easy to [make HTTP requests](http-apis/making-http-requests) from
 ## [Connecting to an external database](#connecting-to-an-external-database)
 
 Because Anvil’s back end is a full Python environment, you can use standard database drivers such as Pymysql or Psycopg2 in your Server Modules to query a MySQL or PostgreSQL database.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/external-resources/uplink/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/_index.md) (the Uplink); [[[default:anvil-docs/external-resources/http-apis/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/_index.md) (HTTP APIs); [[[default:anvil-docs/external-resources/external-database]]](C:/dev/project-library-global/anvil-docs/external-resources/external-database.md) (external databases).
+- **Topics:** outside services.

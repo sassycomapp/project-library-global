@@ -1,6 +1,6 @@
 ---
 title: "shared-f-026-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-a0108ea2"
 ---
 # shared-f-026 — Acceptance tests
@@ -34,3 +34,8 @@ Shared by every product that uses f-026. Rule numbers are those of `scope.md`; g
 | f-026-AT-23 | A clause holding `<script>` | Publish and open the page | It shows as text | 6 | SC |
 | f-026-AT-24 | A product feature registered a standard policy | Open Settings → Legal pages | The policy is listed by its name in the user's language among those not made yet | 2 | LG |
 | f-026-AT-25 | A published policy filled from a registered value | Change the value; the alert run follows | One `policy_values_changed` alert; publishing again clears it | 4 | DM |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md); [[[default:shared-features/shared-f-026/specification]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md).
+- **Topics:** testing; personal data and law.

@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-7e2fbf57"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Databases](#quickstart-databases)
 
@@ -90,3 +90,8 @@ Read more about [databases](/docs/data-tables).
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/data-tables/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/_index.md) (Data Tables); [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (using tables).
+- **Topics:** database.

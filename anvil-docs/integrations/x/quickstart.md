@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-958cd679"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Tableau Integration](#quickstart-tableau-integration)
 
@@ -72,3 +72,8 @@ first_worksheet.addEventListener("mark-selection-changed", self.print_mark)
 ```
 
 For full details of the Tableau API, including its namespace hierarchy, please see the [Tableau’s API reference documentation.](https://tableau.github.io/extensions-api/docs/index.html) and/or [Tableau Extensions API Basics page](https://tableau.github.io/extensions-api/docs/trex_api_about.html).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/x/_index]]](C:/dev/project-library-global/anvil-docs/integrations/x/_index.md) (Anvil X).
+- **Topics:** outside services; reports.

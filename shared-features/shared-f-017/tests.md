@@ -1,6 +1,6 @@
 ---
 title: "shared-f-017-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-dbba9baf"
 ---
 # shared-f-017 — Acceptance tests
@@ -25,3 +25,8 @@ Shared by every product that uses f-017. Rule numbers are those of `scope.md`; g
 | f-017-AT-14 | A draft with validity 91 days | Send it | Refused with `validity_too_long` | 6 | DM |
 | f-017-AT-15 | A sole trader company whose only contact is erased, with one invoice | Run an access request for that contact, then erasure (f-009) | The company's email, telephone, address and notes are empty and its name stays; the access export includes the company | 12 | SC |
 | f-017-AT-16 | A French-speaking contact | Send a quote | The PDF, email and accept page are in French | — | LG |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-017/scope]]](C:/dev/project-library-global/shared-features/shared-f-017/scope.md); [[[default:shared-features/shared-f-017/specification]]](C:/dev/project-library-global/shared-features/shared-f-017/specification.md).
+- **Topics:** testing; payments.

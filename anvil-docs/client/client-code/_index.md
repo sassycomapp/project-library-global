@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-96ab5b47"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Client-side code](#client-side-code)
 
@@ -62,3 +62,8 @@ self.label_1.text = anvil.server.call("get_secret_data")
 ```
 
 You can also write client-callable functions in your own Python environment using [the Uplink](/docs/uplink). Once you connect your enviroment to your Anvil app via the uplink, you can decorate your server functions with `@anvil.server.callable` just as if they were in an Anvil Server Module. You can then call these functions from your Anvil app’s client code with `anvil.server.call()`.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/client-code/modules]]](C:/dev/project-library-global/anvil-docs/client/client-code/modules.md) (modules); [[[default:anvil-docs/client/client-code/the-python-environment]]](C:/dev/project-library-global/anvil-docs/client/client-code/the-python-environment.md) (the browser Python); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (calling the server).
+- **Topics:** screens.

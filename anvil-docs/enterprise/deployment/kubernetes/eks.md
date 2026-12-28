@@ -1,7 +1,7 @@
 ---
 title: "eks"
 doc-id: "mb-8beef5e6"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [AWS Elastic Kubernetes Service](#aws-elastic-kubernetes-service)
 
@@ -57,3 +57,8 @@ helm install -n anvil anvil-operator anvil/anvil-operator \
     --set eksClusterName=$EKS_CLUSTER_NAME \
     --set createStorageClasses=eks
 ```
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/kubernetes/installation]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/installation.md) (installing); [[[default:anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites.md) (prerequisites).
+- **Topics:** hosting.

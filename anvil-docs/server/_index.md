@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-a5dcc871"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Building the Backend](#building-the-backend)
 
@@ -48,3 +48,9 @@ Call context, available through the [`anvil.server.context` object](/docs/api/an
 ## [](#offline-apps)[Offline Apps](/docs/server/offline-apps)
 
 Anvil apps can function offline. An app’s client-side code will continue to work if the device loses its internet connection, though some offline strategies are required to handle code that communicates with the server.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (server function pattern).
+- **Uses:** [[[default:anvil-docs/server/server-modules/_index]]](C:/dev/project-library-global/anvil-docs/server/server-modules/_index.md) (server modules); [[[default:anvil-docs/server/background-tasks/_index]]](C:/dev/project-library-global/anvil-docs/server/background-tasks/_index.md) (background tasks); [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (scheduled tasks); [[[default:anvil-docs/server/sessions-and-cookies]]](C:/dev/project-library-global/anvil-docs/server/sessions-and-cookies.md) (sessions); [[[default:anvil-docs/server/email/_index]]](C:/dev/project-library-global/anvil-docs/server/email/_index.md) (email).
+- **Topics:** screens.

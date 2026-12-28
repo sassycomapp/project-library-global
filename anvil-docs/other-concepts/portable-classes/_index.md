@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-69aaaa09"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 # [Writing Portable Classes](#writing-portable-classes)
 
@@ -83,3 +83,8 @@ Client code is untrusted - a malicious user can make their browser do anything! 
 ### [Capability-scoped cache updates](portable-classes/capability-scoped-cache-updates)
 
 The portable objects you pass to the client might represent some long-lived underlying object in your app’s data model. To avoid round-trips, you might want to pass some information around with that object so it can be accessed quickly from client code – in other words, cached data. But when you call a server function to update that object, you want to update the client side cache too. And to avoid data leaks, you need to send updates only if this is an object the client already knows about. Anvil includes a mechanism for secure capability-scoped cache updates to make this easy.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/other-concepts/portable-classes/custom-serialisation]]](C:/dev/project-library-global/anvil-docs/other-concepts/portable-classes/custom-serialisation.md) (serialisation); [[[default:anvil-docs/other-concepts/portable-classes/server-methods]]](C:/dev/project-library-global/anvil-docs/other-concepts/portable-classes/server-methods.md) (server methods); [[[default:anvil-docs/other-concepts/portable-classes/capabilities]]](C:/dev/project-library-global/anvil-docs/other-concepts/portable-classes/capabilities.md) (capabilities).
+- **Topics:** database.

@@ -1,7 +1,7 @@
 ---
 title: "anvil.saml.auth"
 doc-id: "mb-8b696116"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.saml.auth` Module
 
@@ -30,3 +30,9 @@ To log in with SAML, call anvil.saml.auth.login() from form code.
 #### `login()`
 
 Prompt the user to log in via SAML
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/users/authentication-choices]]](C:/dev/project-library-global/anvil-docs/users/authentication-choices.md) (sign-in methods).
+- **Topics:** access and roles; outside services.

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-015-specification"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-de115b16"
 ---
 # shared-f-015 — Specification
@@ -83,3 +83,11 @@ None.
 ## 6. Text and languages
 
 The banner, the dialog, the finish screen message and every text of every sample business exist in English, French, German, Spanish and Italian; sample data is loaded in the business language (f-006).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles); [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) (every callable server function); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (sample texts in five languages).
+- **Uses:** [[[default:anvil-docs/server/background-tasks/defining-and-running]]](C:/dev/project-library-global/anvil-docs/server/background-tasks/defining-and-running.md) (loading and clearing run in the background); [[[default:anvil-docs/data-tables/data-files/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/data-files/_index.md) (reading the sample data files); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (recompute_days after loading or clearing); [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md) (sample rows left out of AI answers); [[[default:shared-features/shared-f-042/scope]]](C:/dev/project-library-global/shared-features/shared-f-042/scope.md) (no shipment for a sample record); [[[default:shared-features/shared-f-043/scope]]](C:/dev/project-library-global/shared-features/shared-f-043/scope.md) (channels skip sample rows); [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md) (channels skip sample rows); [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md); [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md); [[[default:shared-features/shared-f-035/scope]]](C:/dev/project-library-global/shared-features/shared-f-035/scope.md); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md); [[[default:shared-features/shared-f-015/shared-f-015-schema]]](C:/dev/project-library-global/shared-features/shared-f-015/shared-f-015-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-015/tests]]](C:/dev/project-library-global/shared-features/shared-f-015/tests.md).
+- **Topics:** database; reports; screens.

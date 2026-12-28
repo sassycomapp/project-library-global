@@ -1,7 +1,7 @@
 ---
 title: "authenticating-users"
 doc-id: "mb-c666bab0"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Authenticating Users with Google](#authenticating-users-with-google)
 
@@ -39,3 +39,9 @@ print(f"{email_addr} is now logged in")
 ```
 
 The `get_user_email` function can be called from a [Server Module](/docs/server), or [Uplink](/docs/uplink) code, to check whether a user is authorised to perform the requested action.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/integrations/google/_index]]](C:/dev/project-library-global/anvil-docs/integrations/google/_index.md) (Google service); [[[default:anvil-docs/users/authentication-choices]]](C:/dev/project-library-global/anvil-docs/users/authentication-choices.md) (sign-in methods).
+- **Topics:** outside services; access and roles.

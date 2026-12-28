@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-server-function"
 doc-id: "mb-db1f93bd"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Requirement — New Server Function
 
@@ -48,3 +48,9 @@ Functions that touch no application data and no secret (e.g. a pure utility func
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (role decorator).
+- **Uses:** [[[default:security-global/principles/sec-server-side-authority]]](C:/dev/project-library-global/security-global/principles/sec-server-side-authority.md) (server decides); [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md) (secrets in code); [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md) (access threats); [[[default:security-global/threat-models/sec-ai-agent-introduced-vulnerabilities]]](C:/dev/project-library-global/security-global/threat-models/sec-ai-agent-introduced-vulnerabilities.md) (agent-written code risks); [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (secret handling); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server functions in Anvil).
+- **Topics:** security; access and roles.

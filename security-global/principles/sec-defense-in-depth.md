@@ -1,7 +1,7 @@
 ---
 title: "sec-defense-in-depth"
 doc-id: "mb-5b6c19dd"
-updated: "2026-10-23"
+updated: "2026-12-28"
 ---
 # Principle — Defense in Depth
 
@@ -25,3 +25,8 @@ For any genuinely important control, ask: if this one mechanism failed silently,
 ## Known Exceptions
 
 Not every control needs multiple layers — this applies specifically to controls where a silent failure would have serious consequences, not routine or low-stakes checks.
+
+## Links
+
+- **Uses:** [[[default:security-global/infrastructure/sec-ai-agent-execution-sandbox]]](C:/dev/project-library-global/security-global/infrastructure/sec-ai-agent-execution-sandbox.md) (layered limits in use); [[[default:security-global/principles/sec-fail-closed]]](C:/dev/project-library-global/security-global/principles/sec-fail-closed.md) (failing safely).
+- **Topics:** security.

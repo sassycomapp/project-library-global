@@ -1,6 +1,6 @@
 ---
 title: "shared-f-032-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-b27b2266"
 ---
 # Mybizz Payments Provider Research
@@ -31,3 +31,7 @@ What the public documentation of Stripe states about the points that [[[default:
 1. An embedded and a QR session are created with the pinned API version.
 2. A restricted key with the listed permissions reads the account and a Tax Association.
 3. A test payment's balance transaction and tax transaction reach the payment.
+
+## Links
+
+- **Topics:** payments; outside services.

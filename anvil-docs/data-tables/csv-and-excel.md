@@ -1,7 +1,7 @@
 ---
 title: "csv-and-excel"
 doc-id: "mb-22ab87ff"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Importing data from CSV and Excel](#importing-data-from-csv-and-excel)
 
@@ -122,3 +122,8 @@ def import_excel_data(file):
 import_csv_data("colours.csv")
 import_excel_data("colours.xlsx")
 ```
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/data-tables/data-files/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/data-files/_index.md) (data files); [[[default:anvil-docs/external-resources/uplink/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/quickstart.md) (importing by Uplink).
+- **Topics:** database; reports.

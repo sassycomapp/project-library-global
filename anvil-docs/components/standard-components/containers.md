@@ -1,7 +1,7 @@
 ---
 title: "containers"
 doc-id: "mb-70b92c51"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Containers](#containers)
 
@@ -283,3 +283,9 @@ gp.add_component(Button(text="Submit"),
 -   `width_xs`: How many columns does this component occupy? (1-12, default 12)
 
 When adding multiple components to the same row of a GridPanel in code, components must be added left-to-right.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (permitted containers).
+- **Uses:** [[[default:anvil-docs/components/standard-components/_index]]](C:/dev/project-library-global/anvil-docs/components/standard-components/_index.md) (the library); [[[default:anvil-docs/client/adding-ui-elements/containers]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/containers.md) (container basics).
+- **Topics:** screens.

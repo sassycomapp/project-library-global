@@ -1,7 +1,7 @@
 ---
 title: "how-does-it-work"
 doc-id: "mb-b1338c89"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [How does Anvil work?](#how-does-anvil-work)
 
@@ -55,3 +55,8 @@ You don’t need to use Anvil’s built-in database. Because a Server Module is 
 Anvil takes care of [hosting your app](/docs/deployment) as well. You can publish your app to the web in just two clicks. You can choose a public URL, a private link or add a custom domain, and each app can even have [multiple enviroments](/docs/deployment/environments) - for example, a production environment and a development one.
 
 If you don’t want to host your app on Anvil’s cloud servers, you can use the [open-source Anvil App Server](https://github.com/anvil-works/anvil-runtime) to host your app on a different machine.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/_index]]](C:/dev/project-library-global/anvil-docs/client/_index.md) (front end); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server code); [[[default:anvil-docs/data-tables/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/_index.md) (database); [[[default:anvil-docs/deployment/_index]]](C:/dev/project-library-global/anvil-docs/deployment/_index.md) (deployment).
+- **Topics:** screens.

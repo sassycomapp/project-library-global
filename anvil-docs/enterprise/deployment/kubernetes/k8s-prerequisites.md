@@ -1,7 +1,7 @@
 ---
 title: "k8s-prerequisites"
 doc-id: "mb-539e6915"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Kubernetes Prerequisites](#kubernetes-prerequisites)
 
@@ -18,3 +18,8 @@ Helm allows you to manage versioned releases inside Kubernetes. We use it to ins
 ## [Kubernetes UI](#kubernetes-ui)
 
 While it is possible to manage all aspects of a Kubernetes cluster via `kubectl` directly, there are many management tools that offer higher-level control over your cluster resources. You’ll need one of them - we recommend [Freelens](https://freelensapp.github.io/) or [K9s](https://github.com/derailed/k9s/releases).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/kubernetes/installation]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/installation.md) (installing).
+- **Topics:** hosting.

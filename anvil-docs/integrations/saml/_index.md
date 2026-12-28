@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-987bf3e4"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [SAML Authentication](#saml-authentication)
 
@@ -40,3 +40,9 @@ If you want all your Anvil apps to use the same Identity Provider, it’s easy t
 Anvil also has specific support for single sign-on with [Microsoft](microsoft/microsoft-single-sign-on), [Google](google/authenticating-users) and [Facebook](facebook). If you use one of those services, you might want to use the service-specific functionality - it’s easier to configure, and also supports those services’ APIs.
 
 As well as SAML, you can add any of these authentication options to the multi-purpose login form presented by the [Users Service](/docs/users).
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/integrations/saml/quickstart]]](C:/dev/project-library-global/anvil-docs/integrations/saml/quickstart.md) (first use); [[[default:anvil-docs/integrations/saml/configuration-options]]](C:/dev/project-library-global/anvil-docs/integrations/saml/configuration-options.md) (settings); [[[default:anvil-docs/integrations/saml/sharing-credentials-across-apps]]](C:/dev/project-library-global/anvil-docs/integrations/saml/sharing-credentials-across-apps.md) (sharing).
+- **Topics:** outside services; access and roles.

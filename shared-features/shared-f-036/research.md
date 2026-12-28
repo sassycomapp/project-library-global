@@ -1,6 +1,6 @@
 ---
 title: "shared-f-036-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-09bfe07a"
 ---
 # Mybizz Disputes Provider Research
@@ -29,3 +29,7 @@ What the public documentation of Stripe states about the points that [[[default:
 
 1. A test dispute is answered with a file, submitted and closed, and the response fee's balance transaction is read.
 2. Stripe's answer to evidence files over 50 pages.
+
+## Links
+
+- **Topics:** payments; outside services.

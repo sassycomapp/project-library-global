@@ -1,7 +1,7 @@
 ---
 title: "stripe.checkout"
 doc-id: "mb-47c806b2"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `stripe.checkout` Module
 
@@ -42,3 +42,9 @@ The token can be used to place charges from server modules. The user_details are
 'amount' is a number, in least units of currency (eg cents or pennies). 'currency' is a three-letter currency code (eg 'USD'). 'title' and 'description' configure the checkout dialog. Setting 'zipcode' to True requires the user to enter their postal code. Setting 'billing_address' to True requires the user to entier a billing address.
 
 Setting 'raw' to True returns a token for your own API key, which is only useful if you are using the Stripe API directly. If you do this, you cannot use this token with the Anvil Stripe APIs.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-stripe-official-python-library-not-anvil-stripe-service]]](C:/dev/project-library-global/adr-global/adr-stripe-official-python-library-not-anvil-stripe-service.md) (this module is never used).
+- **Uses:** [[[default:anvil-docs/integrations/stripe/_index]]](C:/dev/project-library-global/anvil-docs/integrations/stripe/_index.md) (Anvil's Stripe service); [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules).
+- **Topics:** payments.

@@ -1,7 +1,7 @@
 ---
 title: "scheduled-tasks"
 doc-id: "mb-045c9efd"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Scheduled Tasks](#scheduled-tasks)
 
@@ -45,3 +45,9 @@ The Scheduled Tasks tab will now list which environments are running the Schedul
 ## [See when a task last ran](#see-when-a-task-last-ran)
 
 Click on a Scheduled Task to see when it last ran, and when it will next run.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-real-time-and-background-tasks]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) (Mybizz's background task rule).
+- **Uses:** [[[default:anvil-docs/server/background-tasks/defining-and-running]]](C:/dev/project-library-global/anvil-docs/server/background-tasks/defining-and-running.md) (background tasks); [[[default:anvil-docs/deployment/environments/_index]]](C:/dev/project-library-global/anvil-docs/deployment/environments/_index.md) (environments).
+- **Topics:** screens; hosting.

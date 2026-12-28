@@ -14,3 +14,9 @@ The feature's name, number and the products that use it are in [[[default:docs-p
 ## Mgmt's side
 
 Mgmt's features receive what f-012 sends: [[[mb-5-mgmt-project-library:docs-local/mb-5-mgmt-concept]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/docs-local/mb-5-mgmt-concept.md) (f-070 to f-081).
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) (the channels between Mgmt and instances).
+- **Uses:** [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (the feature's rules); [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) (how the feature works).
+- **Topics:** hosting; documents.

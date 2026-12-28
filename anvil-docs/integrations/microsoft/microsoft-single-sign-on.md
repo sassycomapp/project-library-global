@@ -1,7 +1,7 @@
 ---
 title: "microsoft-single-sign-on"
 doc-id: "mb-a3a3b144"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Microsoft Single Sign-On](#microsoft-single-sign-on)
 
@@ -48,3 +48,9 @@ anvil.microsoft.auth.get_user_email()
 You can restrict access to only users in your own Active Directory. Read [Using your own Entra ID](linking-azure-and-anvil) for more details.
 
 It’s easy to access Microsoft Azure APIs via your Active Directory. Anvil fetches an API token for you, so you just have to make the relevant HTTP requests. Read [Accessing Microsoft Azure APIs](accessing-microsoft-apis) for more details.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/integrations/microsoft/_index]]](C:/dev/project-library-global/anvil-docs/integrations/microsoft/_index.md) (Microsoft service); [[[default:anvil-docs/users/authentication-choices]]](C:/dev/project-library-global/anvil-docs/users/authentication-choices.md) (sign-in methods).
+- **Topics:** outside services; access and roles.

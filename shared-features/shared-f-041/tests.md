@@ -1,6 +1,6 @@
 ---
 title: "shared-f-041-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-9ecacff9"
 ---
 # shared-f-041 — Acceptance tests
@@ -30,3 +30,8 @@ Shared by every product that uses f-041. Rule numbers are those of `scope.md`; g
 | f-041-AT-19 | A file replaced after an order | The earlier customer downloads | The earlier file is served | 10 | DM |
 | f-041-AT-20 | 31 downloads from one address in an hour | Download | `rate_limited` | 7 | SC |
 | f-041-AT-21 | The database | Read an order line | Only the token's hash is stored | 7 | SC |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-041/scope]]](C:/dev/project-library-global/shared-features/shared-f-041/scope.md); [[[default:shared-features/shared-f-041/specification]]](C:/dev/project-library-global/shared-features/shared-f-041/specification.md).
+- **Topics:** media; testing.

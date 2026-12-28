@@ -1,7 +1,7 @@
 ---
 title: "version-control-anvil"
 doc-id: "mb-54c65970"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Using Version Control in Anvil](#using-version-control-in-anvil)
 
@@ -134,3 +134,8 @@ This has the same effect as in the Classic editor: namely, it creates or deletes
 Anvil supports advanced deployment configurations, with [multiple deployment environments](/docs/deployment/environments). In this case, it doesn’t make sense to talk about a single “published version” of your app.
 
 Therefore, if you have manually created deployment environments for your app, you won’t see the **Publish this commit** or **Publish this branch** option in the right-click menu. Instead, the **Publish app…** button will open the Environments dialog so that you can configure your deployment.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/workflows/version-control/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/_index.md) (version control); [[[default:anvil-docs/deployment/environments/_index]]](C:/dev/project-library-global/anvil-docs/deployment/environments/_index.md) (publishing a version).
+- **Topics:** hosting.

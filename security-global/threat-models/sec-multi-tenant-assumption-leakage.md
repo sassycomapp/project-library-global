@@ -1,7 +1,7 @@
 ---
 title: "sec-multi-tenant-assumption-leakage"
 doc-id: "mb-e882c1c2"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Threat Model — Multi-Tenant Assumption Leakage
 
@@ -45,3 +45,9 @@ None — this ADR has no stated exception.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-dependency-based-not-multi-tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) (no tenant column).
+- **Uses:** [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (structural isolation).
+- **Topics:** security; database.

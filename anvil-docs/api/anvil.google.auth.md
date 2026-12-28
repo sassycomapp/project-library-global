@@ -1,7 +1,7 @@
 ---
 title: "anvil.google.auth"
 doc-id: "mb-45bb8349"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.google.auth` Module
 
@@ -42,3 +42,9 @@ If you have specified your own client ID in the Google Service configuration, yo
 #### `refresh_access_token(refresh_token)`
 
 Get a new access token from a refresh token you have saved, for use with the Google REST API. Requires this app to have its own Google client ID and secret.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/users/authentication-choices]]](C:/dev/project-library-global/anvil-docs/users/authentication-choices.md) (sign-in methods).
+- **Topics:** access and roles; outside services.

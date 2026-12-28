@@ -1,6 +1,6 @@
 ---
 title: "shared-f-044-scope"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-1e1253d5"
 ---
 # shared-f-044 — Scope
@@ -36,3 +36,10 @@ A chat bubble on the client's own website, answered by the front desk AI from th
 ## Depends on
 
 - f-004 settings; f-009 rate limits; f-010 palette; f-015 sample data; f-016 contacts and leads; f-020 embed script; f-026 Privacy Policy; f-043 knowledge; f-048 enquiry handling; f-049 approval.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (decision 17).
+- **Uses:** [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (settings); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (rate limits); [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md) (palette); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample data); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts and leads); [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) (embed script); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (Privacy Policy); [[[default:shared-features/shared-f-043/scope]]](C:/dev/project-library-global/shared-features/shared-f-043/scope.md) (knowledge); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (enquiry handling); [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md) (approval); [[[default:shared-features/shared-f-045/scope]]](C:/dev/project-library-global/shared-features/shared-f-045/scope.md).
+- **Tested by:** [[[default:shared-features/shared-f-044/tests]]](C:/dev/project-library-global/shared-features/shared-f-044/tests.md).
+- **Topics:** messages; AI and voice; website pages.

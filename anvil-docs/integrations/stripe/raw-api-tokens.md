@@ -1,7 +1,7 @@
 ---
 title: "raw-api-tokens"
 doc-id: "mb-866b3cd5"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Using Stripe’s Python API](#using-stripes-python-api)
 
@@ -82,3 +82,9 @@ def charge(token):
     source=token
   )
 ```
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-stripe-official-python-library-not-anvil-stripe-service]]](C:/dev/project-library-global/adr-global/adr-stripe-official-python-library-not-anvil-stripe-service.md) (the chosen method); [[[default:adr-global/adr-payment-security-boundary-vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) (where keys sit); [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (keys and permissions).
+- **Uses:** [[[default:anvil-docs/integrations/stripe/_index]]](C:/dev/project-library-global/anvil-docs/integrations/stripe/_index.md) (Stripe in Anvil); [[[default:anvil-docs/api/anvil.secrets]]](C:/dev/project-library-global/anvil-docs/api/anvil.secrets.md) (holding keys); [[[default:anvil-docs/server/custom-packages/packages]]](C:/dev/project-library-global/anvil-docs/server/custom-packages/packages.md) (installing stripe).
+- **Topics:** payments.

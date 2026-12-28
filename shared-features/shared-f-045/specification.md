@@ -1,6 +1,6 @@
 ---
 title: "shared-f-045-specification"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-1243d8c8"
 ---
 # shared-f-045 — Specification
@@ -71,3 +71,11 @@ HTTP endpoints, public: `/_/api/webchat/voice`, `/_/api/webchat/speak`.
 ## 6. Text and languages
 
 The notice and the chat's voice texts in the window language (f-044 rule 3); speech as rule 4.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (the Permissions-Policy header); [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) (Mgmt's cap on voice spend); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts in five languages).
+- **Uses:** [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (voice settings tab); [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) (microphone permission on the chat frame); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (voice rate limits); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart.md) (voice and speak endpoints); [[[default:shared-features/shared-f-023/scope]]](C:/dev/project-library-global/shared-features/shared-f-023/scope.md); [[[default:shared-features/shared-f-044/scope]]](C:/dev/project-library-global/shared-features/shared-f-044/scope.md); [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md); [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-045/scope]]](C:/dev/project-library-global/shared-features/shared-f-045/scope.md).
+- **Tested by:** [[[default:shared-features/shared-f-045/tests]]](C:/dev/project-library-global/shared-features/shared-f-045/tests.md).
+- **Topics:** AI and voice; messages; security.

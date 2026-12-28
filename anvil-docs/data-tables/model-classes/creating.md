@@ -1,7 +1,7 @@
 ---
 title: "creating"
 doc-id: "mb-a43be1fa"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Creating Model Classes](#creating-model-classes)
 
@@ -145,3 +145,8 @@ class TodoItem(Module1.TodoItem):
 Now, whenever we call `app_tables.todo_items.search()` we get a sequence of `TodoItem` instances (we’ll get the client-side version of `TodoItem` on the client, and the server-side version if we’re running on the server). We can access the `.is_overdue` property of these objects or call a server method with `row.assign_to_on_call_user()`. Changes to these objects are buffered by default.
 
 There is also a server-side classmethod whose implementation is hidden from the client: `TodoItem.get_my_todos()`.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/data-tables/model-classes/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/model-classes/_index.md) (model classes); [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (row objects).
+- **Topics:** database.

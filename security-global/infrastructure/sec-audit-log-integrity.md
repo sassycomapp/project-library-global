@@ -1,7 +1,7 @@
 ---
 title: "sec-audit-log-integrity"
 doc-id: "mb-fc351b71"
-updated: "2026-10-23"
+updated: "2026-12-28"
 ---
 # Audit Log Integrity Across Systems
 
@@ -40,3 +40,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/principles/sec-verify-dont-trust-claims]]](C:/dev/project-library-global/security-global/principles/sec-verify-dont-trust-claims.md) (logs are evidence, not proof); [[[default:security-global/principles/sec-detective-vs-preventive-controls]]](C:/dev/project-library-global/security-global/principles/sec-detective-vs-preventive-controls.md) (what logging can and cannot do).
+- **Topics:** security.

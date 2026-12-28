@@ -1,7 +1,7 @@
 ---
 title: "forms-in-the-editor"
 doc-id: "mb-f5b380bf"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Forms in the Anvil Editor](#forms-in-the-anvil-editor)
 
@@ -41,3 +41,8 @@ To change the startup Form, click the three dots menu next to the Form you want 
 When the app loads, the “startup Form” is loaded and becomes the [top-level Form](/docs/client/forms/forms-as-python-classes#the-top-level-form). Since each Form is a Python class, the startup Form’s `__init__` method runs automatically when the app loads, with no arguments passed in.
 
 You can also launch your app with a [Module](/docs/client/client-code/modules#startup-module) instead of a Form, which lets you run code first, before deciding which page to open.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/forms/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/_index.md) (forms); [[[default:anvil-docs/editor/form-editor]]](C:/dev/project-library-global/anvil-docs/editor/form-editor.md) (the Form Editor).
+- **Topics:** screens.

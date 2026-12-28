@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-bfcd914a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [AI Agents in Anvil](#ai-agents-in-anvil)
 
@@ -33,3 +33,8 @@ Connect your Codex or Claude account to your Anvil account to get started.
 Learn about the agent chat interface and how to interact with the agent.
 
 For tips on writing effective prompts, see [Prompting best practices](/docs/how-to/prompting-best-practices).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/ai-agent/anvil-ai-agent]]](C:/dev/project-library-global/anvil-docs/ai-agent/anvil-ai-agent.md) (how Mybizz uses the agent); [[[default:anvil-docs/ai/connecting-your-account]]](C:/dev/project-library-global/anvil-docs/ai/connecting-your-account.md) (connecting a provider); [[[default:anvil-docs/ai/agent-chat-window]]](C:/dev/project-library-global/anvil-docs/ai/agent-chat-window.md) (using the chat).
+- **Topics:** AI and voice.

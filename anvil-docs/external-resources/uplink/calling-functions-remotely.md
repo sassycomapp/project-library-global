@@ -1,7 +1,7 @@
 ---
 title: "calling-functions-remotely"
 doc-id: "mb-c53769b1"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 # [Calling functions remotely](#calling-functions-remotely)
 
@@ -45,3 +45,8 @@ anvil.server.call("store_number", 42)
 ```
 
 This example does not register any `@anvil.server.callable` functions, and exits as soon as the call to `store_number` returns.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/external-resources/uplink/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/_index.md) (the Uplink); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server functions).
+- **Topics:** outside services.

@@ -1,7 +1,7 @@
 ---
 title: "pol-testing-and-quality"
 doc-id: "mb-b7965794"
-updated: "2026-10-23"
+updated: "2026-12-28"
 ---
 # Policy — Testing and Quality
 
@@ -61,3 +61,9 @@ specific failure mode. Running locally first keeps attacks and broken code away 
 ## Where
 
 Every project this operation builds on Anvil.works, from the first feature onward.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-testing-methodology-standards]]](C:/dev/project-library-global/specifications-global/spec-testing-methodology-standards.md) (testing standards).
+- **Uses:** [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how testing is done); [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) (the tests); [[[default:anvil-docs/external-resources/uplink/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/quickstart.md) (Uplink test access).
+- **Topics:** testing.

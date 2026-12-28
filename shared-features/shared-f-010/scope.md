@@ -1,6 +1,6 @@
 ---
 title: "shared-f-010-scope"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-5561563f"
 ---
 # shared-f-010 — Scope
@@ -34,3 +34,10 @@ f-010 has no parts.
 
 - `m3-custom-theme`.
 - f-003 and f-004: where the palette is chosen and stored.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (every design value comes from the theme); [[[default:adr-global/adr-ui-customization-approach]]](C:/dev/project-library-global/adr-global/adr-ui-customization-approach.md) (a brand is a palette, never CSS); [[[default:shared-features/shared-f-010/decisions/adr-dark-mode]]](C:/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md) (light or dark follows the device).
+- **Uses:** [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (the wizard's palette step); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (the Settings tab where the palette is stored); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md) (the public website header style).
+- **Tested by:** [[[default:shared-features/shared-f-010/tests]]](C:/dev/project-library-global/shared-features/shared-f-010/tests.md).
+- **Topics:** screens; business.

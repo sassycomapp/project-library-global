@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-3072da9b"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Microsoft Integration](#microsoft-integration)
 
@@ -34,3 +34,9 @@ Similar Single Sign-On login functionality is available for Facebook and Google.
 Just as users can log in with their Microsoft accounts using `anvil.microsoft.auth.login()`, they can log in with Facebook accounts using `anvil.facebook.auth.login()`, and Google accounts using `anvil.google.auth.login()`.
 
 You can add any of these login options to the multi-purpose login form presented by the [Users Service](/docs/users) as well.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/integrations/microsoft/microsoft-single-sign-on]]](C:/dev/project-library-global/anvil-docs/integrations/microsoft/microsoft-single-sign-on.md) (sign-in); [[[default:anvil-docs/integrations/microsoft/linking-azure-and-anvil]]](C:/dev/project-library-global/anvil-docs/integrations/microsoft/linking-azure-and-anvil.md) (setup); [[[default:anvil-docs/integrations/microsoft/accessing-microsoft-apis]]](C:/dev/project-library-global/anvil-docs/integrations/microsoft/accessing-microsoft-apis.md) (APIs).
+- **Topics:** outside services; access and roles.

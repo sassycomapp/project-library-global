@@ -1,6 +1,6 @@
 ---
 title: "shared-f-034-tests"
-updated: "2026-12-18"
+updated: "2026-12-28"
 doc-id: "mb-49fc95d1"
 ---
 # shared-f-034 — Acceptance tests
@@ -30,3 +30,8 @@ Shared by every product that uses f-034. Rule numbers are those of `scope.md`; g
 | f-034-AT-19 | No new ECB rate for 3 days | The task runs | The Owner is alerted | 3 | BR |
 | f-034-AT-20 | Checkout requested with an amount altered in the browser | Pay | The server's `price_in` amount is charged | 5 | SC |
 | f-034-AT-21 | System currency SEK, a sample set | Load it | Amounts are the EUR amounts × the table's SEK factor, in whole units | 1 | DM |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-034/scope]]](C:/dev/project-library-global/shared-features/shared-f-034/scope.md); [[[default:shared-features/shared-f-034/specification]]](C:/dev/project-library-global/shared-features/shared-f-034/specification.md).
+- **Topics:** payments; testing.

@@ -1,7 +1,7 @@
 ---
 title: "anvil.media"
 doc-id: "mb-62a2cb3e"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.media` Module
 
@@ -84,3 +84,8 @@ Print the given Media Object immediately in the user's browser.
 #### `write_to_file(media, filename)`
 
 Write a Media object to the given file
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/other-concepts/working-with-files/media/quickstart]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/quickstart.md) (Media objects); [[[default:anvil-docs/other-concepts/working-with-files/media/files-on-disk]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/files-on-disk.md) (temporary files).
+- **Topics:** media.

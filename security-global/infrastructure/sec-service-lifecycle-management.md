@@ -1,7 +1,7 @@
 ---
 title: "sec-service-lifecycle-management"
 doc-id: "mb-c710aa8a"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Service Lifecycle Management
 
@@ -40,3 +40,9 @@ None identified. systemd starts both services and restarts either one that fails
 ## Lessons Learned
 
 Confirmed this session: a service appearing to have started successfully does not guarantee it is correctly configured. `.env` must be explicitly sourced before launch, verified, not assumed.
+
+## Links
+
+- **Governs:** [[[default:security-global/principles/sec-verify-dont-trust-claims]]](C:/dev/project-library-global/security-global/principles/sec-verify-dont-trust-claims.md) (verify before relying).
+- **Uses:** [[[default:security-global/infrastructure/sec-local-network-exposure]]](C:/dev/project-library-global/security-global/infrastructure/sec-local-network-exposure.md) (what a service is bound to).
+- **Topics:** security.

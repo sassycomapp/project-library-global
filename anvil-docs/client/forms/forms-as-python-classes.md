@@ -1,7 +1,7 @@
 ---
 title: "forms-as-python-classes"
 doc-id: "mb-c23bfc28"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Forms as Python Classes](#forms-as-python-classes)
 
@@ -98,3 +98,8 @@ If you want to set up any values that your Data Bindings rely on, do so before t
 
     # Any code you write here will run before the form opens.
 ```
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/forms/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/_index.md) (forms); [[[default:anvil-docs/client/component-properties/data-bindings]]](C:/dev/project-library-global/anvil-docs/client/component-properties/data-bindings.md) (the item property).
+- **Topics:** screens.

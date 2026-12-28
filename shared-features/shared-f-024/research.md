@@ -1,6 +1,6 @@
 ---
 title: "shared-f-024-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-fdc78c29"
 ---
 # Mybizz Reviews Provider Research
@@ -24,3 +24,7 @@ What the public documentation of Amazon SES and Cloudflare states about the poin
 ## 3. To confirm in the AWS account
 
 1. A review request arrives from a client's verified domain.
+
+## Links
+
+- **Topics:** outside services; messages.

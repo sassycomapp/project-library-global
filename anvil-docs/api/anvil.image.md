@@ -1,7 +1,7 @@
 ---
 title: "anvil.image"
 doc-id: "mb-0cfcecb1"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.image` Module
 
@@ -50,3 +50,8 @@ Pass in an anvil.Media object representing the image.
 Rotate the supplied image clockwise by the given number of degrees.
 
 Pass in an anvil.Media object representing the image.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/other-concepts/working-with-files/media/image-manipulation]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/image-manipulation.md) (working with images).
+- **Topics:** media.

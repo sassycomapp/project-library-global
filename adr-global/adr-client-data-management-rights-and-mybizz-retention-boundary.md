@@ -1,7 +1,7 @@
 ---
 title: "adr-client-data-management-rights-and-mybizz-retention-boundary"
 doc-id: "mb-bb55153c"
-updated: "2026-12-12"
+updated: "2026-12-28"
 ---
 # Client Data Management Rights and Mybizz Retention Boundary
 Status: Accepted
@@ -103,3 +103,8 @@ Without clear architecture:
 - Mybizz management application architecture
 - Legal compliance requirements
 
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md) (retention duties).
+- **Uses:** [[[default:shared-features/shared-f-008/specification]]](C:/dev/project-library-global/shared-features/shared-f-008/specification.md) (the client's export at exit); [[[default:shared-features/shared-f-009/specification]]](C:/dev/project-library-global/shared-features/shared-f-009/specification.md) (access and erasure of personal data).
+- **Topics:** personal data and law; access and roles.

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-029-specification"
-updated: "2026-12-18"
+updated: "2026-12-28"
 doc-id: "mb-079b4778"
 ---
 # shared-f-029 — Specification
@@ -72,3 +72,11 @@ Server-only: `register_image_place` (features at start-up).
 ## 6. Text and languages
 
 The library, placeholders and player labels exist in the five languages; alternative text is written in the business language.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (components, motion and contrast); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts in five languages).
+- **Uses:** [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (the image limit alert); [[[default:anvil-docs/other-concepts/working-with-files/media/image-manipulation]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/image-manipulation.md) (resizing and thumbnails); [[[default:anvil-docs/other-concepts/working-with-files/media/quickstart]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/quickstart.md) (uploaded files); [[[default:anvil-docs/client/customisation/javascript/accessing-javascript]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/accessing-javascript.md) (parallax through anvil.js); [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (missing images after a Rebuild); [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md); [[[default:shared-features/shared-f-030/scope]]](C:/dev/project-library-global/shared-features/shared-f-030/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-029/scope]]](C:/dev/project-library-global/shared-features/shared-f-029/scope.md); [[[default:shared-features/shared-f-029/shared-f-029-schema]]](C:/dev/project-library-global/shared-features/shared-f-029/shared-f-029-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-029/tests]]](C:/dev/project-library-global/shared-features/shared-f-029/tests.md).
+- **Topics:** media; website pages.

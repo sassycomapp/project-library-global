@@ -1,7 +1,7 @@
 ---
 title: "sec-testing-coverage-minimum"
 doc-id: "mb-6298bddf"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # Security Test Coverage Minimum
 
@@ -40,3 +40,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) (checks for server functions); [[[default:security-global/requirements/sec-requirements-data-table-creation]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md) (checks for tables); [[[default:security-global/requirements/sec-requirements-release-readiness]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-release-readiness.md) (checks before release); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run).
+- **Topics:** security; testing.

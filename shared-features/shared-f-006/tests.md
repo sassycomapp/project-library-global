@@ -30,3 +30,8 @@ Shared by every product that uses f-006. Rule numbers are those of `scope.md`; g
 | f-006-AT-18 | Signed in as Admin | Call `set_app_language` | Refused with `not_allowed` | — | SC |
 | f-006-AT-20 | A component whose process has a help video, and one whose process has none | Open each tooltip; choose Watch; close the pop-up | Both say in plain words what the component does; only the first offers Watch; the video plays over the page, and the page is unchanged after closing | 14 | LG |
 | f-006-AT-21 | A Customer in the portal and a team member, both with tooltips on | The Customer switches tooltips off | The Customer sees none; the team member still sees them | 15 | LG |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md); [[[default:shared-features/shared-f-006/specification]]](C:/dev/project-library-global/shared-features/shared-f-006/specification.md).
+- **Topics:** testing; languages.

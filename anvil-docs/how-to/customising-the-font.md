@@ -1,7 +1,7 @@
 ---
 title: "customising-the-font"
 doc-id: "mb-35220367"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Customising your app’s font with Google Fonts](#customising-your-apps-font-with-google-fonts)
 
@@ -42,3 +42,9 @@ body {
   background-color: #fafafa;
 }
 ```
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (Roboto is the font).
+- **Uses:** [[[default:anvil-docs/client/customisation/using-css/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/using-css/_index.md) (CSS); [[[default:anvil-docs/client/customisation/assets]]](C:/dev/project-library-global/anvil-docs/client/customisation/assets.md) (assets).
+- **Topics:** screens.

@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-architecture-review"
 doc-id: "mb-82d65965"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # Requirement — Architecture Review
 
@@ -47,3 +47,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/principles/sec-explicit-responsibility-assignment]]](C:/dev/project-library-global/security-global/principles/sec-explicit-responsibility-assignment.md) (naming who handles each control); [[[default:security-global/cloud/sec-anvil-platform-responsibility-boundary]]](C:/dev/project-library-global/security-global/cloud/sec-anvil-platform-responsibility-boundary.md) (platform boundary).
+- **Topics:** security; PDLF.

@@ -1,7 +1,7 @@
 ---
 title: "sec-github-repository-access-control"
 doc-id: "mb-a2ae334b"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # GitHub Repository Access Control
 
@@ -40,3 +40,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (what the release image holds); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (how a release reaches instances); [[[default:anvil-docs/workflows/version-control/git/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/_index.md) (how app repositories are pushed); [[[default:anvil-docs/workflows/version-control/git/secrets-across-repos]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/secrets-across-repos.md) (secrets in app repositories).
+- **Topics:** security; hosting.

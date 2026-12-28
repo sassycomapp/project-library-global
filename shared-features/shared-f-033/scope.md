@@ -1,6 +1,6 @@
 ---
 title: "shared-f-033-scope"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-a71fa4ad"
 ---
 # shared-f-033 — Scope
@@ -37,3 +37,10 @@ Charges the right tax on every sale without the client keeping any tax table: St
 ## Depends on
 
 - f-003 the onboarding tax question; f-004 tax label and number; f-012 usage; f-017 companies and quotes; f-031, f-038 and product package features: item types and codes; f-032 invoices, Checkout and refunds; f-034 currencies; f-040 orders.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (tax codes, locations and recording routes).
+- **Uses:** [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (the onboarding tax question); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (tax label and number); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (usage); [[[default:shared-features/shared-f-017/scope]]](C:/dev/project-library-global/shared-features/shared-f-017/scope.md) (companies and quotes); [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (item types and codes on services); [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md) (item types and codes on products); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (invoices, Checkout and refunds); [[[default:shared-features/shared-f-034/scope]]](C:/dev/project-library-global/shared-features/shared-f-034/scope.md) (currencies); [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md) (orders).
+- **Tested by:** [[[default:shared-features/shared-f-033/tests]]](C:/dev/project-library-global/shared-features/shared-f-033/tests.md).
+- **Topics:** payments; personal data and law.

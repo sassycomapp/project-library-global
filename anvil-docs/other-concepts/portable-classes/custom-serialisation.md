@@ -1,7 +1,7 @@
 ---
 title: "custom-serialisation"
 doc-id: "mb-7d04ea3c"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Custom serialisation](#custom-serialisation)
 
@@ -113,3 +113,8 @@ class Person():
         first_name, last_name = data
         return Person(first_name, last_name)
 ```
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/other-concepts/portable-classes/_index]]](C:/dev/project-library-global/anvil-docs/other-concepts/portable-classes/_index.md) (portable classes).
+- **Topics:** database.

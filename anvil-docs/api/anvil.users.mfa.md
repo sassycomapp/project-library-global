@@ -1,7 +1,7 @@
 ---
 title: "anvil.users.mfa"
 doc-id: "mb-45f76410"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 ## `anvil.users.mfa` Module
 
@@ -68,3 +68,9 @@ Send a Twilio Verify token using the given MFA method from a User row.
 #### `validate_totp_code(mfa_method, code)`
 
 Validate the given TOTP code against the given MFA method from a User row.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (second factor rules).
+- **Uses:** [[[default:anvil-docs/users/two-factor-authentication]]](C:/dev/project-library-global/anvil-docs/users/two-factor-authentication.md) (setting up 2FA); [[[default:anvil-docs/api/anvil.users]]](C:/dev/project-library-global/anvil-docs/api/anvil.users.md) (the users module).
+- **Topics:** access and roles; security.

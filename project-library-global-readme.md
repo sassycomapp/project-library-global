@@ -27,3 +27,8 @@ It is a reference library that every project reads from. It depends on nothing e
 | `shared-features/`       | Shared features, one folder each                  |
 | `specifications-global/` | Specifications                                    |
 | `test-suite/`            | Test method, catalogue and conformance checks     |
+
+## Links
+
+- **Uses:** [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (the architecture standard); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (the test suite); [[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md) (document standards).
+- **Topics:** documents.

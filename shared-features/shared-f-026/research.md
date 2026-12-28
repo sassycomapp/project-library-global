@@ -1,6 +1,6 @@
 ---
 title: "shared-f-026-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-2020f49b"
 ---
 # Mybizz Policies and Consent Provider Research
@@ -26,3 +26,7 @@ What the public documentation of Cloudflare and Google Maps states about the poi
 
 1. The cookies a help video sets from `media.mybizz.live`.
 2. The cookies an instance's public page sets before any choice.
+
+## Links
+
+- **Topics:** personal data and law; outside services.

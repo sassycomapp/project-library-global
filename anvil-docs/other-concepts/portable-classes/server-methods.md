@@ -1,7 +1,7 @@
 ---
 title: "server-methods"
 doc-id: "mb-ce771b60"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Server-side methods](#server-side-methods)
 
@@ -41,3 +41,9 @@ def check_database(first_name, last_name):
 ## [Using server methods securely](#using-server-methods-securely)
 
 You can only call a server method on an instance of your Portable Class, but the contents of your class are generally untrusted just like the arguments to an `anvil.server.call()` call. You should only rely on trusted information, for example, code from the server or [Capabilities](/docs/server/portable-classes/capabilities).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server-side checks).
+- **Uses:** [[[default:anvil-docs/other-concepts/portable-classes/_index]]](C:/dev/project-library-global/anvil-docs/other-concepts/portable-classes/_index.md) (portable classes); [[[default:anvil-docs/server/server-modules/_index]]](C:/dev/project-library-global/anvil-docs/server/server-modules/_index.md) (server functions).
+- **Topics:** security.

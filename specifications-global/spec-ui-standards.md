@@ -223,3 +223,9 @@ Every new or changed form passes both checks before it is committed:
 
 1. `anvil --json validate client_code` passes. This checks the Python files and `anvil.yaml`.
 2. The test suite scanner, `ts_scan.py`, passes for forms: every form is an HTML template; every component type, layout, slot, property and event exists in the theme's component inventory, or the component is in `approved_components`; writeback is used only on properties that support it; every tag is closed; no banned component is used; and no colour value is written in the template.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md) (naming); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (text); [[[default:adr-global/adr-responsive-behaviour-mechanism]]](C:/dev/project-library-global/adr-global/adr-responsive-behaviour-mechanism.md) (responsive layout).
+- **Uses:** [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) (how forms are produced); [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (platform mechanics); [[[default:anvil-docs/components/material-3/_index]]](C:/dev/project-library-global/anvil-docs/components/material-3/_index.md) (the theme); [[[default:anvil-docs/client/forms/forms-as-html]]](C:/dev/project-library-global/anvil-docs/client/forms/forms-as-html.md) (form files); [[[default:anvil-docs/client/navigation/_index]]](C:/dev/project-library-global/anvil-docs/client/navigation/_index.md) (navigation); [[[default:anvil-docs/client/customisation/using-css/roles]]](C:/dev/project-library-global/anvil-docs/client/customisation/using-css/roles.md) (roles).
+- **Topics:** screens.

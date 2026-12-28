@@ -1,7 +1,7 @@
 ---
 title: "sec-review-before-trust"
 doc-id: "mb-9180deda"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # Principle — Review Before Trust
 
@@ -25,3 +25,8 @@ Before adding any new dependency, skill, or capability to this environment, appl
 ## Known Exceptions
 
 None identified.
+
+## Links
+
+- **Uses:** [[[default:security-global/infrastructure/sec-dependency-skill-supply-chain]]](C:/dev/project-library-global/security-global/infrastructure/sec-dependency-skill-supply-chain.md) (reviewing dependencies).
+- **Topics:** security.

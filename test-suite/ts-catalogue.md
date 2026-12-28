@@ -1,6 +1,6 @@
 ---
 title: "ts-catalogue"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-2b95aede"
 ---
 # Test Suite — Catalogue
@@ -199,3 +199,8 @@ Run at Level 1 and 2 when the feature touches the domain.
 | DM-08 | Orders, fulfilment and returns follow their lifecycles | Partial shipments, shipping webhooks, returns, restocking and store credit follow the state machines; refunds never exceed payments | Catalogue, cart and orders |
 | DM-09 | B2B accounts are controlled | Company buyers see only their company's orders, prices and catalogue; spending limits and approvals hold; payment terms and purchase-order checkout work | Catalogue, cart and orders |
 | DM-10 | Marketplace sync is safe | A repeated or retried sync never duplicates orders or stock changes; failures are logged and retried | Catalogue, cart and orders (when used) |
+
+## Links
+
+- **Uses:** [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:test-suite/ts-conformance-checks]]](C:/dev/project-library-global/test-suite/ts-conformance-checks.md) (rules and their tests); [[[default:test-suite/ts-asvs-l3-register]]](C:/dev/project-library-global/test-suite/ts-asvs-l3-register.md) (higher level items); [[[default:anvil-docs/external-resources/uplink/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/quickstart.md) (driving tests through the Uplink).
+- **Topics:** testing.

@@ -1,7 +1,7 @@
 ---
 title: "types"
 doc-id: "mb-3c183180"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 Types:
 (a weird mixture of Python and TypeScript typing)
@@ -85,4 +85,7 @@ class SearchIteratorRef:
     <!-- # sent to private server calls in place of a Row -->
     cap: SearchCap
 
+## Links
 
+- **Uses:** [[[default:anvil-docs/api/anvil.tables]]](C:/dev/project-library-global/anvil-docs/api/anvil.tables.md) (the public module).
+- **Topics:** database.

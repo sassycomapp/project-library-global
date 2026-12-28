@@ -1,7 +1,7 @@
 ---
 title: "external-database"
 doc-id: "mb-90f80a34"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Accessing an external database](#accessing-an-external-database)
 
@@ -94,3 +94,8 @@ class Form1(Form1Template):
 *(Note 1: This example uses the [App Secrets service](/blog/app-secrets) to store your database password encrypted, rather than leaving it “in the clear” in your source code.)*
 
 *(Note 2: This example uses `RealDictCursor` to return SELECT results as lists of dictionaries. This data format is easy to use with Anvil’s [Data Grids](/docs/client/components/data-grids).)*
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/external-resources/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/_index.md) (external resources); [[[default:anvil-docs/server/custom-packages/packages]]](C:/dev/project-library-global/anvil-docs/server/custom-packages/packages.md) (installing drivers); [[[default:anvil-docs/api/anvil.secrets]]](C:/dev/project-library-global/anvil-docs/api/anvil.secrets.md) (holding credentials).
+- **Topics:** database; outside services.

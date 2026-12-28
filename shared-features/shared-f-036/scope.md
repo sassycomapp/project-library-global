@@ -1,6 +1,6 @@
 ---
 title: "shared-f-036-scope"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-efc8392a"
 ---
 # shared-f-036 — Scope
@@ -34,3 +34,10 @@ When a customer disputes a card payment or claims back a Direct Debit, the clien
 ## Depends on
 
 - f-005 alerts; f-008 webhook payloads and private storage; f-018 email; f-026 acceptance records; f-032 payments, credit notes and webhooks; f-033 tax reversal; f-035 audit trail and books; product features supplying evidence (f-031, f-040, membership features).
+
+## Links
+
+- **Governs:** [[[default:policy-global/pol-stripe-payments-and-tax]]](C:/dev/project-library-global/policy-global/pol-stripe-payments-and-tax.md) (R-13, the client's responsibility).
+- **Uses:** [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (alerts); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (webhook payloads and private storage); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (email); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (acceptance records); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (payments, credit notes and webhooks); [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md) (tax reversal); [[[default:shared-features/shared-f-035/scope]]](C:/dev/project-library-global/shared-features/shared-f-035/scope.md) (audit trail and books); [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (booking evidence); [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md) (order evidence).
+- **Tested by:** [[[default:shared-features/shared-f-036/tests]]](C:/dev/project-library-global/shared-features/shared-f-036/tests.md).
+- **Topics:** payments.

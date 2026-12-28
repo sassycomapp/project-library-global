@@ -1,7 +1,7 @@
 ---
 title: "openshift"
 doc-id: "mb-29033aaf"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Red Hat OpenShift Kubernetes Container Platform](#red-hat-openshift-kubernetes-container-platform)
 
@@ -10,3 +10,8 @@ Anvil Enterprise is fully supported in OpenShift. Once you have collected the [A
 ## [Install Anvil](#install-anvil)
 
 If you have an existing OpenShift Cluster ready to use, you can proceed directly to the [Anvil Enterprise Installation](installation).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/kubernetes/installation]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/installation.md) (installing); [[[default:anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites.md) (prerequisites).
+- **Topics:** hosting.

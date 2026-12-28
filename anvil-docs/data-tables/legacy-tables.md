@@ -1,7 +1,7 @@
 ---
 title: "legacy-tables"
 doc-id: "mb-862b2a46"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Legacy Tables](#legacy-tables)
 
@@ -22,3 +22,8 @@ The Legacy Tables API is deprecated, and as a result does not feature all the fu
 -   [Explicit cache control](/docs/data-tables/data-tables-in-code#explicit-cache-control)
 -   [Listing available tables by calling `list(anvil.tables.app_tables)`](/docs/data-tables/data-tables-in-code#accessing-tables)
 -   [Accessing a table by using square bracket notation, i.e. `app_tables["my_table"]`](/docs/data-tables/data-tables-in-code#accessing-tables)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/data-tables/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/_index.md) (Data Tables); [[[default:anvil-docs/data-tables/faster-storage]]](C:/dev/project-library-global/anvil-docs/data-tables/faster-storage.md) (current storage).
+- **Topics:** database.

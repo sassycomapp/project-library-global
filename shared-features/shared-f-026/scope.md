@@ -1,7 +1,7 @@
 ---
 title: "shared-f-026-scope"
 doc-id: "mb-48f56d2b"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # shared-f-026 — Scope
 
@@ -60,3 +60,10 @@ Lets each client write and publish its own policies from Mybizz's suggested clau
 ## Depends on
 
 - f-003 onboarding; f-004 business profile; f-005 alerts; f-006 languages; f-008 the private bucket and the nightly history task; f-009 personal data; f-012 Mgmt; f-016 contacts; f-022 the `terms_explained` assist; f-025 portal sign-in; f-027 public pages and footer.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture]]](C:/dev/project-library-global/shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) (the client owns its policies).
+- **Uses:** [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (onboarding); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (business profile); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (alerts); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) (languages); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (private bucket and nightly history task); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (personal data); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (Mgmt); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts); [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md) (the terms_explained assist); [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md) (portal sign-in); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md) (public pages and footer).
+- **Tested by:** [[[default:shared-features/shared-f-026/tests]]](C:/dev/project-library-global/shared-features/shared-f-026/tests.md).
+- **Topics:** personal data and law; website pages; documents.

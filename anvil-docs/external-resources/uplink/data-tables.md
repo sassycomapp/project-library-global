@@ -1,7 +1,7 @@
 ---
 title: "data-tables"
 doc-id: "mb-9d319c7d"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Connecting to Data Tables](#connecting-to-data-tables)
 
@@ -44,3 +44,8 @@ To use Anvil’s [Query Operators](/docs/data-tables/data-tables-in-code#searchi
 
 import anvil.tables.query as q
 ```
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/external-resources/uplink/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/_index.md) (the Uplink); [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (using tables).
+- **Topics:** outside services; database.

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-034-scope"
-updated: "2026-12-18"
+updated: "2026-12-28"
 doc-id: "mb-5c7cc8ee"
 ---
 # shared-f-034 — Scope
@@ -37,3 +37,10 @@ Keeps the client's books in one fixed currency while letting customers see and p
 ## Depends on
 
 - f-003 onboarding; f-004 settings; f-015 sample amounts; f-017 quotes; f-031, f-040 and product features: records carrying `currency`; f-032 invoices and payments; f-033 the visit country; f-035 the accounts.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (establishment zones).
+- **Uses:** [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (onboarding); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (settings); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample amounts); [[[default:shared-features/shared-f-017/scope]]](C:/dev/project-library-global/shared-features/shared-f-017/scope.md) (quotes); [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (records carrying a currency); [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md) (records carrying a currency); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (invoices and payments); [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md) (the visit country); [[[default:shared-features/shared-f-035/scope]]](C:/dev/project-library-global/shared-features/shared-f-035/scope.md) (the accounts); [[[default:shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation]]](C:/dev/project-library-global/shared-features/shared-f-035/decisions/adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation.md) (rate source and timing).
+- **Tested by:** [[[default:shared-features/shared-f-034/tests]]](C:/dev/project-library-global/shared-features/shared-f-034/tests.md).
+- **Topics:** payments.

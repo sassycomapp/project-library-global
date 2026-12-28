@@ -1,7 +1,7 @@
 ---
 title: "sec-ai-agent-secret-visibility"
 doc-id: "mb-a35bafbd"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # AI Agent Secret Visibility
 
@@ -42,3 +42,8 @@ A secret's value necessarily appears in the specific command or API call that us
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md) (if a secret is exposed); [[[default:security-global/infrastructure/sec-development-environment-credential-hygiene]]](C:/dev/project-library-global/security-global/infrastructure/sec-development-environment-credential-hygiene.md) (where credentials sit).
+- **Topics:** security.

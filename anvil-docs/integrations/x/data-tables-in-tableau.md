@@ -1,7 +1,7 @@
 ---
 title: "data-tables-in-tableau"
 doc-id: "mb-0bf75c91"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Access Data Tables from Tableau](#access-data-tables-from-tableau)
 
@@ -28,3 +28,8 @@ If you have [published](publishing) your extension, it’s possible you are usin
 In order to make sure that your Tableau dashboard sees the correct data, make sure that dashboards using the *testing* version of your extension use the *testing* password, and dashboards using the *published* version use the *published* password.
 
 Learn more about [testing vs published versions](publishing) of your extension.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/x/_index]]](C:/dev/project-library-global/anvil-docs/integrations/x/_index.md) (Anvil X).
+- **Topics:** outside services; reports.

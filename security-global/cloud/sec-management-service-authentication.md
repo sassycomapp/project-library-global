@@ -1,7 +1,7 @@
 ---
 title: "sec-management-service-authentication"
 doc-id: "mb-620f1f5e"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Management Service Authentication
 
@@ -41,3 +41,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) (the management endpoints); [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) (token rules); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/authentication]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/authentication.md) (checking the token on an endpoint).
+- **Topics:** security; access and roles.

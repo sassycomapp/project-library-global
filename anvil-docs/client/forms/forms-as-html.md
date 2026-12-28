@@ -1,7 +1,7 @@
 ---
 title: "forms-as-html"
 doc-id: "mb-de125744"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Forms as HTML](#forms-as-html)
 
@@ -35,3 +35,9 @@ For example, this profile card uses a native HTML image element alongside Anvil 
 The `<img>` element is ordinary HTML that uses the `profile-avatar` CSS class. The `LinearPanel` and `Label` elements are Anvil components. They are all in an `<anvil-form>` whose container is a [Column Panel](/docs/components/standard-components/containers#columnpanel).
 
 For more details on using native HTML elements in your Anvil Forms, see [Adding HTML Elements](/docs/client/adding-ui-elements/adding-html-elements).
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-htmltemplate-use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) (HTMLTemplate is banned); [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) (how Mybizz forms are built).
+- **Uses:** [[[default:anvil-docs/client/forms/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/_index.md) (forms); [[[default:anvil-docs/client/adding-ui-elements/adding-html-elements]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/adding-html-elements.md) (HTML elements); [[[default:anvil-docs/client/forms/form-templates]]](C:/dev/project-library-global/anvil-docs/client/forms/form-templates.md) (template classes).
+- **Topics:** screens.

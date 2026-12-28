@@ -1,7 +1,7 @@
 ---
 title: "agent-chat-window"
 doc-id: "mb-7a97ea8e"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [The Agent chat window](#the-agent-chat-window)
 
@@ -40,3 +40,8 @@ The possible statuses are:
 -   **pending**: the agent session is being set up
 -   **running**: the agent is active and ready to receive prompts
 -   **stopped**: the agent session has ended. Sending a new prompt will start a new agent and resume the conversation.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/ai/_index]]](C:/dev/project-library-global/anvil-docs/ai/_index.md) (how the agent works); [[[default:anvil-docs/ai/connecting-your-account]]](C:/dev/project-library-global/anvil-docs/ai/connecting-your-account.md) (connecting a provider).
+- **Topics:** AI and voice.

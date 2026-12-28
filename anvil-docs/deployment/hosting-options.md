@@ -1,7 +1,7 @@
 ---
 title: "hosting-options"
 doc-id: "mb-cf3fdbb7"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Hosting options](#hosting-options)
 
@@ -34,3 +34,9 @@ Contact us at [enterprise@anvil.works](mailto:enterprise@anvil.works) to discuss
 If you want the advantages of an on-site installation without managing things yourself, we can manage your installation for you in a public cloud provider like AWS or Azure. You still get a whole Anvil system dedicated to your organisation.
 
 Contact us at [enterprise@anvil.works](mailto:enterprise@anvil.works) to discuss further.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (the chosen hosting).
+- **Uses:** [[[default:anvil-docs/deployment/on-site]]](C:/dev/project-library-global/anvil-docs/deployment/on-site.md) (on-site deployment); [[[default:anvil-docs/enterprise/_index]]](C:/dev/project-library-global/anvil-docs/enterprise/_index.md) (Enterprise).
+- **Topics:** hosting.

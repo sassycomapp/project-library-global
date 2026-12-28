@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-7822ce58"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Running tasks in the background](#running-tasks-in-the-background)
 
@@ -72,3 +72,9 @@ To suppress the spinner when launching or communicating with a Background Task, 
     with anvil.server.no_loading_indicator:
       self.task = anvil.server.call('launch_task')
 ```
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-real-time-and-background-tasks]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) (Mybizz's background task rule).
+- **Uses:** [[[default:anvil-docs/server/background-tasks/defining-and-running]]](C:/dev/project-library-global/anvil-docs/server/background-tasks/defining-and-running.md) (defining); [[[default:anvil-docs/server/background-tasks/communicating-back]]](C:/dev/project-library-global/anvil-docs/server/background-tasks/communicating-back.md) (progress); [[[default:anvil-docs/server/background-tasks/quickstart]]](C:/dev/project-library-global/anvil-docs/server/background-tasks/quickstart.md) (first task).
+- **Topics:** screens.

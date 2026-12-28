@@ -1,7 +1,7 @@
 ---
 title: "quickstart-login"
 doc-id: "mb-3327c414"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Login](#quickstart-login)
 
@@ -93,3 +93,9 @@ Learn about [Two-Factor Authentication](two_factor_authentication).
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (Mybizz sign-in rules).
+- **Uses:** [[[default:anvil-docs/users/_index]]](C:/dev/project-library-global/anvil-docs/users/_index.md) (the Users service); [[[default:anvil-docs/users/presenting-a-login-form]]](C:/dev/project-library-global/anvil-docs/users/presenting-a-login-form.md) (the login form).
+- **Topics:** access and roles.

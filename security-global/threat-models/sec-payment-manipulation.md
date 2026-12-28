@@ -1,7 +1,7 @@
 ---
 title: "sec-payment-manipulation"
 doc-id: "mb-14e0973e"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Threat Model — Payment Manipulation
 
@@ -59,3 +59,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (the webhook secret); [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) (webhook handling); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart.md) (webhook endpoints); [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (processing each event once).
+- **Topics:** security; payments.

@@ -1,7 +1,7 @@
 ---
 title: "sessions-and-cookies"
 doc-id: "mb-aca71770"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Sessions and Cookies](#sessions-and-cookies)
 
@@ -146,3 +146,9 @@ Information in cookies is encrypted, so no-one can access the information, even 
 This information is also authenticated, so if you read information from a cookie then you can be sure that you put that information there.
 
 It is not possible for a user to fake the value of one of their cookies, or to reuse the value of one cookie as the value of another.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (session rules).
+- **Uses:** [[[default:anvil-docs/server/server-modules/_index]]](C:/dev/project-library-global/anvil-docs/server/server-modules/_index.md) (server functions); [[[default:anvil-docs/users/_index]]](C:/dev/project-library-global/anvil-docs/users/_index.md) (the Users service).
+- **Topics:** security; access and roles.

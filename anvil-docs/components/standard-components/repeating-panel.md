@@ -1,7 +1,7 @@
 ---
 title: "repeating-panel"
 doc-id: "mb-a1469335"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [RepeatingPanels](#repeatingpanels)
 
@@ -143,3 +143,8 @@ The auto-generated template for a RepeatingPanel inside a Data Grid is a Form ca
 If you want to specify different UI for each row, you can delete the RepeatingPanel and drop individual [DataRowPanels](data-grids#the-datarowpanel-component) into your Data Grid instead - or you can use a RepeatingPanel *and* individual DataRowPanels.
 
 The [Data Grids tutorials](/learn/tutorials/data-grids) are a good way to find out more about creating paginated tables in Anvil. They start with a getting started guide and go on to cover advanced usage.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/components/standard-components/data-grids]]](C:/dev/project-library-global/anvil-docs/components/standard-components/data-grids.md) (grids built on it); [[[default:anvil-docs/client/component-properties/data-bindings]]](C:/dev/project-library-global/anvil-docs/client/component-properties/data-bindings.md) (binding items); [[[default:anvil-docs/client/events/_index]]](C:/dev/project-library-global/anvil-docs/client/events/_index.md) (events raised by rows).
+- **Topics:** screens.

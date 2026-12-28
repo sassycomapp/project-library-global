@@ -1,6 +1,6 @@
 ---
 title: "shared-f-017-scope"
-updated: "2026-12-18"
+updated: "2026-12-28"
 doc-id: "mb-fbc89016"
 ---
 # shared-f-017 — Scope
@@ -44,3 +44,10 @@ One part: rules 1 to 12.
 
 - Baseline: the Accepted quotes retention row.
 - f-004: `quote_sequence`, `quote_valid_days`; f-008: the private bucket for PDFs; f-009: personal data; f-016: contacts, leads, timeline; f-018: email; f-025: the portal; f-026: Terms and Privacy Policy; f-032: invoices; f-033: tax.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md) (how long accepted quotes are kept).
+- **Uses:** [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (quote number and validity keys); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (the private bucket for PDFs); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (personal data of companies and quotes); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts, leads and timeline); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (sending quotes by email); [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md) (accepting in the customer portal); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (Terms and Privacy Policy acceptance); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (the invoice made from a quote); [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md) (tax on quote lines).
+- **Tested by:** [[[default:shared-features/shared-f-017/tests]]](C:/dev/project-library-global/shared-features/shared-f-017/tests.md).
+- **Topics:** contacts; payments; business.

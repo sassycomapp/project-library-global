@@ -1,7 +1,7 @@
 ---
 title: "google-rest-apis"
 doc-id: "mb-172c34f3"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Google REST APIs](#google-rest-apis)
 
@@ -36,3 +36,8 @@ refresh_token = anvil.google.auth.get_user_refresh_token()
 
 access_token = anvil.google.auth.refresh_access_token(refresh_token)
 ```
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/google/_index]]](C:/dev/project-library-global/anvil-docs/integrations/google/_index.md) (Google service); [[[default:anvil-docs/api/anvil.google.auth]]](C:/dev/project-library-global/anvil-docs/api/anvil.google.auth.md) (access tokens).
+- **Topics:** outside services.

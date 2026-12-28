@@ -1,6 +1,6 @@
 ---
 title: "shared-f-041-specification"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-870d63c7"
 ---
 # shared-f-041 — Specification
@@ -71,3 +71,11 @@ The client's Cloudflare R2 bucket through f-008 `r2_service`: signed upload and 
 ## 6. Text and languages
 
 Emails, the download page and its refusals in all five languages; emails in the customer's language (decision 26).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts in five languages).
+- **Uses:** [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (uncollected alert); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (signed upload and download addresses); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (collection emails); [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md) (orders and confirmation email); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (privacy of download addresses); [[[default:anvil-docs/how-to/upload-large-files-to-s3]]](C:/dev/project-library-global/anvil-docs/how-to/upload-large-files-to-s3.md) (browser upload straight to storage); [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (collecting and downloading safely); [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (releasing downloads); [[[default:shared-features/shared-f-039/scope]]](C:/dev/project-library-global/shared-features/shared-f-039/scope.md); [[[default:shared-features/shared-f-036/scope]]](C:/dev/project-library-global/shared-features/shared-f-036/scope.md); [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md); [[[default:shared-features/shared-f-037/scope]]](C:/dev/project-library-global/shared-features/shared-f-037/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-041/scope]]](C:/dev/project-library-global/shared-features/shared-f-041/scope.md); [[[default:shared-features/shared-f-041/shared-f-041-schema]]](C:/dev/project-library-global/shared-features/shared-f-041/shared-f-041-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-041/tests]]](C:/dev/project-library-global/shared-features/shared-f-041/tests.md).
+- **Topics:** media; payments; security.

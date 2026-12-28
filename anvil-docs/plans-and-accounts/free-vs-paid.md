@@ -1,7 +1,7 @@
 ---
 title: "free-vs-paid"
 doc-id: "mb-167521e9"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Pricing plans](#pricing-plans)
 
@@ -97,3 +97,8 @@ The Enterprise App Server is the supported version of the Open-source App Server
 If you’re interested or want more details, please get in touch by sending an email to [sales@anvil.works](mailto:sales@anvil.works)
 
 Volume licensing for IoT is available. If you’re interested in distributing the Enterprise App Server for IoT devices send us an email at [sales@anvil.works](mailto:sales@anvil.works).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/plans-and-accounts/choosing-the-right-plan]]](C:/dev/project-library-global/anvil-docs/plans-and-accounts/choosing-the-right-plan.md) (choosing); [[[default:anvil-docs/plans-and-accounts/enterprise]]](C:/dev/project-library-global/anvil-docs/plans-and-accounts/enterprise.md) (Enterprise).
+- **Topics:** hosting.

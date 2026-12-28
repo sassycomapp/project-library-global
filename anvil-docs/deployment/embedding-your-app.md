@@ -1,7 +1,7 @@
 ---
 title: "embedding-your-app"
 doc-id: "mb-b3b458c8"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Embedding Your App in a Web Page](#embedding-your-app-in-a-web-page)
 
@@ -34,3 +34,8 @@ You can embed multiple apps into one page using multiple `<iframe>`s with differ
 <!-- Embed another app -->
 <iframe style="width:100%" data-anvil-embed src="https://chatbot.anvil.app"></iframe>
 ```
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/app-structure/app-structure]]](C:/dev/project-library-global/anvil-docs/app-structure/app-structure.md) (the embedding setting).
+- **Topics:** website pages.

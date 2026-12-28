@@ -1,7 +1,7 @@
 ---
 title: "adr-strict-one-way-schema-dependency"
 doc-id: "mb-107fe993"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 
 # Strict One-Way Schema Dependency (Common-to-Trade Isolation)
@@ -26,3 +26,9 @@ Ratified
 
 ## Justification
 - Eliminates circular schema dependencies between common financial modules and vertical trade modules, ensures mixed-rate e-commerce carts and service bookings execute through one unified tax and invoicing engine, and prevents table-name collisions in `App2`.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-common-and-trade-modules]]](C:/dev/project-library-global/adr-global/adr-common-and-trade-modules.md) (common never uses trade).
+- **Uses:** [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (the tables concerned); [[[default:anvil-docs/data-tables/links-between-tables]]](C:/dev/project-library-global/anvil-docs/data-tables/links-between-tables.md) (link columns).
+- **Topics:** database.

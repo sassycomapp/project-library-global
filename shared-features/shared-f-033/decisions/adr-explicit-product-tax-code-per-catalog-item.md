@@ -1,6 +1,6 @@
 ---
 title: "adr-explicit-product-tax-code-per-catalog-item"
-updated: "2026-12-16"
+updated: "2026-12-28"
 doc-id: "mb-5f8b01d8"
 ---
 
@@ -52,3 +52,9 @@ Ratified
 - [[[default:adr-global/adr-stripe-direct-client-account-without-connect]]](C:/dev/project-library-global/adr-global/adr-stripe-direct-client-account-without-connect.md)
 - [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md)
 - [[[default:docs-platform/stripe-learnings]]](C:/dev/project-library-global/docs-platform/stripe-learnings.md)
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) (Stripe Tax is the only tax engine).
+- **Uses:** [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md) (the tax rules that carry out this decision); [[[default:shared-features/shared-f-033/specification]]](C:/dev/project-library-global/shared-features/shared-f-033/specification.md) (item types, codes and hand-over).
+- **Topics:** payments.

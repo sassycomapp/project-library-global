@@ -1,7 +1,7 @@
 ---
 title: "modules"
 doc-id: "mb-8af17090"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Modules](#modules)
 
@@ -51,3 +51,9 @@ Persistent Server Modules are available on the [Business Plan](/pricing) and abo
 Persistent Server Modules can serve as a performance optimisation, allowing you to perform expensive variable instantiation when your server code runs for the first time.
 
 If ‘Keep server running’ is checked, global variables **may** persist between server function calls.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (module naming).
+- **Uses:** [[[default:anvil-docs/client/client-code/_index]]](C:/dev/project-library-global/anvil-docs/client/client-code/_index.md) (client code); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server modules).
+- **Topics:** screens.

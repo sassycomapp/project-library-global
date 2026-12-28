@@ -1,7 +1,7 @@
 ---
 title: "crud-best-practice-guide"
 doc-id: "mb-8665448a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Building clean database-backed apps](#building-clean-database-backed-apps)
 
@@ -274,3 +274,9 @@ def delete_user(self, user):
   anvil.server.call('delete_user', user)
   self.refresh_users()
 ```
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-data-access-patterns]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) (server-only access).
+- **Uses:** [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (using tables); [[[default:anvil-docs/components/standard-components/repeating-panel]]](C:/dev/project-library-global/anvil-docs/components/standard-components/repeating-panel.md) (repeating rows); [[[default:anvil-docs/client/component-properties/data-bindings]]](C:/dev/project-library-global/anvil-docs/client/component-properties/data-bindings.md) (data bindings).
+- **Topics:** database; screens.

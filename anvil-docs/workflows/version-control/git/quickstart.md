@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-e30778b6"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Working with GitHub](#quickstart-working-with-github)
 
@@ -54,3 +54,8 @@ Read more about [Connecting to GitHub and Other Git Remotes](/docs/version-contr
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/workflows/version-control/git/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/_index.md) (git).
+- **Topics:** hosting.

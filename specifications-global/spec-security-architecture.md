@@ -1,7 +1,7 @@
 ---
 title: "spec-security-architecture"
 doc-id: "mb-9112b5a3"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Mybizz — Security & Secrets Architecture
 
@@ -81,3 +81,9 @@ Every kind of data an application holds is given one protection level. The level
 | Restricted | Special category data under the UK GDPR (other than health details a customer mentions in an enquiry or booking), credentials and keys, payment tokens, management tokens, and anything whose leak causes direct financial loss | The Owner, or the server alone | As Personal, plus: the client's credentials and keys only in the Vault, platform credentials only in the instance's settings file (f-002 rule 2); payment card details never held (only the gateway's token); every read recorded in the audit log; a fresh second factor for any person who reads it |
 
 A kind of data that fits two levels takes the higher. Retention follows the defaults of [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md); a kind of data it does not list gets its own retention, with the reason, in the application's data inventory.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md) (regulatory duties); [[[default:adr-global/adr-payment-security-boundary-vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) (keys in the Vault); [[[default:adr-global/adr-client-instance-architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) (isolation).
+- **Uses:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles and sign-in); [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) (the Vault); [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) (management tokens); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (reusable security patterns); [[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md) (generating tokens); [[[default:security-global/compliance/sec-cyber-essentials-compliance]]](C:/dev/project-library-global/security-global/compliance/sec-cyber-essentials-compliance.md) (Mybizz's own security); [[[default:anvil-docs/users/two-factor-authentication]]](C:/dev/project-library-global/anvil-docs/users/two-factor-authentication.md) (second factor).
+- **Topics:** security; access and roles.

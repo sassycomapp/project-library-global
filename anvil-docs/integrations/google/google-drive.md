@@ -1,7 +1,7 @@
 ---
 title: "google-drive"
 doc-id: "mb-b7a531ab"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Google Drive](#google-drive)
 
@@ -290,3 +290,8 @@ folder = anvil.google.drive.get_user_files()
 for f in folder.list_files():
   print(f["title"])
 ```
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/google/_index]]](C:/dev/project-library-global/anvil-docs/integrations/google/_index.md) (Google service); [[[default:anvil-docs/api/anvil.google.drive]]](C:/dev/project-library-global/anvil-docs/api/anvil.google.drive.md) (the module).
+- **Topics:** outside services; media.

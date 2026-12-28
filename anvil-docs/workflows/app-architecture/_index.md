@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-9d6cadb7"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [App architecture](#app-architecture)
 
@@ -31,3 +31,9 @@ Front-end code generally runs in [Forms](/docs/ui/forms). Forms are the pages of
 Back-end code generally runs in [Server Modules](/docs/server). Functions written in a server module can be called from client-side code by giving the function the `@anvil.server.callable` decorator and then calling `anvil.server.call("<function-name-here>", <arg-here>)` from the Form code.
 
 Your app’s database is made up of [Data Tables](/docs/data-tables), of which you can have many. From the Anvil Editor, you can see a visual representation of your app’s Data Tables. Here, you can add, delete and modify rows (which you can also do from code).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (module rules).
+- **Uses:** [[[default:anvil-docs/workflows/app-architecture/structuring-your-app]]](C:/dev/project-library-global/anvil-docs/workflows/app-architecture/structuring-your-app.md) (structuring); [[[default:anvil-docs/workflows/app-architecture/how-to-import-things]]](C:/dev/project-library-global/anvil-docs/workflows/app-architecture/how-to-import-things.md) (imports); [[[default:anvil-docs/workflows/app-architecture/python-directory-structure]]](C:/dev/project-library-global/anvil-docs/workflows/app-architecture/python-directory-structure.md) (directories).
+- **Topics:** screens.

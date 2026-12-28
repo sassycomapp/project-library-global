@@ -1,7 +1,7 @@
 ---
 title: "upload-large-files-to-s3"
 doc-id: "mb-9923335a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Upload a large file directly to Amazon S3](#upload-a-large-file-directly-to-amazon-s3)
 
@@ -156,3 +156,9 @@ Optionally, you can configure the `on_complete` function to report feedback from
 You can clone the sample app here (you’ll need your own S3 bucket and access keys for it to work):
 
 [Open in Anvil](https://anvil.works/build?l=clone-link#clone:HEQEC5XZDJO3DONU%3dIT2JKSLWJOXJKFPX3SMLUBCI)
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md) (client storage).
+- **Uses:** [[[default:anvil-docs/external-resources/http-apis/making-http-requests/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/making-http-requests/_index.md) (signed requests); [[[default:anvil-docs/client/customisation/javascript/accessing-javascript]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/accessing-javascript.md) (browser upload); [[[default:anvil-docs/api/anvil.secrets]]](C:/dev/project-library-global/anvil-docs/api/anvil.secrets.md) (holding keys).
+- **Topics:** media; outside services.

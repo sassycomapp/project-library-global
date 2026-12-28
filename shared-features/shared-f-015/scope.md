@@ -1,6 +1,6 @@
 ---
 title: "shared-f-015-scope"
-updated: "2026-12-23"
+updated: "2026-12-28"
 doc-id: "mb-b240cf84"
 ---
 # shared-f-015 — Scope
@@ -45,3 +45,9 @@ Which products use each part is in the register.
 - f-003: the trade at registration; the wizard's finish.
 - f-004: the `sample_set` key; f-005: summaries; f-006: the business language.
 - f-008, f-012, f-018, f-032, f-035: exports, usage figures and outgoing services that leave sample rows out.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (the trade at registration and the wizard's finish); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (the sample_set key); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (summaries worked out again); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) (the business language); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (exports leave sample rows out); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (usage figures leave sample rows out); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (nothing is emailed for a sample record); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (no payment for a sample record); [[[default:shared-features/shared-f-035/scope]]](C:/dev/project-library-global/shared-features/shared-f-035/scope.md) (accounting export leaves sample rows out); [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md).
+- **Tested by:** [[[default:shared-features/shared-f-015/tests]]](C:/dev/project-library-global/shared-features/shared-f-015/tests.md).
+- **Topics:** database; reports; personal data and law.

@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-4f7bf774"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Stripe integration](#quickstart-stripe-integration)
 
@@ -82,3 +82,9 @@ You can also use the raw Stripe Python API if you prefer.
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-stripe-official-python-library-not-anvil-stripe-service]]](C:/dev/project-library-global/adr-global/adr-stripe-official-python-library-not-anvil-stripe-service.md) (this service is never used).
+- **Uses:** [[[default:anvil-docs/integrations/stripe/_index]]](C:/dev/project-library-global/anvil-docs/integrations/stripe/_index.md) (Stripe in Anvil); [[[default:anvil-docs/integrations/stripe/payments-and-subscriptions]]](C:/dev/project-library-global/anvil-docs/integrations/stripe/payments-and-subscriptions.md) (payments).
+- **Topics:** payments.

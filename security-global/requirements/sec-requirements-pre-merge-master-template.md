@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-pre-merge-master-template"
 doc-id: "mb-5b61d0dc"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Requirement — Before a Release into master_template
 
@@ -48,3 +48,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) (each server function); [[[default:security-global/requirements/sec-requirements-data-table-creation]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md) (each new table); [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (release steps); [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (the release path).
+- **Topics:** security; testing.

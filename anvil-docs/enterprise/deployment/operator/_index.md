@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-9c635719"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Kubernetes Operator](#kubernetes-operator)
 
@@ -11,3 +11,8 @@ In this section you will find reference documentation for the following Anvil Cu
 
 -   [Cluster Configuration](operator/cluster) to configure your Anvil cluster.
 -   [Cluster Restore](operator/restore) to restore your Anvil cluster from a backup.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/operator/cluster]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/operator/cluster.md) (cluster settings); [[[default:anvil-docs/enterprise/deployment/operator/restore]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/operator/restore.md) (restore); [[[default:anvil-docs/enterprise/deployment/operator/changelog]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/operator/changelog.md) (changes); [[[default:anvil-docs/enterprise/deployment/kubernetes/installation]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/installation.md) (installing it).
+- **Topics:** hosting.

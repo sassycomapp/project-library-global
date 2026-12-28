@@ -1,6 +1,6 @@
 ---
 title: "sec-inbound-messaging-providers"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-f4300a6e"
 ---
 # Threat Model — Inbound Messaging Provider Threats
@@ -62,3 +62,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-046/specification]]](C:/dev/project-library-global/shared-features/shared-f-046/specification.md) (WhatsApp delivery checks); [[[default:shared-features/shared-f-047/specification]]](C:/dev/project-library-global/shared-features/shared-f-047/specification.md) (SMS delivery checks); [[[default:security-global/requirements/sec-requirements-third-party-integration]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-third-party-integration.md) (baseline for an integration); [[[default:security-global/threat-models/sec-ai-agent-introduced-vulnerabilities]]](C:/dev/project-library-global/security-global/threat-models/sec-ai-agent-introduced-vulnerabilities.md) (review of such code); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart.md) (receiving deliveries).
+- **Topics:** security; messages.

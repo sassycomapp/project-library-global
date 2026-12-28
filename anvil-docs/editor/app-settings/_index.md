@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-cdff34b7"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [App Settings](#app-settings)
 
@@ -30,3 +30,8 @@ Work with others by adding collaborators to your app or sharing a clone link.
 ## [](#embedding)[Embedding](/docs/deployment/embedding-your-app)
 
 Embed your app in an iframe.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/editor/app-settings/titles-and-logos]]](C:/dev/project-library-global/anvil-docs/editor/app-settings/titles-and-logos.md) (title and logo); [[[default:anvil-docs/editor/app-settings/data-tables]]](C:/dev/project-library-global/anvil-docs/editor/app-settings/data-tables.md) (table settings); [[[default:anvil-docs/editor/app-settings/cloning-and-collaboration]]](C:/dev/project-library-global/anvil-docs/editor/app-settings/cloning-and-collaboration.md) (collaboration).
+- **Topics:** hosting.

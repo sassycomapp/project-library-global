@@ -1,7 +1,7 @@
 ---
 title: "additional-debugging-tools"
 doc-id: "mb-4ad64886"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Additional Debugging Tools in Anvil](#additional-debugging-tools-in-anvil)
 
@@ -103,3 +103,8 @@ form.refer_drop_down.items
 ```
 
 Which will update the running app.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/workflows/debugger/_index]]](C:/dev/project-library-global/anvil-docs/workflows/debugger/_index.md) (debugging); [[[default:anvil-docs/editor/app-logs/_index]]](C:/dev/project-library-global/anvil-docs/editor/app-logs/_index.md) (logs).
+- **Topics:** testing.

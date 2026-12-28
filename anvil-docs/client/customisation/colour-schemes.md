@@ -1,7 +1,7 @@
 ---
 title: "colour-schemes"
 doc-id: "mb-9356bcc2"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Colour Schemes](#colour-schemes)
 
@@ -49,3 +49,9 @@ These newer themes follow the colour system defined by [Google’s Material Desi
 ### Multiple colour palettes
 
 Older versions of the Material Design system, as used by Anvil’s Material Design and Classic themes, have simpler colour schemes built around primary and secondary hues. There are separate dropdown menus for changing the theme’s primary and secondary colours:
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (theme colours only); [[[default:shared-features/shared-f-010/decisions/adr-dark-mode]]](C:/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md) (dark mode).
+- **Uses:** [[[default:anvil-docs/client/customisation/using-css/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/using-css/_index.md) (CSS); [[[default:anvil-docs/components/material-3/_index]]](C:/dev/project-library-global/anvil-docs/components/material-3/_index.md) (Material 3 colours).
+- **Topics:** screens.

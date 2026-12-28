@@ -1,6 +1,6 @@
 ---
 title: "shared-f-024-specification"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-c8be1d56"
 ---
 # shared-f-024 — Specification
@@ -80,3 +80,11 @@ Server-only: `register_review_trigger` and `register_review_form` (product featu
 ## 6. Text and languages
 
 Every screen, email and label of f-024 exists in English, French, German, Spanish and Italian; the request email is in the contact's language. A review shows as written.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (public functions, roles and rate limits); [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) (every callable server function); [[[default:security-global/threat-models/sec-injection-unsafe-input]]](C:/dev/project-library-global/security-global/threat-models/sec-injection-unsafe-input.md) (review comments shown as plain text); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (emails and forms in five languages).
+- **Uses:** [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (sending due review requests hourly); [[[default:anvil-docs/client/navigation/routing/_index]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/_index.md) (the review link address); [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (review written in one transaction); [[[default:shared-features/shared-f-021/specification]]](C:/dev/project-library-global/shared-features/shared-f-021/specification.md) (the business events); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (the request email); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (timeline and contact link); [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md) (My Reviews in the portal); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (the reviews_awaiting alert); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (rate limits and erasure); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md) (the testimonials section); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md); [[[default:shared-features/shared-f-024/shared-f-024-schema]]](C:/dev/project-library-global/shared-features/shared-f-024/shared-f-024-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-024/tests]]](C:/dev/project-library-global/shared-features/shared-f-024/tests.md).
+- **Topics:** website pages; messages; security.

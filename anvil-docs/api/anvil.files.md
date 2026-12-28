@@ -1,7 +1,7 @@
 ---
 title: "anvil.files"
 doc-id: "mb-0fa6ce8c"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.files` Module
 
@@ -94,3 +94,8 @@ Close the file, uploading its contents if it was opened for writing or appending
 #### `data_files`
 
 Access Data Files from the [Data Files Service](https://docs.python.org/3/library/contextlib.html#contextlib.contextmanager). To access a file stored in the Data Files Service use square brackets containing the path of the desired file - `data_files['<file_path>']`.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/data-tables/data-files/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/data-files/_index.md) (editable data files); [[[default:anvil-docs/data-tables/data-files/quickstart]]](C:/dev/project-library-global/anvil-docs/data-tables/data-files/quickstart.md) (using them).
+- **Topics:** database; media.

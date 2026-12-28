@@ -1,7 +1,7 @@
 ---
 title: "python-directory-structure"
 doc-id: "mb-c161c086"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Python directory structure](#python-directory-structure)
 
@@ -91,3 +91,9 @@ MachineInventory
     ├── parameters.yaml
     └── templates.yaml
 ```
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (file naming).
+- **Uses:** [[[default:anvil-docs/workflows/app-architecture/how-to-import-things]]](C:/dev/project-library-global/anvil-docs/workflows/app-architecture/how-to-import-things.md) (imports); [[[default:anvil-docs/app-structure/app-structure]]](C:/dev/project-library-global/anvil-docs/app-structure/app-structure.md) (app layout).
+- **Topics:** screens.

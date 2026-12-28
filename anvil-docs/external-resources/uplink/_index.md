@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-ccc9cfeb"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 # [Uplink: Code outside Anvil](#uplink-code-outside-anvil)
 
@@ -103,3 +103,8 @@ To run this, you need to `pip install anvil-uplink` and enable the Uplink in the
 Yes! The Uplink and Publish dialogs allow you to create both server and client authentication keys, for each [Deployment Environment](/docs/deployment/environments) that you run.
 
 You can use both Server and Client Uplink keys at the same time from different local scripts.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/external-resources/uplink/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/quickstart.md) (first use); [[[default:anvil-docs/external-resources/uplink/setting-up]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/setting-up.md) (setting up); [[[default:anvil-docs/external-resources/uplink/uplink-security]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/uplink-security.md) (key safety); [[[default:anvil-docs/external-resources/uplink/calling-functions-remotely]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/calling-functions-remotely.md) (calls).
+- **Topics:** outside services; testing.

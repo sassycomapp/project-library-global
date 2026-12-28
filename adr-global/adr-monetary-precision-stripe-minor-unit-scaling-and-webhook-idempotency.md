@@ -1,7 +1,7 @@
 ---
 title: "adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency"
 doc-id: "mb-bf50592a"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 
 # Monetary Precision, Stripe Minor-Unit Scaling and Webhook Idempotency
@@ -28,3 +28,9 @@ Ratified
 
 ## Justification
 - Eliminates IEEE-754 floating-point errors, prevents duplicate ledger entries on Stripe webhook retries, captures delayed payment methods cleanly, and protects confidential financial documents against unauthorized enumeration.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-stripe-payments-and-tax]]](C:/dev/project-library-global/specifications-global/spec-stripe-payments-and-tax.md) (currency and webhook behaviour).
+- **Uses:** [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (the events handled); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart.md) (receiving webhooks); [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (recording each event once); [[[default:shared-features/shared-f-008/specification]]](C:/dev/project-library-global/shared-features/shared-f-008/specification.md) (private document storage).
+- **Topics:** payments; database; security.

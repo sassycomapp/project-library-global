@@ -1,7 +1,7 @@
 ---
 title: "sec-insecure-direct-object-reference"
 doc-id: "mb-841c6c1f"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Threat Model — Insecure Direct Object Reference
 
@@ -60,3 +60,9 @@ Roles explicitly permitted broader access (Owner, Manager) per the RBAC table ar
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md) (private documents).
+- **Uses:** [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md) (the ownership check); [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (checking before returning a row).
+- **Topics:** security; access and roles.

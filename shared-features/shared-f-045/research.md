@@ -1,6 +1,6 @@
 ---
 title: "shared-f-045-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-e1ce2492"
 ---
 # Mybizz Webchat Voice Provider Research
@@ -31,3 +31,7 @@ What the public documentation of Groq and Amazon Polly states about the points t
 ## 3. To confirm in the Groq and AWS accounts
 
 1. A recording from Android Chrome and from iPhone Safari, in each language with no language set.
+
+## Links
+
+- **Topics:** AI and voice; outside services.

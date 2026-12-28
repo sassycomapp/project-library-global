@@ -1,7 +1,7 @@
 ---
 title: "mybizz-stripe-research"
 doc-id: "mb-8389f251"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # mybizz-stripe-research.md
 
@@ -1308,3 +1308,9 @@ All sources were accessed on 10 December 2026 unless otherwise stated.
 ---
 
 *End of document.*
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) (the decision that rules); [[[default:adr-global/adr-stripe-direct-client-account-without-connect]]](C:/dev/project-library-global/adr-global/adr-stripe-direct-client-account-without-connect.md) (no Stripe Connect).
+- **Uses:** [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (the settings that apply to Mybizz); [[[default:docs-platform/stripe-learnings]]](C:/dev/project-library-global/docs-platform/stripe-learnings.md) (what applies and what does not); [[[default:anvil-docs/integrations/stripe/_index]]](C:/dev/project-library-global/anvil-docs/integrations/stripe/_index.md) (Anvil's Stripe integration); [[[default:anvil-docs/integrations/stripe/raw-api-tokens]]](C:/dev/project-library-global/anvil-docs/integrations/stripe/raw-api-tokens.md) (using Stripe's own API from Anvil).
+- **Topics:** payments; outside services.

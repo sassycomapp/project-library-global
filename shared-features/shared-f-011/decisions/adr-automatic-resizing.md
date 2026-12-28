@@ -1,7 +1,7 @@
 ---
 title: "adr-automatic-resizing"
 doc-id: "mb-9773fcc7"
-updated: "2026-12-16"
+updated: "2026-12-28"
 ---
 # Automatic Resizing
 
@@ -64,3 +64,9 @@ Each client instance runs in its own 1 GiB container on a Mybizz Hetzner applica
 - [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)
 - [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)
 - [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) (the fixed size of an Enterprise container).
+- **Uses:** [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md) (the hosting rules); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (containers, database service and runner).
+- **Topics:** hosting.

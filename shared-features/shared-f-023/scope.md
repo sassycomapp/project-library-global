@@ -1,6 +1,6 @@
 ---
 title: "shared-f-023-scope"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-b394f335"
 ---
 # shared-f-023 — Scope
@@ -148,3 +148,10 @@ Which products use each part is in the register. Rules 1, 2, 7, 12 and 13 apply 
 ## Depends on
 
 - f-001 roles and `users.language`; f-004 the chosen voice; f-005 the figures; f-006 languages; f-009 restriction; f-014 demo mode; f-015 sample rows; f-021 tasks; f-022 the AI layer; f-016, f-017, f-019, f-030, f-031, f-032 and f-049, whose records it reads; `mb-5-mgmt` f-079.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) (the AI and voice spend limit).
+- **Uses:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles and users.language); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (the chosen voice); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (the figures); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) (languages); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (restriction); [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) (demo mode); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample rows); [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md) (voice tasks); [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md) (the AI layer); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (customer records it reads); [[[default:shared-features/shared-f-017/scope]]](C:/dev/project-library-global/shared-features/shared-f-017/scope.md) (quote records); [[[default:shared-features/shared-f-019/scope]]](C:/dev/project-library-global/shared-features/shared-f-019/scope.md) (campaign results); [[[default:shared-features/shared-f-030/scope]]](C:/dev/project-library-global/shared-features/shared-f-030/scope.md) (blog posts); [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (bookings and availability); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (payments and invoices); [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md) (flagged items in the action queue); [[[default:shared-features/shared-f-045/scope]]](C:/dev/project-library-global/shared-features/shared-f-045/scope.md) (voice for website visitors).
+- **Tested by:** [[[default:shared-features/shared-f-023/tests]]](C:/dev/project-library-global/shared-features/shared-f-023/tests.md).
+- **Topics:** AI and voice; screens; reports.

@@ -1,7 +1,7 @@
 ---
 title: "sec-cyber-essentials-compliance"
 doc-id: "mb-98a2bbec"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Cyber Essentials Compliance
 
@@ -74,3 +74,9 @@ None.
 - [[[default:adr-global/adr-dependency-update-model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md)
 - [[[default:security-global/secrets/sec-secret-rotation-policy]]](C:/dev/project-library-global/security-global/secrets/sec-secret-rotation-policy.md)
 - [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md)
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-dependency-update-model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md) (security updates within 14 days).
+- **Uses:** [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) (Mybizz's own security); [[[default:security-global/secrets/sec-secret-rotation-policy]]](C:/dev/project-library-global/security-global/secrets/sec-secret-rotation-policy.md) (rotating credentials).
+- **Topics:** security; business.

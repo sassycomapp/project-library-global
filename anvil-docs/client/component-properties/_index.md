@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-8676d205"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Component Properties](#component-properties)
 
@@ -68,3 +68,9 @@ self.my_textbox.tag.foo = "bar"
 ```
 
 You can also keep a component’s properties in sync with your data by using [Data Bindings](/docs/client/component-properties/data-bindings). A Data Binding associates a property of a component with a single Python expression, which saves you from writing similar assignments manually. Learn more about [Data Bindings](/docs/client/component-properties/data-bindings).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (no own design values).
+- **Uses:** [[[default:anvil-docs/client/component-properties/data-bindings]]](C:/dev/project-library-global/anvil-docs/client/component-properties/data-bindings.md) (data bindings); [[[default:anvil-docs/api/anvil]]](C:/dev/project-library-global/anvil-docs/api/anvil.md) (component properties).
+- **Topics:** screens.

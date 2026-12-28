@@ -1,7 +1,7 @@
 ---
 title: "collaborators"
 doc-id: "mb-1dfb398f"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Collaborating with Other Developers](#collaborating-with-other-developers)
 
@@ -30,3 +30,8 @@ Take a look at the [Connecting to GitHub and ther Git remotes section](/docs/ver
 ## [Versioning note](#versioning-note)
 
 Unlike other sections of Settings, the collaboration settings for your app are not stored in your app’s source code, so they will not change if you restore old version of your application.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/workflows/version-control/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/_index.md) (version control); [[[default:anvil-docs/editor/app-settings/cloning-and-collaboration]]](C:/dev/project-library-global/anvil-docs/editor/app-settings/cloning-and-collaboration.md) (collaborators).
+- **Topics:** hosting.

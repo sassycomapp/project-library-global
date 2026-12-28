@@ -1,6 +1,6 @@
 ---
 title: "stripe-explainer"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-1bea241b"
 ---
 
@@ -72,3 +72,9 @@ Mybizz works only with Stripe Tax Basic. Mybizz does not offer, set up or rely o
 2. The `Client` sets up Stripe Tax: head office address, and every tax registration it holds.
 3. The `Owner` creates a restricted key in Stripe and enters it in Mybizz Settings.
 4. Mybizz shows Ready. The `Owner` tests in test mode, then switches to live.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) (why Stripe only); [[[default:adr-global/adr-stripe-direct-client-account-without-connect]]](C:/dev/project-library-global/adr-global/adr-stripe-direct-client-account-without-connect.md) (why the client's own account).
+- **Uses:** [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (settings and values); [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) (technical working).
+- **Topics:** payments.

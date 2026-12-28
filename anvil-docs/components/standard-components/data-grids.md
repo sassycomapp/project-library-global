@@ -1,7 +1,7 @@
 ---
 title: "data-grids"
 doc-id: "mb-0d70cb4d"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Data Grids](#data-grids)
 
@@ -335,3 +335,9 @@ self.data_grid_stocks.columns.append(column)
 # Make the change live
 self.data_grid_stocks.columns = self.data_grid_stocks.columns
 ```
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (grid rules).
+- **Uses:** [[[default:anvil-docs/components/standard-components/repeating-panel]]](C:/dev/project-library-global/anvil-docs/components/standard-components/repeating-panel.md) (the repeating rows); [[[default:anvil-docs/components/standard-components/_index]]](C:/dev/project-library-global/anvil-docs/components/standard-components/_index.md) (the library).
+- **Topics:** screens; database.

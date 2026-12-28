@@ -1,7 +1,7 @@
 ---
 title: "containers"
 doc-id: "mb-2cac6745"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Containers](#containers)
 
@@ -72,3 +72,9 @@ self.xy_panel_1.add_component(btn, x=100, y=100)
 ```
 
 For more information on the container properties available for each container type, consult the Anvil [API Reference](/docs/api/anvil).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (permitted containers).
+- **Uses:** [[[default:anvil-docs/client/adding-ui-elements/_index]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/_index.md) (UI elements); [[[default:anvil-docs/components/standard-components/containers]]](C:/dev/project-library-global/anvil-docs/components/standard-components/containers.md) (standard containers); [[[default:anvil-docs/client/component-properties/_index]]](C:/dev/project-library-global/anvil-docs/client/component-properties/_index.md) (properties).
+- **Topics:** screens.

@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-4a50dd82"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Using JavaScript](#using-javascript)
 
@@ -62,3 +62,9 @@ For example, it is a bad idea to load jQuery or Bootstrap JavaScript explicitly 
 -   [HashRouting](https://anvil.works/forum/t/hashrouting-routing-navigation-with-url-hash/3949) - drive window navigation from Python
 -   [Popover](/library/popovers) - using `jQuery` to implement [bootstrap popovers](https://getbootstrap.com/docs/3.3/Javascript/#popovers)
 -   [AnvilAugment](https://anvil.works/forum/t/anvilaugment-hover-focus-key-bindings-dependency/3809) - using `jQuery` events on anvil components
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-anvil-extras-exclusion]]](C:/dev/project-library-global/adr-global/adr-anvil-extras-exclusion.md) (no custom JavaScript frameworks).
+- **Uses:** [[[default:anvil-docs/client/customisation/javascript/accessing-javascript]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/accessing-javascript.md) (using anvil.js); [[[default:anvil-docs/client/customisation/javascript/html-forms]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/html-forms.md) (HTML Forms); [[[default:anvil-docs/client/customisation/javascript/quickstart]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/quickstart.md) (first use); [[[default:anvil-docs/api/anvil.js]]](C:/dev/project-library-global/anvil-docs/api/anvil.js.md) (the module).
+- **Topics:** screens.

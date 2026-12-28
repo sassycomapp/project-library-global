@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-83c252c4"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Deployment](#quickstart-deployment)
 
@@ -68,3 +68,9 @@ Read more in depth about [deploying your app](/docs/deployment).
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (how Mybizz releases).
+- **Uses:** [[[default:anvil-docs/deployment/_index]]](C:/dev/project-library-global/anvil-docs/deployment/_index.md) (deployment); [[[default:anvil-docs/deployment/custom-domains]]](C:/dev/project-library-global/anvil-docs/deployment/custom-domains.md) (own domain).
+- **Topics:** hosting.

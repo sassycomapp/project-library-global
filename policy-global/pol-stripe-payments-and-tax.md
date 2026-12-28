@@ -1,6 +1,6 @@
 ---
 title: "pol-stripe-payments-and-tax"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-bfea3ac2"
 ---
 # Policy — Stripe Payments and Tax
@@ -28,3 +28,9 @@ doc-id: "mb-bfea3ac2"
 | R-11 | Registration, filing, payment of tax and tax advice are the `Client`'s responsibility. Mybizz never presents Stripe Tax as full tax compliance. Mybizz works only with Stripe Tax Basic and does not offer, set up or rely on Stripe Tax Complete. | Notices N-10, N-13; T-10 |
 | R-12 | No `Customer` country is blocked. The `Client` is warned where tax is not calculated. | Notice N-12; T-10 |
 | R-13 | The `Client` is liable for its own Stripe account, its tax codes, its prices, its refunds and disputes, and Stripe's and partners' charges. | Legal acknowledgement at onboarding ([[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md)) |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-stripe-payments-and-tax]]](C:/dev/project-library-global/specifications-global/spec-stripe-payments-and-tax.md) (requirements).
+- **Uses:** [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (settings); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (terms and acceptance).
+- **Topics:** payments; personal data and law.

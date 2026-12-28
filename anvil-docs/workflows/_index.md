@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-0a295756"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Workflows and Best Practices](#workflows-and-best-practices)
 
@@ -26,3 +26,8 @@ Anvil’s built-in version control is based on Git. Learn how to use commits, br
 ## [Dealing with timezones](#dealing-with-timezones)
 
 `datetime` objects can pick up different timezones as they move between the browser, server, and Data Tables. Learn how Anvil automatically stamps datetimes with timezone information and how to use the `anvil.tz` module to create timezone-aware objects explicitly.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/workflows/app-architecture/_index]]](C:/dev/project-library-global/anvil-docs/workflows/app-architecture/_index.md) (app structure); [[[default:anvil-docs/workflows/version-control/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/_index.md) (version control); [[[default:anvil-docs/workflows/security/_index]]](C:/dev/project-library-global/anvil-docs/workflows/security/_index.md) (security); [[[default:anvil-docs/workflows/debugger/_index]]](C:/dev/project-library-global/anvil-docs/workflows/debugger/_index.md) (debugging).
+- **Topics:** documents.

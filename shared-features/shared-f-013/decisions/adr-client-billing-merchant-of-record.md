@@ -1,7 +1,7 @@
 ---
 title: "adr-client-billing-merchant-of-record"
 doc-id: "mb-9b20b385"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 # Client Billing Through a Merchant of Record
 Status: Accepted
@@ -57,3 +57,9 @@ How billing runs, including failed payments, is set out in [[[default:shared-fea
 
 - [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) — How billing runs
 - [[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) — The price and the subscription terms
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) (the plans being sold).
+- **Uses:** [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) (the billing rules).
+- **Topics:** payments; business.

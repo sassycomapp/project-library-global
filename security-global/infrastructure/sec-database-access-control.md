@@ -1,7 +1,7 @@
 ---
 title: "sec-database-access-control"
 doc-id: "mb-53d4575a"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # Database Access Control
 
@@ -53,3 +53,9 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) (database limits on each user); [[[default:security-global/principles/sec-least-privilege]]](C:/dev/project-library-global/security-global/principles/sec-least-privilege.md) (minimum privilege).
+- **Uses:** [[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md) (creating client databases); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (the database service).
+- **Topics:** security; database.

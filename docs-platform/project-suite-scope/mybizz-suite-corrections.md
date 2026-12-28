@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-corrections"
-updated: "2026-12-23"
+updated: "2026-12-28"
 doc-id: "mb-5adbb3f4"
 ---
 # Mybizz Project Suite — Corrections
@@ -55,3 +55,8 @@ Every conflict between the existing documents and the suite design, one numbered
 | # | Conflict | Files | Correction | Status |
 |---|---|---|---|---|
 | 5.1 | Example prices in rand (R450, R3,500). | `mb-3-cs-concept.md` (F-10) | Examples in GBP. | applied |
+
+## Links
+
+- **Uses:** [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (the decisions that settle corrections); [[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md) (the suite design); [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (feature numbers).
+- **Topics:** documents; business.

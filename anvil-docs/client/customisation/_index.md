@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-e165d1c0"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Customisation](#customisation)
 
@@ -26,3 +26,9 @@ Anvil themes are built on HTML and CSS files you can edit directly. You can defi
 ## [](#using-javascript)[Using JavaScript](/docs/client/customisation/javascript)
 
 Client-side code in Anvil is compiled to JavaScript and runs in the browser. This means you can interact with JavaScript libraries from your Python code, or write JavaScript directly.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (theme rules design values).
+- **Uses:** [[[default:anvil-docs/client/customisation/colour-schemes]]](C:/dev/project-library-global/anvil-docs/client/customisation/colour-schemes.md) (colour schemes); [[[default:anvil-docs/client/customisation/custom-components/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/custom-components/_index.md) (custom components); [[[default:anvil-docs/client/customisation/assets]]](C:/dev/project-library-global/anvil-docs/client/customisation/assets.md) (assets); [[[default:anvil-docs/client/customisation/using-css/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/using-css/_index.md) (CSS); [[[default:anvil-docs/client/customisation/javascript/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/_index.md) (JavaScript).
+- **Topics:** screens.

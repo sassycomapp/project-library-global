@@ -1,7 +1,7 @@
 ---
 title: "sec-local-filesystem-access-boundary"
 doc-id: "mb-7ba3ee3f"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Local Filesystem Access Boundary
 
@@ -40,3 +40,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/infrastructure/sec-ai-agent-execution-sandbox]]](C:/dev/project-library-global/security-global/infrastructure/sec-ai-agent-execution-sandbox.md) (agent limits); [[[default:security-global/principles/sec-verify-dont-trust-claims]]](C:/dev/project-library-global/security-global/principles/sec-verify-dont-trust-claims.md) (verifying a rule is enforced).
+- **Topics:** security.

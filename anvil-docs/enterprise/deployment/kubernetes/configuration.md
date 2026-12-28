@@ -1,7 +1,7 @@
 ---
 title: "configuration"
 doc-id: "mb-e27067c7"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Configuration Guide](#configuration-guide)
 
@@ -194,3 +194,8 @@ If you have configured your DNS and TLS certificates for this domain, you can lo
 kubectl get -n anvil secret anvil-<cluster-name>-grafana-admin-password \
   -o jsonpath='{.data.value}' | base64 -d
 ```
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/kubernetes/installation]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/installation.md) (installing); [[[default:anvil-docs/enterprise/deployment/kubernetes/_index]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/_index.md) (Kubernetes).
+- **Topics:** hosting.

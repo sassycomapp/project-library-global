@@ -1,7 +1,7 @@
 ---
 title: "defining-and-running"
 doc-id: "mb-c13bf201"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Defining and Running Background Tasks](#defining-and-running-background-tasks)
 
@@ -50,3 +50,9 @@ def launch_training_task():
   task = anvil.server.launch_background_task('train_my_network', 200)
   return task
 ```
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-real-time-and-background-tasks]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) (Mybizz's background task rule).
+- **Uses:** [[[default:anvil-docs/server/background-tasks/_index]]](C:/dev/project-library-global/anvil-docs/server/background-tasks/_index.md) (background tasks); [[[default:anvil-docs/server/background-tasks/communicating-back]]](C:/dev/project-library-global/anvil-docs/server/background-tasks/communicating-back.md) (progress).
+- **Topics:** screens.

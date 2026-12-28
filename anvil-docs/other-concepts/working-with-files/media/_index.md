@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-2d597e84"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Files, Media and Binary Data](#files-media-and-binary-data)
 
@@ -227,3 +227,9 @@ import anvil.media
 
 anvil.media.from_file(file_name, [content_type], [name])
 ```
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md) (where client files are stored).
+- **Uses:** [[[default:anvil-docs/other-concepts/working-with-files/media/quickstart]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/quickstart.md) (first use); [[[default:anvil-docs/other-concepts/working-with-files/media/files-on-disk]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/files-on-disk.md) (files on disk); [[[default:anvil-docs/other-concepts/working-with-files/media/image-manipulation]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/image-manipulation.md) (images); [[[default:anvil-docs/api/anvil.media]]](C:/dev/project-library-global/anvil-docs/api/anvil.media.md) (the module).
+- **Topics:** media.

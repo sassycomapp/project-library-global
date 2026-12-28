@@ -1,6 +1,6 @@
 ---
 title: "shared-f-016-scope"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-906b5e93"
 ---
 # shared-f-016 — Scope
@@ -47,3 +47,10 @@ One part: rules 1 to 14.
 
 - f-001: roles; f-005: the figures `new_contacts` and `stage_moves`; f-009: `register_personal_data`; f-015: sample contacts.
 - f-048: messages shown on the timeline.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-single-contacts-table]]](C:/dev/project-library-global/adr-global/adr-single-contacts-table.md) (one contacts table).
+- **Uses:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (the new_contacts and stage_moves figures); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (personal data registration and erasure); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample contacts); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (messages shown on the timeline); [[[default:shared-features/shared-f-017/scope]]](C:/dev/project-library-global/shared-features/shared-f-017/scope.md) (companies, quotes and the sales board); [[[default:shared-features/shared-f-019/scope]]](C:/dev/project-library-global/shared-features/shared-f-019/scope.md) (marketing email uses segments); [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) (lead capture forms); [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md) (tasks and follow-up); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md); [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md).
+- **Tested by:** [[[default:shared-features/shared-f-016/tests]]](C:/dev/project-library-global/shared-features/shared-f-016/tests.md).
+- **Topics:** contacts; marketing; personal data and law.

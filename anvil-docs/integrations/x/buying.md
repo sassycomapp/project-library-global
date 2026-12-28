@@ -1,7 +1,7 @@
 ---
 title: "buying"
 doc-id: "mb-feeba9cf"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Billing and Metering](#billing-and-metering)
 
@@ -26,3 +26,8 @@ Use of Tableau Desktop for authoring extensions does not use up a slot on your o
 ## [Purchasing new viewers](#purchasing-new-viewers)
 
 If you pay for your Anvil subscription by card, you can add extra Tableau viewers to your Anvil subscription from [anvil.works/manage](../../../manage) or from the **My Account** dialog. If you pay by invoice, contact [sales@anvil.works](mailto:sales@anvil.works).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/x/_index]]](C:/dev/project-library-global/anvil-docs/integrations/x/_index.md) (Anvil X).
+- **Topics:** outside services; reports.

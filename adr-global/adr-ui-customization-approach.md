@@ -1,7 +1,7 @@
 ---
 title: "adr-ui-customization-approach"
 doc-id: "mb-426881de"
-updated: "2026-12-16"
+updated: "2026-12-28"
 ---
 # `ui-customization-approach` ADR — UI Customization Approach
 
@@ -48,3 +48,9 @@ A styling need the theme cannot meet is met by changing `m3-custom-theme` itself
 | [[[default:adr-global/adr-navigation-lambda-link-open-form\|Navigation Lambda/Link/open_form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) | How navigation works inside the layouts |
 | [[[default:adr-global/adr-role-property-assignment-mechanism\|Role Property Assignment]]](C:/dev/project-library-global/adr-global/adr-role-property-assignment-mechanism.md) | Where roles are set |
 | [[[default:shared-features/shared-f-010/decisions/adr-dark-mode\|Dark Mode]]](C:/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md) | Light and dark mode from the theme's palettes |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (rules every form meets); [[[default:adr-global/adr-htmltemplate-use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) (native layouts only); [[[default:adr-global/adr-navigation-lambda-link-open-form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) (navigation in layouts); [[[default:adr-global/adr-role-property-assignment-mechanism]]](C:/dev/project-library-global/adr-global/adr-role-property-assignment-mechanism.md) (where roles are set).
+- **Uses:** [[[default:anvil-docs/components/material-3/_index]]](C:/dev/project-library-global/anvil-docs/components/material-3/_index.md) (the Material 3 theme); [[[default:anvil-docs/components/material-3/layouts]]](C:/dev/project-library-global/anvil-docs/components/material-3/layouts.md) (the two layouts); [[[default:anvil-docs/client/customisation/colour-schemes]]](C:/dev/project-library-global/anvil-docs/client/customisation/colour-schemes.md) (how palettes apply); [[[default:anvil-docs/client/customisation/using-css/roles]]](C:/dev/project-library-global/anvil-docs/client/customisation/using-css/roles.md) (styling by role); [[[default:shared-features/shared-f-010/decisions/adr-dark-mode]]](C:/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md) (light and dark mode).
+- **Topics:** screens.

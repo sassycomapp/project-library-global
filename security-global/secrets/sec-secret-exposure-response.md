@@ -1,7 +1,7 @@
 ---
 title: "sec-secret-exposure-response"
 doc-id: "mb-fca7e1e5"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Secret Exposure Response
 
@@ -59,3 +59,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (secret masking); [[[default:anvil-docs/other-concepts/error-reporting]]](C:/dev/project-library-global/anvil-docs/other-concepts/error-reporting.md) (errors must not carry secrets).
+- **Topics:** security.

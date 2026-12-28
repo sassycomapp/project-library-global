@@ -1,6 +1,6 @@
 ---
 title: "shared-f-045-scope"
-updated: "2026-12-19"
+updated: "2026-12-28"
 doc-id: "mb-a3f0ae55"
 ---
 # shared-f-045 — Scope
@@ -32,3 +32,10 @@ Lets a visitor speak to the webchat instead of typing, and hear the reply read a
 ## Depends on
 
 - f-004 settings; f-009 rate limits; f-014 demo mode; f-022 AI layer and usage; f-023 voices; f-044 webchat; f-048 enquiry handling; `mb-5-mgmt` f-079 gateway.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (decisions 21 and 50).
+- **Uses:** [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (settings); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (rate limits); [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) (demo mode); [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md) (AI layer and usage); [[[default:shared-features/shared-f-023/scope]]](C:/dev/project-library-global/shared-features/shared-f-023/scope.md) (voices); [[[default:shared-features/shared-f-044/scope]]](C:/dev/project-library-global/shared-features/shared-f-044/scope.md) (webchat); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (enquiry handling).
+- **Tested by:** [[[default:shared-features/shared-f-045/tests]]](C:/dev/project-library-global/shared-features/shared-f-045/tests.md).
+- **Topics:** AI and voice; messages.

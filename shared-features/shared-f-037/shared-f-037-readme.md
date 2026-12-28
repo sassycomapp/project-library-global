@@ -21,3 +21,9 @@ The feature's name, number and the products that use it are in [[[default:docs-p
 - US: California Business and Professions Code §§ 17600–17606 (Automatic Renewal Law, as amended by AB 2863, from 1 July 2025), `https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=17602`.
 - UK: Consumer Rights Act 2015, Part 2 and Schedule 2, `https://www.legislation.gov.uk/ukpga/2015/15/schedule/2`.
 - Canada: Ontario Consumer Protection Act, 2002, ss. 38–40, `https://www.ontario.ca/laws/statute/02c30`; the Consumer Protection Act, 2023 is not yet in force.
+
+## Links
+
+- **Governs:** [[[default:policy-global/pol-stripe-payments-and-tax]]](C:/dev/project-library-global/policy-global/pol-stripe-payments-and-tax.md) (R-13, the client is liable for its sales); [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (decisions 26, 34 and 35); [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (name, number and products).
+- **Uses:** [[[default:shared-features/shared-f-037/scope]]](C:/dev/project-library-global/shared-features/shared-f-037/scope.md) (the feature's rules); [[[default:shared-features/shared-f-037/specification]]](C:/dev/project-library-global/shared-features/shared-f-037/specification.md) (how the feature works).
+- **Topics:** personal data and law.

@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-83297e56"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Making PDFs](#quickstart-making-pdfs)
 
@@ -130,3 +130,8 @@ Read more about [Creating PDF Files](/docs/working-with-files/creating-pdf-files
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/other-concepts/creating-pdf-files/_index]]](C:/dev/project-library-global/anvil-docs/other-concepts/creating-pdf-files/_index.md) (creating PDFs); [[[default:anvil-docs/api/anvil.pdf]]](C:/dev/project-library-global/anvil-docs/api/anvil.pdf.md) (the module).
+- **Topics:** reports.

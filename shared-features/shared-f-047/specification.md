@@ -1,6 +1,6 @@
 ---
 title: "shared-f-047-specification"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-5a7c50f3"
 ---
 # shared-f-047 — Specification
@@ -68,3 +68,11 @@ Server-only: `send_sms`; the HTTP endpoint `/_/api/sms`; the task `check_sms_dev
 ## 6. Text and languages
 
 The connection steps and the notice in the five languages; replies in the customer's language (f-048).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts in five languages).
+- **Uses:** [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) (Vault entries); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (disconnect at client exit); [[[default:shared-features/shared-f-043/scope]]](C:/dev/project-library-global/shared-features/shared-f-043/scope.md) (segment count of drafts); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart.md) (the SMS webhook); [[[default:anvil-docs/external-resources/http-apis/making-http-requests/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/making-http-requests/quickstart.md) (calling SMSGate); [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (checking the phone); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md); [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md).
+- **Built from:** [[[default:shared-features/shared-f-047/scope]]](C:/dev/project-library-global/shared-features/shared-f-047/scope.md).
+- **Tested by:** [[[default:shared-features/shared-f-047/tests]]](C:/dev/project-library-global/shared-features/shared-f-047/tests.md).
+- **Topics:** messages; outside services; security.

@@ -1,7 +1,7 @@
 ---
 title: "presenting-a-login-form"
 doc-id: "mb-af04e943"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Presenting a Login Form](#presenting-a-login-form)
 
@@ -70,3 +70,9 @@ Selects which [Anvil cookie](/docs/server/sessions-and-cookies#cookies) is used 
 When this option is selected, a second login screen is added to the login process to collect a second factor of authentication. The second factor of authentication can be either a hardware token, such as a [YubiKey](https://www.yubico.com/) or other FIDO/FIDO2 device, or a code from an authenticator app. For more detail, please see our [two factor authentication documentation](/docs/users/two_factor_authentication).
 
 `Require 2-factor authentication` comes with two additional options. `Allow 2-factor reset by email` displays a link on the second factor login screen that allows the user to reset their second factor of authentication by sending a reset link to their email. `Remember 2-factor authentication state for` allows you to select how frequently a user has to provide their second factor of authentication; if it is `disabled`, the user will have to provide their second factor every time they log in.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (Mybizz sign-in rules).
+- **Uses:** [[[default:anvil-docs/users/_index]]](C:/dev/project-library-global/anvil-docs/users/_index.md) (the Users service); [[[default:anvil-docs/users/logging-in-using-code]]](C:/dev/project-library-global/anvil-docs/users/logging-in-using-code.md) (own sign-in forms).
+- **Topics:** access and roles; screens.

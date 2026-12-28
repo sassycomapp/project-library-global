@@ -1,6 +1,6 @@
 ---
 title: "shared-f-011-tests"
-updated: "2026-12-22"
+updated: "2026-12-28"
 doc-id: "mb-557da2c3"
 ---
 # shared-f-011 — Acceptance tests
@@ -24,3 +24,8 @@ Shared by every product that uses f-011. Rule numbers are those of `scope.md`; g
 | f-011-AT-13 | A test copy | Send a campaign to every contact and take a payment | Only team members receive email; the payment runs in the provider's test mode; the banner shows | 10 | BR |
 | f-011-AT-14 | A standard client on a shared server | Start the Enterprise plan, then end it with the subscription continuing | The instance moves onto its own server and back, keeping its address and data; the dedicated server and test copy are removed | 11 | DM |
 | f-011-AT-15 | The test-copy banner | Open it in each of the five languages | The banner is in that language | — | LG |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md); [[[default:shared-features/shared-f-011/specification]]](C:/dev/project-library-global/shared-features/shared-f-011/specification.md).
+- **Topics:** testing; hosting.

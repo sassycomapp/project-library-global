@@ -1,6 +1,6 @@
 ---
 title: "shared-f-012-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-8280517c"
 ---
 # shared-f-012 — Acceptance tests
@@ -24,3 +24,8 @@ Shared by every product that uses f-012. Rule numbers are those of `scope.md`; g
 | f-012-AT-13 | A scheduled task | Make it fail | One `task_failed` event with the task's name | 10 | IN |
 | f-012-AT-14 | Mgmt answering | Send a Help message | The request reaches Mgmt with the event push token and returns the reference within 10 seconds | 1, 9 | IN |
 | f-012-AT-15 | Mgmt not answering | Ask for domain records in the setup wizard | After at most 10 seconds the step shows that Mybizz could not be reached; nothing is added to `mgmt_outbox` | 9 | IN |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md); [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md).
+- **Topics:** testing; hosting; security.

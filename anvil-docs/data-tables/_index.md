@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-48142ac8"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Storing Data in Data Tables](#storing-data-in-data-tables)
 
@@ -96,3 +96,9 @@ Query your data tables directly with SQL.
 ## [CSV and Excel Import](#csv-and-excel-import)
 
 Import data from CSV or Excel files into your Data Tables using Data Files or the Uplink.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-strict-one-way-schema-dependency]]](C:/dev/project-library-global/adr-global/adr-strict-one-way-schema-dependency.md) (which app owns tables); [[[default:adr-global/adr-data-access-patterns]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) (how Mybizz reads data).
+- **Uses:** [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (using tables); [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (permissions); [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (transactions).
+- **Topics:** database.

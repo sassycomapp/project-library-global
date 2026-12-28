@@ -1,7 +1,7 @@
 ---
 title: "data-tables-in-code"
 doc-id: "mb-982d2d76"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Using Data Tables from Python](#using-data-tables-from-python)
 
@@ -501,3 +501,9 @@ You can also call `to_csv()` on [table views](data-security#views). This can be 
 janes_notes = app_tables.notes.client_readable(person=jane_smith)
 self.link_1.url = janes_notes.search().to_csv().url
 ```
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-data-access-patterns]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) (how Mybizz reads data).
+- **Uses:** [[[default:anvil-docs/data-tables/links-between-tables]]](C:/dev/project-library-global/anvil-docs/data-tables/links-between-tables.md) (linked rows); [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (transactions); [[[default:anvil-docs/api/anvil.tables.query]]](C:/dev/project-library-global/anvil-docs/api/anvil.tables.query.md) (query operators); [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (permissions).
+- **Topics:** database.

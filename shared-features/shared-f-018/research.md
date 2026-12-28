@@ -1,6 +1,6 @@
 ---
 title: "shared-f-018-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-a32b9b47"
 ---
 # Mybizz Email Provider Research
@@ -39,3 +39,7 @@ What the public documentation of Amazon SES and Cloudflare states about the poin
 
 1. An Anvil sign-in email, which names no tenant, is accepted from an identity assigned to a tenant.
 2. A message dead-lettered while an instance is down is delivered from the queue afterwards.
+
+## Links
+
+- **Topics:** outside services; messages.

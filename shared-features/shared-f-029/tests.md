@@ -1,6 +1,6 @@
 ---
 title: "shared-f-029-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-5767446d"
 ---
 # shared-f-029 — Acceptance tests
@@ -30,3 +30,8 @@ Shared by every product that uses f-029. Rule numbers are those of `scope.md`; g
 | f-029-AT-19 | Text over a hero image | Run the contrast check | AA passes | 8 | LG |
 | f-029-AT-20 | A Staff member | Call `upload_image`; call `delete_image` | Both are refused | 9 | SC |
 | f-029-AT-21 | A gallery of 10 images | Open one and move with the keyboard | The dialog opens; previous, next and close work by keyboard | 8 | LG |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-029/scope]]](C:/dev/project-library-global/shared-features/shared-f-029/scope.md); [[[default:shared-features/shared-f-029/specification]]](C:/dev/project-library-global/shared-features/shared-f-029/specification.md).
+- **Topics:** media; testing.

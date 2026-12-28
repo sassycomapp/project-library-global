@@ -1,7 +1,7 @@
 ---
 title: "gmail"
 doc-id: "mb-7b0c449d"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Gmail](#gmail)
 
@@ -63,3 +63,9 @@ anvil.google.mail.send(
    <p>Joseph
    """)
 ```
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md) (Amazon SES is the only email service).
+- **Uses:** [[[default:anvil-docs/integrations/google/_index]]](C:/dev/project-library-global/anvil-docs/integrations/google/_index.md) (Google service).
+- **Topics:** outside services; messages.

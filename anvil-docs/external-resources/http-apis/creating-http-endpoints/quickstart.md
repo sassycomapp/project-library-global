@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-484a2985"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Creating HTTP endpoints](#quickstart-creating-http-endpoints)
 
@@ -93,3 +93,9 @@ Read more about [HTTP APIs and requests in Anvil](/docs/http-apis).
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) (Mybizz endpoint rules).
+- **Uses:** [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/_index.md) (endpoints).
+- **Topics:** outside services.

@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-ba89881f"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Layouts](#layouts)
 
@@ -46,3 +46,9 @@ To edit the properties and events of your Layout, click on the three dots menu a
 Setting custom properties and events for Layouts is the same as setting them for custom components. See the [custom component documentation](/docs/client/customisation/custom-components) for more information about how to set up properties and events.
 
 You can access a Layout’s properties and events from the Form that is using the Layout by using `self.layout`. For example, if a Layout Form has a property called `app_bar_background_color`, then you can set its value from a Form that is using the Layout with `self.layout.app_bar_background_color = "#1bb0ee"`.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (page layout rules).
+- **Uses:** [[[default:anvil-docs/client/forms/layouts/html-layouts]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/html-layouts.md) (HTML layouts); [[[default:anvil-docs/client/forms/layouts/layouts-api]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/layouts-api.md) (layouts in code); [[[default:anvil-docs/client/forms/layouts/quickstart]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/quickstart.md) (first layout); [[[default:anvil-docs/components/material-3/layouts]]](C:/dev/project-library-global/anvil-docs/components/material-3/layouts.md) (Material 3 layouts).
+- **Topics:** screens.

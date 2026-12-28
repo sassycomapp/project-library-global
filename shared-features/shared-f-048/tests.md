@@ -1,6 +1,6 @@
 ---
 title: "shared-f-048-tests"
-updated: "2026-12-19"
+updated: "2026-12-28"
 doc-id: "mb-1cdafb55"
 ---
 # shared-f-048 — Acceptance tests
@@ -35,3 +35,8 @@ Shared by every product that uses f-048. Rule numbers are those of `scope.md`; g
 | f-048-AT-24 | A contact with messages | Erase the person (f-009) | Their messages and bursts deleted | 11 | SC |
 | f-048-AT-25 | Sample data, outside demo mode | Ask about services | No sample row in the draft | 12 | DM |
 | f-048-AT-26 | A message holding `<img onerror=…>` | Open it in the inbox | Shown as text | 5 | SC |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md); [[[default:shared-features/shared-f-048/specification]]](C:/dev/project-library-global/shared-features/shared-f-048/specification.md).
+- **Topics:** messages; testing.

@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-eeca3b9d"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [URL Routing](#url-routing)
 
@@ -46,3 +46,9 @@ The Routing app can also be cloned, allowing you to use it as an app of your own
 Alternatively, you can clone the Routing app directly from [its GitHub repository](https://github.com/anvil-works/routing). This will let you use the clone of Routing from your own apps as your dependency. After cloning the Routing app, in your other app, go into settings, then dependencies, and select the Routing app out of the dependencies dropdown. You will need to migrate your app to make use of layouts.
 
 You can find the full in-depth technical documentation for the Routing dependency [here](https://routing-docs.anvil.works/).
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-navigation-lambda-link-open-form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) (navigation pattern).
+- **Uses:** [[[default:anvil-docs/client/navigation/routing/quickstart]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/quickstart.md) (first routes); [[[default:anvil-docs/client/navigation/routing/router]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/router.md) (the router); [[[default:anvil-docs/client/navigation/routing/navigation]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/navigation.md) (routes and links).
+- **Topics:** screens.

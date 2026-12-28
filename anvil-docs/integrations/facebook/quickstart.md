@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-04c77d37"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Facebook Integration](#quickstart-facebook-integration)
 
@@ -68,3 +68,9 @@ You can add any of these login options to the multi-purpose login form presented
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/integrations/facebook/_index]]](C:/dev/project-library-global/anvil-docs/integrations/facebook/_index.md) (Facebook integration).
+- **Topics:** outside services; access and roles.

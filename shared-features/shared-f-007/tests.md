@@ -1,6 +1,6 @@
 ---
 title: "shared-f-007-tests"
-updated: "2026-12-22"
+updated: "2026-12-28"
 doc-id: "mb-68ed26f6"
 ---
 # shared-f-007 — Acceptance tests
@@ -27,3 +27,8 @@ Shared by every product that uses f-007. Rule numbers are those of `scope.md`; g
 | f-007-AT-16 | The Help form | Send a problem with "This stops my business" ticked | The ticket in Mgmt is marked business-stopping | 2, 8 | IN |
 | f-007-AT-17 | Mgmt unreachable | Reply to a ticket, then bring Mgmt back | The reply shows as waiting, then joins the thread once | 4 | IN |
 | f-007-AT-18 | A demo, two prospects with tickets, both as Owner | One opens the Help view | Only their own tickets show | 6, 10 | DM |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md); [[[default:shared-features/shared-f-007/specification]]](C:/dev/project-library-global/shared-features/shared-f-007/specification.md).
+- **Topics:** testing; messages.

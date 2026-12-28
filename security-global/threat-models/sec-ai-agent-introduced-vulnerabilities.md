@@ -1,7 +1,7 @@
 ---
 title: "sec-ai-agent-introduced-vulnerabilities"
 doc-id: "mb-62aa13db"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Threat Model — AI-Agent-Introduced Vulnerabilities
 
@@ -46,3 +46,8 @@ None. This document's requirement applies to every other document in this librar
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md) (a documented pattern); [[[default:security-global/threat-models/sec-payment-manipulation]]](C:/dev/project-library-global/security-global/threat-models/sec-payment-manipulation.md) (a documented pattern); [[[default:security-global/testing/sec-testing-independent-review]]](C:/dev/project-library-global/security-global/testing/sec-testing-independent-review.md) (separate review).
+- **Topics:** security.

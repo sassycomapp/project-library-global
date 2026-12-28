@@ -1,7 +1,7 @@
 ---
 title: "maps"
 doc-id: "mb-f177e28a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Google Maps](#google-maps)
 
@@ -345,3 +345,9 @@ GoogleMap.compute_area([
 To use Google Maps in production with a [custom domain](/docs/deployment/choosing-urls#using-your-own-domain-name), you should [obtain an API key for your app](https://developers.google.com/maps/documentation/javascript/get-api-key).
 
 To add this API key to your app, add the [Google API Service](/docs/integrations/google), then expand the ‘Maps API Key’ section.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (which components forms use).
+- **Uses:** [[[default:anvil-docs/api/anvil.googlemap]]](C:/dev/project-library-global/anvil-docs/api/anvil.googlemap.md) (the map API); [[[default:anvil-docs/components/standard-components/_index]]](C:/dev/project-library-global/anvil-docs/components/standard-components/_index.md) (the library).
+- **Topics:** screens; outside services.

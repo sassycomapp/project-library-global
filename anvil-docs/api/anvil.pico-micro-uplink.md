@@ -1,7 +1,7 @@
 ---
 title: "anvil.pico-micro-uplink"
 doc-id: "mb-bd1a53ea"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 ## `anvil.pico [micro-uplink]` Module
 
@@ -44,3 +44,8 @@ The key is a unique string and should be kept private. You can generate a new ke
 -   `on_every_connect` - If you pass an async task as the on_first_connect keyword parameter, it will be called after the uplink connection is established or reconnected.
 
 -   `no_led` - If set to True, the Uplink will not display connection status on the on-board LED.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/api/anvil.server-uplink]]](C:/dev/project-library-global/anvil-docs/api/anvil.server-uplink.md) (the Uplink module).
+- **Topics:** outside services.

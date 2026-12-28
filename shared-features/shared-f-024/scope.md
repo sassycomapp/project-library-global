@@ -1,6 +1,6 @@
 ---
 title: "shared-f-024-scope"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-f220b711"
 ---
 # shared-f-024 — Scope
@@ -47,3 +47,9 @@ Customers rate and review the business after a visit, a class or a purchase; the
 ## Depends on
 
 - f-004 config; f-005 alerts; f-009 personal data and rate limits; f-015 sample rows; f-016 contacts; f-018 email; f-021 business events; f-025 customer portal; f-027 public website.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (the on-off setting); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (alerts); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (personal data and rate limits); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample rows); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (the request email); [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md) (business events); [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md) (the customer portal); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md) (the public website).
+- **Tested by:** [[[default:shared-features/shared-f-024/tests]]](C:/dev/project-library-global/shared-features/shared-f-024/tests.md).
+- **Topics:** website pages; marketing; personal data and law.

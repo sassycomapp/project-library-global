@@ -1,6 +1,6 @@
 ---
 title: "shared-f-010-tests"
-updated: "2026-12-17"
+updated: "2026-12-28"
 doc-id: "mb-a3a7b844"
 ---
 # shared-f-010 — Acceptance tests
@@ -22,3 +22,8 @@ Shared by every product that uses f-010. Rule numbers are those of `scope.md`; g
 | f-010-AT-11 | Every layout | Search the app's CSS | No stylesheet of the application's own sets a design value | 9 | BR |
 | f-010-AT-12 | A browser that last showed Desert Rose | Reload | Desert Rose shows at once, with no flash of another palette | 3 | LG |
 | f-010-AT-13 | The selector | Open it in each of the five languages | Every palette name, fit and label is in that language | — | LG |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md); [[[default:shared-features/shared-f-010/specification]]](C:/dev/project-library-global/shared-features/shared-f-010/specification.md).
+- **Topics:** testing; screens.

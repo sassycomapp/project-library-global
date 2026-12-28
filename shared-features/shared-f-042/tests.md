@@ -1,6 +1,6 @@
 ---
 title: "shared-f-042-tests"
-updated: "2026-12-20"
+updated: "2026-12-28"
 doc-id: "mb-37359201"
 ---
 # shared-f-042 — Acceptance tests
@@ -34,3 +34,8 @@ Shared by every product that uses f-042. Rule numbers are those of `scope.md`; g
 | f-042-AT-23 | The only shipment of a paid order, delivered | Mark lost, refund | The lines and the delivery charge refunded with a Credit Note | 3 | DM |
 | f-042-AT-24 | A shipment `preparing` | Mark lost | `invalid_transition` | 3 | BR |
 | f-042-AT-25 | A Staff member | Mark lost | Refused | 10 | SC |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-042/scope]]](C:/dev/project-library-global/shared-features/shared-f-042/scope.md); [[[default:shared-features/shared-f-042/specification]]](C:/dev/project-library-global/shared-features/shared-f-042/specification.md).
+- **Topics:** outside services; testing.

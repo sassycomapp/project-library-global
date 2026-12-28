@@ -1,7 +1,7 @@
 ---
 title: "server_funcs"
 doc-id: "mb-4ef7a8aa"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 Server Calls
 ============
@@ -214,3 +214,7 @@ row.delete:
         changing the cap to signal this has been deleted might be a useful flag when a server call is made on a deleted row.
         however - since a table could delete all it's rows and there could still be live rows in python we can't rely on flags.        
 
+## Links
+
+- **Uses:** [[[default:anvil-docs/api/anvil.tables]]](C:/dev/project-library-global/anvil-docs/api/anvil.tables.md) (the public module).
+- **Topics:** database.

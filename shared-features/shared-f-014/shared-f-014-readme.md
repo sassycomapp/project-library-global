@@ -11,3 +11,9 @@ The feature's name, number, parts and the products that use each part are in [[[
 
 - [[[default:shared-features/shared-f-014/decisions/adr-no-free-trial]]](C:/dev/project-library-global/shared-features/shared-f-014/decisions/adr-no-free-trial.md): no free trial; prospects use the demo apps.
 - Decision 28 of [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md): no try app.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-014/decisions/adr-no-free-trial]]](C:/dev/project-library-global/shared-features/shared-f-014/decisions/adr-no-free-trial.md) (prospects use the demo apps).
+- **Uses:** [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) (the feature's rules); [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) (how the feature works).
+- **Topics:** marketing; documents.

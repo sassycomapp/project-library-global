@@ -1,7 +1,7 @@
 ---
 title: "spec-testing-methodology-standards"
 doc-id: "mb-0ab4d14d"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Testing Methodology
 
@@ -103,3 +103,8 @@ def get_contacts():
 ```
 
 This procedure runs at Steps 35, 38 and 42A and is a gate condition at `build-verified`.
+
+## Links
+
+- **Uses:** [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (the rules); [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) (the tests); [[[default:anvil-docs/external-resources/uplink/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/quickstart.md) (integration tests through the Uplink).
+- **Topics:** testing.

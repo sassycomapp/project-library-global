@@ -1,7 +1,7 @@
 ---
 title: "look-and-feel"
 doc-id: "mb-f22a2ccd"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Changing the Look and Feel of the Editor](#changing-the-look-and-feel-of-the-editor)
 
@@ -54,3 +54,8 @@ This setting enables or disables [the ESLint linter](https://eslint.org/) when e
 ## [Key Bindings](#key-bindings)
 
 The Key Bindings dropdown lets you change Anvil’s default key bindings to Vim or Emacs key bindings.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/editor/_index]]](C:/dev/project-library-global/anvil-docs/editor/_index.md) (the editor).
+- **Topics:** screens.

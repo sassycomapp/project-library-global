@@ -1,7 +1,7 @@
 ---
 title: "communicating-back"
 doc-id: "mb-32461f55"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Communicating with Background Tasks](#communicating-with-background-tasks)
 
@@ -110,3 +110,9 @@ The data in `anvil.server.task_state` is specific to the task - that is, a backg
 When a background task is defined on the [Uplink](/docs/uplink), it will execute in its own thread on the Uplink, just like a server call, and `anvil.server.task_state` will be a thread-local variable.
 
 If an Uplink is disconnected from Anvil, we lose track of any background tasks running on that uplink. The termination status for those tasks will be `"missing"` or `"failed"`.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-real-time-and-background-tasks]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) (polling for progress).
+- **Uses:** [[[default:anvil-docs/server/background-tasks/defining-and-running]]](C:/dev/project-library-global/anvil-docs/server/background-tasks/defining-and-running.md) (defining tasks).
+- **Topics:** screens.

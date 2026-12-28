@@ -43,3 +43,8 @@ Every one of the 132 tables is applied by at least one application.
 - `mb-3-cs-app1` holds tables built to the earlier schema. Its `schema-migration-log.md` records the change (row of 2026-12-11), applied with the financial realignment when the Mybizz-CS build resumes. App 1 holds development data only.
 - `mb-1-fda-app1` holds only the `files` and `users` tables; PDLF builds its schema from the `{folder}-schema.md` of each feature the register gives `mb-1-fda`.
 - No application is live, so no client data is affected.
+
+## Links
+
+- **Uses:** [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (the single home of tables); [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (which features each product uses); [[[default:shared-features/shared-f-022/shared-f-022-schema]]](C:/dev/project-library-global/shared-features/shared-f-022/shared-f-022-schema.md) (AI tables).
+- **Topics:** database.

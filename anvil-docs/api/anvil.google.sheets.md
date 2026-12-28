@@ -1,7 +1,7 @@
 ---
 title: "anvil.google.sheets"
 doc-id: "mb-3bc9df63"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.google.sheets` Module
 
@@ -142,3 +142,8 @@ The rows in this worksheet (excluding the header)
 **title** - *string*
 
 The title of this worksheet
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/api/anvil.google.auth]]](C:/dev/project-library-global/anvil-docs/api/anvil.google.auth.md) (Google sign-in it needs).
+- **Topics:** outside services.

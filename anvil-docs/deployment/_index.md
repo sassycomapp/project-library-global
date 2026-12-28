@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-05d5c89b"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Deploying your App](#deploying-your-app)
 
@@ -34,3 +34,9 @@ See [Anvil Enterprise](/docs/overview/enterprise) for more information.
 ## [Hosting Location](#hosting-location)
 
 Anvil’s infrastructure currently lives in London (AWS eu-west-2).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (how Mybizz releases); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (client instances are self-hosted).
+- **Uses:** [[[default:anvil-docs/deployment/quickstart]]](C:/dev/project-library-global/anvil-docs/deployment/quickstart.md) (publishing); [[[default:anvil-docs/deployment/environments/_index]]](C:/dev/project-library-global/anvil-docs/deployment/environments/_index.md) (environments); [[[default:anvil-docs/deployment/dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/dependencies.md) (dependencies); [[[default:anvil-docs/deployment/hosting-options]]](C:/dev/project-library-global/anvil-docs/deployment/hosting-options.md) (hosting).
+- **Topics:** hosting.

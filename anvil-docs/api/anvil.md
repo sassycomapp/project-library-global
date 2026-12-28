@@ -1,7 +1,7 @@
 ---
 title: "anvil"
 doc-id: "mb-433a235d"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil` Module
 
@@ -4502,3 +4502,9 @@ Sets the hash of the currently open URL. If val is a string, it is added to the 
 Information about the current app, as an instance of [anvil.AppInfo](#AppInfo)
 
 ---
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (which components forms use); [[[default:adr-global/adr-htmltemplate-use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) (HTMLTemplate is banned).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/components/material-3/_index]]](C:/dev/project-library-global/anvil-docs/components/material-3/_index.md) (Mybizz's components); [[[default:anvil-docs/client/forms/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/_index.md) (forms).
+- **Topics:** screens.

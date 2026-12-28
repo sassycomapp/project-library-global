@@ -1,7 +1,7 @@
 ---
 title: "spec-translation"
 doc-id: "mb-9bdef25d"
-updated: "2026-12-25"
+updated: "2026-12-28"
 ---
 # Translation
 
@@ -120,3 +120,8 @@ Add its phrase file, its `formats.py` and `glossary.py` entries and its plural r
 |---|---|
 | [[[default:specifications-global/spec-integration\|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md) | Gateway locale |
 | f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)) | Sign-in and two-factor rules the custom sign-in screens follow |
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) (the app language and help videos); [[[default:specifications-global/spec-integration]]](C:/dev/project-library-global/specifications-global/spec-integration.md) (email services); [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (sign-in screens and emails).
+- **Topics:** languages.

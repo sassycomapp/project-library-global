@@ -1,7 +1,7 @@
 ---
 title: "sec-data-exfiltration-bulk-export"
 doc-id: "mb-3f1e54d4"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Threat Model — Data Exfiltration via Bulk Export Abuse
 
@@ -40,3 +40,9 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles allowed to export).
+- **Uses:** [[[default:anvil-docs/data-tables/csv-and-excel]]](C:/dev/project-library-global/anvil-docs/data-tables/csv-and-excel.md) (exports from tables).
+- **Topics:** security; personal data and law.

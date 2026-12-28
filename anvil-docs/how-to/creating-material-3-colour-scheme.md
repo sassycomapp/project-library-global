@@ -1,7 +1,7 @@
 ---
 title: "creating-material-3-colour-scheme"
 doc-id: "mb-60e255fe"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Creating a custom Material Design 3 colour scheme](#creating-a-custom-material-design-3-colour-scheme)
 
@@ -78,3 +78,9 @@ The overlay colours that you will need to complete the colour scheme in your Anv
     -   **Light Overlay 2**: On Secondary Container at 12% opacity
     -   **Dark Overlay 1**: On Secondary Container at 8% opacity
     -   **Dark Overlay 2**: On Secondary Container at 12% opacity
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (theme owns the colours).
+- **Uses:** [[[default:anvil-docs/client/customisation/colour-schemes]]](C:/dev/project-library-global/anvil-docs/client/customisation/colour-schemes.md) (colour schemes); [[[default:anvil-docs/components/material-3/_index]]](C:/dev/project-library-global/anvil-docs/components/material-3/_index.md) (the theme).
+- **Topics:** screens.

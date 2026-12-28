@@ -1,7 +1,7 @@
 ---
 title: "spec-accounting-implementation"
 doc-id: "mb-2f8dfea3"
-updated: "2026-12-25"
+updated: "2026-12-28"
 ---
 # Accounting Implementation (Specification)
 
@@ -284,3 +284,9 @@ The accounting layer is built in App 1 and released through App 2 in four phases
 2. **Services.** The exchange-rate service (section 4, including the `PL` previous-working-day rule, cross-rate triangulation and the daily storefront price recalculation), the tax service (section 5), the invoice, Credit Note, document and refund services (section 6), and the payment service and webhook handlers (sections 7 and 8).
 3. **Screens and exports.** The onboarding and Settings controls (section 10), the offline-payment and `awaiting_conversion` settlement forms, cancellation dialogs, invoice and Credit Note viewers, and the exports and reports (section 11).
 4. **Verification and release.** The conformance tests of section 12, covering every rate-source date boundary (`GB`, `CA`, `EU`, `PL`, `US`), cross-rate precision, zero-decimal currency scaling, tax-inclusive checkout parity, balance-transaction settlement parity, partial refunds and Credit Notes. Then an independent security and schema-isolation review (role checks, object-access checks, no link from common to trade tables, no gateway other than Stripe, no custom tax tables). Then the App 2 release, the App 3 update and deployment to App 4 instances.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/statutory-justification-register]]](C:/dev/project-library-global/docs-platform/statutory-justification-register.md) (the ten financial decisions); [[[default:adr-global/adr-strict-one-way-schema-dependency]]](C:/dev/project-library-global/adr-global/adr-strict-one-way-schema-dependency.md) (one-way table links); [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md) (money and repeat events); [[[default:adr-global/adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes]]](C:/dev/project-library-global/adr-global/adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md) (invoice rules).
+- **Uses:** [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (Stripe values); [[[default:shared-features/shared-f-035/specification]]](C:/dev/project-library-global/shared-features/shared-f-035/specification.md) (accounts and exports); [[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) (Mybizz's own billing); [[[default:shared-features/shared-f-034/specification]]](C:/dev/project-library-global/shared-features/shared-f-034/specification.md) (exchange rates); [[[default:shared-features/shared-f-032/specification]]](C:/dev/project-library-global/shared-features/shared-f-032/specification.md) (invoices and payments); [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (numbering and writes in one transaction); [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (rate fetching).
+- **Topics:** payments; database.

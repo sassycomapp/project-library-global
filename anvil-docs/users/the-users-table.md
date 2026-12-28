@@ -1,7 +1,7 @@
 ---
 title: "the-users-table"
 doc-id: "mb-a0c85271"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [The Users Table](#the-users-table)
 
@@ -33,3 +33,9 @@ Add columns to your Users table to store extra information about a user. It’s 
 When a user signs up for your app with any of the built-in sign-up functions (e.g. `signup_with_email()`), their email is lowercased before being stored in the Users table. When a user logs in, the Users table is searched for the exact email address entered and its lowercase equivalent. For example, if a user logins in with `Customer@example.com`, this will match both `Customer@example.com` and `customer@example.com`.
 
 If you are manually entering log-in information into a Users table, you should lowercase the login emails. This way, all logins will be case-insensitive.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the role column and account rules).
+- **Uses:** [[[default:anvil-docs/users/_index]]](C:/dev/project-library-global/anvil-docs/users/_index.md) (the Users service); [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (table access).
+- **Topics:** access and roles; database.

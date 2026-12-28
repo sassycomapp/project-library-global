@@ -1,7 +1,7 @@
 ---
 title: "plot"
 doc-id: "mb-24d21ce7"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Making plots in Anvil](#making-plots-in-anvil)
 
@@ -208,3 +208,9 @@ def get_data():
 
   return x, y
 ```
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (theme colours).
+- **Uses:** [[[default:anvil-docs/components/standard-components/plots]]](C:/dev/project-library-global/anvil-docs/components/standard-components/plots.md) (the Plot component); [[[default:anvil-docs/how-to/plotly-express]]](C:/dev/project-library-global/anvil-docs/how-to/plotly-express.md) (Plotly Express).
+- **Topics:** reports; screens.

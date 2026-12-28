@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-cc46205e"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Server Code](#quickstart-server-code)
 
@@ -84,3 +84,9 @@ Read more about [server-side code in Anvil](/docs/server).
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (server function pattern).
+- **Uses:** [[[default:anvil-docs/server/server-modules/_index]]](C:/dev/project-library-global/anvil-docs/server/server-modules/_index.md) (server modules).
+- **Topics:** screens.

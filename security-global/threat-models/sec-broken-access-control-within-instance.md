@@ -1,7 +1,7 @@
 ---
 title: "sec-broken-access-control-within-instance"
 doc-id: "mb-c5a79f1e"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Threat Model — Broken Access Control Within a Client Instance
 
@@ -62,3 +62,9 @@ Owner, Manager and Admin roles' broader access, per the RBAC table, is by design
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (role checks).
+- **Uses:** [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (tables closed to client code); [[[default:anvil-docs/users/the-users-table]]](C:/dev/project-library-global/anvil-docs/users/the-users-table.md) (the signed-in user's role); [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (isolation between clients).
+- **Topics:** security; access and roles.

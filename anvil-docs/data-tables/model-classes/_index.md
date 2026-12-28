@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-569f9539"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Model Classes](#model-classes)
 
@@ -34,3 +34,9 @@ This documentation will explain how to do each of these things.
 3.  [Client-writable models](model-classes/client-writable): Skip the server functions and allow UI code to operate on model classes directly
 
 4.  [Best practices](model-classes/patterns): Tips on using model classes to create robust and secure apps
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-data-access-patterns]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) (how Mybizz reads data).
+- **Uses:** [[[default:anvil-docs/data-tables/model-classes/creating]]](C:/dev/project-library-global/anvil-docs/data-tables/model-classes/creating.md) (creating them); [[[default:anvil-docs/data-tables/model-classes/validation]]](C:/dev/project-library-global/anvil-docs/data-tables/model-classes/validation.md) (checks); [[[default:anvil-docs/data-tables/model-classes/client-writable]]](C:/dev/project-library-global/anvil-docs/data-tables/model-classes/client-writable.md) (client writes); [[[default:anvil-docs/data-tables/model-classes/patterns]]](C:/dev/project-library-global/anvil-docs/data-tables/model-classes/patterns.md) (best practice).
+- **Topics:** database.

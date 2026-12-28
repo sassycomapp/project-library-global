@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-third-party-integration"
 doc-id: "mb-f6f30b31"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Requirement — New Third-Party Integration
 
@@ -46,3 +46,9 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md) (webhook idempotency); [[[default:security-global/principles/sec-review-before-trust]]](C:/dev/project-library-global/security-global/principles/sec-review-before-trust.md) (review first).
+- **Uses:** [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (where credentials are held); [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) (webhook requirements); [[[default:security-global/cloud/sec-regulatory-compliance-cloud-processors]]](C:/dev/project-library-global/security-global/cloud/sec-regulatory-compliance-cloud-processors.md) (processor listing); [[[default:security-global/infrastructure/sec-dependency-skill-supply-chain]]](C:/dev/project-library-global/security-global/infrastructure/sec-dependency-skill-supply-chain.md) (checking the dependency); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/security-cross-site]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/security-cross-site.md) (endpoint safety).
+- **Topics:** security; outside services.

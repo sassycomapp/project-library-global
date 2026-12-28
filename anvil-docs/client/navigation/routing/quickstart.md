@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-0ddfe2b4"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Get started with routing quickly](#get-started-with-routing-quickly)
 
@@ -111,3 +111,9 @@ This series of steps reasults in the creation of a basic app with routing enable
 -   The app has **two pages**, one for each defined Route, which can be navigated to through two **NavLink objects**.
 
 From here, you can start adding more Routes and more pages linked together through [navigation](/docs/client/navigation/routing/navigation), configuring your Routes using [parameters](/docs/client/navigation/routing/parameters) and implementing [caching and data loading](/docs/client/navigation/routing/caching) to fluidify usage of your app, along with implementing [several other features](https://routing-docs.anvil.works/).
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-navigation-lambda-link-open-form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) (navigation pattern).
+- **Uses:** [[[default:anvil-docs/client/navigation/routing/_index]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/_index.md) (routing); [[[default:anvil-docs/client/navigation/routing/navigation]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/navigation.md) (routes and links).
+- **Topics:** screens.

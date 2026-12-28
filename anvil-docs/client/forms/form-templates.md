@@ -1,7 +1,7 @@
 ---
 title: "form-templates"
 doc-id: "mb-3b191f7f"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Form Templates](#form-templates)
 
@@ -68,3 +68,9 @@ While Legacy HTMLTemplate Forms continue to work in existing apps, [HTML Forms](
 Some older apps and built-in themes use Legacy HTMLTemplate Forms. These Forms inherit from `HtmlTemplate` and have an `html` property that points to an HTML file in Assets, such as `standard-page.html` or a Custom HTML file.
 
 Legacy HTMLTemplate Forms are different from HTML Forms. An HTML Form inherits from HtmlComponent because its top-level template element is ordinary HTML, which can contain both HTML elements and Anvil components. A Legacy HTMLTemplate Form uses an `HtmlTemplate` container whose HTML is defined separately.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-htmltemplate-use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) (HTMLTemplate is banned).
+- **Uses:** [[[default:anvil-docs/client/forms/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/_index.md) (forms); [[[default:anvil-docs/client/forms/layouts/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/_index.md) (layouts); [[[default:anvil-docs/components/standard-components/data-grids]]](C:/dev/project-library-global/anvil-docs/components/standard-components/data-grids.md) (Data Grid rows).
+- **Topics:** screens.

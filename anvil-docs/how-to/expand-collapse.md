@@ -1,7 +1,7 @@
 ---
 title: "expand-collapse"
 doc-id: "mb-e8c676eb"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Expand and collapse sections using components](#expand-and-collapse-sections-using-components)
 
@@ -14,3 +14,8 @@ You can use this technique to make the contents of a Data Grid cell expandable/c
 Click here to clone the example app in the Anvil designer:
 
 [Open in Anvil](https://anvil.works/build?l=clone-link#clone:2TSJEOQK7TS6IRWP%3dYUA3R6GLI3Q3VKAKDIX7QAGR)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/adding-ui-elements/containers]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/containers.md) (containers).
+- **Topics:** screens.

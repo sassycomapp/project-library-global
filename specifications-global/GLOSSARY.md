@@ -1,6 +1,6 @@
 ---
 title: "GLOSSARY"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-eadd0899"
 ---
 # Mybizz — Common Glossary
@@ -510,3 +510,8 @@ _Avoid_: churn alert, red flag.
 ---
 
 *End of `GLOSSARY`*
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md) (naming of common terms).
+- **Topics:** documents; business.

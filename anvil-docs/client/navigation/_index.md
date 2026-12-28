@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-d425ff4a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Navigation](#navigation)
 
@@ -70,3 +70,9 @@ Tutorial: Using Layouts to Create a Multi-Page App
 Because Anvil apps are Single-Page Apps, updates to the webpage are not reflected in the URL. If we want the URL to reflect the state of the page, we can use **URL routing**. The best way to implement URL routing in an Anvil app is to use Anvil’s Routing dependency.
 
 Routing is an advanced feature and isn’t needed for most apps. However, if you want the URL to change with your app’s page contents, [this section](/docs/client/navigation/routing) of the documentation will walk you through most of the dependency’s features.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-navigation-lambda-link-open-form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) (navigation pattern).
+- **Uses:** [[[default:anvil-docs/client/navigation/routing/_index]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/_index.md) (URL routing); [[[default:anvil-docs/client/forms/layouts/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/_index.md) (layouts).
+- **Topics:** screens.

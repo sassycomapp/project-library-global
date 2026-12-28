@@ -1,7 +1,7 @@
 ---
 title: "tls-certificates"
 doc-id: "mb-4f9865b5"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [TLS Certificates](#tls-certificates)
 
@@ -20,3 +20,8 @@ If you can’t get certificates easily and you’re deploying in [Kubernetes](..
 Configure your HTTPS terminator to accept connections to each of your chosen domains, and forward them to the Anvil load balancer service. Anvil will expect your HTTPS terminator to populate the `X-Real-IP` and `X-Forwarded-For` headers.
 
 The exact details of this setup will depend on your deployment environment, so please contact the Anvil team if you’d like to use this option.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/prerequisites/_index]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/prerequisites/_index.md) (prerequisites); [[[default:anvil-docs/deployment/custom-domains]]](C:/dev/project-library-global/anvil-docs/deployment/custom-domains.md) (domains).
+- **Topics:** hosting; security.

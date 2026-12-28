@@ -1,7 +1,7 @@
 ---
 title: "linking-google-and-anvil"
 doc-id: "mb-4f11d1c0"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Connecting Google to Anvil](#connecting-google-to-anvil)
 
@@ -74,3 +74,8 @@ Anvil has a built-in Python API for [accessing your users’ Google Drive files]
 ### Access Google REST APIs
 
 You can [access any of Google’s REST APIs](/docs/integrations/google/google-rest-apis) from client or server code using Anvil’s `anvil.http.request` function.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/google/_index]]](C:/dev/project-library-global/anvil-docs/integrations/google/_index.md) (Google service); [[[default:anvil-docs/integrations/google/authenticating-users]]](C:/dev/project-library-global/anvil-docs/integrations/google/authenticating-users.md) (sign-in).
+- **Topics:** outside services.

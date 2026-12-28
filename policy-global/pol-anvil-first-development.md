@@ -1,7 +1,7 @@
 ---
 title: "pol-anvil-first-development"
 doc-id: "mb-29e3e340"
-updated: "2026-10-23"
+updated: "2026-12-28"
 ---
 # Policy — Anvil-First Development
 
@@ -82,3 +82,8 @@ argued once, here, rather than re-litigated on every finding.
 
 Every project this operation builds on Anvil.works. Applies from the first line of code.
 
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (platform mechanics); [[[default:specifications-global/spec-testing-methodology-standards]]](C:/dev/project-library-global/specifications-global/spec-testing-methodology-standards.md) (testing sequence).
+- **Uses:** [[[default:anvil-docs/workflows/version-control/git/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/_index.md) (version control); [[[default:anvil-docs/workflows/version-control/git/direct-checkout]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/direct-checkout.md) (working with the app's repository); [[[default:anvil-docs/client/forms/layouts/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/_index.md) (the Designer's forms and layouts).
+- **Topics:** PDLF; hosting; testing.

@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-e02c6d27"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Prerequisites](#prerequisites)
 
@@ -41,3 +41,8 @@ Anvil includes native integrations for a number of external services. Each of th
 -   [Google SSO](prerequisites/google)
 -   [Microsoft SSO](prerequisites/microsoft)
 -   [GitHub SSO](prerequisites/github)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/prerequisites/tls-certificates]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/prerequisites/tls-certificates.md) (certificates); [[[default:anvil-docs/enterprise/deployment/prerequisites/github]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/prerequisites/github.md) (GitHub sign-in); [[[default:anvil-docs/enterprise/deployment/prerequisites/google]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/prerequisites/google.md) (Google sign-in); [[[default:anvil-docs/enterprise/deployment/prerequisites/microsoft]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/prerequisites/microsoft.md) (Microsoft sign-in).
+- **Topics:** hosting.

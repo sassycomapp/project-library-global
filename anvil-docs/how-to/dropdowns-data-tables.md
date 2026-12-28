@@ -1,7 +1,7 @@
 ---
 title: "dropdowns-data-tables"
 doc-id: "mb-a6c5df3a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Connecting a DropDown component to a Data Table](#connecting-a-dropdown-component-to-a-data-table)
 
@@ -90,3 +90,9 @@ Run the app again to test it out! It should work the same as before, but now use
 Note: This guide includes screenshots of the **Classic Editor**. Since we created this guide, we've released the [new Anvil Editor](https://anvil.works/blog/announcing-new-editor), which is more powerful and easier to use.
 
 All the code in this guide will work, but the Anvil Editor will look a little different to the screenshots you see here!
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-data-access-patterns]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) (server-only access).
+- **Uses:** [[[default:anvil-docs/components/standard-components/basic]]](C:/dev/project-library-global/anvil-docs/components/standard-components/basic.md) (the DropDown); [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (reading rows).
+- **Topics:** screens; database.

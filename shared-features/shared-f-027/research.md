@@ -1,6 +1,6 @@
 ---
 title: "shared-f-027-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-10c60ba6"
 ---
 # Mybizz Website Provider Research
@@ -25,3 +25,7 @@ What the public documentation of Cloudflare and Google Maps states about the poi
 
 1. The cookies an instance's public page sets before any choice.
 2. A pasted Google Maps frame shows its map after consent.
+
+## Links
+
+- **Topics:** website pages; outside services.

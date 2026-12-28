@@ -1,7 +1,7 @@
 ---
 title: "microsoft"
 doc-id: "mb-aab31428"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Microsoft SSO](#microsoft-sso)
 
@@ -17,3 +17,9 @@ If you want to use a Microsoft login for the Anvil Editor, you will need to enab
 It’s possible to create separate Azure applications for SSO in the Anvil Editor vs logging into your apps, or you can use the same credentials for both. It is usually better to create separate applications for each purpose, as this improves security isolation.
 
 Note down the Application IDs, Application Secrets and Tenant IDs (if needed), you’ll need these later.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/prerequisites/_index]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/prerequisites/_index.md) (prerequisites).
+- **Topics:** hosting; access and roles.

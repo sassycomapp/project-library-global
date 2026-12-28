@@ -1,7 +1,7 @@
 ---
 title: "components"
 doc-id: "mb-2c802285"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Material 3 Components](#material-3-components)
 
@@ -592,3 +592,9 @@ Like LinearProgressIndicators, CircularProgressIndicators are used to show the l
 m3_circularprogressindicator_indeterminate = m3.CircularProgressIndicator(type="indeterminate")
 m3_circularprogressindicator_determinate = m3.CircularProgressIndicator(type="determinate", progress="40")
 ```
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (which components forms use).
+- **Uses:** [[[default:anvil-docs/components/material-3/_index]]](C:/dev/project-library-global/anvil-docs/components/material-3/_index.md) (the theme); [[[default:anvil-docs/client/events/_index]]](C:/dev/project-library-global/anvil-docs/client/events/_index.md) (events); [[[default:anvil-docs/client/customisation/using-css/roles]]](C:/dev/project-library-global/anvil-docs/client/customisation/using-css/roles.md) (component roles).
+- **Topics:** screens.

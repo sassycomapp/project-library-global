@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-0eda6d96"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Anvil Enterprise](#anvil-enterprise)
 
@@ -39,3 +39,9 @@ We recommend different deployment options depending on your use-case and the typ
 > **“I’m not sure”**
 
 **No problem!** [Get in touch](mailto:sales@anvil.works) and we’ll be glad to discuss the options with you.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (Mybizz's hosting).
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/_index]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/_index.md) (deployment options); [[[default:anvil-docs/deployment/hosting-options]]](C:/dev/project-library-global/anvil-docs/deployment/hosting-options.md) (hosting choices).
+- **Topics:** hosting.

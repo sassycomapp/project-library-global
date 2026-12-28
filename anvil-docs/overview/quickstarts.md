@@ -1,7 +1,7 @@
 ---
 title: "quickstarts"
 doc-id: "mb-020a4c49"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstarts](#quickstarts)
 
@@ -206,3 +206,8 @@ Take payments in your app using Stripe.
 ](/docs/integrations/x/quickstart)
 
 Use Anvil apps as extensions in your Tableau dashboard
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/quickstart]]](C:/dev/project-library-global/anvil-docs/client/quickstart.md) (interfaces); [[[default:anvil-docs/data-tables/quickstart]]](C:/dev/project-library-global/anvil-docs/data-tables/quickstart.md) (databases); [[[default:anvil-docs/server/server-modules/quickstart]]](C:/dev/project-library-global/anvil-docs/server/server-modules/quickstart.md) (server code).
+- **Topics:** documents.

@@ -1,6 +1,6 @@
 ---
 title: "ts-method"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-2fad9223"
 ---
 # Test Suite — Method
@@ -241,3 +241,9 @@ python3 ts_scan.py APP1_FOLDER --compare APP2_FOLDER --tag TAG --junit OUT.xml
 - **A client connection for access tests,** because a server connection passes every access check and proves nothing.
 - **Saved evidence,** because an agent can report a pass that never happened, and because that evidence, kept over time, is what a SOC 2 Type II audit and a customer's questionnaire ask for.
 - **One catalogue,** because a test used at many steps must be the same test everywhere.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (platform mechanics); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (where tests run).
+- **Uses:** [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) (the tests); [[[default:test-suite/ts-conformance-checks]]](C:/dev/project-library-global/test-suite/ts-conformance-checks.md) (rules and their tests); [[[default:test-suite/ts-asvs-l3-register]]](C:/dev/project-library-global/test-suite/ts-asvs-l3-register.md) (higher level items); [[[default:test-suite/ts-rule-soundness-register]]](C:/dev/project-library-global/test-suite/ts-rule-soundness-register.md) (unsound rules); [[[default:anvil-docs/external-resources/uplink/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/quickstart.md) (the Uplink test client); [[[default:anvil-docs/deployment/on-site]]](C:/dev/project-library-global/anvil-docs/deployment/on-site.md) (the local App Server).
+- **Topics:** testing.

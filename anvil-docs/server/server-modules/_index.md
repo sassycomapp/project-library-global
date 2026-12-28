@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-3dcac68d"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Server Modules](#server-modules)
 
@@ -159,3 +159,9 @@ If ‘Keep server running’ is checked, global variables **may** persist betwee
 ## [Server function timeout](#server-function-timeout)
 
 Server functions run synchronously and should return fairly quickly. The timeout is set to 30 seconds, after which a running function will be stopped. For longer-running jobs, you should use [Background Tasks](/docs/background-tasks).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (server function pattern); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (checks in every function).
+- **Uses:** [[[default:anvil-docs/server/server-modules/quickstart]]](C:/dev/project-library-global/anvil-docs/server/server-modules/quickstart.md) (first function); [[[default:anvil-docs/server/call-context]]](C:/dev/project-library-global/anvil-docs/server/call-context.md) (call context); [[[default:anvil-docs/server/sessions-and-cookies]]](C:/dev/project-library-global/anvil-docs/server/sessions-and-cookies.md) (sessions).
+- **Topics:** screens; security.

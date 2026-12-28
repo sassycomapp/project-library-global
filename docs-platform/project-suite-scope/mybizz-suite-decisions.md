@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-decisions"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-e350d0b2"
 ---
 # Mybizz Project Suite — Decisions of Intent
@@ -739,3 +739,8 @@ The table-change check therefore stays: additive changes only, never breaking on
 **Settles:** `mb-2-subs-feature-list`; `mb-1-fda-feature-list`.
 
 **Answer:** Yes, and no feature leaves either list. Agreed, 2026-12-24.
+
+## Links
+
+- **Uses:** [[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md) (the design these decisions shape); [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (feature numbers and products); [[[default:docs-platform/project-suite-scope/mybizz-suite-corrections]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-corrections.md) (corrections the answers settle).
+- **Topics:** business; documents.

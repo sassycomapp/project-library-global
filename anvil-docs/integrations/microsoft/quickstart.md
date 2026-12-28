@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-aa300587"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Microsoft SSO](#quickstart-microsoft-sso)
 
@@ -76,3 +76,9 @@ It’s easy to access Microsoft Azure APIs via your Entra ID. Anvil fetches an A
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/integrations/microsoft/microsoft-single-sign-on]]](C:/dev/project-library-global/anvil-docs/integrations/microsoft/microsoft-single-sign-on.md) (sign-in); [[[default:anvil-docs/integrations/microsoft/linking-azure-and-anvil]]](C:/dev/project-library-global/anvil-docs/integrations/microsoft/linking-azure-and-anvil.md) (setup).
+- **Topics:** outside services; access and roles.

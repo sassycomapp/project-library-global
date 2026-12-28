@@ -1,7 +1,7 @@
 ---
 title: "sec-backup-recovery-integrity"
 doc-id: "mb-4189f46c"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Backup and Recovery Integrity
 
@@ -52,3 +52,8 @@ None identified. Client instances are covered by the monthly restore drill above
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (backup and rebuild); [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md) (copies in the client's storage).
+- **Topics:** security; hosting.

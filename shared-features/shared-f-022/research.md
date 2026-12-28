@@ -1,6 +1,6 @@
 ---
 title: "shared-f-022-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-2ed8061c"
 ---
 # Mybizz AI Line Provider Research
@@ -28,3 +28,7 @@ What the public documentation of OpenRouter states about the points that [[[defa
 1. A request with the setting on is served, and the answer carries its cost.
 2. Each preset's model is served under "ZDR only".
 3. The status a spent key limit returns.
+
+## Links
+
+- **Topics:** AI and voice; outside services.

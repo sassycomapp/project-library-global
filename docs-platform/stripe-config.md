@@ -1,6 +1,6 @@
 ---
 title: "stripe-config"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-8c705cc6"
 ---
 
@@ -238,3 +238,9 @@ No other Stripe control exists in Mybizz. Payment methods shown in Checkout are 
 | Logging | Keys and secrets never logged; every Stripe settings change written to `activity_log` with the `Owner` and time |
 | Masking | A stored key shows as `***` and is never sent to the browser |
 | Card data | Never handled by Mybizz; Stripe-hosted Checkout and the Stripe customer portal only |
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md) (Stripe only with Stripe Tax); [[[default:adr-global/adr-stripe-direct-client-account-without-connect]]](C:/dev/project-library-global/adr-global/adr-stripe-direct-client-account-without-connect.md) (the client's own account); [[[default:adr-global/adr-stripe-official-python-library-not-anvil-stripe-service]]](C:/dev/project-library-global/adr-global/adr-stripe-official-python-library-not-anvil-stripe-service.md) (which library); [[[default:adr-global/adr-shared-selling-module]]](C:/dev/project-library-global/adr-global/adr-shared-selling-module.md) (three ways to pay).
+- **Uses:** [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) (how the settings are used); [[[default:docs-platform/stripe-client-notices]]](C:/dev/project-library-global/docs-platform/stripe-client-notices.md) (notice texts); [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (Vault entries); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart.md) (the webhook endpoint).
+- **Topics:** payments; security.

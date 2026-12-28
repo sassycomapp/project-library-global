@@ -1,7 +1,7 @@
 ---
 title: "anvil.microsoft.auth"
 doc-id: "mb-5522b8d0"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.microsoft.auth` Module
 
@@ -40,3 +40,9 @@ Prompt the user to log in with their Microsoft account
 #### `refresh_access_token(refresh_token)`
 
 Get a new access token from a refresh token you have saved, for use with the Microsoft REST API. Requires this app to have its own Microsoft client ID and secret.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/users/authentication-choices]]](C:/dev/project-library-global/anvil-docs/users/authentication-choices.md) (sign-in methods).
+- **Topics:** access and roles; outside services.

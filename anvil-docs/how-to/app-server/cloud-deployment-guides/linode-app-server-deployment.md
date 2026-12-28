@@ -1,7 +1,7 @@
 ---
 title: "linode-app-server-deployment"
 doc-id: "mb-c9587774"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [How to use Anvil’s open-source App Server on Linode](#how-to-use-anvils-open-source-app-server-on-linode)
 
@@ -189,3 +189,9 @@ We can now browse to our app via our domain and it’s ready to go!
 ### Edit your app
 
 Once you’ve launched the web server with the anvil-app-server command, you can simply refresh your browser to see changes you make locally - there’s no need to restart the web server!
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (the chosen hosting).
+- **Uses:** [[[default:anvil-docs/how-to/app-server/_index]]](C:/dev/project-library-global/anvil-docs/how-to/app-server/_index.md) (the App Server).
+- **Topics:** hosting.

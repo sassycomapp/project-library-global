@@ -1,6 +1,6 @@
 ---
 title: "shared-f-020-scope"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-ed1ee803"
 ---
 # shared-f-020 — Scope
@@ -51,3 +51,10 @@ Rules 1 to 4 and 12 to 14 apply to both parts.
 ## Depends on
 
 - f-003 the website code step; f-004 Settings → Channels; f-006 languages; f-008 the bucket for download files; f-013 closed public pages; f-016 contacts and leads; f-018 email; f-019 sequences; f-026 the Privacy Policy; f-027 and f-028 the pages; f-048 the front desk.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation]]](C:/dev/project-library-global/shared-features/shared-f-020/decisions/adr-lead-capture-simultaneous-creation.md) (a lead and contact made together).
+- **Uses:** [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (the website code step); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (Settings, Channels tab); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) (languages); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (the bucket for download files); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (rate limiting of spam); [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) (closed public pages); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts and leads); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (confirmation and download emails); [[[default:shared-features/shared-f-019/scope]]](C:/dev/project-library-global/shared-features/shared-f-019/scope.md) (sequences); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (the Privacy Policy); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md) (website pages holding forms); [[[default:shared-features/shared-f-028/scope]]](C:/dev/project-library-global/shared-features/shared-f-028/scope.md) (landing pages holding forms); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (the front desk); [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md) (the lead_captured event); [[[default:shared-features/shared-f-044/scope]]](C:/dev/project-library-global/shared-features/shared-f-044/scope.md) (the chat bubble on the same code line).
+- **Tested by:** [[[default:shared-features/shared-f-020/tests]]](C:/dev/project-library-global/shared-features/shared-f-020/tests.md).
+- **Topics:** contacts; website pages; marketing.

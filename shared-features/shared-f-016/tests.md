@@ -1,6 +1,6 @@
 ---
 title: "shared-f-016-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-2b5416f0"
 ---
 # shared-f-016 — Acceptance tests
@@ -32,3 +32,8 @@ Shared by every product that uses f-016. Rule numbers are those of `scope.md`; g
 | f-016-AT-21 | A contact created from a public form with consent `pending` | Run a broadcast; open the confirmation link; press Confirm; run the broadcast again | The first broadcast skips the contact; the GET changes nothing; after Confirm, `consent.marketing` is true with `confirmed_at` and a `consent` timeline event, and the second broadcast reaches the contact | 4 | SC |
 | f-016-AT-22 | A saved segment "tag VIP"; contacts A and B with marketing consent, only B tagged VIP | Tag A, remove B's tag, then send a broadcast to the segment; in Mybizz-Ecom, also price an item on a price list for the segment | The broadcast reaches A and not B; the list price applies to A and not B | 14 | IN |
 | f-016-AT-23 | Mybizz-Subs: one member each active, paused at their own request, past due and ended | Open the four member segments | Each holds only its own member | 13 | LG |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md); [[[default:shared-features/shared-f-016/specification]]](C:/dev/project-library-global/shared-features/shared-f-016/specification.md).
+- **Topics:** testing; contacts.

@@ -1,7 +1,7 @@
 ---
 title: "validation"
 doc-id: "mb-ff1dca32"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Checks and Validation](#checks-and-validation)
 
@@ -87,3 +87,8 @@ class TodoItem(app_tables.todos.Row):
 
     return super()._do_create(values, from_client)
 ```
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/data-tables/model-classes/creating]]](C:/dev/project-library-global/anvil-docs/data-tables/model-classes/creating.md) (model classes).
+- **Topics:** database.

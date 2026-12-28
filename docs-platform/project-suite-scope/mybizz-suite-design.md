@@ -106,3 +106,9 @@ Every product applies the Clause Builder. The client is solely responsible for i
 | A product's concept, architecture documents, and decisions about the product as a whole | That product's project library, `docs-local` and `adr-local` |
 | Help files that travel with the application | The code repository's `theme/assets/docs` |
 | Business and marketing documents | `C:\data-mybizz-mgt` |
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) (prices and plans); [[[default:adr-global/adr-common-architecture-across-mybizz-applications]]](C:/dev/project-library-global/adr-global/adr-common-architecture-across-mybizz-applications.md) (common aspects); [[[default:adr-global/adr-common-and-trade-modules]]](C:/dev/project-library-global/adr-global/adr-common-and-trade-modules.md) (common and trade parts); [[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md) (where feature facts live).
+- **Uses:** [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (every feature and its products); [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (decisions of intent); [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (the one schema).
+- **Topics:** business; documents.

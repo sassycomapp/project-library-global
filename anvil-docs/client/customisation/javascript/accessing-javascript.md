@@ -1,7 +1,7 @@
 ---
 title: "accessing-javascript"
 doc-id: "mb-658b9d58"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Accessing JavaScript](#accessing-javascript)
 
@@ -266,3 +266,8 @@ When a Python function is called from JavaScript, the function returns (or throw
 Sometimes, the JavaScript library you are using will handle exceptions itself. This can make it frustrating to debug your code, as it prevents Anvil from displaying information about the exception in the [Output panel](/docs/editor#output-panel) or the [App Logs](/docs/editor/app-logs).
 
 You can avoid this problem by adding the [`@anvil.js.report_exceptions`](/docs/api/anvil.js#report_exceptions) decorator to your Python callback. Alternatively, set Anvil’s exception reporting as the default behaviour by calling [`anvil.js.report_all_exceptions(True)`](/docs/api/anvil.js#report_all_exceptions).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/customisation/javascript/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/_index.md) (JavaScript in Anvil); [[[default:anvil-docs/api/anvil.js]]](C:/dev/project-library-global/anvil-docs/api/anvil.js.md) (the module); [[[default:anvil-docs/client/customisation/javascript/quickstart]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/quickstart.md) (first use).
+- **Topics:** screens.

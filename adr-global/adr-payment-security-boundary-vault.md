@@ -1,7 +1,7 @@
 ---
 title: "adr-payment-security-boundary-vault"
 doc-id: "mb-dbb54a8c"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Payment Security Boundary: Secret Keys Deferred to the Vault
 Status: Accepted
@@ -60,3 +60,9 @@ plaintext. `email_config` holds no credential; the SMTP password is a platform c
 The client must not transmit secret fields in outbound dicts even when masked —
 defence in depth. `_save_payments()` on the client must exclude secret key fields
 from the outbound dict entirely.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) (how secrets are protected).
+- **Uses:** [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) (the Vault); [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (where each secret is held); [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) (saving the restricted key); [[[default:anvil-docs/workflows/security/encrypting-secret-data]]](C:/dev/project-library-global/anvil-docs/workflows/security/encrypting-secret-data.md) (encrypting secrets in Anvil).
+- **Topics:** payments; security.

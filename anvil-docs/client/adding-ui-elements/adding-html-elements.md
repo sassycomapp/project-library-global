@@ -1,7 +1,7 @@
 ---
 title: "adding-html-elements"
 doc-id: "mb-1fe49a12"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Adding HTML Elements](#adding-html-elements)
 
@@ -84,3 +84,9 @@ self.dom_nodes["submit_button"].disabled = True
 ## [Reusing HTML](#reusing-html)
 
 Rather than reusing the same HTML across several Forms, turn it into a reusable [custom component](/docs/client/customisation/custom-components/html-components) you can drop into any Form like an Anvil component or into a [Layout](/docs/client/forms/layouts/html-layouts) you can use across Forms.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-htmltemplate-use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) (HTMLTemplate is banned); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (theme rules design values).
+- **Uses:** [[[default:anvil-docs/client/forms/forms-as-html]]](C:/dev/project-library-global/anvil-docs/client/forms/forms-as-html.md) (how a Form is HTML); [[[default:anvil-docs/client/customisation/javascript/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/_index.md) (using JavaScript); [[[default:anvil-docs/client/customisation/using-css/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/using-css/_index.md) (styling).
+- **Topics:** screens.

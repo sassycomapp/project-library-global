@@ -1,7 +1,7 @@
 ---
 title: "adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture"
 doc-id: "mb-62159214"
-updated: "2026-12-18"
+updated: "2026-12-28"
 ---
 # Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture
 Status: Accepted
@@ -106,3 +106,7 @@ The platform needs to support policy creation and publication while maintaining 
 - Legal documentation requirements
 - Platform terms of service
 
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (the clause builder and acknowledgement rules); [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (onboarding records the acknowledgement).
+- **Topics:** personal data and law; website pages.

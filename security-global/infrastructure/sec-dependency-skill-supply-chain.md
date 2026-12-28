@@ -1,7 +1,7 @@
 ---
 title: "sec-dependency-skill-supply-chain"
 doc-id: "mb-579a1ec8"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Dependency and Skill Supply Chain
 
@@ -40,3 +40,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/infrastructure/sec-ai-agent-execution-sandbox]]](C:/dev/project-library-global/security-global/infrastructure/sec-ai-agent-execution-sandbox.md) (limits on what a skill can do); [[[default:security-global/principles/sec-review-before-trust]]](C:/dev/project-library-global/security-global/principles/sec-review-before-trust.md) (review before adopting).
+- **Topics:** security.

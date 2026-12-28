@@ -1,6 +1,6 @@
 ---
 title: "docstd-screens-model"
-updated: "2026-12-16"
+updated: "2026-12-28"
 doc-id: "mb-77107b8c"
 ---
 # Screens Model — Standard
@@ -81,3 +81,8 @@ The screen requirements of the forms this feature owns. `status: draft` until Da
 | Flow | Part this form plays |
 |---|---|
 ```
+
+## Links
+
+- **Governs:** [[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md) (where the screens file sits); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (rules for screen requirements).
+- **Topics:** documents; screens.

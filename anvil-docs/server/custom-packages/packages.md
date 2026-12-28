@@ -1,7 +1,7 @@
 ---
 title: "packages"
 doc-id: "mb-6ac162d0"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Legacy Full Python Packages](#legacy-full-python-packages)
 
@@ -983,3 +983,8 @@ These are the Python packages that are currently installed on the legacy Full Py
 -   [zoomus - 1.1.6](https://pypi.python.org/pypi/zoomus/1.1.6)
 -   [zope.event - 4.5.0](https://pypi.python.org/pypi/zope.event/4.5.0)
 -   [zope.interface - 5.4.0](https://pypi.python.org/pypi/zope.interface/5.4.0)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/server/custom-packages/_index]]](C:/dev/project-library-global/anvil-docs/server/custom-packages/_index.md) (installing packages).
+- **Topics:** hosting.

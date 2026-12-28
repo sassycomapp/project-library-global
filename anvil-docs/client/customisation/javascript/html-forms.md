@@ -1,7 +1,7 @@
 ---
 title: "html-forms"
 doc-id: "mb-5246b9de"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [HTML Forms](#html-forms)
 
@@ -163,3 +163,9 @@ def button_1_click(self, **event_args):
     r = self.call_js('sleepForSomeTime', 5000)
     print(r)
 ```
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-htmltemplate-use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) (HTMLTemplate is banned).
+- **Uses:** [[[default:anvil-docs/client/customisation/javascript/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/_index.md) (JavaScript in Anvil); [[[default:anvil-docs/client/forms/forms-as-html]]](C:/dev/project-library-global/anvil-docs/client/forms/forms-as-html.md) (Forms as HTML); [[[default:anvil-docs/api/anvil.js]]](C:/dev/project-library-global/anvil-docs/api/anvil.js.md) (the module).
+- **Topics:** screens.

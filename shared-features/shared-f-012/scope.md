@@ -1,6 +1,6 @@
 ---
 title: "shared-f-012-scope"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-0705f7a7"
 ---
 # shared-f-012 — Scope
@@ -38,3 +38,10 @@ f-012 has no parts.
 - f-002: the two tokens, held as platform credentials.
 - f-004: the account state, held as a Mgmt-only `config` key.
 - f-009: rate limiting and the rule on what is never logged.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) (the channels this feature carries); [[[default:security-global/cloud/sec-management-service-authentication]]](C:/dev/project-library-global/security-global/cloud/sec-management-service-authentication.md) (the two tokens).
+- **Uses:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the audit trail and Owners' emails); [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) (the two tokens as platform credentials); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (the account state config key); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (rate limiting and what is never logged); [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (domain record requests); [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md) (Help requests and messages); [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) (plan changes, portal link and suspension); [[[default:shared-features/shared-f-046/scope]]](C:/dev/project-library-global/shared-features/shared-f-046/scope.md) (WhatsApp connection requests); [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md).
+- **Tested by:** [[[default:shared-features/shared-f-012/tests]]](C:/dev/project-library-global/shared-features/shared-f-012/tests.md).
+- **Topics:** hosting; security; outside services.

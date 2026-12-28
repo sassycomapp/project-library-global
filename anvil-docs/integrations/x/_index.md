@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-9162d4bc"
-updated: "2026-10-04"
+updated: "2026-12-28"
 ---
 # [Anvil X](#anvil-x)
 
@@ -42,3 +42,8 @@ You’ll connect your Tableau dashboard to Anvil’s built-in [Data Tables](/doc
 You’ve got a sales dashboard displaying data from Salesforce, but you want to take action - for example, by updating or reassigning opportunities - right in the dashboard. With this step-by-step tutorial, you’ll build an extension to do just that:
 
 [Tutorial: Salesforce Writeback](https://trexjacket.readthedocs.io/en/latest/tutorials/salesforce/index.html)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/x/quickstart]]](C:/dev/project-library-global/anvil-docs/integrations/x/quickstart.md) (first use); [[[default:anvil-docs/integrations/x/publishing]]](C:/dev/project-library-global/anvil-docs/integrations/x/publishing.md) (publishing); [[[default:anvil-docs/integrations/x/trexjacket]]](C:/dev/project-library-global/anvil-docs/integrations/x/trexjacket.md) (the library).
+- **Topics:** outside services; reports.

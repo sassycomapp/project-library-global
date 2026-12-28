@@ -1,6 +1,6 @@
 ---
 title: "shared-f-043-tests"
-updated: "2026-12-23"
+updated: "2026-12-28"
 doc-id: "mb-db0fb122"
 ---
 # shared-f-043 — Acceptance tests
@@ -28,3 +28,8 @@ Shared by every product that uses f-043. Rule numbers are those of `scope.md`; g
 | f-043-AT-17 | An English business; a French enquiry | Draft a reply | The French reply built from the English FAQ | 7 | IN |
 | f-043-AT-18 | 500 FAQs | Save one more | `limit_reached` | Limits | BR |
 | f-043-AT-19 | An Admin | Approve an FAQ | Refused | 8 | SC |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-043/scope]]](C:/dev/project-library-global/shared-features/shared-f-043/scope.md); [[[default:shared-features/shared-f-043/specification]]](C:/dev/project-library-global/shared-features/shared-f-043/specification.md).
+- **Topics:** AI and voice; testing.

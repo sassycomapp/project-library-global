@@ -1,7 +1,7 @@
 ---
 title: "docstd-business-requirements-document"
 doc-id: "mb-db640d1e"
-updated: "2026-12-16"
+updated: "2026-12-28"
 ---
 # {Project Name} — Business Requirements Document (BRD)
 
@@ -157,3 +157,8 @@ portable artifact suitable for stakeholders outside the PDLF process itself;
 `design-doc.md` is PDLF's internal working artifact. They should not contradict each
 other, but they are not the same document and one does not replace the other. If they
 diverge, that divergence is itself a finding to resolve, not something to leave open.*
+
+## Links
+
+- **Uses:** [[[default:docs-standard-global/docstd-product-requirements-document]]](C:/dev/project-library-global/docs-standard-global/docstd-product-requirements-document.md) (the document that follows).
+- **Topics:** documents.

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-024-tests"
-updated: "2026-12-18"
+updated: "2026-12-28"
 doc-id: "mb-ab87a136"
 ---
 # shared-f-024 — Acceptance tests
@@ -31,3 +31,8 @@ Shared by every product that uses f-024. Rule numbers are those of `scope.md`; g
 | f-024-AT-20 | A contact with reviews | Erase the contact (f-009) | The contact's reviews are deleted | 11 | SC |
 | f-024-AT-21 | A comment holding `<script>` | Approve it and open the website | It shows as plain text | 6 | SC |
 | f-024-AT-22 | A customer with language `de` | Receive the request and open the form | Both are in German | 12 | LG |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md); [[[default:shared-features/shared-f-024/specification]]](C:/dev/project-library-global/shared-features/shared-f-024/specification.md).
+- **Topics:** testing; website pages.

@@ -1,7 +1,7 @@
 ---
 title: "trexjacket"
 doc-id: "mb-1481a9c9"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Making the Tableau Extension API easier to use](#making-the-tableau-extension-api-easier-to-use)
 
@@ -20,3 +20,8 @@ Learn more about the `trexjacket` library, including documentation and tutorials
 Trexjacket is an open-source project developed by Baker Tilly, our official services partner for Anvil X. Check it out on GitHub:
 
 [Trexjacket source code](https://github.com/trexjacket/trexjacket)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/x/_index]]](C:/dev/project-library-global/anvil-docs/integrations/x/_index.md) (Anvil X).
+- **Topics:** outside services; reports.

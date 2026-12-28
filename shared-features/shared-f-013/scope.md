@@ -1,6 +1,6 @@
 ---
 title: "shared-f-013-scope"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-dc6c6855"
 ---
 # shared-f-013 — Scope
@@ -58,3 +58,10 @@ Every client pays one fixed price, in advance, through Paddle, which carries the
 - f-011: the Enterprise move.
 - f-012: `plan_summary` through the management endpoint, `account_state`, and instance requests to Mgmt.
 - f-018, f-027, f-030: the email banner, the website badge and pop-up, and the share window.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) (prices, plans and terms); [[[default:shared-features/shared-f-013/decisions/adr-client-billing-merchant-of-record]]](C:/dev/project-library-global/shared-features/shared-f-013/decisions/adr-client-billing-merchant-of-record.md) (Paddle sells every subscription); [[[default:shared-features/shared-f-013/decisions/adr-plan-summary-display-text]]](C:/dev/project-library-global/shared-features/shared-f-013/decisions/adr-plan-summary-display-text.md) (amounts are Paddle's text).
+- **Uses:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (Owner role and fresh second factor); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (the Plan and billing tab and kit switches); [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md) (the Enterprise move); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (plan_summary, account state and requests to Mgmt); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (the email banner); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md) (website badge and pop-up); [[[default:shared-features/shared-f-030/scope]]](C:/dev/project-library-global/shared-features/shared-f-030/scope.md) (the share window); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (the client's own payment gateway).
+- **Tested by:** [[[default:shared-features/shared-f-013/tests]]](C:/dev/project-library-global/shared-features/shared-f-013/tests.md).
+- **Topics:** payments; business.

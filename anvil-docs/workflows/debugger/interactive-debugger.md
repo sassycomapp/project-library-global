@@ -1,7 +1,7 @@
 ---
 title: "interactive-debugger"
 doc-id: "mb-8471b6bd"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [The Interactive Debugger in Anvil](#the-interactive-debugger-in-anvil)
 
@@ -113,3 +113,8 @@ You can use the debugger to pause execution and inspect variables in [Background
 When you add breakpoints inside a background task or an HTTP endpoint in your server modules, the debugger will pause execution at that point, just like in regular server code. This lets you step through the code and debug as needed.
 
 Breakpoints only apply to your personal Development Environment—meaning they will trigger when you run the app from the Anvil Editor or call an endpoint using a Development Environment link. Breakpoints will not affect published versions of your app.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/workflows/debugger/_index]]](C:/dev/project-library-global/anvil-docs/workflows/debugger/_index.md) (debugging).
+- **Topics:** testing.

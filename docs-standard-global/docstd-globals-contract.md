@@ -1,7 +1,7 @@
 ---
 title: "docstd-globals-contract"
 doc-id: "mb-eaaaa3e8"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # {Project Name} — globals.py Contract
 
@@ -84,3 +84,9 @@ variable was never set.
 *This is the global starter model. Copy into a new project's `docs-local/`, replace the
 `mb0test` example entries with this project's real shared state, and remove this closing
 note. An unfilled `[PROJECT]` marker in a live project's contract is a failure condition.*
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-form-architecture-and-state]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) (the globals module decision).
+- **Uses:** [[[default:anvil-docs/client/client-code/modules]]](C:/dev/project-library-global/anvil-docs/client/client-code/modules.md) (client modules).
+- **Topics:** documents; screens.

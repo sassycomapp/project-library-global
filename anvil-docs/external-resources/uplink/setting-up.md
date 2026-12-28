@@ -1,7 +1,7 @@
 ---
 title: "setting-up"
 doc-id: "mb-3d7815cb"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Setting up the Uplink](#setting-up-the-uplink)
 
@@ -165,3 +165,9 @@ The Uplink log output will then look like this:
 2025-08-04 10:29 - INFO - Anvil websocket open
 2025-08-04 10:29 - INFO - Connected to "Default Environment" as SERVER
 ```
+
+## Links
+
+- **Governs:** [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (the Uplink keys used in testing).
+- **Uses:** [[[default:anvil-docs/external-resources/uplink/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/_index.md) (the Uplink); [[[default:anvil-docs/external-resources/uplink/uplink-security]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/uplink-security.md) (key safety).
+- **Topics:** outside services; testing.

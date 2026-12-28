@@ -1,6 +1,6 @@
 ---
 title: "adr-common-architecture-across-mybizz-applications"
-updated: "2026-12-23"
+updated: "2026-12-28"
 doc-id: "mb-035ff93b"
 ---
 # `common-architecture-across-mybizz-applications` ADR — Mybizz Applications Share Everything They Can
@@ -43,3 +43,8 @@ Built separately, the same need would be solved differently in each application.
 - A lesson about a common aspect is written to `project-library-global`.
 - Content in `project-library-global` that is particular to one application moves to that application's project library.
 
+## Links
+
+- **Governs:** [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md) (the common aspects).
+- **Uses:** [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (the numbered common features); [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (the one schema applications select from).
+- **Topics:** PDLF; documents.

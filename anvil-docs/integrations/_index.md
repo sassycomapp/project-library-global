@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-0a1de5c7"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Built-in Integrations](#built-in-integrations)
 
@@ -44,3 +44,8 @@ You can use [Anvil X](x) to create Tableau Extensions for your Tableau dashboard
 -   Quickstart: [Create a simple Tableau extension with Anvil X](x/quickstart)
 -   [Access the Tableau Extensions API from within Anvil](x/tableau-extensions-api) to allow your Anvil app extension to access and manipulate data in your Tableau dashboard
 -   Once you’ve got your extension published [publish a production version of your extension](integrations/x/publishing)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/google/_index]]](C:/dev/project-library-global/anvil-docs/integrations/google/_index.md) (Google); [[[default:anvil-docs/integrations/stripe/_index]]](C:/dev/project-library-global/anvil-docs/integrations/stripe/_index.md) (Stripe); [[[default:anvil-docs/integrations/facebook/_index]]](C:/dev/project-library-global/anvil-docs/integrations/facebook/_index.md) (Facebook).
+- **Topics:** outside services.

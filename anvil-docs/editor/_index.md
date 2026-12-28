@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-4a03b951"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [The Anvil Editor](#the-anvil-editor)
 
@@ -142,3 +142,8 @@ You can also delete an app from the Start Page. Find the app in the ‘My Apps�
 Once you click on one of the delete buttons, this pop-up will appear:
 
 You’ll need to type in the name of the app to confirm you want to delete your app then press the delete button. Once this is done, your app will be permanently deleted.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/editor/form-editor]]](C:/dev/project-library-global/anvil-docs/editor/form-editor.md) (the Form Editor); [[[default:anvil-docs/editor/app-logs/_index]]](C:/dev/project-library-global/anvil-docs/editor/app-logs/_index.md) (logs); [[[default:anvil-docs/editor/app-settings/_index]]](C:/dev/project-library-global/anvil-docs/editor/app-settings/_index.md) (settings).
+- **Topics:** screens.

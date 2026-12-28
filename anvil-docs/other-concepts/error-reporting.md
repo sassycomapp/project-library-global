@@ -1,7 +1,7 @@
 ---
 title: "error-reporting"
 doc-id: "mb-9824839d"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Error reporting](#error-reporting)
 
@@ -30,3 +30,9 @@ The exception is always logged to the app logs, whether or not you have set a cu
 If a custom error handler throws an exception itself, Anvil will display the default red pop-up and log the new exception to the app logs. Anvil will then disable the custom error handler (so as to avoid an infinite loop of errors), and fall back to the default pop-up from then on.
 
 If the custom error handler re-raises the *original* exception (ie the one it got passed as an argument), the default red pop-up will appear, but the custom error handler will not be disabled.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-observability]]](C:/dev/project-library-global/specifications-global/spec-observability.md) (error logging rules).
+- **Uses:** [[[default:anvil-docs/editor/app-logs/_index]]](C:/dev/project-library-global/anvil-docs/editor/app-logs/_index.md) (logs).
+- **Topics:** testing.

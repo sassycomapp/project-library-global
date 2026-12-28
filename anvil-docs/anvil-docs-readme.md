@@ -45,3 +45,8 @@ Complete. Both the documentation scrape and the runtime source
 absorption are finished. The original source clone
 (`anvil-runtime-reference`) has been fully absorbed and its content
 removed.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/site-map]]](C:/dev/project-library-global/anvil-docs/site-map.md) (finding pages); [[[default:anvil-docs/anvil-docs-reference]]](C:/dev/project-library-global/anvil-docs/anvil-docs-reference.md) (navigation and maintenance); [[[default:anvil-docs/anvil-docs-config]]](C:/dev/project-library-global/anvil-docs/anvil-docs-config.md) (current state).
+- **Topics:** documents.

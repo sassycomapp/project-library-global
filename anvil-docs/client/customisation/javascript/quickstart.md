@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-e9b8f957"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: JavaScript](#quickstart-javascript)
 
@@ -108,3 +108,9 @@ Read more about [Accessing JavaScript](accessing-javascript).
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-anvil-extras-exclusion]]](C:/dev/project-library-global/adr-global/adr-anvil-extras-exclusion.md) (no custom JavaScript frameworks).
+- **Uses:** [[[default:anvil-docs/client/customisation/javascript/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/_index.md) (JavaScript in Anvil); [[[default:anvil-docs/client/customisation/javascript/accessing-javascript]]](C:/dev/project-library-global/anvil-docs/client/customisation/javascript/accessing-javascript.md) (using anvil.js).
+- **Topics:** screens.

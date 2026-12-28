@@ -1,7 +1,7 @@
 ---
 title: "adr-htmltemplate-use"
 doc-id: "mb-f7c956d1"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # `htmltemplate-use` ADR: HTMLTemplate Use
 
@@ -37,3 +37,9 @@ The `HTMLTemplate` component is banned. Every form and layout is built from `m3-
 | [[[default:adr-global/adr-anvil-extras-exclusion]]](C:/dev/project-library-global/adr-global/adr-anvil-extras-exclusion.md) | Excludes third-party packages; this ADR extends the exclusion principle to `HTMLTemplate` |
 | [[[default:adr-global/adr-ui-customization-approach\|UI Customization Approach]]](C:/dev/project-library-global/adr-global/adr-ui-customization-approach.md) | Broader UI customization approach; this ADR is a specific component exclusion |
 | [[[default:adr-global/adr-role-property-assignment-mechanism\|Role Property Assignment Mechanism]]](C:/dev/project-library-global/adr-global/adr-role-property-assignment-mechanism.md) | Roles give the styling an HTML escape hatch would otherwise be used for |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (which components forms use); [[[default:specifications-global/spec-component-properties]]](C:/dev/project-library-global/specifications-global/spec-component-properties.md) (component properties); [[[default:adr-global/adr-anvil-extras-exclusion]]](C:/dev/project-library-global/adr-global/adr-anvil-extras-exclusion.md) (the exclusion this extends); [[[default:adr-global/adr-ui-customization-approach]]](C:/dev/project-library-global/adr-global/adr-ui-customization-approach.md) (how far the interface is customised); [[[default:adr-global/adr-role-property-assignment-mechanism]]](C:/dev/project-library-global/adr-global/adr-role-property-assignment-mechanism.md) (styling through roles).
+- **Uses:** [[[default:anvil-docs/client/forms/layouts/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/_index.md) (theme layouts); [[[default:anvil-docs/components/material-3/layouts]]](C:/dev/project-library-global/anvil-docs/components/material-3/layouts.md) (the two native layouts).
+- **Topics:** screens.

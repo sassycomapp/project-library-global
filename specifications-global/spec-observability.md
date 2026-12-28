@@ -1,7 +1,7 @@
 ---
 title: "spec-observability"
 doc-id: "mb-3d23160a"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Observability Requirements
 
@@ -89,3 +89,9 @@ The management application (Mgmt) runs these checks for every client instance an
 | Restore drill | A scratch instance on the client's own server | Monthly | Row counts differ from the copy's manifest | Developer |
 
 **The status endpoint.** The management application publishes a status endpoint that reports a fault when the application itself fails, when any heartbeat check fails whose alert has not been marked handled, or when an immediate message to the developer has been unsent for 30 minutes. One UptimeRobot check calls it every 5 minutes and emails the developer on a fault.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-observability-architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md) (the decision); [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) (the limits checked).
+- **Uses:** [[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md) (memory alerts); [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (logging to tables); [[[default:anvil-docs/editor/app-logs/_index]]](C:/dev/project-library-global/anvil-docs/editor/app-logs/_index.md) (server logs); [[[default:anvil-docs/other-concepts/error-reporting]]](C:/dev/project-library-global/anvil-docs/other-concepts/error-reporting.md) (error handling).
+- **Topics:** hosting; reports.

@@ -1,7 +1,7 @@
 ---
 title: "sec-simplicity-as-security-property"
 doc-id: "mb-9b749981"
-updated: "2026-10-23"
+updated: "2026-12-28"
 ---
 # Principle — Simplicity as a Security Property
 
@@ -25,3 +25,8 @@ Before adding a new control, ask: does this genuinely close a real gap, or does 
 ## Known Exceptions
 
 None — this principle applies as a standing test for every new control considered.
+
+## Links
+
+- **Uses:** [[[default:security-global/principles/sec-explicit-responsibility-assignment]]](C:/dev/project-library-global/security-global/principles/sec-explicit-responsibility-assignment.md) (clear ownership of controls).
+- **Topics:** security.

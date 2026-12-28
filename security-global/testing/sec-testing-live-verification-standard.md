@@ -1,7 +1,7 @@
 ---
 title: "sec-testing-live-verification-standard"
 doc-id: "mb-b80f0b98"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # Live Verification Standard
 
@@ -42,3 +42,9 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:security-global/principles/sec-verify-dont-trust-claims]]](C:/dev/project-library-global/security-global/principles/sec-verify-dont-trust-claims.md) (claims are verified).
+- **Uses:** [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (evidence a test needs).
+- **Topics:** security; testing.

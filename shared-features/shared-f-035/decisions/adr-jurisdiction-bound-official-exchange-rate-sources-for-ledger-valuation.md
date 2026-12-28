@@ -1,7 +1,7 @@
 ---
 title: "adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation"
 doc-id: "mb-bb2f8940"
-updated: "2026-12-16"
+updated: "2026-12-28"
 ---
 
 # Jurisdiction-Bound Official Exchange Rate Sources for Ledger Valuation
@@ -32,3 +32,9 @@ Ratified
 
 ## Justification
 - Direct ingestion from official government and central-bank feeds guarantees statutory audit compliance across all supported jurisdictions at zero API cost, while reusing `ecb_daily` for `US` satisfies IRS consistency requirements without introducing a fourth external feed dependency.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-accounting-implementation]]](C:/dev/project-library-global/specifications-global/spec-accounting-implementation.md) (exchange-rate service rules).
+- **Uses:** [[[default:shared-features/shared-f-034/scope]]](C:/dev/project-library-global/shared-features/shared-f-034/scope.md) (system currency and rates); [[[default:shared-features/shared-f-034/specification]]](C:/dev/project-library-global/shared-features/shared-f-034/specification.md) (how rates are fetched and picked); [[[default:anvil-docs/external-resources/http-apis/making-http-requests/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/making-http-requests/quickstart.md) (fetching official rates).
+- **Topics:** payments.

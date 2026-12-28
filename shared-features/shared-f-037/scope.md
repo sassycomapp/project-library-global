@@ -1,6 +1,6 @@
 ---
 title: "shared-f-037-scope"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-da513044"
 ---
 # shared-f-037 — Scope
@@ -37,3 +37,10 @@ Gives every private customer at least the consumer rights of the customer's own 
 ## Depends on
 
 - f-003 `sells_to`; f-005 alerts; f-004 the client's zone; f-016 contacts; f-018 email; f-025 portal; f-026 acceptance and Terms; f-027 public pages; f-031 bookings; f-032 refunds; f-033 tax numbers; f-038 products; f-040 orders; membership and returns features.
+
+## Links
+
+- **Governs:** [[[default:policy-global/pol-stripe-payments-and-tax]]](C:/dev/project-library-global/policy-global/pol-stripe-payments-and-tax.md) (R-13, the client's responsibility); [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (decision 35).
+- **Uses:** [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (who the client sells to); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (alerts); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (the client's zone); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (email); [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md) (portal); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (acceptance and Terms); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md) (public pages); [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (bookings); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (refunds); [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md) (tax numbers); [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md) (products); [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md) (orders).
+- **Tested by:** [[[default:shared-features/shared-f-037/tests]]](C:/dev/project-library-global/shared-features/shared-f-037/tests.md).
+- **Topics:** personal data and law; payments.

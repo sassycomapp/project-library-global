@@ -1,7 +1,7 @@
 ---
 title: "router"
 doc-id: "mb-4a605d1e"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [The Router Module](#the-router-module)
 
@@ -60,3 +60,8 @@ launch()
 ```
 
 Doing so will enable debug logging, and the router module will print messages in the app console, detailing every step of the routing process.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/navigation/routing/_index]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/_index.md) (routing); [[[default:anvil-docs/client/navigation/routing/navigation]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/navigation.md) (routes); [[[default:anvil-docs/client/navigation/routing/caching]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/caching.md) (caching).
+- **Topics:** screens.

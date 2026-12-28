@@ -1,7 +1,7 @@
 ---
 title: "capability-scoped-cache-updates"
 doc-id: "mb-149bd755"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 # [Capability-Scoped Cache Updates](#capability-scoped-cache-updates)
 
@@ -134,3 +134,8 @@ When we call `reset_description()`, we’re passing the whole `Video` object, in
 Remember, this only happens because the client has *proven* that it’s allowed to see these updates. If the client hadn’t passed the `Video` object to the server, then the update would have stayed secret.
 
 When you build an API like this, things “just work”. For example, whoever wrote the `reset_description()` function never had to worry about caching! That’s an internal detail, handled by the `Video` class – just as it should be.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/other-concepts/portable-classes/capabilities]]](C:/dev/project-library-global/anvil-docs/other-concepts/portable-classes/capabilities.md) (capabilities).
+- **Topics:** database.

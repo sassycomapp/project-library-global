@@ -1,6 +1,6 @@
 ---
 title: "shared-f-044-tests"
-updated: "2026-12-23"
+updated: "2026-12-28"
 doc-id: "mb-9e2bfdb2"
 ---
 # shared-f-044 — Acceptance tests
@@ -28,3 +28,8 @@ Shared by every product that uses f-044. Rule numbers are those of `scope.md`; g
 | f-044-AT-17 | A keyboard-only visitor with a screen reader | Open the chat, send and receive | Every control reachable; the new reply announced | 11 | LG |
 | f-044-AT-18 | The contact is `do_not_contact` | A reply is approved | Shown in the chat only; no email or SMS | 5 | BR |
 | f-044-AT-19 | Instance `public` `closed` | Open a page of the site | No bubble; a direct call to `send` is refused quietly | 1 | BR |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-044/scope]]](C:/dev/project-library-global/shared-features/shared-f-044/scope.md); [[[default:shared-features/shared-f-044/specification]]](C:/dev/project-library-global/shared-features/shared-f-044/specification.md).
+- **Topics:** messages; testing.

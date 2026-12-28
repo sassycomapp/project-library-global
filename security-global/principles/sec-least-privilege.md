@@ -1,7 +1,7 @@
 ---
 title: "sec-least-privilege"
 doc-id: "mb-c845ae9d"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Principle — Least Privilege
 
@@ -26,3 +26,8 @@ Before granting any new access, ask: what is the minimum this specific role/proc
 ## Known Exceptions
 
 None — this principle has no legitimate exception; broader access is always a specific, justified grant (e.g. Owner's full access), never a default.
+
+## Links
+
+- **Uses:** [[[default:security-global/infrastructure/sec-database-access-control]]](C:/dev/project-library-global/security-global/infrastructure/sec-database-access-control.md) (role per database); [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (application roles); [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (the Vault).
+- **Topics:** security; access and roles.

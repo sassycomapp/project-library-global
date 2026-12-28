@@ -1,7 +1,7 @@
 ---
 title: "plotly-express"
 doc-id: "mb-c1651ed7"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Using Plotly Express to build your figures](#using-plotly-express-to-build-your-figures)
 
@@ -43,3 +43,8 @@ Go back to your client form code and call your server function inside the `__ini
 When you run your app, your figure will be displayed inside your Plot component.
 
 From this point, you could add some layout customization or continue building figures within your server function to feed into more plots.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/components/standard-components/plots]]](C:/dev/project-library-global/anvil-docs/components/standard-components/plots.md) (the Plot component); [[[default:anvil-docs/how-to/plot]]](C:/dev/project-library-global/anvil-docs/how-to/plot.md) (plotting).
+- **Topics:** reports; screens.

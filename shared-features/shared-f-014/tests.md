@@ -1,6 +1,6 @@
 ---
 title: "shared-f-014-tests"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-a6ac9e1c"
 ---
 # shared-f-014 — Acceptance tests
@@ -35,3 +35,8 @@ Shared by every product that uses f-014. Rule numbers are those of `scope.md`; g
 | f-014-AT-24 | A demo app's AWS key | Send from another address of `demo.mybizz.live`, from another identity, and call any other AWS action | All refused | 14 | SC |
 | f-014-AT-25 | A demo app | Call Anvil's password reset for a sample user from the browser | No email leaves | 14 | SC |
 | f-014-AT-26 | A demo app with an uploaded file | Read the bucket, then run `demo_reset` | The file is in `mybizz-demo-{product}` in Mybizz's account; after the reset only the sample business's files are there, and no nightly copy exists | 15 | IN |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md); [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md).
+- **Topics:** testing; marketing.

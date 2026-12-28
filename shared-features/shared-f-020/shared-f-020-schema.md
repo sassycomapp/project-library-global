@@ -38,3 +38,9 @@ Figures per form per day (rule 12).
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
 
+## Links
+
+- **Governs:** [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (rules and column types of every table); [[[default:security-global/requirements/sec-requirements-data-table-creation]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md) (who may read and write a new table).
+- **Uses:** [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (tables closed to client code); [[[default:shared-features/shared-f-019/shared-f-019-schema]]](C:/dev/project-library-global/shared-features/shared-f-019/shared-f-019-schema.md) (the sequence a form joins).
+- **Built from:** [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md).
+- **Topics:** database; contacts.

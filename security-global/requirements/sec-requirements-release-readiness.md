@@ -1,7 +1,7 @@
 ---
 title: "sec-requirements-release-readiness"
 doc-id: "mb-540abe01"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Requirement — Release Readiness
 
@@ -48,3 +48,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/requirements/sec-requirements-pre-merge-master-template]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-pre-merge-master-template.md) (checks already required).
+- **Topics:** security; testing.

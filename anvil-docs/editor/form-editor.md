@@ -1,7 +1,7 @@
 ---
 title: "form-editor"
 doc-id: "mb-85addfd6"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [The Form Editor](#the-form-editor)
 
@@ -151,3 +151,9 @@ Split view shows you a combination of Design, Code and HTML views, which you can
 You can add components into your Form by clicking on the `+ Add Component` button. This will open the Toolbox as an overlay, from which you can drag-and-drop components.
 
 Clicking on the Code Snippets button will also open the Code Snippet panel as an overlay.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) (how Mybizz forms are built).
+- **Uses:** [[[default:anvil-docs/client/forms/forms-in-the-editor]]](C:/dev/project-library-global/anvil-docs/client/forms/forms-in-the-editor.md) (Forms in the editor); [[[default:anvil-docs/client/component-properties/_index]]](C:/dev/project-library-global/anvil-docs/client/component-properties/_index.md) (properties).
+- **Topics:** screens.

@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-22af8a6c"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Connecting to GitHub and Other Git Remotes](#connecting-to-github-and-other-git-remotes)
 
@@ -60,3 +60,9 @@ Alternatively, you can also choose to stay out of sync by simply closing the mod
 Anvil supports other Git remotes, not just GitHub. To add one, click on the three dots next to the “Save app to GitHub” button in the Version Control tab and choose “Manage Git remotes” from the drop-down.
 
 A pop-up will show up, click on “+ Add new Remote” and select “Add remote by URL…”. You can choose to add username + password authentication for your remote.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (how Mybizz repositories are arranged).
+- **Uses:** [[[default:anvil-docs/workflows/version-control/git/quickstart]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/quickstart.md) (first use); [[[default:anvil-docs/workflows/version-control/git/direct-checkout]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/direct-checkout.md) (direct checkout); [[[default:anvil-docs/workflows/version-control/git/secrets-across-repos]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/secrets-across-repos.md) (secrets).
+- **Topics:** hosting.

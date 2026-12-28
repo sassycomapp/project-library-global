@@ -1,7 +1,7 @@
 ---
 title: "sec-secret-access-audit"
 doc-id: "mb-89026379"
-updated: "2026-12-17"
+updated: "2026-12-28"
 ---
 # Secret Access Audit
 
@@ -40,3 +40,8 @@ None.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (the Vault access notification); [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) (Vault rules).
+- **Topics:** security.

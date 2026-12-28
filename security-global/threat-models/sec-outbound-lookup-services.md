@@ -1,6 +1,6 @@
 ---
 title: "sec-outbound-lookup-services"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-46b85d36"
 ---
 # Threat Model — Outbound Look-up Service Threats
@@ -59,3 +59,9 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the password breach check).
+- **Uses:** [[[default:security-global/requirements/sec-requirements-third-party-integration]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-third-party-integration.md) (baseline for an integration); [[[default:security-global/threat-models/sec-authentication-session]]](C:/dev/project-library-global/security-global/threat-models/sec-authentication-session.md) (password handling); [[[default:security-global/threat-models/sec-injection-unsafe-input]]](C:/dev/project-library-global/security-global/threat-models/sec-injection-unsafe-input.md) (input never builds a host); [[[default:anvil-docs/external-resources/http-apis/making-http-requests/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/making-http-requests/quickstart.md) (outbound requests).
+- **Topics:** security; outside services.

@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-c4cf942e"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Forms](#forms)
 
@@ -34,3 +34,9 @@ Forms can be added to other Forms to build complex, nested interfaces.
 ## [](#form-templates)[Form Templates](/docs/client/forms/form-templates)
 
 Every Form in Anvil inherits from a template class that defines its basic structure and layout.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) (who builds Mybizz forms); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (form rules).
+- **Uses:** [[[default:anvil-docs/client/forms/forms-in-the-editor]]](C:/dev/project-library-global/anvil-docs/client/forms/forms-in-the-editor.md) (the editor); [[[default:anvil-docs/client/forms/forms-as-python-classes]]](C:/dev/project-library-global/anvil-docs/client/forms/forms-as-python-classes.md) (Form classes); [[[default:anvil-docs/client/forms/forms-as-html]]](C:/dev/project-library-global/anvil-docs/client/forms/forms-as-html.md) (Form HTML); [[[default:anvil-docs/client/forms/layouts/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/_index.md) (layouts); [[[default:anvil-docs/client/forms/forms-as-components]]](C:/dev/project-library-global/anvil-docs/client/forms/forms-as-components.md) (forms inside forms).
+- **Topics:** screens.

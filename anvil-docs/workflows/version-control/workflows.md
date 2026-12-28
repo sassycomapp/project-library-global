@@ -1,7 +1,7 @@
 ---
 title: "workflows"
 doc-id: "mb-7db2283a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Workflows for Collaborating on Anvil Apps](#workflows-for-collaborating-on-anvil-apps)
 
@@ -114,3 +114,9 @@ To learn more about how App Secrets work with multiple checkouts, read [App Secr
 It’s possible to take the [Separate Production App](#separate-production-app) one step further: The app’s source code lives in a central GitHub repository, and each developer clones this repository into a private app in their account. Anvil automatically synchronises changes between all of these repositories, but each developer has their own values for their secrets, and their own private database. To make a change, a developer creates a branch, makes the change, and then opens a pull request on GitHub. Only when a pull request is approved do these changes reach the `master` branch and get deployed to production (or staging).
 
 This approach can be a good fit for enterprises that have already standardised on a GitHub-based workflow. If you already have procedures, authentication, auditing, and third-party integrations via GitHub, you can re-use your investment with your Anvil applications just as for any other development framework.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (how Mybizz releases).
+- **Uses:** [[[default:anvil-docs/workflows/version-control/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/_index.md) (version control); [[[default:anvil-docs/deployment/environments/_index]]](C:/dev/project-library-global/anvil-docs/deployment/environments/_index.md) (environments).
+- **Topics:** hosting.

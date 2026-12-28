@@ -1,6 +1,6 @@
 ---
 title: "shared-f-009-tests"
-updated: "2026-12-18"
+updated: "2026-12-28"
 doc-id: "mb-ecaef31f"
 ---
 # shared-f-009 — Acceptance tests
@@ -29,3 +29,8 @@ Shared by every product that uses f-009. Rule numbers are those of `scope.md`; g
 | f-009-AT-18 | A done erasure | Read its request | `subject_email`, `subject_name` and `subject_rows` are empty; only the keyed hash remains | 9 | SC |
 | f-009-AT-19 | A contact with an email body already moved to the bucket | Run the erasure, then the access export of another contact | The body is gone from the bucket; the other export includes that contact's bucket history | 8, 9 | BR |
 | f-009-AT-20 | The data request screens | Open them in each of the five languages | Every label and message is in that language | — | LG |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md); [[[default:shared-features/shared-f-009/specification]]](C:/dev/project-library-global/shared-features/shared-f-009/specification.md).
+- **Topics:** testing; security; personal data and law.

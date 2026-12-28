@@ -1,6 +1,6 @@
 ---
 title: "sec-third-party-calendar-access"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-8c5abe48"
 ---
 # Threat Model — Third-Party Calendar Access
@@ -59,3 +59,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-031/specification]]](C:/dev/project-library-global/shared-features/shared-f-031/specification.md) (calendar connection); [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (where tokens are held); [[[default:security-global/requirements/sec-requirements-third-party-integration]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-third-party-integration.md) (baseline for an integration); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart.md) (the connection callback).
+- **Topics:** security; bookings.

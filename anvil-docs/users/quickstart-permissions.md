@@ -1,7 +1,7 @@
 ---
 title: "quickstart-permissions"
 doc-id: "mb-c9da739d"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Permissions](#quickstart-permissions)
 
@@ -108,3 +108,9 @@ Read more about [User authentication and authorisation](/docs/users).
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (Mybizz roles).
+- **Uses:** [[[default:anvil-docs/users/permissions]]](C:/dev/project-library-global/anvil-docs/users/permissions.md) (permissions); [[[default:anvil-docs/users/the-users-table]]](C:/dev/project-library-global/anvil-docs/users/the-users-table.md) (the table).
+- **Topics:** access and roles.

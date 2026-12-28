@@ -1,7 +1,7 @@
 ---
 title: "encrypting-secret-data"
 doc-id: "mb-8f91bf18"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Encrypting Secret Data with App Secrets](#encrypting-secret-data-with-app-secrets)
 
@@ -90,3 +90,9 @@ We welcome engagement from the security community. If you need to know more, hav
 ## [Customised audit](#customised-audit)
 
 Anvil supports customised audit capabilities that enhance traceability of material from the app secrets service, protecting against insider threats. For more information on these enterprise features, please get in touch with us at [security@anvil.works](mailto:security@anvil.works).
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) (only the Vault service uses secrets).
+- **Uses:** [[[default:anvil-docs/api/anvil.secrets]]](C:/dev/project-library-global/anvil-docs/api/anvil.secrets.md) (the module); [[[default:anvil-docs/workflows/security/_index]]](C:/dev/project-library-global/anvil-docs/workflows/security/_index.md) (security).
+- **Topics:** security.

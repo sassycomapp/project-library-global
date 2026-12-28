@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-a2a6a657"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Using CSS in Anvil Apps](#using-css-in-anvil-apps)
 
@@ -18,3 +18,9 @@ Every Anvil app includes a stylesheet called [`theme.css`](/articles/using-css#w
 ## [](#reusing-styles-with-roles)[Reusing Styles with Roles](using-css/roles)
 
 To apply consistent styling across multiple components, you can create reusable style classes called **Roles**. They can be applied to components through the Properties Panel or in the Form code. See [Roles](using-css/roles) to learn how to create and use them.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (theme rules design values).
+- **Uses:** [[[default:anvil-docs/client/customisation/using-css/roles]]](C:/dev/project-library-global/anvil-docs/client/customisation/using-css/roles.md) (styling with roles); [[[default:anvil-docs/client/customisation/assets]]](C:/dev/project-library-global/anvil-docs/client/customisation/assets.md) (theme assets).
+- **Topics:** screens.

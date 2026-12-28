@@ -1,7 +1,7 @@
 ---
 title: "restore"
 doc-id: "mb-1936ac8f"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Cluster Restore](#cluster-restore)
 
@@ -283,3 +283,8 @@ Pod configuration (`resources` and `affinity`) for restoring the git repository.
 ### pods.databaseRestore
 
 Pod configuration (`resources` and `affinity`) for restoring the databases.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/operator/_index]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/operator/_index.md) (the operator); [[[default:anvil-docs/enterprise/deployment/operator/cluster]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/operator/cluster.md) (settings).
+- **Topics:** hosting; database.

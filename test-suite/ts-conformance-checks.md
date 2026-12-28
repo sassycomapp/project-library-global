@@ -1,6 +1,6 @@
 ---
 title: "ts-conformance-checks"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-dd7a358e"
 ---
 # Test Suite — Conformance Checks
@@ -85,3 +85,8 @@ Every binding rule in Mybizz's global ADRs, specifications, policies and securit
 | Business | Mgmt only reads from FreeAgent | [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration.md) | RL-21 |
 | Business | Every incident recorded in Mgmt; insurer called first; ICO within 72 hours; clients notified without undue delay | [[[data-mybizz-mgt:business/mybizz-live/adr-business-insurance]]](C:/data-mybizz-mgt/business/mybizz-live/adr-business-insurance.md) | RL-22 |
 | Testing | Attacks attempted with real output; independent review; every fixed security finding keeps its test | [[[default:security-global/testing/sec-testing-adversarial-verification]]](C:/dev/project-library-global/security-global/testing/sec-testing-adversarial-verification.md); [[[default:security-global/testing/sec-testing-independent-review]]](C:/dev/project-library-global/security-global/testing/sec-testing-independent-review.md); [[[default:security-global/testing/sec-testing-regression-prevention]]](C:/dev/project-library-global/security-global/testing/sec-testing-regression-prevention.md); [[[default:security-global/testing/sec-testing-live-verification-standard]]](C:/dev/project-library-global/security-global/testing/sec-testing-live-verification-standard.md) | SC-15, SC-18, LG-07 |
+
+## Links
+
+- **Uses:** [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) (the tests that prove each rule); [[[default:test-suite/ts-rule-soundness-register]]](C:/dev/project-library-global/test-suite/ts-rule-soundness-register.md) (rules found unsound).
+- **Topics:** testing.

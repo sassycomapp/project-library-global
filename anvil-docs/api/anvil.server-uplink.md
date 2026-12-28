@@ -1,7 +1,7 @@
 ---
 title: "anvil.server-uplink"
 doc-id: "mb-6ff7ad13"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.server [uplink]` Module
 
@@ -38,3 +38,9 @@ Disconnect your uplink script from your anvil app. Your script is then free to c
 #### `wait_forever()` [(more info)](/docs/uplink/setting_up#connecting)
 
 A useful shortcut to keep your Python script running. This allows your app to `anvil.server.call` functions inside your Python script. You can use any other way to keep the process alive in place of this function.
+
+## Links
+
+- **Governs:** [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (the two Uplink keys in testing).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/external-resources/uplink/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/quickstart.md) (using the Uplink).
+- **Topics:** outside services; testing.

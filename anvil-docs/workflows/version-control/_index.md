@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-3a1c2cda"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Version Control and Collaboration](#version-control-and-collaboration)
 
@@ -32,3 +32,8 @@ Every Anvil app is a Git repository and you can connect your app to other git re
 ## [Workflows for collaboration](#workflows-for-collaboration)
 
 If you’re working in a team, it’s a good idea to adopt a standard workflow so you can collaborate smoothly. Here, you can find a list of suggested workflows suitable for small teams and large enterprises alike.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/workflows/version-control/quickstart]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/quickstart.md) (first use); [[[default:anvil-docs/workflows/version-control/version-control-anvil]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/version-control-anvil.md) (versions in Anvil); [[[default:anvil-docs/workflows/version-control/git/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/_index.md) (git).
+- **Topics:** hosting.

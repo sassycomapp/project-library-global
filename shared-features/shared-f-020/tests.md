@@ -1,6 +1,6 @@
 ---
 title: "shared-f-020-tests"
-updated: "2026-12-18"
+updated: "2026-12-28"
 doc-id: "mb-f85a011f"
 ---
 # shared-f-020 — Acceptance tests
@@ -26,3 +26,8 @@ Shared by every product that uses f-020. Rule numbers are those of `scope.md`; g
 | f-020-AT-15 | A capture form | Submit with the box ticked; open the confirmation link, then press Confirm | After submitting, consent is pending and no sequence email goes; opening the link alone changes nothing; after Confirm, consent is confirmed with the date and source, and the sequence sends | 3, 11 | SC |
 | f-020-AT-16 | Two contacts from a capture form with consent pending, enrolled in a sequence whose step 1 is due at once | Run the task; the first confirms on day 2; the second never confirms; run the task daily to day 31 | Both are held as `consent_pending`; the first receives step 1 after confirming; the second's enrolment ends `no_consent` once 30 days have passed | 3, 11 | BR |
 | f-020-AT-17 | A business in Italian | Open each form | Every fixed text is in Italian | 14 | LG |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md); [[[default:shared-features/shared-f-020/specification]]](C:/dev/project-library-global/shared-features/shared-f-020/specification.md).
+- **Topics:** testing; contacts.

@@ -1,7 +1,7 @@
 ---
 title: "adr-no-free-trial"
 doc-id: "mb-4d9be554"
-updated: "2026-12-18"
+updated: "2026-12-28"
 ---
 # No Free Trial
 
@@ -43,3 +43,9 @@ Every paying client receives its own client instance, with its own container and
 |---|---|
 | [[[default:adr-global/adr-tiers-model\|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) | The price and the setup services |
 | [[[default:specifications-global/spec-client-activation-runbook\|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md) | Provisioning process applies to all clients from day one |
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) (the plans and no money-back terms).
+- **Uses:** [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) (how the demo app works).
+- **Topics:** business; marketing.

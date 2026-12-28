@@ -1,7 +1,7 @@
 ---
 title: "changelog"
 doc-id: "mb-520a9495"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Anvil Operator Changelog](#anvil-operator-changelog)
 
@@ -297,3 +297,8 @@ spec:
 -   Logging improvements
 -   Restore PVCs to the same size as they were when backed up
 -   Fix issues with pod affinity
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/operator/_index]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/operator/_index.md) (the operator); [[[default:anvil-docs/enterprise/deployment/operator/cluster]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/operator/cluster.md) (settings).
+- **Topics:** hosting.

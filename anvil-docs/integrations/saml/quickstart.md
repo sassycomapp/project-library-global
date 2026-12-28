@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-0586c6ac"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: SAML Authentication](#quickstart-saml-authentication)
 
@@ -86,3 +86,9 @@ SAML authentication has more options for configuration; see [here](configuration
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/integrations/saml/_index]]](C:/dev/project-library-global/anvil-docs/integrations/saml/_index.md) (SAML); [[[default:anvil-docs/integrations/saml/configuration-options]]](C:/dev/project-library-global/anvil-docs/integrations/saml/configuration-options.md) (settings).
+- **Topics:** outside services; access and roles.

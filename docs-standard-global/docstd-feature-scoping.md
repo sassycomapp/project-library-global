@@ -54,7 +54,7 @@ A feature that enters PDLF unscoped is scoped by PDLF Step 15. Step 12 asks whic
 2. **Parts:** one heading per part number, with what the part adds and which products use it.
 3. **Rules:** every business rule, numbered, each stated once.
 4. **Limits:** what the feature does not do, so no build adds it.
-5. **Depends on:** the features this one needs, by number.
+5. **Depends on:** the features this one needs, each a link to that feature's `scope.md`, with what it is needed for.
 
 ### 4.2 specification.md
 
@@ -81,6 +81,10 @@ The facts about the outside provider that the design relies on, each with its so
 
 One file per decision that concerns this feature only, `adr-{name}.md`, with the sections Status, Context, Decision and Consequences.
 
+### 4.7 Links
+
+Every file of section 4 except `screens.md` ends with its Links section, as [[[default:adr-global/adr-document-frontmatter-and-identity]]](C:/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md) sets out.
+
 ## 5. Project features
 
 A project feature is scoped by the same steps in its project library's `features\{slug}-f-nnn\`, after the shared features it depends on are scoped. If a second product needs it while it is scoped, it becomes a shared feature first ([[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md) section 8).
@@ -96,3 +100,9 @@ A feature is scoped when:
 5. every description of the feature in another document agrees with the feature folder and names the feature number;
 6. no question of intent is open, and every answer is in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md);
 7. `mb-doc-check.py check` reports no broken link in any changed repository.
+
+## Links
+
+- **Governs:** [[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md) (where each fact lives).
+- **Uses:** [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (the feature's row and number); [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (David's answers); [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (rules for the schema file); [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) (test groups).
+- **Topics:** documents; PDLF.

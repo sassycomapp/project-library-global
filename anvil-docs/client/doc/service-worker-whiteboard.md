@@ -1,7 +1,7 @@
 ---
 title: "service-worker-whiteboard"
 doc-id: "mb-f8feb3a3"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 - service worker is for app-origin resources
 - goals:
@@ -206,3 +206,7 @@ updated: "2026-10-01"
   - `anvil.core.routes/wrap-cache-control` still gives `buildTime=0` the `no-cache, no-store` path
   - `serve-app` still marks app HTML cacheable without emitting `ETag`
 
+## Links
+
+- **Uses:** [[[default:anvil-docs/app-structure/app-structure]]](C:/dev/project-library-global/anvil-docs/app-structure/app-structure.md) (app settings).
+- **Topics:** screens; hosting.

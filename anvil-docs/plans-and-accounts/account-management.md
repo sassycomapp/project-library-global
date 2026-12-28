@@ -1,7 +1,7 @@
 ---
 title: "account-management"
 doc-id: "mb-3a9de3c1"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Account Management](#account-management)
 
@@ -134,3 +134,8 @@ Business plans can receive invoices via email, to do this select “Receive invo
 To permanently delete your Anvil account, your apps and all of your data from our systems, please contact [privacy@anvil.works](mailto:privacy@anvil.works) from the email address registered to your account.
 
 Once your account is deleted, your account will no longer be available in our systems. **You won’t be able to reactivate your previous account and you won’t be able to recover any apps or data.**
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/plans-and-accounts/_index]]](C:/dev/project-library-global/anvil-docs/plans-and-accounts/_index.md) (plans and accounts).
+- **Topics:** hosting.

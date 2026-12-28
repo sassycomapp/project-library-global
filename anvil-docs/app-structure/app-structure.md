@@ -610,24 +610,8 @@ Here's an example entry in `anvil.yaml` which adds and configures the Stripe Ser
 
  -->
 
+## Links
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (file and module naming); [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md) (what App 3 holds).
+- **Uses:** [[[default:anvil-docs/deployment/dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/dependencies.md) (app dependencies); [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (scheduled tasks); [[[default:anvil-docs/client/client-code/modules]]](C:/dev/project-library-global/anvil-docs/client/client-code/modules.md) (client modules); [[[default:anvil-docs/anvil-docs-readme]]](C:/dev/project-library-global/anvil-docs/anvil-docs-readme.md) (this corpus).
+- **Topics:** hosting; screens.

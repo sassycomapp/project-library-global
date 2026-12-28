@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-cfbba0eb"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Building the Front-End](#building-the-front-end)
 
@@ -38,3 +38,9 @@ Navigation in an Anvil app is handled by switching between Forms. You can switch
 ## [](#customisation)[Customisation](client/customisation)
 
 Anvil components can be customised in several ways. You can change colour schemes, create custom components from Forms, build components from scratch with HTML, apply CSS styling, or extend functionality with JavaScript.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (Mybizz form rules).
+- **Uses:** [[[default:anvil-docs/client/forms/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/_index.md) (forms); [[[default:anvil-docs/client/adding-ui-elements/_index]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/_index.md) (UI elements); [[[default:anvil-docs/client/events/_index]]](C:/dev/project-library-global/anvil-docs/client/events/_index.md) (events); [[[default:anvil-docs/client/client-code/modules]]](C:/dev/project-library-global/anvil-docs/client/client-code/modules.md) (client code).
+- **Topics:** screens.

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-021-tests"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-0ea52a91"
 ---
 # shared-f-021 — Acceptance tests
@@ -31,3 +31,8 @@ Shared by every product that uses f-021. Rule numbers are those of `scope.md`; g
 | f-021-AT-20 | Signed in as Manager | Save a task with a title, assignee, due time and notes, and no contact or lead; complete it; reopen it | It saves and is listed as open; completing sets `completed_at` and lists it as completed; reopening clears `completed_at` | 6 | LG |
 | f-021-AT-21 | A product with every source of tasks | Create a task by hand, by an automation rule, by a feature's `create_task` and by voice | Four tasks, with `source` `manual`, `automation`, `system` and `voice` | 7 | IN |
 | f-021-AT-22 | A task completed 91 days ago, one completed 89 days ago and an open task a year old | The nightly storage run | Only the task completed 91 days ago is deleted | 18 | LG |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md); [[[default:shared-features/shared-f-021/specification]]](C:/dev/project-library-global/shared-features/shared-f-021/specification.md).
+- **Topics:** testing; messages.

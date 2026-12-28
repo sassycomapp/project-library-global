@@ -1,7 +1,7 @@
 ---
 title: "sec-dependency-version-currency"
 doc-id: "mb-eaac5791"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Dependency and Tool Version Currency
 
@@ -40,3 +40,9 @@ None identified.
 ## Lessons Learned
 
 Confirmed this session: flagging a gap multiple times without converting it into a tracked task means it stays open indefinitely by default.
+
+## Links
+
+- **Governs:** [[[default:security-global/compliance/sec-cyber-essentials-compliance]]](C:/dev/project-library-global/security-global/compliance/sec-cyber-essentials-compliance.md) (security update control).
+- **Uses:** [[[default:security-global/infrastructure/sec-dependency-skill-supply-chain]]](C:/dev/project-library-global/security-global/infrastructure/sec-dependency-skill-supply-chain.md) (checking dependencies).
+- **Topics:** security.

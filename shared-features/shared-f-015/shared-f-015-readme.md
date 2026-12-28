@@ -10,3 +10,8 @@ The feature's name, number and the products that use it are in [[[default:docs-p
 ## Decisions of this feature
 
 - Decision 29 of [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md): one sample business per trade group.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (the feature's rules); [[[default:shared-features/shared-f-015/specification]]](C:/dev/project-library-global/shared-features/shared-f-015/specification.md) (how the feature works).
+- **Topics:** documents; database.

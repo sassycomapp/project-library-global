@@ -1,7 +1,7 @@
 ---
 title: "external-database"
 doc-id: "mb-1353e6b0"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Visualise data from an external database](#visualise-data-from-an-external-database)
 
@@ -136,3 +136,8 @@ Set your dashboard as your home page - or if you have a spare screen, display it
 You can see the full source code for this example here:
 
 [Open in Anvil](https://anvil.works/build?l=clone-link#clone:VCXTXA4LJBGZX6HB%3dPQLVYFBS5TBWWNFPRGGH7O7N)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/external-resources/external-database]]](C:/dev/project-library-global/anvil-docs/external-resources/external-database.md) (connecting); [[[default:anvil-docs/components/standard-components/plots]]](C:/dev/project-library-global/anvil-docs/components/standard-components/plots.md) (plots).
+- **Topics:** database; reports.

@@ -1,7 +1,7 @@
 ---
 title: "cluster"
 doc-id: "mb-dff30641"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Cluster Configuration](#cluster-configuration)
 
@@ -2061,3 +2061,8 @@ Default: `"anvil-<cluster-name>-accounting-db-creds-<suffix-token>"`
 #### secretNames.dataTablesDbCreds
 
 Default: `"anvil-<cluster-name>-data-tables-db-creds-<suffix-token>"`
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/operator/_index]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/operator/_index.md) (the operator); [[[default:anvil-docs/enterprise/deployment/operator/restore]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/operator/restore.md) (restore).
+- **Topics:** hosting.

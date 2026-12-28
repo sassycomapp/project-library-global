@@ -1,7 +1,7 @@
 ---
 title: "permissions"
 doc-id: "mb-1a9a848c"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [User Permissions](#user-permissions)
 
@@ -56,3 +56,9 @@ def get_secret_data():
 
   return app_tables.my_table.client_readable(role=user['role'])
 ```
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (Mybizz roles and permissions); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (role decorator).
+- **Uses:** [[[default:anvil-docs/users/the-users-table]]](C:/dev/project-library-global/anvil-docs/users/the-users-table.md) (the role column); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server functions).
+- **Topics:** access and roles; security.

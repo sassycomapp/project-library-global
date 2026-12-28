@@ -1,7 +1,7 @@
 ---
 title: "spec-deployment"
 doc-id: "mb-4a8a251d"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Mybizz — Deployment Specification
 
@@ -233,3 +233,9 @@ Mgmt's **Rebuild** action restores every client into a new managed PostgreSQL se
 7. Mgmt messages every client about the interruption.
 
 The rebuild restores the test client instance into a new database service before the first paying client ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 10).
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-dependency-update-model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md) (the update model).
+- **Uses:** [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (the five apps); [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md) (the deployment repository); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (instances and containers); [[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md) (capacity); [[[default:security-global/requirements/sec-requirements-pre-merge-master-template]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-pre-merge-master-template.md) (checks before release); [[[default:anvil-docs/workflows/version-control/git/quickstart]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/quickstart.md) (tags and copies between apps); [[[default:anvil-docs/deployment/environments/environments-and-code]]](C:/dev/project-library-global/anvil-docs/deployment/environments/environments-and-code.md) (published versions).
+- **Topics:** hosting; testing.

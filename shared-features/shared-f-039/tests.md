@@ -1,6 +1,6 @@
 ---
 title: "shared-f-039-tests"
-updated: "2026-12-19"
+updated: "2026-12-28"
 doc-id: "mb-b567ea07"
 ---
 # shared-f-039 — Acceptance tests
@@ -28,3 +28,8 @@ Shared by every product that uses f-039. Rule numbers are those of `scope.md`; g
 | f-039-AT-17 | A Staff member | Receive stock; write off | Receive allowed; write off refused | 10 | SC |
 | f-039-AT-18 | A location with stock | Make it inactive | `has_stock` | 1 | BR |
 | f-039-AT-19 | A visitor | Open a product page | Available or not, and "few left" at the threshold; no location counts | 2 | SC |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-039/scope]]](C:/dev/project-library-global/shared-features/shared-f-039/scope.md); [[[default:shared-features/shared-f-039/specification]]](C:/dev/project-library-global/shared-features/shared-f-039/specification.md).
+- **Topics:** database; testing.

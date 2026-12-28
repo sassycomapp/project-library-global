@@ -1,7 +1,7 @@
 ---
 title: "testing-in-tableau"
 doc-id: "mb-d41eaff3"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Testing your extension in Tableau](#testing-your-extension-in-tableau)
 
@@ -88,3 +88,8 @@ Make sure the URL is *exactly* as you copied it from the “Test in Tableau” d
 ### Anvil says my dashboard URL is not valid
 
 When you want to test your dashboard [inside the Anvil Editor](#test-your-dashboard-inside-the-anvil-editor), you need to provide the view URL for your dashboard. If you’re seeing this error, you have provided the wrong URL to Anvil.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/x/_index]]](C:/dev/project-library-global/anvil-docs/integrations/x/_index.md) (Anvil X).
+- **Topics:** outside services; reports.

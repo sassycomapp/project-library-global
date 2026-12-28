@@ -1,7 +1,7 @@
 ---
 title: "sec-detective-vs-preventive-controls"
 doc-id: "mb-c0f09dcc"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # Principle — Detective vs. Preventive Controls
 
@@ -26,3 +26,8 @@ For any given risk, ask explicitly: does this control stop the action, or only n
 ## Known Exceptions
 
 Some risks genuinely cannot be prevented structurally (e.g. semantic/judgment errors) and rely on detective controls plus human review by necessity — see [[[default:security-global/threat-models/sec-ai-agent-introduced-vulnerabilities]]](C:/dev/project-library-global/security-global/threat-models/sec-ai-agent-introduced-vulnerabilities.md). This is a real, accepted limitation, not a violation of this principle.
+
+## Links
+
+- **Uses:** [[[default:security-global/infrastructure/sec-audit-log-integrity]]](C:/dev/project-library-global/security-global/infrastructure/sec-audit-log-integrity.md) (logs are detective); [[[default:security-global/threat-models/sec-ai-agent-introduced-vulnerabilities]]](C:/dev/project-library-global/security-global/threat-models/sec-ai-agent-introduced-vulnerabilities.md) (agent risks).
+- **Topics:** security.

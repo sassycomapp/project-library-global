@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-9d55e919"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Background Tasks](#quickstart-background-tasks)
 
@@ -96,3 +96,9 @@ Read more about [Background Tasks](/docs/background-tasks) to find out how.
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-real-time-and-background-tasks]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) (Mybizz's background task rule).
+- **Uses:** [[[default:anvil-docs/server/background-tasks/_index]]](C:/dev/project-library-global/anvil-docs/server/background-tasks/_index.md) (background tasks).
+- **Topics:** screens.

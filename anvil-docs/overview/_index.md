@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-d821830a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Welcome to Anvil.](#welcome-to-anvil)
 
@@ -43,3 +43,8 @@ Anvil also has built-in support for:
 If you have questions that this documentation doesn’t answer, head over to the [Anvil Community Forum](https://anvil.works/forum)! The Anvil community is knowledgeable and helpful, so please do join us there.
 
 For more information on getting help in Anvil, see our full [list of resources](/docs/get-started/help).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/overview/quickstarts]]](C:/dev/project-library-global/anvil-docs/overview/quickstarts.md) (quickstarts); [[[default:anvil-docs/overview/faq]]](C:/dev/project-library-global/anvil-docs/overview/faq.md) (common questions); [[[default:anvil-docs/get-started/how-does-it-work]]](C:/dev/project-library-global/anvil-docs/get-started/how-does-it-work.md) (how Anvil works).
+- **Topics:** documents.

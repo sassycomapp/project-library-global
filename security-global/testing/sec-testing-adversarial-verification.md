@@ -1,7 +1,7 @@
 ---
 title: "sec-testing-adversarial-verification"
 doc-id: "mb-b996a457"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # Adversarial Verification
 
@@ -40,3 +40,9 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md) (attacks to attempt); [[[default:security-global/threat-models/sec-privilege-escalation]]](C:/dev/project-library-global/security-global/threat-models/sec-privilege-escalation.md) (attacks to attempt).
+- **Tested by:** [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) (the security tests).
+- **Topics:** security; testing.

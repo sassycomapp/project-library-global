@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-f83cb795"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Deploy in Kubernetes](#deploy-in-kubernetes)
 
@@ -14,3 +14,8 @@ Kubernetes deployments of Anvil Enterprise are managed by the [Anvil Operator](o
 In this section you will find guides for deployment on [AWS EKS](kubernetes/eks), [Azure AKS](kubernetes/aks), [Google GKE](kubernetes/gke), [Red Hat OpenShift](kubernetes/openshift) and [Oracle OKE](kubernetes/oke), but the Anvil Operator will work in any compliant Kubernetes environment.
 
 We can supply a sample Kubernetes Terraform template to get you started, or a [Managed Enterprise service](../managed-enterprise) if you don’t want to manage the infrastructure yourself. Deploying to an entirely air-gapped environment is also supported.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/kubernetes/installation]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/installation.md) (installing); [[[default:anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites.md) (prerequisites); [[[default:anvil-docs/enterprise/deployment/kubernetes/configuration]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/configuration.md) (configuration).
+- **Topics:** hosting.

@@ -1,7 +1,7 @@
 ---
 title: "anvil-docs-explainer"
 doc-id: "mb-37b917d4"
-updated: "2026-10-03"
+updated: "2026-12-28"
 ---
 # anvil-docs — Explainer
 
@@ -173,3 +173,8 @@ Locally: the prior suite's claim that two plain-text orphan notes exist in the
 corpus did not survive verification — a name-based search finds no such files.
 What is certain: there is no `_components.py` source and this corpus should not
 acquire one by inference. What is not certain: where the described notes went.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/anvil-docs-config]]](C:/dev/project-library-global/anvil-docs/anvil-docs-config.md) (current state); [[[default:anvil-docs/anvil-docs-reference]]](C:/dev/project-library-global/anvil-docs/anvil-docs-reference.md) (commands and rules).
+- **Topics:** documents.

@@ -1,7 +1,7 @@
 ---
 title: "adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic"
 doc-id: "mb-6278d6fd"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 
 # Stripe-Only Online Gateway and Mandatory Stripe Tax Basic
@@ -31,3 +31,9 @@ Ratified
 
 ## Justification
 - Restricting online payment to one gateway eliminates foreign-balance holding ambiguities and duplicate webhook infrastructure. Mandating Stripe Tax moves rate maintenance, threshold tracking and B2B tax-ID validation to a tax processor. Tax registration, returns and payment are the `Client`'s own responsibility.
+
+## Links
+
+- **Governs:** [[[default:policy-global/pol-stripe-payments-and-tax]]](C:/dev/project-library-global/policy-global/pol-stripe-payments-and-tax.md) (the client's tax responsibility); [[[default:specifications-global/spec-stripe-payments-and-tax]]](C:/dev/project-library-global/specifications-global/spec-stripe-payments-and-tax.md) (payment and tax behaviour).
+- **Uses:** [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (payments); [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md) (tax); [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (Stripe settings).
+- **Topics:** payments.

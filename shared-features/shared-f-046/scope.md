@@ -1,6 +1,6 @@
 ---
 title: "shared-f-046-scope"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-7e438c97"
 ---
 # shared-f-046 — Scope
@@ -34,3 +34,10 @@ Lets the client's customers write to the business on WhatsApp and receive replie
 ## Depends on
 
 - f-002 the Vault; f-003 setup wizard; f-004 settings; f-008 storage; f-012 management endpoint and instance requests; f-016 contacts; f-021 follow-ups; f-031 bookings; f-043 knowledge; f-045 transcription path; f-048 enquiry handling; f-049 approval and the action queue; `mb-5-mgmt` f-070, f-074, f-077, f-079.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (decision 17).
+- **Uses:** [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) (the Vault); [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (setup wizard); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (settings); [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (storage); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (management endpoint and instance requests); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts); [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md) (follow-ups); [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (bookings); [[[default:shared-features/shared-f-043/scope]]](C:/dev/project-library-global/shared-features/shared-f-043/scope.md) (knowledge); [[[default:shared-features/shared-f-045/scope]]](C:/dev/project-library-global/shared-features/shared-f-045/scope.md) (transcription path); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (enquiry handling); [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md) (approval and the action queue); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md).
+- **Tested by:** [[[default:shared-features/shared-f-046/tests]]](C:/dev/project-library-global/shared-features/shared-f-046/tests.md).
+- **Topics:** messages; outside services.

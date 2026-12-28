@@ -1,7 +1,7 @@
 ---
 title: "loading_indicator"
 doc-id: "mb-7fe318e2"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Loading Indicator](#loading-indicator)
 
@@ -73,3 +73,9 @@ You may want to remove some of the styling that comes with the default spinner, 
 ```
 
 CSS offers a wide range of options to customise your spinner using the numerous [properties](https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics#properties) available. If you’re new to styling Anvil apps with CSS, [check out our guide here](https://anvil.works/articles/using-css).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (theme rules design values).
+- **Uses:** [[[default:anvil-docs/client/adding-ui-elements/loading-indicator]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/loading-indicator.md) (the indicator); [[[default:anvil-docs/client/customisation/using-css/_index]]](C:/dev/project-library-global/anvil-docs/client/customisation/using-css/_index.md) (CSS).
+- **Topics:** screens.

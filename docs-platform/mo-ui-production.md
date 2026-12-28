@@ -1,7 +1,7 @@
 ---
 title: "mo-ui-production"
 doc-id: "mb-a19c4d89"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Mybizz — Method of Operation: UI Production
 
@@ -109,3 +109,9 @@ In the same run, for each old form the ticket replaces:
 1. In a PDLF run Claude Code saves the project's own repositories with `pdlf-commit.sh`, and nothing else. App 2, release tags and every other repository are committed by David.
 2. Claude Code plans before it builds, and touches only the files its task names.
 3. The old forms a ticket replaces leave the application in the same run that adds its new forms, so the application never holds two versions of a form.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (every form meets these); [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md) (names); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (form text in five languages); [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (platform mechanics).
+- **Uses:** [[[default:docs-standard-global/docstd-screens-model]]](C:/dev/project-library-global/docs-standard-global/docstd-screens-model.md) (the screen requirement); [[[default:anvil-docs/client/forms/forms-as-html]]](C:/dev/project-library-global/anvil-docs/client/forms/forms-as-html.md) (Anvil HTML forms); [[[default:anvil-docs/components/material-3/components]]](C:/dev/project-library-global/anvil-docs/components/material-3/components.md) (the theme's components); [[[default:anvil-docs/client/events/_index]]](C:/dev/project-library-global/anvil-docs/client/events/_index.md) (wiring events); [[[default:anvil-docs/client/component-properties/data-bindings]]](C:/dev/project-library-global/anvil-docs/client/component-properties/data-bindings.md) (showing data on forms).
+- **Topics:** screens; PDLF.

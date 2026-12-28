@@ -1,7 +1,7 @@
 ---
 title: "anvil.plotly_templates"
 doc-id: "mb-7bb86ca3"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.plotly_templates` Module
 
@@ -26,3 +26,9 @@ Sets the default plotly template
 #### `templates`
 
 A dictionary of custom templates for anvil themes
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (theme rules colours).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules).
+- **Topics:** reports; screens.

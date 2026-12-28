@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-c139ff13"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [UI Elements](#ui-elements)
 
@@ -70,3 +70,9 @@ You can use native HTML elements in your apps and combine them with Anvil compon
 ## [](#loading-indicator)[Loading Indicator](/docs/client/adding-ui-elements/loading-indicator)
 
 A loading indicator is displayed on your client when your app is retrieving data. You can also configure your loading indicator through code.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (which components forms use).
+- **Uses:** [[[default:anvil-docs/client/adding-ui-elements/containers]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/containers.md) (containers); [[[default:anvil-docs/client/adding-ui-elements/alerts-and-notifications]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/alerts-and-notifications.md) (alerts); [[[default:anvil-docs/client/adding-ui-elements/adding-html-elements]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/adding-html-elements.md) (HTML elements); [[[default:anvil-docs/components/material-3/_index]]](C:/dev/project-library-global/anvil-docs/components/material-3/_index.md) (Mybizz's components).
+- **Topics:** screens.

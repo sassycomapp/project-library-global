@@ -1,7 +1,7 @@
 ---
 title: "anvil.http"
 doc-id: "mb-ec56ae51"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.http` Module
 
@@ -88,3 +88,9 @@ URL-decode a string. Raises UrlEncodingError on failure.
 #### `url_encode(string_to_encode)`
 
 URL-encode a string
+
+## Links
+
+- **Governs:** [[[default:security-global/threat-models/sec-outbound-lookup-services]]](C:/dev/project-library-global/security-global/threat-models/sec-outbound-lookup-services.md) (rules for outbound lookups).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/external-resources/http-apis/making-http-requests/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/making-http-requests/quickstart.md) (making requests).
+- **Topics:** outside services.

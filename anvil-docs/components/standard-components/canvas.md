@@ -1,7 +1,7 @@
 ---
 title: "canvas"
 doc-id: "mb-60029614"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Canvas](#canvas)
 
@@ -340,3 +340,9 @@ Returns the width of the canvas, in pixels
 #### `reset_context()`
 
 Should be called after manually changing the width or height of the canvas. Used to trigger a redraw via the `reset` event handler.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (which components forms use).
+- **Uses:** [[[default:anvil-docs/components/standard-components/_index]]](C:/dev/project-library-global/anvil-docs/components/standard-components/_index.md) (the library); [[[default:anvil-docs/api/anvil]]](C:/dev/project-library-global/anvil-docs/api/anvil.md) (canvas members).
+- **Topics:** screens; reports.

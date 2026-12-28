@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-21a433dc"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Using Anvil from a Local IDE](#using-anvil-from-a-local-ide)
 
@@ -169,3 +169,8 @@ anvil config set anvilUrl https://anvil.mycompany.com
 ```
 
 For more details, [see the npm page](https://www.npmjs.com/package/@anvil-works/anvil-cli).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/using-another-ide/quickstart]]](C:/dev/project-library-global/anvil-docs/using-another-ide/quickstart.md) (first use); [[[default:anvil-docs/using-another-ide/commands]]](C:/dev/project-library-global/anvil-docs/using-another-ide/commands.md) (commands); [[[default:anvil-docs/using-another-ide/creating-and-editing-apps]]](C:/dev/project-library-global/anvil-docs/using-another-ide/creating-and-editing-apps.md) (editing apps).
+- **Topics:** hosting.

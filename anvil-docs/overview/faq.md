@@ -1,7 +1,7 @@
 ---
 title: "faq"
 doc-id: "mb-a121a68d"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [FAQ](#faq)
 
@@ -273,3 +273,8 @@ We’d love to hear from you. Share your feedback on our [Community Forum](https
 To request a feature, post in the [Feature Requests category](https://anvil.works/forum/c/feature-requests). We prioritise requests that get the most community interest.
 
 If you’re on the [Production plan](../plans-and-accounts/free-vs-paid#production), you can also send feature requests directly to [support@anvil.works](mailto:support@anvil.works).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/overview/_index]]](C:/dev/project-library-global/anvil-docs/overview/_index.md) (overview); [[[default:anvil-docs/plans-and-accounts/_index]]](C:/dev/project-library-global/anvil-docs/plans-and-accounts/_index.md) (plans).
+- **Topics:** documents.

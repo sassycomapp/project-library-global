@@ -1,6 +1,6 @@
 ---
 title: "shared-f-030-scope"
-updated: "2026-12-23"
+updated: "2026-12-28"
 doc-id: "mb-c3daf7a2"
 ---
 # shared-f-030 — Scope
@@ -29,3 +29,10 @@ Gives the client a blog on its own website that search engines find and people s
 ## Depends on
 
 - f-004 switches and settings; f-005 cards; f-009 personal data and rate limits; f-013 closed state; f-015 sample rows; f-016 contacts; f-020 sources; f-022 assists; f-023 voice; f-026 consent and form notices; f-027 public pages, edit mode, page views; f-029 media.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (decision 19).
+- **Uses:** [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (switches and settings); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (cards); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (personal data and rate limits); [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) (closed state); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample rows); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts); [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) (sources); [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md) (assists); [[[default:shared-features/shared-f-023/scope]]](C:/dev/project-library-global/shared-features/shared-f-023/scope.md) (voice); [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md) (consent and form notices); [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md) (public pages, edit mode, page views); [[[default:shared-features/shared-f-029/scope]]](C:/dev/project-library-global/shared-features/shared-f-029/scope.md) (media).
+- **Tested by:** [[[default:shared-features/shared-f-030/tests]]](C:/dev/project-library-global/shared-features/shared-f-030/tests.md).
+- **Topics:** website pages; marketing.

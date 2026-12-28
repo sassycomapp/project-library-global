@@ -1,7 +1,7 @@
 ---
 title: "loading-indicator"
 doc-id: "mb-02a7bedc"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Loading Indicator](#loading-indicator)
 
@@ -67,3 +67,9 @@ Here’s a clone link to an example app that demonstrates the behaviour:
 ## [Customising and styling the loading indicator](#customising-and-styling-the-loading-indicator)
 
 For information on changing and/or styling the default loading indicator, see the UI [styling documentation](https://anvil.works/docs/client/customisation/using-css/loading_indicator).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (loading states).
+- **Uses:** [[[default:anvil-docs/client/customisation/using-css/loading_indicator]]](C:/dev/project-library-global/anvil-docs/client/customisation/using-css/loading_indicator.md) (styling the indicator); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server calls).
+- **Topics:** screens.

@@ -1,6 +1,6 @@
 ---
 title: "shared-f-038-tests"
-updated: "2026-12-19"
+updated: "2026-12-28"
 doc-id: "mb-49fb5fe6"
 ---
 # shared-f-038 — Acceptance tests
@@ -34,3 +34,8 @@ Shared by every product that uses f-038. Rule numbers are those of `scope.md`; g
 | f-038-AT-23 | 11 imports in an hour | Import | `rate_limited` | 12 | SC |
 | f-038-AT-24 | A Staff member | Save a product | Refused; listing allowed | 13 | SC |
 | f-038-AT-25 | A description with a `<script>` tag | Save and view | The script removed; text shown | 13 | SC |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md); [[[default:shared-features/shared-f-038/specification]]](C:/dev/project-library-global/shared-features/shared-f-038/specification.md).
+- **Topics:** website pages; testing.

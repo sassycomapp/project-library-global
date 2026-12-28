@@ -1,7 +1,7 @@
 ---
 title: "adr-timezone-utc-storage-display-conversion"
 doc-id: "mb-5ba3ccea"
-updated: "2026-11-10"
+updated: "2026-12-28"
 ---
 # Client Timezone: IANA String, UTC Storage, Display-Time Conversion
 Status: Accepted
@@ -42,3 +42,9 @@ should be centralised — not duplicated per function.
 - Every datetime column holds UTC.
 - `business_profile.timezone` holds the client's IANA timezone string, set at onboarding.
 - One central server helper converts UTC to the client's timezone for display; client code never converts.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (platform mechanics).
+- **Uses:** [[[default:anvil-docs/workflows/dealing-with-timezones]]](C:/dev/project-library-global/anvil-docs/workflows/dealing-with-timezones.md) (datetimes in Anvil); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (where the timezone is set).
+- **Topics:** database; screens.

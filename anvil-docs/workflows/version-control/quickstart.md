@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-5b3e1cf4"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Version Control](#quickstart-version-control)
 
@@ -48,3 +48,8 @@ If branches have changes that conflict with each other, you won’t be able to m
 ## [Commence Collaboration](#commence-collaboration)
 
 You can create multiple branches of your app at once, which works extrememly well for collaboration. Multiple developers can make changes to a single app without stepping on each other’s toes. You can read more about the recommended workflow for collaboration [here](/docs/version-control#recommended-workflow-for-collaboration).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/workflows/version-control/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/_index.md) (version control).
+- **Topics:** hosting.

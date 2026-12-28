@@ -1,7 +1,7 @@
 ---
 title: "what-is-version-control"
 doc-id: "mb-0c3576f3"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [What is Version Control?](#what-is-version-control)
 
@@ -46,3 +46,8 @@ Then, it will combine both sets of changes.
 Of course, sometimes Anvil can’t automatically combine both sets of changes. For example, if both sides have edited the same line of code, they will *conflict*, and you will need to sort them out by hand before completing the merge.
 
 You can read more about [resolving conflicts](version-control-anvil#resolving-conflicts) here.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/workflows/version-control/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/_index.md) (version control).
+- **Topics:** hosting.

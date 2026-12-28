@@ -1,7 +1,7 @@
 ---
 title: "dependencies"
 doc-id: "mb-5e6ce2be"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Depending On Other Apps](#depending-on-other-apps)
 
@@ -44,3 +44,9 @@ By default, when you add a dependency on an app, you depend on the `master` bran
 -   **Released versions:** If an app has tagged a particular version with a tag that begins with `v` and then dot-separated numbers (eg `v1.0.1`), you can choose that version when depending on the app.
 
 -   **Other branches:** If an app has branches other than `master`, then you can depend on any of those branches. (Branch names containing the `/` character will not be available to choose.)
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-strict-one-way-schema-dependency]]](C:/dev/project-library-global/adr-global/adr-strict-one-way-schema-dependency.md) (one-way dependency); [[[default:adr-global/adr-dependency-based-not-multi-tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) (App 2 as dependency).
+- **Uses:** [[[default:anvil-docs/deployment/environments/_index]]](C:/dev/project-library-global/anvil-docs/deployment/environments/_index.md) (versions); [[[default:anvil-docs/deployment/runtime-repo-dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/runtime-repo-dependencies.md) (dependencies on the App Server).
+- **Topics:** hosting; screens.

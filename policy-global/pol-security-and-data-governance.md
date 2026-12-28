@@ -1,7 +1,7 @@
 ---
 title: "pol-security-and-data-governance"
 doc-id: "mb-e779e1b8"
-updated: "2026-12-17"
+updated: "2026-12-28"
 ---
 # Policy — Security and Data Governance
 
@@ -64,3 +64,8 @@ accidentally left unprotected; a grep does not.
 Every project this operation builds on Anvil.works. Applies to every server function,
 every credential, every offboarding event, without exception.
 
+## Links
+
+- **Governs:** [[[default:policy-global/pol-anvil-first-development]]](C:/dev/project-library-global/policy-global/pol-anvil-first-development.md) (enforcement severity); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (security requirements).
+- **Uses:** [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) (secrets in the Vault); [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md) (the client's data and storage); [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (keeping tables from client code); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server functions check the role).
+- **Topics:** security; access and roles; personal data and law.

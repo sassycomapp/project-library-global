@@ -1,7 +1,7 @@
 ---
 title: "sec-server-side-authority"
 doc-id: "mb-39909683"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # Principle — Server-Side Authority
 
@@ -27,3 +27,9 @@ Before trusting any value in a security-relevant decision, ask: did this value o
 ## Known Exceptions
 
 None — this principle applies universally to every security-relevant server function in this project.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server-side checks).
+- **Uses:** [[[default:security-global/threat-models/sec-authentication-session]]](C:/dev/project-library-global/security-global/threat-models/sec-authentication-session.md) (sign-in threats); [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md) (access control threats); [[[default:security-global/threat-models/sec-payment-manipulation]]](C:/dev/project-library-global/security-global/threat-models/sec-payment-manipulation.md) (payment threats); [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (tables closed to client code); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server functions).
+- **Topics:** security; access and roles.

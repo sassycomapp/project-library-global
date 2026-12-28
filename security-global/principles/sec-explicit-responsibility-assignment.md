@@ -1,7 +1,7 @@
 ---
 title: "sec-explicit-responsibility-assignment"
 doc-id: "mb-0c5fb360"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # Principle — Explicit Responsibility Assignment
 
@@ -25,3 +25,8 @@ For any new feature or system, every real security concern it touches should be 
 ## Known Exceptions
 
 None identified.
+
+## Links
+
+- **Uses:** [[[default:security-global/cloud/sec-anvil-platform-responsibility-boundary]]](C:/dev/project-library-global/security-global/cloud/sec-anvil-platform-responsibility-boundary.md) (platform against application); [[[default:security-global/threat-models/sec-broken-access-control-within-instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md) (access control duty).
+- **Topics:** security.

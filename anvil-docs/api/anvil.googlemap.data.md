@@ -1,7 +1,7 @@
 ---
 title: "anvil.googlemap.data"
 doc-id: "mb-c2034fae"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.GoogleMap.Data` Module
 
@@ -220,3 +220,8 @@ Create a new 'StyleOptions' object
 **visible** - *boolean* — Whether the feature is visible.
 
 **z_index** - *number* — All features are displayed on the map in order of their zIndex, with higher values displaying in front of features with lower values.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/api/anvil.googlemap]]](C:/dev/project-library-global/anvil-docs/api/anvil.googlemap.md) (the map component); [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules).
+- **Topics:** screens; outside services.

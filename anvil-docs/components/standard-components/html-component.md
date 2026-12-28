@@ -1,7 +1,7 @@
 ---
 title: "html-component"
 doc-id: "mb-2cb3ed2d"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [HtmlComponent](#htmlcomponent)
 
@@ -93,3 +93,9 @@ At runtime, Anvil doesn’t create a separate `HtmlComponent` for every individu
 -   an HTML element with an `anvil:` attribute, such as `anvil:name`
 
 When an HTML element has an `anvil:` attribute, that element becomes its own `HtmlComponent`.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-htmltemplate-use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) (HTMLTemplate is banned).
+- **Uses:** [[[default:anvil-docs/client/forms/forms-as-html]]](C:/dev/project-library-global/anvil-docs/client/forms/forms-as-html.md) (Forms as HTML); [[[default:anvil-docs/client/adding-ui-elements/adding-html-elements]]](C:/dev/project-library-global/anvil-docs/client/adding-ui-elements/adding-html-elements.md) (HTML elements).
+- **Topics:** screens.

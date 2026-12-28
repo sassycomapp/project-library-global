@@ -1,6 +1,6 @@
 ---
 title: "shared-f-037-tests"
-updated: "2026-12-19"
+updated: "2026-12-28"
 doc-id: "mb-64ff03eb"
 ---
 # shared-f-037 — Acceptance tests
@@ -35,3 +35,8 @@ Shared by every product that uses f-037. Rule numbers are those of `scope.md`; g
 | f-037-AT-24 | A Canadian consumer | Buy | Full terms shown before payment; copy emailed at once | 9 | LG |
 | f-037-AT-25 | A variant at 20.00 for 60 days, then 25.00 for 10 days, then 18.00 with compare-at 25.00 | Any visitor opens the product | Earlier price 20.00 shown, not 25.00 | 10 | BR |
 | f-037-AT-26 | A sale, then a release changing a value | View the sale's rights | Unchanged; the sale keeps its rule-set version | 11 | DM |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-037/scope]]](C:/dev/project-library-global/shared-features/shared-f-037/scope.md); [[[default:shared-features/shared-f-037/specification]]](C:/dev/project-library-global/shared-features/shared-f-037/specification.md).
+- **Topics:** personal data and law; testing.

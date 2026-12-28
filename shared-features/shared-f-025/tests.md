@@ -1,6 +1,6 @@
 ---
 title: "shared-f-025-tests"
-updated: "2026-12-18"
+updated: "2026-12-28"
 doc-id: "mb-e978e93f"
 ---
 # shared-f-025 — Acceptance tests
@@ -28,3 +28,8 @@ Shared by every product that uses f-025. Rule numbers are those of `scope.md`; g
 | f-025-AT-17 | Sample data present, outside demo mode | A real Customer opens the portal | No sample record shows | 9 | BR |
 | f-025-AT-18 | Demo mode | Switch to the Customer role | The portal opens on the sample business | 9 | LG |
 | f-025-AT-19 | Palette Warm Coral, Customer language `it` | Open the portal | Warm Coral and Italian | 10 | LG |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md); [[[default:shared-features/shared-f-025/specification]]](C:/dev/project-library-global/shared-features/shared-f-025/specification.md).
+- **Topics:** testing; screens.

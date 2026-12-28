@@ -1,6 +1,6 @@
 ---
 title: "shared-f-047-research"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-e32797fb"
 ---
 # Mybizz SMS Provider Research
@@ -31,3 +31,7 @@ What the public documentation of SMSGate states about the points that [[[default
 
 1. Each of the five events reaches a test instance with a valid signature.
 2. The install on a current Android phone, and the battery settings that keep the app running.
+
+## Links
+
+- **Topics:** messages; outside services.

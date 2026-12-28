@@ -1,7 +1,7 @@
 ---
 title: "quickstart"
 doc-id: "mb-d0bb08df"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Quickstart: Connect to code on your local machine](#quickstart-connect-to-code-on-your-local-machine)
 
@@ -118,3 +118,8 @@ Read more about [connecting your app to any external Python code](/docs/uplink).
 ### Want another quickstart?
 
 Every quickstart is on the [Quickstarts](/docs/overview/quickstarts) page.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/external-resources/uplink/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/_index.md) (the Uplink); [[[default:anvil-docs/external-resources/uplink/setting-up]]](C:/dev/project-library-global/anvil-docs/external-resources/uplink/setting-up.md) (setting up).
+- **Topics:** outside services; testing.

@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-d93f7dca"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [New Material 3 Theme](#new-material-3-theme)
 
@@ -91,3 +91,9 @@ The Material 3 theme has [two layouts](material-3/layouts) designed for page nav
 
 -   [Navigation Rail Layout](material-3/layouts#navigation-rail-layout)
 -   [Navigation Drawer Layout](material-3/layouts#navigation-drawer-layout)
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (theme rules design values).
+- **Uses:** [[[default:anvil-docs/components/material-3/components]]](C:/dev/project-library-global/anvil-docs/components/material-3/components.md) (component list); [[[default:anvil-docs/components/material-3/layouts]]](C:/dev/project-library-global/anvil-docs/components/material-3/layouts.md) (layouts); [[[default:anvil-docs/client/forms/layouts/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/_index.md) (how layouts work).
+- **Topics:** screens.

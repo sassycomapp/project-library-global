@@ -1,7 +1,7 @@
 ---
 title: "google"
 doc-id: "mb-a0dfdbcf"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Google SSO](#google-sso)
 
@@ -15,3 +15,9 @@ To prepare for this, create a new application via the [Google Developer Console]
 It’s possible to create separate Google applications for SSO in the Anvil Editor vs logging into your apps, or you can use the same credentials for both. It is usually better to create separate applications for each purpose, as this improves security isolation.
 
 Note down your Google Client IDs and Client Secrets, you’ll need these later.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods).
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/prerequisites/_index]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/prerequisites/_index.md) (prerequisites).
+- **Topics:** hosting; access and roles.

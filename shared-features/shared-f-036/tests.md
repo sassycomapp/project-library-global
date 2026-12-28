@@ -1,6 +1,6 @@
 ---
 title: "shared-f-036-tests"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-e44f6d28"
 ---
 # shared-f-036 — Acceptance tests
@@ -28,3 +28,8 @@ Shared by every product that uses f-036. Rule numbers are those of `scope.md`; g
 | f-036-AT-17 | A lost dispute on a membership | Close it | The membership feature's `on_closed` runs | 5 | IN |
 | f-036-AT-18 | A dispute with a pack | Press Submit | The response fee and its return on a win are shown; nothing is sent until confirmed | 5 | LG |
 | f-036-AT-19 | Evidence files of 50 pages together | Add them | `too_many_pages` | 4 | BR |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-036/scope]]](C:/dev/project-library-global/shared-features/shared-f-036/scope.md); [[[default:shared-features/shared-f-036/specification]]](C:/dev/project-library-global/shared-features/shared-f-036/specification.md).
+- **Topics:** payments; testing.

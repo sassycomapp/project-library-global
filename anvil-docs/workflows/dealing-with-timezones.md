@@ -1,7 +1,7 @@
 ---
 title: "dealing-with-timezones"
 doc-id: "mb-1776a23d"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Dealing with timezones](#dealing-with-timezones)
 
@@ -35,3 +35,9 @@ aware_custom = datetime(2017,11,16,23,45,15,0, anvil.tz.tzoffset(hours=3))
 # 'stamped' with the UTC+3 timezone
 # 2017-11-16 23:45:15+03:00
 ```
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-timezone-utc-storage-display-conversion]]](C:/dev/project-library-global/adr-global/adr-timezone-utc-storage-display-conversion.md) (store UTC and display local).
+- **Uses:** [[[default:anvil-docs/api/anvil.tz]]](C:/dev/project-library-global/anvil-docs/api/anvil.tz.md) (the module); [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (datetime columns).
+- **Topics:** database.

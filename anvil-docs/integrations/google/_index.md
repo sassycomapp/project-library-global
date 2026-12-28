@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-423dd491"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Google Service](#google-service)
 
@@ -30,3 +30,8 @@ You can automate sending of emails using Gmail (although check whether the [Emai
 ### Using Google REST APIs
 
 There are also convenient ways to get and refresh [Google REST API](google/google-rest-apis) access tokens. In combination with Anvil’s [HTTP module](/docs/http-apis/making-http-requests), this makes it easy to integrate your Anvil app with any Google APIs. In our code example, we show you how to get emails from the logged-in user’s Gmail inbox.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/integrations/google/authenticating-users]]](C:/dev/project-library-global/anvil-docs/integrations/google/authenticating-users.md) (sign-in); [[[default:anvil-docs/integrations/google/google-drive]]](C:/dev/project-library-global/anvil-docs/integrations/google/google-drive.md) (Drive); [[[default:anvil-docs/integrations/google/gmail]]](C:/dev/project-library-global/anvil-docs/integrations/google/gmail.md) (Gmail); [[[default:anvil-docs/integrations/google/google-rest-apis]]](C:/dev/project-library-global/anvil-docs/integrations/google/google-rest-apis.md) (REST APIs).
+- **Topics:** outside services.

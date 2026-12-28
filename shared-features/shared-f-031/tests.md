@@ -1,6 +1,6 @@
 ---
 title: "shared-f-031-tests"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-bdac7e50"
 ---
 # shared-f-031 — Acceptance tests
@@ -49,3 +49,8 @@ Shared by every product that uses f-031. Rule numbers are those of `scope.md`; g
 | f-031-AT-38 | A connected team member with a private event in the main calendar | Inspect the granted scopes and the requests to Google | Only `calendar.freebusy` and `calendar.app.created`; no details of the private event are read | 11 | SC |
 | f-031-AT-39 | A Manager, and a Staff member who takes no bookings | The Manager marks the Staff member as taking bookings | The booking page offers them by name, with no photo or specialisations until they add them; the same call by an Admin or Staff is refused `not_allowed` | 2 | SC |
 | f-031-AT-40 | A practitioner signed in | Saves their own photo, specialisations and video link, then tries the same for a colleague | Their own are saved and show on the booking page; the colleague's are refused `not_allowed` for every role | 2 | SC |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md); [[[default:shared-features/shared-f-031/specification]]](C:/dev/project-library-global/shared-features/shared-f-031/specification.md).
+- **Topics:** bookings; testing.

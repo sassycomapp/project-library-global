@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-75e688da"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Host your Anvil Apps on your own computer](#host-your-anvil-apps-on-your-own-computer)
 
@@ -26,3 +26,9 @@ To learn more about the Anvil App Server, take a look at the project on GitHub:
 ## [How-to Guides for Popular Cloud Services](#how-to-guides-for-popular-cloud-services)
 
 Want to deploy your Anvil app to popular cloud hosting services like AWS? We’ve got [step-by-step guides](/docs/how-to/app-server/cloud-deployment-guides) for a bunch of popular providers.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (how client instances run).
+- **Uses:** [[[default:anvil-docs/how-to/app-server/cloud-deployment-guides/_index]]](C:/dev/project-library-global/anvil-docs/how-to/app-server/cloud-deployment-guides/_index.md) (cloud guides); [[[default:anvil-docs/how-to/app-server/linux-ssh-key-setup]]](C:/dev/project-library-global/anvil-docs/how-to/app-server/linux-ssh-key-setup.md) (cloning).
+- **Topics:** hosting.

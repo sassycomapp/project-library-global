@@ -1,7 +1,7 @@
 ---
 title: "docstd-software-requirements-specification"
 doc-id: "mb-dd0fe55c"
-updated: "2026-10-24"
+updated: "2026-12-28"
 ---
 # {Project Name} — Software Requirements Specification (SRS)
 
@@ -121,3 +121,8 @@ remove this closing note. Relationship to PDLF's own process: Step 15
 (`/plan-eng-review`) performs the pipeline's own deep architecture/edge-case review — this
 SRS is the standard, portable technical artifact; it complements that review, it does not
 substitute for it, and the two should be reconciled, not left to silently diverge.*
+
+## Links
+
+- **Uses:** [[[default:docs-standard-global/docstd-product-requirements-document]]](C:/dev/project-library-global/docs-standard-global/docstd-product-requirements-document.md) (the requirements it details).
+- **Topics:** documents.

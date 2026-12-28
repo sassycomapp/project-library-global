@@ -1,7 +1,7 @@
 ---
 title: "data-security"
 doc-id: "mb-802201b3"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Data Security with Data Tables](#data-security-with-data-tables)
 
@@ -121,3 +121,9 @@ When a column is client-hidden:
 -   Rows returned from Server Modules to the client will not include that column’s data, while the same row accessed in the Server Module code will include it.
 -   Client code cannot access this column, regardless of the [table’s permissions](/docs/data-tables/data-security#relaxing-permissions).
 -   [Views](#views) returned to the client exclude client-hidden columns.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (data access rules); [[[default:adr-global/adr-data-access-patterns]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) (server-only access).
+- **Uses:** [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (using tables); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server modules); [[[default:anvil-docs/data-tables/model-classes/client-writable]]](C:/dev/project-library-global/anvil-docs/data-tables/model-classes/client-writable.md) (client writes).
+- **Topics:** database; security.

@@ -1,7 +1,7 @@
 ---
 title: "offline-apps"
 doc-id: "mb-a1def251"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Running an app offline](#running-an-app-offline)
 
@@ -82,3 +82,8 @@ Note that the persistence of `localStorage` depends on the browser. After severa
 In the following Todo app, we explore some strategies for working with data offline. Launching the app offline is possible since it caches user data from the previous sessions. If the app goes offline during a session, attempts to save data on the server are also cached.
 
 [Open in Anvil](https://anvil.works/build?l=clone-link#clone:H4CJHWDLCP2EIJRJ%3d77RD4EZMG2RAMWKJZ76M2OZ2)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/doc/service-worker-whiteboard]]](C:/dev/project-library-global/anvil-docs/client/doc/service-worker-whiteboard.md) (service worker design); [[[default:anvil-docs/client/customisation/assets]]](C:/dev/project-library-global/anvil-docs/client/customisation/assets.md) (assets).
+- **Topics:** screens; hosting.

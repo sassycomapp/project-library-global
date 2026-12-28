@@ -1,7 +1,7 @@
 ---
 title: "sec-verify-dont-trust-claims"
 doc-id: "mb-0db0d898"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # Principle — Verify, Don't Trust Claims
 
@@ -26,3 +26,8 @@ For any consequential claim ("this is fixed," "this is secure," "this was checke
 ## Known Exceptions
 
 None — this applies to claims made by this project's own AI agents and by external sources equally.
+
+## Links
+
+- **Uses:** [[[default:security-global/threat-models/sec-ai-agent-introduced-vulnerabilities]]](C:/dev/project-library-global/security-global/threat-models/sec-ai-agent-introduced-vulnerabilities.md) (agent claims).
+- **Topics:** security.

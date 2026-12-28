@@ -1,6 +1,6 @@
 ---
 title: "spec-stripe-payments-and-tax"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-6169d3d2"
 ---
 
@@ -80,3 +80,9 @@ All run in Stripe test mode with a Mybizz test account.
 | T-30 | Switch to Live with failing live conditions | Refused with the failing notice |
 | T-31 | Rotate the key | New key verified before the old one is replaced |
 | T-32 | Disconnect | Endpoints deleted, Vault entries removed, card payment off, records kept, N-11 |
+
+## Links
+
+- **Governs:** [[[default:policy-global/pol-stripe-payments-and-tax]]](C:/dev/project-library-global/policy-global/pol-stripe-payments-and-tax.md) (rules).
+- **Uses:** [[[default:docs-platform/stripe-config]]](C:/dev/project-library-global/docs-platform/stripe-config.md) (values); [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) (sequences); [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) (webhook endpoints).
+- **Topics:** payments; testing.

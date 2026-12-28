@@ -1,7 +1,7 @@
 ---
 title: "git-configuration"
 doc-id: "mb-87fc3eb9"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Usable configuration with Git](#usable-configuration-with-git)
 
@@ -134,3 +134,8 @@ There you have it - a secure, functional configuration editor, ready for our non
 Why not [clone this example app](/ide#clone:HWXTRQXTLJMXJEM2=S7KOIA2QBEJB4LTCNCS2A24Y), read its source code, and try it out yourself?
 
 [Open in Anvil](https://anvil.works/build?l=clone-link#clone:HWXTRQXTLJMXJEM2%3dS7KOIA2QBEJB4LTCNCS2A24Y)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/workflows/version-control/git/secrets-across-repos]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/secrets-across-repos.md) (secrets); [[[default:anvil-docs/deployment/environments/environments-and-code]]](C:/dev/project-library-global/anvil-docs/deployment/environments/environments-and-code.md) (per-environment settings).
+- **Topics:** hosting; security.

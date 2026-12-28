@@ -1,6 +1,6 @@
 ---
 title: "shared-f-025-scope"
-updated: "2026-12-18"
+updated: "2026-12-28"
 doc-id: "mb-71bf196f"
 ---
 # shared-f-025 — Scope
@@ -30,3 +30,9 @@ Gives each customer of the client a signed-in place to see and manage the custom
 ## Depends on
 
 - f-001 accounts and roles; f-006 language; f-009 data requests; f-010 design; f-013 suspension; f-014 demo mode; f-015 sample rows; f-016 contacts and email preferences; f-017 quotes; f-018 email; f-020 enquiry form; f-024 reviews; f-032 invoices.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (accounts and roles); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) (the Customer's language); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (data requests); [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md) (palette and logo); [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) (suspension); [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) (demo mode); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample rows); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts and email preferences); [[[default:shared-features/shared-f-017/scope]]](C:/dev/project-library-global/shared-features/shared-f-017/scope.md) (quotes); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (email); [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) (the enquiry form); [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md) (reviews); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (invoices).
+- **Tested by:** [[[default:shared-features/shared-f-025/tests]]](C:/dev/project-library-global/shared-features/shared-f-025/tests.md).
+- **Topics:** screens; access and roles; contacts.

@@ -1,7 +1,7 @@
 ---
 title: "environments-and-code"
 doc-id: "mb-3bf356b1"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Learning about Environments from Code](#learning-about-environments-from-code)
 
@@ -36,3 +36,8 @@ else:
     DB_URL = "postgres:test_database"
     DB_PASSWORD = anvil.secrets.get_secret("db_pw_test")
 ```
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/deployment/environments/_index]]](C:/dev/project-library-global/anvil-docs/deployment/environments/_index.md) (environments); [[[default:anvil-docs/api/anvil]]](C:/dev/project-library-global/anvil-docs/api/anvil.md) (app environment classes).
+- **Topics:** hosting.

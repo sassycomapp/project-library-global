@@ -1,7 +1,7 @@
 ---
 title: "connecting-your-account"
 doc-id: "mb-0eff6ade"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Connecting Your Account](#connecting-your-account)
 
@@ -71,3 +71,8 @@ Custom Model Provider is available on [Anvil Enterprise](/enterprise). Click **C
 ## [Disconnecting your AI account](#disconnecting-your-ai-account)
 
 To disconnect an AI provider, open your account settings by clicking **Manage agent authentication** from the menu at the top of the Chats panel or from the menu next to the **Move** button in the open conversation. Under **AI Connections**, click **Remove connection** next to the provider you want to disconnect.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/ai/_index]]](C:/dev/project-library-global/anvil-docs/ai/_index.md) (how the agent works); [[[default:anvil-docs/ai/agent-chat-window]]](C:/dev/project-library-global/anvil-docs/ai/agent-chat-window.md) (using the chat).
+- **Topics:** AI and voice.

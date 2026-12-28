@@ -1,7 +1,7 @@
 ---
 title: "sec-testing-regression-prevention"
 doc-id: "mb-f763bac6"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Security Regression Prevention
 
@@ -41,3 +41,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are kept and run); [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) (the test list).
+- **Topics:** security; testing.

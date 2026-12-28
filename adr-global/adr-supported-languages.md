@@ -1,7 +1,7 @@
 ---
 title: "adr-supported-languages"
 doc-id: "mb-cd4f258a"
-updated: "2026-11-30"
+updated: "2026-12-28"
 ---
 # Supported Languages
 
@@ -27,3 +27,9 @@ The Mybizz language offering included Portuguese. The decision is to remove it a
 
 - No Mybizz application offers Portuguese.
 - Every document, schema value, translation, template, test and help video that lists or counts the supported languages states these five and no others.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (how translation is done).
+- **Uses:** [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) (the app language).
+- **Topics:** languages.

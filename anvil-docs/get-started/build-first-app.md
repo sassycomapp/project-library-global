@@ -1,7 +1,7 @@
 ---
 title: "build-first-app"
 doc-id: "mb-3cfb2dd2"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Build a Hello World app](#build-a-hello-world-app)
 
@@ -239,3 +239,8 @@ Extend your apps to allow multiple users to log in and manage their own data.
 Create a reusable Layout Form to add naviation to multi-page apps.
 
 [Tutorial: Using Layouts in multi-page apps](/docs/get-started/how-does-it-work)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/forms/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/_index.md) (forms); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server code); [[[default:anvil-docs/data-tables/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/_index.md) (Data Tables); [[[default:anvil-docs/deployment/quickstart]]](C:/dev/project-library-global/anvil-docs/deployment/quickstart.md) (publishing).
+- **Topics:** screens.

@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-bd2f84ba"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Deploy the Anvil App Server to your own cloud server](#deploy-the-anvil-app-server-to-your-own-cloud-server)
 
@@ -28,3 +28,9 @@ In this guide, we will demonstrate how to deploy an Anvil app to a Google Cloud 
 ### How to deploy an Anvil app on Linode
 
 In this guide, we will demonstrate how to deploy an Anvil app to Linode.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (the chosen hosting).
+- **Uses:** [[[default:anvil-docs/how-to/app-server/_index]]](C:/dev/project-library-global/anvil-docs/how-to/app-server/_index.md) (the App Server).
+- **Topics:** hosting.

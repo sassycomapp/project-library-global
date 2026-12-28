@@ -1,7 +1,7 @@
 ---
 title: "sec-business-logic-race-conditions"
 doc-id: "mb-e8c2e350"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Threat Model — Business Logic and Race Condition Abuse
 
@@ -55,3 +55,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (atomic checks).
+- **Topics:** security; database.

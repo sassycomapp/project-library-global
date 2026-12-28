@@ -1,7 +1,7 @@
 ---
 title: "data-bindings"
 doc-id: "mb-fc8ce702"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Data Bindings](#data-bindings)
 
@@ -96,3 +96,8 @@ If you want to write back data when the text box changes, you can do this with i
 ```
 
 In fact, the above code is not *quite* equivalent to a Data Binding, because it does not ignore KeyErrors. You can, of course, do this yourself with a `try`/`except` block.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/component-properties/_index]]](C:/dev/project-library-global/anvil-docs/client/component-properties/_index.md) (properties); [[[default:anvil-docs/client/forms/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/_index.md) (forms).
+- **Topics:** screens.

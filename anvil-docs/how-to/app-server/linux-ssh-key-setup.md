@@ -1,7 +1,7 @@
 ---
 title: "linux-ssh-key-setup"
 doc-id: "mb-bd9f649a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Setting up an SSH key to clone your Anvil app with Git](#setting-up-an-ssh-key-to-clone-your-anvil-app-with-git)
 
@@ -90,3 +90,8 @@ Now we have our keys set up, we can clone our Anvil app onto our server. Click t
 If you entered a passphrase when creating your SSH key in step 1, you will be prompted for the passphrase.
 
 Your app will now be cloned to your Linux machine and is ready to use with the [Anvil App Server](https://github.com/anvil-works/anvil-runtime/blob/master/doc/getting-started.md).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/workflows/version-control/git/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/_index.md) (git access).
+- **Topics:** hosting.

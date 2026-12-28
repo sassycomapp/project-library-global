@@ -1,7 +1,7 @@
 ---
 title: "adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes"
 doc-id: "mb-48490a7a"
-updated: "2026-12-09"
+updated: "2026-12-28"
 ---
 
 # Single Tax-Point Invoice Trigger, Post-Issue Immutability and Credit Notes
@@ -29,3 +29,9 @@ Ratified
 
 ## Justification
 - Prevents double-invoicing and erroneous overdue alerts on paid bookings, maintains an unbroken statutory audit trail, and ensures net tax reported in `App4` matches Stripe Tax filings.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-accounting-implementation]]](C:/dev/project-library-global/specifications-global/spec-accounting-implementation.md) (accounting rules); [[[default:specifications-global/spec-stripe-payments-and-tax]]](C:/dev/project-library-global/specifications-global/spec-stripe-payments-and-tax.md) (payment behaviour).
+- **Uses:** [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (invoices and credit notes); [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (cancellation settings on services); [[[default:docs-platform/stripe-reference]]](C:/dev/project-library-global/docs-platform/stripe-reference.md) (reversing tax).
+- **Topics:** payments; personal data and law.

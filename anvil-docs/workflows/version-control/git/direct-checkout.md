@@ -1,7 +1,7 @@
 ---
 title: "direct-checkout"
 doc-id: "mb-ef6cc53c"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Clone Your App’s Source Code Locally](#clone-your-apps-source-code-locally)
 
@@ -39,3 +39,8 @@ You can edit the files in the repo and make commits. You can then push these com
 To authenticate your local Git with Anvil, you can either use your Anvil username and password, or add an SSH public key. To do this, click “add your SSH public key to Anvil” in the Clone with Git dialog. This will open up your account settings where you can enter the SSH key. This must be the SSH key you’re using with Git.
 
 If you’re using two factor authentication you must use SSH rather than username and password.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/workflows/version-control/git/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/_index.md) (git).
+- **Topics:** hosting.

@@ -1,7 +1,7 @@
 ---
 title: "scripts"
 doc-id: "mb-f33a25d8"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Scripts](#scripts)
 
@@ -101,3 +101,8 @@ Every Script is available as a [Background Task](background-tasks), named `scrip
 Scripts can access `anvil.server.task_state`, just like any other Background Task, and that state can be retrieved by calling `get_state()` on the task object. See the [Background Tasks documentation](background-tasks) for details.
 
 If you want to provide status updates while your Script is running - for example, to indicate progress - use `launch_background_task()` instead of `run_task()` and poll the task state and completion status in your own code.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/server/server-modules/_index]]](C:/dev/project-library-global/anvil-docs/server/server-modules/_index.md) (server modules); [[[default:anvil-docs/api/anvil.script]]](C:/dev/project-library-global/anvil-docs/api/anvil.script.md) (the module).
+- **Topics:** screens.

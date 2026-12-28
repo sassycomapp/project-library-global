@@ -1,7 +1,7 @@
 ---
 title: "sql-access"
 doc-id: "mb-ea67a73b"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Direct SQL Access](#direct-sql-access)
 
@@ -75,3 +75,9 @@ If you are used to using SQL, there are three options available:
 2.  **Connect to an [existing, external database](/docs/data-tables/external-database).** Anvil’s [self-service package installation](https://anvil.works/docs/server/custom-packages) (available with the Python 3.10 server environment) allows you to install and manage Python libraries, including those required for connecting to popular databases such as PostgreSQL, MySQL, MongoDB, Microsoft SQL Server, and Oracle. If you need help installing a driver for an external database, please email [contact@anvil.works](mailto:contact@anvil.works).
 
 3.  **Purchase a Production Plan or Enterprise installation of Anvil.** With a Production Plan or a private installation, you will receive full SQL access to all of your data tables. Please email [sales@anvil.works](mailto:sales@anvil.works) for more details.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-data-access-patterns]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) (how Mybizz reads data).
+- **Uses:** [[[default:anvil-docs/data-tables/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/_index.md) (Data Tables); [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (access control).
+- **Topics:** database; security.

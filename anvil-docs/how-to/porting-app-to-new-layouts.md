@@ -1,7 +1,7 @@
 ---
 title: "porting-app-to-new-layouts"
 doc-id: "mb-395ce296"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Using Layouts in your app](#using-layouts-in-your-app)
 
@@ -86,3 +86,8 @@ Here’s a link if you would like to clone a finished example:
 [Open in Anvil](https://anvil.works/build?l=clone-link#clone:53LI5KDBQJPHVATK%3dF4PKH7RRYXYEHUZYQUWS5AFE)
 
 To learn more about Layouts, check out our [documentation here](/docs/ui/layouts#layouts).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/forms/layouts/_index]]](C:/dev/project-library-global/anvil-docs/client/forms/layouts/_index.md) (layouts); [[[default:anvil-docs/components/material-3/layouts]]](C:/dev/project-library-global/anvil-docs/components/material-3/layouts.md) (Material 3 layouts).
+- **Topics:** screens.

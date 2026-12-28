@@ -1,7 +1,7 @@
 ---
 title: "anvil.email"
 doc-id: "mb-0db7e1ec"
-updated: "2026-10-04"
+updated: "2026-12-28"
 ---
 ## `anvil.email` Module
 
@@ -173,3 +173,9 @@ Send an email
 -   `attachments` - A list of Media objects to send as attachments with this email.
 
 -   `inline_attachments` - Inline that can be used in this email's HTML, for example in <img> tags. Must be a dictionary whose keys are IDs and values are Media objects. IDs can then be used in a message's HTML with 'cid:xxx' URIs.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-amazon-ses-email-and-crm]]](C:/dev/project-library-global/adr-global/adr-amazon-ses-email-and-crm.md) (Amazon SES is the only email service).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/server/email/sending-and-receiving]]](C:/dev/project-library-global/anvil-docs/server/email/sending-and-receiving.md) (how Anvil email works); [[[default:anvil-docs/api/anvil.email.message]]](C:/dev/project-library-global/anvil-docs/api/anvil.email.message.md) (message classes).
+- **Topics:** messages.

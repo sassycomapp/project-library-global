@@ -1,7 +1,7 @@
 ---
 title: "files-on-disk"
 doc-id: "mb-78dfd2d5"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Files on Disk](#files-on-disk)
 
@@ -80,3 +80,8 @@ def read_a_file():
     contents = f.read()
     print(contents)
 ```
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/other-concepts/working-with-files/media/_index]]](C:/dev/project-library-global/anvil-docs/other-concepts/working-with-files/media/_index.md) (Media objects); [[[default:anvil-docs/api/anvil.media]]](C:/dev/project-library-global/anvil-docs/api/anvil.media.md) (the module).
+- **Topics:** media.

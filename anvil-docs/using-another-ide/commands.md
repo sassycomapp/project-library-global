@@ -1,7 +1,7 @@
 ---
 title: "commands"
 doc-id: "mb-a9b85f78"
-updated: "2026-11-06"
+updated: "2026-12-28"
 ---
 # [Anvil CLI commands](#anvil-cli-commands)
 
@@ -143,3 +143,8 @@ anvil validate client_code
 -   `anvil version` when troubleshooting
 -   `anvil update` if the CLI tells you a newer version is available
 -   `anvil help <command>` or `anvil <command> --help` for full command details
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/using-another-ide/_index]]](C:/dev/project-library-global/anvil-docs/using-another-ide/_index.md) (working outside the editor).
+- **Topics:** hosting.

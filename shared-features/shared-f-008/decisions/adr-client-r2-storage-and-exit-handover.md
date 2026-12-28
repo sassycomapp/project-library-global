@@ -1,6 +1,6 @@
 ---
 title: "adr-client-r2-storage-and-exit-handover"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-f9c1cc3d"
 ---
 # `client-r2-storage-and-exit-handover` ADR — Each Client Has Its Own R2 Storage, and Leaves With It
@@ -51,3 +51,8 @@ Every client instance already has its own container and its own database. Shared
 - Offboarding follows this ADR; each application's project library holds its offboarding procedure ([[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md)).
 - The exit export is a function of every Mybizz application, proven on the test client before the application's first release.
 
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md) (the client's data at exit).
+- **Uses:** [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (the rules that carry out this decision); [[[default:shared-features/shared-f-008/specification]]](C:/dev/project-library-global/shared-features/shared-f-008/specification.md) (folders, nightly run and export); [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (where the bucket token is held).
+- **Topics:** hosting; outside services; personal data and law.

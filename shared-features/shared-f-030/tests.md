@@ -1,6 +1,6 @@
 ---
 title: "shared-f-030-tests"
-updated: "2026-12-18"
+updated: "2026-12-28"
 doc-id: "mb-b1e57629"
 ---
 # shared-f-030 — Acceptance tests
@@ -31,3 +31,8 @@ Shared by every product that uses f-030. Rule numbers are those of `scope.md`; g
 | f-030-AT-20 | — | Request `/_/api/blog-image/{slug}` of a draft | 404 | 10 | SC |
 | f-030-AT-21 | Content saved with a `<script>` and an `onclick` attribute | Open the post | Neither survives | 2 | SC |
 | f-030-AT-22 | A post with a YouTube video, first visit | Open it | The placeholder shows until consent | 10 | SC |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-030/scope]]](C:/dev/project-library-global/shared-features/shared-f-030/scope.md); [[[default:shared-features/shared-f-030/specification]]](C:/dev/project-library-global/shared-features/shared-f-030/specification.md).
+- **Topics:** website pages; testing.

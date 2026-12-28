@@ -1,7 +1,7 @@
 ---
 title: "client-writable"
 doc-id: "mb-c3df580a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Client-Writable Models](#client-writable-models)
 
@@ -62,3 +62,9 @@ For example, if we have a row with a client-updatable model, and we update the `
 4.  The model’s `_do_update()` function decides that this update is permitted, and calls `super()._do_update({'name': 'foo'}, True)`.
 
 5.  The superclass `_do_update()` sends the update to the Anvil database.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-data-access-patterns]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) (server-only access); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server-side checks).
+- **Uses:** [[[default:anvil-docs/data-tables/model-classes/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/model-classes/_index.md) (model classes); [[[default:anvil-docs/data-tables/data-security]]](C:/dev/project-library-global/anvil-docs/data-tables/data-security.md) (permissions).
+- **Topics:** database; security.

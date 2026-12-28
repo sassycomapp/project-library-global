@@ -1,7 +1,7 @@
 ---
 title: "faster-storage"
 doc-id: "mb-a2cb0f8c"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Faster Storage](#faster-storage)
 
@@ -54,3 +54,8 @@ With Faster Storage, you can configure what happens when a referenced row is del
 In ’link-to-multiple’ columns, the legacy storage engine preserves the difference between `None` and an empty list (`[]`).
 
 Faster Storage always returns an empty list (`[]`). If you set the value of a ’link-to-multiple’ column to `None`, it will have the same effect as setting it to `[]`.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/data-tables/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/_index.md) (Data Tables); [[[default:anvil-docs/data-tables/legacy-tables]]](C:/dev/project-library-global/anvil-docs/data-tables/legacy-tables.md) (the older engine).
+- **Topics:** database.

@@ -1,7 +1,7 @@
 ---
 title: "site-map"
 doc-id: "mb-5cab9775"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # Anvil Docs — Confirmed Site Map (Step 1a)
 
@@ -338,3 +338,8 @@ Each heading is a top-level area; nested bullets are its pages, to leaf depth.
 - [Using Plotly Express in Anvil](/docs/how-to/plotly-express)
 - [Upload a large file directly to S3](/docs/how-to/upload-large-files-to-s3)
 - [Port an app to new Layouts](/docs/how-to/porting-app-to-new-layouts)
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/anvil-docs-reference]]](C:/dev/project-library-global/anvil-docs/anvil-docs-reference.md) (how to use it); [[[default:anvil-docs/anvil-docs-readme]]](C:/dev/project-library-global/anvil-docs/anvil-docs-readme.md) (what the folder holds).
+- **Topics:** documents.

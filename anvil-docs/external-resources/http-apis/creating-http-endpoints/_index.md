@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-1b72917a"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Creating HTTP APIs](#creating-http-apis)
 
@@ -312,3 +312,9 @@ This will serve the `WelcomeForm` UI and make `{ "user": "alice" }` available at
 If you haven’t yet [published](../../deployment) your app (or if you’ve published a version that people are using), it’s useful to be able to test the HTTP endpoints of the version you’re developing.
 
 To do this, use a [Development Environment](../../deployment/environments#development-environments) to get a private URL that refers to the version of your app you have open in the editor – a bit like the **Run** button, but accessible from outside the Anvil Editor. This allows you to flip between writing code and testing it with a program like [curl](https://curl.se) or [Postman](https://postman.com).
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) (Mybizz endpoint rules); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (rate limits and checks).
+- **Uses:** [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart.md) (first endpoint); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/authentication]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/authentication.md) (authentication); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/security-cross-site]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/security-cross-site.md) (safety).
+- **Topics:** outside services.

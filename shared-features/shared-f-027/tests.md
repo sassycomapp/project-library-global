@@ -1,6 +1,6 @@
 ---
 title: "shared-f-027-tests"
-updated: "2026-12-18"
+updated: "2026-12-28"
 doc-id: "mb-9b777312"
 ---
 # shared-f-027 — Acceptance tests
@@ -30,3 +30,8 @@ Shared by every product that uses f-027. Rule numbers are those of `scope.md`; g
 | f-027-AT-19 | Visitors loading a page continuously | A Manager saves an edit to that page; a crawler loads it | The save succeeds without `changed_elsewhere`; the crawler's view is not counted | 9 | BR |
 | f-027-AT-20 | — | Run an accessibility check on Home and Contact | WCAG 2.2 AA passes | 10 | LG |
 | f-027-AT-21 | A heading saved as `<script>alert(1)</script>` | Open the page | It shows as text | 4 | SC |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md); [[[default:shared-features/shared-f-027/specification]]](C:/dev/project-library-global/shared-features/shared-f-027/specification.md).
+- **Topics:** testing; website pages.

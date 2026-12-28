@@ -1,7 +1,7 @@
 ---
 title: "anvil.tables"
 doc-id: "mb-355dd9a1"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.tables` Module
 
@@ -156,3 +156,9 @@ Superclass of all table exceptions
 #### `TransactionConflict`
 
 Raised when a transaction conflicts and has been aborted.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-data-access-patterns]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) (how Mybizz reads data).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (using tables); [[[default:anvil-docs/api/anvil.tables.query]]](C:/dev/project-library-global/anvil-docs/api/anvil.tables.query.md) (query operators); [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (transactions).
+- **Topics:** database.

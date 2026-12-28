@@ -1,7 +1,7 @@
 ---
 title: "caching"
 doc-id: "mb-88a71aa9"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Caching](#caching)
 
@@ -148,3 +148,8 @@ When navigating to `/my-app/profiles/user-2`, the router module generates the fo
 `/my-app/profiles/user-2:{}`
 
 Since this key is different from the one generated when navigating to `/my-app/profiles/user-1`, opening User 2’s page will not retrieve User 1’s content. It will instead either fetch whatever is stored under this different key or create new instances and store them under it for later use.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/client/navigation/routing/_index]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/_index.md) (routing); [[[default:anvil-docs/client/navigation/routing/router]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/router.md) (the router); [[[default:anvil-docs/client/navigation/routing/parameters]]](C:/dev/project-library-global/anvil-docs/client/navigation/routing/parameters.md) (cache keys).
+- **Topics:** screens.

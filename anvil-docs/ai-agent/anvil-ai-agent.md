@@ -1,7 +1,7 @@
 ---
 title: "anvil-ai-agent"
 doc-id: "mb-53f8aa46"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # The Anvil AI Agent — What It Can Do and How MyBizz Uses It
 
@@ -84,3 +84,9 @@ Every agent prompt MyBizz uses states three things: exactly what to change, ever
 ---
 
 *End of file — anvil-ai-agent.md*
+
+## Links
+
+- **Governs:** [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) (who builds Mybizz forms).
+- **Uses:** [[[default:anvil-docs/ai/_index]]](C:/dev/project-library-global/anvil-docs/ai/_index.md) (how the agent works); [[[default:anvil-docs/ai/agent-chat-window]]](C:/dev/project-library-global/anvil-docs/ai/agent-chat-window.md) (using the chat); [[[default:anvil-docs/ai/connecting-your-account]]](C:/dev/project-library-global/anvil-docs/ai/connecting-your-account.md) (connecting a provider); [[[default:anvil-docs/how-to/prompting-best-practices]]](C:/dev/project-library-global/anvil-docs/how-to/prompting-best-practices.md) (prompting advice); [[[default:anvil-docs/data-tables/multiple-databases]]](C:/dev/project-library-global/anvil-docs/data-tables/multiple-databases.md) (schema changes).
+- **Topics:** AI and voice; PDLF.

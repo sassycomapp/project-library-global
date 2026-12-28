@@ -3,7 +3,7 @@ title: "adr-plan-summary-display-text"
 status: Accepted
 date: 2026-11-12
 doc-id: "mb-f22fd6c4"
-updated: "2026-12-17"
+updated: "2026-12-28"
 ---
 # The plan summary's amounts are display text
 
@@ -21,3 +21,8 @@ Every money record of the client's business is stored as whole cents of the curr
 - The Plan and billing page renders the stored text; it never reformats it.
 
 *End of `adr-plan-summary-display-text` ADR*
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (the plan_summary management action); [[[default:shared-features/shared-f-034/scope]]](C:/dev/project-library-global/shared-features/shared-f-034/scope.md) (the money rules this is an exception to); [[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) (the Plan and billing page).
+- **Topics:** payments; database.

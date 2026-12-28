@@ -1,7 +1,7 @@
 ---
 title: "sec-denial-of-service-resource-exhaustion"
 doc-id: "mb-bd1ea30a"
-updated: "2026-12-17"
+updated: "2026-12-28"
 ---
 # Threat Model — Denial of Service and Resource Exhaustion
 
@@ -41,3 +41,9 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (rate limits).
+- **Uses:** [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) (endpoint limits); [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (rate counters).
+- **Topics:** security; hosting.

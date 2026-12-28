@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-cc931b9e"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [HTTP APIs](#http-apis)
 
@@ -45,3 +45,8 @@ def get_user(id):
 ```
 
 See [Creating HTTP Endpoints](http-apis/creating-http-endpoints) for details.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/_index.md) (creating endpoints); [[[default:anvil-docs/external-resources/http-apis/making-http-requests/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/making-http-requests/_index.md) (making requests).
+- **Topics:** outside services.

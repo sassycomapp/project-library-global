@@ -1,7 +1,7 @@
 ---
 title: "oke"
 doc-id: "mb-0ada6c73"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Oracle Kubernetes Engine](#oracle-kubernetes-engine)
 
@@ -12,3 +12,8 @@ Once you have collected the [Anvil Enterprise Prerequisites](../prerequisites), 
 ## [Install Anvil](#install-anvil)
 
 If you have an existing OKE Cluster ready to use, you can proceed directly to the [Anvil Enterprise Installation](installation).
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/kubernetes/installation]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/installation.md) (installing); [[[default:anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites.md) (prerequisites).
+- **Topics:** hosting.

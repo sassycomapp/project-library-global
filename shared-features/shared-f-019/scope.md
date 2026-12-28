@@ -1,6 +1,6 @@
 ---
 title: "shared-f-019-scope"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-e7d3f8f7"
 ---
 # shared-f-019 — Scope
@@ -32,3 +32,10 @@ The client keeps in touch with its customers from inside Mybizz, with no separat
 ## Depends on
 
 - f-004 `marketing_enabled`; f-005 summaries and alerts; f-006 the business language; f-009 restriction and erasure; f-015 sample rows; f-016 contacts, segments and payments; f-018 sending and events; f-020 and f-021 enrolment.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) (the monthly marketing email limit).
+- **Uses:** [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (marketing_enabled); [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) (summaries and the unsubscribe alert); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) (the business language); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (restriction and erasure); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample rows); [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md) (contacts, segments and payments); [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) (sending, consent and events); [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) (enrolment from a lead capture); [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md) (enrolment by automation rules).
+- **Tested by:** [[[default:shared-features/shared-f-019/tests]]](C:/dev/project-library-global/shared-features/shared-f-019/tests.md).
+- **Topics:** marketing; messages; reports.

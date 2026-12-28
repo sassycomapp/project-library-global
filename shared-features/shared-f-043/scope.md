@@ -1,6 +1,6 @@
 ---
 title: "shared-f-043-scope"
-updated: "2026-12-23"
+updated: "2026-12-28"
 doc-id: "mb-01bb7b0a"
 ---
 # shared-f-043 — Scope
@@ -33,3 +33,10 @@ Holds what the client has approved for the AI and the team to say: the business 
 ## Depends on
 
 - f-004 business profile; f-001 roles; f-015 sample data; f-022 AI and assists; f-031 services and free times; f-048 enquiry handling; f-049 approval.
+
+## Links
+
+- **Governs:** [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md) (decision 17).
+- **Uses:** [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) (business profile); [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles); [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) (sample data); [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md) (AI and assists); [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (services and free times); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (enquiry handling); [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md) (approval).
+- **Tested by:** [[[default:shared-features/shared-f-043/tests]]](C:/dev/project-library-global/shared-features/shared-f-043/tests.md).
+- **Topics:** AI and voice; messages.

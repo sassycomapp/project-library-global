@@ -1,7 +1,7 @@
 ---
 title: "transactions"
 doc-id: "mb-b93e0746"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Transactions](#transactions)
 
@@ -87,3 +87,9 @@ with tables.Transaction(relaxed=True):
     # This code will also execute in a relaxed transaction
     # (without automatic retries)
 ```
+
+## Links
+
+- **Governs:** [[[default:security-global/threat-models/sec-business-logic-race-conditions]]](C:/dev/project-library-global/security-global/threat-models/sec-business-logic-race-conditions.md) (atomic checks required).
+- **Uses:** [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (using tables).
+- **Topics:** database.

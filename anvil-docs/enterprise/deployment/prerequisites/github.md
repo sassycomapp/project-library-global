@@ -1,7 +1,7 @@
 ---
 title: "github"
 doc-id: "mb-78f2a13e"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [GitHub SSO](#github-sso)
 
@@ -18,3 +18,8 @@ Copy the updated link into your browser and follow the steps to create the GitHu
 You’ll also need to generate a random webhook secret and add it to the GitHub App configuration. Note the webhook secret down too.
 
 Finally, if you want Anvil to access repositories associated with a GitHub Organization, go to “Advanced” and click the “Make Public” button. You can then click “Install App” and select the accounts that you wish to grant access to.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/prerequisites/_index]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/prerequisites/_index.md) (prerequisites).
+- **Topics:** hosting; access and roles.

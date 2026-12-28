@@ -1,7 +1,7 @@
 ---
 title: "installation"
 doc-id: "mb-6880f0ba"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Installation in Kubernetes](#installation-in-kubernetes)
 
@@ -73,3 +73,8 @@ kubectl apply -f anvil-cluster.yml
 ```
 
 The [Anvil Operator](../operator) will notice the new Anvil Cluster resource and create all the necessary Kubernetes Resources for your cluster. Once your DNS records are installed, you can visit your local Anvil Enterprise installation by typing your chosen primary domain name into your browser.
+
+## Links
+
+- **Uses:** [[[default:anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/k8s-prerequisites.md) (prerequisites); [[[default:anvil-docs/enterprise/deployment/kubernetes/configuration]]](C:/dev/project-library-global/anvil-docs/enterprise/deployment/kubernetes/configuration.md) (configuration).
+- **Topics:** hosting.

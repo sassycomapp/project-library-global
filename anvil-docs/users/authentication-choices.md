@@ -1,7 +1,7 @@
 ---
 title: "authentication-choices"
 doc-id: "mb-300c500f"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 # [Authentication Choices](#authentication-choices)
 
@@ -75,3 +75,9 @@ This is available on our Enterprise plans. Please email [contact@anvil.works](ma
 Anvil can authenticate users using SAML Authentication - see [SAML Authentication](../integrations/saml) for more information.
 
 This is available to users on Business plans and above. Please email [contact@anvil.works](mailto:contact@anvil.works?subject=SAML+authentication) for more information.
+
+## Links
+
+- **Governs:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (the permitted sign-in methods and password rules).
+- **Uses:** [[[default:anvil-docs/users/_index]]](C:/dev/project-library-global/anvil-docs/users/_index.md) (the Users service); [[[default:anvil-docs/users/two-factor-authentication]]](C:/dev/project-library-global/anvil-docs/users/two-factor-authentication.md) (second factor).
+- **Topics:** access and roles; security.

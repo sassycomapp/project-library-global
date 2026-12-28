@@ -1,7 +1,7 @@
 ---
 title: "call-context"
 doc-id: "mb-a4eb3354"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Call Context](#call-context)
 
@@ -38,3 +38,9 @@ It’s also sometimes important to know how the current server function was call
 `remote_caller.type` tells us exactly what type of code or event triggered this call (can be `"browser"`, `"server_module"`, `"http"`, `"email"`, `"uplink"`, `"client_uplink"` or `"background_task"`).
 
 `remote_caller` is `None` when executing in the browser, or when executing on an Uplink but *not* as part of a server function. (This code was not called from anywhere!)
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (caller checks).
+- **Uses:** [[[default:anvil-docs/server/server-modules/_index]]](C:/dev/project-library-global/anvil-docs/server/server-modules/_index.md) (server functions).
+- **Topics:** security.

@@ -1,7 +1,7 @@
 ---
 title: "authentication"
 doc-id: "mb-1e86be02"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 # [Authentication in HTTP Endpoints](#authentication-in-http-endpoints)
 
@@ -53,3 +53,9 @@ def serve_protected_content():
 
   # Check username and password before continuing...
 ```
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) (bearer tokens).
+- **Uses:** [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/_index]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/_index.md) (endpoints); [[[default:anvil-docs/users/_index]]](C:/dev/project-library-global/anvil-docs/users/_index.md) (the Users service).
+- **Topics:** outside services; security.

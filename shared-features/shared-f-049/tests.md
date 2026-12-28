@@ -1,6 +1,6 @@
 ---
 title: "shared-f-049-tests"
-updated: "2026-12-19"
+updated: "2026-12-28"
 doc-id: "mb-8c0902b8"
 ---
 # shared-f-049 — Acceptance tests
@@ -29,3 +29,8 @@ Shared by every product that uses f-049. Rule numbers are those of `scope.md`; g
 | f-049-AT-18 | Sample contact outside demo mode | An item would be raised | None raised | 9 | DM |
 | f-049-AT-19 | Ten approvals: 6 unedited, 2 with one word changed, 2 rewritten | Read the dashboard | `approvals_total` 10; `approvals_unedited` 8 | 5 | LG |
 | f-049-AT-20 | The AI fallback in force | An enquiry arrives | An item with no draft; the team member writes and sends | 1 | BR |
+
+## Links
+
+- **Built from:** [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md); [[[default:shared-features/shared-f-049/specification]]](C:/dev/project-library-global/shared-features/shared-f-049/specification.md).
+- **Topics:** messages; testing.

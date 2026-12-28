@@ -1,7 +1,7 @@
 ---
 title: "adr-anvil-platform-constraints"
 doc-id: "mb-d1719e5a"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # `anvil-platform-constraints` ADR — Anvil Platform Constraints and Design Boundaries
 
@@ -45,3 +45,7 @@ The constraints, and the rule each one imposes, are catalogued once, in [[[defau
 | [[[default:adr-global/adr-real-time-and-background-tasks]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) | Background task patterns within Anvil's limits |
 | [[[default:adr-global/adr-data-access-patterns\|Data Access Patterns and Query Limitations]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) | Data Table query patterns within Anvil's model |
 
+## Links
+
+- **Uses:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (the constraints and their checklist); [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (the Vault second-factor recovery); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (what server code can do); [[[default:anvil-docs/data-tables/data-tables-in-code]]](C:/dev/project-library-global/anvil-docs/data-tables/data-tables-in-code.md) (how Data Tables are used in code); [[[default:anvil-docs/server/background-tasks/defining-and-running]]](C:/dev/project-library-global/anvil-docs/server/background-tasks/defining-and-running.md) (work beyond a server call); [[[default:anvil-docs/client/client-code/the-python-environment]]](C:/dev/project-library-global/anvil-docs/client/client-code/the-python-environment.md) (the Skulpt runtime).
+- **Topics:** hosting; database; PDLF.

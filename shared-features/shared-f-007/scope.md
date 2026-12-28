@@ -1,6 +1,6 @@
 ---
 title: "shared-f-007-scope"
-updated: "2026-12-22"
+updated: "2026-12-28"
 doc-id: "mb-baef81c6"
 ---
 # shared-f-007 — Scope
@@ -37,3 +37,10 @@ f-007 has no parts.
 - f-001: roles and the user's details.
 - f-012: the channel from the instance to Mgmt.
 - `mb-5-mgmt` f-077 and f-078: notifications and tickets in Mgmt.
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-client-data-management-rights-and-mybizz-retention-boundary]]](C:/dev/project-library-global/adr-global/adr-client-data-management-rights-and-mybizz-retention-boundary.md) (what Mybizz may hold of client data).
+- **Uses:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (roles and the user's details); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (the channel from the instance to Mgmt); [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) (the separate help video menu); [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) (demo marking of Help messages).
+- **Tested by:** [[[default:shared-features/shared-f-007/tests]]](C:/dev/project-library-global/shared-features/shared-f-007/tests.md).
+- **Topics:** messages; screens; outside services.

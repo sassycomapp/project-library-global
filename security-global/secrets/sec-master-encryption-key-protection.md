@@ -1,7 +1,7 @@
 ---
 title: "sec-master-encryption-key-protection"
 doc-id: "mb-e441ad3d"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Master Encryption Key Protection
 
@@ -40,3 +40,8 @@ None — this is the one absolute rule in the entire secrets architecture.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (who reads the key); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (where the key is set); [[[default:anvil-docs/api/anvil.secrets]]](C:/dev/project-library-global/anvil-docs/api/anvil.secrets.md) (Anvil secrets calls); [[[default:anvil-docs/workflows/security/encrypting-secret-data]]](C:/dev/project-library-global/anvil-docs/workflows/security/encrypting-secret-data.md) (encryption in Anvil).
+- **Topics:** security.

@@ -1,7 +1,7 @@
 ---
 title: "anvil.server"
 doc-id: "mb-f6aeff74"
-updated: "2026-10-01"
+updated: "2026-12-28"
 ---
 ## `anvil.server` Module
 
@@ -261,3 +261,9 @@ A dictionary that contains information about a specific session. It can store an
 ## Exceptions
 
 `AppOfflineError`, `BackgroundTaskError`, `BackgroundTaskKilled`, `BackgroundTaskNotFound`, `ExecutionTerminatedError`, `InternalError`, `InvalidResponseError`, `NoServerFunctionError`, `PermissionDenied`, `QuotaExceededError`, `RuntimeUnavailableError`, `ScriptExitError`, `SerializationError`, `ServiceNotAdded`, `SessionExpiredError`, `TimeoutError`, `UplinkDisconnectedError`
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (server function pattern); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (checks in server functions).
+- **Uses:** [[[default:anvil-docs/api/_index]]](C:/dev/project-library-global/anvil-docs/api/_index.md) (all modules); [[[default:anvil-docs/server/_index]]](C:/dev/project-library-global/anvil-docs/server/_index.md) (server modules); [[[default:anvil-docs/server/background-tasks/defining-and-running]]](C:/dev/project-library-global/anvil-docs/server/background-tasks/defining-and-running.md) (background tasks); [[[default:anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart]]](C:/dev/project-library-global/anvil-docs/external-resources/http-apis/creating-http-endpoints/quickstart.md) (HTTP endpoints).
+- **Topics:** screens; security.

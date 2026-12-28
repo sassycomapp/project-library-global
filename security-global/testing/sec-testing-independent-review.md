@@ -1,7 +1,7 @@
 ---
 title: "sec-testing-independent-review"
 doc-id: "mb-be081259"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Independent Security Review
 
@@ -40,3 +40,8 @@ None identified.
 ## Lessons Learned
 
 None yet. Populated as real findings occur.
+
+## Links
+
+- **Uses:** [[[default:security-global/threat-models/sec-ai-agent-introduced-vulnerabilities]]](C:/dev/project-library-global/security-global/threat-models/sec-ai-agent-introduced-vulnerabilities.md) (why a separate reviewer).
+- **Topics:** security; testing.

@@ -1,7 +1,7 @@
 ---
 title: "_index"
 doc-id: "mb-32beb85d"
-updated: "2026-10-05"
+updated: "2026-12-28"
 ---
 # [Deployment Environments](#deployment-environments)
 
@@ -113,3 +113,9 @@ A Development Environment uses:
 -   The database you currently have selected (see [Data Tables](/docs/data-tables))
 
 Development Environments do not run Scheduled Tasks.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (how Mybizz releases).
+- **Uses:** [[[default:anvil-docs/deployment/environments/environments-and-code]]](C:/dev/project-library-global/anvil-docs/deployment/environments/environments-and-code.md) (reading them from code); [[[default:anvil-docs/deployment/dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/dependencies.md) (dependency versions).
+- **Topics:** hosting; testing.
