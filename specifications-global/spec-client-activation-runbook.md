@@ -1,7 +1,7 @@
 ---
 title: "spec-client-activation-runbook"
 doc-id: "mb-b575e9fd"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Client Instance Activation Runbook
 
@@ -107,7 +107,7 @@ See [[[default:adr-global/adr-amazon-ses-email-and-crm|Amazon SES for Email; CRM
 
 ### Step 7 — Register in Client Registry
 
-New client (`mb-5-mgmt` f-071) completes the client's registry record ([[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/schema]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/schema.md)): the instance address, the SHA-256 hash of the event push token, the container size, the activation date and the state `active`, at the job's `finish` step, after the Owner account (Step 9). Before that, New client writes `mgmt_endpoint`, `r2_bucket` and `ses` with `set_platform_config`, creates the wizard steps (`create_wizard_steps`) and sends the platform settings.
+New client (`mb-5-mgmt` f-071) completes the client's registry record ([[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/mb-5-mgmt-f-070-schema]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/mb-5-mgmt-f-070-schema.md)): the instance address, the SHA-256 hash of the event push token, the container size, the activation date and the state `active`, at the job's `finish` step, after the Owner account (Step 9). Before that, New client writes `mgmt_endpoint`, `r2_bucket` and `ses` with `set_platform_config`, creates the wizard steps (`create_wizard_steps`) and sends the platform settings.
 
 ### Step 8 — Verify Management Endpoints
 

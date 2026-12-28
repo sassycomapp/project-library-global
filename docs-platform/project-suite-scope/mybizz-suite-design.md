@@ -1,6 +1,6 @@
 ---
 title: "mybizz-suite-design"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-d1fbfa7e"
 ---
 # Mybizz Project Suite — Design
@@ -45,7 +45,7 @@ doc-id: "mb-d1fbfa7e"
 
 ## 4. One schema
 
-1. Each table belongs to one feature and is defined once, in that feature's `schema.md` ([[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md)). `authoritative-schema.md` holds the rules every table follows, the column types and the tables no feature owns.
+1. Each table belongs to one feature and is defined once, in that feature's `{folder}-schema.md` ([[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md)). `authoritative-schema.md` holds the rules every table follows, the column types and the tables no feature owns.
 2. Each product applies every table of each feature and part the register gives it, whole, with all of its columns. A table is identical in every product that applies it.
 3. The schema is complete before any application is built. After go-live, a release may only add tables and optional columns; it never removes, renames or retypes a table or column, because each client's App Server applies the change to that client's own database at the next start, and a breaking change would destroy data or stop every instance at once (decision 6, `spec-deployment.md` section 5). The design aims for a schema that needs no change after go-live.
 

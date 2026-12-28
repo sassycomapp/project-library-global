@@ -1,7 +1,7 @@
 ---
 title: "adr-onboarding-data-schema-alignment"
 doc-id: "mb-00eef3b7"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Onboarding Data Schema Alignment
 Status: Accepted
@@ -28,7 +28,7 @@ Without strict alignment:
 
 ## Decision
 
-**All onboarding-related schema must align strictly with the authoritative schema (`docs-platform/authoritative-schema` and the owning features' `schema.md` files).**
+**All onboarding-related schema must align strictly with the authoritative schema (`docs-platform/authoritative-schema` and the owning features' `{folder}-schema.md` files).**
 
 **The application's authoritative schema is the sole source of truth for table and field structure.**
 
@@ -97,7 +97,7 @@ Without strict alignment:
 
 ## Related Documents
 
-- The authoritative schema (`docs-platform/authoritative-schema` and the owning features' `schema.md` files) — the sole source of truth for its database schema
+- The authoritative schema (`docs-platform/authoritative-schema` and the owning features' `{folder}-schema.md` files) — the sole source of truth for its database schema
 - [[[default:adr-global/adr-onboarding-vs-settings-boundary|Onboarding vs Settings Boundary]]](C:/dev/project-library-global/adr-global/adr-onboarding-vs-settings-boundary.md) — Onboarding scope definition
 - Database architecture documentation
 

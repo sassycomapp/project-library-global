@@ -1,6 +1,6 @@
 ---
 title: "s-cs-docs-a"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-3be2eefa"
 ---
 
@@ -223,9 +223,9 @@ Audited (all read in full):
 | [[[mb-3-cs-project-library:docs-local/mb-3-cs-concept]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/docs-local/mb-3-cs-concept.md) | 6 |
 | [[[mb-3-cs-project-library:docs-local/mb-3-cs-architecture-explainer]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/docs-local/mb-3-cs-architecture-explainer.md) | 3 |
 | [[[mb-3-cs-project-library:docs-local/glossary]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/docs-local/GLOSSARY.md) | 1 |
-| [[[mb-3-cs-project-library:docs-local/readme]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/docs-local/README.md) | clean |
-| [[[mb-3-cs-project-library:docs-local/design/readme]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/docs-local/design/README.md) | clean |
-| [[[mb-3-cs-project-library:docs-local/releases/readme]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/docs-local/releases/README.md) | clean |
+| [[[mb-3-cs-project-library:docs-local/docs-local-readme]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/docs-local/docs-local-readme.md) | clean |
+| [[[mb-3-cs-project-library:docs-local/design/design-readme]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/docs-local/design/design-readme.md) | clean |
+| [[[mb-3-cs-project-library:docs-local/releases/releases-readme]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/docs-local/releases/releases-readme.md) | clean |
 | [[[mb-3-cs-project-library:docs-local/releases/releases]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/docs-local/releases/releases.md) | clean |
 
 Sources of truth: the register, suite decisions, suite design, common glossary, table list, and the scope and specification files of the features cited above were read, in full or in the parts needed. `user-flows.md`, `DESIGN.md`, the component matrix, vault-implementation, the calendar and test specs, the CRM package ADR, spec-nomenclature, the Mgmt concept, the CS business plan and the global ADRs and specs linked from REF were mostly opened only to confirm that they exist (not read in full).

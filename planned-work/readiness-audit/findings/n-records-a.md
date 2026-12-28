@@ -79,7 +79,7 @@ Counts: high 5, medium 7, low 4.
 - Severity: medium
 - Evidence:
   - adr:81 "Background task — runs daily"; :88 UTC day; :97 `total += b['total_price']`; :102 `total_revenue=total, revenue_by_service=by_service`.
-  - [[[default:shared-features/shared-f-005/schema]]](C:/dev/project-library-global/shared-features/shared-f-005/schema.md):11 one row per day "by the business's time zone"; :16 `total_revenue` "Payments received less refunds, excluding tax, in cents of the system currency (f-032)"; :17 `booking_count` "Bookings made that day"; no `revenue_by_service`. shared-f-005/specification.md:14: one hourly task `hourly_run`. Per-service figures are `service_performance` (shared-f-031/schema.md:143-154).
+  - [[[default:shared-features/shared-f-005/shared-f-005-schema]]](C:/dev/project-library-global/shared-features/shared-f-005/shared-f-005-schema.md):11 one row per day "by the business's time zone"; :16 `total_revenue` "Payments received less refunds, excluding tax, in cents of the system currency (f-032)"; :17 `booking_count` "Bookings made that day"; no `revenue_by_service`. shared-f-005/specification.md:14: one hourly task `hourly_run`. Per-service figures are `service_performance` (shared-f-031/schema.md:143-154).
 - Which side is right: f-005. Technical.
 - Smallest correction: DELETE the code block adr:80-109; keep :78 and add "The summary task and its figures are in f-005 specification section 1.1."
 

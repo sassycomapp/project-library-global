@@ -1,6 +1,6 @@
 ---
 title: "p-specs-stripe"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-94bd6d4b"
 ---
 
@@ -115,7 +115,7 @@ Paths are under `C:\dev\project-library-global\`. No finding is a question of IN
 - Severity: medium
 - Evidence: `spec-accounting-implementation.md:118-119` kind "`payment`, `refund` or `chargeback`"; method without `voucher`. `shared-f-032/schema.md:146,149` adds `chargeback_reversal` and `voucher`; `:46,109,161` `test_mode` on invoice, credit note and payment is absent from 2.2.
 - Which side is right: the f-032 schema.
-- Smallest correction: add `chargeback_reversal` to `kind`, `voucher` to `method`; add under 2.2 "All columns are those of [[[default:shared-features/shared-f-032/schema]]](C:/dev/project-library-global/shared-features/shared-f-032/schema.md); this section states rules only."
+- Smallest correction: add `chargeback_reversal` to `kind`, `voucher` to `method`; add under 2.2 "All columns are those of [[[default:shared-features/shared-f-032/shared-f-032-schema]]](C:/dev/project-library-global/shared-features/shared-f-032/shared-f-032-schema.md); this section states rules only."
 
 ### spec-api 6: wrong status code for a bad management token
 - Kind: contradiction

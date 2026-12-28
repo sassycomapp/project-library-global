@@ -1,6 +1,6 @@
 ---
 title: "shared-f-004-scope"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-2dd295fc"
 ---
 # shared-f-004 — Scope
@@ -33,7 +33,7 @@ f-004 has no parts.
 
 ### Settings kept as keys
 
-11. Settings that are not columns of a feature's own table are kept in `config` as one row per key. Each key is registered in `schema.md` with the feature that owns it.
+11. Settings that are not columns of a feature's own table are kept in `config` as one row per key. Each key is registered in `shared-f-004-schema.md` with the feature that owns it.
 12. Settings that Mybizz sets for every instance at once (for example `whatsapp_available`, f-046) are written only by Mgmt (`mb-5-mgmt` f-077); no tab changes them.
 13. The key `mgmt_endpoint` holds Mgmt's base address, written at New client (`mb-5-mgmt` f-071).
 

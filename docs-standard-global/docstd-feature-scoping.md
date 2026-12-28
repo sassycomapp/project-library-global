@@ -1,6 +1,6 @@
 ---
 title: "docstd-feature-scoping"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-cee2b60a"
 ---
 # Feature Scoping — Standard
@@ -15,10 +15,10 @@ One feature is scoped at a time, in one session, from the documents and from Dav
 
 | File | Written by scoping | Notes |
 |---|---|---|
-| `readme.md` | Yes | Links to every platform document the feature relies on |
+| `{folder}-readme.md` | Yes | Links to every platform document the feature relies on |
 | `scope.md` | Yes | Section 4.1 |
 | `specification.md` | Yes | Section 4.2 |
-| `schema.md` | When the feature owns a table or registers a setting | Section 4.3; the schema is complete before any product is built. A feature without one says in its `readme.md` that it owns no table |
+| `{folder}-schema.md` | When the feature owns a table or registers a setting | Section 4.3; the schema is complete before any product is built. A feature without one says in its `{folder}-readme.md` that it owns no table |
 | `tests.md` | Yes | Section 4.4; the shared acceptance tests |
 | `research.md` | When the feature relies on an outside provider | Section 4.5 |
 | `decisions\` | When a decision concerns this feature only | Section 4.6 |
@@ -26,14 +26,14 @@ One feature is scoped at a time, in one session, from the documents and from Dav
 
 Build tickets are written by PDLF Step 19, never by scoping.
 
-A feature that enters PDLF unscoped is scoped by PDLF Step 15. Step 12 asks which products use it, which settles its home. Once the plan is reviewed, Step 15 gives the feature its row and number in the feature register and writes `readme.md`, `scope.md`, `specification.md` and `tests.md` from the reviewed plan, to section 4; Step 17 writes `schema.md`. Where the folder already exists, Step 15 only corrects it to agree with the plan. David approves the folder with the plan.
+A feature that enters PDLF unscoped is scoped by PDLF Step 15. Step 12 asks which products use it, which settles its home. Once the plan is reviewed, Step 15 gives the feature its row and number in the feature register and writes `{folder}-readme.md`, `scope.md`, `specification.md` and `tests.md` from the reviewed plan, to section 4; Step 17 writes `{folder}-schema.md`. Where the folder already exists, Step 15 only corrects it to agree with the plan. David approves the folder with the plan.
 
 ## 3. Steps
 
 1. **Open.** Mark the feature `in progress` in the operation record, `planned-work\scoping-operation.md` in `project-library-global`.
 2. **Gather.** Search GBrain across every source for the feature number, its parts and its name. Then read, at their source:
    1. the feature's row and parts in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md), and which products use or adapt it;
-   2. every file already in the feature folder and in any adaptation folder, and every document their `readme.md` files link to;
+   2. every file already in the feature folder and in any adaptation folder, and every document their `{folder}-readme.md` files link to;
    3. the concept and architecture reference of every product that uses the feature, for what each says about it;
    4. the fixed rules in [[[default:docs-platform/project-suite-scope/mybizz-suite-redesign-brief]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-redesign-brief.md) and the answers already given in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md);
    5. the features this one depends on, by their register numbers.
@@ -41,7 +41,7 @@ A feature that enters PDLF unscoped is scoped by PDLF Step 15. Step 12 asks whic
 4. **Research, then ask.** Before any conflict or question goes to David, it is researched: GBrain `query` and `search` across all sources, then the canonical files they point to, the suite decisions and the suite corrections. Every technical point, and every point the documents already settle, is decided by Claude and stated in the change list. A question that reaches David states what was searched, what was found, and why the documents do not settle it; a question without that evidence breaks this rule. Put every point still open after that research to David in one numbered batch, each with Claude's recommended answer and its reason. Record each answer in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md). A technical point is decided by Claude and stated in the change list.
 5. **Draft** the files of section 2 in `C:\temp\scoping-drafts\f-nnn\`, in the order of section 4, so David can read them before anything is written.
 6. **Adaptations.** For each product that needs more than the shared feature gives, draft its `{slug}-f-nnn-a\` folder with only the difference ([[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md) section 7).
-7. **Check second copies.** Check every description of the feature in other documents against the feature folder, and correct only what is wrong. Where the difference is about intent, ask David which is right. No description is deleted, shortened or replaced by a pointer without David's separate approval, asked in plain words. A fact that serves several features stays in its platform home and is linked from `readme.md`.
+7. **Check second copies.** Check every description of the feature in other documents against the feature folder, and correct only what is wrong. Where the difference is about intent, ask David which is right. No description is deleted, shortened or replaced by a pointer without David's separate approval, asked in plain words. A fact that serves several features stays in its platform home and is linked from `{folder}-readme.md`.
 8. **Approve.** Present one change list to David: every file and the exact change in each. Write nothing until it is approved.
 9. **Write** the approved changes, then run `mb-doc-check.py check` in every repository changed. Fix every broken link.
 10. **Close.** Check the done test (section 6). Mark the feature `scoped` in the operation record and rewrite its "Current position and next action".
@@ -65,7 +65,7 @@ A feature that enters PDLF unscoped is scoped by PDLF Step 15. Step 12 asks whic
 5. **Security:** the role scope, the actions that need a fresh second factor, what is audited, and any payment or administration path held to Level 3 controls (`ts-method.md` section 1).
 6. **Text and languages:** messages and notifications the feature sends, in the five languages.
 
-### 4.3 schema.md
+### 4.3 {folder}-schema.md
 
 Every table the feature owns, whole, under its part heading when the feature has parts, following the rules and column types of `authoritative-schema.md`. A table needed by two features belongs to the one that creates its rows; the other names it by its owner's number.
 
@@ -89,7 +89,7 @@ A project feature is scoped by the same steps in its project library's `features
 
 A feature is scoped when:
 
-1. `scope.md`, `specification.md`, `tests.md` and `readme.md` exist and hold every section of section 4, and `schema.md` exists when the feature owns a table; an adaptation folder has `scope.md`, `tests.md` and `readme.md`, and the other files when the adaptation adds to them;
+1. `scope.md`, `specification.md`, `tests.md` and `{folder}-readme.md` exist and hold every section of section 4, and `{folder}-schema.md` exists when the feature owns a table; an adaptation folder has `scope.md`, `tests.md` and `{folder}-readme.md`, and the other files when the adaptation adds to them;
 2. every rule in `scope.md` has at least one acceptance test;
 3. every table the feature reads or writes is owned by this feature or named by its owner's number;
 4. every product that uses the feature is served by the shared folder, or by the shared folder and its adaptation;

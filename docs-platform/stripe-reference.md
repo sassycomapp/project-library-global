@@ -1,6 +1,6 @@
 ---
 title: "stripe-reference"
-updated: "2026-12-25"
+updated: "2026-12-28"
 doc-id: "mb-29eb542f"
 ---
 
@@ -39,7 +39,7 @@ How, where and when the Stripe implementation works in Mybizz-CS, Mybizz-Subs an
 
 ### 2.2 Schema additions required
 
-These columns are defined in the `schema.md` of f-032 ([[[default:shared-features/shared-f-032/schema]]](C:/dev/project-library-global/shared-features/shared-f-032/schema.md)) and f-004 ([[[default:shared-features/shared-f-004/schema]]](C:/dev/project-library-global/shared-features/shared-f-004/schema.md)). Each is derived from Stripe unless marked.
+These columns are defined in the `{folder}-schema.md` of f-032 ([[[default:shared-features/shared-f-032/shared-f-032-schema]]](C:/dev/project-library-global/shared-features/shared-f-032/shared-f-032-schema.md)) and f-004 ([[[default:shared-features/shared-f-004/shared-f-004-schema]]](C:/dev/project-library-global/shared-features/shared-f-004/shared-f-004-schema.md)). Each is derived from Stripe unless marked.
 
 | Table | Column | Type | Notes |
 |---|---|---|---|

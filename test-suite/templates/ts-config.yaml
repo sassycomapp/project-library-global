@@ -39,7 +39,7 @@ approved_dependencies: ["UGGJBAZUZ74XZ7VU", "3PIDO5P3H4VPEMPL"]
 app2_app_id: ""
 
 # Core tables that carry the metadata column (ST-07). Step 17 may fill it, with
-# every table whose schema.md gives it metadata, before it runs the scanner.
+# every table whose {folder}-schema.md gives it metadata, before it runs the scanner.
 core_tables: []
 
 # The common part stands alone (ST-15). The app's packages by the part Step 31

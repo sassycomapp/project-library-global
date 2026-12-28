@@ -1,7 +1,7 @@
 ---
 title: "adr-mybizz-management-visibility"
 doc-id: "mb-1962f48d"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # `mybizz-management-visibility` ADR — mb-5-mgmt Visibility and Control
 
@@ -144,7 +144,7 @@ Per-client tokens ensure that compromise of one client instance does not affect 
 
 ## Client Registry
 
-The client registry, its fields and its amendment log are [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/schema]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/schema.md). The registry holds no credential: the management bearer token is in Mgmt's Vault (`mb-5-mgmt-f-002-a`), the event push token only as its SHA-256 hash.
+The client registry, its fields and its amendment log are [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/mb-5-mgmt-f-070-schema]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/mb-5-mgmt-f-070-schema.md). The registry holds no credential: the management bearer token is in Mgmt's Vault (`mb-5-mgmt-f-002-a`), the event push token only as its SHA-256 hash.
 
 mb-5-mgmt also keeps a `referrals` table, one row per referral: `referrer_id` and `client_id` (the referring and the referred client), `state` (`pending`, `confirmed`, `used` or `void`), `first_transaction_id`, `used_transaction_id`, `created_at` and `updated_at`. The states and the rules for credits are in [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 1.5.
 

@@ -1,6 +1,6 @@
 ---
 title: "docstd-feature-organisation"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-775965eb"
 ---
 # Feature Organisation — Standard
@@ -38,22 +38,22 @@ A feature that every project uses whole may still number the sections of its own
 
 | File | What it holds |
 |---|---|
-| `readme.md` | Links to the platform documents the feature relies on (section 6). In an adaptation folder, also the shared folder it extends. Never the feature's name or usage: those are in the register. |
+| `{folder}-readme.md` | Links to the platform documents the feature relies on (section 6). In an adaptation folder, also the shared folder it extends. Never the feature's name or usage: those are in the register. |
 | `scope.md` | What the feature does and for whom: its purpose, users, rules and limits. |
 | `specification.md` | How it works: behaviour, data flow, server functions, integrations and errors. |
-| `schema.md` | The database tables the feature owns. |
+| `{folder}-schema.md` | The database tables the feature owns. |
 | `screens.md` | The screen requirements of the feature's forms. |
 | `tests.md` | The acceptance tests. |
 | `research.md` | Research on an outside provider that the feature's design relies on. |
 | `decisions\` | Decisions that concern this feature only, one file each, `adr-{name}.md`. |
 
-A file exists only when it has content, and always under the name above. A feature that owns no table has no `schema.md`, and its `readme.md` says so. Lowercase kebab-case names throughout.
+A file exists only when it has content, and always under the name above. A feature that owns no table has no `{folder}-schema.md`, and its `{folder}-readme.md` says so. Lowercase kebab-case names throughout. `{folder}` is the name of the folder the file is in, for example `shared-f-031-schema.md`: GBrain never reads a file named only `schema.md` or `README.md`.
 
-**Tables.** Every table has one owning feature and is defined only in that feature's `schema.md`, under the heading of the part that uses it when the feature has parts. A project applies every table of each feature and part it uses, whole, with all of its columns, except a link column whose target table the project does not apply (`authoritative-schema`, Rules). The rules every table follows, the column types and the tables no feature owns are in `docs-platform/authoritative-schema.md`.
+**Tables.** Every table has one owning feature and is defined only in that feature's `{folder}-schema.md`, under the heading of the part that uses it when the feature has parts. A project applies every table of each feature and part it uses, whole, with all of its columns, except a link column whose target table the project does not apply (`authoritative-schema`, Rules). The rules every table follows, the column types and the tables no feature owns are in `docs-platform/authoritative-schema.md`.
 
 ## 6. Facts that span several features
 
-A fact that serves several features is not a feature fact. It stays in its platform home and the feature's `readme.md` links to it; it is never copied into a feature folder.
+A fact that serves several features is not a feature fact. It stays in its platform home and the feature's `{folder}-readme.md` links to it; it is never copied into a feature folder.
 
 | Scope of the fact | Home |
 |---|---|
@@ -84,7 +84,7 @@ To build feature `f-nnn` in project `{slug}`:
 1. Read the feature's row in the register: its home, and whether `{slug}` uses or adapts it.
 2. For a shared feature, read every file in `shared-features\shared-f-nnn\`.
 3. Read `features\{slug}-f-nnn-a\` (an adaptation) or `features\{slug}-f-nnn\` (a project feature).
-4. Read every document each `readme.md` links to.
+4. Read every document each `{folder}-readme.md` links to.
 
 The shared folder together with the adaptation folder is the complete requirement.
 

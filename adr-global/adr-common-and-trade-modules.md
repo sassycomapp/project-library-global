@@ -1,6 +1,6 @@
 ---
 title: "adr-common-and-trade-modules"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-c2b32ea0"
 ---
 
@@ -22,7 +22,7 @@ Ratified
 2. **One direction.** The trade part may use the common part. The common part never uses the trade part:
    - no common package imports a trade package;
    - no common table holds a link to a trade table.
-3. **Marking.** Every feature, table, term and decision of an application is marked common or trade when it is designed: PDLF Steps 12, 15 and 16 make and record the marking in the design doc, each feature's `schema.md`, the glossary and each ADR.
+3. **Marking.** Every feature, table, term and decision of an application is marked common or trade when it is designed: PDLF Steps 12, 15 and 16 make and record the marking in the design doc, each feature's `{folder}-schema.md`, the glossary and each ADR.
 4. **Judgement calls.** A feature every Mybizz application needs is marked common even when it reads trade data. The project records such a case in its own ADR, and the trade tables it reads are the trade part's plug-in point in the feature's global design.
 5. **Global design.** Every item marked common is designed in `project-library-global` and built by each application from that design. No application's code is lifted into another application.
 

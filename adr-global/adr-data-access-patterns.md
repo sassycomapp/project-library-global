@@ -1,7 +1,7 @@
 ---
 title: "adr-data-access-patterns"
 doc-id: "mb-c468c49c"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # `data-access-patterns` ADR — Data Access Patterns and Query Limitations
 
@@ -30,7 +30,7 @@ All data access goes through Anvil's `app_tables` API, which provides `.search()
 
 2. **Use `.search()` with filters, not iteration.** Never iterate over all rows. Always use `.search()` with keyword arguments to filter, or a slice to bound the result set.
 
-3. **Denormalize where needed.** Since JOINs are not available, a server function follows the row links (for example `booking['contact_id']`). Related data is copied into another table only where the owning feature's `schema.md` defines the column.
+3. **Denormalize where needed.** Since JOINs are not available, a server function follows the row links (for example `booking['contact_id']`). Related data is copied into another table only where the owning feature's `{folder}-schema.md` defines the column.
 
 4. **Pre-compute aggregations.** Complex aggregations (revenue by service, booking completion rates) are computed by background tasks and stored in summary tables, not computed on-the-fly.
 

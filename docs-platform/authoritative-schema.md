@@ -1,13 +1,13 @@
 ---
 title: "authoritative-schema"
 doc-id: "mb-8b83e940"
-updated: "2026-12-24"
+updated: "2026-12-28"
 ---
 # Mybizz — Authoritative Database Schema
 
 The rules every table of every Mybizz application follows, the column types, and the tables no feature owns.
 
-**Authority:** each table is defined once, in the `schema.md` of the feature that owns it ([[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md)); an application applies every table of each feature and part the feature register gives it, whole, with all of its columns. This document holds the rules and column types every table follows, and the tables no feature owns. After go-live, a release only adds tables and optional columns (`spec-deployment.md`, section 5). The changes that bring each App 1's tables to the schema are in that application's `schema-migration-log.md`.
+**Authority:** each table is defined once, in the `{folder}-schema.md` of the feature that owns it ([[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md)); an application applies every table of each feature and part the feature register gives it, whole, with all of its columns. This document holds the rules and column types every table follows, and the tables no feature owns. After go-live, a release only adds tables and optional columns (`spec-deployment.md`, section 5). The changes that bring each App 1's tables to the schema are in that application's `schema-migration-log.md`.
 
 **Platform:** Anvil Data Tables. Every table has `client: none` and `server: full`: the browser never reads a table directly; server functions return rows and results.
 

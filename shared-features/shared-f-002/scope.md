@@ -1,6 +1,6 @@
 ---
 title: "shared-f-002-scope"
-updated: "2026-12-17"
+updated: "2026-12-28"
 doc-id: "mb-94a87ed8"
 ---
 # shared-f-002 — Scope
@@ -19,7 +19,7 @@ f-002 has no parts.
 
 1. The Vault holds the client's keys: every credential the Owner enters for the client's own account at an outside service, and the secrets the instance itself receives for those accounts (for example a Stripe webhook signing secret).
 2. Credentials Mybizz creates for the instance (the management token, the event push token, the AWS keys for email and the R2 storage keys) are platform credentials. They are held in the instance's settings on the application server, never in the Vault, and the Owner never sees or changes them (decision 25).
-3. Every Vault entry has a registered name. A feature that keeps a credential registers its names in `schema.md`, marked with its feature number. The Vault refuses any other name.
+3. Every Vault entry has a registered name. A feature that keeps a credential registers its names in `shared-f-002-schema.md`, marked with its feature number. The Vault refuses any other name.
 4. A credential is stored nowhere else: never in a settings table, in code, in a document, in a log or in an error message. Every function that saves a settings table refuses a credential field, and every function that returns settings returns `***` for a credential that is set.
 
 ### Encryption

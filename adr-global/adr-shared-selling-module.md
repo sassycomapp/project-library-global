@@ -1,6 +1,6 @@
 ---
 title: "adr-shared-selling-module"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-a01ffdfd"
 ---
 
@@ -20,7 +20,7 @@ Ratified
 1. **One selling module, shared:**
    - The catalogue (f-038), stock (f-039), orders including counter sales (f-040), collection and digital downloads (f-041) form one selling module of the trade part.
    - Mybizz-Subs, Mybizz-CS and Mybizz-Ecom apply the selling module. Its design is held once in `project-library-global`, and each of the three applications builds it the same way. Mybizz Front Desk Assistant does not apply it.
-   - Mybizz-CS applies the selling tables whole and leaves their shipping columns unused. The tables, their names and the feature numbers f-038 to f-041 stay as the features' `schema.md` and the suite feature register define them.
+   - Mybizz-CS applies the selling tables whole and leaves their shipping columns unused. The tables, their names and the feature numbers f-038 to f-041 stay as the features' `{folder}-schema.md` and the suite feature register define them.
 2. **Ecom-only features:** Carts and the storefront, returns of shipped goods, discounts, price lists, product feeds and gift cards belong to Mybizz-Ecom alone. Shipping (f-042, through Easyship) belongs to Mybizz-Ecom and Mybizz-Subs (subscription boxes). A `Client` of Mybizz-CS that posts goods to `Customers` uses Mybizz-Ecom.
 3. **Every sale starts as a Mybizz record:** A booking, order, package or invoice is created in Mybizz before any payment. One sale may mix services, packages, physical goods and digital items, each line with its own item type and tax code ([[[default:shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item]]](C:/dev/project-library-global/shared-features/shared-f-033/decisions/adr-explicit-product-tax-code-per-catalog-item.md)).
 4. **Three ways to pay, the same in Mybizz-Subs, Mybizz-CS and Mybizz-Ecom:**

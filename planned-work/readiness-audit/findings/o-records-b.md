@@ -1,6 +1,6 @@
 ---
 title: "o-records-b"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-cd962e4c"
 ---
 # Findings: global decision records (second half) and policies
@@ -90,7 +90,7 @@ Counts: high 1, medium 5, low 7.
 ### adr-strict-one-way-schema-dependency — columns that do not exist
 - Kind: wrong
 - Severity: low
-- Evidence: [[[default:adr-global/adr-strict-one-way-schema-dependency]]](C:/dev/project-library-global/adr-global/adr-strict-one-way-schema-dependency.md):21 "(`work_orders`, `customer_packages`, memberships) link to its order and line": `memberships` has no `order_id` or `order_item_id` (the order link is `membership_charges.order_id`). :22 "`invoice_items` and `credit_note_items` store ... `discount_amount`": `credit_note_items` has no `discount_amount` ([[[default:shared-features/shared-f-032/schema]]](C:/dev/project-library-global/shared-features/shared-f-032/schema.md):127-139).
+- Evidence: [[[default:adr-global/adr-strict-one-way-schema-dependency]]](C:/dev/project-library-global/adr-global/adr-strict-one-way-schema-dependency.md):21 "(`work_orders`, `customer_packages`, memberships) link to its order and line": `memberships` has no `order_id` or `order_item_id` (the order link is `membership_charges.order_id`). :22 "`invoice_items` and `credit_note_items` store ... `discount_amount`": `credit_note_items` has no `discount_amount` ([[[default:shared-features/shared-f-032/shared-f-032-schema]]](C:/dev/project-library-global/shared-features/shared-f-032/shared-f-032-schema.md):127-139).
 - Which side is right: the feature schemas (technical).
 - Smallest correction: :21 "(`work_orders`, `customer_packages`, memberships) link to its order and line." → "(`work_orders`, `customer_packages`) link to its order and line; `membership_charges` link to their order."; :22 "`tax_amount`, and `discount_amount`." → "and `tax_amount`; `invoice_items` also stores `discount_amount`."
 
