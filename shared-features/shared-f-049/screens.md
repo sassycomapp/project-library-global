@@ -146,7 +146,7 @@ Approve is offered only on reply items, and not in draft-only mode. Admin and St
 
 ## ApprovalTab
 
-The pledge itself is given once, in the setup wizard.
+The pledge itself is given once, in the setup wizard. The Follow-ups panel (`card_follow`) and `save_follow_up_settings` are built with the f-021 ticket that builds that function; until then the panel is not shown and `btn_save` saves the other settings.
 
 ### 1. Form
 
