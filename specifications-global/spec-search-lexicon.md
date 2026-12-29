@@ -85,7 +85,7 @@ The types, and the folders they come from, are set in [[[default:adr-global/adr-
 
 | The question is about | `types` |
 |---|---|
-| What must be obeyed | `policy`, `specification`, `standard`, `security-rule`, `decision` |
+| What must be obeyed (the rules of one feature, such as sign-in, are in its `feature` documents) | `policy`, `specification`, `standard`, `security-rule`, `decision`, `feature` |
 | What a feature does, and how it is tested | `feature`, `test` |
 | How Anvil works | `manual-page` |
 | How PDLF works | `step`, `system`, `procedure` |
