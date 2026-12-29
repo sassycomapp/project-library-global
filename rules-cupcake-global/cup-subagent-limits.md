@@ -21,13 +21,13 @@ The four agents are installed under the names `controller`, `orchestrator`, `lib
 
 ## What to block
 
-1. `pdlf-sql.sh`, `pdlf-commit.sh`, and `pdlf-task.py` with anything but `check` and `show`.
+1. `pdlf-sql.sh`, `pdlf-commit.sh`, and `pdlf-task.py` with anything but `start`, `check` and `show`.
 2. Any write, by a file tool (`Edit`, `Write`, `MultiEdit`, `NotebookEdit`) or a `Bash` command that writes (`>`, `>>`, `tee`, `sed -i`, `cp`, `mv`, `rm`, `ln`, `truncate`, `dd`, `touch`, or a Python, Perl or Node one-line script or heredoc that opens a file for writing), to a step's `tasks\` folder, to the devlog, or to `step-progress-log.md`.
 3. `start_session`, and the question tool `AskUserQuestion`.
 
 ## What stays allowed
 
-The work of the task: the project's app repositories, the step's outputs and the project library, within `cup-project-write-boundary`. Running the project's tests. Starting helpers, as `cup-agency-lines-of-command` sets out; a helper is itself a subagent and has the same limits.
+Starting its own task in the ledger with `pdlf-task.py start`. The work of the task: the project's app repositories, the step's outputs and the project library, within `cup-project-write-boundary`. Running the project's tests. Starting helpers, as `cup-agency-lines-of-command` sets out; a helper is itself a subagent and has the same limits.
 
 ## Decision
 

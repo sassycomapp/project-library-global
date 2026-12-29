@@ -25,7 +25,7 @@ On a test file (`test_*.py`, `*_test.py`, `*.test.js`, `*.test.ts`, `*.spec.ts`,
 
 ## What stays allowed
 
-Writing new tests. An edit that keeps or adds to the number of checks.
+Work in the temporary folders `/tmp/` and `C:\temp\`. Writing new tests. An edit that keeps or adds to the number of checks.
 
 ## Decision
 

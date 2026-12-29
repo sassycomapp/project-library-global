@@ -21,7 +21,7 @@ Any `Bash` command that:
 
 1. runs `git commit`, `git push`, `git merge`, `git pull` or `git tag` with a name, in any form, `git -C <folder>` and `git -c <setting>` included;
 2. uses `--no-verify`, or `-n` with `git commit`;
-3. runs `commit-all.sh`;
+3. runs `commit-all.sh` in any form other than `--status`;
 4. runs `gh pr merge`, `gh release`, `gh workflow run` or `gh repo` with `create`, `delete`, `rename` or `edit`;
 5. publishes a package or runs a deployment (`npm publish`, `docker push`, `deploy.sh`).
 

@@ -23,7 +23,7 @@ Every Claude Code session: the developer's own session, each of the four agents 
 
 ## What stays allowed
 
-A `cp` of `conftest.py`, `pytest.ini` or `ts-config.yaml` whose source is `C:\dev\project-library-global\test-suite\templates\` and whose target is an app's `tests` folder, and an `Edit` of `ts-config.yaml` that changes only the line `role:`. PDLF Step 11 makes both. The same words in a document (`.md`).
+Work in the temporary folders `/tmp/` and `C:\temp\`, for item 1. A `cp` of `conftest.py`, `pytest.ini` or `ts-config.yaml` whose source is `C:\dev\project-library-global\test-suite\templates\` and whose target is an app's `tests` folder, and an `Edit` of `ts-config.yaml` that changes only the line `role:`. PDLF Step 11 makes both. The same words in a document (`.md`).
 
 ## Decision
 

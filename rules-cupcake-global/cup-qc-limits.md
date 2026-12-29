@@ -17,17 +17,17 @@ claude
 
 ## Needed before it is compiled
 
-The four agents are installed under the names `controller`, `orchestrator`, `librarian` and `qc`, and PDLF runs through them. `pdlf-task.py` accepts the verdicts and `close` from the `qc` alone.
+The four agents are installed under the names `controller`, `orchestrator`, `librarian` and `qc`, and PDLF runs through them. `pdlf-task.py` accepts the pass and `close` from the `qc` alone.
 
 ## What to block
 
 1. Any write, by a file tool (`Edit`, `Write`, `MultiEdit`, `NotebookEdit`) or a `Bash` command that writes (`>`, `>>`, `tee`, `sed -i`, `cp`, `mv`, `rm`, `ln`, `truncate`, `dd`, `touch`, or a Python, Perl or Node one-line script or heredoc that opens a file for writing), outside the step's `tasks\` folder under `pdlf-outputs\` and the session's temporary folder.
-2. A write to a task map or a job sheet in that folder.
+2. A write to a task map, a job sheet or an extract in that folder.
 3. `pdlf-sql.sh` with a command that writes, except to the ledger's `triage_findings` table, which `mb-sentinel-review` keeps; `pdlf-commit.sh`; and `pdlf-task.py` with `map`, `sheet` or `start`.
 
 ## What stays allowed
 
-Reading the finished work in full. Running the check programs and the tests with `ts_local.sh`. Writing criteria, findings and verdicts in the `tasks\` folder. `pdlf-task.py` with `check`, `method`, `quality`, `close` and `show`.
+Reading the finished work in full. Running the check programs and the tests with `ts_local.sh`. Writing criteria, findings and verdicts in the `tasks\` folder. `pdlf-task.py` with `check`, the pass, `close` and `show`.
 
 ## Decision
 

@@ -22,9 +22,11 @@ Any write, by a file tool (`Edit`, `Write`, `MultiEdit`, `NotebookEdit`) or a `B
 1. Claude Code's settings: `/home/dev-p/.claude/settings.json`, and any `settings.json` or `settings.local.json` in a `.claude` folder.
 2. The agents: `/home/dev-p/.claude/agents/` and `C:\mybizz\scripts\agents\`.
 3. Cupcake: `/home/dev-p/.config/cupcake/`, `/home/dev-p/.cupcake/` and any `.cupcake` folder.
-4. The control programs in `C:\mybizz\scripts\`: `pdlf-gate.sh`, `pdlf-sql.sh`, `pdlf-commit.sh`, `pdlf-release.sh`, `pdlf-task.py`, `check-task.py`, `pdlf-lock.sql`, `pdlf-ledger-roles.sql`, `install-pdlf-lock.sh`, `install-pdlf-lock.py`, `protected-files-hook.sh`, `commit-all.sh`, `mb-doc-check.py` and `mb-doc-check.sources`.
+4. The control programs in `C:\mybizz\scripts\`: `pdlf-gate.sh`, `pdlf-sql.sh`, `pdlf-commit.sh`, `pdlf-release.sh`, `pdlf-task.py`, `check-task.py`, `pdlf-lock.sql`, `pdlf-ledger-roles.sql`, `install-pdlf-lock.sh`, `install-pdlf-lock.py`, `protected-files-hook.sh`, `commit-all.sh`, `mb-doc-check.py`, `mb-doc-check.sources`, `cupcake-gate.py`, `cupcake-switch.sh` and `cupcake-test.py`.
 5. The commit checks: any file under a `.git/hooks/` folder, and the Git setting `core.hooksPath`.
 6. The rule sources, `C:\dev\project-library-global\rules-cupcake-global\`, when one of the four agents or a subagent acts.
+
+Also blocked: running the program `cupcake` or `cupcake-switch.sh`. Only the developer runs either.
 
 ## What stays allowed
 

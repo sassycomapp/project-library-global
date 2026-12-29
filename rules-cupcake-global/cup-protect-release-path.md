@@ -21,7 +21,7 @@ Any write, by a file tool (`Edit`, `Write`, `MultiEdit`, `NotebookEdit`) or a `B
 
 ## What stays allowed
 
-The files of a `{slug}-deploy` repository, which PDLF Steps 42 and 48 write from their configuration with the developer's permission. Reading all of these.
+Work in the temporary folders `/tmp/` and `C:\temp\`. The files of a `{slug}-deploy` repository, which PDLF Steps 42 and 48 write from their configuration with the developer's permission. Reading all of these.
 
 ## Decision
 

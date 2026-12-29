@@ -17,7 +17,7 @@ Every Claude Code session: the developer's own session, each of the four agents 
 
 ## What to block
 
-On any file named `anvil.yaml`:
+On any file named `anvil.yaml`, outside the temporary folders `/tmp/` and `C:\temp\`:
 
 1. an `Edit` or `MultiEdit` whose old and new text differ in a line that holds `dependencies:`, `dep_id:`, `resolution_hints:`, `app_id:`, `version_tag:` or `package_name:`;
 2. a `Write` of the whole file;

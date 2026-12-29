@@ -13,7 +13,7 @@ claude
 
 ## Who it governs
 
-Every session, agent and subagent whose working folder is a project workspace, `/home/dev-p/claude-workspace/Projects-CS`, `-FDA`, `-Subs`, `-Ecom` or `-Mgmt`, or a folder below `C:\dev\dev-{slug}\`.
+Every session, agent and subagent of a session that was opened in a project workspace, `/home/dev-p/claude-workspace/Projects-CS`, `-FDA`, `-Subs`, `-Ecom` or `-Mgmt`, or in a folder below `C:\dev\dev-{slug}\`. A session keeps the project it was opened in, whatever folder a command moves to.
 
 ## What to block
 
