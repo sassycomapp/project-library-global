@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-e9b8f957"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-e9b8f957"]
 ---
 # [Quickstart: JavaScript](#quickstart-javascript)
 

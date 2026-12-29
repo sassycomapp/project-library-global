@@ -2,6 +2,9 @@
 title: "adr-supported-languages"
 doc-id: "mb-cd4f258a"
 updated: "2026-12-28"
+type: decision
+tags: ["languages"]
+aliases: ["mb-cd4f258a"]
 ---
 # Supported Languages
 

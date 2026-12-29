@@ -2,6 +2,9 @@
 title: "shared-f-019-tests"
 updated: "2026-12-28"
 doc-id: "mb-c08c2c0a"
+type: test
+tags: ["testing", "marketing"]
+aliases: ["mb-c08c2c0a"]
 ---
 # shared-f-019 — Acceptance tests
 

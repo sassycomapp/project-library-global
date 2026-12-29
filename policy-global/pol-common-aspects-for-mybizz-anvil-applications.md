@@ -2,6 +2,9 @@
 title: "pol-common-aspects-for-mybizz-anvil-applications"
 updated: "2026-12-28"
 doc-id: "mb-ab18d72d"
+type: policy
+tags: ["hosting", "database", "security"]
+aliases: ["mb-ab18d72d"]
 ---
 # Policy — Common Aspects for Mybizz Anvil Applications
 

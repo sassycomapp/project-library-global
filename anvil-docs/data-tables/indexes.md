@@ -2,6 +2,9 @@
 title: "indexes"
 doc-id: "mb-2426a630"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-2426a630"]
 ---
 # [Indexes](#indexes)
 

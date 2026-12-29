@@ -2,6 +2,9 @@
 title: "plots"
 doc-id: "mb-42f98be8"
 updated: "2026-12-28"
+type: manual-page
+tags: ["reports", "screens"]
+aliases: ["mb-42f98be8"]
 ---
 # [Plots](#plots)
 

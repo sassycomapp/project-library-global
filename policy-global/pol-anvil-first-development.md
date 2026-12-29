@@ -2,6 +2,9 @@
 title: "pol-anvil-first-development"
 doc-id: "mb-29e3e340"
 updated: "2026-12-28"
+type: policy
+tags: ["PDLF", "hosting", "testing"]
+aliases: ["mb-29e3e340"]
 ---
 # Policy — Anvil-First Development
 

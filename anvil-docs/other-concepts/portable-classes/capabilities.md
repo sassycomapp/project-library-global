@@ -2,6 +2,9 @@
 title: "capabilities"
 doc-id: "mb-0f14b02f"
 updated: "2026-12-28"
+type: manual-page
+tags: ["security"]
+aliases: ["mb-0f14b02f"]
 ---
 # [Capabilities](#capabilities)
 

@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-9c635719"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-9c635719"]
 ---
 # [Kubernetes Operator](#kubernetes-operator)
 

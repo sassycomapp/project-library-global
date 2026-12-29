@@ -2,6 +2,9 @@
 title: "layouts"
 doc-id: "mb-a2314f95"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-a2314f95"]
 ---
 # [Material 3 Layouts](#material-3-layouts)
 

@@ -2,6 +2,9 @@
 title: "sec-requirements-release-readiness"
 doc-id: "mb-540abe01"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "testing"]
+aliases: ["mb-540abe01"]
 ---
 # Requirement — Release Readiness
 

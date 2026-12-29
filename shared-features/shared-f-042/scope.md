@@ -2,6 +2,9 @@
 title: "shared-f-042-scope"
 updated: "2026-12-28"
 doc-id: "mb-9aba54e6"
+type: feature
+tags: ["outside services", "payments"]
+aliases: ["mb-9aba54e6"]
 ---
 # shared-f-042 — Scope
 

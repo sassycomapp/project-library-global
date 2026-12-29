@@ -2,6 +2,9 @@
 title: "sql-access"
 doc-id: "mb-ea67a73b"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database", "security"]
+aliases: ["mb-ea67a73b"]
 ---
 # [Direct SQL Access](#direct-sql-access)
 

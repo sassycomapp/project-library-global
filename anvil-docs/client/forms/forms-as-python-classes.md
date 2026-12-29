@@ -2,6 +2,9 @@
 title: "forms-as-python-classes"
 doc-id: "mb-c23bfc28"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-c23bfc28"]
 ---
 # [Forms as Python Classes](#forms-as-python-classes)
 

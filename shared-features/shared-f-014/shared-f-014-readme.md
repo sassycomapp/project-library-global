@@ -2,6 +2,9 @@
 title: "shared-f-014-readme"
 updated: "2026-12-28"
 doc-id: "mb-7ab10cf4"
+type: feature
+tags: ["marketing", "documents"]
+aliases: ["mb-7ab10cf4"]
 ---
 # shared-f-014 — Readme
 

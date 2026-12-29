@@ -2,6 +2,9 @@
 title: "adr-common-architecture-across-mybizz-applications"
 updated: "2026-12-28"
 doc-id: "mb-035ff93b"
+type: decision
+tags: ["PDLF", "documents"]
+aliases: ["mb-035ff93b"]
 ---
 # `common-architecture-across-mybizz-applications` ADR — Mybizz Applications Share Everything They Can
 

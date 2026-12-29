@@ -2,6 +2,9 @@
 title: "spec-component-properties"
 doc-id: "mb-5162b6c9"
 updated: "2026-12-28"
+type: specification
+tags: ["screens"]
+aliases: ["mb-5162b6c9"]
 ---
 # Component Properties Specification
 

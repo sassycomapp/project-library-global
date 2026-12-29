@@ -2,6 +2,9 @@
 title: "shared-f-009-specification"
 updated: "2026-12-28"
 doc-id: "mb-41c2bb6b"
+type: feature
+tags: ["security", "personal data and law", "database"]
+aliases: ["mb-41c2bb6b"]
 ---
 # shared-f-009 — Specification
 

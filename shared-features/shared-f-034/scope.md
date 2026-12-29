@@ -2,6 +2,9 @@
 title: "shared-f-034-scope"
 updated: "2026-12-28"
 doc-id: "mb-5c7cc8ee"
+type: feature
+tags: ["payments"]
+aliases: ["mb-5c7cc8ee"]
 ---
 # shared-f-034 — Scope
 

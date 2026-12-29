@@ -2,6 +2,9 @@
 title: "pol-testing-and-quality"
 doc-id: "mb-b7965794"
 updated: "2026-12-28"
+type: policy
+tags: ["testing"]
+aliases: ["mb-b7965794"]
 ---
 # Policy — Testing and Quality
 

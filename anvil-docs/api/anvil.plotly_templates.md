@@ -2,6 +2,9 @@
 title: "anvil.plotly_templates"
 doc-id: "mb-7bb86ca3"
 updated: "2026-12-28"
+type: manual-page
+tags: ["reports", "screens"]
+aliases: ["mb-7bb86ca3"]
 ---
 ## `anvil.plotly_templates` Module
 

@@ -2,6 +2,9 @@
 title: "layouts-api"
 doc-id: "mb-04f177ca"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-04f177ca"]
 ---
 # [The Layouts API](#the-layouts-api)
 

@@ -2,6 +2,9 @@
 title: "coming-from-scripting"
 doc-id: "mb-dc7169b7"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-dc7169b7"]
 ---
 # [Introduction to GUI and Server Programming](#introduction-to-gui-and-server-programming)
 

@@ -2,6 +2,9 @@
 title: "transactions"
 doc-id: "mb-b93e0746"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-b93e0746"]
 ---
 # [Transactions](#transactions)
 

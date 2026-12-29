@@ -2,6 +2,9 @@
 title: "multiple-databases"
 doc-id: "mb-d0f05e6c"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-d0f05e6c"]
 ---
 # [Using Multiple Databases](#using-multiple-databases)
 

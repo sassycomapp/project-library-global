@@ -2,6 +2,9 @@
 title: "adr-stripe-official-python-library-not-anvil-stripe-service"
 updated: "2026-12-28"
 doc-id: "mb-0c0c6409"
+type: decision
+tags: ["payments", "security"]
+aliases: ["mb-0c0c6409"]
 ---
 
 # Official Stripe Python Library Instead of Anvil's Stripe Service

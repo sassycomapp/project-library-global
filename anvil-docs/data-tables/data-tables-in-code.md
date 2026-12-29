@@ -2,6 +2,9 @@
 title: "data-tables-in-code"
 doc-id: "mb-982d2d76"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-982d2d76"]
 ---
 # [Using Data Tables from Python](#using-data-tables-from-python)
 

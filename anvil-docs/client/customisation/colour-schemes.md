@@ -2,6 +2,9 @@
 title: "colour-schemes"
 doc-id: "mb-9356bcc2"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-9356bcc2"]
 ---
 # [Colour Schemes](#colour-schemes)
 

@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-c139ff13"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-c139ff13"]
 ---
 # [UI Elements](#ui-elements)
 

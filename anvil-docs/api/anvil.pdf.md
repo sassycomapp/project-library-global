@@ -2,6 +2,9 @@
 title: "anvil.pdf"
 doc-id: "mb-f1a10592"
 updated: "2026-12-28"
+type: manual-page
+tags: ["reports", "media"]
+aliases: ["mb-f1a10592"]
 ---
 ## `anvil.pdf` Module
 

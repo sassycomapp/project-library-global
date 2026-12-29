@@ -2,6 +2,9 @@
 title: "anvil"
 doc-id: "mb-433a235d"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-433a235d"]
 ---
 ## `anvil` Module
 

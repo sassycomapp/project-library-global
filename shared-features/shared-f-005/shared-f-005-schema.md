@@ -2,6 +2,9 @@
 title: "shared-f-005-schema"
 updated: "2026-12-28"
 doc-id: "mb-c97528a3"
+type: feature
+tags: ["database", "reports"]
+aliases: ["mb-c97528a3"]
 ---
 # shared-f-005 — Schema
 

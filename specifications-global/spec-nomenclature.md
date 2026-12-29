@@ -2,6 +2,9 @@
 title: "spec-nomenclature"
 doc-id: "mb-a3648afc"
 updated: "2026-12-28"
+type: specification
+tags: ["documents", "PDLF"]
+aliases: ["mb-a3648afc"]
 ---
 # Nomenclature and Naming Conventions
 

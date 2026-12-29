@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-d93f7dca"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-d93f7dca"]
 ---
 # [New Material 3 Theme](#new-material-3-theme)
 

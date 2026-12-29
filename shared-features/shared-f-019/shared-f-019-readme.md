@@ -2,6 +2,9 @@
 title: "shared-f-019-readme"
 updated: "2026-12-28"
 doc-id: "mb-8cebfa1c"
+type: feature
+tags: ["marketing", "documents"]
+aliases: ["mb-8cebfa1c"]
 ---
 # shared-f-019 — Readme
 

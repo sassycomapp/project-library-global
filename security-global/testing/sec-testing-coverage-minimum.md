@@ -2,6 +2,9 @@
 title: "sec-testing-coverage-minimum"
 doc-id: "mb-6298bddf"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "testing"]
+aliases: ["mb-6298bddf"]
 ---
 # Security Test Coverage Minimum
 

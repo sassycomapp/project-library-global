@@ -2,6 +2,9 @@
 title: "presenting-a-login-form"
 doc-id: "mb-af04e943"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles", "screens"]
+aliases: ["mb-af04e943"]
 ---
 # [Presenting a Login Form](#presenting-a-login-form)
 

@@ -2,6 +2,9 @@
 title: "shared-f-030-scope"
 updated: "2026-12-28"
 doc-id: "mb-c3daf7a2"
+type: feature
+tags: ["website pages", "marketing"]
+aliases: ["mb-c3daf7a2"]
 ---
 # shared-f-030 — Scope
 

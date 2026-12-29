@@ -2,6 +2,9 @@
 title: "statutory-justification-register"
 doc-id: "mb-e0057978"
 updated: "2026-12-28"
+type: specification
+tags: ["personal data and law", "payments"]
+aliases: ["mb-e0057978"]
 ---
 # Mybizz Architectural Decision Record (ADR) & Statutory Justification Register
 

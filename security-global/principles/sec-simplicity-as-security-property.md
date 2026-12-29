@@ -2,6 +2,9 @@
 title: "sec-simplicity-as-security-property"
 doc-id: "mb-9b749981"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-9b749981"]
 ---
 # Principle — Simplicity as a Security Property
 

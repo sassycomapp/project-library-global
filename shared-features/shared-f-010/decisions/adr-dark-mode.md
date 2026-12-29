@@ -2,6 +2,9 @@
 title: "adr-dark-mode"
 doc-id: "mb-c66b42b5"
 updated: "2026-12-28"
+type: feature
+tags: ["screens"]
+aliases: ["mb-c66b42b5"]
 ---
 # Dark Mode
 

@@ -2,6 +2,9 @@
 title: "shared-f-017-scope"
 updated: "2026-12-28"
 doc-id: "mb-fbc89016"
+type: feature
+tags: ["contacts", "payments", "business"]
+aliases: ["mb-fbc89016"]
 ---
 # shared-f-017 — Scope
 

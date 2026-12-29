@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-d821830a"
 updated: "2026-12-28"
+type: manual-page
+tags: ["documents"]
+aliases: ["mb-d821830a"]
 ---
 # [Welcome to Anvil.](#welcome-to-anvil)
 

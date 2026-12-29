@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-dca67322"
 updated: "2026-12-28"
+type: manual-page
+tags: ["documents"]
+aliases: ["mb-dca67322"]
 ---
 # [Welcome to the Anvil API Reference](#welcome-to-the-anvil-api-reference)
 

@@ -2,6 +2,9 @@
 title: "anvil.googlemap"
 doc-id: "mb-0a501d12"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens", "outside services"]
+aliases: ["mb-0a501d12"]
 ---
 ## `anvil.GoogleMap` Module
 

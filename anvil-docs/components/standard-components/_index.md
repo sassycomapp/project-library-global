@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-2a2f5698"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-2a2f5698"]
 ---
 # [Standard Anvil Components](#standard-anvil-components)
 

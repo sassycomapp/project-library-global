@@ -2,6 +2,9 @@
 title: "shared-f-047-readme"
 updated: "2026-12-28"
 doc-id: "mb-be6fa002"
+type: feature
+tags: ["messages"]
+aliases: ["mb-be6fa002"]
 ---
 # shared-f-047 — Readme
 

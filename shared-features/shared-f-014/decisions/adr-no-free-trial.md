@@ -2,6 +2,9 @@
 title: "adr-no-free-trial"
 doc-id: "mb-4d9be554"
 updated: "2026-12-28"
+type: feature
+tags: ["business", "marketing"]
+aliases: ["mb-4d9be554"]
 ---
 # No Free Trial
 

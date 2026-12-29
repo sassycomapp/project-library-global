@@ -2,6 +2,9 @@
 title: "repeating-panel"
 doc-id: "mb-a1469335"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-a1469335"]
 ---
 # [RepeatingPanels](#repeatingpanels)
 

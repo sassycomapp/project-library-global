@@ -2,6 +2,9 @@
 title: "linking-google-and-anvil"
 doc-id: "mb-4f11d1c0"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-4f11d1c0"]
 ---
 # [Connecting Google to Anvil](#connecting-google-to-anvil)
 

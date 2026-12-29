@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-987bf3e4"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "access and roles"]
+aliases: ["mb-987bf3e4"]
 ---
 # [SAML Authentication](#saml-authentication)
 

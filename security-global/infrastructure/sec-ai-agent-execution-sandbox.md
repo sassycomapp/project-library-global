@@ -2,6 +2,9 @@
 title: "sec-ai-agent-execution-sandbox"
 doc-id: "mb-b4c0c169"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "PDLF"]
+aliases: ["mb-b4c0c169"]
 ---
 # AI Agent Execution Sandbox
 

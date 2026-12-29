@@ -2,6 +2,9 @@
 title: "basic"
 doc-id: "mb-dd439cc2"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-dd439cc2"]
 ---
 # [Basic Components](#basic-components)
 

@@ -2,6 +2,9 @@
 title: "pol-stripe-payments-and-tax"
 updated: "2026-12-28"
 doc-id: "mb-bfea3ac2"
+type: policy
+tags: ["payments", "personal data and law"]
+aliases: ["mb-bfea3ac2"]
 ---
 # Policy — Stripe Payments and Tax
 

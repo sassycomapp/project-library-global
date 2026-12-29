@@ -2,6 +2,9 @@
 title: "shared-f-026-scope"
 doc-id: "mb-48f56d2b"
 updated: "2026-12-28"
+type: feature
+tags: ["personal data and law", "website pages", "documents"]
+aliases: ["mb-48f56d2b"]
 ---
 # shared-f-026 — Scope
 

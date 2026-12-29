@@ -2,6 +2,9 @@
 title: "shared-f-015-scope"
 updated: "2026-12-28"
 doc-id: "mb-b240cf84"
+type: feature
+tags: ["database", "reports", "personal data and law"]
+aliases: ["mb-b240cf84"]
 ---
 # shared-f-015 — Scope
 

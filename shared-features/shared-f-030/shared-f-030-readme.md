@@ -2,6 +2,9 @@
 title: "shared-f-030-readme"
 updated: "2026-12-28"
 doc-id: "mb-886070b3"
+type: feature
+tags: ["website pages", "marketing"]
+aliases: ["mb-886070b3"]
 ---
 # shared-f-030 — Readme
 

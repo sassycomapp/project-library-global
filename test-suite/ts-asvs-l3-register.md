@@ -2,6 +2,9 @@
 title: "ts-asvs-l3-register"
 updated: "2026-12-28"
 doc-id: "mb-2df33fd9"
+type: test
+tags: ["testing", "security"]
+aliases: ["mb-2df33fd9"]
 ---
 # Test Suite — ASVS 5.0 Level 3 Register
 

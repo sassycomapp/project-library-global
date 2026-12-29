@@ -2,6 +2,9 @@
 title: "titles-and-logos"
 doc-id: "mb-852a4d86"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-852a4d86"]
 ---
 # [Setting the App Title and Logo](#setting-the-app-title-and-logo)
 

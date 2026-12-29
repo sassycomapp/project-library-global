@@ -2,6 +2,9 @@
 title: "README"
 doc-id: "mb-1824331e"
 updated: "2026-12-28"
+type: manual-page
+tags: ["testing"]
+aliases: ["mb-1824331e"]
 ---
 I just want to run the tests
 

@@ -2,6 +2,9 @@
 title: "shared-f-028-tests"
 updated: "2026-12-28"
 doc-id: "mb-ae416715"
+type: test
+tags: ["testing", "marketing"]
+aliases: ["mb-ae416715"]
 ---
 # shared-f-028 — Acceptance tests
 

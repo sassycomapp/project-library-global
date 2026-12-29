@@ -2,6 +2,9 @@
 title: "adr-fair-use-limits"
 doc-id: "mb-f903b927"
 updated: "2026-12-28"
+type: decision
+tags: ["hosting", "outside services", "business"]
+aliases: ["mb-f903b927"]
 ---
 # Fair-Use Limits
 

@@ -3,6 +3,8 @@ title: "shared-f-006-screens"
 status: draft
 updated: "2026-12-28"
 doc-id: "mb-b24badca"
+type: feature
+aliases: ["mb-b24badca"]
 ---
 # shared-f-006 — Screens
 

@@ -2,6 +2,9 @@
 title: "shared-f-048-tests"
 updated: "2026-12-28"
 doc-id: "mb-1cdafb55"
+type: test
+tags: ["messages", "testing"]
+aliases: ["mb-1cdafb55"]
 ---
 # shared-f-048 — Acceptance tests
 

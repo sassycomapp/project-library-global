@@ -2,6 +2,8 @@
 title: "r-specs-ui"
 updated: "2026-12-24"
 doc-id: "mb-8d83500e"
+type: record
+aliases: ["mb-8d83500e"]
 ---
 
 # Findings: global UI and platform specifications

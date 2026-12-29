@@ -2,6 +2,9 @@
 title: "mybizz-suite-corrections"
 updated: "2026-12-28"
 doc-id: "mb-5adbb3f4"
+type: specification
+tags: ["documents", "business"]
+aliases: ["mb-5adbb3f4"]
 ---
 # Mybizz Project Suite — Corrections
 

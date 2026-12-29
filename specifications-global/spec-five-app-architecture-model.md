@@ -2,6 +2,9 @@
 title: "spec-five-app-architecture-model"
 doc-id: "mb-1b7a1fda"
 updated: "2026-12-28"
+type: specification
+tags: ["hosting", "PDLF"]
+aliases: ["mb-1b7a1fda"]
 ---
 # Mybizz — Five-App Architecture Model (Specification)
 

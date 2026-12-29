@@ -2,6 +2,9 @@
 title: "sec-verify-dont-trust-claims"
 doc-id: "mb-0db0d898"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-0db0d898"]
 ---
 # Principle — Verify, Don't Trust Claims
 

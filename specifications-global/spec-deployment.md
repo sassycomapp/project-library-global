@@ -2,6 +2,9 @@
 title: "spec-deployment"
 doc-id: "mb-4a8a251d"
 updated: "2026-12-28"
+type: specification
+tags: ["hosting", "testing"]
+aliases: ["mb-4a8a251d"]
 ---
 # Mybizz — Deployment Specification
 

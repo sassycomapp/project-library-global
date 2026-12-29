@@ -2,6 +2,9 @@
 title: "shared-f-037-tests"
 updated: "2026-12-28"
 doc-id: "mb-64ff03eb"
+type: test
+tags: ["personal data and law", "testing"]
+aliases: ["mb-64ff03eb"]
 ---
 # shared-f-037 — Acceptance tests
 

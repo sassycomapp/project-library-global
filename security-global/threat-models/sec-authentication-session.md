@@ -2,6 +2,9 @@
 title: "sec-authentication-session"
 doc-id: "mb-e628fe60"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "access and roles"]
+aliases: ["mb-e628fe60"]
 ---
 # Threat Model — Authentication and Session Threats
 

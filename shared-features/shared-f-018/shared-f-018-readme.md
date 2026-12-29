@@ -2,6 +2,9 @@
 title: "shared-f-018-readme"
 updated: "2026-12-28"
 doc-id: "mb-aa9cb389"
+type: feature
+tags: ["messages", "documents"]
+aliases: ["mb-aa9cb389"]
 ---
 # shared-f-018 — Readme
 

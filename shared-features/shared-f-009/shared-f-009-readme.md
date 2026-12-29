@@ -2,6 +2,9 @@
 title: "shared-f-009-readme"
 updated: "2026-12-28"
 doc-id: "mb-8b05d4cc"
+type: feature
+tags: ["security", "personal data and law", "documents"]
+aliases: ["mb-8b05d4cc"]
 ---
 # shared-f-009 — Readme
 

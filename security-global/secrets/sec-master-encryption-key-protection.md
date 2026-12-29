@@ -2,6 +2,9 @@
 title: "sec-master-encryption-key-protection"
 doc-id: "mb-e441ad3d"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-e441ad3d"]
 ---
 # Master Encryption Key Protection
 

@@ -2,6 +2,9 @@
 title: "sec-anvil-platform-responsibility-boundary"
 doc-id: "mb-b889a077"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "hosting"]
+aliases: ["mb-b889a077"]
 ---
 # Anvil Platform Responsibility Boundary
 

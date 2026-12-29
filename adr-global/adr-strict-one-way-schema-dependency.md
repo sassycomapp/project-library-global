@@ -2,6 +2,9 @@
 title: "adr-strict-one-way-schema-dependency"
 doc-id: "mb-107fe993"
 updated: "2026-12-28"
+type: decision
+tags: ["database"]
+aliases: ["mb-107fe993"]
 ---
 
 # Strict One-Way Schema Dependency (Common-to-Trade Isolation)

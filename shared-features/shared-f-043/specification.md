@@ -2,6 +2,9 @@
 title: "shared-f-043-specification"
 updated: "2026-12-28"
 doc-id: "mb-65414367"
+type: feature
+tags: ["AI and voice", "messages", "security"]
+aliases: ["mb-65414367"]
 ---
 # shared-f-043 — Specification
 

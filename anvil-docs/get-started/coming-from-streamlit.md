@@ -2,6 +2,9 @@
 title: "coming-from-streamlit"
 doc-id: "mb-e763e50a"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-e763e50a"]
 ---
 # [Comparing Streamlit to Anvil](#comparing-streamlit-to-anvil)
 

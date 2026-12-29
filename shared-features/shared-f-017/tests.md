@@ -2,6 +2,9 @@
 title: "shared-f-017-tests"
 updated: "2026-12-28"
 doc-id: "mb-dbba9baf"
+type: test
+tags: ["testing", "payments"]
+aliases: ["mb-dbba9baf"]
 ---
 # shared-f-017 — Acceptance tests
 

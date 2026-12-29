@@ -2,6 +2,8 @@
 title: "feature-ledger"
 updated: "2026-12-25"
 doc-id: "mb-fd1d5a8f"
+type: record
+aliases: ["mb-fd1d5a8f"]
 ---
 
 # Readiness audit — feature ledger

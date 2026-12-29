@@ -2,6 +2,9 @@
 title: "html-layouts"
 doc-id: "mb-9b3c36a1"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-9b3c36a1"]
 ---
 # [Building Layouts from HTML](#building-layouts-from-html)
 

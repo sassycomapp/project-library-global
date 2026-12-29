@@ -2,6 +2,9 @@
 title: "shared-f-001-tests"
 updated: "2026-12-28"
 doc-id: "mb-58e059ec"
+type: test
+tags: ["testing", "access and roles", "security"]
+aliases: ["mb-58e059ec"]
 ---
 # shared-f-001 — Acceptance tests
 

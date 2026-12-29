@@ -2,6 +2,9 @@
 title: "dropdowns-data-tables"
 doc-id: "mb-a6c5df3a"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens", "database"]
+aliases: ["mb-a6c5df3a"]
 ---
 # [Connecting a DropDown component to a Data Table](#connecting-a-dropdown-component-to-a-data-table)
 

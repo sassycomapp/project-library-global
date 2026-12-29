@@ -2,6 +2,9 @@
 title: "sec-backup-recovery-integrity"
 doc-id: "mb-4189f46c"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "hosting"]
+aliases: ["mb-4189f46c"]
 ---
 # Backup and Recovery Integrity
 

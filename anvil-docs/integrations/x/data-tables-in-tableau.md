@@ -2,6 +2,9 @@
 title: "data-tables-in-tableau"
 doc-id: "mb-0bf75c91"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "reports"]
+aliases: ["mb-0bf75c91"]
 ---
 # [Access Data Tables from Tableau](#access-data-tables-from-tableau)
 

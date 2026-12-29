@@ -2,6 +2,9 @@
 title: "changelog"
 doc-id: "mb-520a9495"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-520a9495"]
 ---
 # [Anvil Operator Changelog](#anvil-operator-changelog)
 

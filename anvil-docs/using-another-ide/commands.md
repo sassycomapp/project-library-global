@@ -2,6 +2,9 @@
 title: "commands"
 doc-id: "mb-a9b85f78"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-a9b85f78"]
 ---
 # [Anvil CLI commands](#anvil-cli-commands)
 

@@ -2,6 +2,9 @@
 title: "trials"
 doc-id: "mb-cb349f6b"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-cb349f6b"]
 ---
 # [Anvil Enterprise Trials](#anvil-enterprise-trials)
 

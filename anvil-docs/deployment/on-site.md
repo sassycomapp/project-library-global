@@ -2,6 +2,9 @@
 title: "on-site"
 doc-id: "mb-78bf9723"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-78bf9723"]
 ---
 # [Deploying Apps On-Site](#deploying-apps-on-site)
 

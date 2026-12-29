@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-32beb85d"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting", "testing"]
+aliases: ["mb-32beb85d"]
 ---
 # [Deployment Environments](#deployment-environments)
 

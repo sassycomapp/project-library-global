@@ -2,6 +2,8 @@
 title: "x-test-suite"
 doc-id: "mb-01d8e630"
 updated: "2026-12-24"
+type: record
+aliases: ["mb-01d8e630"]
 ---
 # Findings: test-suite
 

@@ -2,6 +2,9 @@
 title: "sec-injection-unsafe-input"
 doc-id: "mb-76e341f6"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-76e341f6"]
 ---
 # Threat Model — Injection and Unsafe Input
 

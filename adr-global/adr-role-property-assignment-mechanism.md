@@ -2,6 +2,9 @@
 title: "adr-role-property-assignment-mechanism"
 doc-id: "mb-0475ad64"
 updated: "2026-12-28"
+type: decision
+tags: ["screens"]
+aliases: ["mb-0475ad64"]
 ---
 # `role-property-assignment-mechanism` ADR: Role Property Assignment
 

@@ -2,6 +2,9 @@
 title: "shared-f-031-readme"
 updated: "2026-12-28"
 doc-id: "mb-542e6473"
+type: feature
+tags: ["bookings"]
+aliases: ["mb-542e6473"]
 ---
 # shared-f-031 — Readme
 

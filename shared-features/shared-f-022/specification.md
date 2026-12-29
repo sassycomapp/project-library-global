@@ -2,6 +2,9 @@
 title: "shared-f-022-specification"
 updated: "2026-12-28"
 doc-id: "mb-f4483a3a"
+type: feature
+tags: ["AI and voice", "outside services", "security"]
+aliases: ["mb-f4483a3a"]
 ---
 # shared-f-022 — Specification
 

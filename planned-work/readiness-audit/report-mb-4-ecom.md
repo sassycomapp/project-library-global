@@ -2,6 +2,8 @@
 title: "report-mb-4-ecom"
 updated: "2026-12-25"
 doc-id: "mb-14c78515"
+type: record
+aliases: ["mb-14c78515"]
 ---
 # Mybizz-Ecom
 

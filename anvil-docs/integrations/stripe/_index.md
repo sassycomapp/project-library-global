@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-26977103"
 updated: "2026-12-28"
+type: manual-page
+tags: ["payments"]
+aliases: ["mb-26977103"]
 ---
 # [Stripe Integration](#stripe-integration)
 

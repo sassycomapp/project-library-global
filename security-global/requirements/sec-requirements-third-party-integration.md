@@ -2,6 +2,9 @@
 title: "sec-requirements-third-party-integration"
 doc-id: "mb-f6f30b31"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "outside services"]
+aliases: ["mb-f6f30b31"]
 ---
 # Requirement — New Third-Party Integration
 

@@ -2,6 +2,9 @@
 title: "free-vs-paid"
 doc-id: "mb-167521e9"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-167521e9"]
 ---
 # [Pricing plans](#pricing-plans)
 

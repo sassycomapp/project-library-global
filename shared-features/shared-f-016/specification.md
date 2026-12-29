@@ -2,6 +2,9 @@
 title: "shared-f-016-specification"
 updated: "2026-12-28"
 doc-id: "mb-a1f8cfbf"
+type: feature
+tags: ["contacts", "database", "marketing"]
+aliases: ["mb-a1f8cfbf"]
 ---
 # shared-f-016 — Specification
 

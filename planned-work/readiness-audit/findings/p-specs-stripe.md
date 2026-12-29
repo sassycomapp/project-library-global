@@ -2,6 +2,8 @@
 title: "p-specs-stripe"
 updated: "2026-12-28"
 doc-id: "mb-94bd6d4b"
+type: record
+aliases: ["mb-94bd6d4b"]
 ---
 
 # Findings: Stripe and integration documents

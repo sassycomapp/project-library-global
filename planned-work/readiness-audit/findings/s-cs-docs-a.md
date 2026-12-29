@@ -2,6 +2,8 @@
 title: "s-cs-docs-a"
 updated: "2026-12-28"
 doc-id: "mb-3be2eefa"
+type: record
+aliases: ["mb-3be2eefa"]
 ---
 
 # Sanity audit: Mybizz-CS docs-local

@@ -2,6 +2,9 @@
 title: "shared-f-003-readme"
 updated: "2026-12-28"
 doc-id: "mb-82fe297e"
+type: feature
+tags: ["screens", "documents"]
+aliases: ["mb-82fe297e"]
 ---
 # shared-f-003 — Readme
 

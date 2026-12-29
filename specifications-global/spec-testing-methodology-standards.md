@@ -2,6 +2,9 @@
 title: "spec-testing-methodology-standards"
 doc-id: "mb-0ab4d14d"
 updated: "2026-12-28"
+type: specification
+tags: ["testing"]
+aliases: ["mb-0ab4d14d"]
 ---
 # Testing Methodology
 

@@ -2,6 +2,9 @@
 title: "shared-f-042-tests"
 updated: "2026-12-28"
 doc-id: "mb-37359201"
+type: test
+tags: ["outside services", "testing"]
+aliases: ["mb-37359201"]
 ---
 # shared-f-042 — Acceptance tests
 

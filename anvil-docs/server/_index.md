@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-a5dcc871"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-a5dcc871"]
 ---
 # [Building the Backend](#building-the-backend)
 

@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-0cecf639"
 updated: "2026-12-28"
+type: manual-page
+tags: ["documents"]
+aliases: ["mb-0cecf639"]
 ---
 # [Anvil How-to Guides](#anvil-how-to-guides)
 

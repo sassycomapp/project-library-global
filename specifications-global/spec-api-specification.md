@@ -2,6 +2,9 @@
 title: "spec-api-specification"
 doc-id: "mb-639a7203"
 updated: "2026-12-28"
+type: specification
+tags: ["security", "outside services", "payments"]
+aliases: ["mb-639a7203"]
 ---
 # Mybizz — API Specification (HTTP Endpoints)
 

@@ -2,6 +2,9 @@
 title: "sec-multi-tenant-assumption-leakage"
 doc-id: "mb-e882c1c2"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "database"]
+aliases: ["mb-e882c1c2"]
 ---
 # Threat Model — Multi-Tenant Assumption Leakage
 

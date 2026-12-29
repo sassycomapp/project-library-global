@@ -2,6 +2,9 @@
 title: "adr-onboarding-data-schema-alignment"
 doc-id: "mb-00eef3b7"
 updated: "2026-12-28"
+type: feature
+tags: ["database", "screens"]
+aliases: ["mb-00eef3b7"]
 ---
 # Onboarding Data Schema Alignment
 Status: Accepted

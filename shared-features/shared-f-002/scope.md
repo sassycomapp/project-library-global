@@ -2,6 +2,9 @@
 title: "shared-f-002-scope"
 updated: "2026-12-28"
 doc-id: "mb-94a87ed8"
+type: feature
+tags: ["security", "outside services", "access and roles"]
+aliases: ["mb-94a87ed8"]
 ---
 # shared-f-002 — Scope
 

@@ -2,6 +2,9 @@
 title: "shared-f-029-readme"
 updated: "2026-12-28"
 doc-id: "mb-95571742"
+type: feature
+tags: ["media", "website pages"]
+aliases: ["mb-95571742"]
 ---
 # shared-f-029 — Readme
 

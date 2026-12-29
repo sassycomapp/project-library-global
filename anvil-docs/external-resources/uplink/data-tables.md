@@ -2,6 +2,9 @@
 title: "data-tables"
 doc-id: "mb-9d319c7d"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "database"]
+aliases: ["mb-9d319c7d"]
 ---
 # [Connecting to Data Tables](#connecting-to-data-tables)
 

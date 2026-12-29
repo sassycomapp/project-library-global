@@ -2,6 +2,9 @@
 title: "parameters"
 doc-id: "mb-d472e7c9"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-d472e7c9"]
 ---
 # [Parameters](#parameters)
 

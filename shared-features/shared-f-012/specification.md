@@ -2,6 +2,9 @@
 title: "shared-f-012-specification"
 updated: "2026-12-28"
 doc-id: "mb-eba28179"
+type: feature
+tags: ["hosting", "security", "outside services"]
+aliases: ["mb-eba28179"]
 ---
 # shared-f-012 — Specification
 

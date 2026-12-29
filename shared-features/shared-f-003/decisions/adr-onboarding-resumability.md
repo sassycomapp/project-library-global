@@ -2,6 +2,9 @@
 title: "adr-onboarding-resumability"
 doc-id: "mb-46bfcbde"
 updated: "2026-12-28"
+type: feature
+tags: ["screens", "database"]
+aliases: ["mb-46bfcbde"]
 ---
 # Onboarding Resumability
 Status: Accepted

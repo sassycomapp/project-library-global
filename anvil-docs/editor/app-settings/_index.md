@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-cdff34b7"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-cdff34b7"]
 ---
 # [App Settings](#app-settings)
 

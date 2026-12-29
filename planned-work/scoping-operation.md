@@ -2,6 +2,8 @@
 title: "scoping-operation"
 updated: "2026-12-26"
 doc-id: "mb-46d1a85b"
+type: record
+aliases: ["mb-46d1a85b"]
 ---
 # Scoping operation
 

@@ -2,6 +2,9 @@
 title: "anvil.pico-micro-uplink"
 doc-id: "mb-bd1a53ea"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-bd1a53ea"]
 ---
 ## `anvil.pico [micro-uplink]` Module
 

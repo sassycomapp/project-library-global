@@ -2,6 +2,9 @@
 title: "linux-ssh-key-setup"
 doc-id: "mb-bd9f649a"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-bd9f649a"]
 ---
 # [Setting up an SSH key to clone your Anvil app with Git](#setting-up-an-ssh-key-to-clone-your-anvil-app-with-git)
 

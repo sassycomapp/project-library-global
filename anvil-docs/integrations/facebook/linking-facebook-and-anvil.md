@@ -2,6 +2,9 @@
 title: "linking-facebook-and-anvil"
 doc-id: "mb-d72edb12"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "access and roles"]
+aliases: ["mb-d72edb12"]
 ---
 # [Connecting Facebook to Anvil](#connecting-facebook-to-anvil)
 

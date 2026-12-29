@@ -2,6 +2,9 @@
 title: "adr-explicit-product-tax-code-per-catalog-item"
 updated: "2026-12-28"
 doc-id: "mb-5f8b01d8"
+type: feature
+tags: ["payments"]
+aliases: ["mb-5f8b01d8"]
 ---
 
 # Explicit Product Tax Code per Catalog Item

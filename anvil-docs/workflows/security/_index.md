@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-d6cb9a3f"
 updated: "2026-12-28"
+type: manual-page
+tags: ["security"]
+aliases: ["mb-d6cb9a3f"]
 ---
 # [Building Secure Apps](#building-secure-apps)
 

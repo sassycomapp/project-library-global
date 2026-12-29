@@ -2,6 +2,9 @@
 title: "stripe-explainer"
 updated: "2026-12-28"
 doc-id: "mb-1bea241b"
+type: specification
+tags: ["payments"]
+aliases: ["mb-1bea241b"]
 ---
 
 # Stripe Explainer

@@ -2,6 +2,9 @@
 title: "raw-api-tokens"
 doc-id: "mb-866b3cd5"
 updated: "2026-12-28"
+type: manual-page
+tags: ["payments"]
+aliases: ["mb-866b3cd5"]
 ---
 # [Using Stripe’s Python API](#using-stripes-python-api)
 

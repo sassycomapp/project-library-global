@@ -2,6 +2,9 @@
 title: "sec-inbound-messaging-providers"
 updated: "2026-12-28"
 doc-id: "mb-f4300a6e"
+type: security-rule
+tags: ["security", "messages"]
+aliases: ["mb-f4300a6e"]
 ---
 # Threat Model — Inbound Messaging Provider Threats
 

@@ -2,6 +2,9 @@
 title: "docstd-feature-organisation"
 updated: "2026-12-28"
 doc-id: "mb-775965eb"
+type: standard
+tags: ["documents"]
+aliases: ["mb-775965eb"]
 ---
 # Feature Organisation — Standard
 

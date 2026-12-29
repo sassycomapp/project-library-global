@@ -3,6 +3,8 @@ title: "shared-f-007-screens"
 status: draft
 updated: "2026-12-28"
 doc-id: "mb-2e467603"
+type: feature
+aliases: ["mb-2e467603"]
 ---
 # shared-f-007 — Screens
 

@@ -2,6 +2,9 @@
 title: "anvil.files"
 doc-id: "mb-0fa6ce8c"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database", "media"]
+aliases: ["mb-0fa6ce8c"]
 ---
 ## `anvil.files` Module
 

@@ -2,6 +2,9 @@
 title: "shared-f-007-tests"
 updated: "2026-12-28"
 doc-id: "mb-68ed26f6"
+type: test
+tags: ["testing", "messages"]
+aliases: ["mb-68ed26f6"]
 ---
 # shared-f-007 — Acceptance tests
 

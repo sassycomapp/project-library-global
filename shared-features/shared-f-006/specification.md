@@ -2,6 +2,9 @@
 title: "shared-f-006-specification"
 updated: "2026-12-28"
 doc-id: "mb-0fdc472b"
+type: feature
+tags: ["languages", "screens", "media"]
+aliases: ["mb-0fdc472b"]
 ---
 # shared-f-006 — Specification
 

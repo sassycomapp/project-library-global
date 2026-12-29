@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-bbb29aac"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-bbb29aac"]
 ---
 # [Quickstart: Making HTTP requests](#quickstart-making-http-requests)
 

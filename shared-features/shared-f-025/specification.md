@@ -2,6 +2,9 @@
 title: "shared-f-025-specification"
 updated: "2026-12-28"
 doc-id: "mb-b9ffa87b"
+type: feature
+tags: ["screens", "access and roles", "security"]
+aliases: ["mb-b9ffa87b"]
 ---
 # shared-f-025 — Specification
 

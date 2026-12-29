@@ -2,6 +2,9 @@
 title: "authentication"
 doc-id: "mb-1e86be02"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "security"]
+aliases: ["mb-1e86be02"]
 ---
 # [Authentication in HTTP Endpoints](#authentication-in-http-endpoints)
 

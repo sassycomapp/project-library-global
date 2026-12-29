@@ -2,6 +2,9 @@
 title: "adr-ui-customization-approach"
 doc-id: "mb-426881de"
 updated: "2026-12-28"
+type: decision
+tags: ["screens"]
+aliases: ["mb-426881de"]
 ---
 # `ui-customization-approach` ADR — UI Customization Approach
 

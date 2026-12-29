@@ -2,6 +2,9 @@
 title: "custom-domains"
 doc-id: "mb-fe331c34"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-fe331c34"]
 ---
 # [Using your own domain name](#using-your-own-domain-name)
 

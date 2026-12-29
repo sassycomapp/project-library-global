@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-e165d1c0"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-e165d1c0"]
 ---
 # [Customisation](#customisation)
 

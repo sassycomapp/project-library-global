@@ -2,6 +2,8 @@
 title: "report-shared"
 updated: "2026-12-25"
 doc-id: "mb-783e200d"
+type: record
+aliases: ["mb-783e200d"]
 ---
 # Shared library
 

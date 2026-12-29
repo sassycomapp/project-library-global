@@ -2,6 +2,9 @@
 title: "shared-f-037-schema"
 updated: "2026-12-28"
 doc-id: "mb-0c2ff673"
+type: feature
+tags: ["database", "personal data and law"]
+aliases: ["mb-0c2ff673"]
 ---
 # shared-f-037 — Schema
 

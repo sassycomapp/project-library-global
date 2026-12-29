@@ -2,6 +2,9 @@
 title: "router"
 doc-id: "mb-4a605d1e"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-4a605d1e"]
 ---
 # [The Router Module](#the-router-module)
 

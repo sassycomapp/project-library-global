@@ -2,6 +2,9 @@
 title: "shared-f-009-scope"
 updated: "2026-12-28"
 doc-id: "mb-14bca1f3"
+type: feature
+tags: ["security", "personal data and law", "access and roles"]
+aliases: ["mb-14bca1f3"]
 ---
 # shared-f-009 — Scope
 

@@ -2,6 +2,9 @@
 title: "hosting-options"
 doc-id: "mb-cf3fdbb7"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-cf3fdbb7"]
 ---
 # [Hosting options](#hosting-options)
 

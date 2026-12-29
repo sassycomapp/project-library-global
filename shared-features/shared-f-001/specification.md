@@ -2,6 +2,9 @@
 title: "shared-f-001-specification"
 updated: "2026-12-28"
 doc-id: "mb-11c348b8"
+type: feature
+tags: ["access and roles", "security", "messages", "database"]
+aliases: ["mb-11c348b8"]
 ---
 # shared-f-001 — Specification
 

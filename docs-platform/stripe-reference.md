@@ -2,6 +2,9 @@
 title: "stripe-reference"
 updated: "2026-12-28"
 doc-id: "mb-29eb542f"
+type: specification
+tags: ["payments", "security"]
+aliases: ["mb-29eb542f"]
 ---
 
 # Stripe Reference

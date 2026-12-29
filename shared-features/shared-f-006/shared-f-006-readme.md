@@ -2,6 +2,9 @@
 title: "shared-f-006-readme"
 updated: "2026-12-28"
 doc-id: "mb-6226788d"
+type: feature
+tags: ["languages", "screens", "documents"]
+aliases: ["mb-6226788d"]
 ---
 # shared-f-006 — Readme
 

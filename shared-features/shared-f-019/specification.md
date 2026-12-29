@@ -2,6 +2,9 @@
 title: "shared-f-019-specification"
 updated: "2026-12-28"
 doc-id: "mb-29b26302"
+type: feature
+tags: ["marketing", "messages", "database"]
+aliases: ["mb-29b26302"]
 ---
 # shared-f-019 — Specification
 

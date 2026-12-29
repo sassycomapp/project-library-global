@@ -2,6 +2,9 @@
 title: "shared-f-021-readme"
 updated: "2026-12-28"
 doc-id: "mb-e3b90687"
+type: feature
+tags: ["documents", "business"]
+aliases: ["mb-e3b90687"]
 ---
 # shared-f-021 — Readme
 

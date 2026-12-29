@@ -2,6 +2,9 @@
 title: "spec-regulatory-compliance-baseline"
 doc-id: "mb-6f1553b6"
 updated: "2026-12-28"
+type: specification
+tags: ["personal data and law", "security"]
+aliases: ["mb-6f1553b6"]
 ---
 # Mybizz — Regulatory Compliance Baseline (Specification)
 

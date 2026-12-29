@@ -2,6 +2,9 @@
 title: "types"
 doc-id: "mb-3c183180"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-3c183180"]
 ---
 Types:
 (a weird mixture of Python and TypeScript typing)

@@ -2,6 +2,9 @@
 title: "plot"
 doc-id: "mb-24d21ce7"
 updated: "2026-12-28"
+type: manual-page
+tags: ["reports", "screens"]
+aliases: ["mb-24d21ce7"]
 ---
 # [Making plots in Anvil](#making-plots-in-anvil)
 

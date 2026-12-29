@@ -2,6 +2,9 @@
 title: "data-security"
 doc-id: "mb-802201b3"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database", "security"]
+aliases: ["mb-802201b3"]
 ---
 # [Data Security with Data Tables](#data-security-with-data-tables)
 

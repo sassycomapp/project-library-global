@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-ccc9cfeb"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "testing"]
+aliases: ["mb-ccc9cfeb"]
 ---
 # [Uplink: Code outside Anvil](#uplink-code-outside-anvil)
 

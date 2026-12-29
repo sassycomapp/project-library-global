@@ -2,6 +2,9 @@
 title: "anvil.tz"
 doc-id: "mb-a291bb1c"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-a291bb1c"]
 ---
 ## `anvil.tz` Module
 

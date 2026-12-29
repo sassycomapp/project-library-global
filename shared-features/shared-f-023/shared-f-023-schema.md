@@ -2,6 +2,9 @@
 title: "shared-f-023-schema"
 updated: "2026-12-28"
 doc-id: "mb-74557b68"
+type: feature
+tags: ["database", "AI and voice"]
+aliases: ["mb-74557b68"]
 ---
 # shared-f-023 — Schema
 

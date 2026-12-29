@@ -2,6 +2,9 @@
 title: "sec-service-lifecycle-management"
 doc-id: "mb-c710aa8a"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-c710aa8a"]
 ---
 # Service Lifecycle Management
 

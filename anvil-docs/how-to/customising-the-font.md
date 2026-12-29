@@ -2,6 +2,9 @@
 title: "customising-the-font"
 doc-id: "mb-35220367"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-35220367"]
 ---
 # [Customising your app’s font with Google Fonts](#customising-your-apps-font-with-google-fonts)
 

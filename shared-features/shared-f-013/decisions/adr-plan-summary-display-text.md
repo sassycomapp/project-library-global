@@ -4,6 +4,9 @@ status: Accepted
 date: 2026-11-12
 doc-id: "mb-f22fd6c4"
 updated: "2026-12-28"
+type: feature
+tags: ["payments", "database"]
+aliases: ["mb-f22fd6c4"]
 ---
 # The plan summary's amounts are display text
 

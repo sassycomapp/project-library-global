@@ -2,6 +2,9 @@
 title: "sec-dependency-skill-supply-chain"
 doc-id: "mb-579a1ec8"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-579a1ec8"]
 ---
 # Dependency and Skill Supply Chain
 

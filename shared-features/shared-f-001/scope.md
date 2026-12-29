@@ -2,6 +2,9 @@
 title: "shared-f-001-scope"
 updated: "2026-12-28"
 doc-id: "mb-cac8704c"
+type: feature
+tags: ["access and roles", "security"]
+aliases: ["mb-cac8704c"]
 ---
 # shared-f-001 — Scope
 

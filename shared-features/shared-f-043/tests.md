@@ -2,6 +2,9 @@
 title: "shared-f-043-tests"
 updated: "2026-12-28"
 doc-id: "mb-db0fb122"
+type: test
+tags: ["AI and voice", "testing"]
+aliases: ["mb-db0fb122"]
 ---
 # shared-f-043 — Acceptance tests
 

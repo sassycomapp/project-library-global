@@ -2,6 +2,9 @@
 title: "anvil.media"
 doc-id: "mb-62a2cb3e"
 updated: "2026-12-28"
+type: manual-page
+tags: ["media"]
+aliases: ["mb-62a2cb3e"]
 ---
 ## `anvil.media` Module
 

@@ -2,6 +2,9 @@
 title: "external-database"
 doc-id: "mb-1353e6b0"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database", "reports"]
+aliases: ["mb-1353e6b0"]
 ---
 # [Visualise data from an external database](#visualise-data-from-an-external-database)
 

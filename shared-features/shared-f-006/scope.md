@@ -2,6 +2,9 @@
 title: "shared-f-006-scope"
 updated: "2026-12-28"
 doc-id: "mb-f169bccd"
+type: feature
+tags: ["languages", "screens"]
+aliases: ["mb-f169bccd"]
 ---
 # shared-f-006 — Scope
 

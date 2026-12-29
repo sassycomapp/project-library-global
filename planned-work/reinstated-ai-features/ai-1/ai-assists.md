@@ -2,6 +2,8 @@
 title: "ai-assists"
 updated: "2026-12-23"
 doc-id: "mb-afe74c25"
+type: record
+aliases: ["mb-afe74c25"]
 ---
 # AI assists (f-022), sample data (f-015) and ease of use (f-006)
 

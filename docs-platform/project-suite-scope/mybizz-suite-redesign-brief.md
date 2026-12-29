@@ -2,6 +2,9 @@
 title: "mybizz-suite-redesign-brief"
 updated: "2026-12-28"
 doc-id: "mb-73dd9fce"
+type: specification
+tags: ["business", "documents"]
+aliases: ["mb-73dd9fce"]
 ---
 # Mybizz Project Suite Redesign — Brief
 

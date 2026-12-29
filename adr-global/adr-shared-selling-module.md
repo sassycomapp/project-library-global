@@ -2,6 +2,9 @@
 title: "adr-shared-selling-module"
 updated: "2026-12-28"
 doc-id: "mb-a01ffdfd"
+type: decision
+tags: ["payments", "website pages"]
+aliases: ["mb-a01ffdfd"]
 ---
 
 # Shared Selling Module for Mybizz-CS and Mybizz-Ecom

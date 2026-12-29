@@ -2,6 +2,9 @@
 title: "shared-f-015-schema"
 updated: "2026-12-28"
 doc-id: "mb-562409f6"
+type: feature
+tags: ["database"]
+aliases: ["mb-562409f6"]
 ---
 # shared-f-015 — Schema
 

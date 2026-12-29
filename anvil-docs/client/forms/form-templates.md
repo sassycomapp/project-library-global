@@ -2,6 +2,9 @@
 title: "form-templates"
 doc-id: "mb-3b191f7f"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-3b191f7f"]
 ---
 # [Form Templates](#form-templates)
 

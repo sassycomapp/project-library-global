@@ -2,6 +2,9 @@
 title: "shared-f-021-tests"
 updated: "2026-12-28"
 doc-id: "mb-0ea52a91"
+type: test
+tags: ["testing", "messages"]
+aliases: ["mb-0ea52a91"]
 ---
 # shared-f-021 — Acceptance tests
 

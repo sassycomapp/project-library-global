@@ -2,6 +2,9 @@
 title: "shared-f-025-schema"
 updated: "2026-12-28"
 doc-id: "mb-15015ea3"
+type: feature
+tags: ["database", "access and roles"]
+aliases: ["mb-15015ea3"]
 ---
 # shared-f-025 — Schema
 

@@ -2,6 +2,9 @@
 title: "adr-single-contacts-table"
 doc-id: "mb-c307af98"
 updated: "2026-12-28"
+type: decision
+tags: ["contacts", "database"]
+aliases: ["mb-c307af98"]
 ---
 # Single Contacts Table
 **Consolidated Contact Model for CRM**

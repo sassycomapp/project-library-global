@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-d7b5947b"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-d7b5947b"]
 ---
 # [Connecting to External Resources](#connecting-to-external-resources)
 

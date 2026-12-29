@@ -2,6 +2,9 @@
 title: "adr-payment-security-boundary-vault"
 doc-id: "mb-dbb54a8c"
 updated: "2026-12-28"
+type: decision
+tags: ["payments", "security"]
+aliases: ["mb-dbb54a8c"]
 ---
 # Payment Security Boundary: Secret Keys Deferred to the Vault
 Status: Accepted

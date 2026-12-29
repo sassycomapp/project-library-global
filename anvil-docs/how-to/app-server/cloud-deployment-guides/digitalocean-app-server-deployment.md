@@ -2,6 +2,9 @@
 title: "digitalocean-app-server-deployment"
 doc-id: "mb-59aaae37"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-59aaae37"]
 ---
 # [How to use Anvil’s open-source App Server on a DigitalOcean Droplet](#how-to-use-anvils-open-source-app-server-on-a-digitalocean-droplet)
 

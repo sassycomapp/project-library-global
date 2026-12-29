@@ -2,6 +2,9 @@
 title: "structuring-your-app"
 doc-id: "mb-1bfb45ca"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-1bfb45ca"]
 ---
 # [Structuring your app](#structuring-your-app)
 

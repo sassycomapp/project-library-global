@@ -2,6 +2,9 @@
 title: "stripe-learnings"
 updated: "2026-12-28"
 doc-id: "mb-6bc3fcf3"
+type: specification
+tags: ["payments", "outside services"]
+aliases: ["mb-6bc3fcf3"]
 ---
 
 # Stripe Learnings

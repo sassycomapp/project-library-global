@@ -2,6 +2,9 @@
 title: "shared-f-046-schema"
 updated: "2026-12-28"
 doc-id: "mb-ab3b1362"
+type: feature
+tags: ["database", "messages"]
+aliases: ["mb-ab3b1362"]
 ---
 # shared-f-046 — Schema
 

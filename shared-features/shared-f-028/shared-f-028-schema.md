@@ -2,6 +2,9 @@
 title: "shared-f-028-schema"
 updated: "2026-12-28"
 doc-id: "mb-90a2e590"
+type: feature
+tags: ["database", "marketing"]
+aliases: ["mb-90a2e590"]
 ---
 # shared-f-028 — Schema
 

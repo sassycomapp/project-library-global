@@ -2,6 +2,9 @@
 title: "shared-f-005-tests"
 updated: "2026-12-28"
 doc-id: "mb-740a86cb"
+type: test
+tags: ["testing", "reports"]
+aliases: ["mb-740a86cb"]
 ---
 # shared-f-005 — Acceptance tests
 

@@ -2,6 +2,9 @@
 title: "adr-common-and-trade-modules"
 updated: "2026-12-28"
 doc-id: "mb-c2b32ea0"
+type: decision
+tags: ["PDLF", "documents"]
+aliases: ["mb-c2b32ea0"]
 ---
 
 # Common and Trade Modules in Every Mybizz Application

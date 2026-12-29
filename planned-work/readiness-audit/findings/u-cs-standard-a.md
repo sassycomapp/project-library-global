@@ -2,6 +2,8 @@
 title: "u-cs-standard-a"
 doc-id: "mb-aa6f406d"
 updated: "2026-12-24"
+type: record
+aliases: ["mb-aa6f406d"]
 ---
 # Audit — Mybizz-CS docs-standard-local (part a)
 

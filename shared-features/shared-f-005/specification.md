@@ -2,6 +2,9 @@
 title: "shared-f-005-specification"
 updated: "2026-12-28"
 doc-id: "mb-80220979"
+type: feature
+tags: ["reports", "screens", "database", "messages"]
+aliases: ["mb-80220979"]
 ---
 # shared-f-005 — Specification
 

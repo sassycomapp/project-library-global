@@ -2,6 +2,9 @@
 title: "server_funcs"
 doc-id: "mb-4ef7a8aa"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-4ef7a8aa"]
 ---
 Server Calls
 ============

@@ -2,6 +2,9 @@
 title: "permissions"
 doc-id: "mb-1a9a848c"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles", "security"]
+aliases: ["mb-1a9a848c"]
 ---
 # [User Permissions](#user-permissions)
 

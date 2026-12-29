@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-69aaaa09"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-69aaaa09"]
 ---
 # [Writing Portable Classes](#writing-portable-classes)
 

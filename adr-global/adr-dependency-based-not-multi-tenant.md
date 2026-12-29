@@ -2,6 +2,9 @@
 title: "adr-dependency-based-not-multi-tenant"
 doc-id: "mb-e66b2305"
 updated: "2026-12-28"
+type: decision
+tags: ["database", "hosting", "access and roles"]
+aliases: ["mb-e66b2305"]
 ---
 # `dependency-based-not-multi-tenant` ADR — Dependency-Based, Not Multi-Tenant
 

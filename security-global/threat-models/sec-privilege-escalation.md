@@ -2,6 +2,9 @@
 title: "sec-privilege-escalation"
 doc-id: "mb-a824bb8a"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "access and roles"]
+aliases: ["mb-a824bb8a"]
 ---
 # Threat Model — Privilege Escalation
 

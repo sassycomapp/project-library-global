@@ -2,6 +2,9 @@
 title: "shared-f-039-schema"
 updated: "2026-12-28"
 doc-id: "mb-73bf7a91"
+type: feature
+tags: ["database"]
+aliases: ["mb-73bf7a91"]
 ---
 # shared-f-039 — Schema
 

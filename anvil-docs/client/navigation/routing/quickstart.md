@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-0ddfe2b4"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-0ddfe2b4"]
 ---
 # [Get started with routing quickly](#get-started-with-routing-quickly)
 

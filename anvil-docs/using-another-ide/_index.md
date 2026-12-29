@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-21a433dc"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-21a433dc"]
 ---
 # [Using Anvil from a Local IDE](#using-anvil-from-a-local-ide)
 

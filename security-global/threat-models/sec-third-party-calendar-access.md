@@ -2,6 +2,9 @@
 title: "sec-third-party-calendar-access"
 updated: "2026-12-28"
 doc-id: "mb-8c5abe48"
+type: security-rule
+tags: ["security", "bookings"]
+aliases: ["mb-8c5abe48"]
 ---
 # Threat Model — Third-Party Calendar Access
 

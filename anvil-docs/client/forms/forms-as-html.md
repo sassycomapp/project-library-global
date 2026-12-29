@@ -2,6 +2,9 @@
 title: "forms-as-html"
 doc-id: "mb-de125744"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-de125744"]
 ---
 # [Forms as HTML](#forms-as-html)
 

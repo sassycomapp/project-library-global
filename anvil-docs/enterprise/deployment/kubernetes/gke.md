@@ -2,6 +2,9 @@
 title: "gke"
 doc-id: "mb-9db71d50"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-9db71d50"]
 ---
 # [Google Kubernetes Engine](#google-kubernetes-engine)
 

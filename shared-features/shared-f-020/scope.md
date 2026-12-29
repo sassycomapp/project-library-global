@@ -2,6 +2,9 @@
 title: "shared-f-020-scope"
 updated: "2026-12-28"
 doc-id: "mb-ed1ee803"
+type: feature
+tags: ["contacts", "website pages", "marketing"]
+aliases: ["mb-ed1ee803"]
 ---
 # shared-f-020 — Scope
 

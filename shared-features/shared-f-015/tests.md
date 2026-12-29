@@ -2,6 +2,9 @@
 title: "shared-f-015-tests"
 updated: "2026-12-28"
 doc-id: "mb-e4a5f7d6"
+type: test
+tags: ["testing", "database"]
+aliases: ["mb-e4a5f7d6"]
 ---
 # shared-f-015 — Acceptance tests
 

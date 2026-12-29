@@ -2,6 +2,9 @@
 title: "adr-timezone-utc-storage-display-conversion"
 doc-id: "mb-5ba3ccea"
 updated: "2026-12-28"
+type: decision
+tags: ["database", "screens"]
+aliases: ["mb-5ba3ccea"]
 ---
 # Client Timezone: IANA String, UTC Storage, Display-Time Conversion
 Status: Accepted

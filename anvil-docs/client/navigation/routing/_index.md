@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-eeca3b9d"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-eeca3b9d"]
 ---
 # [URL Routing](#url-routing)
 

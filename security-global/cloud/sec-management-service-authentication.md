@@ -2,6 +2,9 @@
 title: "sec-management-service-authentication"
 doc-id: "mb-620f1f5e"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "access and roles"]
+aliases: ["mb-620f1f5e"]
 ---
 # Management Service Authentication
 

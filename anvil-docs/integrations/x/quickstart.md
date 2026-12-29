@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-958cd679"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "reports"]
+aliases: ["mb-958cd679"]
 ---
 # [Quickstart: Tableau Integration](#quickstart-tableau-integration)
 

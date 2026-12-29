@@ -2,6 +2,8 @@
 title: "readiness-audit-findings-j-ecom-features"
 updated: "2026-12-24"
 doc-id: "mb-a7a8371f"
+type: record
+aliases: ["mb-a7a8371f"]
 ---
 # Mybizz-Ecom feature folders: audit findings
 

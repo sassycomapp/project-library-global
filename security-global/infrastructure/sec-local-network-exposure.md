@@ -2,6 +2,9 @@
 title: "sec-local-network-exposure"
 doc-id: "mb-c47ab5eb"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-c47ab5eb"]
 ---
 # Local Network Exposure of Internal Services
 

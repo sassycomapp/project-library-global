@@ -2,6 +2,9 @@
 title: "look-and-feel"
 doc-id: "mb-f22a2ccd"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-f22a2ccd"]
 ---
 # [Changing the Look and Feel of the Editor](#changing-the-look-and-feel-of-the-editor)
 

@@ -2,6 +2,9 @@
 title: "pol-documentation-and-decisions"
 doc-id: "mb-ab7b68ea"
 updated: "2026-12-28"
+type: policy
+tags: ["documents"]
+aliases: ["mb-ab7b68ea"]
 ---
 # Policy — Documentation and Decisions
 

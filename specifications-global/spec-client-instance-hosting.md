@@ -2,6 +2,9 @@
 title: "spec-client-instance-hosting"
 doc-id: "mb-0a52a7a2"
 updated: "2026-12-28"
+type: specification
+tags: ["hosting", "security"]
+aliases: ["mb-0a52a7a2"]
 ---
 # Mybizz — Client Instance Hosting (Specification)
 

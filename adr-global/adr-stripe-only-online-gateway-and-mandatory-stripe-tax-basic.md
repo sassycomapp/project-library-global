@@ -2,6 +2,9 @@
 title: "adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic"
 doc-id: "mb-6278d6fd"
 updated: "2026-12-28"
+type: decision
+tags: ["payments"]
+aliases: ["mb-6278d6fd"]
 ---
 
 # Stripe-Only Online Gateway and Mandatory Stripe Tax Basic

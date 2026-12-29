@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-9dc70494"
 updated: "2026-12-28"
+type: manual-page
+tags: ["testing", "hosting"]
+aliases: ["mb-9dc70494"]
 ---
 # [App Logs](#app-logs)
 

@@ -2,6 +2,9 @@
 title: "enterprise"
 doc-id: "mb-1abc0ba1"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-1abc0ba1"]
 ---
 # [Anvil Enterprise](#anvil-enterprise)
 

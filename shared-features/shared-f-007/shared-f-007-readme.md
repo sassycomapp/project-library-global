@@ -2,6 +2,9 @@
 title: "shared-f-007-readme"
 updated: "2026-12-28"
 doc-id: "mb-2dfda8cb"
+type: feature
+tags: ["documents", "messages"]
+aliases: ["mb-2dfda8cb"]
 ---
 # shared-f-007 — Readme
 

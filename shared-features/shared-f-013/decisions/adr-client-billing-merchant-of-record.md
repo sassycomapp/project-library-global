@@ -2,6 +2,9 @@
 title: "adr-client-billing-merchant-of-record"
 doc-id: "mb-9b20b385"
 updated: "2026-12-28"
+type: feature
+tags: ["payments", "business"]
+aliases: ["mb-9b20b385"]
 ---
 # Client Billing Through a Merchant of Record
 Status: Accepted

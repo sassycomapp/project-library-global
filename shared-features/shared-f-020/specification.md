@@ -2,6 +2,9 @@
 title: "shared-f-020-specification"
 updated: "2026-12-28"
 doc-id: "mb-5318a13f"
+type: feature
+tags: ["contacts", "website pages", "security"]
+aliases: ["mb-5318a13f"]
 ---
 # shared-f-020 — Specification
 

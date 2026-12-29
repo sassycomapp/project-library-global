@@ -2,6 +2,9 @@
 title: "adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes"
 doc-id: "mb-48490a7a"
 updated: "2026-12-28"
+type: decision
+tags: ["payments", "personal data and law"]
+aliases: ["mb-48490a7a"]
 ---
 
 # Single Tax-Point Invoice Trigger, Post-Issue Immutability and Credit Notes

@@ -2,6 +2,9 @@
 title: "shared-f-035-scope"
 updated: "2026-12-28"
 doc-id: "mb-88bcc80c"
+type: feature
+tags: ["payments", "reports"]
+aliases: ["mb-88bcc80c"]
 ---
 # shared-f-035 — Scope
 

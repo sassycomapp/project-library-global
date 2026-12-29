@@ -2,6 +2,8 @@
 title: "report-mb-1-fda"
 updated: "2026-12-25"
 doc-id: "mb-ce62e135"
+type: record
+aliases: ["mb-ce62e135"]
 ---
 # Mybizz-FDA
 

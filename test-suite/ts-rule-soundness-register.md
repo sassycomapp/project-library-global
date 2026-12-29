@@ -2,6 +2,9 @@
 title: "ts-rule-soundness-register"
 updated: "2026-12-28"
 doc-id: "mb-c1bc4bab"
+type: test
+tags: ["testing"]
+aliases: ["mb-c1bc4bab"]
 ---
 # Test Suite — Rule Soundness Register
 

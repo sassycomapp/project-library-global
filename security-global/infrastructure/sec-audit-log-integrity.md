@@ -2,6 +2,9 @@
 title: "sec-audit-log-integrity"
 doc-id: "mb-fc351b71"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-fc351b71"]
 ---
 # Audit Log Integrity Across Systems
 

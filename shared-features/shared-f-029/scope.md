@@ -2,6 +2,9 @@
 title: "shared-f-029-scope"
 updated: "2026-12-28"
 doc-id: "mb-cb80d6df"
+type: feature
+tags: ["media", "website pages"]
+aliases: ["mb-cb80d6df"]
 ---
 # shared-f-029 — Scope
 

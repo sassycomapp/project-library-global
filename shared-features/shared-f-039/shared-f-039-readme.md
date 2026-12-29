@@ -2,6 +2,9 @@
 title: "shared-f-039-readme"
 updated: "2026-12-28"
 doc-id: "mb-f8973508"
+type: feature
+tags: ["database"]
+aliases: ["mb-f8973508"]
 ---
 # shared-f-039 — Readme
 

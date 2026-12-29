@@ -2,6 +2,9 @@
 title: "links-between-tables"
 doc-id: "mb-5d456164"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-5d456164"]
 ---
 # [Links Between Tables](#links-between-tables)
 

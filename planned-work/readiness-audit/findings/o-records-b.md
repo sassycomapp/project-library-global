@@ -2,6 +2,8 @@
 title: "o-records-b"
 updated: "2026-12-28"
 doc-id: "mb-cd962e4c"
+type: record
+aliases: ["mb-cd962e4c"]
 ---
 # Findings: global decision records (second half) and policies
 

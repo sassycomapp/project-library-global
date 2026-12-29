@@ -2,6 +2,9 @@
 title: "runtime-repo-dependencies"
 doc-id: "mb-6cb26b44"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-6cb26b44"]
 ---
 # Anvil App Server Dependencies
 

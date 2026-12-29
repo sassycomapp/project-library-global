@@ -2,6 +2,9 @@
 title: "microsoft-single-sign-on"
 doc-id: "mb-a3a3b144"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "access and roles"]
+aliases: ["mb-a3a3b144"]
 ---
 # [Microsoft Single Sign-On](#microsoft-single-sign-on)
 

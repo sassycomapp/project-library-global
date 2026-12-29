@@ -2,6 +2,9 @@
 title: "adr-mybizz-management-visibility"
 doc-id: "mb-1962f48d"
 updated: "2026-12-28"
+type: feature
+tags: ["hosting", "security", "outside services"]
+aliases: ["mb-1962f48d"]
 ---
 # `mybizz-management-visibility` ADR — mb-5-mgmt Visibility and Control
 

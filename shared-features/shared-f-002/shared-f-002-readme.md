@@ -2,6 +2,9 @@
 title: "shared-f-002-readme"
 updated: "2026-12-28"
 doc-id: "mb-4a6d1e2a"
+type: feature
+tags: ["security", "outside services", "documents"]
+aliases: ["mb-4a6d1e2a"]
 ---
 # shared-f-002 — Readme
 

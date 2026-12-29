@@ -2,6 +2,9 @@
 title: "adr-htmltemplate-use"
 doc-id: "mb-f7c956d1"
 updated: "2026-12-28"
+type: decision
+tags: ["screens"]
+aliases: ["mb-f7c956d1"]
 ---
 # `htmltemplate-use` ADR: HTMLTemplate Use
 

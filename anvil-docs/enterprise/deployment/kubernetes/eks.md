@@ -2,6 +2,9 @@
 title: "eks"
 doc-id: "mb-8beef5e6"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-8beef5e6"]
 ---
 # [AWS Elastic Kubernetes Service](#aws-elastic-kubernetes-service)
 

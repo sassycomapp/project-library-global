@@ -3,6 +3,8 @@
 title: "audit-state"
 updated: "2026-12-25"
 doc-id: "mb-b71710ba"
+type: record
+aliases: ["mb-b71710ba"]
 
 ---
 

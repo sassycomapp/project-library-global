@@ -2,6 +2,9 @@
 title: "anvil-debugging-guide"
 doc-id: "mb-a0fa89b4"
 updated: "2026-12-28"
+type: manual-page
+tags: ["testing"]
+aliases: ["mb-a0fa89b4"]
 ---
 Anvil Debugging Guide
 

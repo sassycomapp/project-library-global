@@ -2,6 +2,9 @@
 title: "sec-secret-exposure-response"
 doc-id: "mb-fca7e1e5"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-fca7e1e5"]
 ---
 # Secret Exposure Response
 

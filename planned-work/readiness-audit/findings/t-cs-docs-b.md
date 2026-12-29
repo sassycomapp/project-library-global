@@ -2,6 +2,8 @@
 title: "t-cs-docs-b"
 updated: "2026-12-24"
 doc-id: "mb-7ef93de8"
+type: record
+aliases: ["mb-7ef93de8"]
 ---
 
 # Audit: mb-3-cs DESIGN.md, user-flows.md, schema-migration-log.md

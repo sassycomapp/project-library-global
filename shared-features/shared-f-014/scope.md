@@ -2,6 +2,9 @@
 title: "shared-f-014-scope"
 updated: "2026-12-28"
 doc-id: "mb-bf32bb9d"
+type: feature
+tags: ["marketing", "business", "access and roles"]
+aliases: ["mb-bf32bb9d"]
 ---
 # shared-f-014 — Scope
 

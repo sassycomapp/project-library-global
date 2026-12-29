@@ -2,6 +2,9 @@
 title: "cloning-and-collaboration"
 doc-id: "mb-144bc3cb"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-144bc3cb"]
 ---
 # [Collaboration with other Anvil developers](#collaboration-with-other-anvil-developers)
 

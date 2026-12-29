@@ -2,6 +2,9 @@
 title: "the-python-environment"
 doc-id: "mb-f7f3c950"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-f7f3c950"]
 ---
 # [The Client-side Python Environment](#the-client-side-python-environment)
 

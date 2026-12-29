@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-b773a495"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-b773a495"]
 ---
 # [Making HTTP requests](#making-http-requests)
 

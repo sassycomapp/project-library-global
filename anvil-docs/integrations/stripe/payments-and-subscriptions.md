@@ -2,6 +2,9 @@
 title: "payments-and-subscriptions"
 doc-id: "mb-9cd62448"
 updated: "2026-12-28"
+type: manual-page
+tags: ["payments"]
+aliases: ["mb-9cd62448"]
 ---
 # [Payments and Subscriptions](#payments-and-subscriptions)
 

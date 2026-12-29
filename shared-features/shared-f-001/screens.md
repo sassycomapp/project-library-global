@@ -3,6 +3,8 @@ title: "shared-f-001-screens"
 status: draft
 updated: "2026-12-28"
 doc-id: "mb-2090755f"
+type: feature
+aliases: ["mb-2090755f"]
 ---
 # shared-f-001 — Screens
 

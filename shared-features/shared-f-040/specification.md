@@ -2,6 +2,9 @@
 title: "shared-f-040-specification"
 updated: "2026-12-28"
 doc-id: "mb-ad16660f"
+type: feature
+tags: ["payments", "contacts"]
+aliases: ["mb-ad16660f"]
 ---
 # shared-f-040 — Specification
 

@@ -2,6 +2,9 @@
 title: "shared-f-013-readme"
 updated: "2026-12-28"
 doc-id: "mb-8efa6f6d"
+type: feature
+tags: ["payments", "documents"]
+aliases: ["mb-8efa6f6d"]
 ---
 # shared-f-013 — Readme
 

@@ -2,6 +2,9 @@
 title: "sec-dependency-version-currency"
 doc-id: "mb-eaac5791"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-eaac5791"]
 ---
 # Dependency and Tool Version Currency
 

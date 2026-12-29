@@ -2,6 +2,9 @@
 title: "shared-f-008-specification"
 updated: "2026-12-28"
 doc-id: "mb-8aa3b5ea"
+type: feature
+tags: ["hosting", "database", "security", "personal data and law"]
+aliases: ["mb-8aa3b5ea"]
 ---
 # shared-f-008 — Specification
 

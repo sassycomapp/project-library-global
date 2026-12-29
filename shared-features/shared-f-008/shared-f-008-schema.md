@@ -2,6 +2,9 @@
 title: "shared-f-008-schema"
 updated: "2026-12-28"
 doc-id: "mb-98d44ed7"
+type: feature
+tags: ["database", "hosting"]
+aliases: ["mb-98d44ed7"]
 ---
 # shared-f-008 — Schema
 

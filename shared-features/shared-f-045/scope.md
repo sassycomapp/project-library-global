@@ -2,6 +2,9 @@
 title: "shared-f-045-scope"
 updated: "2026-12-28"
 doc-id: "mb-a3f0ae55"
+type: feature
+tags: ["AI and voice", "messages"]
+aliases: ["mb-a3f0ae55"]
 ---
 # shared-f-045 — Scope
 

@@ -2,6 +2,9 @@
 title: "google-rest-apis"
 doc-id: "mb-172c34f3"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-172c34f3"]
 ---
 # [Google REST APIs](#google-rest-apis)
 

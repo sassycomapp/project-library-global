@@ -2,6 +2,9 @@
 title: "anvil.server-uplink"
 doc-id: "mb-6ff7ad13"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "testing"]
+aliases: ["mb-6ff7ad13"]
 ---
 ## `anvil.server [uplink]` Module
 

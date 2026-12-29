@@ -2,6 +2,9 @@
 title: "shared-f-041-schema"
 updated: "2026-12-28"
 doc-id: "mb-97b118fa"
+type: feature
+tags: ["database", "media"]
+aliases: ["mb-97b118fa"]
 ---
 # shared-f-041 — Schema
 

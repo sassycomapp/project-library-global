@@ -2,6 +2,8 @@
 title: "final-report"
 updated: "2026-12-25"
 doc-id: "mb-c40b262d"
+type: record
+aliases: ["mb-c40b262d"]
 ---
 # Final report
 

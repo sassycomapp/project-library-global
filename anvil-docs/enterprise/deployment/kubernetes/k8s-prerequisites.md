@@ -2,6 +2,9 @@
 title: "k8s-prerequisites"
 doc-id: "mb-539e6915"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-539e6915"]
 ---
 # [Kubernetes Prerequisites](#kubernetes-prerequisites)
 

@@ -2,6 +2,9 @@
 title: "creating-and-editing-apps"
 doc-id: "mb-262860a1"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-262860a1"]
 ---
 # Creating Anvil apps locally
 

@@ -2,6 +2,9 @@
 title: "sec-secret-rotation-policy"
 doc-id: "mb-a7d05c2d"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-a7d05c2d"]
 ---
 # Secret Rotation Policy
 

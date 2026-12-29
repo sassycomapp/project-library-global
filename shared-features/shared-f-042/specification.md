@@ -2,6 +2,9 @@
 title: "shared-f-042-specification"
 updated: "2026-12-28"
 doc-id: "mb-ee7b24cb"
+type: feature
+tags: ["outside services", "payments", "security"]
+aliases: ["mb-ee7b24cb"]
 ---
 # shared-f-042 — Specification
 

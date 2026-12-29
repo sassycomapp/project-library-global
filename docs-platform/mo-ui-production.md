@@ -2,6 +2,9 @@
 title: "mo-ui-production"
 doc-id: "mb-a19c4d89"
 updated: "2026-12-28"
+type: specification
+tags: ["screens", "PDLF"]
+aliases: ["mb-a19c4d89"]
 ---
 # Mybizz — Method of Operation: UI Production
 

@@ -2,6 +2,9 @@
 title: "testing-in-tableau"
 doc-id: "mb-d41eaff3"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "reports"]
+aliases: ["mb-d41eaff3"]
 ---
 # [Testing your extension in Tableau](#testing-your-extension-in-tableau)
 

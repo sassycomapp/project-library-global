@@ -2,6 +2,9 @@
 title: "spec-ui-standards"
 doc-id: "mb-8d841a9d"
 updated: "2026-12-28"
+type: specification
+tags: ["screens"]
+aliases: ["mb-8d841a9d"]
 ---
 # Mybizz — UI Standards
 

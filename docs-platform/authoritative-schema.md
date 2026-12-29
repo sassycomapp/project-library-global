@@ -2,6 +2,9 @@
 title: "authoritative-schema"
 doc-id: "mb-8b83e940"
 updated: "2026-12-28"
+type: specification
+tags: ["database", "documents"]
+aliases: ["mb-8b83e940"]
 ---
 # Mybizz — Authoritative Database Schema
 

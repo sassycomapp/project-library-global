@@ -2,6 +2,8 @@
 title: "l-mgmt-features-a"
 doc-id: "mb-4651262b"
 updated: "2026-12-24"
+type: record
+aliases: ["mb-4651262b"]
 ---
 # Readiness audit: mb-5-mgmt features f-070 to f-074 and adaptations f-001-a, f-002-a, f-006-a, f-010-a
 

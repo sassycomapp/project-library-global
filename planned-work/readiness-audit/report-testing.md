@@ -2,6 +2,8 @@
 title: "report-testing"
 updated: "2026-12-25"
 doc-id: "mb-b95b054b"
+type: record
+aliases: ["mb-b95b054b"]
 ---
 # Testing report
 

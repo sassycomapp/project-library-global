@@ -2,6 +2,9 @@
 title: "shared-f-034-specification"
 updated: "2026-12-28"
 doc-id: "mb-1a724738"
+type: feature
+tags: ["payments"]
+aliases: ["mb-1a724738"]
 ---
 # shared-f-034 — Specification
 

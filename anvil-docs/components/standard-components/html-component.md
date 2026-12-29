@@ -2,6 +2,9 @@
 title: "html-component"
 doc-id: "mb-2cb3ed2d"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-2cb3ed2d"]
 ---
 # [HtmlComponent](#htmlcomponent)
 

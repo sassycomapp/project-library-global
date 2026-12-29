@@ -3,6 +3,9 @@
 title: "README"
 doc-id: "mb-a89ef3b2"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-a89ef3b2"]
 
 ---
 

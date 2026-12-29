@@ -2,6 +2,9 @@
 title: "packages"
 doc-id: "mb-6ac162d0"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-6ac162d0"]
 ---
 # [Legacy Full Python Packages](#legacy-full-python-packages)
 

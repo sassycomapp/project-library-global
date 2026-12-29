@@ -2,6 +2,9 @@
 title: "pico"
 doc-id: "mb-2f44c83b"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-2f44c83b"]
 ---
 # [Create Internet-Connected Gadgets with Anvil and the Pico W](#create-internet-connected-gadgets-with-anvil-and-the-pico-w)
 

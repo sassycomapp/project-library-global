@@ -2,6 +2,9 @@
 title: "shared-f-027-tests"
 updated: "2026-12-28"
 doc-id: "mb-9b777312"
+type: test
+tags: ["testing", "website pages"]
+aliases: ["mb-9b777312"]
 ---
 # shared-f-027 — Acceptance tests
 

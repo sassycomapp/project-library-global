@@ -2,6 +2,9 @@
 title: "shared-f-027-specification"
 updated: "2026-12-28"
 doc-id: "mb-0f8675ba"
+type: feature
+tags: ["website pages", "screens", "security"]
+aliases: ["mb-0f8675ba"]
 ---
 # shared-f-027 — Specification
 

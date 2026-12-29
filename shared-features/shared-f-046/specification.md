@@ -2,6 +2,9 @@
 title: "shared-f-046-specification"
 updated: "2026-12-28"
 doc-id: "mb-d7a1f695"
+type: feature
+tags: ["messages", "outside services", "security"]
+aliases: ["mb-d7a1f695"]
 ---
 # shared-f-046 — Specification
 

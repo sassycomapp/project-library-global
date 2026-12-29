@@ -2,6 +2,9 @@
 title: "keyboard-shortcuts"
 doc-id: "mb-6156e7df"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-6156e7df"]
 ---
 # [Keyboard Shortcuts](#keyboard-shortcuts)
 

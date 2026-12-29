@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-e02c6d27"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-e02c6d27"]
 ---
 # [Prerequisites](#prerequisites)
 

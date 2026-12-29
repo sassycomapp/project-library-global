@@ -2,6 +2,9 @@
 title: "porting-app-to-new-layouts"
 doc-id: "mb-395ce296"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-395ce296"]
 ---
 # [Using Layouts in your app](#using-layouts-in-your-app)
 

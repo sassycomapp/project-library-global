@@ -2,6 +2,9 @@
 title: "plotly-express"
 doc-id: "mb-c1651ed7"
 updated: "2026-12-28"
+type: manual-page
+tags: ["reports", "screens"]
+aliases: ["mb-c1651ed7"]
 ---
 # [Using Plotly Express to build your figures](#using-plotly-express-to-build-your-figures)
 

@@ -2,6 +2,9 @@
 title: "quickstart-permissions"
 doc-id: "mb-c9da739d"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles"]
+aliases: ["mb-c9da739d"]
 ---
 # [Quickstart: Permissions](#quickstart-permissions)
 

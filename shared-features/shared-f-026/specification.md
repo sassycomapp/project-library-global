@@ -2,6 +2,9 @@
 title: "shared-f-026-specification"
 doc-id: "mb-cb15091a"
 updated: "2026-12-28"
+type: feature
+tags: ["personal data and law", "website pages", "security"]
+aliases: ["mb-cb15091a"]
 ---
 # shared-f-026 — Specification
 

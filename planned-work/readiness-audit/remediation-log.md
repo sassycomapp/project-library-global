@@ -2,6 +2,8 @@
 title: "remediation-log"
 updated: "2026-12-25"
 doc-id: "mb-0a1bdebb"
+type: record
+aliases: ["mb-0a1bdebb"]
 ---
 # Readiness audit — remediation log
 

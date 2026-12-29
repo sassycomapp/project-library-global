@@ -2,6 +2,9 @@
 title: "docstd-software-requirements-specification"
 doc-id: "mb-dd0fe55c"
 updated: "2026-12-28"
+type: standard
+tags: ["documents"]
+aliases: ["mb-dd0fe55c"]
 ---
 # {Project Name} — Software Requirements Specification (SRS)
 

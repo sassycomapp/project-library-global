@@ -2,6 +2,9 @@
 title: "shared-f-044-specification"
 updated: "2026-12-28"
 doc-id: "mb-7c74a872"
+type: feature
+tags: ["messages", "AI and voice", "security"]
+aliases: ["mb-7c74a872"]
 ---
 # shared-f-044 — Specification
 

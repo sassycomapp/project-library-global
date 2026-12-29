@@ -1,7 +1,10 @@
 ---
 title: "ts-catalogue"
-updated: "2026-12-28"
+updated: "2026-12-29"
 doc-id: "mb-2b95aede"
+type: test
+tags: ["testing"]
+aliases: ["mb-2b95aede"]
 ---
 # Test Suite — Catalogue
 
@@ -42,7 +45,7 @@ Every test a Mybizz application is proven by, with its ID. Steps name these IDs 
 | DC-13 | Forms are faithful and conform | Every form holds exactly the components its approved screen requirement names, nothing extra; its spec sheet matches the form; no hard-coded colour, only `m3-custom-theme` components and allowed standard components, naming prefixes, phrase keys | D/0 · forms, screen requirements, spec sheets | [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) |
 | DC-14 | The release is documented | Release notes; a migration plan for any schema change, with its rollback; before the first release, the Privacy Policy, Terms of Service and Cookie Policy | D · project library | [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md); [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md) |
 | DC-15 | Lessons are written back | Every fault that escaped has its root cause, its new test and the corrected source document | D · lessons | [[[default:adr-global/adr-common-architecture-across-mybizz-applications]]](C:/dev/project-library-global/adr-global/adr-common-architecture-across-mybizz-applications.md) (lessons written back) |
-| DC-16 | Screen requirements are complete and use the theme fully | Every form a ticket names has its screen requirement, new or an approved one that is reused, with all nine sections filled; every element names an `m3-custom-theme` component, or a component in `approved_components`, with the reason it serves best; no element uses a plainer component where the theme's inventory has a better-fitting one; every property is in the theme's documentation; every data column is in `application-schema.md`; every text is a phrase key; every role of the access matrix has a scope | D · `ui\` | [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) sections 3 and 14.1 |
+| DC-16 | Screen requirements are complete and use the theme fully | Every form a ticket names has its screen requirement, new or an approved one that is reused, with all nine sections filled; every element names an `m3-custom-theme` component, or a component in `approved_components`, with the reason it serves best; no element uses a plainer component where the theme's inventory has a better-fitting one; every property is in the theme's documentation; every data column is in `application-schema.md`; every text is a phrase key; every role of the access matrix has a scope | D · the `screens.md` files the requirement index names | [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) sections 3 and 14.1 |
 
 ## ST — Static checks
 

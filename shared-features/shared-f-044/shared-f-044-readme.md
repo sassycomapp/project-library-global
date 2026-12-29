@@ -2,6 +2,9 @@
 title: "shared-f-044-readme"
 updated: "2026-12-28"
 doc-id: "mb-f88c3814"
+type: feature
+tags: ["messages", "website pages"]
+aliases: ["mb-f88c3814"]
 ---
 # shared-f-044 — Readme
 

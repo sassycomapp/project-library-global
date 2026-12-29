@@ -2,6 +2,9 @@
 title: "embedding-webpage-iframe"
 doc-id: "mb-ff9cfae4"
 updated: "2026-12-28"
+type: manual-page
+tags: ["website pages", "screens"]
+aliases: ["mb-ff9cfae4"]
 ---
 # [Embed a Webpage in an Anvil App](#embed-a-webpage-in-an-anvilapp)
 

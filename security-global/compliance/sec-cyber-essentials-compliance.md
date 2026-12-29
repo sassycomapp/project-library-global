@@ -2,6 +2,9 @@
 title: "sec-cyber-essentials-compliance"
 doc-id: "mb-98a2bbec"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "business"]
+aliases: ["mb-98a2bbec"]
 ---
 # Cyber Essentials Compliance
 

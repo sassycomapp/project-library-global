@@ -2,6 +2,9 @@
 title: "shared-f-007-scope"
 updated: "2026-12-28"
 doc-id: "mb-baef81c6"
+type: feature
+tags: ["messages", "screens", "outside services"]
+aliases: ["mb-baef81c6"]
 ---
 # shared-f-007 — Scope
 

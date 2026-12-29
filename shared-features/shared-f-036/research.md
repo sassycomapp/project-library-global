@@ -2,6 +2,9 @@
 title: "shared-f-036-research"
 updated: "2026-12-28"
 doc-id: "mb-09bfe07a"
+type: feature
+tags: ["payments", "outside services"]
+aliases: ["mb-09bfe07a"]
 ---
 # Mybizz Disputes Provider Research
 

@@ -2,6 +2,9 @@
 title: "spec-stripe-payments-and-tax"
 updated: "2026-12-28"
 doc-id: "mb-6169d3d2"
+type: specification
+tags: ["payments", "testing"]
+aliases: ["mb-6169d3d2"]
 ---
 
 # Mybizz — Stripe Payments and Tax Specification

@@ -2,6 +2,9 @@
 title: "additional-debugging-tools"
 doc-id: "mb-4ad64886"
 updated: "2026-12-28"
+type: manual-page
+tags: ["testing"]
+aliases: ["mb-4ad64886"]
 ---
 # [Additional Debugging Tools in Anvil](#additional-debugging-tools-in-anvil)
 

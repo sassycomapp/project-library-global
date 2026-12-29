@@ -2,6 +2,9 @@
 title: "shared-f-018-scope"
 updated: "2026-12-28"
 doc-id: "mb-62fbcb00"
+type: feature
+tags: ["messages", "outside services", "personal data and law"]
+aliases: ["mb-62fbcb00"]
 ---
 # shared-f-018 — Scope
 

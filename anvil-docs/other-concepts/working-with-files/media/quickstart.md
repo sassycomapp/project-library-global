@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-9079d34b"
 updated: "2026-12-28"
+type: manual-page
+tags: ["media"]
+aliases: ["mb-9079d34b"]
 ---
 # [Quickstart: Files, Media and Binary Data](#quickstart-files-media-and-binary-data)
 

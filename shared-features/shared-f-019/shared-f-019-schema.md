@@ -2,6 +2,9 @@
 title: "shared-f-019-schema"
 updated: "2026-12-28"
 doc-id: "mb-fffe220f"
+type: feature
+tags: ["database", "marketing"]
+aliases: ["mb-fffe220f"]
 ---
 # shared-f-019 — Schema
 

@@ -2,6 +2,9 @@
 title: "shared-f-048-readme"
 updated: "2026-12-28"
 doc-id: "mb-f9f35ca5"
+type: feature
+tags: ["messages", "AI and voice"]
+aliases: ["mb-f9f35ca5"]
 ---
 # shared-f-048 — Readme
 

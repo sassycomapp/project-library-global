@@ -2,6 +2,9 @@
 title: "collaborate-in-anvil"
 doc-id: "mb-ad765639"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-ad765639"]
 ---
 # [Collaborate as a team in Anvil](#collaborate-as-a-team-in-anvil)
 

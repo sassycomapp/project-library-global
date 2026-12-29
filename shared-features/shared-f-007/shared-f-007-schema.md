@@ -2,6 +2,9 @@
 title: "shared-f-007-schema"
 updated: "2026-12-28"
 doc-id: "mb-338d1fc9"
+type: feature
+tags: ["database", "messages"]
+aliases: ["mb-338d1fc9"]
 ---
 # shared-f-007 — Schema
 

@@ -2,6 +2,9 @@
 title: "shared-f-001-readme"
 updated: "2026-12-28"
 doc-id: "mb-2dd5a01a"
+type: feature
+tags: ["access and roles", "security", "documents"]
+aliases: ["mb-2dd5a01a"]
 ---
 # shared-f-001 — Readme
 

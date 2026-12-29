@@ -2,6 +2,9 @@
 title: "anvil.google.sheets"
 doc-id: "mb-3bc9df63"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-3bc9df63"]
 ---
 ## `anvil.google.sheets` Module
 

@@ -2,6 +2,9 @@
 title: "mybizz-feature-register"
 updated: "2026-12-28"
 doc-id: "mb-f48ee3f7"
+type: specification
+tags: ["documents", "business"]
+aliases: ["mb-f48ee3f7"]
 
 ---
 

@@ -2,6 +2,9 @@
 title: "tableau-extensions-api"
 doc-id: "mb-0b6cf839"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "reports"]
+aliases: ["mb-0b6cf839"]
 ---
 # [The Tableau Extensions API](#the-tableau-extensions-api)
 

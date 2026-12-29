@@ -2,6 +2,9 @@
 title: "sending-and-receiving"
 doc-id: "mb-27c5a912"
 updated: "2026-12-28"
+type: manual-page
+tags: ["messages"]
+aliases: ["mb-27c5a912"]
 ---
 # [Sending and Receiving Email in your Apps](#sending-and-receiving-email-in-your-apps)
 

@@ -2,6 +2,9 @@
 title: "authentication-choices"
 doc-id: "mb-300c500f"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles", "security"]
+aliases: ["mb-300c500f"]
 ---
 # [Authentication Choices](#authentication-choices)
 

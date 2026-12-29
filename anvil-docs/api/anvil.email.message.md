@@ -2,6 +2,9 @@
 title: "anvil.email.message"
 doc-id: "mb-44411bff"
 updated: "2026-12-28"
+type: manual-page
+tags: ["messages"]
+aliases: ["mb-44411bff"]
 ---
 ## `anvil.email.Message` Module
 

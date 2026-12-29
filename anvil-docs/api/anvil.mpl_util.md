@@ -2,6 +2,9 @@
 title: "anvil.mpl_util"
 doc-id: "mb-64421f1c"
 updated: "2026-12-28"
+type: manual-page
+tags: ["reports"]
+aliases: ["mb-64421f1c"]
 ---
 ## `anvil.mpl_util` Module
 

@@ -2,6 +2,9 @@
 title: "openshift"
 doc-id: "mb-29033aaf"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-29033aaf"]
 ---
 # [Red Hat OpenShift Kubernetes Container Platform](#red-hat-openshift-kubernetes-container-platform)
 

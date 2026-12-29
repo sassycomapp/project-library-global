@@ -2,6 +2,9 @@
 title: "adr-lead-capture-simultaneous-creation"
 doc-id: "mb-c6554efe"
 updated: "2026-12-28"
+type: feature
+tags: ["contacts", "database"]
+aliases: ["mb-c6554efe"]
 ---
 # Lead Capture: Simultaneous leads + contacts Creation
 Status: Accepted

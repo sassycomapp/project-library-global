@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-4f7bf774"
 updated: "2026-12-28"
+type: manual-page
+tags: ["payments"]
+aliases: ["mb-4f7bf774"]
 ---
 # [Quickstart: Stripe integration](#quickstart-stripe-integration)
 

@@ -2,6 +2,9 @@
 title: "sec-testing-regression-prevention"
 doc-id: "mb-f763bac6"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "testing"]
+aliases: ["mb-f763bac6"]
 ---
 # Security Regression Prevention
 

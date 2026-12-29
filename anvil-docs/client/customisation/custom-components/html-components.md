@@ -2,6 +2,9 @@
 title: "html-components"
 doc-id: "mb-d462b09a"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-d462b09a"]
 ---
 # [Building Custom Components from Scratch](#building-custom-components-from-scratch)
 

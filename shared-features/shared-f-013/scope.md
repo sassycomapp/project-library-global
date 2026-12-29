@@ -2,6 +2,9 @@
 title: "shared-f-013-scope"
 updated: "2026-12-28"
 doc-id: "mb-dc6c6855"
+type: feature
+tags: ["payments", "business"]
+aliases: ["mb-dc6c6855"]
 ---
 # shared-f-013 — Scope
 

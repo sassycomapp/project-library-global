@@ -2,6 +2,9 @@
 title: "shared-f-031-scope"
 updated: "2026-12-28"
 doc-id: "mb-330f8e5b"
+type: feature
+tags: ["bookings", "payments", "messages", "outside services"]
+aliases: ["mb-330f8e5b"]
 ---
 # shared-f-031 — Scope
 

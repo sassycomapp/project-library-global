@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-423dd491"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-423dd491"]
 ---
 # [Google Service](#google-service)
 

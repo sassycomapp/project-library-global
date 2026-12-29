@@ -2,6 +2,9 @@
 title: "adr-automatic-resizing"
 doc-id: "mb-9773fcc7"
 updated: "2026-12-28"
+type: feature
+tags: ["hosting"]
+aliases: ["mb-9773fcc7"]
 ---
 # Automatic Resizing
 

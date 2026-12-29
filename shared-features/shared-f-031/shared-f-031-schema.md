@@ -2,6 +2,9 @@
 title: "shared-f-031-schema"
 updated: "2026-12-28"
 doc-id: "mb-9b513ecc"
+type: feature
+tags: ["database", "bookings"]
+aliases: ["mb-9b513ecc"]
 ---
 # shared-f-031 — Schema
 

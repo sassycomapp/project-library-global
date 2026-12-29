@@ -2,6 +2,9 @@
 title: "shared-f-041-specification"
 updated: "2026-12-28"
 doc-id: "mb-870d63c7"
+type: feature
+tags: ["media", "payments", "security"]
+aliases: ["mb-870d63c7"]
 ---
 # shared-f-041 — Specification
 

@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-1b72917a"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-1b72917a"]
 ---
 # [Creating HTTP APIs](#creating-http-apis)
 

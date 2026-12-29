@@ -2,6 +2,9 @@
 title: "shared-f-038-readme"
 updated: "2026-12-28"
 doc-id: "mb-712bc896"
+type: feature
+tags: ["website pages", "payments"]
+aliases: ["mb-712bc896"]
 ---
 # shared-f-038 — Readme
 

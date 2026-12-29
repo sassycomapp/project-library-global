@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-da07f1e8"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-da07f1e8"]
 ---
 # [Quickstart: User Interfaces](#quickstart-user-interfaces)
 

@@ -2,6 +2,9 @@
 title: "sec-fail-closed"
 doc-id: "mb-9629b209"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-9629b209"]
 ---
 # Principle — Fail Closed
 

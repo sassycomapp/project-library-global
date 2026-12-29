@@ -2,6 +2,9 @@
 title: "adr-real-time-and-background-tasks"
 doc-id: "mb-1684942d"
 updated: "2026-12-28"
+type: decision
+tags: ["hosting", "screens"]
+aliases: ["mb-1684942d"]
 ---
 # `real-time-and-background-tasks` ADR — Real-Time Updates and Background Task Architecture
 

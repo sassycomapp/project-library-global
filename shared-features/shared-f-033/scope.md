@@ -2,6 +2,9 @@
 title: "shared-f-033-scope"
 updated: "2026-12-28"
 doc-id: "mb-a71fa4ad"
+type: feature
+tags: ["payments", "personal data and law"]
+aliases: ["mb-a71fa4ad"]
 ---
 # shared-f-033 — Scope
 

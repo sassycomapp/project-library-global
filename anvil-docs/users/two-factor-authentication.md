@@ -2,6 +2,9 @@
 title: "two-factor-authentication"
 doc-id: "mb-84ee3fc6"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles", "security"]
+aliases: ["mb-84ee3fc6"]
 ---
 # [Two-Factor Authentication](#two-factor-authentication)
 

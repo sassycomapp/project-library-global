@@ -2,6 +2,9 @@
 title: "secrets-across-repos"
 doc-id: "mb-0085c268"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting", "security"]
+aliases: ["mb-0085c268"]
 ---
 # [Using App Secrets with Multiple Checkouts](#using-app-secrets-with-multiple-checkouts)
 

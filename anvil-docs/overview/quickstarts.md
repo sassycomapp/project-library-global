@@ -2,6 +2,9 @@
 title: "quickstarts"
 doc-id: "mb-020a4c49"
 updated: "2026-12-28"
+type: manual-page
+tags: ["documents"]
+aliases: ["mb-020a4c49"]
 ---
 # [Quickstarts](#quickstarts)
 

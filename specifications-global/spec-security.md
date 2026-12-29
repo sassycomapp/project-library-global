@@ -2,6 +2,9 @@
 title: "spec-security"
 doc-id: "mb-d16f800e"
 updated: "2026-12-28"
+type: specification
+tags: ["security", "access and roles"]
+aliases: ["mb-d16f800e"]
 ---
 # Security Specification
 

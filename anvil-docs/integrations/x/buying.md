@@ -2,6 +2,9 @@
 title: "buying"
 doc-id: "mb-feeba9cf"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "reports"]
+aliases: ["mb-feeba9cf"]
 ---
 # [Billing and Metering](#billing-and-metering)
 

@@ -2,6 +2,9 @@
 title: "shared-f-024-research"
 updated: "2026-12-28"
 doc-id: "mb-fdc78c29"
+type: feature
+tags: ["outside services", "messages"]
+aliases: ["mb-fdc78c29"]
 ---
 # Mybizz Reviews Provider Research
 

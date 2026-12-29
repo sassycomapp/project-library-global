@@ -2,6 +2,9 @@
 title: "shared-f-010-specification"
 updated: "2026-12-28"
 doc-id: "mb-ff0bdb2b"
+type: feature
+tags: ["screens"]
+aliases: ["mb-ff0bdb2b"]
 ---
 # shared-f-010 — Specification
 

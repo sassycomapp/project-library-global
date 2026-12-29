@@ -2,6 +2,9 @@
 title: "shared-f-009-tests"
 updated: "2026-12-28"
 doc-id: "mb-ecaef31f"
+type: test
+tags: ["testing", "security", "personal data and law"]
+aliases: ["mb-ecaef31f"]
 ---
 # shared-f-009 — Acceptance tests
 

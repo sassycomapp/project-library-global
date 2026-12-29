@@ -2,6 +2,8 @@
 title: "v-cs-standard-b"
 doc-id: "mb-01569e6b"
 updated: "2026-12-24"
+type: record
+aliases: ["mb-01569e6b"]
 ---
 # Audit: Mybizz-CS standard documents, group B
 

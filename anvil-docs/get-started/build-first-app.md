@@ -2,6 +2,9 @@
 title: "build-first-app"
 doc-id: "mb-3cfb2dd2"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-3cfb2dd2"]
 ---
 # [Build a Hello World app](#build-a-hello-world-app)
 

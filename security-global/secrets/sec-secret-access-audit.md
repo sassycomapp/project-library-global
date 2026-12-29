@@ -2,6 +2,9 @@
 title: "sec-secret-access-audit"
 doc-id: "mb-89026379"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-89026379"]
 ---
 # Secret Access Audit
 

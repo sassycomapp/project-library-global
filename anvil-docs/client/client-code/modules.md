@@ -2,6 +2,9 @@
 title: "modules"
 doc-id: "mb-8af17090"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-8af17090"]
 ---
 # [Modules](#modules)
 

@@ -2,6 +2,9 @@
 title: "anvil.google.mail"
 doc-id: "mb-251edef5"
 updated: "2026-12-28"
+type: manual-page
+tags: ["messages", "outside services"]
+aliases: ["mb-251edef5"]
 ---
 ## `anvil.google.mail` Module
 

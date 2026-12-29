@@ -2,6 +2,9 @@
 title: "setting-up"
 doc-id: "mb-3d7815cb"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "testing"]
+aliases: ["mb-3d7815cb"]
 ---
 # [Setting up the Uplink](#setting-up-the-uplink)
 

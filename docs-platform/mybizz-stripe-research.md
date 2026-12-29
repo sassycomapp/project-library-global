@@ -2,6 +2,9 @@
 title: "mybizz-stripe-research"
 doc-id: "mb-8389f251"
 updated: "2026-12-28"
+type: specification
+tags: ["payments", "outside services"]
+aliases: ["mb-8389f251"]
 ---
 # mybizz-stripe-research.md
 

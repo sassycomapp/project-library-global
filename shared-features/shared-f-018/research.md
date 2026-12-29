@@ -2,6 +2,9 @@
 title: "shared-f-018-research"
 updated: "2026-12-28"
 doc-id: "mb-a32b9b47"
+type: feature
+tags: ["outside services", "messages"]
+aliases: ["mb-a32b9b47"]
 ---
 # Mybizz Email Provider Research
 

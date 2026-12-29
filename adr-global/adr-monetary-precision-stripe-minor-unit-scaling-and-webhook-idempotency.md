@@ -2,6 +2,9 @@
 title: "adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency"
 doc-id: "mb-bf50592a"
 updated: "2026-12-28"
+type: decision
+tags: ["payments", "database", "security"]
+aliases: ["mb-bf50592a"]
 ---
 
 # Monetary Precision, Stripe Minor-Unit Scaling and Webhook Idempotency

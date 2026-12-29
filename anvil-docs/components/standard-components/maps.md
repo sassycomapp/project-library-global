@@ -2,6 +2,9 @@
 title: "maps"
 doc-id: "mb-f177e28a"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens", "outside services"]
+aliases: ["mb-f177e28a"]
 ---
 # [Google Maps](#google-maps)
 

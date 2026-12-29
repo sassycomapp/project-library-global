@@ -2,6 +2,9 @@
 title: "html-forms"
 doc-id: "mb-5246b9de"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-5246b9de"]
 ---
 # [HTML Forms](#html-forms)
 

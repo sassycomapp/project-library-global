@@ -2,6 +2,9 @@
 title: "adr-immutable-system-currency-and-dynamic-storefront-currency-localization"
 doc-id: "mb-82e9e90b"
 updated: "2026-12-28"
+type: feature
+tags: ["payments", "website pages"]
+aliases: ["mb-82e9e90b"]
 ---
 
 # Immutable System Currency and Dynamic Storefront Currency Localization

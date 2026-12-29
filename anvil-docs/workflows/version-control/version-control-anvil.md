@@ -2,6 +2,9 @@
 title: "version-control-anvil"
 doc-id: "mb-54c65970"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-54c65970"]
 ---
 # [Using Version Control in Anvil](#using-version-control-in-anvil)
 

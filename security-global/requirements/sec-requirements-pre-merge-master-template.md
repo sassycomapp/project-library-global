@@ -2,6 +2,9 @@
 title: "sec-requirements-pre-merge-master-template"
 doc-id: "mb-5b61d0dc"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "testing"]
+aliases: ["mb-5b61d0dc"]
 ---
 # Requirement — Before a Release into master_template
 

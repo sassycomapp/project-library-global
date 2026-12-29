@@ -2,6 +2,9 @@
 title: "communicating-back"
 doc-id: "mb-32461f55"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-32461f55"]
 ---
 # [Communicating with Background Tasks](#communicating-with-background-tasks)
 

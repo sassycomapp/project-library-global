@@ -2,6 +2,8 @@
 title: "z-unread"
 doc-id: "mb-ac2cb738"
 updated: "2026-12-25"
+type: record
+aliases: ["mb-ac2cb738"]
 ---
 # Readiness audit: client feature list and global Cupcake rules
 

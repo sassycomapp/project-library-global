@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-9d55e919"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-9d55e919"]
 ---
 # [Quickstart: Background Tasks](#quickstart-background-tasks)
 

@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-75e4c0c6"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database", "media"]
+aliases: ["mb-75e4c0c6"]
 ---
 # [Quickstart: Data Files](#quickstart-data-files)
 

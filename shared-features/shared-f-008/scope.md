@@ -2,6 +2,9 @@
 title: "shared-f-008-scope"
 updated: "2026-12-28"
 doc-id: "mb-e89a0d33"
+type: feature
+tags: ["hosting", "database", "personal data and law"]
+aliases: ["mb-e89a0d33"]
 ---
 # shared-f-008 — Scope
 

@@ -2,6 +2,9 @@
 title: "anvil.google.drive"
 doc-id: "mb-613213bd"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "media"]
+aliases: ["mb-613213bd"]
 ---
 ## `anvil.google.drive` Module
 

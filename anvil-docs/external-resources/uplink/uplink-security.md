@@ -2,6 +2,9 @@
 title: "uplink-security"
 doc-id: "mb-59b3adae"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "security"]
+aliases: ["mb-59b3adae"]
 ---
 # [Uplink Security](#uplink-security)
 

@@ -2,6 +2,9 @@
 title: "shared-f-020-tests"
 updated: "2026-12-28"
 doc-id: "mb-f85a011f"
+type: test
+tags: ["testing", "contacts"]
+aliases: ["mb-f85a011f"]
 ---
 # shared-f-020 — Acceptance tests
 

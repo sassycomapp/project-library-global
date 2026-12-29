@@ -2,6 +2,9 @@
 title: "shared-f-038-tests"
 updated: "2026-12-28"
 doc-id: "mb-49fb5fe6"
+type: test
+tags: ["website pages", "testing"]
+aliases: ["mb-49fb5fe6"]
 ---
 # shared-f-038 — Acceptance tests
 

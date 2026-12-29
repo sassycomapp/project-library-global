@@ -2,6 +2,9 @@
 title: "shared-f-011-readme"
 updated: "2026-12-28"
 doc-id: "mb-fae281fd"
+type: feature
+tags: ["hosting", "documents"]
+aliases: ["mb-fae281fd"]
 ---
 # shared-f-011 — Readme
 

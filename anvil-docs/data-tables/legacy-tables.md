@@ -2,6 +2,9 @@
 title: "legacy-tables"
 doc-id: "mb-862b2a46"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-862b2a46"]
 ---
 # [Legacy Tables](#legacy-tables)
 

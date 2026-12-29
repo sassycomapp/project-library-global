@@ -2,6 +2,9 @@
 title: "anvil.stripe"
 doc-id: "mb-81b720f8"
 updated: "2026-12-28"
+type: manual-page
+tags: ["payments"]
+aliases: ["mb-81b720f8"]
 ---
 ## `anvil.stripe` Module
 

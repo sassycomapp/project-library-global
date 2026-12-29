@@ -2,6 +2,9 @@
 title: "shared-f-025-tests"
 updated: "2026-12-28"
 doc-id: "mb-e978e93f"
+type: test
+tags: ["testing", "screens"]
+aliases: ["mb-e978e93f"]
 ---
 # shared-f-025 — Acceptance tests
 

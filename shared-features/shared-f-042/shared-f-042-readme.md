@@ -2,6 +2,9 @@
 title: "shared-f-042-readme"
 updated: "2026-12-28"
 doc-id: "mb-99e77b20"
+type: feature
+tags: ["outside services"]
+aliases: ["mb-99e77b20"]
 ---
 # shared-f-042 — Readme
 

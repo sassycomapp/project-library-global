@@ -2,6 +2,8 @@
 title: "n-records-a"
 updated: "2026-12-28"
 doc-id: "mb-beab8b31"
+type: record
+aliases: ["mb-beab8b31"]
 ---
 # Findings: global ADRs (first 20)
 

@@ -2,6 +2,9 @@
 title: "cluster"
 doc-id: "mb-dff30641"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-dff30641"]
 ---
 # [Cluster Configuration](#cluster-configuration)
 

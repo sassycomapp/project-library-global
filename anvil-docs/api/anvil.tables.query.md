@@ -2,6 +2,9 @@
 title: "anvil.tables.query"
 doc-id: "mb-a1cf4ddc"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-a1cf4ddc"]
 ---
 ## `anvil.tables.query` Module
 

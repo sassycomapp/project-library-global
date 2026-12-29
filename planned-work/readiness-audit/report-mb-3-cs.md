@@ -2,6 +2,8 @@
 title: "report-mb-3-cs"
 updated: "2026-12-25"
 doc-id: "mb-8eff48c0"
+type: record
+aliases: ["mb-8eff48c0"]
 ---
 # Mybizz-CS
 

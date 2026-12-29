@@ -2,6 +2,9 @@
 title: "shared-f-012-scope"
 updated: "2026-12-28"
 doc-id: "mb-0705f7a7"
+type: feature
+tags: ["hosting", "security", "outside services"]
+aliases: ["mb-0705f7a7"]
 ---
 # shared-f-012 — Scope
 

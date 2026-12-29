@@ -2,6 +2,8 @@
 title: "Workflow"
 doc-id: "mb-292e2ecf"
 updated: "2026-12-25"
+type: record
+aliases: ["mb-292e2ecf"]
 ---
 # Workflow
 

@@ -2,6 +2,9 @@
 title: "adr-anvil-extras-exclusion"
 doc-id: "mb-d08beff2"
 updated: "2026-12-28"
+type: decision
+tags: ["screens"]
+aliases: ["mb-d08beff2"]
 ---
 # Anvil Extras Exclusion
 Status: Accepted

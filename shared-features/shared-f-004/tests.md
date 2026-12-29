@@ -2,6 +2,9 @@
 title: "shared-f-004-tests"
 updated: "2026-12-28"
 doc-id: "mb-de374753"
+type: test
+tags: ["testing", "screens"]
+aliases: ["mb-de374753"]
 ---
 # shared-f-004 — Acceptance tests
 

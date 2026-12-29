@@ -2,6 +2,9 @@
 title: "sec-requirements-data-table-creation"
 doc-id: "mb-81c33fe4"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "database"]
+aliases: ["mb-81c33fe4"]
 ---
 # Requirement — New Data Table Creation
 

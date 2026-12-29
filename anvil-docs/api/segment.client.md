@@ -2,6 +2,9 @@
 title: "segment.client"
 doc-id: "mb-13ea02b4"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "reports"]
+aliases: ["mb-13ea02b4"]
 ---
 ## `segment.client` Module
 

@@ -2,6 +2,9 @@
 title: "shared-f-037-readme"
 updated: "2026-12-28"
 doc-id: "mb-c1274763"
+type: feature
+tags: ["personal data and law"]
+aliases: ["mb-c1274763"]
 ---
 # shared-f-037 — Readme
 

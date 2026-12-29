@@ -2,6 +2,9 @@
 title: "connecting-your-account"
 doc-id: "mb-0eff6ade"
 updated: "2026-12-28"
+type: manual-page
+tags: ["AI and voice"]
+aliases: ["mb-0eff6ade"]
 ---
 # [Connecting Your Account](#connecting-your-account)
 

@@ -2,6 +2,9 @@
 title: "navigation"
 doc-id: "mb-8c7ee5aa"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-8c7ee5aa"]
 ---
 # [Navigation](#navigation)
 

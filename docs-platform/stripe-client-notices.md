@@ -2,6 +2,8 @@
 title: "stripe-client-notices"
 updated: "2026-12-24"
 doc-id: "mb-02710cab"
+type: specification
+aliases: ["mb-02710cab"]
 ---
 
 # Stripe Client Notices

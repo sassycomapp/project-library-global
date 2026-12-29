@@ -2,6 +2,9 @@
 title: "mybizz-suite-design"
 updated: "2026-12-28"
 doc-id: "mb-d1fbfa7e"
+type: specification
+tags: ["business", "documents"]
+aliases: ["mb-d1fbfa7e"]
 ---
 # Mybizz Project Suite — Design
 

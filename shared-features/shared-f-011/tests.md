@@ -2,6 +2,9 @@
 title: "shared-f-011-tests"
 updated: "2026-12-28"
 doc-id: "mb-557da2c3"
+type: test
+tags: ["testing", "hosting"]
+aliases: ["mb-557da2c3"]
 ---
 # shared-f-011 — Acceptance tests
 

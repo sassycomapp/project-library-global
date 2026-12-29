@@ -2,6 +2,9 @@
 title: "form-editor"
 doc-id: "mb-85addfd6"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-85addfd6"]
 ---
 # [The Form Editor](#the-form-editor)
 

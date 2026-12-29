@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-3d0b6efc"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "access and roles"]
+aliases: ["mb-3d0b6efc"]
 ---
 # [Facebook Integration](#facebook-integration)
 

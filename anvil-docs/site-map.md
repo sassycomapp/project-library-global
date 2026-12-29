@@ -2,6 +2,9 @@
 title: "site-map"
 doc-id: "mb-5cab9775"
 updated: "2026-12-28"
+type: manual-page
+tags: ["documents"]
+aliases: ["mb-5cab9775"]
 ---
 # Anvil Docs — Confirmed Site Map (Step 1a)
 

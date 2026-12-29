@@ -2,6 +2,9 @@
 title: "shared-f-044-scope"
 updated: "2026-12-28"
 doc-id: "mb-1e1253d5"
+type: feature
+tags: ["messages", "AI and voice", "website pages"]
+aliases: ["mb-1e1253d5"]
 ---
 # shared-f-044 — Scope
 

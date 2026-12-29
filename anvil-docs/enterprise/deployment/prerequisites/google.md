@@ -2,6 +2,9 @@
 title: "google"
 doc-id: "mb-a0dfdbcf"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting", "access and roles"]
+aliases: ["mb-a0dfdbcf"]
 ---
 # [Google SSO](#google-sso)
 

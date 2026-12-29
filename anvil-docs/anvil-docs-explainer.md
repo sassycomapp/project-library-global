@@ -2,6 +2,9 @@
 title: "anvil-docs-explainer"
 doc-id: "mb-37b917d4"
 updated: "2026-12-28"
+type: manual-page
+tags: ["documents"]
+aliases: ["mb-37b917d4"]
 ---
 # anvil-docs — Explainer
 

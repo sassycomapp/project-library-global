@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-e30778b6"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-e30778b6"]
 ---
 # [Quickstart: Working with GitHub](#quickstart-working-with-github)
 

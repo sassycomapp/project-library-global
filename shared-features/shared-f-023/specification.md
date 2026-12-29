@@ -2,6 +2,9 @@
 title: "shared-f-023-specification"
 updated: "2026-12-28"
 doc-id: "mb-b0e6e24e"
+type: feature
+tags: ["AI and voice", "screens", "outside services", "security"]
+aliases: ["mb-b0e6e24e"]
 ---
 # shared-f-023 — Specification
 

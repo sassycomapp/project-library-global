@@ -2,6 +2,9 @@
 title: "spec-client-app-and-deploy"
 updated: "2026-12-28"
 doc-id: "mb-a09cbf4e"
+type: specification
+tags: ["hosting", "PDLF"]
+aliases: ["mb-a09cbf4e"]
 ---
 # Mybizz — Client App and Deployment Repository (Specification)
 

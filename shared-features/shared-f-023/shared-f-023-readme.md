@@ -2,6 +2,9 @@
 title: "shared-f-023-readme"
 updated: "2026-12-28"
 doc-id: "mb-919f19d7"
+type: feature
+tags: ["AI and voice", "documents"]
+aliases: ["mb-919f19d7"]
 ---
 # shared-f-023 — Readme
 

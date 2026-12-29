@@ -2,6 +2,9 @@
 title: "sec-detective-vs-preventive-controls"
 doc-id: "mb-c0f09dcc"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-c0f09dcc"]
 ---
 # Principle — Detective vs. Preventive Controls
 

@@ -2,6 +2,9 @@
 title: "sec-payment-manipulation"
 doc-id: "mb-14e0973e"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "payments"]
+aliases: ["mb-14e0973e"]
 ---
 # Threat Model — Payment Manipulation
 

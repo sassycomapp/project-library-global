@@ -2,6 +2,9 @@
 title: "spec-mastertemplate-notification-system"
 doc-id: "mb-387d1b6b"
 updated: "2026-12-28"
+type: specification
+tags: ["messages", "screens"]
+aliases: ["mb-387d1b6b"]
 ---
 # `mastertemplate-notification-system` Spec — Notification Engine for Client Instances
 

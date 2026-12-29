@@ -2,6 +2,9 @@
 title: "adr-jurisdiction-bound-official-exchange-rate-sources-for-ledger-valuation"
 doc-id: "mb-bb2f8940"
 updated: "2026-12-28"
+type: feature
+tags: ["payments"]
+aliases: ["mb-bb2f8940"]
 ---
 
 # Jurisdiction-Bound Official Exchange Rate Sources for Ledger Valuation

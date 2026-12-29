@@ -2,6 +2,9 @@
 title: "shared-f-012-tests"
 updated: "2026-12-28"
 doc-id: "mb-8280517c"
+type: test
+tags: ["testing", "hosting", "security"]
+aliases: ["mb-8280517c"]
 ---
 # shared-f-012 — Acceptance tests
 

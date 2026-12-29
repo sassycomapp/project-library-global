@@ -2,6 +2,9 @@
 title: "oke"
 doc-id: "mb-0ada6c73"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-0ada6c73"]
 ---
 # [Oracle Kubernetes Engine](#oracle-kubernetes-engine)
 

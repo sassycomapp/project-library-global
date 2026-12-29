@@ -2,6 +2,9 @@
 title: "shared-f-040-tests"
 updated: "2026-12-28"
 doc-id: "mb-0a22ea21"
+type: test
+tags: ["payments", "testing"]
+aliases: ["mb-0a22ea21"]
 ---
 # shared-f-040 — Acceptance tests
 

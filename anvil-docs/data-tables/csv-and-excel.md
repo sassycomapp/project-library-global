@@ -2,6 +2,9 @@
 title: "csv-and-excel"
 doc-id: "mb-22ab87ff"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database", "reports"]
+aliases: ["mb-22ab87ff"]
 ---
 # [Importing data from CSV and Excel](#importing-data-from-csv-and-excel)
 

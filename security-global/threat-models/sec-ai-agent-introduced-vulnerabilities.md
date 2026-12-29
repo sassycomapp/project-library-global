@@ -2,6 +2,9 @@
 title: "sec-ai-agent-introduced-vulnerabilities"
 doc-id: "mb-62aa13db"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-62aa13db"]
 ---
 # Threat Model — AI-Agent-Introduced Vulnerabilities
 

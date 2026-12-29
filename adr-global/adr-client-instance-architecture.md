@@ -2,6 +2,9 @@
 title: "adr-client-instance-architecture"
 doc-id: "mb-c7c61252"
 updated: "2026-12-28"
+type: decision
+tags: ["hosting", "database"]
+aliases: ["mb-c7c61252"]
 ---
 # `client-instance-architecture` ADR — Client Instance Architecture
 

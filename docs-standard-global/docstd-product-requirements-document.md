@@ -2,6 +2,9 @@
 title: "docstd-product-requirements-document"
 doc-id: "mb-ff79bc42"
 updated: "2026-12-28"
+type: standard
+tags: ["documents"]
+aliases: ["mb-ff79bc42"]
 ---
 # {Project Name} — Product Requirements Document (PRD)
 

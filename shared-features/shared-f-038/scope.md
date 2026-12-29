@@ -2,6 +2,9 @@
 title: "shared-f-038-scope"
 updated: "2026-12-28"
 doc-id: "mb-e2fa928f"
+type: feature
+tags: ["website pages", "payments"]
+aliases: ["mb-e2fa928f"]
 ---
 # shared-f-038 — Scope
 

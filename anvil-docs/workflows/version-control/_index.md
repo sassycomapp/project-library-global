@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-3a1c2cda"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-3a1c2cda"]
 ---
 # [Version Control and Collaboration](#version-control-and-collaboration)
 

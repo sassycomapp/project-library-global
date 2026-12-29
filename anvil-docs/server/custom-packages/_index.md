@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-bbb0d607"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-bbb0d607"]
 ---
 # [Custom Python packages](#custom-python-packages)
 

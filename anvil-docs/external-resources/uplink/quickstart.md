@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-d0bb08df"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "testing"]
+aliases: ["mb-d0bb08df"]
 ---
 # [Quickstart: Connect to code on your local machine](#quickstart-connect-to-code-on-your-local-machine)
 

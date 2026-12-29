@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-09aa52d7"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles"]
+aliases: ["mb-09aa52d7"]
 ---
 # [Managing Users](#managing-users)
 

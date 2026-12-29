@@ -2,6 +2,8 @@
 title: "report-mb-5-mgmt"
 updated: "2026-12-25"
 doc-id: "mb-91d18daa"
+type: record
+aliases: ["mb-91d18daa"]
 ---
 # Mybizz-Mgmt
 

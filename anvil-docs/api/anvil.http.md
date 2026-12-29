@@ -2,6 +2,9 @@
 title: "anvil.http"
 doc-id: "mb-ec56ae51"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-ec56ae51"]
 ---
 ## `anvil.http` Module
 

@@ -2,6 +2,9 @@
 title: "defining-and-running"
 doc-id: "mb-c13bf201"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-c13bf201"]
 ---
 # [Defining and Running Background Tasks](#defining-and-running-background-tasks)
 

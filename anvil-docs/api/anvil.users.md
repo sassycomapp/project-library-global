@@ -2,6 +2,9 @@
 title: "anvil.users"
 doc-id: "mb-dbe4a9e7"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles", "security"]
+aliases: ["mb-dbe4a9e7"]
 ---
 ## `anvil.users` Module
 

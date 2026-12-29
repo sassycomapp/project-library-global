@@ -2,6 +2,9 @@
 title: "shared-f-045-readme"
 updated: "2026-12-28"
 doc-id: "mb-e4cc0d95"
+type: feature
+tags: ["AI and voice"]
+aliases: ["mb-e4cc0d95"]
 ---
 # shared-f-045 — Readme
 

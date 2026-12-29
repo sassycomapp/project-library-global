@@ -2,6 +2,9 @@
 title: "adding-html-elements"
 doc-id: "mb-1fe49a12"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-1fe49a12"]
 ---
 # [Adding HTML Elements](#adding-html-elements)
 

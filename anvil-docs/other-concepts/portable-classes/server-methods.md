@@ -2,6 +2,9 @@
 title: "server-methods"
 doc-id: "mb-ce771b60"
 updated: "2026-12-28"
+type: manual-page
+tags: ["security"]
+aliases: ["mb-ce771b60"]
 ---
 # [Server-side methods](#server-side-methods)
 

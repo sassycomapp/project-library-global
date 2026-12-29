@@ -2,6 +2,9 @@
 title: "sharing-credentials-across-apps"
 doc-id: "mb-8f43492e"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "access and roles"]
+aliases: ["mb-8f43492e"]
 ---
 # [Sharing SAML credentials across Anvil apps](#sharing-saml-credentials-across-anvil-apps)
 

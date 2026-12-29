@@ -2,6 +2,9 @@
 title: "containers"
 doc-id: "mb-2cac6745"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-2cac6745"]
 ---
 # [Containers](#containers)
 

@@ -2,6 +2,9 @@
 title: "shared-f-024-tests"
 updated: "2026-12-28"
 doc-id: "mb-ab87a136"
+type: test
+tags: ["testing", "website pages"]
+aliases: ["mb-ab87a136"]
 ---
 # shared-f-024 — Acceptance tests
 

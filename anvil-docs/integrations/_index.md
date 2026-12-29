@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-0a1de5c7"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-0a1de5c7"]
 ---
 # [Built-in Integrations](#built-in-integrations)
 

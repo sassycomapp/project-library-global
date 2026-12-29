@@ -2,6 +2,9 @@
 title: "sessions-and-cookies"
 doc-id: "mb-aca71770"
 updated: "2026-12-28"
+type: manual-page
+tags: ["security", "access and roles"]
+aliases: ["mb-aca71770"]
 ---
 # [Sessions and Cookies](#sessions-and-cookies)
 

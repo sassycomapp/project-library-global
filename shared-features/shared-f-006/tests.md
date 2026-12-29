@@ -2,6 +2,9 @@
 title: "shared-f-006-tests"
 updated: "2026-12-28"
 doc-id: "mb-762e1889"
+type: test
+tags: ["testing", "languages"]
+aliases: ["mb-762e1889"]
 ---
 # shared-f-006 — Acceptance tests
 

@@ -2,6 +2,9 @@
 title: "mybizz-schema-impact"
 updated: "2026-12-28"
 doc-id: "mb-d4a62dbc"
+type: specification
+tags: ["database"]
+aliases: ["mb-d4a62dbc"]
 ---
 # Mybizz Project Suite — Schema Impact
 

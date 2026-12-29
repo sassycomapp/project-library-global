@@ -2,6 +2,9 @@
 title: "adr-onboarding-finality"
 doc-id: "mb-e9266696"
 updated: "2026-12-28"
+type: decision
+tags: ["personal data and law", "payments", "screens"]
+aliases: ["mb-e9266696"]
 ---
 
 # Onboarding Finality

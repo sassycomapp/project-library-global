@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-83297e56"
 updated: "2026-12-28"
+type: manual-page
+tags: ["reports"]
+aliases: ["mb-83297e56"]
 ---
 # [Quickstart: Making PDFs](#quickstart-making-pdfs)
 

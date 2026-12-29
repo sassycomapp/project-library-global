@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-d6eae64c"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-d6eae64c"]
 ---
 # [Anvil Plans and Accounts](#anvil-plans-and-accounts)
 

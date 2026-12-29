@@ -2,6 +2,9 @@
 title: "github"
 doc-id: "mb-78f2a13e"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting", "access and roles"]
+aliases: ["mb-78f2a13e"]
 ---
 # [GitHub SSO](#github-sso)
 

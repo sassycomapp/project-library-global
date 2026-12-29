@@ -2,6 +2,9 @@
 title: "scripts"
 doc-id: "mb-f33a25d8"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-f33a25d8"]
 ---
 # [Scripts](#scripts)
 

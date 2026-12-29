@@ -2,6 +2,9 @@
 title: "shared-f-049-specification"
 updated: "2026-12-28"
 doc-id: "mb-e1b2a8b4"
+type: feature
+tags: ["messages", "screens", "access and roles"]
+aliases: ["mb-e1b2a8b4"]
 ---
 # shared-f-049 — Specification
 

@@ -2,6 +2,9 @@
 title: "attachments"
 doc-id: "mb-c0a53d35"
 updated: "2026-12-28"
+type: manual-page
+tags: ["messages", "media"]
+aliases: ["mb-c0a53d35"]
 ---
 # [Sending and Receiving Email Attachments](#sending-and-receiving-email-attachments)
 

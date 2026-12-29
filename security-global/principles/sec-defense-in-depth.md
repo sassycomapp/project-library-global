@@ -2,6 +2,9 @@
 title: "sec-defense-in-depth"
 doc-id: "mb-5b6c19dd"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-5b6c19dd"]
 ---
 # Principle — Defense in Depth
 

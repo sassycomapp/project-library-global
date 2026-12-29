@@ -2,6 +2,9 @@
 title: "installation"
 doc-id: "mb-6880f0ba"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-6880f0ba"]
 ---
 # [Installation in Kubernetes](#installation-in-kubernetes)
 

@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-04c77d37"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "access and roles"]
+aliases: ["mb-04c77d37"]
 ---
 # [Quickstart: Facebook Integration](#quickstart-facebook-integration)
 

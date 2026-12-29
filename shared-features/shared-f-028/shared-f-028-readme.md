@@ -2,6 +2,9 @@
 title: "shared-f-028-readme"
 updated: "2026-12-28"
 doc-id: "mb-702f17b3"
+type: feature
+tags: ["marketing", "documents"]
+aliases: ["mb-702f17b3"]
 ---
 # shared-f-028 — Readme
 

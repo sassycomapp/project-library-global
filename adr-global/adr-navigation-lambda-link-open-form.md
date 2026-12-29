@@ -2,6 +2,9 @@
 title: "adr-navigation-lambda-link-open-form"
 doc-id: "mb-88483403"
 updated: "2026-12-28"
+type: decision
+tags: ["screens"]
+aliases: ["mb-88483403"]
 ---
 # Navigation Standard: Lambda/Link/open_form
 

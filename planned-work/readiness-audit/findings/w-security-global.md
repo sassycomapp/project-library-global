@@ -2,6 +2,8 @@
 title: "w-security-global"
 doc-id: "mb-386b186c"
 updated: "2026-12-24"
+type: record
+aliases: ["mb-386b186c"]
 ---
 # Readiness audit: security-global
 

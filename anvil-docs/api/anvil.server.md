@@ -2,6 +2,9 @@
 title: "anvil.server"
 doc-id: "mb-f6aeff74"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens", "security"]
+aliases: ["mb-f6aeff74"]
 ---
 ## `anvil.server` Module
 

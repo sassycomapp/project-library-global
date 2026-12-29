@@ -2,6 +2,9 @@
 title: "anvil-docs-config"
 doc-id: "mb-01e370c7"
 updated: "2026-12-28"
+type: manual-page
+tags: ["documents"]
+aliases: ["mb-01e370c7"]
 ---
 # anvil-docs — Configuration
 

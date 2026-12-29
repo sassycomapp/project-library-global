@@ -2,6 +2,8 @@
 title: "m-mgmt-features-b-docs"
 doc-id: "mb-8d81ea19"
 updated: "2026-12-24"
+type: record
+aliases: ["mb-8d81ea19"]
 ---
 # Readiness audit — Mgmt features f-075 to f-081, and the descriptions of Mgmt
 

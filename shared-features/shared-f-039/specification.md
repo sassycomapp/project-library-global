@@ -2,6 +2,9 @@
 title: "shared-f-039-specification"
 updated: "2026-12-28"
 doc-id: "mb-151117f7"
+type: feature
+tags: ["database", "payments"]
+aliases: ["mb-151117f7"]
 ---
 # shared-f-039 — Specification
 

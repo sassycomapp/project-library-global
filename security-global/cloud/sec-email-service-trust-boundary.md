@@ -2,6 +2,9 @@
 title: "sec-email-service-trust-boundary"
 doc-id: "mb-c25dc5f1"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "messages"]
+aliases: ["mb-c25dc5f1"]
 ---
 # Email Service Trust Boundary
 

@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-ba89881f"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-ba89881f"]
 ---
 # [Layouts](#layouts)
 

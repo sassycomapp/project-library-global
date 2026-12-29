@@ -2,6 +2,9 @@
 title: "sec-testing-independent-review"
 doc-id: "mb-be081259"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "testing"]
+aliases: ["mb-be081259"]
 ---
 # Independent Security Review
 

@@ -2,6 +2,9 @@
 title: "docker"
 doc-id: "mb-2df77708"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-2df77708"]
 ---
 # [Deploy with Docker](#deploy-with-docker)
 

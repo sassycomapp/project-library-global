@@ -2,6 +2,9 @@
 title: "shared-f-038-schema"
 updated: "2026-12-28"
 doc-id: "mb-20be3f2f"
+type: feature
+tags: ["database", "website pages"]
+aliases: ["mb-20be3f2f"]
 ---
 # shared-f-038 — Schema
 

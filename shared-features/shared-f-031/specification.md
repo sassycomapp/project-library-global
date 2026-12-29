@@ -2,6 +2,9 @@
 title: "shared-f-031-specification"
 updated: "2026-12-28"
 doc-id: "mb-a4d19245"
+type: feature
+tags: ["bookings", "payments", "messages", "outside services"]
+aliases: ["mb-a4d19245"]
 ---
 # shared-f-031 — Specification
 

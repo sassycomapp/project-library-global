@@ -2,6 +2,9 @@
 title: "shared-f-020-readme"
 updated: "2026-12-28"
 doc-id: "mb-5821736d"
+type: feature
+tags: ["contacts", "documents"]
+aliases: ["mb-5821736d"]
 ---
 # shared-f-020 — Readme
 

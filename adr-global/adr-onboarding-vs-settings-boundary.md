@@ -2,6 +2,9 @@
 title: "adr-onboarding-vs-settings-boundary"
 doc-id: "mb-43ac2971"
 updated: "2026-12-28"
+type: decision
+tags: ["screens", "payments"]
+aliases: ["mb-43ac2971"]
 ---
 
 # Onboarding vs. Settings Boundary

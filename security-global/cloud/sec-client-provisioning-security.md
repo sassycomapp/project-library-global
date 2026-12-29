@@ -2,6 +2,9 @@
 title: "sec-client-provisioning-security"
 doc-id: "mb-70793251"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "hosting"]
+aliases: ["mb-70793251"]
 ---
 # Client Instance Provisioning Security
 

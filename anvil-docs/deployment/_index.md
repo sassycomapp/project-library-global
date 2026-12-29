@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-05d5c89b"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-05d5c89b"]
 ---
 # [Deploying your App](#deploying-your-app)
 

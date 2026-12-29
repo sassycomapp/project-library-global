@@ -2,6 +2,9 @@
 title: "creating"
 doc-id: "mb-a43be1fa"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-a43be1fa"]
 ---
 # [Creating Model Classes](#creating-model-classes)
 

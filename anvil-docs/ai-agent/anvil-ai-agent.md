@@ -2,6 +2,9 @@
 title: "anvil-ai-agent"
 doc-id: "mb-53f8aa46"
 updated: "2026-12-28"
+type: manual-page
+tags: ["AI and voice", "PDLF"]
+aliases: ["mb-53f8aa46"]
 ---
 # The Anvil AI Agent — What It Can Do and How MyBizz Uses It
 

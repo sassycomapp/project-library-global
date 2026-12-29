@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-4a50dd82"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-4a50dd82"]
 ---
 # [Using JavaScript](#using-javascript)
 

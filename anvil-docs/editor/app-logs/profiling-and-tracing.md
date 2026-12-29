@@ -2,6 +2,9 @@
 title: "profiling-and-tracing"
 doc-id: "mb-0cf10cd9"
 updated: "2026-12-28"
+type: manual-page
+tags: ["testing"]
+aliases: ["mb-0cf10cd9"]
 ---
 # [Profiling and Tracing](#profiling-and-tracing)
 

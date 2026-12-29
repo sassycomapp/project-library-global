@@ -2,6 +2,9 @@
 title: "docstd-globals-contract"
 doc-id: "mb-eaaaa3e8"
 updated: "2026-12-28"
+type: standard
+tags: ["documents", "screens"]
+aliases: ["mb-eaaaa3e8"]
 ---
 # {Project Name} — globals.py Contract
 

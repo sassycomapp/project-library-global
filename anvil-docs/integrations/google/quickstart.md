@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-b4ba4fbc"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "media"]
+aliases: ["mb-b4ba4fbc"]
 ---
 # [Quickstart: Google integration](#quickstart-google-integration)
 

@@ -2,6 +2,9 @@
 title: "mybizz-suite-decisions"
 updated: "2026-12-28"
 doc-id: "mb-e350d0b2"
+type: specification
+tags: ["business", "documents"]
+aliases: ["mb-e350d0b2"]
 ---
 # Mybizz Project Suite — Decisions of Intent
 

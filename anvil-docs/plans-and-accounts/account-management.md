@@ -2,6 +2,9 @@
 title: "account-management"
 doc-id: "mb-3a9de3c1"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-3a9de3c1"]
 ---
 # [Account Management](#account-management)
 

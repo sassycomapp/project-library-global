@@ -2,6 +2,9 @@
 title: "shared-f-036-specification"
 updated: "2026-12-28"
 doc-id: "mb-8491b6e7"
+type: feature
+tags: ["payments", "personal data and law"]
+aliases: ["mb-8491b6e7"]
 ---
 # shared-f-036 — Specification
 

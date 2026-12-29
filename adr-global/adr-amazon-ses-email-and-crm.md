@@ -2,6 +2,9 @@
 title: "adr-amazon-ses-email-and-crm"
 doc-id: "mb-9399478f"
 updated: "2026-12-28"
+type: decision
+tags: ["messages", "contacts", "outside services"]
+aliases: ["mb-9399478f"]
 ---
 # Amazon SES for Email; CRM Built In
 Status: Accepted

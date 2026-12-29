@@ -2,6 +2,9 @@
 title: "shared-f-017-specification"
 updated: "2026-12-28"
 doc-id: "mb-07340b6f"
+type: feature
+tags: ["payments", "contacts", "database"]
+aliases: ["mb-07340b6f"]
 ---
 # shared-f-017 — Specification
 

@@ -2,6 +2,9 @@
 title: "adr-dependency-update-model"
 doc-id: "mb-bf8aa7d8"
 updated: "2026-12-28"
+type: decision
+tags: ["hosting", "testing", "security"]
+aliases: ["mb-bf8aa7d8"]
 ---
 # `dependency-update-model` ADR — Dependency Update Model
 

@@ -2,6 +2,9 @@
 title: "shared-f-027-scope"
 updated: "2026-12-28"
 doc-id: "mb-d371c29f"
+type: feature
+tags: ["website pages", "screens"]
+aliases: ["mb-d371c29f"]
 ---
 # shared-f-027 — Scope
 

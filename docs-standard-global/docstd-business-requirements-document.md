@@ -2,6 +2,9 @@
 title: "docstd-business-requirements-document"
 doc-id: "mb-db640d1e"
 updated: "2026-12-28"
+type: standard
+tags: ["documents"]
+aliases: ["mb-db640d1e"]
 ---
 # {Project Name} — Business Requirements Document (BRD)
 

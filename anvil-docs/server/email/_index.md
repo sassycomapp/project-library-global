@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-c1c56e6b"
 updated: "2026-12-28"
+type: manual-page
+tags: ["messages"]
+aliases: ["mb-c1c56e6b"]
 ---
 # [Email](#email)
 

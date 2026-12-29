@@ -2,6 +2,9 @@
 title: "anvil.microsoft.auth"
 doc-id: "mb-5522b8d0"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles", "outside services"]
+aliases: ["mb-5522b8d0"]
 ---
 ## `anvil.microsoft.auth` Module
 

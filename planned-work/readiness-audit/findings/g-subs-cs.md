@@ -2,6 +2,8 @@
 title: "readiness-audit-findings-g-subs-cs"
 updated: "2026-12-23"
 doc-id: "mb-4f4f0052"
+type: record
+aliases: ["mb-4f4f0052"]
 ---
 
 # G — Mybizz-Subs (f-050 to f-053, project library, business files) and Mybizz-CS (f-054 to f-058)

@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-0a295756"
 updated: "2026-12-28"
+type: manual-page
+tags: ["documents"]
+aliases: ["mb-0a295756"]
 ---
 # [Workflows and Best Practices](#workflows-and-best-practices)
 

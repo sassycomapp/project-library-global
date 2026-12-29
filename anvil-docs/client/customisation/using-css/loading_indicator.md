@@ -2,6 +2,9 @@
 title: "loading_indicator"
 doc-id: "mb-7fe318e2"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-7fe318e2"]
 ---
 # [Loading Indicator](#loading-indicator)
 

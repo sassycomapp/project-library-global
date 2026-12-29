@@ -2,6 +2,9 @@
 title: "shared-f-020-schema"
 updated: "2026-12-28"
 doc-id: "mb-5ea1073a"
+type: feature
+tags: ["database", "contacts"]
+aliases: ["mb-5ea1073a"]
 ---
 # shared-f-020 — Schema
 

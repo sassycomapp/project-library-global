@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-c4cf942e"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-c4cf942e"]
 ---
 # [Forms](#forms)
 

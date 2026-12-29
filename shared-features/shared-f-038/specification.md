@@ -2,6 +2,9 @@
 title: "shared-f-038-specification"
 updated: "2026-12-28"
 doc-id: "mb-5c6c7d5c"
+type: feature
+tags: ["website pages", "payments"]
+aliases: ["mb-5c6c7d5c"]
 ---
 # shared-f-038 — Specification
 

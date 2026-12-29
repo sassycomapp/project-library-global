@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-22af8a6c"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-22af8a6c"]
 ---
 # [Connecting to GitHub and Other Git Remotes](#connecting-to-github-and-other-git-remotes)
 

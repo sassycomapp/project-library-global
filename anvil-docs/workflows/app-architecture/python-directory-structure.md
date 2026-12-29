@@ -2,6 +2,9 @@
 title: "python-directory-structure"
 doc-id: "mb-c161c086"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-c161c086"]
 ---
 # [Python directory structure](#python-directory-structure)
 

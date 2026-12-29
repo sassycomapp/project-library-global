@@ -2,6 +2,9 @@
 title: "shared-f-010-tests"
 updated: "2026-12-28"
 doc-id: "mb-a3a7b844"
+type: test
+tags: ["testing", "screens"]
+aliases: ["mb-a3a7b844"]
 ---
 # shared-f-010 — Acceptance tests
 

@@ -2,6 +2,9 @@
 title: "sec-requirements-server-function"
 doc-id: "mb-db1f93bd"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "access and roles"]
+aliases: ["mb-db1f93bd"]
 ---
 # Requirement — New Server Function
 

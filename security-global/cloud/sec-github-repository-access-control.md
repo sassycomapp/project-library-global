@@ -2,6 +2,9 @@
 title: "sec-github-repository-access-control"
 doc-id: "mb-a2ae334b"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "hosting"]
+aliases: ["mb-a2ae334b"]
 ---
 # GitHub Repository Access Control
 

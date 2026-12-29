@@ -2,6 +2,9 @@
 title: "shared-f-009-schema"
 updated: "2026-12-28"
 doc-id: "mb-d6856dfc"
+type: feature
+tags: ["database", "security", "personal data and law"]
+aliases: ["mb-d6856dfc"]
 ---
 # shared-f-009 — Schema
 

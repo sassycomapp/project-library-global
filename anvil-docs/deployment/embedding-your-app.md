@@ -2,6 +2,9 @@
 title: "embedding-your-app"
 doc-id: "mb-b3b458c8"
 updated: "2026-12-28"
+type: manual-page
+tags: ["website pages"]
+aliases: ["mb-b3b458c8"]
 ---
 # [Embedding Your App in a Web Page](#embedding-your-app-in-a-web-page)
 

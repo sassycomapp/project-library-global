@@ -2,6 +2,9 @@
 title: "adr-single-tenant-database-isolation-and-repository-hierarchy"
 doc-id: "mb-1fa06cc0"
 updated: "2026-12-28"
+type: decision
+tags: ["hosting", "database"]
+aliases: ["mb-1fa06cc0"]
 ---
 
 # Single-Tenant Database Isolation (App2 / App4) and Repository Hierarchy

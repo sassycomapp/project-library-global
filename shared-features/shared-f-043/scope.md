@@ -2,6 +2,9 @@
 title: "shared-f-043-scope"
 updated: "2026-12-28"
 doc-id: "mb-01bb7b0a"
+type: feature
+tags: ["AI and voice", "messages"]
+aliases: ["mb-01bb7b0a"]
 ---
 # shared-f-043 — Scope
 

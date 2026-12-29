@@ -2,6 +2,9 @@
 title: "faq"
 doc-id: "mb-a121a68d"
 updated: "2026-12-28"
+type: manual-page
+tags: ["documents"]
+aliases: ["mb-a121a68d"]
 ---
 # [FAQ](#faq)
 

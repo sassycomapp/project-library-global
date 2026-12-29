@@ -2,6 +2,9 @@
 title: "shared-f-010-schema"
 updated: "2026-12-28"
 doc-id: "mb-5e9557b1"
+type: feature
+tags: ["database", "screens"]
+aliases: ["mb-5e9557b1"]
 ---
 # shared-f-010 — Schema
 

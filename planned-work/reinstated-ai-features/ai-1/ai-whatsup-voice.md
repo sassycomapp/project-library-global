@@ -2,6 +2,8 @@
 title: "ai-whatsup-voice"
 updated: "2026-12-23"
 doc-id: "mb-70ba9c98"
+type: record
+aliases: ["mb-70ba9c98"]
 ---
 # WhatsUp voice (f-023)
 

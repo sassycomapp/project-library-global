@@ -2,6 +2,9 @@
 title: "shared-f-046-research"
 updated: "2026-12-28"
 doc-id: "mb-5bafa6d1"
+type: feature
+tags: ["messages", "outside services"]
+aliases: ["mb-5bafa6d1"]
 ---
 # Mybizz WhatsApp Provider Research
 

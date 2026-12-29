@@ -2,6 +2,9 @@
 title: "dependencies"
 doc-id: "mb-5e6ce2be"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting", "screens"]
+aliases: ["mb-5e6ce2be"]
 ---
 # [Depending On Other Apps](#depending-on-other-apps)
 

@@ -2,6 +2,9 @@
 title: "ts-method"
 updated: "2026-12-28"
 doc-id: "mb-2fad9223"
+type: test
+tags: ["testing"]
+aliases: ["mb-2fad9223"]
 ---
 # Test Suite — Method
 

@@ -2,6 +2,9 @@
 title: "GLOSSARY"
 updated: "2026-12-28"
 doc-id: "mb-eadd0899"
+type: specification
+tags: ["documents", "business"]
+aliases: ["mb-eadd0899"]
 ---
 # Mybizz — Common Glossary
 

@@ -2,6 +2,9 @@
 title: "shared-f-032-schema"
 updated: "2026-12-28"
 doc-id: "mb-90bb0899"
+type: feature
+tags: ["database", "payments"]
+aliases: ["mb-90bb0899"]
 ---
 # shared-f-032 — Schema
 

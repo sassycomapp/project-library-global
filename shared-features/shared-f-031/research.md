@@ -2,6 +2,9 @@
 title: "shared-f-031-research"
 updated: "2026-12-28"
 doc-id: "mb-6ba2f7cc"
+type: feature
+tags: ["bookings", "outside services"]
+aliases: ["mb-6ba2f7cc"]
 ---
 # Mybizz Bookings and Calendar Provider Research
 

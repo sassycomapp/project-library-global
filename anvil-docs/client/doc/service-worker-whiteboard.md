@@ -2,6 +2,9 @@
 title: "service-worker-whiteboard"
 doc-id: "mb-f8feb3a3"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens", "hosting"]
+aliases: ["mb-f8feb3a3"]
 ---
 - service worker is for app-origin resources
 - goals:

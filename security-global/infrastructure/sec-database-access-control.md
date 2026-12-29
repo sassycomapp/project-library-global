@@ -2,6 +2,9 @@
 title: "sec-database-access-control"
 doc-id: "mb-53d4575a"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "database"]
+aliases: ["mb-53d4575a"]
 ---
 # Database Access Control
 

@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-5b3e1cf4"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-5b3e1cf4"]
 ---
 # [Quickstart: Version Control](#quickstart-version-control)
 

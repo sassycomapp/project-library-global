@@ -2,6 +2,8 @@
 title: "brief"
 doc-id: "mb-a1704498"
 updated: "2026-12-23"
+type: record
+aliases: ["mb-a1704498"]
 ---
 # Read-only audit brief (Mybizz scoped features)
 

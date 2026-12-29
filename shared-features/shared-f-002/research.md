@@ -2,6 +2,9 @@
 title: "shared-f-002-research"
 updated: "2026-12-28"
 doc-id: "mb-e96c412a"
+type: feature
+tags: ["outside services", "security"]
+aliases: ["mb-e96c412a"]
 ---
 # Mybizz Vault Provider Research
 

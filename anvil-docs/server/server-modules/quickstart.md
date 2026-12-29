@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-cc46205e"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-cc46205e"]
 ---
 # [Quickstart: Server Code](#quickstart-server-code)
 

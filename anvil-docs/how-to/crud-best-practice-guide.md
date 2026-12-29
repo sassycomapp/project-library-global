@@ -2,6 +2,9 @@
 title: "crud-best-practice-guide"
 doc-id: "mb-8665448a"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database", "screens"]
+aliases: ["mb-8665448a"]
 ---
 # [Building clean database-backed apps](#building-clean-database-backed-apps)
 

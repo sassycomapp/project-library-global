@@ -2,6 +2,9 @@
 title: "aks"
 doc-id: "mb-d1a2eb9a"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-d1a2eb9a"]
 ---
 # [Azure Managed Kubernetes Service](#azure-managed-kubernetes-service)
 

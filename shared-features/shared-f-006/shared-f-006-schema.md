@@ -2,6 +2,9 @@
 title: "shared-f-006-schema"
 updated: "2026-12-28"
 doc-id: "mb-f0716098"
+type: feature
+tags: ["database", "languages"]
+aliases: ["mb-f0716098"]
 ---
 # shared-f-006 — Schema
 

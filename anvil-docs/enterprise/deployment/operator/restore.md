@@ -2,6 +2,9 @@
 title: "restore"
 doc-id: "mb-1936ac8f"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting", "database"]
+aliases: ["mb-1936ac8f"]
 ---
 # [Cluster Restore](#cluster-restore)
 

@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-7e2fbf57"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-7e2fbf57"]
 ---
 # [Quickstart: Databases](#quickstart-databases)
 

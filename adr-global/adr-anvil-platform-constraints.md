@@ -2,6 +2,9 @@
 title: "adr-anvil-platform-constraints"
 doc-id: "mb-d1719e5a"
 updated: "2026-12-28"
+type: decision
+tags: ["hosting", "database", "PDLF"]
+aliases: ["mb-d1719e5a"]
 ---
 # `anvil-platform-constraints` ADR — Anvil Platform Constraints and Design Boundaries
 

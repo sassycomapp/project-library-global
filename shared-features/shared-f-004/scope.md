@@ -2,6 +2,9 @@
 title: "shared-f-004-scope"
 updated: "2026-12-28"
 doc-id: "mb-2dd295fc"
+type: feature
+tags: ["screens", "access and roles", "business"]
+aliases: ["mb-2dd295fc"]
 ---
 # shared-f-004 — Scope
 

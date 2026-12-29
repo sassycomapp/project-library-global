@@ -2,6 +2,9 @@
 title: "sec-server-side-authority"
 doc-id: "mb-39909683"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "access and roles"]
+aliases: ["mb-39909683"]
 ---
 # Principle — Server-Side Authority
 

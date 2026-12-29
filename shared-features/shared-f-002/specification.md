@@ -2,6 +2,9 @@
 title: "shared-f-002-specification"
 doc-id: "mb-4960a0bb"
 updated: "2026-12-28"
+type: feature
+tags: ["security", "outside services", "access and roles", "messages"]
+aliases: ["mb-4960a0bb"]
 ---
 # shared-f-002 — Specification
 

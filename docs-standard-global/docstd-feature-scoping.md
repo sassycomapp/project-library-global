@@ -2,6 +2,9 @@
 title: "docstd-feature-scoping"
 updated: "2026-12-28"
 doc-id: "mb-cee2b60a"
+type: standard
+tags: ["documents", "PDLF"]
+aliases: ["mb-cee2b60a"]
 ---
 # Feature Scoping — Standard
 

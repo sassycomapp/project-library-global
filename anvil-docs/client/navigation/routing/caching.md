@@ -2,6 +2,9 @@
 title: "caching"
 doc-id: "mb-88a71aa9"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-88a71aa9"]
 ---
 # [Caching](#caching)
 

@@ -2,6 +2,9 @@
 title: "adr-observability-architecture"
 doc-id: "mb-d5da852f"
 updated: "2026-12-28"
+type: decision
+tags: ["hosting", "reports"]
+aliases: ["mb-d5da852f"]
 ---
 # `observability-architecture` ADR — Observability Architecture
 

@@ -2,6 +2,9 @@
 title: "shared-f-024-scope"
 updated: "2026-12-28"
 doc-id: "mb-f220b711"
+type: feature
+tags: ["website pages", "marketing", "personal data and law"]
+aliases: ["mb-f220b711"]
 ---
 # shared-f-024 — Scope
 

@@ -2,6 +2,9 @@
 title: "publishing"
 doc-id: "mb-79fbf2f3"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "reports"]
+aliases: ["mb-79fbf2f3"]
 ---
 # [Publishing a version of your extension](#publishing-a-version-of-your-extension)
 

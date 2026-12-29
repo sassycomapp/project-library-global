@@ -2,6 +2,9 @@
 title: "sec-requirements-architecture-review"
 doc-id: "mb-82d65965"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "PDLF"]
+aliases: ["mb-82d65965"]
 ---
 # Requirement — Architecture Review
 

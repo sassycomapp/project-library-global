@@ -2,6 +2,9 @@
 title: "shared-f-011-specification"
 updated: "2026-12-28"
 doc-id: "mb-32bcb65f"
+type: feature
+tags: ["hosting", "security"]
+aliases: ["mb-32bcb65f"]
 ---
 # shared-f-011 — Specification
 

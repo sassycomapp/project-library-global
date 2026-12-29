@@ -2,6 +2,8 @@
 title: "report-mb-2-subs"
 updated: "2026-12-25"
 doc-id: "mb-547e46b4"
+type: record
+aliases: ["mb-547e46b4"]
 ---
 # Mybizz-Subs
 

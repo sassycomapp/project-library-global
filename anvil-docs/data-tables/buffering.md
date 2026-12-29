@@ -2,6 +2,9 @@
 title: "buffering"
 doc-id: "mb-70bb8a5e"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-70bb8a5e"]
 ---
 # [Buffering Changes](#buffering-changes)
 

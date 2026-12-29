@@ -2,6 +2,9 @@
 title: "shared-f-016-scope"
 updated: "2026-12-28"
 doc-id: "mb-906b5e93"
+type: feature
+tags: ["contacts", "marketing", "personal data and law"]
+aliases: ["mb-906b5e93"]
 ---
 # shared-f-016 — Scope
 

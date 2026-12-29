@@ -2,6 +2,9 @@
 title: "roles"
 doc-id: "mb-29195d70"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-29195d70"]
 ---
 # [Roles](#roles)
 

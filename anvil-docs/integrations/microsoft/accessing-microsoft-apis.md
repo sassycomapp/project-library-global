@@ -2,6 +2,9 @@
 title: "accessing-microsoft-apis"
 doc-id: "mb-a453b90c"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-a453b90c"]
 ---
 # [Accessing Microsoft Azure APIs](#accessing-microsoft-azure-apis)
 

@@ -2,6 +2,9 @@
 title: "sec-testing-live-verification-standard"
 doc-id: "mb-b80f0b98"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "testing"]
+aliases: ["mb-b80f0b98"]
 ---
 # Live Verification Standard
 

@@ -2,6 +2,9 @@
 title: "anvil.js"
 doc-id: "mb-6b9ed360"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-6b9ed360"]
 ---
 ## `anvil.js` Module
 

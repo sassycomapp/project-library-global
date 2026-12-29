@@ -2,6 +2,9 @@
 title: "sec-local-filesystem-access-boundary"
 doc-id: "mb-7ba3ee3f"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-7ba3ee3f"]
 ---
 # Local Filesystem Access Boundary
 

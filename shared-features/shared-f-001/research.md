@@ -2,6 +2,9 @@
 title: "shared-f-001-research"
 updated: "2026-12-28"
 doc-id: "mb-72323884"
+type: feature
+tags: ["outside services", "messages", "access and roles"]
+aliases: ["mb-72323884"]
 ---
 # Mybizz Accounts Provider Research
 

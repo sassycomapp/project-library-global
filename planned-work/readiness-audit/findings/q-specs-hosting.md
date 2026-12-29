@@ -2,6 +2,8 @@
 title: "q-specs-hosting"
 updated: "2026-12-24"
 doc-id: "mb-c21a8db9"
+type: record
+aliases: ["mb-c21a8db9"]
 ---
 # Findings: hosting, activation, deployment, security, compliance and testing specifications
 

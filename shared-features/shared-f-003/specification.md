@@ -2,6 +2,9 @@
 title: "shared-f-003-specification"
 doc-id: "mb-edfcb7ed"
 updated: "2026-12-28"
+type: feature
+tags: ["screens", "outside services", "payments", "hosting"]
+aliases: ["mb-edfcb7ed"]
 ---
 # shared-f-003 — Specification
 

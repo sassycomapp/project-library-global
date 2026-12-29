@@ -2,6 +2,9 @@
 title: "shared-f-025-scope"
 updated: "2026-12-28"
 doc-id: "mb-71bf196f"
+type: feature
+tags: ["screens", "access and roles", "contacts"]
+aliases: ["mb-71bf196f"]
 ---
 # shared-f-025 — Scope
 

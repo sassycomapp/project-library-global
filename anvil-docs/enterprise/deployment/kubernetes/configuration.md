@@ -2,6 +2,9 @@
 title: "configuration"
 doc-id: "mb-e27067c7"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-e27067c7"]
 ---
 # [Configuration Guide](#configuration-guide)
 

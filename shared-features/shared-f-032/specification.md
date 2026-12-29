@@ -2,6 +2,9 @@
 title: "shared-f-032-specification"
 updated: "2026-12-28"
 doc-id: "mb-c1d8442d"
+type: feature
+tags: ["payments", "security", "personal data and law"]
+aliases: ["mb-c1d8442d"]
 ---
 # shared-f-032 — Specification
 

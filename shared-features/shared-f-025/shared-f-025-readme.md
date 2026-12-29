@@ -2,6 +2,9 @@
 title: "shared-f-025-readme"
 updated: "2026-12-28"
 doc-id: "mb-d8f1977f"
+type: feature
+tags: ["documents", "screens"]
+aliases: ["mb-d8f1977f"]
 ---
 # shared-f-025 — Readme
 

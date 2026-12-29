@@ -2,6 +2,9 @@
 title: "shared-f-049-tests"
 updated: "2026-12-28"
 doc-id: "mb-8c0902b8"
+type: test
+tags: ["messages", "testing"]
+aliases: ["mb-8c0902b8"]
 ---
 # shared-f-049 — Acceptance tests
 

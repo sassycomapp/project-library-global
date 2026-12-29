@@ -2,6 +2,9 @@
 title: "sec-insecure-direct-object-reference"
 doc-id: "mb-841c6c1f"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "access and roles"]
+aliases: ["mb-841c6c1f"]
 ---
 # Threat Model — Insecure Direct Object Reference
 

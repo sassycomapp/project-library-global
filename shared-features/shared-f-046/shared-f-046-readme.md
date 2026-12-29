@@ -2,6 +2,9 @@
 title: "shared-f-046-readme"
 updated: "2026-12-28"
 doc-id: "mb-d1816945"
+type: feature
+tags: ["messages"]
+aliases: ["mb-d1816945"]
 ---
 # shared-f-046 — Readme
 

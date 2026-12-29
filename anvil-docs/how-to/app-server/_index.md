@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-75e688da"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-75e688da"]
 ---
 # [Host your Anvil Apps on your own computer](#host-your-anvil-apps-on-your-own-computer)
 

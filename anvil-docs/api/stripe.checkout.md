@@ -2,6 +2,9 @@
 title: "stripe.checkout"
 doc-id: "mb-47c806b2"
 updated: "2026-12-28"
+type: manual-page
+tags: ["payments"]
+aliases: ["mb-47c806b2"]
 ---
 ## `stripe.checkout` Module
 

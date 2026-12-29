@@ -2,6 +2,9 @@
 title: "adr-dual-basis-foreign-currency-measurement-and-proportional-realised-fx-gain-loss"
 doc-id: "mb-ed3f11a3"
 updated: "2026-12-28"
+type: feature
+tags: ["payments", "reports"]
+aliases: ["mb-ed3f11a3"]
 ---
 
 # Dual-Basis Foreign Currency Measurement and Proportional Realised FX Gain/Loss

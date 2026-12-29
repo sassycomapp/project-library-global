@@ -2,6 +2,9 @@
 title: "data-bindings"
 doc-id: "mb-fc8ce702"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-fc8ce702"]
 ---
 # [Data Bindings](#data-bindings)
 

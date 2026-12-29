@@ -2,6 +2,9 @@
 title: "shared-f-029-specification"
 updated: "2026-12-28"
 doc-id: "mb-079b4778"
+type: feature
+tags: ["media", "website pages"]
+aliases: ["mb-079b4778"]
 ---
 # shared-f-029 — Specification
 

@@ -2,6 +2,9 @@
 title: "shared-f-024-readme"
 updated: "2026-12-28"
 doc-id: "mb-2b313df6"
+type: feature
+tags: ["documents", "website pages"]
+aliases: ["mb-2b313df6"]
 ---
 # shared-f-024 — Readme
 

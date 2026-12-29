@@ -2,6 +2,9 @@
 title: "shared-f-041-readme"
 updated: "2026-12-28"
 doc-id: "mb-e4e82e0d"
+type: feature
+tags: ["media", "payments"]
+aliases: ["mb-e4e82e0d"]
 ---
 # shared-f-041 — Readme
 

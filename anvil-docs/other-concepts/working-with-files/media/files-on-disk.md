@@ -2,6 +2,9 @@
 title: "files-on-disk"
 doc-id: "mb-78dfd2d5"
 updated: "2026-12-28"
+type: manual-page
+tags: ["media"]
+aliases: ["mb-78dfd2d5"]
 ---
 # [Files on Disk](#files-on-disk)
 

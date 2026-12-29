@@ -2,6 +2,9 @@
 title: "shared-f-041-scope"
 updated: "2026-12-28"
 doc-id: "mb-df56deae"
+type: feature
+tags: ["media", "payments"]
+aliases: ["mb-df56deae"]
 ---
 # shared-f-041 — Scope
 

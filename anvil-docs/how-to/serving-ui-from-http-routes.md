@@ -2,6 +2,9 @@
 title: "serving-ui-from-http-routes"
 doc-id: "mb-84769c79"
 updated: "2026-12-28"
+type: manual-page
+tags: ["website pages", "outside services"]
+aliases: ["mb-84769c79"]
 ---
 # [Serving your app’s user interface from HTTP routes](#serving-your-apps-user-interface-from-http-routes)
 

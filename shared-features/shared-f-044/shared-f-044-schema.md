@@ -2,6 +2,9 @@
 title: "shared-f-044-schema"
 updated: "2026-12-28"
 doc-id: "mb-b50a5d93"
+type: feature
+tags: ["database", "messages"]
+aliases: ["mb-b50a5d93"]
 ---
 # shared-f-044 — Schema
 

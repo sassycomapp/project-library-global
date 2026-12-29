@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-d425ff4a"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-d425ff4a"]
 ---
 # [Navigation](#navigation)
 

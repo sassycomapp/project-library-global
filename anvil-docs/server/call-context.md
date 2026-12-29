@@ -2,6 +2,9 @@
 title: "call-context"
 doc-id: "mb-a4eb3354"
 updated: "2026-12-28"
+type: manual-page
+tags: ["security"]
+aliases: ["mb-a4eb3354"]
 ---
 # [Call Context](#call-context)
 

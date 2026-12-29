@@ -2,6 +2,9 @@
 title: "sec-development-environment-credential-hygiene"
 doc-id: "mb-24a86330"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-24a86330"]
 ---
 # Development Environment Credential Hygiene
 

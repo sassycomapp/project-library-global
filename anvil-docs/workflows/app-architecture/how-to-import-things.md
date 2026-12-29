@@ -2,6 +2,9 @@
 title: "how-to-import-things"
 doc-id: "mb-7c527622"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-7c527622"]
 ---
 # [How to import things](#how-to-import-things)
 

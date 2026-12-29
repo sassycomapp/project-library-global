@@ -2,6 +2,9 @@
 title: "environments-and-code"
 doc-id: "mb-3bf356b1"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-3bf356b1"]
 ---
 # [Learning about Environments from Code](#learning-about-environments-from-code)
 

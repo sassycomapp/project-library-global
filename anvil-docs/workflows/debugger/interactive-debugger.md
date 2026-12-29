@@ -2,6 +2,9 @@
 title: "interactive-debugger"
 doc-id: "mb-8471b6bd"
 updated: "2026-12-28"
+type: manual-page
+tags: ["testing"]
+aliases: ["mb-8471b6bd"]
 ---
 # [The Interactive Debugger in Anvil](#the-interactive-debugger-in-anvil)
 

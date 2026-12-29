@@ -2,6 +2,9 @@
 title: "shared-f-028-scope"
 updated: "2026-12-28"
 doc-id: "mb-ee858a2a"
+type: feature
+tags: ["marketing", "website pages", "reports"]
+aliases: ["mb-ee858a2a"]
 ---
 # shared-f-028 — Scope
 

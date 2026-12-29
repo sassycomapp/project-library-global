@@ -2,6 +2,9 @@
 title: "spec-anvil-spec-table"
 doc-id: "mb-867fb5cd"
 updated: "2026-12-28"
+type: specification
+tags: ["screens", "database", "PDLF"]
+aliases: ["mb-867fb5cd"]
 ---
 # Anvil Specification Table
 

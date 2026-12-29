@@ -2,6 +2,9 @@
 title: "shared-f-035-specification"
 updated: "2026-12-28"
 doc-id: "mb-47a6848f"
+type: feature
+tags: ["payments", "reports"]
+aliases: ["mb-47a6848f"]
 ---
 # shared-f-035 — Specification
 

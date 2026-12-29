@@ -2,6 +2,9 @@
 title: "anvil.users.mfa"
 doc-id: "mb-45f76410"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles", "security"]
+aliases: ["mb-45f76410"]
 ---
 ## `anvil.users.mfa` Module
 

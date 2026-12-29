@@ -2,6 +2,9 @@
 title: "microsoft"
 doc-id: "mb-aab31428"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting", "access and roles"]
+aliases: ["mb-aab31428"]
 ---
 # [Microsoft SSO](#microsoft-sso)
 

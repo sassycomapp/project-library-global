@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-41a49ef7"
 updated: "2026-12-28"
+type: manual-page
+tags: ["media"]
+aliases: ["mb-41a49ef7"]
 ---
 # [Working With Files, Media And Binary Data](#working-with-files-media-and-binary-data)
 

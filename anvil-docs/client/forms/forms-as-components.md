@@ -2,6 +2,9 @@
 title: "forms-as-components"
 doc-id: "mb-7b325c71"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-7b325c71"]
 ---
 # [Forms as Components](#forms-as-components)
 

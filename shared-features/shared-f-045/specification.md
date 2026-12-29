@@ -2,6 +2,9 @@
 title: "shared-f-045-specification"
 updated: "2026-12-28"
 doc-id: "mb-1243d8c8"
+type: feature
+tags: ["AI and voice", "messages", "security"]
+aliases: ["mb-1243d8c8"]
 ---
 # shared-f-045 — Specification
 

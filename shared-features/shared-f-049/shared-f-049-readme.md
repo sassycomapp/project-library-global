@@ -2,6 +2,9 @@
 title: "shared-f-049-readme"
 updated: "2026-12-28"
 doc-id: "mb-ead9eb91"
+type: feature
+tags: ["messages"]
+aliases: ["mb-ead9eb91"]
 ---
 # shared-f-049 — Readme
 

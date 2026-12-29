@@ -2,6 +2,9 @@
 title: "shared-f-032-research"
 updated: "2026-12-28"
 doc-id: "mb-b27b2266"
+type: feature
+tags: ["payments", "outside services"]
+aliases: ["mb-b27b2266"]
 ---
 # Mybizz Payments Provider Research
 

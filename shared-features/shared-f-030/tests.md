@@ -2,6 +2,9 @@
 title: "shared-f-030-tests"
 updated: "2026-12-28"
 doc-id: "mb-b1e57629"
+type: test
+tags: ["website pages", "testing"]
+aliases: ["mb-b1e57629"]
 ---
 # shared-f-030 — Acceptance tests
 

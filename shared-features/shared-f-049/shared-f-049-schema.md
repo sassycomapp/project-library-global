@@ -2,6 +2,9 @@
 title: "shared-f-049-schema"
 updated: "2026-12-28"
 doc-id: "mb-3616406f"
+type: feature
+tags: ["database", "messages"]
+aliases: ["mb-3616406f"]
 ---
 # shared-f-049 — Schema
 

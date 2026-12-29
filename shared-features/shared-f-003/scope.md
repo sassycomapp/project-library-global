@@ -2,6 +2,9 @@
 title: "shared-f-003-scope"
 updated: "2026-12-28"
 doc-id: "mb-a8146b8c"
+type: feature
+tags: ["screens", "payments", "hosting", "access and roles"]
+aliases: ["mb-a8146b8c"]
 ---
 # shared-f-003 — Scope
 

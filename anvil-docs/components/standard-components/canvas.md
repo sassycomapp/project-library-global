@@ -2,6 +2,9 @@
 title: "canvas"
 doc-id: "mb-60029614"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens", "reports"]
+aliases: ["mb-60029614"]
 ---
 # [Canvas](#canvas)
 

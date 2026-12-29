@@ -2,6 +2,9 @@
 title: "shared-f-021-specification"
 updated: "2026-12-28"
 doc-id: "mb-86a8f492"
+type: feature
+tags: ["messages", "database", "business"]
+aliases: ["mb-86a8f492"]
 ---
 # shared-f-021 — Specification
 

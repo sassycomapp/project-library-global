@@ -2,6 +2,9 @@
 title: "sec-broken-access-control-within-instance"
 doc-id: "mb-c5a79f1e"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "access and roles"]
+aliases: ["mb-c5a79f1e"]
 ---
 # Threat Model — Broken Access Control Within a Client Instance
 

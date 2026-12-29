@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-8676d205"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-8676d205"]
 ---
 # [Component Properties](#component-properties)
 

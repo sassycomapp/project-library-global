@@ -2,6 +2,9 @@
 title: "google-drive"
 doc-id: "mb-b7a531ab"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "media"]
+aliases: ["mb-b7a531ab"]
 ---
 # [Google Drive](#google-drive)
 

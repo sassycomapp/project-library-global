@@ -2,6 +2,9 @@
 title: "adr-statutory-tax-inclusive-vs-tax-exclusive-storefront-pricing-and-checkout-country-lock"
 doc-id: "mb-229da5ad"
 updated: "2026-12-28"
+type: decision
+tags: ["payments", "website pages"]
+aliases: ["mb-229da5ad"]
 ---
 
 # Statutory Tax-Inclusive vs. Tax-Exclusive Storefront Pricing and Checkout Country Lock

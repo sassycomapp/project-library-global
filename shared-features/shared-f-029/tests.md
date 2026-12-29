@@ -2,6 +2,9 @@
 title: "shared-f-029-tests"
 updated: "2026-12-28"
 doc-id: "mb-5767446d"
+type: test
+tags: ["media", "testing"]
+aliases: ["mb-5767446d"]
 ---
 # shared-f-029 — Acceptance tests
 

@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-748c33e9"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-748c33e9"]
 ---
 # [Creating Custom Components](#creating-custom-components)
 

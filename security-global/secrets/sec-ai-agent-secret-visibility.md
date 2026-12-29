@@ -2,6 +2,9 @@
 title: "sec-ai-agent-secret-visibility"
 doc-id: "mb-a35bafbd"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security"]
+aliases: ["mb-a35bafbd"]
 ---
 # AI Agent Secret Visibility
 

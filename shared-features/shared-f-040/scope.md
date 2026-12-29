@@ -2,6 +2,9 @@
 title: "shared-f-040-scope"
 updated: "2026-12-28"
 doc-id: "mb-c6b1d296"
+type: feature
+tags: ["payments", "contacts"]
+aliases: ["mb-c6b1d296"]
 ---
 # shared-f-040 — Scope
 

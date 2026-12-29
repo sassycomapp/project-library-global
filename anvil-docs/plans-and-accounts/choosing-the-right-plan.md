@@ -2,6 +2,9 @@
 title: "choosing-the-right-plan"
 doc-id: "mb-be7fd3d7"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-be7fd3d7"]
 ---
 # [Choosing The Right Plan](#choosing-the-right-plan)
 

@@ -2,6 +2,9 @@
 title: "shared-f-030-specification"
 updated: "2026-12-28"
 doc-id: "mb-aaab2e4a"
+type: feature
+tags: ["website pages", "marketing", "messages"]
+aliases: ["mb-aaab2e4a"]
 ---
 # shared-f-030 — Specification
 

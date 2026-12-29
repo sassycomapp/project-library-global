@@ -2,6 +2,9 @@
 title: "authenticating-users"
 doc-id: "mb-c666bab0"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "access and roles"]
+aliases: ["mb-c666bab0"]
 ---
 # [Authenticating Users with Google](#authenticating-users-with-google)
 

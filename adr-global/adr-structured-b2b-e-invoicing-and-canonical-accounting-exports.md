@@ -2,6 +2,9 @@
 title: "adr-structured-b2b-e-invoicing-and-canonical-accounting-exports"
 doc-id: "mb-2c2057bf"
 updated: "2026-12-28"
+type: decision
+tags: ["payments", "reports"]
+aliases: ["mb-2c2057bf"]
 ---
 
 # Structured B2B E-Invoicing (EN 16931) and Canonical Accounting Exports

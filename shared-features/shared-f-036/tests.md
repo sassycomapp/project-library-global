@@ -2,6 +2,9 @@
 title: "shared-f-036-tests"
 updated: "2026-12-28"
 doc-id: "mb-e44f6d28"
+type: test
+tags: ["payments", "testing"]
+aliases: ["mb-e44f6d28"]
 ---
 # shared-f-036 — Acceptance tests
 

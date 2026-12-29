@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-4a03b951"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-4a03b951"]
 ---
 # [The Anvil Editor](#the-anvil-editor)
 

@@ -2,6 +2,9 @@
 title: "adr-responsive-behaviour-mechanism"
 doc-id: "mb-c7aafcbe"
 updated: "2026-12-28"
+type: decision
+tags: ["screens"]
+aliases: ["mb-c7aafcbe"]
 ---
 # `responsive-behaviour-mechanism` ADR: Responsive Behaviour Mechanism
 

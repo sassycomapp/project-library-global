@@ -2,6 +2,9 @@
 title: "shared-f-041-tests"
 updated: "2026-12-28"
 doc-id: "mb-9ecacff9"
+type: test
+tags: ["media", "testing"]
+aliases: ["mb-9ecacff9"]
 ---
 # shared-f-041 — Acceptance tests
 

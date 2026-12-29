@@ -2,6 +2,9 @@
 title: "spec-client-activation-runbook"
 doc-id: "mb-b575e9fd"
 updated: "2026-12-28"
+type: specification
+tags: ["hosting", "business"]
+aliases: ["mb-b575e9fd"]
 ---
 # Client Instance Activation Runbook
 

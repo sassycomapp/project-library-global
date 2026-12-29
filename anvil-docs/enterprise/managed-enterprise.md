@@ -2,6 +2,9 @@
 title: "managed-enterprise"
 doc-id: "mb-fe419447"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-fe419447"]
 ---
 # [Managed Enterprise](#managed-enterprise)
 

@@ -2,6 +2,9 @@
 title: "shared-f-012-schema"
 updated: "2026-12-28"
 doc-id: "mb-440629ec"
+type: feature
+tags: ["database", "hosting"]
+aliases: ["mb-440629ec"]
 ---
 # shared-f-012 — Schema
 

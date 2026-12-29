@@ -2,6 +2,8 @@
 title: "y-ai-scoping"
 doc-id: "mb-7ae6c18f"
 updated: "2026-12-25"
+type: record
+aliases: ["mb-7ae6c18f"]
 ---
 # AI scoping: promises no feature folder covers
 

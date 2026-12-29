@@ -2,6 +2,9 @@
 title: "anvil.tables"
 doc-id: "mb-355dd9a1"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-355dd9a1"]
 ---
 ## `anvil.tables` Module
 

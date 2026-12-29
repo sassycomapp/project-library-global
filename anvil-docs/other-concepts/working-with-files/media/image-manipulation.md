@@ -2,6 +2,9 @@
 title: "image-manipulation"
 doc-id: "mb-5db994bc"
 updated: "2026-12-28"
+type: manual-page
+tags: ["media"]
+aliases: ["mb-5db994bc"]
 ---
 # [`image` module](#image-module)
 

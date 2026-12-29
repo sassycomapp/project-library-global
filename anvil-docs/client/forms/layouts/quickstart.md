@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-a10902f6"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-a10902f6"]
 ---
 # [Quickstart: Layouts](#quickstart-layouts)
 

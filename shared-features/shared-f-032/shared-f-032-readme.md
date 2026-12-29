@@ -2,6 +2,9 @@
 title: "shared-f-032-readme"
 updated: "2026-12-28"
 doc-id: "mb-a3d5d55f"
+type: feature
+tags: ["payments"]
+aliases: ["mb-a3d5d55f"]
 ---
 # shared-f-032 — Readme
 

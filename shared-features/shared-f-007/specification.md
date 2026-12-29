@@ -2,6 +2,9 @@
 title: "shared-f-007-specification"
 updated: "2026-12-28"
 doc-id: "mb-ad8233a5"
+type: feature
+tags: ["messages", "screens", "security"]
+aliases: ["mb-ad8233a5"]
 ---
 # shared-f-007 — Specification
 

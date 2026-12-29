@@ -2,6 +2,9 @@
 title: "anvil.facebook.auth"
 doc-id: "mb-2c538c5e"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles", "outside services"]
+aliases: ["mb-2c538c5e"]
 ---
 ## `anvil.facebook.auth` Module
 

@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-7bef3fd1"
 updated: "2026-12-28"
+type: manual-page
+tags: ["messages"]
+aliases: ["mb-7bef3fd1"]
 ---
 # [Quickstart: Email](#quickstart-email)
 

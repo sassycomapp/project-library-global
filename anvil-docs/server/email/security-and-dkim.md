@@ -2,6 +2,9 @@
 title: "security-and-dkim"
 doc-id: "mb-c9a1dadb"
 updated: "2026-12-28"
+type: manual-page
+tags: ["messages", "security"]
+aliases: ["mb-c9a1dadb"]
 ---
 # [Trusting Incoming Email](#trusting-incoming-email)
 

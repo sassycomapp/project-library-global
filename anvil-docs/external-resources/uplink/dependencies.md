@@ -2,6 +2,9 @@
 title: "dependencies"
 doc-id: "mb-96dee846"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "hosting"]
+aliases: ["mb-96dee846"]
 ---
 # [Sharing Uplinks](#sharing-uplinks)
 

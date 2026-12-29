@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-cf03ca11"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-cf03ca11"]
 ---
 # [Events](#events)
 

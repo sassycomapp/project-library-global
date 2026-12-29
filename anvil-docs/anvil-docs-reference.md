@@ -2,6 +2,9 @@
 title: "anvil-docs-reference"
 doc-id: "mb-70ba045c"
 updated: "2026-12-28"
+type: manual-page
+tags: ["documents"]
+aliases: ["mb-70ba045c"]
 ---
 # anvil-docs — Reference: Navigation, Verification, Maintenance
 

@@ -2,6 +2,9 @@
 title: "shared-f-046-scope"
 updated: "2026-12-28"
 doc-id: "mb-7e438c97"
+type: feature
+tags: ["messages", "outside services"]
+aliases: ["mb-7e438c97"]
 ---
 # shared-f-046 — Scope
 

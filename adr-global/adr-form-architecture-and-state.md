@@ -2,6 +2,9 @@
 title: "adr-form-architecture-and-state"
 doc-id: "mb-4549f271"
 updated: "2026-12-28"
+type: decision
+tags: ["screens"]
+aliases: ["mb-4549f271"]
 ---
 # `form-architecture-and-state` ADR — Form Architecture and State Management
 

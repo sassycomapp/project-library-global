@@ -2,6 +2,9 @@
 title: "anvil.googlemap.data"
 doc-id: "mb-c2034fae"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens", "outside services"]
+aliases: ["mb-c2034fae"]
 ---
 ## `anvil.GoogleMap.Data` Module
 

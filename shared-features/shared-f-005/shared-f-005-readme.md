@@ -2,6 +2,9 @@
 title: "shared-f-005-readme"
 updated: "2026-12-28"
 doc-id: "mb-ae272ef2"
+type: feature
+tags: ["reports", "documents"]
+aliases: ["mb-ae272ef2"]
 ---
 # shared-f-005 — Readme
 

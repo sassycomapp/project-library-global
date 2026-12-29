@@ -2,6 +2,9 @@
 title: "shared-f-047-research"
 updated: "2026-12-28"
 doc-id: "mb-e32797fb"
+type: feature
+tags: ["messages", "outside services"]
+aliases: ["mb-e32797fb"]
 ---
 # Mybizz SMS Provider Research
 

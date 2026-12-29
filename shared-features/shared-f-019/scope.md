@@ -2,6 +2,9 @@
 title: "shared-f-019-scope"
 updated: "2026-12-28"
 doc-id: "mb-e7d3f8f7"
+type: feature
+tags: ["marketing", "messages", "reports"]
+aliases: ["mb-e7d3f8f7"]
 ---
 # shared-f-019 — Scope
 

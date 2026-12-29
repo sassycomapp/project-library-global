@@ -2,6 +2,9 @@
 title: "shared-f-001-schema"
 updated: "2026-12-28"
 doc-id: "mb-23373611"
+type: feature
+tags: ["database", "access and roles"]
+aliases: ["mb-23373611"]
 ---
 # shared-f-001 — Schema
 

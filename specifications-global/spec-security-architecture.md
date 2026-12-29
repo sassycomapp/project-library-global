@@ -2,6 +2,9 @@
 title: "spec-security-architecture"
 doc-id: "mb-9112b5a3"
 updated: "2026-12-28"
+type: specification
+tags: ["security", "access and roles"]
+aliases: ["mb-9112b5a3"]
 ---
 # Mybizz — Security & Secrets Architecture
 

@@ -2,6 +2,9 @@
 title: "shared-f-028-specification"
 updated: "2026-12-28"
 doc-id: "mb-3545481a"
+type: feature
+tags: ["marketing", "website pages", "reports"]
+aliases: ["mb-3545481a"]
 ---
 # shared-f-028 — Specification
 

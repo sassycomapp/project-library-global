@@ -2,6 +2,9 @@
 title: "anvil.secrets"
 doc-id: "mb-ee3edad8"
 updated: "2026-12-28"
+type: manual-page
+tags: ["security"]
+aliases: ["mb-ee3edad8"]
 ---
 ## `anvil.secrets` Module
 

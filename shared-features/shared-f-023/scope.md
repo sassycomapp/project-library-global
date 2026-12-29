@@ -2,6 +2,9 @@
 title: "shared-f-023-scope"
 updated: "2026-12-28"
 doc-id: "mb-b394f335"
+type: feature
+tags: ["AI and voice", "screens", "reports"]
+aliases: ["mb-b394f335"]
 ---
 # shared-f-023 — Scope
 

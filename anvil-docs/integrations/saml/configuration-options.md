@@ -2,6 +2,9 @@
 title: "configuration-options"
 doc-id: "mb-0e498e65"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "access and roles"]
+aliases: ["mb-0e498e65"]
 ---
 # [Configuring your SAML Authentication](#configuring-your-saml-authentication)
 

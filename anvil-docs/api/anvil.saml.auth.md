@@ -2,6 +2,9 @@
 title: "anvil.saml.auth"
 doc-id: "mb-8b696116"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles", "outside services"]
+aliases: ["mb-8b696116"]
 ---
 ## `anvil.saml.auth` Module
 

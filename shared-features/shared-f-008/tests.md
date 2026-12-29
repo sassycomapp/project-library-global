@@ -2,6 +2,9 @@
 title: "shared-f-008-tests"
 updated: "2026-12-28"
 doc-id: "mb-7a68ba95"
+type: test
+tags: ["testing", "hosting"]
+aliases: ["mb-7a68ba95"]
 ---
 # shared-f-008 — Acceptance tests
 

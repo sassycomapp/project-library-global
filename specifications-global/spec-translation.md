@@ -2,6 +2,9 @@
 title: "spec-translation"
 doc-id: "mb-9bdef25d"
 updated: "2026-12-28"
+type: specification
+tags: ["languages"]
+aliases: ["mb-9bdef25d"]
 ---
 # Translation
 

@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-48142ac8"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-48142ac8"]
 ---
 # [Storing Data in Data Tables](#storing-data-in-data-tables)
 

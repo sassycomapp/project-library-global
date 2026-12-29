@@ -2,6 +2,9 @@
 title: "client-writable"
 doc-id: "mb-c3df580a"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database", "security"]
+aliases: ["mb-c3df580a"]
 ---
 # [Client-Writable Models](#client-writable-models)
 

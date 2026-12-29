@@ -2,6 +2,9 @@
 title: "adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture"
 doc-id: "mb-62159214"
 updated: "2026-12-28"
+type: feature
+tags: ["personal data and law", "website pages"]
+aliases: ["mb-62159214"]
 ---
 # Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture
 Status: Accepted

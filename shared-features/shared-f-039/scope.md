@@ -2,6 +2,9 @@
 title: "shared-f-039-scope"
 updated: "2026-12-28"
 doc-id: "mb-c57209f0"
+type: feature
+tags: ["database", "payments"]
+aliases: ["mb-c57209f0"]
 ---
 # shared-f-039 — Scope
 

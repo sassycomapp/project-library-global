@@ -2,6 +2,9 @@
 title: "stripe-config"
 updated: "2026-12-28"
 doc-id: "mb-8c705cc6"
+type: specification
+tags: ["payments", "security"]
+aliases: ["mb-8c705cc6"]
 ---
 
 # Stripe Config

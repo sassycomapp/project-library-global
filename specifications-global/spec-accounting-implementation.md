@@ -2,6 +2,9 @@
 title: "spec-accounting-implementation"
 doc-id: "mb-2f8dfea3"
 updated: "2026-12-28"
+type: specification
+tags: ["payments", "database"]
+aliases: ["mb-2f8dfea3"]
 ---
 # Accounting Implementation (Specification)
 

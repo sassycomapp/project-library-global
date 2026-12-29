@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-3dcac68d"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens", "security"]
+aliases: ["mb-3dcac68d"]
 ---
 # [Server Modules](#server-modules)
 

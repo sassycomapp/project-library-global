@@ -2,6 +2,9 @@
 title: "tls-certificates"
 doc-id: "mb-4f9865b5"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting", "security"]
+aliases: ["mb-4f9865b5"]
 ---
 # [TLS Certificates](#tls-certificates)
 

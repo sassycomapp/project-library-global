@@ -2,6 +2,9 @@
 title: "spec-integration"
 doc-id: "mb-a1d9a710"
 updated: "2026-12-28"
+type: specification
+tags: ["outside services", "payments", "messages"]
+aliases: ["mb-a1d9a710"]
 ---
 # Mybizz — Integration Specification
 

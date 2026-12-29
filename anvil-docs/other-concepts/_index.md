@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-6fff0c66"
 updated: "2026-12-28"
+type: manual-page
+tags: ["documents"]
+aliases: ["mb-6fff0c66"]
 ---
 # [Other Anvil Concepts](#other-anvil-concepts)
 

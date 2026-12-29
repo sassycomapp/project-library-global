@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-0eda6d96"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-0eda6d96"]
 ---
 # [Anvil Enterprise](#anvil-enterprise)
 

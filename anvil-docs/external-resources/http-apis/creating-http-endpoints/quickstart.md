@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-484a2985"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-484a2985"]
 ---
 # [Quickstart: Creating HTTP endpoints](#quickstart-creating-http-endpoints)
 

@@ -2,6 +2,9 @@
 title: "external-database"
 doc-id: "mb-90f80a34"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database", "outside services"]
+aliases: ["mb-90f80a34"]
 ---
 # [Accessing an external database](#accessing-an-external-database)
 

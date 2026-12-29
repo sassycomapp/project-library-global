@@ -2,6 +2,9 @@
 title: "aws-lightsail-app-server-deployment"
 doc-id: "mb-c0cc331c"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-c0cc331c"]
 ---
 # [How to use Anvil’s open-source App Server on an AWS Lightsail instance](#how-to-use-anvils-open-source-app-server-on-an-aws-lightsail-instance)
 

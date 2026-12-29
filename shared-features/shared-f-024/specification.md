@@ -2,6 +2,9 @@
 title: "shared-f-024-specification"
 updated: "2026-12-28"
 doc-id: "mb-c8be1d56"
+type: feature
+tags: ["website pages", "messages", "security"]
+aliases: ["mb-c8be1d56"]
 ---
 # shared-f-024 — Specification
 

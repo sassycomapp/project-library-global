@@ -2,6 +2,9 @@
 title: "prompting-best-practices"
 doc-id: "mb-3fd68caa"
 updated: "2026-12-28"
+type: manual-page
+tags: ["AI and voice"]
+aliases: ["mb-3fd68caa"]
 ---
 # [Prompting best practices](#prompting-best-practices)
 

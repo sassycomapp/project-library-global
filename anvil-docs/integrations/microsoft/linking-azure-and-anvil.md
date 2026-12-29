@@ -2,6 +2,9 @@
 title: "linking-azure-and-anvil"
 doc-id: "mb-e984fbae"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "access and roles"]
+aliases: ["mb-e984fbae"]
 ---
 # [Connecting Entra ID to Anvil](#connecting-entra-id-to-anvil)
 

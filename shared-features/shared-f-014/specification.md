@@ -2,6 +2,9 @@
 title: "shared-f-014-specification"
 updated: "2026-12-28"
 doc-id: "mb-6564a131"
+type: feature
+tags: ["marketing", "security", "access and roles"]
+aliases: ["mb-6564a131"]
 ---
 # shared-f-014 — Specification
 

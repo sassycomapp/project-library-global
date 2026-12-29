@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-bfcd914a"
 updated: "2026-12-28"
+type: manual-page
+tags: ["AI and voice"]
+aliases: ["mb-bfcd914a"]
 ---
 # [AI Agents in Anvil](#ai-agents-in-anvil)
 

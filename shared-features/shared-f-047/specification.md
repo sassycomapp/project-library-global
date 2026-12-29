@@ -2,6 +2,9 @@
 title: "shared-f-047-specification"
 updated: "2026-12-28"
 doc-id: "mb-5a7c50f3"
+type: feature
+tags: ["messages", "outside services", "security"]
+aliases: ["mb-5a7c50f3"]
 ---
 # shared-f-047 — Specification
 

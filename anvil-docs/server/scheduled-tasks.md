@@ -2,6 +2,9 @@
 title: "scheduled-tasks"
 doc-id: "mb-045c9efd"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens", "hosting"]
+aliases: ["mb-045c9efd"]
 ---
 # [Scheduled Tasks](#scheduled-tasks)
 

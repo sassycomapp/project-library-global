@@ -2,6 +2,9 @@
 title: "shared-f-031-tests"
 updated: "2026-12-28"
 doc-id: "mb-bdac7e50"
+type: test
+tags: ["bookings", "testing"]
+aliases: ["mb-bdac7e50"]
 ---
 # shared-f-031 — Acceptance tests
 

@@ -2,6 +2,9 @@
 title: "sec-business-logic-race-conditions"
 doc-id: "mb-e8c2e350"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "database"]
+aliases: ["mb-e8c2e350"]
 ---
 # Threat Model — Business Logic and Race Condition Abuse
 

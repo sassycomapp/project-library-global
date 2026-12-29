@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-569f9539"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-569f9539"]
 ---
 # [Model Classes](#model-classes)
 

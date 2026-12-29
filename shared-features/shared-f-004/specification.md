@@ -2,6 +2,9 @@
 title: "shared-f-004-specification"
 updated: "2026-12-28"
 doc-id: "mb-ccb8c043"
+type: feature
+tags: ["screens", "access and roles", "business", "database"]
+aliases: ["mb-ccb8c043"]
 ---
 # shared-f-004 — Specification
 

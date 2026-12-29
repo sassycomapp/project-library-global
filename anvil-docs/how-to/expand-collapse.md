@@ -2,6 +2,9 @@
 title: "expand-collapse"
 doc-id: "mb-e8c676eb"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-e8c676eb"]
 ---
 # [Expand and collapse sections using components](#expand-and-collapse-sections-using-components)
 

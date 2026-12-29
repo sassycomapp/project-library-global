@@ -2,6 +2,9 @@
 title: "the-users-table"
 doc-id: "mb-a0c85271"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles", "database"]
+aliases: ["mb-a0c85271"]
 ---
 # [The Users Table](#the-users-table)
 

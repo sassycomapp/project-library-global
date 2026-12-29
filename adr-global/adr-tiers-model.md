@@ -2,6 +2,9 @@
 title: "adr-tiers-model"
 doc-id: "mb-beb7c182"
 updated: "2026-12-28"
+type: decision
+tags: ["business", "payments", "hosting"]
+aliases: ["mb-beb7c182"]
 ---
 # Tiers Model
 Status: Accepted

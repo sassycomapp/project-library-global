@@ -2,6 +2,9 @@
 title: "shared-f-015-readme"
 updated: "2026-12-28"
 doc-id: "mb-f857bf40"
+type: feature
+tags: ["documents", "database"]
+aliases: ["mb-f857bf40"]
 ---
 # shared-f-015 — Readme
 

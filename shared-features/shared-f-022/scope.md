@@ -2,6 +2,9 @@
 title: "shared-f-022-scope"
 updated: "2026-12-28"
 doc-id: "mb-f083cc65"
+type: feature
+tags: ["AI and voice", "personal data and law"]
+aliases: ["mb-f083cc65"]
 ---
 # shared-f-022 — Scope
 

@@ -2,6 +2,9 @@
 title: "shared-f-002-schema"
 updated: "2026-12-28"
 doc-id: "mb-181c640c"
+type: feature
+tags: ["database", "security", "outside services"]
+aliases: ["mb-181c640c"]
 ---
 # shared-f-002 — Schema
 

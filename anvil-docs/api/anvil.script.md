@@ -2,6 +2,9 @@
 title: "anvil.script"
 doc-id: "mb-07b43db0"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-07b43db0"]
 ---
 ## `anvil.script` Module
 

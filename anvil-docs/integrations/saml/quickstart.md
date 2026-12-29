@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-0586c6ac"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "access and roles"]
+aliases: ["mb-0586c6ac"]
 ---
 # [Quickstart: SAML Authentication](#quickstart-saml-authentication)
 

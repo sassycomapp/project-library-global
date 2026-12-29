@@ -2,6 +2,9 @@
 title: "shared-f-011-scope"
 updated: "2026-12-28"
 doc-id: "mb-59fe6c12"
+type: feature
+tags: ["hosting"]
+aliases: ["mb-59fe6c12"]
 ---
 # shared-f-011 — Scope
 

@@ -2,6 +2,9 @@
 title: "pol-security-and-data-governance"
 doc-id: "mb-e779e1b8"
 updated: "2026-12-28"
+type: policy
+tags: ["security", "access and roles", "personal data and law"]
+aliases: ["mb-e779e1b8"]
 ---
 # Policy — Security and Data Governance
 

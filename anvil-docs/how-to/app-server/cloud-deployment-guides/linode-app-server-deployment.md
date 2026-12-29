@@ -2,6 +2,9 @@
 title: "linode-app-server-deployment"
 doc-id: "mb-c9587774"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-c9587774"]
 ---
 # [How to use Anvil’s open-source App Server on Linode](#how-to-use-anvils-open-source-app-server-on-linode)
 

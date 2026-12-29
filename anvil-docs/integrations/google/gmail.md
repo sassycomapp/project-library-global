@@ -2,6 +2,9 @@
 title: "gmail"
 doc-id: "mb-7b0c449d"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "messages"]
+aliases: ["mb-7b0c449d"]
 ---
 # [Gmail](#gmail)
 

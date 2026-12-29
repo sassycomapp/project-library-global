@@ -2,6 +2,9 @@
 title: "shared-f-046-tests"
 updated: "2026-12-28"
 doc-id: "mb-244dba74"
+type: test
+tags: ["messages", "testing"]
+aliases: ["mb-244dba74"]
 ---
 # shared-f-046 — Acceptance tests
 

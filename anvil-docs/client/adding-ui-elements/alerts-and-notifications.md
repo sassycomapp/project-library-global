@@ -2,6 +2,9 @@
 title: "alerts-and-notifications"
 doc-id: "mb-ab35d23f"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens", "messages"]
+aliases: ["mb-ab35d23f"]
 ---
 # [Alerts and Notifications](#alerts-and-notifications)
 

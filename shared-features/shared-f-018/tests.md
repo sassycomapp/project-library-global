@@ -2,6 +2,9 @@
 title: "shared-f-018-tests"
 updated: "2026-12-28"
 doc-id: "mb-70f3fe4a"
+type: test
+tags: ["testing", "messages"]
+aliases: ["mb-70f3fe4a"]
 ---
 # shared-f-018 — Acceptance tests
 

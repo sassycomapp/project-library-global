@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-cc931b9e"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-cc931b9e"]
 ---
 # [HTTP APIs](#http-apis)
 

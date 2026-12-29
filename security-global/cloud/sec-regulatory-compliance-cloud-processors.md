@@ -2,6 +2,9 @@
 title: "sec-regulatory-compliance-cloud-processors"
 doc-id: "mb-c1321a2c"
 updated: "2026-12-28"
+type: security-rule
+tags: ["personal data and law", "outside services"]
+aliases: ["mb-c1321a2c"]
 ---
 # Regulatory Compliance Scope of Third-Party Cloud Processors
 

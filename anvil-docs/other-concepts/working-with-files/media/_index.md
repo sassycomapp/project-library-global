@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-2d597e84"
 updated: "2026-12-28"
+type: manual-page
+tags: ["media"]
+aliases: ["mb-2d597e84"]
 ---
 # [Files, Media and Binary Data](#files-media-and-binary-data)
 

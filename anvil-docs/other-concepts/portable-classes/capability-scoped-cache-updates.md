@@ -2,6 +2,9 @@
 title: "capability-scoped-cache-updates"
 doc-id: "mb-149bd755"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-149bd755"]
 ---
 # [Capability-Scoped Cache Updates](#capability-scoped-cache-updates)
 

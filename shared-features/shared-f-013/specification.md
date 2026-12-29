@@ -2,6 +2,9 @@
 title: "shared-f-013-specification"
 updated: "2026-12-28"
 doc-id: "mb-bc4cc414"
+type: feature
+tags: ["payments", "business", "outside services"]
+aliases: ["mb-bc4cc414"]
 ---
 # shared-f-013 — Specification
 

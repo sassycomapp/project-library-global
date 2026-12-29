@@ -2,6 +2,9 @@
 title: "sec-least-privilege"
 doc-id: "mb-c845ae9d"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "access and roles"]
+aliases: ["mb-c845ae9d"]
 ---
 # Principle — Least Privilege
 

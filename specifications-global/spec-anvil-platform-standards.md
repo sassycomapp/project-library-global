@@ -2,6 +2,9 @@
 title: "spec-anvil-platform-standards"
 doc-id: "mb-57f2e70b"
 updated: "2026-12-28"
+type: specification
+tags: ["PDLF", "screens", "database"]
+aliases: ["mb-57f2e70b"]
 ---
 # Anvil Platform Mechanics
 

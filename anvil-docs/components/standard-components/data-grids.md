@@ -2,6 +2,9 @@
 title: "data-grids"
 doc-id: "mb-0d70cb4d"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens", "database"]
+aliases: ["mb-0d70cb4d"]
 ---
 # [Data Grids](#data-grids)
 

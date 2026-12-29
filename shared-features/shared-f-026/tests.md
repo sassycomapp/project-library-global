@@ -2,6 +2,9 @@
 title: "shared-f-026-tests"
 updated: "2026-12-28"
 doc-id: "mb-a0108ea2"
+type: test
+tags: ["testing", "personal data and law"]
+aliases: ["mb-a0108ea2"]
 ---
 # shared-f-026 — Acceptance tests
 

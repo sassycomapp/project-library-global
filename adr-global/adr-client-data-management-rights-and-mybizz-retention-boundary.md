@@ -2,6 +2,9 @@
 title: "adr-client-data-management-rights-and-mybizz-retention-boundary"
 doc-id: "mb-bb55153c"
 updated: "2026-12-28"
+type: decision
+tags: ["personal data and law", "access and roles"]
+aliases: ["mb-bb55153c"]
 ---
 # Client Data Management Rights and Mybizz Retention Boundary
 Status: Accepted

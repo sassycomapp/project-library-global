@@ -2,6 +2,9 @@
 title: "shared-f-021-scope"
 updated: "2026-12-28"
 doc-id: "mb-85a02956"
+type: feature
+tags: ["messages", "contacts", "business"]
+aliases: ["mb-85a02956"]
 ---
 # shared-f-021 — Scope
 

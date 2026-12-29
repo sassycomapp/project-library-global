@@ -2,6 +2,9 @@
 title: "shared-f-003-research"
 updated: "2026-12-28"
 doc-id: "mb-8483d098"
+type: feature
+tags: ["outside services", "payments", "hosting"]
+aliases: ["mb-8483d098"]
 ---
 # Mybizz Registration and Onboarding Provider Research
 

@@ -2,6 +2,9 @@
 title: "sec-payment-gateway-trust-boundary"
 doc-id: "mb-2f89aff9"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "payments"]
+aliases: ["mb-2f89aff9"]
 ---
 # Payment Gateway Trust Boundary
 

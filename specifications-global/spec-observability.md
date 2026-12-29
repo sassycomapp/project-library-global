@@ -2,6 +2,9 @@
 title: "spec-observability"
 doc-id: "mb-3d23160a"
 updated: "2026-12-28"
+type: specification
+tags: ["hosting", "reports"]
+aliases: ["mb-3d23160a"]
 ---
 # Observability Requirements
 

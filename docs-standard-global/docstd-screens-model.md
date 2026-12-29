@@ -2,6 +2,9 @@
 title: "docstd-screens-model"
 updated: "2026-12-28"
 doc-id: "mb-77107b8c"
+type: standard
+tags: ["documents", "screens"]
+aliases: ["mb-77107b8c"]
 ---
 # Screens Model — Standard
 

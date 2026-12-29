@@ -2,6 +2,9 @@
 title: "ts-conformance-checks"
 updated: "2026-12-28"
 doc-id: "mb-dd7a358e"
+type: test
+tags: ["testing"]
+aliases: ["mb-dd7a358e"]
 ---
 # Test Suite — Conformance Checks
 

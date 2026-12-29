@@ -2,6 +2,9 @@
 title: "adr-data-access-patterns"
 doc-id: "mb-c468c49c"
 updated: "2026-12-28"
+type: decision
+tags: ["database", "reports"]
+aliases: ["mb-c468c49c"]
 ---
 # `data-access-patterns` ADR — Data Access Patterns and Query Limitations
 

@@ -2,6 +2,9 @@
 title: "shared-f-042-research"
 updated: "2026-12-28"
 doc-id: "mb-4c839a35"
+type: feature
+tags: ["outside services", "payments"]
+aliases: ["mb-4c839a35"]
 ---
 # Mybizz Easyship Research
 

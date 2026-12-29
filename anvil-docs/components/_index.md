@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-457b18b7"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-457b18b7"]
 ---
 # [Component Libraries](#component-libraries)
 

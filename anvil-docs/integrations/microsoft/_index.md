@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-3072da9b"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "access and roles"]
+aliases: ["mb-3072da9b"]
 ---
 # [Microsoft Integration](#microsoft-integration)
 

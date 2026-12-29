@@ -2,6 +2,9 @@
 title: "git-configuration"
 doc-id: "mb-87fc3eb9"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting", "security"]
+aliases: ["mb-87fc3eb9"]
 ---
 # [Usable configuration with Git](#usable-configuration-with-git)
 

@@ -2,6 +2,9 @@
 title: "shared-f-026-readme"
 updated: "2026-12-28"
 doc-id: "mb-c29013ae"
+type: feature
+tags: ["documents", "personal data and law"]
+aliases: ["mb-c29013ae"]
 ---
 # shared-f-026 — Readme
 

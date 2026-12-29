@@ -2,6 +2,9 @@
 title: "shared-f-018-specification"
 updated: "2026-12-28"
 doc-id: "mb-c6927ad6"
+type: feature
+tags: ["messages", "outside services", "security", "database"]
+aliases: ["mb-c6927ad6"]
 ---
 # shared-f-018 — Specification
 

@@ -2,6 +2,9 @@
 title: "sec-outbound-lookup-services"
 updated: "2026-12-28"
 doc-id: "mb-46b85d36"
+type: security-rule
+tags: ["security", "outside services"]
+aliases: ["mb-46b85d36"]
 ---
 # Threat Model — Outbound Look-up Service Threats
 

@@ -2,6 +2,9 @@
 title: "quickstart-login"
 doc-id: "mb-3327c414"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles"]
+aliases: ["mb-3327c414"]
 ---
 # [Quickstart: Login](#quickstart-login)
 

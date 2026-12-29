@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-9162d4bc"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "reports"]
+aliases: ["mb-9162d4bc"]
 ---
 # [Anvil X](#anvil-x)
 

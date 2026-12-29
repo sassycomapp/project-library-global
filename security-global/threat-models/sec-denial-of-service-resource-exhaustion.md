@@ -2,6 +2,9 @@
 title: "sec-denial-of-service-resource-exhaustion"
 doc-id: "mb-bd1ea30a"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "hosting"]
+aliases: ["mb-bd1ea30a"]
 ---
 # Threat Model — Denial of Service and Resource Exhaustion
 

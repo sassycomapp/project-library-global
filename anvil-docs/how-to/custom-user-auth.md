@@ -2,6 +2,9 @@
 title: "custom-user-auth"
 doc-id: "mb-a9f37d61"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles"]
+aliases: ["mb-a9f37d61"]
 ---
 # [Customising the Users service](#customising-the-users-service)
 

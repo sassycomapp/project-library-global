@@ -2,6 +2,9 @@
 title: "shared-f-049-scope"
 updated: "2026-12-28"
 doc-id: "mb-6754048c"
+type: feature
+tags: ["messages", "screens"]
+aliases: ["mb-6754048c"]
 ---
 # shared-f-049 — Scope
 

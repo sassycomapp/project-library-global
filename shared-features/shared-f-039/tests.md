@@ -2,6 +2,9 @@
 title: "shared-f-039-tests"
 updated: "2026-12-28"
 doc-id: "mb-b567ea07"
+type: test
+tags: ["database", "testing"]
+aliases: ["mb-b567ea07"]
 ---
 # shared-f-039 — Acceptance tests
 

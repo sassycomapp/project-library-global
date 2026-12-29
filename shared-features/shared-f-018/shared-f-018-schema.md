@@ -2,6 +2,9 @@
 title: "shared-f-018-schema"
 updated: "2026-12-28"
 doc-id: "mb-a6c556e9"
+type: feature
+tags: ["database", "messages"]
+aliases: ["mb-a6c556e9"]
 ---
 # shared-f-018 — Schema
 

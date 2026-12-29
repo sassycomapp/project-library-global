@@ -2,6 +2,9 @@
 title: "shared-f-026-research"
 updated: "2026-12-28"
 doc-id: "mb-2020f49b"
+type: feature
+tags: ["personal data and law", "outside services"]
+aliases: ["mb-2020f49b"]
 ---
 # Mybizz Policies and Consent Provider Research
 

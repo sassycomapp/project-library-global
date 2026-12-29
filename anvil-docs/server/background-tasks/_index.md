@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-7822ce58"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-7822ce58"]
 ---
 # [Running tasks in the background](#running-tasks-in-the-background)
 

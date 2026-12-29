@@ -2,6 +2,9 @@
 title: "adr-stripe-direct-client-account-without-connect"
 updated: "2026-12-28"
 doc-id: "mb-d570cc9b"
+type: decision
+tags: ["payments", "security"]
+aliases: ["mb-d570cc9b"]
 ---
 
 # Direct Client Stripe Account Without Stripe Connect

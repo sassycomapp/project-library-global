@@ -2,6 +2,9 @@
 title: "k3s"
 doc-id: "mb-7b5f6669"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-7b5f6669"]
 ---
 # [K3s: Lightweight Kubernetes](#k3s-lightweight-kubernetes)
 

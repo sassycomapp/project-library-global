@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-83c252c4"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-83c252c4"]
 ---
 # [Quickstart: Deployment](#quickstart-deployment)
 

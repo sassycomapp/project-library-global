@@ -2,6 +2,9 @@
 title: "shared-f-048-scope"
 updated: "2026-12-28"
 doc-id: "mb-693bdfab"
+type: feature
+tags: ["messages", "contacts", "AI and voice"]
+aliases: ["mb-693bdfab"]
 ---
 # shared-f-048 — Scope
 

@@ -2,6 +2,9 @@
 title: "collaborators"
 doc-id: "mb-1dfb398f"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting"]
+aliases: ["mb-1dfb398f"]
 ---
 # [Collaborating with Other Developers](#collaborating-with-other-developers)
 

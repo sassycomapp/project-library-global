@@ -2,6 +2,9 @@
 title: "quickstart"
 doc-id: "mb-aa300587"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "access and roles"]
+aliases: ["mb-aa300587"]
 ---
 # [Quickstart: Microsoft SSO](#quickstart-microsoft-sso)
 

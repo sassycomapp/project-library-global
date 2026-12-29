@@ -2,6 +2,9 @@
 title: "shared-f-048-specification"
 updated: "2026-12-28"
 doc-id: "mb-bdd07902"
+type: feature
+tags: ["messages", "AI and voice", "security"]
+aliases: ["mb-bdd07902"]
 ---
 # shared-f-048 — Specification
 

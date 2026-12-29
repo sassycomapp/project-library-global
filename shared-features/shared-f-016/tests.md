@@ -2,6 +2,9 @@
 title: "shared-f-016-tests"
 updated: "2026-12-28"
 doc-id: "mb-2b5416f0"
+type: test
+tags: ["testing", "contacts"]
+aliases: ["mb-2b5416f0"]
 ---
 # shared-f-016 — Acceptance tests
 

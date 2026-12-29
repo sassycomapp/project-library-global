@@ -2,6 +2,9 @@
 title: "assets"
 doc-id: "mb-d587fa73"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-d587fa73"]
 ---
 # [Adding Assets](#adding-assets)
 

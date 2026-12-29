@@ -2,6 +2,9 @@
 title: "security-cross-site"
 doc-id: "mb-4f2e191e"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services", "security"]
+aliases: ["mb-4f2e191e"]
 ---
 # [Security and cross-site sessions](#security-and-cross-site-sessions)
 

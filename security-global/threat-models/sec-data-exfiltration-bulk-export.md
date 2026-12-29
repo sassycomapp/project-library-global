@@ -2,6 +2,9 @@
 title: "sec-data-exfiltration-bulk-export"
 doc-id: "mb-3f1e54d4"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "personal data and law"]
+aliases: ["mb-3f1e54d4"]
 ---
 # Threat Model — Data Exfiltration via Bulk Export Abuse
 

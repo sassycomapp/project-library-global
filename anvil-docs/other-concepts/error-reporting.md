@@ -2,6 +2,9 @@
 title: "error-reporting"
 doc-id: "mb-9824839d"
 updated: "2026-12-28"
+type: manual-page
+tags: ["testing"]
+aliases: ["mb-9824839d"]
 ---
 # [Error reporting](#error-reporting)
 

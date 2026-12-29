@@ -2,6 +2,9 @@
 title: "shared-f-010-scope"
 updated: "2026-12-28"
 doc-id: "mb-5561563f"
+type: feature
+tags: ["screens", "business"]
+aliases: ["mb-5561563f"]
 ---
 # shared-f-010 — Scope
 

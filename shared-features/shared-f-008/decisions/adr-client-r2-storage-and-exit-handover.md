@@ -2,6 +2,9 @@
 title: "adr-client-r2-storage-and-exit-handover"
 updated: "2026-12-28"
 doc-id: "mb-f9c1cc3d"
+type: feature
+tags: ["hosting", "outside services", "personal data and law"]
+aliases: ["mb-f9c1cc3d"]
 ---
 # `client-r2-storage-and-exit-handover` ADR — Each Client Has Its Own R2 Storage, and Leaves With It
 

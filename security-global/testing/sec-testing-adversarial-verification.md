@@ -2,6 +2,9 @@
 title: "sec-testing-adversarial-verification"
 doc-id: "mb-b996a457"
 updated: "2026-12-28"
+type: security-rule
+tags: ["security", "testing"]
+aliases: ["mb-b996a457"]
 ---
 # Adversarial Verification
 

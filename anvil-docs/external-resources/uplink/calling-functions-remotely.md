@@ -2,6 +2,9 @@
 title: "calling-functions-remotely"
 doc-id: "mb-c53769b1"
 updated: "2026-12-28"
+type: manual-page
+tags: ["outside services"]
+aliases: ["mb-c53769b1"]
 ---
 # [Calling functions remotely](#calling-functions-remotely)
 

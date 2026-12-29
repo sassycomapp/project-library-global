@@ -2,6 +2,8 @@
 title: "readiness-audit-findings-k-ecom-docs"
 updated: "2026-12-24"
 doc-id: "mb-f83e8244"
+type: record
+aliases: ["mb-f83e8244"]
 ---
 # K — Mybizz-Ecom documents audit
 

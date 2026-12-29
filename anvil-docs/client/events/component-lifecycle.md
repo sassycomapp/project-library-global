@@ -2,6 +2,9 @@
 title: "component-lifecycle"
 doc-id: "mb-90fd1fab"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-90fd1fab"]
 ---
 # [Component Lifecycle](#component-lifecycle)
 

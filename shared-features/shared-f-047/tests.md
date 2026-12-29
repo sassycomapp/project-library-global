@@ -2,6 +2,9 @@
 title: "shared-f-047-tests"
 updated: "2026-12-28"
 doc-id: "mb-d62fb181"
+type: test
+tags: ["messages", "testing"]
+aliases: ["mb-d62fb181"]
 ---
 # shared-f-047 — Acceptance tests
 

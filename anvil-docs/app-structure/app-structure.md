@@ -2,6 +2,9 @@
 title: "app-structure"
 doc-id: "mb-c7cae267"
 updated: "2026-12-28"
+type: manual-page
+tags: ["hosting", "screens"]
+aliases: ["mb-c7cae267"]
 ---
 # The Anvil app structure explained
 

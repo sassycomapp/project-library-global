@@ -2,6 +2,9 @@
 title: "shared-f-015-specification"
 updated: "2026-12-28"
 doc-id: "mb-de115b16"
+type: feature
+tags: ["database", "reports", "screens"]
+aliases: ["mb-de115b16"]
 ---
 # shared-f-015 — Specification
 

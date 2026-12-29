@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-343163f5"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-343163f5"]
 ---
 # [Get started with Anvil](#get-started-with-anvil)
 

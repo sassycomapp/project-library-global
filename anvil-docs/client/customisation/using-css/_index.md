@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-a2a6a657"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-a2a6a657"]
 ---
 # [Using CSS in Anvil Apps](#using-css-in-anvil-apps)
 

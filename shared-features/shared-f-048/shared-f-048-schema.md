@@ -2,6 +2,9 @@
 title: "shared-f-048-schema"
 updated: "2026-12-28"
 doc-id: "mb-21d32bf8"
+type: feature
+tags: ["database", "messages"]
+aliases: ["mb-21d32bf8"]
 ---
 # shared-f-048 — Schema
 

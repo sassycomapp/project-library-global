@@ -2,6 +2,9 @@
 title: "adr-client-instance-readme-five-app-system"
 doc-id: "mb-ed135450"
 updated: "2026-12-28"
+type: decision
+tags: ["hosting", "documents"]
+aliases: ["mb-ed135450"]
 ---
 # Mandatory README in Every Client Instance Documenting the Five-App System
 

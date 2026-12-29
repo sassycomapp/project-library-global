@@ -2,6 +2,9 @@
 title: "_index"
 doc-id: "mb-cfbba0eb"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-cfbba0eb"]
 ---
 # [Building the Front-End](#building-the-front-end)
 

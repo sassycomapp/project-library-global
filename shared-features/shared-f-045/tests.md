@@ -2,6 +2,9 @@
 title: "shared-f-045-tests"
 updated: "2026-12-28"
 doc-id: "mb-8b0e56a3"
+type: test
+tags: ["AI and voice", "testing"]
+aliases: ["mb-8b0e56a3"]
 ---
 # shared-f-045 — Acceptance tests
 

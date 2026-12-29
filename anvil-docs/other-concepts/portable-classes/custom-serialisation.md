@@ -2,6 +2,9 @@
 title: "custom-serialisation"
 doc-id: "mb-7d04ea3c"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-7d04ea3c"]
 ---
 # [Custom serialisation](#custom-serialisation)
 

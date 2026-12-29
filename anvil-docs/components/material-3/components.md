@@ -2,6 +2,9 @@
 title: "components"
 doc-id: "mb-2c802285"
 updated: "2026-12-28"
+type: manual-page
+tags: ["screens"]
+aliases: ["mb-2c802285"]
 ---
 # [Material 3 Components](#material-3-components)
 

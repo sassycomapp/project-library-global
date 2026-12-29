@@ -2,6 +2,9 @@
 title: "faster-storage"
 doc-id: "mb-a2cb0f8c"
 updated: "2026-12-28"
+type: manual-page
+tags: ["database"]
+aliases: ["mb-a2cb0f8c"]
 ---
 # [Faster Storage](#faster-storage)
 

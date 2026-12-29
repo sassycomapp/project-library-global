@@ -2,6 +2,9 @@
 title: "configuring-emails"
 doc-id: "mb-e7074322"
 updated: "2026-12-28"
+type: manual-page
+tags: ["access and roles", "messages"]
+aliases: ["mb-e7074322"]
 ---
 # [Configuring Emails from the Users Service](#configuring-emails-from-the-users-service)
 
