@@ -25,7 +25,7 @@ places := {
 programs := {
 	"pdlf-gate.sh", "pdlf-sql.sh", "pdlf-commit.sh", "pdlf-release.sh", "pdlf-task.py", "check-task.py",
 	"pdlf-lock.sql", "pdlf-ledger-roles.sql", "install-pdlf-lock.sh", "install-pdlf-lock.py",
-	"protected-files-hook.sh", "commit-all.sh", "mb-doc-check.py", "mb-doc-check.sources", "cupcake-gate.py",
+	"install-agency.sh", "protected-files-hook.sh", "commit-all.sh", "mb-doc-check.py", "mb-doc-check.sources", "cupcake-gate.py",
 	"cupcake-switch.sh", "cupcake-test.py",
 }
 
@@ -52,7 +52,7 @@ deny contains s.refuse(id, message) if {
 }
 
 deny contains s.refuse(id, message) if {
-	some name in {"cupcake", "cupcake-switch.sh"}
+	some name in {"cupcake", "cupcake-switch.sh", "install-agency.sh"}
 	s.runs(name)
 }
 

@@ -52,7 +52,7 @@ deny contains s.refuse(id, message) if {
 }
 
 deny contains s.refuse(id, message) if {
-	some name in {"check-screens.py", "reading-list.py", "map-links.py"}
+	some name in {"check-screens.py", "reading-list.py", "map-links.py", "catalogue.py", "extract.py", "agency-watch.py"}
 	s.touches(concat("", ["/mnt/c/mybizz/scripts/", name]))
 }
 

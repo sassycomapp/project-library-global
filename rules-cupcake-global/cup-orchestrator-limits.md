@@ -15,10 +15,6 @@ claude
 
 `orchestrator`.
 
-## Needed before it is compiled
-
-The four agents are installed under the names `controller`, `orchestrator`, `librarian` and `qc`, and PDLF runs through them. `pdlf-task.py` accepts `sheet` from the `orchestrator`.
-
 ## What to block
 
 1. Any write, by a file tool (`Edit`, `Write`, `MultiEdit`, `NotebookEdit`) or a `Bash` command that writes (`>`, `>>`, `tee`, `sed -i`, `cp`, `mv`, `rm`, `ln`, `truncate`, `dd`, `touch`, or a Python, Perl or Node one-line script or heredoc that opens a file for writing), to an app repository (`{slug}-app1`, `{slug}-app3`, `mb-5-mgmt`) or to `{slug}-deploy`.

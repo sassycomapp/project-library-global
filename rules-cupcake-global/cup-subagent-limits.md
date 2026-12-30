@@ -15,10 +15,6 @@ claude
 
 Every subagent: a call that carries an `agent_id`, made by an agent under any name other than the four.
 
-## Needed before it is compiled
-
-The four agents are installed under the names `controller`, `orchestrator`, `librarian` and `qc`, and PDLF runs through them.
-
 ## What to block
 
 1. `pdlf-sql.sh`, `pdlf-commit.sh`, and `pdlf-task.py` with anything but `start`, `check` and `show`.

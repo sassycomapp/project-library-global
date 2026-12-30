@@ -1,7 +1,7 @@
 ---
 title: "cup-agency-lines-of-command"
 doc-id: "mb-a05838e1"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: system
 aliases: ["mb-a05838e1"]
 ---
@@ -15,23 +15,21 @@ claude
 
 The four agents and every subagent.
 
-## Needed before it is compiled
-
-The four agents are installed under the names `controller`, `orchestrator`, `librarian` and `qc`, and PDLF runs through them.
-
 ## What to block
 
 A call of the `Agent` tool, or a message with `SendMessage`, outside these lines:
 
 | Acting | May start | May send a message to |
 |---|---|---|
-| `controller` | `orchestrator`, `librarian`, `qc` | the same three |
-| `orchestrator` | subagents for the tasks; `librarian` and `qc` for a request | `controller`, `librarian`, `qc`, its subagents |
-| `qc` | `librarian` for a request | `controller`, `orchestrator`, `librarian` |
-| `librarian` | none | `controller`, `orchestrator`, `qc` |
-| a subagent | helpers that its task or its skill needs, under any name other than the four | `orchestrator`, its helpers |
+| `controller` | `orchestrator`, `librarian`, `qc` | `orchestrator` |
+| `orchestrator` | subagents for the tasks; `librarian` and `qc` for a request | `controller`, its subagents |
+| `qc` | `librarian` for a request | none |
+| `librarian` | none | none |
+| a subagent | helpers that its task or its skill needs, under any name other than the four | `orchestrator`, its helpers, and the subagent that started it |
 
-Also blocked for every agent except the `controller` and the `orchestrator`: starting a session with `start_session`. Also blocked for all: starting an agent under one of the four names with a definition of its own, through `claude --agents` or `claude --agent`.
+The Librarian and the QC are started fresh for every request, so that each starts with an empty memory; they answer by ending. A message whose receiver is not an agent of the same session is outside every line.
+
+Also blocked for every agent: starting a session of the app with `start_session`. Also blocked for all: starting an agent under one of the four names with a definition of its own, through `claude --agents` or `claude --agent`.
 
 ## What stays allowed
 
@@ -43,7 +41,7 @@ Block (deny), always. No approval in the session unlocks it.
 
 ## Message shown to the agent on block
 
-"This is outside your line of command. A subagent may start helpers for its own task, but not one of the four agents. Subagents ask the Orchestrator, and the Orchestrator reports to the Controller."
+"This is outside your line of command. The Librarian and the QC are started fresh, never messaged. A subagent may start helpers for its own task, but not one of the four agents. Subagents ask the Orchestrator, and the Orchestrator reports to the Controller."
 
 ## Proof
 

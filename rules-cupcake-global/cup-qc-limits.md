@@ -15,10 +15,6 @@ claude
 
 `qc`.
 
-## Needed before it is compiled
-
-The four agents are installed under the names `controller`, `orchestrator`, `librarian` and `qc`, and PDLF runs through them. `pdlf-task.py` accepts the pass and `close` from the `qc` alone.
-
 ## What to block
 
 1. Any write, by a file tool (`Edit`, `Write`, `MultiEdit`, `NotebookEdit`) or a `Bash` command that writes (`>`, `>>`, `tee`, `sed -i`, `cp`, `mv`, `rm`, `ln`, `truncate`, `dd`, `touch`, or a Python, Perl or Node one-line script or heredoc that opens a file for writing), outside the step's `tasks\` folder under `pdlf-outputs\` and the session's temporary folder.

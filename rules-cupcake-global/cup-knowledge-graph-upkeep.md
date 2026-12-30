@@ -1,7 +1,7 @@
 ---
 title: "cup-knowledge-graph-upkeep"
 doc-id: "mb-3529212c"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: system
 aliases: ["mb-3529212c"]
 ---
@@ -14,10 +14,6 @@ claude
 ## Who it governs
 
 `controller`, `orchestrator`, `qc` and every subagent.
-
-## Needed before it is compiled
-
-The four agents are installed under the names `controller`, `orchestrator`, `librarian` and `qc`, and PDLF runs through them.
 
 ## What to block
 

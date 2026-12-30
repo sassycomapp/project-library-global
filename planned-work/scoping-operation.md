@@ -1,6 +1,6 @@
 ---
 title: "scoping-operation"
-updated: "2026-12-26"
+updated: "2026-12-30"
 doc-id: "mb-46d1a85b"
 type: record
 aliases: ["mb-46d1a85b"]
@@ -146,7 +146,7 @@ Status is one of: pending, in progress, scoped (passes the done test), blocked (
 |---|---|---|---|
 | 1 | The descriptions of shared features in project documents stay, and each must agree with its feature folder. `mb-1-fda` is checked and corrected (2026-12-23); `mb-2-subs`, `mb-3-cs`, `mb-4-ecom` and `mb-5-mgmt` are still to be checked | Stage 3, one project at a time. Done 2026-12-24 by the readiness audit | 3 |
 | 3 | `adr-business-insurance.md` and `adr-company-compliance.md` are business documents (learning L11), held in `data-mybizz-mgt\business\mybizz-live\` | Done 2026-12-25 | outside the stages |
-| 4 | The live DNS records `mb-3-cs-app5` and `mb-4-ecom-app5` in Cloudflare are addresses of the former per-project management apps and are to be removed; the documents name them while they exist | David removing them in Cloudflare (`master-task-list.md`, David's own actions 16; agreed 2026-12-25) | outside the stages |
+| 4 | The live DNS records `mb-3-cs-app5` and `mb-4-ecom-app5` in Cloudflare are addresses of the former per-project management apps and are to be removed; the documents name them while they exist | David removing them in Cloudflare (`Davids Management.xlsx`, sheet Random Tasks; agreed 2026-12-25) | outside the stages |
 | 5 | PDLF retires the earlier runs of a project that starts again as a new run (PDLF Step 1 Reference, section 7) | Closed 2026-12-25 | build stage |
 | 7 | Each product's client-facing feature list in `data-mybizz-mgt\business\` (for example `mb-3-cs-feature-list.md`) repeats feature numbers held by the register, a second copy that can drift | Stage 5 consistency check. Checked 2026-12-24: the four lists agree with the register | 5 |
 | 8 | `mb-3-cs-app1` still holds the first run's schema; the new run replaces it | `mb-3-cs`'s new PDLF run (decision 15) | outside the stages |

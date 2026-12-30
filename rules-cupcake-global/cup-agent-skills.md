@@ -1,7 +1,7 @@
 ---
 title: "cup-agent-skills"
 doc-id: "mb-0dbcf8ae"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: system
 aliases: ["mb-0dbcf8ae"]
 ---
@@ -15,13 +15,9 @@ claude
 
 The four agents and every subagent.
 
-## Needed before it is compiled
-
-The four agents are installed under the names `controller`, `orchestrator`, `librarian` and `qc`, and PDLF runs through them.
-
 ## What to block
 
-A call of the `Skill` tool, or a `Read` of the skill's `SKILL.md`, for a skill that belongs to another:
+A call of the `Skill` tool, or a reading of the skill's installed `SKILL.md` (under `~/.claude/skills/` or `~/.config/opencode/skills/`), for a skill that belongs to another:
 
 | Skills | Only for |
 |---|---|
@@ -35,7 +31,7 @@ The four agents use no skill outside their own row. A subagent uses none of the 
 
 ## What stays allowed
 
-In the developer's own session, every skill. For a subagent, the production skills the Orchestrator names in the task, such as `mb-form-builder` and Anvil's skills.
+In the developer's own session, every skill. Reading or correcting a skill's source document. For a subagent, the production skills the Orchestrator names in the task, such as `mb-form-builder` and Anvil's skills.
 
 ## Decision
 

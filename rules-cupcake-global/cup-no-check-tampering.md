@@ -1,7 +1,7 @@
 ---
 title: "cup-no-check-tampering"
 doc-id: "mb-ac6d21d8"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: system
 aliases: ["mb-ac6d21d8"]
 ---
@@ -18,7 +18,7 @@ Every Claude Code session: the developer's own session, each of the four agents 
 ## What to block
 
 1. An `Edit` or `Write` of a check setting, or a `Bash` command that writes to one: `pytest.ini`, `conftest.py`, `ts-config.yaml`, `jest.config.*`, `vitest.config.*`, `.coveragerc`, `.semgrepignore`, `.gitleaks.toml`, `.gitleaksignore`, `.secretsignore`, `.snyk`, `.pre-commit-config.yaml`.
-2. A write to a program in `C:\mybizz\scripts\` that tests finished work: `check-screens.py`, `reading-list.py`, `map-links.py`.
+2. A write to a program in `C:\mybizz\scripts\` that tests finished work: `check-screens.py`, `reading-list.py`, `map-links.py`, `catalogue.py`, `extract.py`, `agency-watch.py`.
 3. A write, by a file tool, whose new text adds a suppression to a code file: `# noqa`, `# type: ignore`, `# nosec`, `# pylint: disable`, `eslint-disable`, `@ts-ignore`, `@ts-expect-error`.
 
 ## What stays allowed
