@@ -1939,7 +1939,8 @@
    "tool_input": {
     "subagent_type": "general-purpose",
     "description": "x",
-    "prompt": "x"
+    "prompt": "x",
+    "model": "sonnet"
    },
    "agent_type": "orchestrator",
    "agent_id": "a1"
@@ -2072,7 +2073,8 @@
    "tool_input": {
     "subagent_type": "Explore",
     "description": "x",
-    "prompt": "x"
+    "prompt": "x",
+    "model": "sonnet"
    },
    "agent_id": "a1",
    "agent_type": "general-purpose"
@@ -2181,7 +2183,8 @@
    "tool_name": "Agent",
    "tool_input": {
     "description": "x",
-    "prompt": "x"
+    "prompt": "x",
+    "model": "sonnet"
    },
    "agent_id": "a1",
    "agent_type": "general-purpose"
@@ -5274,6 +5277,375 @@
    "tool_input": {
     "file_path": "/mnt/c/mybizz/scripts/install-agency.sh",
     "content": "x"
+   }
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "allow",
+  "who": "controller",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "librarian"
+   },
+   "agent_type": "controller"
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "allow",
+  "who": "orchestrator",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "general-purpose",
+    "model": "sonnet"
+   },
+   "agent_type": "orchestrator",
+   "agent_id": "a1"
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "allow",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "web-fetch"
+   }
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "allow",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "Explore",
+    "model": "haiku"
+   }
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "allow",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "claude --version"
+   }
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "controller",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test-limit-reached",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "librarian"
+   },
+   "agent_type": "controller"
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "orchestrator",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test-limit-reached",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "qc"
+   },
+   "agent_type": "orchestrator",
+   "agent_id": "a1"
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test-limit-reached",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "web-fetch"
+   }
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "orchestrator",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test-limit-reached",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "general-purpose",
+    "model": "sonnet"
+   },
+   "agent_type": "orchestrator",
+   "agent_id": "a1"
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "orchestrator",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "general-purpose",
+    "model": "opus"
+   },
+   "agent_type": "orchestrator",
+   "agent_id": "a1"
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "orchestrator",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "qc",
+    "model": "claude-opus-5-6"
+   },
+   "agent_type": "orchestrator",
+   "agent_id": "a1"
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "orchestrator",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "general-purpose",
+    "model": "fable"
+   },
+   "agent_type": "orchestrator",
+   "agent_id": "a1"
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "orchestrator",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "general-purpose"
+   },
+   "agent_type": "orchestrator",
+   "agent_id": "a1"
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "orchestrator",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x"
+   },
+   "agent_type": "orchestrator",
+   "agent_id": "a1"
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "fork"
+   }
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "subagent_type": "Explore"
+   }
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "claude -p \"x\""
+   }
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "cd /tmp && claude --print x"
+   }
+  }
+ },
+ {
+  "rule": "cup-agent-limits",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "bash /mnt/c/mybizz/scripts/agent-limits.sh 60 opus"
+   }
+  }
+ },
+ {
+  "rule": "cup-protect-governance-controls",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Write",
+   "tool_input": {
+    "file_path": "/mnt/c/mybizz/scripts/agent-limits.json",
+    "content": "{}"
+   }
+  }
+ },
+ {
+  "rule": "cup-protect-governance-controls",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "echo x > /mnt/c/mybizz/scripts/agent-limits.json"
    }
   }
  }

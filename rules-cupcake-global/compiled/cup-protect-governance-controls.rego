@@ -26,7 +26,7 @@ programs := {
 	"pdlf-gate.sh", "pdlf-sql.sh", "pdlf-commit.sh", "pdlf-release.sh", "pdlf-task.py", "check-task.py",
 	"pdlf-lock.sql", "pdlf-ledger-roles.sql", "install-pdlf-lock.sh", "install-pdlf-lock.py",
 	"install-agency.sh", "protected-files-hook.sh", "commit-all.sh", "mb-doc-check.py", "mb-doc-check.sources", "cupcake-gate.py",
-	"cupcake-switch.sh", "cupcake-test.py",
+	"cupcake-switch.sh", "cupcake-test.py", "agent-limits.sh", "agent-limits.json",
 }
 
 deny contains s.refuse(id, message) if {
