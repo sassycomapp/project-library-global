@@ -1,7 +1,7 @@
 ---
 title: "cup-subagent-limits"
 doc-id: "mb-401a3ed4"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: system
 aliases: ["mb-401a3ed4"]
 ---
@@ -22,7 +22,7 @@ The four agents are installed under the names `controller`, `orchestrator`, `lib
 ## What to block
 
 1. `pdlf-sql.sh`, `pdlf-commit.sh`, and `pdlf-task.py` with anything but `start`, `check` and `show`.
-2. Any write, by a file tool (`Edit`, `Write`, `MultiEdit`, `NotebookEdit`) or a `Bash` command that writes (`>`, `>>`, `tee`, `sed -i`, `cp`, `mv`, `rm`, `ln`, `truncate`, `dd`, `touch`, or a Python, Perl or Node one-line script or heredoc that opens a file for writing), to a step's `tasks\` folder, to the devlog, or to `step-progress-log.md`.
+2. Any write, by a file tool (`Edit`, `Write`, `MultiEdit`, `NotebookEdit`) or a `Bash` command that writes (`>`, `>>`, `tee`, `sed -i`, `cp`, `mv`, `rm`, `ln`, `truncate`, `dd`, `touch`, or a Python, Perl or Node one-line script or heredoc that opens a file for writing), to a step's `tasks\` or `librarian\` folder, to the devlog, or to `step-progress-log.md`.
 3. `start_session`, and the question tool `AskUserQuestion`.
 
 ## What stays allowed

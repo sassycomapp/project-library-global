@@ -1,7 +1,7 @@
 ---
 title: "cup-orchestrator-limits"
 doc-id: "mb-cfaeedf6"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: system
 aliases: ["mb-cfaeedf6"]
 ---
@@ -22,7 +22,7 @@ The four agents are installed under the names `controller`, `orchestrator`, `lib
 ## What to block
 
 1. Any write, by a file tool (`Edit`, `Write`, `MultiEdit`, `NotebookEdit`) or a `Bash` command that writes (`>`, `>>`, `tee`, `sed -i`, `cp`, `mv`, `rm`, `ln`, `truncate`, `dd`, `touch`, or a Python, Perl or Node one-line script or heredoc that opens a file for writing), to an app repository (`{slug}-app1`, `{slug}-app3`, `mb-5-mgmt`) or to `{slug}-deploy`.
-2. A write to a task map, an extract (`task-{nn}-extract.md`), the criteria (`task-{nn}-criteria.yaml`) or a verdict (`task-{nn}-verdict.yaml`) in a step's `tasks\` folder.
+2. A write to a task map, the criteria (`task-{nn}-criteria.yaml`) or a verdict (`task-{nn}-verdict.yaml`) in a step's `tasks\` folder, or to anything in a step's `librarian\` folder.
 3. `pdlf-task.py` with anything but `sheet`, `show`, `check` and `progress`.
 
 ## What stays allowed

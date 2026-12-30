@@ -1,7 +1,7 @@
 ---
 title: "cup-librarian-limits"
 doc-id: "mb-7aadd798"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: system
 aliases: ["mb-7aadd798"]
 ---
@@ -21,13 +21,13 @@ The four agents are installed under the names `controller`, `orchestrator`, `lib
 
 ## What to block
 
-1. Any write, by a file tool (`Edit`, `Write`, `MultiEdit`, `NotebookEdit`) or a `Bash` command that writes (`>`, `>>`, `tee`, `sed -i`, `cp`, `mv`, `rm`, `ln`, `truncate`, `dd`, `touch`, or a Python, Perl or Node one-line script or heredoc that opens a file for writing), to anything other than a document or a catalogue file in a documentation repository. App repositories and `{slug}-deploy` are always blocked, and so is `pdlf-outputs\`, except an extract, `task-{nn}-extract.md`, in a step's `tasks\` folder.
+1. Any write, by a file tool (`Edit`, `Write`, `MultiEdit`, `NotebookEdit`) or a `Bash` command that writes (`>`, `>>`, `tee`, `sed -i`, `cp`, `mv`, `rm`, `ln`, `truncate`, `dd`, `touch`, or a Python, Perl or Node one-line script or heredoc that opens a file for writing), to anything other than a document or a catalogue file in a documentation repository. App repositories and `{slug}-deploy` are always blocked, and so is `pdlf-outputs\`, except an extract, a file whose name ends with `-extract.md`, in a step's `librarian\` folder.
 2. `pdlf-sql.sh` with a command that writes; `pdlf-task.py` with anything but `show`; `pdlf-commit.sh`.
 3. The `Agent` tool, for any agent.
 
 ## What stays allowed
 
-Reading and searching every library. The extract of a task. The maps, the catalogue, the Links sections and the documents that its own skills keep. `mb-submit-memory`. `WebSearch` and `WebFetch`, which `mb-sysdoc-creator` needs to read an issuer's own documents.
+Reading and searching every library. The extracts of tasks and questions. The maps, the catalogue, the Links sections and the documents that its own skills keep. `mb-submit-memory`. `WebSearch` and `WebFetch`, which `mb-sysdoc-creator` needs to read an issuer's own documents.
 
 ## Decision
 
