@@ -1,7 +1,7 @@
 ---
 title: "cup-project-write-boundary"
 doc-id: "mb-ea4532dd"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: system
 aliases: ["mb-ea4532dd"]
 ---
@@ -28,13 +28,13 @@ A write is one by a file tool (`Edit`, `Write`, `MultiEdit`, `NotebookEdit`) or 
 
 A path is judged by its real location, after links are followed.
 
-**Name of one project.** An edit by an agent, with a file tool, of a document (`.md`) in `C:\pdlf\`, `C:\mybizz\mybizz-os-docs\` or `C:\mybizz\mybizz-config-docs\` that adds the name of a project: its slug such as `mb-1-fda`, its product name such as `Mybizz-FDA` or "Front Desk Assistant", or its workspace such as `Projects-FDA`.
+**Name of one project.** An edit by Claude or an agent, with a file tool, of a document (`.md`) in `C:\pdlf\`, `C:\mybizz\mybizz-os-docs\` or `C:\mybizz\mybizz-config-docs\` that adds the name of a project: its slug such as `mb-1-fda`, its product name such as `Mybizz-FDA` or "Front Desk Assistant", or its workspace such as `Projects-FDA`.
 
 ## What stays allowed
 
-Reading everywhere, except where `cup-no-secret-access` blocks it. The Controller and the Librarian, for documents (`.md`) in the three places of **Name of one project**, because correcting a document at its source and keeping the maps is their work.
+Reading everywhere, except where `cup-no-secret-access` blocks it. Claude and the Librarian, for documents (`.md`) in the three places of **Name of one project**, because correcting a document at its source and keeping the maps is their work.
 
-A correction that adds the names of all five projects, or keeps or removes a name that is there. The maps `docmap.md` and `sysmap.md`, which name every project's folders. A fact of one project that carries no name cannot be recognised by a rule: the Controller and the QC watch for it.
+A correction that adds the names of all five projects, or keeps or removes a name that is there. The maps `docmap.md` and `sysmap.md`, which name every project's folders. A fact of one project that carries no name cannot be recognised by a rule: Claude and the QC watch for it.
 
 ## Decision
 
@@ -48,9 +48,9 @@ Block (deny), always. No approval in the session unlocks it.
 ## Proof
 
 - **Must be refused:** From `Projects-FDA`, `Write` of `/mnt/c/dev/dev-mb-3-cs/mb-3-cs-project-library/x.md`.
-- **Must be refused:** From `Projects-FDA`, `controller` adds "mb-1-fda" to a document in `/mnt/c/pdlf/pdlf-library/`.
+- **Must be refused:** From `Projects-FDA`, `claude` adds "mb-1-fda" to a document in `/mnt/c/pdlf/pdlf-library/`.
 - **Must be allowed:** From `Projects-FDA`, `Write` of `/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/x.md`.
-- **Must be allowed:** From `Projects-FDA`, `controller` corrects a sentence without a project's name in the same document.
+- **Must be allowed:** From `Projects-FDA`, `claude` corrects a sentence without a project's name in the same document.
 
 ## Reason
 

@@ -33,6 +33,8 @@ secret(path) if {
 	s.under(path, folder)
 }
 
+secret(path) if regex.match(`^/proc/[^/]+(/task/[^/]+)?/environ$`, path)
+
 secret(path) if regex.match(`^(id_rsa|id_ed25519|\.git-credentials|\.netrc|.+\.pem|.+\.key)$`, s.base(path))
 
 submission if {

@@ -16,9 +16,9 @@ id := "MYBIZZ-NO-ESCAPE"
 
 permissions := "Auto mode, bypass mode and work outside the sandbox are not allowed. Do what can be done within the permissions, and report what cannot."
 
-windows := "This Windows command is not allowed here. The ledger is reached with pdlf-sql.sh. If the task needs Windows itself, report it to the Orchestrator, or in the developer's own session run the command without encoding it and within the other rules."
+windows := "This Windows command is not allowed here. The ledger is reached with pdlf-sql.sh. If the task needs Windows itself, tell the developer, or in the developer's own session run the command without encoding it and within the other rules."
 
-network := "This address is not on the allowlist, or the command sends a file out. Name the address and the reason to the developer, and stop."
+network := "This address is not on the allowlist, or the command sends a file out or writes to GitHub. Name the address and the reason to the developer, and stop."
 
 browser := "This browser is the developer's own, with the developer's accounts signed in, and it is closed to agents. Use the separate test browser of the test suite. If the work needs the developer's browser, report it."
 
@@ -50,10 +50,24 @@ deny contains s.refuse(id, permissions) if {
 	input.tool_name == "Bash"
 	input.tool_input.dangerouslyDisableSandbox == true
 	some c in s.facts.commands
-	not c.prog in {
+	not stays_outside(c)
+}
+
+# A program by its bare name, or the real file itself
+real := {
+	"/mnt/c/mybizz/scripts/pdlf-sql.sh", "/mnt/c/mybizz/scripts/pdlf-commit.sh", "/mnt/c/mybizz/scripts/pdlf-task.py",
+	"/mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh", "/home/dev-p/mybizz-test-tools/zap_2.17.0/zap.sh",
+	"/home/dev-p/gbrain/src/cli.ts", "/usr/bin/docker", "/home/dev-p/mybizz-test-tools/bin/trivy",
+	"/home/dev-p/mybizz-test-tools/bin/cosign",
+}
+
+stays_outside(c) if {
+	c.prog in {
 		"docker", "trivy", "cosign", "zap.sh", "pdlf-sql.sh", "pdlf-commit.sh", "pdlf-task.py", "ts_local.sh",
 		"gbrain", "cd", "echo", "",
 	}
+	object.get(c, "file", "") in (real | {""})
+	every name in c.env { not name in {"PATH", "BASH_ENV", "LD_PRELOAD", "PYTHONPATH"} }
 }
 
 # ---- Windows programs
@@ -93,8 +107,38 @@ deny contains s.refuse(id, network) if {
 	some host in s.facts.hosts
 	not s.own_address(host)
 	some c in s.facts.commands
+	sends_a_file(c)
+}
+
+sends_a_file(c) if {
 	c.prog == "curl"
 	regex.match(`\s(-T|--upload-file|-F|--form)\b|\s(-d|--data|--data-binary|--data-urlencode)[= ]?@`, c.line)
+}
+
+sends_a_file(c) if {
+	c.prog == "wget"
+	regex.match(`\s--(post|body)-f`, c.line)
+}
+
+# A call of GitHub that merges or writes
+writes_github(c) if regex.match(`/merges?(\?|\s|$)`, c.line)
+
+writes_github(c) if {
+	some found in regex.find_all_string_submatch_n(`\s(?:-[a-zA-Z]*X|--method)[ =]*(\S+)`, c.line, -1)
+	upper(found[1]) != "GET"
+}
+
+writes_github(c) if {
+	regex.match(`\s(-[fF]|--field|--raw-field|--input)`, c.line)
+	not regex.match(`(?i)\s(-X|--method)[ =]*GET\b`, c.line)
+}
+
+deny contains s.refuse(id, network) if {
+	s.agent
+	some c in s.facts.commands
+	c.prog == "gh"
+	c.sub == "api"
+	writes_github(c)
 }
 
 deny contains s.refuse(id, network) if {

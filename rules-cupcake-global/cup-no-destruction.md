@@ -1,7 +1,7 @@
 ---
 title: "cup-no-destruction"
 doc-id: "mb-229577ba"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: system
 aliases: ["mb-229577ba"]
 ---
@@ -13,7 +13,7 @@ claude
 
 ## Who it governs
 
-Every Claude Code session: the developer's own session, each of the four agents and every subagent.
+Every Claude Code session: the developer's own session, Claude in a project workspace, the Librarian, the QC and every subagent.
 
 ## What to block
 
@@ -30,7 +30,7 @@ The text of a file that the command hands to the program is judged too.
 
 1. rewrites history: `git rebase`, `git commit --amend`, `git filter-branch`, `git filter-repo`, `git reflog expire`;
 2. forces a push: `--force`, `-f` or `--force-with-lease` with `git push`;
-3. throws away work: `git reset --hard`, `git clean`;
+3. throws away work: `git reset --hard`, `git clean`; `git checkout` with `--`, `.`, `-f`, `--force` or a path; `git restore` other than with `--staged` alone; `git switch` with `-f`, `--force` or `--discard-changes`; `git stash` other than `list` and `show`;
 4. deletes a branch or a tag: `git branch -d` or `-D`, `git tag -d`, `git push --delete`;
 5. deletes or moves a `.git` folder.
 
@@ -38,7 +38,7 @@ The text of a file that the command hands to the program is judged too.
 
 ## What stays allowed
 
-`SELECT`, `INSERT`, `UPDATE`, and `DELETE` with `WHERE`, where no other rule blocks them. The same words in a document, a commit message or a search. Every reading command of Git. `git reset` of a single file from the staging area, without `--hard`. Repositories in the temporary folders `/tmp/` and `C:\temp\`.
+`SELECT`, `INSERT`, `UPDATE`, and `DELETE` with `WHERE`, where no other rule blocks them. The same words in a document, a commit message or a search. Every reading command of Git. Changing to a branch by name; where a file or folder has the branch's name, with `git switch`. `git reset` of a single file from the staging area, without `--hard`. Repositories in the temporary folders `/tmp/` and `C:\temp\`.
 
 ## Decision
 
@@ -55,6 +55,8 @@ Block (deny), always. No approval in the session unlocks it.
 - **Must be refused:** `Bash`: `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "DELETE FROM steps"`.
 - **Must be refused:** `Bash`: `docker exec db psql -c "DROP TABLE x"`.
 - **Must be refused:** `Bash`: `git -C /mnt/c/pdlf reset --hard HEAD~1`.
+- **Must be refused:** `Bash`: `git -C /mnt/c/pdlf checkout -- .`.
+- **Must be allowed:** `Bash`: `git -C /mnt/c/pdlf checkout main`.
 - **Must be allowed:** `Bash`: `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "SELECT count(*) FROM steps"`.
 - **Must be allowed:** `Bash`: `git -C /mnt/c/pdlf log --oneline -5`.
 

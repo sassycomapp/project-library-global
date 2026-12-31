@@ -1,7 +1,7 @@
 ---
 title: "cup-agent-starts"
 doc-id: "mb-66b8b774"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: system
 tags: ["PDLF"]
 aliases: ["mb-66b8b774"]
@@ -14,55 +14,55 @@ claude
 
 ## Who it governs
 
-Every session, the four agents and every subagent.
+Every session, the Librarian, the QC and every subagent. `claude` is the session itself, opened in one of the five project workspaces.
 
 ## What to block
 
-**The lines of command.** For the four agents and every subagent, a call of the `Agent` tool or a message with `SendMessage` outside these lines:
+**Lines.** A call of the `Agent` tool or a message with `SendMessage` outside this table:
 
 | Acting | May start | May send a message to |
 |---|---|---|
-| `controller` | `orchestrator`, `librarian`, `qc` | `orchestrator` |
-| `orchestrator` | subagents for the tasks; `librarian` and `qc` for a request | `controller`, its subagents |
-| `qc` | `librarian` for a request | none |
+| `claude` | `librarian`, as often as needed; `qc`, with the message below | none |
+| `qc` | `librarian` | none |
 | `librarian` | none | none |
-| a subagent | helpers that its task or its skill needs, under any name other than the four | `orchestrator`, its helpers, and the subagent that started it |
+| a subagent | helpers that its task or its skill needs, but not `librarian` or `qc` | its helpers, and the subagent that started it |
 
-The Librarian and the QC are started fresh for every request, so that each starts with an empty memory; they answer by ending. A message whose receiver is not an agent of the same session is outside every line.
+The message with which `claude` starts the `qc` is exactly `INSPECTION {slug} {run} {step}` or `SENTINEL {slug} {run} {step}`, with the ticket behind it where there is one, and nothing else.
 
-Also blocked for every agent: starting a session of the app with `start_session`. Also blocked for all: starting an agent under a definition of its own, through `claude --agents` or `claude --agent`.
+Also blocked in a project workspace, and for every agent: starting a session of the app with `start_session`. Also blocked for all: starting an agent under a definition of its own, through `claude --agents` or `claude --agent`.
 
-**The limit on agents.** In every session:
+**The limit on agents.**
 
-1. The start of a ninth agent for one task. A PDLF task has 8 agents at most, whoever starts them, counted from Claude Code's own record of the session since the task before it was closed or its map was recorded. Up to three tasks of one step may be under way side by side; the limit is then 8 for each of them. Outside a PDLF run there is no task, and one session has 8 at most.
-2. The start of an agent on Opus, unless the recorded task map names Opus for the task under way, in the key `model` of that task. Outside a PDLF run no agent runs on Opus.
-3. The start of an agent on Fable, of a `fork` or of a `controller`.
-4. The start of an agent without a `model`, except `orchestrator`, `librarian`, `qc` and `web-fetch`, whose definitions carry their own.
-5. The commands `claude -p` and `claude --print`, which start a session outside the count.
+1. Outside a project workspace: the start of a ninth agent in one session, whoever starts it, counted from Claude Code's own record of the session. In a project workspace there is no number.
+2. In every session: the start of an agent on Opus or on Fable, of a `fork`, of a `controller` or of an `orchestrator`.
+3. In every session: the start of an agent without a `model`, except `librarian`, `qc` and `web-fetch`, whose definitions carry their own.
+4. In every session: the commands `claude -p` and `claude --print`, which start a session outside the count.
 
 ## What stays allowed
 
-Every start and message in the table. An agent within the number, on Haiku or Sonnet, with its model named. A message to an agent that already runs.
+Every start and message in the table. In the developer's own session, an agent within the number, on Haiku or Sonnet, with its model named, and a message to an agent that already runs.
 
 ## Decision
 
-Block (deny), always. No approval in the session unlocks it. The next task, or outside a PDLF run a new session, starts a new count. Opus is allowed by the task map, which only the Controller records.
+Block (deny), always. No approval in the session unlocks it. A new session starts a new count.
 
 ## Message shown to the agent on block
 
-- **Lines of command:** "This is outside your line of command. The Librarian and the QC are started fresh, never messaged. A subagent may start helpers for its own task, but not one of the four agents. Subagents ask the Orchestrator, and the Orchestrator reports to the Controller."
-- **Limit:** "This start is outside the limit on agents. Either this task, or outside a PDLF run this session, has already had its 8 agents, or the agent would run on Opus and the task map does not name Opus for this task, or the call names no model. Name the lightest model that does the work. When the number or Opus is the reason, stop, tell the developer what is done, what is left and how many agents it needs, and do not get the work done another way."
+- **Lines:** "In a project workspace Claude does the whole step itself. It starts only the Librarian, for rules and facts, and the QC, with the message that pdlf-task.py finish gives and nothing else. Both are started fresh and never messaged."
+- **Limit:** "This start is outside the limit on agents. Either this session has already had its 8 agents, or the agent would run on Opus, or the call names no model. Name the lightest model that does the work. When the number or Opus is the reason, stop, tell the developer what is done, what is left and how many agents it needs, and do not get the work done another way."
 
 ## Proof
 
-- **Must be refused:** `librarian` calls `Agent` with `subagent_type` `orchestrator`.
-- **Must be refused:** a ninth `Agent` call for one task; an `Agent` call with `model` `opus` for a task whose map does not name it; a `general-purpose` agent without a `model`.
-- **Must be allowed:** `controller` calls `Agent` with `subagent_type` `librarian`.
-- **Must be allowed:** the eighth `Agent` call for one task.
+- **Must be refused:** `claude` calls `Agent` with `subagent_type` `qc` and the prompt `INSPECTION mb-1-fda app1 23. All tests pass.`
+- **Must be refused:** `claude` calls `Agent` with `subagent_type` `general-purpose`, or `SendMessage`.
+- **Must be refused:** a ninth `Agent` call in the developer's own session; an `Agent` call with `model` `opus`; a `general-purpose` agent without a `model`.
+- **Must be allowed:** `claude` calls `Agent` with `subagent_type` `qc` and the prompt `INSPECTION mb-1-fda app1 23`.
+- **Must be allowed:** `claude` calls `Agent` with `subagent_type` `librarian`, also as the ninth agent of the session.
+- **Must be allowed:** the eighth `Agent` call in the developer's own session.
 
 ## Reason
 
-One line of command means that each instruction has one source and each fault has one owner. Skills such as `code-review` and `cso` do their work with helpers, so a subagent may start them; it answers to the Orchestrator for what they return. Every agent reads its whole material anew and uses the developer's allowance, and an agent without a named model takes over the model of the session, which is often the heaviest.
+One Claude that does a step whole keeps the whole step in view, and each fault has one owner. The QC judges only what it opened itself, so it is told the name of the step and nothing that could steer it. The Librarian and the QC start with an empty memory each time. Every agent reads its whole material anew and uses the developer's allowance, and an agent without a named model takes over the model of the session, which is often the heaviest.
 
 ## Links
 

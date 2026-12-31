@@ -18,7 +18,7 @@ facts := input.mybizz
 
 actor := facts.actor
 
-# One of the four agents, or a subagent: everyone but the developer's own session
+# Claude in a project workspace, the Librarian, the QC or a subagent: everyone but the developer's own session
 agent if actor != "developer"
 
 subagent if actor == "subagent"

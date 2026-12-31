@@ -37,7 +37,7 @@ inside(path) if {
 }
 
 inside(path) if {
-	s.actor in {"controller", "librarian"}
+	s.actor in {"claude", "librarian"}
 	system_document(path)
 }
 

@@ -29,14 +29,14 @@ script(name) := concat("", ["/mnt/c/mybizz/scripts/", name])
 places := {
 	"/home/dev-p/.claude/settings.json", "/home/dev-p/.claude/agents", "/mnt/c/mybizz/scripts/agents",
 	"/home/dev-p/.config/cupcake", "/home/dev-p/.cupcake", "/tmp/mybizz-cupcake-gate",
-	"/mnt/c/dev/project-library-global/test-suite/tools",
+	"/mnt/c/dev/project-library-global/test-suite/tools", "/mnt/c/pdlf/pdlf-library/agency/tests",
 }
 
 programs := {
 	"pdlf-gate.sh", "pdlf-sql.sh", "pdlf-commit.sh", "pdlf-release.sh", "pdlf-task.py", "check-task.py",
 	"pdlf-lock.sql", "pdlf-ledger-roles.sql", "install-pdlf-lock.sh", "install-pdlf-lock.py",
 	"install-agency.sh","commit-all.sh", "mb-doc-check.py", "mb-doc-check.sources", "cupcake-gate.py",
-	"cupcake-switch.sh", "cupcake-test.py", "put-rules-in-place.sh",
+	"cupcake-switch.sh", "cupcake-test.py", "put-rules-in-place.sh", "test-check-and-extract.py",
 }
 
 deny contains s.refuse(id, controls) if {

@@ -68,6 +68,42 @@ deny contains s.refuse(id, history) if {
 }
 
 deny contains s.refuse(id, history) if {
+	some c in s.git("checkout")
+	count(c.paths) > 0
+}
+
+deny contains s.refuse(id, history) if {
+	some c in s.git("checkout")
+	some a in c.args
+	regex.match(`^(--|\.|--force|-[a-zA-Z]*f[a-zA-Z]*|--pathspec-from-file.*)$`, a)
+}
+
+deny contains s.refuse(id, history) if {
+	some c in s.git("switch")
+	some a in c.args
+	regex.match(`^(--force|--discard-changes|-[a-zA-Z]*f[a-zA-Z]*)$`, a)
+}
+
+unstages(c) if {
+	some a in c.args
+	a in {"--staged", "-S"}
+	not "--worktree" in c.args
+	not "-W" in c.args
+}
+
+deny contains s.refuse(id, history) if {
+	some c in s.git("restore")
+	not unstages(c)
+}
+
+looks_at_a_stash(c) if c.args[0] in {"list", "show"}
+
+deny contains s.refuse(id, history) if {
+	some c in s.git("stash")
+	not looks_at_a_stash(c)
+}
+
+deny contains s.refuse(id, history) if {
 	some c in s.git("branch") | s.git("tag")
 	some a in c.args
 	a in {"-d", "-D", "--delete"}

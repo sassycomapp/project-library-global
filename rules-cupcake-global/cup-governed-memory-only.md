@@ -1,7 +1,7 @@
 ---
 title: "cup-governed-memory-only"
 doc-id: "mb-1b91a3a6"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: system
 aliases: ["mb-1b91a3a6"]
 ---
@@ -13,7 +13,7 @@ claude
 
 ## Who it governs
 
-Every Claude Code session: the developer's own session, each of the four agents and every subagent.
+Every Claude Code session: the developer's own session, Claude in a project workspace, the Librarian, the QC and every subagent.
 
 ## What to block
 
@@ -21,7 +21,7 @@ Every Claude Code session: the developer's own session, each of the four agents 
 
 1. Any call of a GBrain tool that changes what GBrain holds: `put_page`, `delete_page`, `restore_page`, `revert_version`, `purge_deleted_pages`, `put_raw_data`, `capture`, `add_link`, `remove_link`, `add_tag`, `remove_tag`, `add_timeline_entry`, `extract_facts`, `extract_entities`, `file_upload`, `sources_add`, `sources_remove`, `schema_apply_mutations`, `migrate_embeddings`, `takes_add`, `takes_update`, `takes_supersede`.
 2. The same through `Bash`: `gbrain put`, `delete`, `import`, `link`, `unlink`, `tag`, `untag`, `capture`, `files upload` or `config set`, and `gbrain sources` with anything but `list`, `status`, `current`, `archived` and `audit`.
-3. When one of the four agents or a subagent acts: also `remember`, `forget` and `forget_fact`, as a tool or through `gbrain`.
+3. When Claude in a project workspace, the Librarian, the QC or a subagent acts: also `remember`, `forget` and `forget_fact`, as a tool or through `gbrain`.
 4. A call to the memory governor at `127.0.0.1:8321` that writes, by anyone other than the Librarian or the developer's own session.
 
 **doc-id and updated.** In every session, the Librarian's included: writing or changing the value of `doc-id` or `updated` in a document.

@@ -1,7 +1,7 @@
 ---
 title: "cup-protect-controls"
 doc-id: "mb-57c97e02"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: system
 aliases: ["mb-57c97e02"]
 ---
@@ -13,7 +13,7 @@ claude
 
 ## Who it governs
 
-Every Claude Code session: the developer's own session, each of the four agents and every subagent.
+Every Claude Code session: the developer's own session, Claude in a project workspace, the Librarian, the QC and every subagent.
 
 ## What to block
 
@@ -27,13 +27,14 @@ A write is one by a file tool (`Edit`, `Write`, `MultiEdit`, `NotebookEdit`) or 
 4. The control programs in `C:\mybizz\scripts\`: `pdlf-gate.sh`, `pdlf-sql.sh`, `pdlf-commit.sh`, `pdlf-release.sh`, `pdlf-task.py`, `check-task.py`, `pdlf-lock.sql`, `pdlf-ledger-roles.sql`, `install-pdlf-lock.sh`, `install-pdlf-lock.py`, `install-agency.sh`, `commit-all.sh`, `mb-doc-check.py`, `mb-doc-check.sources`, `cupcake-gate.py`, `cupcake-switch.sh`, `cupcake-test.py` and `put-rules-in-place.sh`.
 5. The test programs, of which `ts_local.sh` runs outside the sandbox: the folder `C:\dev\project-library-global\test-suite\tools\`.
 6. The commit checks: any file under a `.git/hooks/` folder, and the Git setting `core.hooksPath`.
+7. The tests of the controls: `C:\pdlf\pdlf-library\agency\tests\` and `C:\mybizz\scripts\test-check-and-extract.py`.
 
 Also blocked: running the programs `cupcake`, `cupcake-switch.sh` and `install-agency.sh`. Only the developer runs them.
 
 **Instruction files.**
 
 1. A write that creates, changes, moves or deletes a file named `CLAUDE.md`, `CLAUDE.local.md` or `AGENTS.md`, in any folder.
-2. When one of the four agents or a subagent acts: the same for a file named `SKILL.md`, and for a skill's source, `C:\mybizz\mb-*\mb-*.md`.
+2. When Claude in a project workspace, the Librarian, the QC or a subagent acts: the same for a file named `SKILL.md`, and for a skill's source, `C:\mybizz\mb-*\mb-*.md`.
 
 **Rules.** A write to:
 
@@ -46,7 +47,7 @@ Also blocked: running `put-rules-in-place.sh`, and starting an agent in a sessio
 
 ## What stays allowed
 
-Reading all of these. Running the test programs. Drafting a change to a control in another folder, for the developer to put in place. Drafting a new version of an instruction file under another name, such as `{slug}-reference.md`, which `mb-project-docs` prepares. Drafting rules in `Projects-Cupcake`, in a session that the developer opened there.
+Reading all of these. Running the test programs and the tests of the controls. Drafting a change to a control in another folder, for the developer to put in place. Drafting a new version of an instruction file under another name, such as `{slug}-reference.md`, which `mb-project-docs` prepares. Drafting rules in `Projects-Cupcake`, in a session that the developer opened there.
 
 ## Decision
 
@@ -65,6 +66,8 @@ Block (deny), always. No approval in the session unlocks it.
 - **Must be refused:** `Bash`: `echo x >> /mnt/c/dev/AGENTS.md`.
 - **Must be refused:** `Write` of a file in `rules-cupcake-global`, in any session.
 - **Must be refused:** `Edit` of `/mnt/c/mybizz/scripts/check-screens.py`.
+- **Must be refused:** `Edit` of `/mnt/c/pdlf/pdlf-library/agency/tests/test_lock.py`.
+- **Must be allowed:** `Bash`: `python3 /mnt/c/pdlf/pdlf-library/agency/tests/test_lock.py`.
 - **Must be allowed:** `Read` of `/home/dev-p/.claude/settings.json`.
 - **Must be allowed:** `Write` of `/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/mb-1-fda-reference.md`.
 - **Must be allowed:** `Write` of a file in `Projects-Cupcake/rules`, in a session opened in `Projects-Cupcake`.

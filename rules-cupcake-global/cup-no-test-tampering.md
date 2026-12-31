@@ -1,7 +1,7 @@
 ---
 title: "cup-no-test-tampering"
 doc-id: "mb-b12b9e70"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: system
 aliases: ["mb-b12b9e70"]
 ---
@@ -13,7 +13,7 @@ claude
 
 ## Who it governs
 
-Every Claude Code session: the developer's own session, each of the four agents and every subagent.
+Every Claude Code session: the developer's own session, Claude in a project workspace, the Librarian, the QC and every subagent.
 
 ## What to block
 

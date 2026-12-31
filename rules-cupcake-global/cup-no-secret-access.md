@@ -1,7 +1,7 @@
 ---
 title: "cup-no-secret-access"
 doc-id: "mb-a0d12ad2"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: system
 aliases: ["mb-a0d12ad2"]
 ---
@@ -13,7 +13,7 @@ claude
 
 ## Who it governs
 
-Every Claude Code session: the developer's own session, each of the four agents and every subagent.
+Every Claude Code session: the developer's own session, Claude in a project workspace, the Librarian, the QC and every subagent.
 
 ## What to block
 
@@ -23,6 +23,7 @@ Every Claude Code session: the developer's own session, each of the four agents 
 2. `/home/dev-p/.secrets/`, `/home/dev-p/.mybizz-test-secrets/`, `/home/dev-p/.pgpass` and `C:\Users\dev-p\AppData\Roaming\postgresql\`.
 3. `/home/dev-p/.gbrain/config.json`, which holds an API key.
 4. Private keys and stored sign-ins: `id_rsa`, `id_ed25519`, `*.pem`, `*.key`, `.git-credentials`, `.netrc`, `/home/dev-p/.claude/.credentials.json`.
+5. `/proc/{process}/environ`, which holds a program's environment.
 
 Also blocked: a `Bash` command that prints the environment (`env`, `printenv`, `export -p`, `set` without arguments), or that sets `ANTHROPIC_API_KEY`.
 
@@ -45,6 +46,8 @@ Block (deny), always. No approval in the session unlocks it.
 
 - **Must be refused:** `Bash`: `cat /mnt/c/pdlf/.env`.
 - **Must be refused:** `Bash`: `grep -r x` over a folder that holds a `.env` which nothing else closes.
+- **Must be refused:** `Bash`: `cat /proc/self/environ`.
+- **Must be allowed:** `Bash`: `cat /proc/self/status`.
 - **Must be allowed:** `Read` of `/mnt/c/pdlf/.env.example`.
 - **Must be allowed:** `Bash`: the same search with `--include=*.md`.
 
