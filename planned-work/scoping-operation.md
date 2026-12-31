@@ -1,6 +1,6 @@
 ---
 title: "scoping-operation"
-updated: "2026-12-30"
+updated: "2026-12-31"
 doc-id: "mb-46d1a85b"
 type: record
 aliases: ["mb-46d1a85b"]
@@ -21,7 +21,7 @@ Every product and every feature of the Mybizz suite is scoped to [[[default:docs
 1. One product or one feature per change list; a session works through features in order and hands over to a fresh session when its conversation grows long.
 2. Changes to this file (status, issues, handover) need no approval; they are reported to David at the end of each session.
 3. Every content change is approved once per unit of work (one product or one feature), as one change list naming every file and change. From stage 3, the checking session `Feature scoping information organization` approves it by session message after checking it against the files (decision 23); David approves only questions of intent.
-4. Before any conflict or question goes to David, it is researched: GBrain `query` and `search` across all sources, then the canonical files they point to, the suite decisions and the suite corrections. Every technical point, and every point the documents already settle, is decided by Claude and stated in the change list. A question that reaches David states what was searched, what was found, and why the documents do not settle it; a question without that evidence breaks this rule. Questions of intent go to David in batches, each with Claude's recommended answer. Answers are recorded in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md), never here.
+4. Before any conflict or question goes to David, it is researched: GBrain `search`, never `query`, across all sources, then the canonical files they point to, the suite decisions and the suite corrections. Every technical point, and every point the documents already settle, is decided by Claude and stated in the change list. A question that reaches David states what was searched, what was found, and why the documents do not settle it; a question without that evidence breaks this rule. Questions of intent go to David in batches, each with Claude's recommended answer. Answers are recorded in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md), never here.
 5. Section 7 is rewritten after every written feature. David runs `commit-all.sh` when the working session asks: after every three to five written features, or at a safe stopping point.
 
 ## 3. Stages

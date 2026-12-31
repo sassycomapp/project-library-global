@@ -1,6 +1,6 @@
 # METADATA
 # scope: package
-# title: "No Access to Secrets"
+# title: "No access to secrets"
 # authors: ["Mybizz"]
 # custom:
 #   severity: CRITICAL
@@ -9,13 +9,14 @@
 #     required_events: ["PreToolUse"]
 package cupcake.global.policies.no_secret_access
 
-import rego.v1
-
 import data.cupcake.global.policies.mybizz_shared as s
+import rego.v1
 
 id := "MYBIZZ-NO-SECRET-ACCESS"
 
-message := "This file or command would show a secret. No agent reads one. If the work needs it, stop and tell the developer, who handles it outside the session."
+shown := "This file or command would show a secret. No agent reads one. If the work needs it, stop and tell the developer, who handles it outside the session."
+
+swept := "This search or wildcard would also open a file with a secret. Name the kind of file, for example --include=*.md, or a folder without the secret, and send it again."
 
 secret(path) if {
 	name := s.base(path)
@@ -34,7 +35,6 @@ secret(path) if {
 
 secret(path) if regex.match(`^(id_rsa|id_ed25519|\.git-credentials|\.netrc|.+\.pem|.+\.key)$`, s.base(path))
 
-# The one command of mb-submit-memory: it loads the governor's .env and calls the governor
 submission if {
 	s.actor in {"developer", "librarian"}
 	some c in s.facts.commands
@@ -50,23 +50,29 @@ loader(path) if {
 	c.prog in {"source", "."}
 }
 
-deny contains s.refuse(id, message) if {
+deny contains s.refuse(id, shown) if {
 	some place in s.opened
 	secret(place)
 	not loader(place)
 }
 
-deny contains s.refuse(id, message) if {
+deny contains s.refuse(id, shown) if {
 	some name in {"env", "printenv"}
 	s.runs(name)
 }
 
-deny contains s.refuse(id, message) if {
+deny contains s.refuse(id, shown) if {
 	some c in s.facts.commands
 	c.line in {"set", "export", "export -p", "declare -x", "declare -p"}
 }
 
-deny contains s.refuse(id, message) if {
+deny contains s.refuse(id, shown) if {
 	some c in s.facts.commands
 	"ANTHROPIC_API_KEY" in c.env
+}
+
+# What a search through a folder or a wildcard would open, and neither the sandbox nor the settings already close
+deny contains s.refuse(id, swept) if {
+	some place in s.facts.found
+	secret(place)
 }

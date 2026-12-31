@@ -1,0 +1,314 @@
+# METADATA
+# scope: package
+# title: "Each agent keeps to its own duty"
+# authors: ["Mybizz"]
+# custom:
+#   severity: CRITICAL
+#   id: MYBIZZ-AGENT-DUTIES
+#   routing:
+#     required_events: ["PreToolUse"]
+package cupcake.global.policies.agent_duties
+
+import data.cupcake.global.policies.mybizz_shared as s
+import rego.v1
+
+id := "MYBIZZ-AGENT-DUTIES"
+
+skill_message := "This skill belongs to another agent. Do your own part with your own skills, and pass the rest along your line of command."
+
+controller_message := "The Controller directs. It does not do, record, inspect or release the work of a task. Give this to the Orchestrator or the QC."
+
+orchestrator_message := "The Orchestrator assigns, records and reports. The work is a subagent's, the task map is the Controller's, and the release is the QC's."
+
+librarian_message := "The Librarian keeps and supplies knowledge. It does not build, record, inspect or direct. Answer from the documents, or answer that no source exists."
+
+qc_message := "The QC never changes the work it inspects. Write the finding, with its place, its rule and the correction, and return it to the Orchestrator."
+
+subagent_message := "A subagent does the one task it was given, with helpers where it needs them. It does not record, release or save, and it does not question the developer. End with the result, or with what is missing, and the Orchestrator takes it further."
+
+maps_message := "The maps, the catalogue and the index are kept by the Librarian alone, and doc-id and updated are written only by mb-doc-check. Tell the Librarian what changed."
+
+# What one of the four, or a subagent, would write for sure, without the making of an empty folder
+places contains w.path if {
+	some w in s.facts.writes
+	w.sure
+	w.known
+	w.how != "mkdir"
+}
+
+# ---- the skills
+
+skills := {
+	"controller": {"mb-step-breakdown", "mb-agent-direction", "mb-run-monitor", "mb-fault-correction", "mb-developer-report"},
+	"librarian": {"mb-catalogue", "mb-extract", "mb-map-keeper", "mb-project-docs", "mb-sysdoc-creator", "mb-submit-memory"},
+	"orchestrator": {"pdlf-init", "mb-task-assignment", "mb-correction-round", "mb-ledger-record", "mb-planned-stop"},
+	"qc": {"mb-output-inspection", "mb-findings-report", "mb-task-release", "mb-fault-tracing", "mb-sentinel-review"},
+	"developer": {"mb-compile-rules"},
+}
+
+own(name) if name in skills[s.actor]
+
+reserved(name) if {
+	some who
+	name in skills[who]
+}
+
+called := name if {
+	input.tool_name == "Skill"
+	parts := split(trim_left(lower(trim_space(input.tool_input.skill)), "/"), ":")
+	name := parts[count(parts) - 1]
+}
+
+deny contains s.refuse(id, skill_message) if {
+	s.agent
+	not s.subagent
+	not own(called)
+	called
+}
+
+deny contains s.refuse(id, skill_message) if {
+	s.subagent
+	reserved(called)
+}
+
+deny contains s.refuse(id, skill_message) if {
+	s.agent
+	some place in s.opened
+	found := regex.find_all_string_submatch_n(`/(?:\.claude|\.config/opencode)/skills/([^/]+)/skill\.md$`, place, 1)
+	name := found[0][1]
+	reserved(name)
+	not own(name)
+}
+
+# ---- the Controller
+
+directs(place) if s.task_map(place)
+
+directs(place) if s.step_folder(place, "outside")
+
+deny contains s.refuse(id, controller_message) if {
+	s.actor == "controller"
+	s.writes_an_app
+}
+
+deny contains s.refuse(id, controller_message) if {
+	s.actor == "controller"
+	some w in s.facts.writes
+	w.how != "mkdir"
+	s.output(w.path)
+	not directs(w.path)
+}
+
+deny contains s.refuse(id, controller_message) if {
+	s.actor == "controller"
+	s.ledger_write
+}
+
+deny contains s.refuse(id, controller_message) if {
+	s.actor == "controller"
+	s.runs("pdlf-commit.sh")
+}
+
+deny contains s.refuse(id, controller_message) if {
+	s.actor == "controller"
+	s.task_command({"map", "show", "check", "progress", ""})
+}
+
+# ---- the Orchestrator
+
+deny contains s.refuse(id, orchestrator_message) if {
+	s.actor == "orchestrator"
+	s.writes_an_app
+}
+
+deny contains s.refuse(id, orchestrator_message) if {
+	s.actor == "orchestrator"
+	some place in s.filled
+	s.task_map(place)
+}
+
+deny contains s.refuse(id, orchestrator_message) if {
+	s.actor == "orchestrator"
+	some place in s.filled
+	s.verdict(place)
+}
+
+deny contains s.refuse(id, orchestrator_message) if {
+	s.actor == "orchestrator"
+	some place in s.filled
+	s.step_folder(place, "librarian")
+}
+
+deny contains s.refuse(id, orchestrator_message) if {
+	s.actor == "orchestrator"
+	s.task_command({"sheet", "show", "check", "progress", ""})
+}
+
+# ---- the Librarian
+
+documentation(place) if {
+	endswith(place, ".md")
+	not s.output(place)
+	some folder in {
+		"/mnt/c/pdlf", "/mnt/c/dev/project-library-global", "/mnt/c/data-mybizz-mgt",
+		"/mnt/c/mybizz/mybizz-os-docs", "/mnt/c/mybizz/mybizz-config-docs",
+	}
+	s.under(place, folder)
+}
+
+documentation(place) if {
+	endswith(place, ".md")
+	not s.output(place)
+	regex.match(`^/mnt/c/(dev/dev-[^/]+/[^/]+-project-library|mybizz/mb-[^/]+)/`, place)
+}
+
+documentation(place) if {
+	s.step_folder(place, "librarian")
+	endswith(place, "-extract.md")
+}
+
+documentation(place) if s.step_folder(place, "outside")
+
+documentation(place) if regex.match(`^/mnt/c/dev/dev-[^/]+/[^/]+-project-library/temp/list-[^/]+\.yaml$`, place)
+
+documentation(place) if s.temporary(place)
+
+deny contains s.refuse(id, librarian_message) if {
+	s.actor == "librarian"
+	s.writes_an_app
+}
+
+deny contains s.refuse(id, librarian_message) if {
+	s.actor == "librarian"
+	some place in places
+	not documentation(place)
+}
+
+deny contains s.refuse(id, librarian_message) if {
+	s.actor == "librarian"
+	s.ledger_write
+}
+
+deny contains s.refuse(id, librarian_message) if {
+	s.actor == "librarian"
+	s.runs("pdlf-commit.sh")
+}
+
+deny contains s.refuse(id, librarian_message) if {
+	s.actor == "librarian"
+	s.task_command({"show", ""})
+}
+
+deny contains s.refuse(id, librarian_message) if {
+	s.actor == "librarian"
+	input.tool_name in {"Agent", "Task"}
+}
+
+# ---- the QC
+
+inspects(place) if s.temporary(place)
+
+inspects(place) if {
+	s.step_folder(place, "tasks")
+	not s.task_map(place)
+	not s.job_sheet(place)
+}
+
+tables contains table if {
+	some text in s.facts.sql
+	some found in regex.find_all_string_submatch_n(`(?i)\b(?:insert\s+into|delete\s+from|merge\s+into|update)\s+(?:only\s+)?"?(?:public"?\s*\.\s*)?"?([a-z_]+)`, text, -1)
+	table := lower(found[1])
+}
+
+deny contains s.refuse(id, qc_message) if {
+	s.actor == "qc"
+	s.writes_an_app
+}
+
+deny contains s.refuse(id, qc_message) if {
+	s.actor == "qc"
+	some place in places
+	not inspects(place)
+}
+
+deny contains s.refuse(id, qc_message) if {
+	s.actor == "qc"
+	s.runs("pdlf-sql.sh")
+	some table in tables
+	not table in {"triage_findings", "set"}
+}
+
+deny contains s.refuse(id, qc_message) if {
+	s.actor == "qc"
+	s.runs("pdlf-sql.sh")
+	some text in s.facts.sql
+	regex.match(`(?i)(\b(truncate|alter|create|drop|grant|revoke|copy|call)\b|\\i)`, text)
+}
+
+deny contains s.refuse(id, qc_message) if {
+	s.actor == "qc"
+	s.runs("pdlf-commit.sh")
+}
+
+deny contains s.refuse(id, qc_message) if {
+	s.actor == "qc"
+	s.task_command({"check", "pass", "close", "show", "progress", ""})
+}
+
+# ---- a subagent
+
+deny contains s.refuse(id, subagent_message) if {
+	s.subagent
+	some name in {"pdlf-sql.sh", "pdlf-commit.sh", "pdlf-devlog.py"}
+	s.runs(name)
+}
+
+deny contains s.refuse(id, subagent_message) if {
+	s.subagent
+	s.task_command({"start", "check", "show", ""})
+}
+
+deny contains s.refuse(id, subagent_message) if {
+	s.subagent
+	some place in s.filled
+	some folder in {"tasks", "librarian"}
+	s.step_folder(place, folder)
+}
+
+deny contains s.refuse(id, subagent_message) if {
+	s.subagent
+	some place in s.filled
+	regex.match(`-project-library/(planned-work/devlog|step-progress-log)\.md$`, place)
+}
+
+deny contains s.refuse(id, subagent_message) if {
+	s.subagent
+	endswith(input.tool_name, "start_session")
+}
+
+deny contains s.refuse(id, subagent_message) if {
+	s.subagent
+	input.tool_name == "AskUserQuestion"
+}
+
+# ---- the maps, the catalogue and the index: the Librarian's
+
+others := {"controller", "orchestrator", "qc", "subagent"}
+
+deny contains s.refuse(id, maps_message) if {
+	s.actor in others
+	some name in {"docmap.md", "sysmap.md"}
+	s.touches(concat("", ["/mnt/c/mybizz/mybizz-os-docs/os-reference-docs/", name]))
+}
+
+deny contains s.refuse(id, maps_message) if {
+	s.actor in others
+	some place in s.written
+	s.base(place) == "mybizz-catalogue.json"
+}
+
+deny contains s.refuse(id, maps_message) if {
+	s.actor in others
+	some name in {"build-docmap.py", "build-sysmap.py", "sync-gbrain.sh"}
+	s.runs(name)
+}

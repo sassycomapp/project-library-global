@@ -101,9 +101,9 @@ job_sheet(place) if {
 	regex.match(`task-\d+\.yaml$`, place)
 }
 
-criteria_or_verdict(place) if {
+verdict(place) if {
 	step_folder(place, "tasks")
-	regex.match(`-(criteria|verdict)\.yaml$`, place)
+	regex.match(`-verdict\.yaml$`, place)
 }
 
 # What would be written, without the making of an empty folder

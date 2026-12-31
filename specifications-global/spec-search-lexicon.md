@@ -1,7 +1,7 @@
 ---
 title: "spec-search-lexicon"
 doc-id: "mb-5968d66d"
-updated: "2026-12-29"
+updated: "2026-12-31"
 type: specification
 tags: ["documents"]
 aliases: ["mb-5968d66d"]
@@ -65,6 +65,8 @@ The words on the right are in the order of how many documents hold them.
 | the data tables | table; schema; migration |
 | what things are called | glossary; nomenclature |
 | other languages | locale; language; translation |
+| name of a screen part, element name | component name; prefix |
+| text alternative for a picture | alt_text; Image |
 | telephone answering | voice; telephone |
 | chatbot | assistant; AI assist |
 | pictures | image; media |
