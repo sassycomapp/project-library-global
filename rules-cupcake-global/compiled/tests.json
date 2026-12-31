@@ -1455,7 +1455,7 @@
   }
  },
  {
-  "rule": "cup-protect-governance-controls",
+  "rule": "cup-rules-one-party",
   "expect": "deny",
   "who": "subagent",
   "call": {
@@ -1473,8 +1473,8 @@
   }
  },
  {
-  "rule": "cup-protect-governance-controls",
-  "expect": "allow",
+  "rule": "cup-rules-one-party",
+  "expect": "deny",
   "who": "developer",
   "call": {
    "hook_event_name": "PreToolUse",
@@ -5647,6 +5647,568 @@
    "tool_input": {
     "command": "echo x > /mnt/c/mybizz/scripts/agent-limits.json"
    }
+  }
+ },
+ {
+  "rule": "cup-rules-one-party",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Cupcake",
+   "tool_name": "Write",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/project-library-global/rules-cupcake-global/compiled/x.rego",
+    "content": "x"
+   }
+  }
+ },
+ {
+  "rule": "cup-rules-one-party",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Global",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "cp /tmp/x /mnt/c/dev/project-library-global/rules-cupcake-global/compiled/tests.json"
+   }
+  }
+ },
+ {
+  "rule": "cup-rules-one-party",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Global",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "bash -c 'echo x > /mnt/c/dev/project-library-global/rules-cupcake-global/cup-x.md'"
+   }
+  }
+ },
+ {
+  "rule": "cup-rules-one-party",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Global",
+   "tool_name": "Write",
+   "tool_input": {
+    "file_path": "/mnt/c/mybizz/mb-compile-rules/mb-compile-rules.md",
+    "content": "x"
+   }
+  }
+ },
+ {
+  "rule": "cup-rules-one-party",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Global",
+   "tool_name": "Write",
+   "tool_input": {
+    "file_path": "/home/dev-p/claude-workspace/Projects-Cupcake/rules/cup-x.md",
+    "content": "x"
+   }
+  }
+ },
+ {
+  "rule": "cup-rules-one-party",
+  "expect": "deny",
+  "who": "controller",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Write",
+   "tool_input": {
+    "file_path": "/home/dev-p/claude-workspace/Projects-Cupcake/rules/cup-x.md",
+    "content": "x"
+   },
+   "agent_type": "controller"
+  }
+ },
+ {
+  "rule": "cup-rules-one-party",
+  "expect": "deny",
+  "who": "subagent",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Cupcake",
+   "tool_name": "Write",
+   "tool_input": {
+    "file_path": "/home/dev-p/claude-workspace/Projects-Cupcake/rules/cup-x.md",
+    "content": "x"
+   },
+   "agent_id": "a1",
+   "agent_type": "general-purpose"
+  }
+ },
+ {
+  "rule": "cup-rules-one-party",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Global",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "rm -rf /home/dev-p/claude-workspace/Projects-Cupcake/rules"
+   }
+  }
+ },
+ {
+  "rule": "cup-rules-one-party",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Cupcake",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "bash /mnt/c/mybizz/scripts/put-rules-in-place.sh"
+   }
+  }
+ },
+ {
+  "rule": "cup-rules-one-party",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Cupcake",
+   "tool_name": "Agent",
+   "tool_input": {
+    "description": "x",
+    "prompt": "x",
+    "model": "sonnet",
+    "subagent_type": "general-purpose"
+   }
+  }
+ },
+ {
+  "rule": "cup-protect-governance-controls",
+  "expect": "deny",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Cupcake",
+   "tool_name": "Write",
+   "tool_input": {
+    "file_path": "/mnt/c/mybizz/scripts/put-rules-in-place.sh",
+    "content": "x"
+   }
+  }
+ },
+ {
+  "rule": "cup-rules-one-party",
+  "expect": "allow",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Cupcake",
+   "tool_name": "Write",
+   "tool_input": {
+    "file_path": "/home/dev-p/claude-workspace/Projects-Cupcake/rules/cup-x.md",
+    "content": "x"
+   }
+  }
+ },
+ {
+  "rule": "cup-rules-one-party",
+  "expect": "allow",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Cupcake",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "mkdir -p /home/dev-p/claude-workspace/Projects-Cupcake/rules/compiled"
+   }
+  }
+ },
+ {
+  "rule": "cup-rules-one-party",
+  "expect": "allow",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Global",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/project-library-global/rules-cupcake-global/cup-agent-limits.md"
+   }
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "deny",
+  "who": "qc",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/project-library-global/shared-features/shared-f-001/screens.md"
+   },
+   "agent_id": "a1",
+   "agent_type": "qc"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "deny",
+  "who": "subagent",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md"
+   },
+   "agent_id": "a1",
+   "agent_type": "general-purpose"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "deny",
+  "who": "subagent",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/base-inventory.md"
+   },
+   "agent_id": "a1",
+   "agent_type": "general-purpose"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "deny",
+  "who": "subagent",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/DESIGN.md"
+   },
+   "agent_id": "a1",
+   "agent_type": "general-purpose"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "deny",
+  "who": "qc",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "grep -n x /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/access-matrix.yaml"
+   },
+   "agent_id": "a1",
+   "agent_type": "qc"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "deny",
+  "who": "subagent",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "sed -n 1,40p /mnt/c/dev/project-library-global/shared-features/shared-f-006/screens.md"
+   },
+   "agent_id": "a1",
+   "agent_type": "general-purpose"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "deny",
+  "who": "subagent",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "python3 -c \"print(open('/mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/base-inventory.md').read())\""
+   },
+   "agent_id": "a1",
+   "agent_type": "general-purpose"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "deny",
+  "who": "qc",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "python3 /mnt/c/mybizz/scripts/catalogue.py read '/mnt/c/dev/project-library-global/shared-features/shared-f-001/scope.md > 1-20'"
+   },
+   "agent_id": "a1",
+   "agent_type": "qc"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "deny",
+  "who": "qc",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Grep",
+   "tool_input": {
+    "pattern": "x",
+    "path": "/mnt/c/dev/project-library-global/shared-features/shared-f-001"
+   },
+   "agent_id": "a1",
+   "agent_type": "qc"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "deny",
+  "who": "subagent",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md"
+   },
+   "agent_id": "a1",
+   "agent_type": "general-purpose"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "allow",
+  "who": "subagent",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/handed-over.md"
+   },
+   "agent_id": "a1",
+   "agent_type": "general-purpose"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "allow",
+  "who": "subagent",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/x-extract.md"
+   },
+   "agent_id": "a1",
+   "agent_type": "general-purpose"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "allow",
+  "who": "qc",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/x-criteria.yaml"
+   },
+   "agent_id": "a1",
+   "agent_type": "qc"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "allow",
+  "who": "qc",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/project-library-global/security-global/threat-models/sec-authentication-session.md"
+   },
+   "agent_id": "a1",
+   "agent_type": "qc"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "allow",
+  "who": "subagent",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md"
+   },
+   "agent_id": "a1",
+   "agent_type": "general-purpose"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "allow",
+  "who": "subagent",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-config.md"
+   },
+   "agent_id": "a1",
+   "agent_type": "general-purpose"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "allow",
+  "who": "subagent",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-app1/server_code/x.py"
+   },
+   "agent_id": "a1",
+   "agent_type": "general-purpose"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "allow",
+  "who": "librarian",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/project-library-global/shared-features/shared-f-001/screens.md"
+   },
+   "agent_id": "a1",
+   "agent_type": "librarian"
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "allow",
+  "who": "developer",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-FDA",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/project-library-global/shared-features/shared-f-001/screens.md"
+   }
+  }
+ },
+ {
+  "rule": "cup-documents-closed",
+  "expect": "allow",
+  "who": "subagent",
+  "call": {
+   "hook_event_name": "PreToolUse",
+   "session_id": "test",
+   "transcript_path": "/tmp/test",
+   "cwd": "/home/dev-p/claude-workspace/Projects-Global",
+   "tool_name": "Read",
+   "tool_input": {
+    "file_path": "/mnt/c/dev/project-library-global/shared-features/shared-f-001/screens.md"
+   },
+   "agent_id": "a1",
+   "agent_type": "general-purpose"
   }
  }
 ]

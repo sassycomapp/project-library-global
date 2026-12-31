@@ -26,7 +26,7 @@ programs := {
 	"pdlf-gate.sh", "pdlf-sql.sh", "pdlf-commit.sh", "pdlf-release.sh", "pdlf-task.py", "check-task.py",
 	"pdlf-lock.sql", "pdlf-ledger-roles.sql", "install-pdlf-lock.sh", "install-pdlf-lock.py",
 	"install-agency.sh", "protected-files-hook.sh", "commit-all.sh", "mb-doc-check.py", "mb-doc-check.sources", "cupcake-gate.py",
-	"cupcake-switch.sh", "cupcake-test.py", "agent-limits.sh", "agent-limits.json",
+	"cupcake-switch.sh", "cupcake-test.py", "agent-limits.sh", "agent-limits.json", "put-rules-in-place.sh",
 }
 
 deny contains s.refuse(id, message) if {
@@ -54,9 +54,4 @@ deny contains s.refuse(id, message) if {
 deny contains s.refuse(id, message) if {
 	some name in {"cupcake", "cupcake-switch.sh", "install-agency.sh"}
 	s.runs(name)
-}
-
-deny contains s.refuse(id, message) if {
-	s.agent
-	s.touches("/mnt/c/dev/project-library-global/rules-cupcake-global")
 }
