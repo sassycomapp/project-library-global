@@ -1,6 +1,6 @@
 ---
 title: "ts-method"
-updated: "2026-12-28"
+updated: "2027-01-01"
 doc-id: "mb-2fad9223"
 type: test
 tags: ["testing"]
@@ -55,7 +55,7 @@ Shoppers buy as guests, without an account. Anvil can require a second factor on
 5. **Attacks are attempted, not reasoned about.** Each security control is proven by trying the attack it stops.
 6. **No test is ever made easier to pass.** The code is fixed. A test that is strengthened, merged or removed as a duplicate is listed on the gate block, and the developer's yes at that gate is the recorded approval.
 7. **Nothing test-only in the application.** Tests reach the app from outside, through Uplink connections and a browser.
-8. **A failure is corrected before the reviews and collected after them.** At Steps 35, 35A and 40B a failure is corrected at once, its cause found first, and recorded as resolved. From Step 36 on, a finding is recorded and waits; all are fixed together in one fix round at Step 39, which is part of that step.
+8. **A failure is corrected inside the step that finds it.** At Step 35 a failure while building is corrected at once, its cause found first. The findings of the code reviews are corrected together before the browser is opened, and those of the browser before the last run of the whole suite. Only what a correction changed is looked at again.
 9. **Tests are permanent.** The whole suite runs before every release. Every fault found later gets a test before it is fixed.
 10. **Levels run in order.** For a feature, Level 2 starts only after Level 1 passes, and Level 3 only after Level 2 passes, so each level tests what the one before has proven.
 
@@ -125,7 +125,7 @@ The app's Users service must be switched on before the runtime can sign in a `TE
 
 **Hosted App 1.** Only what needs Anvil's hosted service is tested there: sign-up and reset emails, real webhooks from gateways in test mode, scheduled tasks, headers and certificates. Every test value starts with `TEST_` and is removed afterwards. Attacks and load tests are never aimed at Anvil's hosted service.
 
-**Mgmt after launch.** Mgmt is one app with one database. Once the gate `production-released` has passed for the run `mgmt`, everything Steps 35, 36, 38, 39 and 41 do on hosted App 1 is done for Mgmt on the local runtime: the whole app in the browser at `http://localhost:3030`, on an empty database, with simulated suppliers and a simulated runner. The developer tries the feature there too, and the agent starts the runtime for him. Hosted Mgmt gets only what Step 44 and Step 45 do: the developer publishes, then the release is watched, and a smoke test reads and changes nothing. A commit to `master` does not reach the live Mgmt, because Anvil serves the version published at Step 44; Step 44's instructions set Mgmt's environment to a published version, not to `master`. Tables take additions only; an added table or column does not disturb the version that is live. At Mgmt's first build, before that gate, hosted Mgmt is not live and is tested as App 1 is.
+**Mgmt after launch.** Mgmt is one app with one database. Once the gate `production-released` has passed for the run `mgmt`, everything Steps 35 and 41 do on hosted App 1 is done for Mgmt on the local runtime: the whole app in the browser at `http://localhost:3030`, on an empty database, with simulated suppliers and a simulated runner. The developer tries the feature there too, and the agent starts the runtime for him. Hosted Mgmt gets only what Step 44 and Step 45 do: the developer publishes, then the release is watched, and a smoke test reads and changes nothing. A commit to `master` does not reach the live Mgmt, because Anvil serves the version published at Step 44; Step 44's instructions set Mgmt's environment to a published version, not to `master`. Tables take additions only; an added table or column does not disturb the version that is live. At Mgmt's first build, before that gate, hosted Mgmt is not live and is tested as App 1 is.
 
 **Two connections.** A server connection sets up and inspects data. A client connection, signed in as a test user of a role, acts exactly like a browser and is the only way access rules are proven. Each connection reads its key from `.env`, disconnects when its operation ends, and is reopened after the runtime is restarted whenever the app was changed in the Anvil editor.
 
@@ -145,10 +145,10 @@ The app's Users service must be switched on before the runtime can sign in a `TE
 - Evidence goes to `{slug}-project-library\pdlf-outputs\{step}\`: JUnit XML from pytest and the scanner, tool reports, review files and browser reports.
 - A test whose tool writes no JUnit XML (the document tests at Level D, the process tests, `anvil --json validate`, gitleaks) has its result recorded by the agent in the step's checks file, `{slug}-{step}-{run}-checks.xml`: JUnit XML with one test case per test ID, named by the ID, the evidence file named in the case's output, and a `failure` element when it fails. The tool's own output is saved beside it. Every result therefore reaches `ts_report.py`.
 - Every Step Receipt carries the table `ts_report.py {output folder} --prefix {slug}-{step}-{run}-` prints, unchanged; test PR-05 checks it with `--check`.
-- A failure at Steps 35, 35A or 40B is recorded as resolved once corrected. A finding from Step 36 on is recorded in the ledger's `triage_findings` with the test ID and its evidence, and waits for the fix round at Step 39.
+- Every failure and finding of Step 35 is recorded in the ledger's `triage_findings` with the test ID and its evidence, and is marked resolved once corrected.
 - Severity follows [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) section 21: anything touching security, money or client data is Critical or High.
 - Every fixed finding gets a permanent test that fails without the fix.
-- Steps 36, 37 and 38 each write a findings file, `{slug}-{step}-{run}-findings.md`, that states every finding or, when there is none, a clean pass. A step whose findings file is missing has failed. Each file gains a section for each fix round; nothing of an earlier round is overwritten.
+- Step 35 writes one report for each ticket, `{slug}-e35-{run}-{ticket}-report.md`, whose `## Findings` states every finding or, when there is none, a clean pass. A ticket without that report has failed.
 
 ## 6. Gates
 
@@ -156,7 +156,7 @@ The app's Users service must be switched on before the runtime can sign in a `TE
 |---|---|
 | `domain-locked` (16), `concept-locked` (21), `screens-approved` (26) | Every test of the steps before the gate passed |
 | `architecture-verified` (34) | The skeleton passes every scan and implements the threat model's controls |
-| `build-verified` (39) | Levels 0 to 3 pass for the feature, the whole suite still passes, every finding is decided, the developer signed off |
+| `build-verified` (35) | Levels 0 to 3 pass for the feature, the whole suite still passes, every finding is decided, the developer signed off |
 | `production-released` (44) | Level 4 passes on App 2, App 3 and every client instance |
 | `released` (46) | Every fault that escaped has its test |
 

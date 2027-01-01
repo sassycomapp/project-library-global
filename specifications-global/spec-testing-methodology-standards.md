@@ -1,7 +1,7 @@
 ---
 title: "spec-testing-methodology-standards"
 doc-id: "mb-0ab4d14d"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: specification
 tags: ["testing"]
 aliases: ["mb-0ab4d14d"]
@@ -105,7 +105,7 @@ def get_contacts():
     ...
 ```
 
-This procedure runs at Steps 35, 38 and 42A and is a gate condition at `build-verified`.
+This procedure runs at Steps 35 and 42A and is a gate condition at `build-verified`.
 
 ## Links
 

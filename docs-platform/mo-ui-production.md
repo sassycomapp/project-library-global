@@ -1,7 +1,7 @@
 ---
 title: "mo-ui-production"
 doc-id: "mb-a19c4d89"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: specification
 tags: ["screens", "PDLF"]
 aliases: ["mb-a19c4d89"]
@@ -13,7 +13,7 @@ aliases: ["mb-a19c4d89"]
 - This method is how the forms of a Mybizz Anvil application are designed, built, wired and checked, one ticket at a time.
 - Every form it produces meets [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md).
 - The approved screen requirement is the design of a form. `mb-form-builder` writes each form from it as a real Anvil HTML form, Claude Code wires it, and David sees the finished screen in the browser when he signs off its group of tickets.
-- In PDLF, the whole application's tables are built at Step 17, and every screen requirement is written and approved at Steps 22 to 26. This method's per-ticket work runs in the build loop of Phase E.
+- In PDLF, the whole application's tables are built at Step 17, and every screen requirement is written and approved at Steps 22 to 26. This method's per-ticket work runs in Step 35 of Phase E.
 - Why: the form written from an approved requirement is the only design copy, so nothing is copied into Anvil by hand and nothing drifts.
 
 ## 2. Roles

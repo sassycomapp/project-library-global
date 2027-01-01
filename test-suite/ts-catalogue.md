@@ -1,6 +1,6 @@
 ---
 title: "ts-catalogue"
-updated: "2026-12-29"
+updated: "2027-01-01"
 doc-id: "mb-2b95aede"
 type: test
 tags: ["testing"]
@@ -155,7 +155,7 @@ Hosted App 1, with GStack `browse` and `/qa-only`.
 | BR-06 | The feature is fast enough | Each flow step within its budget (3 seconds by default); public pages reach Largest Contentful Paint 2.5 s and layout shift 0.1 | ISO/IEC 25010; Core Web Vitals |
 | BR-07 | Earlier features still work | At each ticket the whole suite passes at Levels 0 to 2, and in the browser the flows of every feature the ticket changes or depends on, in any run, and the test plan's critical flows pass; at Step 41 every flow passes once; the console shows no error; only approved hosts are contacted | Regression of earlier features |
 | BR-08 | Payments work end to end in test mode | Successful, declined and authentication-required test payments each end in their designed state, with webhooks and invoices | [[[default:specifications-global/spec-integration]]](C:/dev/project-library-global/specifications-global/spec-integration.md) section 3 |
-| BR-09 | The developer accepts the feature | The developer signs it off against its ticket and screens at the gate of Step 39 | [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) |
+| BR-09 | The developer accepts the feature | The developer signs it off against its ticket and screens at the gate of Step 35 | [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) |
 | BR-10 | The referral kit works | On the test client instance: every kit item (social post, email banner, website badge, pop-up) carries the client's own referral link and the line that the client gains a discount; the badge and pop-up appear on the public website only when switched on; the link opens registration with the code filled in | [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md) |
 
 ## RL — Release and operations

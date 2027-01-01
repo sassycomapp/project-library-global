@@ -1,7 +1,7 @@
 ---
 title: "sec-testing-independent-review"
 doc-id: "mb-be081259"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: security-rule
 tags: ["security", "testing"]
 aliases: ["mb-be081259"]
@@ -18,7 +18,7 @@ Security-relevant code is checked by genuinely separate reviewers — Matt Pococ
 
 ## Approved Pattern
 
-The pattern of Matt Pocock's own `code-review` skill: isolated reviewers check the same work independently, so neither one's judgment influences the other's. PDLF applies it to security with `code-review`, `/cso --diff` and Sentinel at Step 37, each in a separate helper (test SC-15).
+The pattern of Matt Pocock's own `code-review` skill: isolated reviewers check the same work independently, so neither one's judgment influences the other's. PDLF applies it to security with `code-review`, `/cso --diff` and Sentinel at Step 35, each in a separate helper (test SC-15).
 
 ## Prohibited Pattern
 

@@ -1,14 +1,14 @@
 ---
 title: "sec-requirements-server-function"
 doc-id: "mb-db1f93bd"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: security-rule
 tags: ["security", "access and roles"]
 aliases: ["mb-db1f93bd"]
 ---
 # Requirement — New Server Function
 
-Maps to Sentinel's own step-intensity table, Step 35 (Build) — High scrutiny.
+Maps to Sentinel's own step-intensity table, Step 35 (Build Tickets) — Very High scrutiny.
 
 ## Applicable Threat
 

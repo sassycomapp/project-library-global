@@ -35,7 +35,7 @@ claude
 
 Reading a closed document out of Git, with `git show`, `git cat-file`, `git diff`, `git log -p` or `git grep`, counts as opening it. Without a named path, `git show`, `git diff` and `git log -p` count as a search through the whole folder.
 
-**Another step's folder.** For `claude` and the `qc`: opening, listing or searching the `librarian\` folder of another step than the one under way, or a file in it. A search through the whole folder of another step, or through the whole of `pdlf-outputs\`, goes through its `librarian\` folder too. The step under way is the one whose `qc\` folder holds the newest `*-work.txt` of the project, which `pdlf-task.py start` writes. The Steps 35 to 40B of a ticket share the folder `e39`. While no step is under way, every step's folder is open.
+**Another step's folder.** For `claude` and the `qc`: opening, listing or searching the `librarian\` folder of another step than the one under way, or a file in it. A search through the whole folder of another step, or through the whole of `pdlf-outputs\`, goes through its `librarian\` folder too. The step under way is the one whose `qc\` folder holds the newest `*-work.txt` of the project, which `pdlf-task.py start` writes. Each ticket of Step 35 has its own folder inside the `librarian\` folder of `e35`. While no step is under way, every step's folder is open.
 
 ## What stays allowed
 
